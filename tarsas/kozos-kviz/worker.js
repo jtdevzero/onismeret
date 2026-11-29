@@ -79,7 +79,20 @@ export async function handle(request, env, now = Date.now()) {
       if (action === 'answer') {
         if (room.status !== 'question' || expired) return fail('Ez a kör már lezárult.', 409);
         if (!Number.isInteger(payload.choice) || payload.choice < 0 || payload.choice >= q.a.length) return fail('Érvénytelen válasz.');
-        await env.DB.prepare('INSERT OR IGNORE INTO answers(room_code,player_id,round,choice,answered_at,round_started) VALUES(?,?,?,?,?,?)').bind(roomCode, player.id, room.round, payload.choice, now, room.round_started).run();
+        // Validate the round again at insertion time, not only against the
+        // earlier read. This closes a race with a host reveal/round transition.
+        const inserted = await env.DB.prepare(`INSERT OR IGNORE INTO answers(room_code,player_id,round,choice,answered_at,round_started)
+          SELECT ?,?,?,?,?,? WHERE EXISTS (
+            SELECT 1 FROM rooms WHERE code=? AND status='question' AND round=?
+            AND round_started=? AND ? < round_started + ?)`)
+          .bind(roomCode, player.id, room.round, payload.choice, now, room.round_started,
+            roomCode, room.round, room.round_started, now, CLOCK).run();
+        if (inserted.meta?.changes === 0 || inserted.changes === 0) {
+          // Duplicate replies intentionally stay idempotent; stale rounds fail.
+          const current = await env.DB.prepare('SELECT status,round,round_started FROM rooms WHERE code=?').bind(roomCode).first();
+          if (current.status !== 'question' || current.round !== room.round || current.round_started !== room.round_started || now >= current.round_started + CLOCK)
+            return fail('Ez a kör már lezárult.', 409);
+        }
       } else {
         if (!host) return fail('Csak a házigazda vezérelheti a játékot.', 403);
         if (action === 'start' && room.status === 'lobby') await env.DB.prepare("UPDATE rooms SET status='question',round_started=? WHERE code=? AND status='lobby'").bind(now, roomCode).run();
