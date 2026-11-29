@@ -37,3 +37,14 @@ body{background:radial-gradient(ellipse at 80% 0%,#5a35404d,transparent 50%),var
 .favorite-toggle .check{font-size:14px;color:var(--muted)}
 .favorite-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .favorite-games h2{margin:8px 0 18px}
+/* Narrow phones: the catalog stays scannable even when a game has many packs. */
+@media(max-width:360px){
+  .games{gap:8px}
+  .game,.game:nth-child(2n){min-height:0;padding:12px 13px;grid-template-columns:29px minmax(0,1fr);column-gap:10px;row-gap:2px}
+  .game .symbol{font-size:11px;padding:5px;margin:0}
+  .game .title{font-size:18px;line-height:1.17;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .game .desc{font-size:12px;line-height:1.25;-webkit-line-clamp:1}
+  .game .meta{font-size:11px;line-height:1.3;padding-top:0}
+  .pair-hero-visual{max-height:142px}
+  .pair-hero-visual img{height:142px}
+}
