@@ -102,7 +102,7 @@ test('random game never launches a mode with an invalid player count', () => {
   assert(app.run(`GAMES[${JSON.stringify(chosen)}].max`) >= 4);
 });
 
-test('all four standalone games open inside the shared game hub', () => {
+test('legacy hub still opens saved sessions while home uses standalone links', () => {
   const app = createApp();
   for (const [key,path] of Object.entries({activity18:'activity18/',homlok:'homlok/',potter:'harry-potter/',atkozott:'atkozott/'})) {
     app.action('hubOpen', key);
@@ -111,7 +111,11 @@ test('all four standalone games open inside the shared game hub', () => {
     app.action('hubBack');
     assert.equal(app.run('R.view'), 'home');
   }
-  assert.match(app.html(), /A teljes játékklub/);
+  assert.doesNotMatch(app.html(), /A teljes játékklub/);
+  assert.match(app.html(), /href="activity18\/"/);
+  assert.match(app.html(), /href="homlok\/"/);
+  assert.match(app.html(), /href="harry-potter\/"/);
+  assert.match(app.html(), /href="atkozott\/"/);
 });
 
 test('shared hub scores reject unknown players and retain valid evening points', () => {

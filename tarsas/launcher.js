@@ -53,9 +53,6 @@
       <span id="launch-code-help" class="launch-code-help" role="status">A kódot a házigazdától kapod meg.</span>
     </div>
   </section><section class="pair-spotlight" aria-labelledby="pair-spotlight-title"><div class="pair-spotlight-copy"><span class="pair-spotlight-label">♥ KÜLÖN KETTŐTÖKNEK</span><h2 id="pair-spotlight-title">Ketten vagytok?<br><em>Induljon a Páros est!</em></h2><p>Kérdések, titkos válaszok és az a bizonyos „ezt még nem is mesélted!” pillanat.</p><a class="pair-spotlight-cta" href="../paros/">Páros est indítása <span aria-hidden="true">↗</span></a></div></section>` + originalHome()
-    .replace(/<section class="portal-hero"[\s\S]*?<\/section>/, '')
-    .replace(/<section class="hub-entry" aria-labelledby="live-quiz-title">[\s\S]*?<\/section>/g, '')
-    .replace(/<div class="portal-bottom">[\s\S]*?(?=<p class="portal-footer-note">)/, '')
     .replace(/(<div class="games">)/, searchMarkup() + '$1'); };
 
   A.launchReset = () => {
