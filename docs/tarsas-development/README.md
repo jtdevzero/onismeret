@@ -92,3 +92,11 @@ Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és 
 - Teszt: hét előírt viewport túlcsordulásvizsgálata, axe setup-ellenőrzés; mindkét játék teljes kétjátékos menete és holtversenye Chromiumban sikeres. Az 5 mp-es játék 10 lejáró köre, Arcade korai rajt, 10 célpont/fő és memóriatimeout ellenőrizve. Portálregresszió, Activity, backend és célzott tesztfájlok sikeresek; build sikeres.
 - Korlát: új játékok menet közben csak memóriában tárolnak; újratöltéskor új bajnokságot kell indítani. Ez nem változtatja vagy törli a régi játékok mentéseit. Fizikai eszközös és képernyőolvasós próba nem történt. A kosárra dobás nem része a jelen három minijátéknak.
 - Állapot: T-031/T-032 implementált és automatizáltan tesztelt, publikálás és éles visszaellenőrzés még következik.
+
+### V63 publikálás visszaellenőrzése
+
+- T-031 és T-032 frontend: **Publikált / Élesben ellenőrzött** az alábbi keretek között. #110 normál squash merge: `850bc2611ac627965323cb18dacae73b4cb9ea27`; Pages deployment `8146625919`, `46274167844` futás sikeres. Nincs admin bypass vagy repóvédelmi beállításváltozás; a teljes repó CI-je a beolvasztáskor még futott.
+- Éles HTML/CSS/cache v63. Katalógus: 20 kártya, mindkét új játék saját útvonallal. 390 px-es Chromium-emulációban: 5 másodperces játék két névvel indul, elfogadott kör +1 pont; Arcade indul, korai rajt 0 pont. A tényleges éles v63 PWA-shellből mindkét játék offline betöltése sikeres; JS-hiba nem jelentkezett.
+- URL-ek: `https://jtdevzero.github.io/onismeret/tarsas/quickfive/` és `https://jtdevzero.github.io/onismeret/tarsas/arcade/`.
+- Helyi QA: 150 portál-böngészős állítás, új játékok teljes kétfős menete és holtversenye, hét viewport, setup-axe, offline betöltés sikeres. A teljes távoli monorepó-CI, fizikai eszközök és teljes WCAG-megfelelés sikerét nem állítjuk.
+- Következő fontos fejlesztés: az új játékok folytatható állapotmentése; több kulturális/humoros feladvány és a helyi kvíz tartalmi bővítése. A korábbi játékok és a helyi Kvízaréna mentései megmaradtak.
