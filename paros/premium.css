@@ -9,3 +9,6 @@ button:disabled{cursor:not-allowed}
 [data-premium-action]{min-height:48px;border-radius:15px;font-weight:800}
 [data-premium-title]{font-weight:900;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Readable return link on both shared themes, including dynamically rendered setup. */
+html[data-theme] a.back{color:var(--club-ink,#30243e)}
