@@ -226,3 +226,33 @@ body{background:radial-gradient(circle at 4% 8%,#164b45 0,transparent 34%),radia
 }
 @media(max-width:350px){.launchpad::before{height:175px;}.launchpad h2{font-size:38px;}.launch-actions{flex-direction:column;}.launch-actions .launch-button{width:100%;}}
 @media(prefers-reduced-motion:reduce){.launch-main:active{transform:none;}.game.cover-card:hover,.game.cover-card:focus-visible{transform:none;}}
+
+/* v52: unsquashed individual game covers and an editorial spotlight for couples. */
+.game.cover-card::before,.game-art{background-image:var(--cover-image);background-size:cover;background-position:center center;background-repeat:no-repeat;}
+.game.cover-card::before{height:178px;}
+.game.cover-card::after{top:119px;height:62px;}
+.game.cover-card .card-category{margin-top:177px;}
+.game.cover-card{min-height:342px;}
+.pair-spotlight{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:330px;padding:clamp(26px,4.4vw,52px);border:1px solid #ffbb9d8c;border-radius:28px;background:#1b3034 url('images/pair-night.webp') 73% 44%/cover no-repeat;box-shadow:0 16px 0 -10px #ca77688c,0 26px 60px #0007;}
+.pair-spotlight::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#192b30f9 0%,#162c2ee8 32%,#1b30336b 60%,#1b303300 100%);z-index:-1;}
+.pair-spotlight-copy{max-width:560px;position:relative;z-index:1;}
+.pair-spotlight-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:850;letter-spacing:.12em;color:#ffe4bb;background:#613d3dcc;border:1px solid #f4ac8d8c;padding:8px 12px;border-radius:999px;}
+.pair-spotlight h2{font:400 clamp(35px,4.25vw,58px)/1.08 Georgia,serif;margin:18px 0 14px;letter-spacing:-.046em;color:#fff9e9;text-wrap:balance;}
+.pair-spotlight h2 em{font-style:italic;color:#ffbc9e;}
+.pair-spotlight p{font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:#fff3e5;max-width:440px;}
+.pair-spotlight-cta{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:54px;padding:14px 22px;margin-top:18px;background:#ffc29c;color:#2c2626;border:1px solid #ffe1ca;border-radius:15px;text-decoration:none;font-size:16px;font-weight:850;box-shadow:0 6px 0 #a65d52;transition:transform .16s;}
+.pair-spotlight-cta:hover{transform:translateY(-2px);}
+.pair-spotlight-cta:focus-visible{outline:3px solid #fff;outline-offset:4px;}
+@media(max-width:800px){.pair-spotlight{background-position:67% center;}}
+@media(max-width:620px){
+  .pair-spotlight{min-height:0;display:block;padding:215px 20px 24px;background:#25343a;border-radius:23px;}
+  .pair-spotlight::before{inset:0 0 auto;height:238px;background:linear-gradient(0deg,#25343a 0%,#25343a00 32%),url('images/pair-night.webp') 70% 48%/cover no-repeat;}
+  .pair-spotlight h2{font-size:clamp(33px,8.2vw,44px);margin:15px 0 10px;}
+  .pair-spotlight p{font-size:15px;}
+  .pair-spotlight-cta{width:100%;min-height:52px;margin-top:15px;}
+  .game.cover-card::before,.game-art{height:166px;}
+  .game.cover-card::after{top:106px;height:63px;}
+  .game.cover-card .card-category{margin-top:167px;}
+  .game.cover-card{min-height:315px;}
+}
+@media(prefers-reduced-motion:reduce){.pair-spotlight-cta{transition:none;}.pair-spotlight-cta:hover{transform:none;}}

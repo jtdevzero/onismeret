@@ -38,6 +38,20 @@ test('A korábbi kvízreklám nem ismétlődik a nyitóképernyőn',()=>{
   assert.doesNotMatch(html,/Kvízreklám/);
   assert.match(html,/Játékklub/);
 });
+test('A Páros est kiemelése a katalógus előtt van, nem ismétlődik a láblécben',()=>{
+  const {context}=launchHarness([], '<div class="portal-bottom">Régi páros blokk</div><p class="portal-footer-note">Lábléc</p><div class="games"></div>');
+  const html=context.V.home();
+  assert.match(html,/pair-spotlight-title/);
+  assert.match(html,/href="\.\.\/paros\/"/);
+  assert.doesNotMatch(html,/Régi páros blokk/);
+  assert.ok(html.indexOf('pair-spotlight')<html.indexOf('games'));
+});
+test('A borítók külön négyzetes képekből jönnek és nem feszített atlaszból',()=>{
+  const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  const code=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
+  assert.match(css,/background-image:var\(--cover-image\);background-size:cover/);
+  assert.match(code,/images\/covers\/cover-/);
+});
 test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabállyal',()=>{
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
   const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
