@@ -112,3 +112,12 @@ Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és 
 - Tesztek: bank validáció/egyediség, régi mentés, jogosulatlan adult-szavazás tiltása, szűrés, helyi pontozás/lejárat/holtverseny. Böngésző: keresés/lapozás, hét viewport, axe, kétjátékos tudáskvíz és szavazás, csak körvégi felfedés, passz, offline folytatás. A teszt közben talált érvénytelen eredmény-HTML javítva.
 - **Korlát:** a bank tartalmi átvétele nem teljes tényellenőrzés. Az ismeretlen nehézség nincs önkényesen besorolva. Az eredeti 5000 soros CSV továbbra sincs meg; az eredeti JS/JSON-adatokból dolgozunk. Az online Worker régi, 100 kérdéses bankja és az online szobák nem lettek átírva; ez a kiadás a helyi játékot és az ellenőrizhető kérdésböngészőt bővíti. Online backend nem lett telepítve.
 - Publikáció: előkészítve, éles ellenőrzés még következik.
+
+### V64 publikálás és tényleges éles próba
+
+- #115 normál squash merge: `eda558769572863c8c3a2d3e418ab9e6b94a3d7c`. Pages deployment `8146832602`; `46275784101` build/deploy sikeres. Admin bypass vagy repóvédelmi változtatás nem történt; a teljes monorepó-CI a beolvasztáskor még futott.
+- **BANK-01–05: Publikált / Élesben ellenőrzött** a dokumentált keretek között. Éles HTML és cache v64, az adatmodul ténylegesen 5000 rekord. A böngésző 4186 tudáskérdést, külön 18+ megerősítéssel 814 szavazókártyát mutat.
+- Éles 390 px-es Chromium-próba: „Poker Face” keresés találatot ad; opt-in nélkül nincs szavazókártya; opt-in után 814 találat; Filmek / közepes szűréssel helyi játék indul, helyes válasz +100 pont, reload megőrzi. A tényleges éles v64 PWA-shellből offline kérdésböngészés sikeres. JavaScript-hiba nem jelentkezett.
+- Áttekinthető bank: `https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/kerdesek.html`; játék: `https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/helyi.html`.
+- Ez a tényleges éles funkcionális ellenőrzés nem teljes tényellenőrzés, fizikai mobilteszt vagy az online 5000 kérdéses szobák igazolása. Az online Worker és annak bankja változatlan.
+- Utóellenőrzés: a `46275784302` „Társasest QA és éles ellenőrzés” futás `verify` és `live-check` jobja egyaránt sikeres. A célzott távoli kiadási QA tehát sikeres; a teljes repó-CI ettől külön státusz.
