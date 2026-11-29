@@ -1,9 +1,9 @@
 /* Verziózott, teljes offline csomag. Az új változat megvárja a régi játéklapok bezárását. */
-const CACHE = 'tarsas-v52';
+const CACHE = 'tarsas-v53';
 const HP = ['index.html', 'app.js', 'style.css', 'questions.js', 'images/castle-night-photo.webp', ...['owl', 'diary', 'map', 'goblet', 'quill', 'potion', 'locket', 'hallows'].map(name => 'images/' + name + '.webp')].map(file => 'harry-potter/' + file);
-const SHELL = [...HP, './', 'index.html', 'style.css?v=52', 'data.js?v=52', 'app.js?v=52',
-  'games-party.js?v=52', 'games-social.js?v=52', 'games-bluff.js?v=52', 'games-quiz.js?v=52', 'enhancements.js?v=52', 'games-dreams.js?v=52', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/friends-night-hero.webp', 'images/pair-night.webp', ...Array.from({length:16},(_,i)=>'images/covers/cover-'+String(i).padStart(2,'0')+'.webp'), 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
-  'atkozott/', 'atkozott/index.html', 'premium.css?v=52', 'nightfall.css?v=52', 'launcher.css?v=52', 'launcher.js?v=52', 'profiles.css?v=52', 'profiles.js?v=52', 'studio.css?v=52', 'gameplay.css?v=52', 'updates.js?v=52', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const SHELL = [...HP, './', 'index.html', 'style.css?v=53', 'data.js?v=53', 'app.js?v=53',
+  'games-party.js?v=53', 'games-social.js?v=53', 'games-bluff.js?v=53', 'games-quiz.js?v=53', 'enhancements.js?v=53', 'games-dreams.js?v=53', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/friends-night-hero.webp', 'images/pair-night.webp', ...Array.from({length:16},(_,i)=>'images/covers/cover-'+String(i).padStart(2,'0')+'.webp'), 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
+  'atkozott/', 'atkozott/index.html', 'premium.css?v=53', 'nightfall.css?v=53', 'launcher.css?v=53', 'launcher.js?v=53', 'profiles.css?v=53', 'profiles.js?v=53', 'studio.css?v=53', 'gameplay.css?v=53', 'updates.js?v=53', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'homlok/', 'homlok/index.html', 'homlok/styles.css?v=7', 'homlok/app.js?v=4', 'homlok/data.js?v=4',
   'homlok/party-history.js?v=4', 'homlok/round-recorder.js?v=4', 'homlok/game-core.js', 'homlok/favicon.svg',
   'homlok/manifest.webmanifest?v=4', 'homlok/service-worker.js',
