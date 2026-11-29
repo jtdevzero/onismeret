@@ -156,6 +156,18 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.evaluate(()=>{A.clear();start('scene',true,1);A.openLimits();A.limitsDone();A.openLimits();A.limitsDone();render();});
  ok(await page.locator('.scene-detail li').count()===4&&(await page.locator('.scene-detail').innerText()).includes('Kezdőmondat'),'a roleplay scene shows roles, place, opener and twist');
  ok(await page.evaluate(()=>{A.clear();start('scene',true,1);A.openLimits();A.limit('szerep');A.limitsDone();A.openLimits();A.limitsDone();return run.phase==='empty';}),'excluding roleplay leaves no scene to play');
+ ok(await page.evaluate(()=>{
+   for(const key of ['closer','honest','memories','future','spin','dice','scene']){
+     A.clear();start(key,GAMES[key].adult,lengths(key)[0]);
+     if(!run)return false;
+     while(run.phase==='limits-cover'){A.openLimits();A.limitsDone();}
+     if(run.phase!=='talk')return false;
+     const total=run.deck.length;
+     for(let i=0;i<total;i++)A.next();
+     if(run.phase!=='result')return false;
+   }
+   return true;
+ }),'all seven direct conversation, spinner, dice and scene modes reach a completed result');
  await page.evaluate(()=>{A.clear();});
  ok(await page.evaluate(()=>{A.clear();start('closer',false,6);render();A.follow();render();const f=run.follow;return typeof f==='string'&&FOLLOW[run.deck[0].lvl].includes(f)&&!!document.querySelector('.follow');}),'a follow-up question can be asked on a conversation card');
  ok(await page.evaluate(()=>{A.follow();const a=run.follow;A.next();return a&&run.follow===null;}),'follow-ups reset on the next card');
