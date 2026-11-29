@@ -1,9 +1,9 @@
 /* Verziózott, teljes offline csomag. Az új változat megvárja a régi játéklapok bezárását. */
-const CACHE = 'tarsas-v48';
+const CACHE = 'tarsas-v49';
 const HP = ['index.html', 'app.js', 'style.css', 'questions.js', 'images/castle-night-photo.webp', ...['owl', 'diary', 'map', 'goblet', 'quill', 'potion', 'locket', 'hallows'].map(name => 'images/' + name + '.webp')].map(file => 'harry-potter/' + file);
-const SHELL = [...HP, './', 'index.html', 'style.css?v=48', 'data.js?v=48', 'app.js?v=48',
-  'games-party.js?v=48', 'games-social.js?v=48', 'games-bluff.js?v=48', 'games-quiz.js?v=48', 'enhancements.js?v=48', 'games-dreams.js?v=48', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
-  'atkozott/', 'atkozott/index.html', 'premium.css?v=48', 'nightfall.css?v=48', 'launcher.css?v=48', 'launcher.js?v=48', 'profiles.css?v=48', 'profiles.js?v=48', 'studio.css?v=48', 'updates.js?v=48', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const SHELL = [...HP, './', 'index.html', 'style.css?v=49', 'data.js?v=49', 'app.js?v=49',
+  'games-party.js?v=49', 'games-social.js?v=49', 'games-bluff.js?v=49', 'games-quiz.js?v=49', 'enhancements.js?v=49', 'games-dreams.js?v=49', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
+  'atkozott/', 'atkozott/index.html', 'premium.css?v=49', 'nightfall.css?v=49', 'launcher.css?v=49', 'launcher.js?v=49', 'profiles.css?v=49', 'profiles.js?v=49', 'studio.css?v=49', 'gameplay.css?v=49', 'updates.js?v=49', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'homlok/', 'homlok/index.html', 'homlok/styles.css?v=7', 'homlok/app.js?v=4', 'homlok/data.js?v=4',
   'homlok/party-history.js?v=4', 'homlok/round-recorder.js?v=4', 'homlok/game-core.js', 'homlok/favicon.svg',
   'homlok/manifest.webmanifest?v=4', 'homlok/service-worker.js',
