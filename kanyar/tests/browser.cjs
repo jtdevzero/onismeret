@@ -486,6 +486,27 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     }
   });
 
+  await step('célok és jelvények: a hibátlan kvíz és a napló jelvényt ad, a heti cél állítható', async () => {
+    await go(page, '#/safety');
+    const answers = ['Neked, mert hátulról érkezel', 'A lehető leghamarabb a pálya szélére húzódom', 'Felnézni a pályán, hogy jön-e valaki',
+      'Bármelyik oldalról, de bőséges távolsággal', 'Lassabban csúszom, hogy mindig meg tudjak állni', 'Segítek, biztosítom a helyet, segítséget hívok, és megadom az adataim'];
+    for (const a of answers) await page.getByText(a, { exact: true }).click();
+    await page.getByText(/6 \/ 6 jó válasz/).waitFor();
+    await go(page, '#/log');
+    await page.getByRole('link', { name: 'Célok és jelvények' }).click();
+    await shown(page, '#/badges');
+    let t = await text();
+    assert.match(t, /Szabálytudó[\s\S]*Új![\s\S]*Megszerezve|Szabálytudó\s*Új!/);
+    assert.match(t, /Elindultál/);
+    assert.ok(await page.locator('.bdg.on').count() >= 4, 'több jelvény is megvan');
+    await page.getByText('2 edzés', { exact: true }).click();
+    await page.getByText(/\d+ \/ 2 edzés/).waitFor();
+    await shot('badges');
+    await go(page, '#/badges');
+    assert.doesNotMatch(await text(), /Új!/, 'a második látogatáskor már nem új');
+    assert.match(await text(), /\d+ \/ 2 edzés/, 'a heti cél megmarad');
+  });
+
   await step('mentés fájlba: a belépőkód nem kerül bele', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);
@@ -499,7 +520,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const snowId = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).find(i => i.kind === 'snow').id; });
     const found = [];
-    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/settings', '#/start']) {
+    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/badges', '#/settings', '#/start']) {
       await go(page, hash);
       await page.evaluate(src => { if (!window.axe) (0, eval)(src); }, axe).catch(() => {});
       if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe }).catch(() => {});

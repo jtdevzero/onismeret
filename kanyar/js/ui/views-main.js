@@ -188,7 +188,7 @@ export async function logView() {
     }));
   };
   draw(items);
-  return page('Napló', progressCard(items), h('div', { class: 'row' }, link('#/report', 'Összefoglaló az oktatónak', 'btn')), rows);
+  return page('Napló', progressCard(items), h('div', { class: 'row' }, link('#/badges', 'Célok és jelvények', 'btn'), link('#/report', 'Összefoglaló az oktatónak', 'btn')), rows);
 }
 
 export async function settingsView() {

@@ -7,6 +7,10 @@ Telefonra telepíthető webapp két részből:
 - **Pályanap:** vezetett, hangos bemelegítés sícipőben (sízőknek és snowboardosoknak külön), napi napló (hó, látás, fáradtság, lesiklások, jegyzet), és az aznapi elemzések egy helyen. Nagy fáradtságnál figyelmeztet.
 - **Biztonság:** a pálya tíz magatartási szabálya (a FIS szabályainak saját szavas összefoglalása), kvíz azonnali visszajelzéssel, felszerelés, és figyelmeztetés a pályán kívüli csúszásról.
 - **Snowboard beállítás-segéd:** kiinduló állásszélesség és kötésszög a testmagasság és a stílus alapján, nagy cipőméretnél figyelmeztetéssel (ökölszabály, nem mérés).
+- **Előtte–utána:** tesztenként az első és a legutóbbi mérés összevetése (mi javult, mi romlott) a Felkészülés oldalon.
+- **Két lesiklás egymás mellett:** közös óra, lassítás (0,5× és 0,25×), képkockánkénti léptetés, igazítás az első kanyar kezdetére, és vonal rajzolása a dőlésszöggel. Videó nélkül a tárolt testpontokból rajzolt csontváz fut.
+- **Összefoglaló az oktatónak:** nyomtatható (PDF-be menthető) lap és szöveges megosztás a felmérésről, a fejlődésről és a legutóbbi elemzésekről; a telefonon készül, videó és kép nélkül.
+- **Célok és jelvények:** heti edzéscél és 13 jelvény a naplóból számolva.
 - **Havas elemzés:** a csúszásról készült 10–30 másodperces videóból testtartás-mérés, kanyarfelismerés, mutatók, és visszajelzés: mi megy jól, mi a fő hiba, melyik gyakorlat javítja.
 
 A videó a készüléken marad. A pózbecslés (MediaPipe Pose Landmarker) a böngészőben fut, a `vendor/` mappából.

@@ -399,3 +399,25 @@ test('összefoglaló az oktatónak: adatlap és sima szöveg, visszatérő hiba'
   const none = reportData({});
   assert.equal(none.runs.length, 0); assert.equal(none.program, null);
 });
+
+test('jelvények és heti cél: a naplóból számolva, határon belül', async () => {
+  const { badges, weeklyGoal, newlyEarned } = await import('../js/core/badges.js');
+  const none = badges({ tests: ['a', 'b'] });
+  assert.ok(none.length >= 10 && none.every(b => !b.earned && b.have === 0 && b.need >= 1));
+  const now = new Date(2026, 11, 3, 12).getTime(), day = 24 * 3600e3;
+  const items = [
+    ...[0, 7, 14].map(k => ({ kind: 'workout', date: now - k * day })),
+    { kind: 'snow', date: now }, { kind: 'day', date: now },
+  ];
+  const profile = { weak: [], asym: [], scores: { drop_landing: 'ok' }, done: 8, total: 8 };
+  const program = { done: Object.fromEntries([...Array(9)].map((_, i) => ['k' + i, 1])), program: { weeks: [1, 2, 3, 4, 5, 6] } };
+  const b = Object.fromEntries(badges({ items, profile, program, tests: [], quizPerfect: true, now }).map(x => [x.id, x]));
+  for (const id of ['first_test', 'assessment', 'knee_ok', 'first_workout', 'program_half', 'streak_3', 'first_run', 'slope_day', 'safety']) assert.ok(b[id].earned, id);
+  for (const id of ['program_done', 'streak_6', 'runs_5', 'improved']) assert.ok(!b[id].earned, id);
+  assert.deepEqual([b.program_done.have, b.program_done.need], [9, 18]);
+  const weak = badges({ items, profile: { ...profile, weak: ['knee_control'] }, now });
+  assert.ok(!weak.find(x => x.id === 'knee_ok').earned, 'gyenge térdkontrollnál nincs jelvény');
+  assert.deepEqual(weeklyGoal(items, 2, now), { goal: 2, have: 1, met: false });
+  assert.equal(weeklyGoal(items, 99, now).goal, 3, 'érvénytelen cél helyett 3');
+  assert.deepEqual(newlyEarned([{ id: 'a', earned: true }, { id: 'b', earned: true }, { id: 'c', earned: false }], ['a']), ['b']);
+});

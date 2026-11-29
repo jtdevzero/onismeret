@@ -62,6 +62,7 @@ p { margin: 0 0 10px; }
 .ic-gear { --i: url(icons/ui-gear.svg); }
 .ic-mountain { --i: url(icons/ui-mountain.svg); }
 .ic-shield { --i: url(icons/ui-shield.svg); }
+.ic-check { --i: url(icons/ui-check.svg); }
 
 /* ---- nyitó sáv a kezdőlapon ---- */
 .hero {
@@ -290,6 +291,14 @@ ul.rows.plan > li { align-items: center; }
 
 @media (min-width: 560px) { .hero { padding: 30px 28px 26px; } .hero h1 { font-size: 2.8rem; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* ---- jelvények ---- */
+.badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bdg { display: flex; flex-direction: column; gap: 3px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface); border-style: dashed; }
+.bdg.on { background: var(--accent-soft); border-color: var(--accent); border-style: solid; }
+.bdg strong { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.bdg-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--muted); }
+.bdg.on .bdg-ic { background: var(--accent); color: var(--accent-text); }
 
 /* ---- összefoglaló és nyomtatás ---- */
 .report-run { padding: 8px 0; border-top: 1px solid var(--line); }
