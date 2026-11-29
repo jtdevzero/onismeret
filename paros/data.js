@@ -14,7 +14,7 @@ Mikor érezted legutóbb, hogy igazán figyelnek rád? !3
 Milyen lenne számodra egy tökéletes közös vasárnap?
 Melyik történetedet mesélnéd el, hogy jobban megismerjelek? !2
 Milyen bók maradt meg benned sokáig?
-Milyen helyzetben érzed leginkább önmagadnak magad? !3
+Mikor érzed leginkább, hogy önmagad lehetsz? !3
 Mivel lehet téged megnyugtatni egy nehéz nap után? !2
 Milyen közös emléket szeretnél egy év múlva felidézni?
 Milyen apró gesztusból érzed, hogy fontos vagy? !2
@@ -184,7 +184,7 @@ Mitől érzed különlegesnek az együtt töltött időnket?
 Milyen meglepetésprogramhoz adnál szívesen ötleteket?`));
  dare.push(...lines(`Találjatok ki egy képzeletbeli közös kávézót és adjatok neki nevet.
 Mondj egy bókot úgy, mintha egy régi rádióműsorban lennél.
-Írj két soros, kedves verset egy hétköznapi tárgyról, ami a másikra emlékeztet.
+Írj kétsoros, kedves verset egy hétköznapi tárgyról, ami a másikra emlékeztet.
 Válasszatok egy közös színt a mai estének, és mondjátok el, miért.
 Mutass be egy lassított, képzeletbeli vörös szőnyeges bevonulást.
 Találj ki egy új ünnepet, amelyet ketten tarthatnátok meg.
@@ -199,7 +199,7 @@ Köszönj meg a másiknak valamit, amit eddig természetesnek vettél.`));
  ['Melyik helyzetben kapcsolódsz könnyebben?','Séta közben','Egymással szemben ülve'],
  ['Egy szabad hétvégére…','Egy nagy program','Sok apró élmény'],
  ['Melyik gesztus érint meg jobban?','Egy személyes üzenet','Egy váratlan figyelmesség'],
- ['Egy randin inkább…','Felfedeznék egy új helyet','Újranéznék egy kedvenc helyet'],
+ ['Egy randin inkább…','Felfedeznék egy új helyet','Újra felkeresnék egy kedvenc helyet'],
  ['Egy közös játéknál…','Összedolgoznék','Barátságosan versenyeznék'],
  ['Milyen zene illene az estéhez?','Nyugodt dallamok','Vidám ritmusok'],
  ['Egy beszélgetésben inkább…','Kérdezek','Történetet mesélek']
@@ -302,7 +302,7 @@ window.PAIR_PACKS = (() => {
  const L=window.PAIR_LINES;
  return {
  radar:[{id:'chemistry',name:'Kémia · 18+',adult:true,items:[
- ['Mitől érzed jobban a köztetek lévő kémiát?','Egy hosszú beszélgetéstől','Apró, figyelmes gesztusoktól'],
+ ['Mitől érzed jobban a kettőnk közti kémiát?','Egy hosszú beszélgetéstől','Apró, figyelmes gesztusoktól'],
  ['A flört nálad inkább…','Játékos humor','Őszinte bókok'],
  ['Milyen kezdeményezés esik jobban?','Egy egyenes kérdés','Egy finom célzás, amit megbeszélünk'],
  ['Mikor oldódsz könnyebben?','Egy nyugodt estén','Egy közös kaland után'],
@@ -350,7 +350,7 @@ Mit szeretnél megtudni arról, hogyan látlak téged?
 Milyen közös hangulatot idéz számodra a nevem?
 Mitől különleges számodra egy egymásnak írt üzenet?
 Mikor szeretsz inkább egyenesen kérdezni a finom célzások helyett?
-Milyen romantikus szokást próbálnál ki velünk?`),dare:L(`Mondj egy bókot, amely egy közös emlékünkhöz kapcsolódik.
+Milyen romantikus szokást próbálnál ki velem?`),dare:L(`Mondj egy bókot, amely egy közös emlékünkhöz kapcsolódik.
 Találj ki egy szellemes, kedves megszólítást kettőnk következő randijára.
 Hívd el a másikat egy képzeletbeli első randira három mondatban.
 Válassz egy dalt, és mondd el, miért jut róla eszedbe a másik.
@@ -448,7 +448,7 @@ Mit szeretnél megköszönni abból, ahogyan a másik meghallgatott?`)}]
  ['Az elélvezés megtagadása…','Kínozz vele, könyörögni akarok','Ne tarts vissza',{tags:['kotozes']}],
  ['A ruhám…','Tépd le','Hagyd rajtam, csak told félre',{tags:['meztelen']}],
  ['A tükör előtt…','Nézni akarom, ahogy dugunk','Csukott szemmel jobb',{tags:['pozicio']}],
- ['Reggel…','Ébressz nyalással','Ébressz egy gyors dugással',{tags:['oral']}],
+ ['Ébredés után…','Nyald a testem','Jöhet egy gyors dugás',{tags:['oral']}],
  ['A fenekem…','Csak paskold','Játssz is vele',{tags:['anal','fajdalom']}],
  ['Utána…','Még egy menet','Hulla vagyok'],
  ['Napközben…','Küldj meztelen képet','Írd meg, mit csinálsz velem este',{tags:['foto','meztelen']}],
@@ -489,7 +489,7 @@ Mondd el szó szerint, hogyan nyalnád ki vagy szopnád le. #oral
 Markold meg a másik seggét, és paskold meg háromszor. #fajdalom
 Harapj bele a másik fenekébe. #fajdalom
 Küldj a másiknak egy meztelen képet magadról, és nézze meg most rögtön. #foto #meztelen
-A másik egy percig bárhol megérinthet, ahol akar, ruha nélkül. #erintes #meztelen ~60
+A másik egy percig ruha nélkül érinthet meg az előre megbeszélt helyeken. #erintes #meztelen ~60
 Kösd be a másik szemét, és két percig csak a nyelved érhet hozzá. #kotozes #oral ~120
 Helyezkedj el abban a pózban, amiben a legszívesebben dugnál most. #pozicio
 Vetkőztessétek le egymást teljesen egy perc alatt. #meztelen ~60
@@ -522,7 +522,7 @@ Popsidugó egész este, aztán anális játék #anal #jatekszer
 Dugás a tükör előtt, végig nézve magunkat #pozicio
 Elélvezni csak engedéllyel, könyörgésig húzva #kotozes
 Fenekelés kézzel vagy lapáttal #fajdalom
-Ébresztés úgy, hogy már nyalnak #oral
+Ébredés utáni nyalás, ha mindketten akarjuk #oral
 Kézbilincs és szemkötő egyszerre #kotozes
 Szerepcsere strap-onnal #anal #jatekszer #szerep`)});
  P.honest.push({id:'frank',name:'Szex, kertelés nélkül · 18+',adult:true,items:L(`Mit csinálok rosszul, amikor a számmal kényeztetlek? Mondd meg őszintén. #oral
@@ -578,7 +578,7 @@ Mi az a határ, amit akkor sem akarsz átlépni, ha nagyon be vagy indulva?`)});
  ['Előjáték helyett…','Falhoz nyomva','Ágyra dobva',{tags:['pozicio']}],
  ['Mocskos beszéd közben…','Mondd el, mit csinálsz velem','Mondasd ki velem, mit akarok'],
  ['A szex hangja…','Csattanások','Nyögések'],
- ['Ha két óránk lenne…','Egy órás előjáték','Két óra dugás']
+ ['Ha két óránk lenne…','Egyórás előjáték','Két óra dugás']
  );
  const naughty=pack('truth','naughty');
  naughty.truth.push(...L(`Mi a legdurvább, amit valaha kipróbáltál az ágyban, és megcsinálnád velem is? #fajdalom #mult
@@ -619,7 +619,7 @@ Tedd a másik kezét oda, ahol most a legjobban vágysz rá. #erintes
 Ülj a másik arcára fél percig, ha ő is akarja. #oral ~30
 Szívd a másik mellbimbóját fél percig. #oral ~30
 Dörzsöld magad egy percig a másik combjához, mint aki nem bír magával. #erintes ~60
-Adj a másiknak három parancsot, amit a következő percben teljesítenie kell. #kotozes
+Adj a másiknak három parancsot, amit szívesen teljesít a következő percben. #kotozes
 Kösd be a másik szemét, és érintsd meg valamivel, amit ki kell találnia. #kotozes
 Húzz végig egy jégkockát a másik testén. #fajdalom
 Fektesd hasra a másikat, és csókold végig a gerincét a fenekéig. #erintes
@@ -733,7 +733,7 @@ Mi az, amit még sosem mondtál ki arról, mit jelentek neked?
 Melyik randinkra emlékszel a legszívesebben?
 Mitől érzed magad igazán szeretve egy átlagos kedden?
 Milyen szerelmes levelet írnál nekem egy mondatban?
-Mi az a pillanat, amikor a legközelebb éreztél magadhoz?
+Mikor érezted, hogy a legközelebb állok hozzád?
 Milyen közös hagyományt kezdenénk el minden Valentin-napon?
 Mit kívánnál kettőnknek a következő Valentin-napig?`)},
  {id:'evfordulo',name:'Évforduló',adult:false,items:L(`Mire vagy a legbüszkébb kettőnkben?
@@ -864,9 +864,9 @@ Melyik hangomtól indulsz be a legjobban?
 Melyik pózban néznél a legszívesebben a szemembe? #pozicio
 Mit akarsz, hogy holnap egész nap rád gondolva csináljak?
 Milyen játékszert vennél nekem titokban? #jatekszer
-Mi a legperverzebb gondolatod rólam, amit ma este volt?
+Mi a legperverzebb gondolatod rólam, ami ma este eszedbe jutott?
 Mennyire izgatna, ha egy egész estére kikötnélek? #kotozes
-Mit szeretnél, hogy a fülembe súgj, mielőtt elélvezek? #testnedv
+Mit súgnál a fülembe, mielőtt elélvezek? #testnedv
 Mit csinálnál, ha most azonnal a szádba vehetnél? #oral
 Melyik testrészemet paskolnád a legszívesebben? #fajdalom
 Milyen szót mondjak, amitől azonnal elveszted a fejed?
@@ -899,9 +899,9 @@ Csókold végig a másik gerincét, és harapj a fenekébe. #fajdalom #erintes
 A másik egy szót mondhat, és azt kell csinálnod vele egy percig. ~60 #kotozes
 Dörzsöld a másik mellbimbóját két ujjal fél percig. ~30 #erintes
 Nyald le a másik ujjairól, amit a másik választ. #oral
-Feküdj hanyatt, és hagyd, hogy a másik bármit csináljon veled egy percig. ~60 #kotozes
+Feküdj hanyatt: a másik egy percig azt teheti veled, amiben előre megegyeztetek. ~60 #kotozes
 Kényeztesd a másikat a nyelveddel ott, ahol ő mutatja, egy percig. ~60 #oral
-Súgd el, mi lesz a büntetése, ha passzol. #kotozes
+Súgd el, milyen játékos jutalmat kérnél tőle, ha neki is van hozzá kedve. #kotozes
 Kérd meg a másikat, hogy fenekeljen meg, és köszönd meg minden csapását. #fajdalom #kotozes`));
  pack('match','wishlist').items.push(...L(`Egy este alsónemű nélkül, csak ketten otthon #meztelen
 Ujjazás, amíg könyörgök #erintes
@@ -936,7 +936,7 @@ Melyik szexuális emléked hoz még mindig zavarba? #mult
 Milyen szavakkal kérnéd, hogy durvább legyek? #fajdalom
 Mennyire izgat, ha engedelmeskednem kell neked? #kotozes
 Milyen gyakran szeretnél kezdeményezni, és mi tart vissza?
-Mit szeretnél, ha szex közben többet beszélnék?
+Miről szeretnéd, hogy többet beszéljek szex közben?
 Mit gondolsz a szexről menstruáció alatt?
 Melyik napszakban vagy a legjobban beindulva, és miért?
 Mennyire érdekel, hogy felvegyük magunkat? Mit néznél vissza? #foto
@@ -1170,7 +1170,7 @@ Pizsamás filmmaraton
  D.memories.push(...L(`Melyik közös utazásunkon nevettünk a legtöbbet?
 Mi volt az első ajándék, amit tőlem kaptál?
 Melyik ünnepünk maradt meg a legszebben?
-Mikor éreztem úgy, hogy igazán számíthatok rád?
+Mikor érezted úgy, hogy igazán számíthatsz rám?
 Melyik közös kalandunk ment teljesen félre, mégis jó volt?
 Milyen időjárás jut eszedbe az első randinkról?
 Melyik közös reggelünkre emlékszel szívesen?
@@ -1211,7 +1211,7 @@ Mit tanulnánk meg, hogy könnyebb legyen a hétköznap?
 Hogyan néz ki egy tökéletes közös nyugdíjas napunk?
 Milyen helyet szeretnél újra meglátogatni velem?
 Milyen közös vállalkozást indítanánk szívesen?
-Hogyan fogjuk tudni, hogy jól vagyunk egy év múlva?
+Miből vesszük majd észre egy év múlva, hogy jól vagyunk együtt?
 Milyen bátor döntést hoznánk meg együtt?
 Melyik közös álmunkat kezdenénk el kicsiben már most?
 Mire szánnánk több időt, ha kevesebbet dolgoznánk?`));
@@ -1227,7 +1227,7 @@ Termálfürdő egy hideg napon
 Kemping sátorral
 Hőlégballonos repülés
 Egy éjszaka egy faházban
-Fazekas-workshop
+Fazekasfoglalkozás
 Tánciskola egy estére
 Bortúra egy borvidéken
 Kalandpark
@@ -1253,8 +1253,8 @@ Strandröplabda`));
  ['Egy illatban inkább…','Friss','Fűszeres'],
  ['A legszexibb rajtam inkább…','A mosolyom','A hangom'],
  ['Csábításnál inkább…','Szóbeli játék','Érintések'],
- ['A következő randinkat inkább…','Te tervezel','Én tervezek'],
- ['Egy meglepetés csókra…','Imádom','Előbb szólj'],
+ ['A következő randinkat inkább…','Te tervezed','Én tervezem'],
+ ['Egy váratlan csók…','Imádom','Előbb szólj'],
  ['Egy közös fürdésre…','Igen, gyertyával','Inkább később'],
  ['Ha távol vagyunk, inkább…','Hosszú hívás','Gyors flört'],
  ['A vonzalom jele nálad inkább…','Pirulás','Bátorság'],
@@ -1272,7 +1272,7 @@ Milyen ruhám vonz a legjobban?
 Mi volt a legszexibb dolog, amit valaha mondtam?
 Mikor gondoltál rám pajzánul napközben?
 Milyen randin csábítanál el a legszívesebben?
-Hol csókolnálak meg most a legszívesebben?
+Hol csókolnál meg most a legszívesebben?
 Mi az a mozdulatom, amitől beindulsz?
 Milyen illatomat szereted a legjobban?
 Mikor voltál a legféltékenyebb rám?
@@ -1307,7 +1307,7 @@ Harapj gyengéden az alsó ajkába.
 Simogasd a hátát a pólója alatt egy percig. ~60
 Mondd el három szóban, mit csinálnál vele ma éjjel.
 Fújj lágyan a nyakára.
-Ölelj át hátulról, és maradj így fél percig. ~30
+Öleld át a másikat hátulról, és maradj így fél percig. ~30
 Csókold meg a homlokát, az orrát és a száját.
 Táncolj neki fél percig csábítóan. ~30
 Kérdezd meg, hol szeretné, hogy megérintsd, és tedd meg.
@@ -1475,7 +1475,7 @@ Meztelen házimunka, amíg a másik nézi #meztelen
 Gyertyaviasz a hátamra, alacsony olvadáspontú masszázsgyertyával #fajdalom
 Egy este, amikor csak te élvezhetsz el
 Egy este, amikor csak én parancsolok #kotozes
-Nyalás, amíg már könyörgök, hogy hagyd abba #oral
+Nyalás, amíg jólesik; ha kérem, rögtön megállunk #oral
 Tusfürdős, csúszós kényeztetés az egész testen #erintes
 Dugás az ablaknál, behúzott függöny mögött #pozicio
 Karmolás a hátamon, ahogy jólesik #fajdalom

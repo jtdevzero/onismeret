@@ -24,7 +24,7 @@ const FACTS = [
   ['Állatvilág','Melyik állat él elsősorban a vízben?','Polip','Sün','Róka','Teve'],
   ['Világjáró','Melyik városban található az Eiffel-torony?','Párizs','Berlin','Bécs','London'],
   ['Világjáró','Melyik ország fővárosa Berlin?','Németország','Ausztria','Olaszország','Svédország'],
-  ['Világjáró','Melyik kontinensen található Egyiptom?','Afrika','Ázsia','Európa','Amerika'],
+  ['Világjáró','Melyik kontinensen fekszik Egyiptom területének nagyobb része?','Afrika','Ázsia','Európa','Amerika'],
   ['Világjáró','Melyik folyó folyik át Budapesten?','Duna','Tisza','Rába','Dráva'],
   ['Világjáró','Melyik országban van a Fuji-hegy?','Japán','Kína','India','Dél-Korea'],
   ['Világjáró','Melyik óceán van Európa és Amerika között?','Atlanti-óceán','Indiai-óceán','Csendes-óceán','Jeges-tenger'],

@@ -1,6 +1,15 @@
 // Csak kifejezetten felismert magyar kérdésszerkezeteket ellenőriz; nincs eval vagy találgatás.
+const WEEK=['hétfő','kedd','szerda','csütörtök','péntek','szombat','vasárnap'];
 export function arithmeticAnswer(text) {
+ const day=text.match(/^Ha ma (hétfő|kedd|szerda|csütörtök|péntek|szombat|vasárnap) van, milyen nap lesz (\d+) nap múlva\?$/);
+ if(day)return (WEEK.indexOf(day[1])+Number(day[2]))%7;
+ const clock=text.match(/ (\d{2}):(\d{2})-kor kezdődik, és (\d+) percig tart\. Hány órakor ér véget\?$/);
+ if(clock)return (Number(clock[1])*60+Number(clock[2])+Number(clock[3]))%1440;
  const rules=[
+  [/^Egy harang (\d+) ütést ad, az ütések között (\d+) másodperccel\. Mennyi idő telik el az első és utolsó ütés között\?$/,(n,gap)=>(n-1)*gap],
+  [/^Melyik szám következik, ha mindig ugyanannyit adunk hozzá\? (\d+), (\d+), (\d+), (\d+), \.\.\.$/,(a,b,c,d)=>d+(b-a)],
+  [/^Számsor: (\d+), (\d+), (\d+), (\d+), \.\.\. Mi következik, ha mindig ugyanazzal a számmal szorzunk\?$/,(a,b,c,d)=>d*b/a],
+  [/^Egy számsor mindig eggyel nagyobbat ugrik: (\d+), (\d+), (\d+), (\d+)\. Mi a következő\?$/,(a,b,c,d)=>d+(d-c)+1],
   [/^Mennyi az első (\d+) pozitív egész szám összege\?$/,n=>n*(n+1)/2],
   [/^Egy (\d+) Ft-os termék (\d+)%-?os? kedvezménnyel kapható\. Hány forintot spórolsz\?$/, (p,r)=>p*r/100],
   [/^Egy (\d+) Ft-os termék (\d+)% kedvezménnyel kapható\. Hány forintot spórolsz\?$/, (p,r)=>p*r/100],
@@ -20,4 +29,10 @@ export function arithmeticAnswer(text) {
  ];
  for(const [re,fn] of rules){const m=text.match(re);if(m)return fn(...m.slice(1).map(Number));}
  return null;
+}
+
+export function numericOption(text) {
+ if(WEEK.includes(text.toLocaleLowerCase('hu')))return WEEK.indexOf(text.toLocaleLowerCase('hu'));
+ const clock=text.match(/^(\d{2}):(\d{2})$/);
+ return clock?Number(clock[1])*60+Number(clock[2]):Number(text.replace(',','.'));
 }

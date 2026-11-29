@@ -1,0 +1,324 @@
+[
+  {
+    "file": "tarsas/app.js",
+    "before": "Egy valaki nem tudja a titkos szót. Ki az?",
+    "after": "Valaki nem tudja a titkos szót. Ki lehet az?",
+    "priority": "P2",
+    "reason": "A tényleges működést leíró, természetesebb szöveg; eseménykezelő változtatása nélkül."
+  },
+  {
+    "file": "tarsas/app.js",
+    "before": "Mesélő app titkos szerepekkel, Maffia témában is.",
+    "after": "A telefon mesél, ti titkos szerepeket kaptok. Maffiaként is játszható.",
+    "priority": "P2",
+    "reason": "A tényleges működést leíró, természetesebb szöveg; eseménykezelő változtatása nélkül."
+  },
+  {
+    "file": "tarsas/app.js",
+    "before": "Akire a legtöbben mutattak, az kapja a címet. A végén kiderül, ki a társaság bajnoka.",
+    "after": "Akire a legtöbben mutattak, az kapja a címet. Ha megadtátok a neveket, jelöljétek ki a nyertest a telefonon; a címeket az Eredményeknél látjátok.",
+    "priority": "P0",
+    "reason": "A tényleges működést leíró, természetesebb szöveg; eseménykezelő változtatása nélkül."
+  },
+  {
+    "file": "tarsas/app.js",
+    "before": "A legkevesebb robbanás nyer. Az estpontozáshoz a robbanások negatívját mentjük.",
+    "after": "A legkevesebb robbanás nyer. Az este összesítésében minden robbanás 1 pont levonást jelent.",
+    "priority": "P2",
+    "reason": "A tényleges működést leíró, természetesebb szöveg; eseménykezelő változtatása nélkül."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Milyen helyzetben érzed leginkább önmagadnak magad?",
+    "after": "Mikor érzed leginkább, hogy önmagad lehetsz?",
+    "priority": "P2",
+    "reason": "Természetesebb magyar szóhasználat, helyesírás vagy a két játékos nézőpontjának helyreállítása; a kártya jelölői változatlanok."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Írj két soros, kedves verset",
+    "after": "Írj kétsoros, kedves verset",
+    "priority": "P2",
+    "reason": "Természetesebb magyar szóhasználat, helyesírás vagy a két játékos nézőpontjának helyreállítása; a kártya jelölői változatlanok."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Újranéznék egy kedvenc helyet",
+    "after": "Újra felkeresnék egy kedvenc helyet",
+    "priority": "P2",
+    "reason": "Természetesebb magyar szóhasználat, helyesírás vagy a két játékos nézőpontjának helyreállítása; a kártya jelölői változatlanok."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Milyen romantikus szokást próbálnál ki velünk?",
+    "after": "Milyen romantikus szokást próbálnál ki velem?",
+    "priority": "P2",
+    "reason": "Természetesebb magyar szóhasználat, helyesírás vagy a két játékos nézőpontjának helyreállítása; a kártya jelölői változatlanok."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Mitől érzed jobban a köztetek lévő kémiát?",
+    "after": "Mitől érzed jobban a kettőnk közti kémiát?",
+    "priority": "P2",
+    "reason": "Természetesebb magyar szóhasználat, helyesírás vagy a két játékos nézőpontjának helyreállítása; a kártya jelölői változatlanok."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "A másik egy percig bárhol megérinthet, ahol akar, ruha nélkül.",
+    "after": "A másik egy percig ruha nélkül érinthet meg az előre megbeszélt helyeken.",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "['Reggel…','Ébressz nyalással','Ébressz egy gyors dugással'",
+    "after": "['Ébredés után…','Nyald a testem','Jöhet egy gyors dugás'",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Ébresztés úgy, hogy már nyalnak",
+    "after": "Ébredés utáni nyalás, ha mindketten akarjuk",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Adj a másiknak három parancsot, amit a következő percben teljesítenie kell.",
+    "after": "Adj a másiknak három parancsot, amit szívesen teljesít a következő percben.",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Feküdj hanyatt, és hagyd, hogy a másik bármit csináljon veled egy percig.",
+    "after": "Feküdj hanyatt: a másik egy percig azt teheti veled, amiben előre megegyeztetek.",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Súgd el, mi lesz a büntetése, ha passzol.",
+    "after": "Súgd el, milyen játékos jutalmat kérnél tőle, ha neki is van hozzá kedve.",
+    "priority": "P0",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Nyalás, amíg már könyörgök, hogy hagyd abba",
+    "after": "Nyalás, amíg jólesik; ha kérem, rögtön megállunk",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Mi az a pillanat, amikor a legközelebb éreztél magadhoz?",
+    "after": "Mikor érezted, hogy a legközelebb állok hozzád?",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Mi a legperverzebb gondolatod rólam, amit ma este volt?",
+    "after": "Mi a legperverzebb gondolatod rólam, ami ma este eszedbe jutott?",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Mit szeretnél, hogy a fülembe súgj, mielőtt elélvezek?",
+    "after": "Mit súgnál a fülembe, mielőtt elélvezek?",
+    "priority": "P2",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Mit szeretnél, ha szex közben többet beszélnék?",
+    "after": "Miről szeretnéd, hogy többet beszéljek szex közben?",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Mikor éreztem úgy, hogy igazán számíthatok rád?",
+    "after": "Mikor érezted úgy, hogy igazán számíthatsz rám?",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Hogyan fogjuk tudni, hogy jól vagyunk egy év múlva?",
+    "after": "Miből vesszük majd észre egy év múlva, hogy jól vagyunk együtt?",
+    "priority": "P2",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Fazekas-workshop",
+    "after": "Fazekasfoglalkozás",
+    "priority": "P3",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Te tervezel",
+    "after": "Te tervezed",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Én tervezek",
+    "after": "Én tervezem",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Egy meglepetés csókra…",
+    "after": "Egy váratlan csók…",
+    "priority": "P2",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Hol csókolnálak meg most a legszívesebben?",
+    "after": "Hol csókolnál meg most a legszívesebben?",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Ölelj át hátulról, és maradj így fél percig.",
+    "after": "Öleld át a másikat hátulról, és maradj így fél percig.",
+    "priority": "P1",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "paros/data.js",
+    "before": "Egy órás előjáték",
+    "after": "Egyórás előjáték",
+    "priority": "P2",
+    "reason": "A beleegyezés vagy passzolás egyértelműsítése, illetve nyelvhelyességi vagy nézőpontbeli hiba javítása; a nyers felnőtt hangnem és a jelölők megmaradnak."
+  },
+  {
+    "file": "tarsas/data.js",
+    "before": "light: { name: 'Light'",
+    "after": "light: { name: 'Könnyed'",
+    "priority": "P1",
+    "reason": "A képernyőn álló mondatkezdettel együtt is helyes ragozás, egyeztetés, természetes magyar szóhasználat."
+  },
+  {
+    "file": "tarsas/data.js",
+    "before": "vesztették el a bőröndömet.",
+    "after": "maradtam bőrönd nélkül, mert a légitársaság elkeverte.",
+    "priority": "P1",
+    "reason": "A képernyőn álló mondatkezdettel együtt is helyes ragozás, egyeztetés, természetes magyar szóhasználat."
+  },
+  {
+    "file": "tarsas/data.js",
+    "before": "hazudtam beteget, hogy ne kelljen elmennem valahova.",
+    "after": "játszottam beteget, hogy ne kelljen elmennem valahova.",
+    "priority": "P1",
+    "reason": "A képernyőn álló mondatkezdettel együtt is helyes ragozás, egyeztetés, természetes magyar szóhasználat."
+  },
+  {
+    "file": "tarsas/data.js",
+    "before": "volt egyéjszakás kalandom.",
+    "after": "mentem bele egyéjszakás kalandba.",
+    "priority": "P1",
+    "reason": "A képernyőn álló mondatkezdettel együtt is helyes ragozás, egyeztetés, természetes magyar szóhasználat."
+  },
+  {
+    "file": "tarsas/data.js",
+    "before": "buknak le a szomszédok miatt, mert túl hangosak?",
+    "after": "bukik le, mert a szomszédok is hallják?",
+    "priority": "P1",
+    "reason": "A képernyőn álló mondatkezdettel együtt is helyes ragozás, egyeztetés, természetes magyar szóhasználat."
+  },
+  {
+    "file": "tarsas/data.js",
+    "before": "csinál strip táncot egy buliban?",
+    "after": "ad elő vetkőzős táncot egy buliban?",
+    "priority": "P1",
+    "reason": "A képernyőn álló mondatkezdettel együtt is helyes ragozás, egyeztetés, természetes magyar szóhasználat."
+  },
+  {
+    "file": "tarsas/kozos-kviz/questions.js",
+    "before": "Melyik kontinensen található Egyiptom?",
+    "after": "Melyik kontinensen fekszik Egyiptom területének nagyobb része?",
+    "priority": "P0",
+    "reason": "A régi, 100 kérdéses csomagban is jelen volt a kétértelmű kérdés. Forrás: az Egyiptomi Környezetvédelmi Ügynökség Country Profile dokumentuma; a bankjavítás indoklásában linkelve."
+  },
+  {
+    "file": "tarsas/homlok/index.html",
+    "before": "SZÍNÉSZEK + FILMEK · VÉGTELEN TIPP",
+    "after": "SZÍNÉSZEK + FILMEK · JÖHETNEK A TIPPEK",
+    "priority": "P3",
+    "reason": "Természetesebb magyar felirat, túlzó vagy idegen marketingfordulat helyett."
+  },
+  {
+    "file": "tarsas/homlok/app.js",
+    "before": "FELADVÁNY · VÉGTELEN TIPP",
+    "after": "FELADVÁNY · JÖHETNEK A TIPPEK",
+    "priority": "P3",
+    "reason": "Természetesebb magyar felirat, túlzó vagy idegen marketingfordulat helyett."
+  },
+  {
+    "file": "tarsas/atkozott/index.html",
+    "before": "💀 Premium party",
+    "after": "💀 Barátok közt",
+    "priority": "P3",
+    "reason": "Természetesebb magyar felirat, túlzó vagy idegen marketingfordulat helyett."
+  },
+  {
+    "file": "tarsas/activity18/prompts.js",
+    "before": "HIV ellenanyagteszt",
+    "after": "HIV-teszt eredménye",
+    "priority": "P2",
+    "reason": "Magyar helyesírás, birtokos szerkezet vagy jelentésben ismétlődő feladvány javítása. A pozícióból képzett azonosító és a metaadat megmarad."
+  },
+  {
+    "file": "tarsas/activity18/prompts.js",
+    "before": "Félpár mellbimbótapasz",
+    "after": "Fél pár mellbimbótapasz",
+    "priority": "P2",
+    "reason": "Magyar helyesírás, birtokos szerkezet vagy jelentésben ismétlődő feladvány javítása. A pozícióból képzett azonosító és a metaadat megmarad."
+  },
+  {
+    "file": "tarsas/activity18/prompts.js",
+    "before": "Masszírozó használati útmutató",
+    "after": "Masszírozó használati útmutatója",
+    "priority": "P2",
+    "reason": "Magyar helyesírás, birtokos szerkezet vagy jelentésben ismétlődő feladvány javítása. A pozícióból képzett azonosító és a metaadat megmarad."
+  },
+  {
+    "file": "tarsas/activity18/prompts.js",
+    "before": "Selyem szemkötő",
+    "after": "Puha selyemszemkötő",
+    "priority": "P2",
+    "reason": "Magyar helyesírás, birtokos szerkezet vagy jelentésben ismétlődő feladvány javítása. A pozícióból képzett azonosító és a metaadat megmarad."
+  },
+  {
+    "file": "tarsas/activity18/prompts.js",
+    "before": "Szexboltos ajándékutalvány",
+    "after": "Szexbolti kirakatrendezés",
+    "priority": "P2",
+    "reason": "Magyar helyesírás, birtokos szerkezet vagy jelentésben ismétlődő feladvány javítása. A pozícióból képzett azonosító és a metaadat megmarad."
+  },
+  {
+    "file": "tarsas/arcade/app.mjs",
+    "before": "<button id=\"next\" class=\"primary\">Következő játékos</button>",
+    "after": "<button id=\"next\" class=\"primary\">${index+1>=players.length*3?'Végeredmény':'Következő játékos'}</button>",
+    "priority": "P0",
+    "reason": "A gomb a meglévő eseménykezelő tényleges következő lépését nevezi meg, illetve barátibb hibaüzenet."
+  },
+  {
+    "file": "tarsas/quickfive/app.mjs",
+    "before": "Legalább két különböző játékos szükséges.",
+    "after": "Legalább két különböző játékos kell.",
+    "priority": "P2",
+    "reason": "A gomb a meglévő eseménykezelő tényleges következő lépését nevezi meg, illetve barátibb hibaüzenet."
+  }
+]

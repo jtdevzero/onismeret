@@ -1,5 +1,5 @@
 // Change this release id whenever any app-shell file changes.
-const RELEASE = '2026-11-29-theme-2';
+const RELEASE = '2026-11-29-hu-content-1';
 const CACHE_PREFIX = `ejfel-utan-activity18:${self.registration.scope}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${RELEASE}`;
 const SHELL_FILES = ['../theme.js?v=66', '../theme.css?v=66',

@@ -8211,5 +8211,3773 @@
     },
     "reason": "A hibás akciós szerkezet további százalékos változatainak javítása.",
     "batch": "remaining-discounts"
+  },
+  {
+    "id": "q-f7ad2b5f729a4aa10a7b",
+    "priority": "P0",
+    "before": {
+      "text": "Melyik kontinensen található Egyiptom?",
+      "answers": [
+        "Európa",
+        "Amerika",
+        "Afrika",
+        "Ázsia"
+      ]
+    },
+    "after": {
+      "text": "Melyik kontinensen fekszik Egyiptom területének nagyobb része?",
+      "answers": [
+        "Európa",
+        "Amerika",
+        "Afrika",
+        "Ázsia"
+      ]
+    },
+    "reason": "Egyiptom két kontinensen fekszik; az eredeti kérdés Afrika mellett Ázsiát is megengedte. Forrás: https://www.eeaa.gov.eg/Uploads/Reports/Files/20221117102829176.pdf , 1.1 Country Profile; ellenőrzés: 2026-11-29.",
+    "batch": "factual-precision"
+  },
+  {
+    "id": "q-4b0cf5c2b8e39e385eff",
+    "priority": "P2",
+    "before": {
+      "text": "Melyik a Magyarország legmagasabb hegye?",
+      "answers": [
+        "Börzsöny",
+        "Bükk",
+        "Kékes",
+        "Mátra"
+      ]
+    },
+    "after": {
+      "text": "Melyik Magyarország legmagasabb hegycsúcsa?",
+      "answers": [
+        "Börzsöny",
+        "Bükk",
+        "Kékes",
+        "Mátra"
+      ]
+    },
+    "reason": "Felesleges névelő törlése, a hegy és hegység válaszok mellett a hegycsúcs pontosabb.",
+    "batch": "factual-precision"
+  },
+  {
+    "id": "q-d53e11eadf31ebd3e4c2",
+    "priority": "P1",
+    "before": {
+      "text": "Mit mond ki a Pitagorasz-tétel?",
+      "answers": [
+        "a + b = c",
+        "a² − b² = c²",
+        "a² + b² = c²",
+        "a·b = c"
+      ]
+    },
+    "after": {
+      "text": "Melyik összefüggés igaz egy derékszögű háromszög a és b befogójára és c átfogójára?",
+      "answers": [
+        "a + b = c",
+        "a² − b² = c²",
+        "a² + b² = c²",
+        "a·b = c"
+      ]
+    },
+    "reason": "A betűjelölések és a derékszögű háromszög feltételének egyértelművé tétele. Pitagorasz-tétel: a²+b²=c².",
+    "batch": "factual-precision"
+  },
+  {
+    "id": "q-e7949f16ef2395b2518b",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 3, 5, 7, 9, ...",
+      "answers": [
+        "13",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 3, 5, 7, 9, ...",
+      "answers": [
+        "13",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-7fa200a1689c5af39b89",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 1, 2, 4, 8, ... Mi következik?",
+      "answers": [
+        "8",
+        "16",
+        "18",
+        "17"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 1, 2, 4, 8, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "8",
+        "16",
+        "18",
+        "17"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-a83548315b2a2366f079",
+    "priority": "P1",
+    "before": {
+      "text": "A 1. filmbemutató 1:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "5",
+        "15",
+        "0",
+        "10"
+      ]
+    },
+    "after": {
+      "text": "A mozi 18:00-kor kezdődik, és 75 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "19:15",
+        "19:00",
+        "19:30",
+        "20:15"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-1ebf52ec91f49291283e",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 4, 7, 10, 13, ...",
+      "answers": [
+        "17",
+        "18",
+        "15",
+        "16"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 4, 7, 10, 13, ...",
+      "answers": [
+        "17",
+        "18",
+        "15",
+        "16"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-9d317172449121514e5d",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 2, 6, 18, 54, ... Mi következik?",
+      "answers": [
+        "165",
+        "164",
+        "54",
+        "162"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 2, 6, 18, 54, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "165",
+        "164",
+        "54",
+        "162"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-95526b9130af195f4e6c",
+    "priority": "P1",
+    "before": {
+      "text": "A 2. filmbemutató 2:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "10",
+        "15",
+        "5",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "A szabadtéri vetítés 18:07-kor kezdődik, és 90 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "19:37",
+        "19:22",
+        "19:52",
+        "20:37"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-023758a4e6c62a005241",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 5, 9, 13, 17, ...",
+      "answers": [
+        "23",
+        "21",
+        "20",
+        "22"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 5, 9, 13, 17, ...",
+      "answers": [
+        "23",
+        "21",
+        "20",
+        "22"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-c3b90ba78780ebe66b48",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 3, 12, 48, 192, ... Mi következik?",
+      "answers": [
+        "771",
+        "772",
+        "768",
+        "192"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 3, 12, 48, 192, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "771",
+        "772",
+        "768",
+        "192"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-16422daa6d7399253bee",
+    "priority": "P1",
+    "before": {
+      "text": "A 3. filmbemutató 3:00-kor kezdődik és 15 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "10",
+        "20",
+        "25",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "A filmklub 18:14-kor kezdődik, és 105 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "19:44",
+        "20:14",
+        "20:59",
+        "19:59"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-7706864fcc80a43c7fa2",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 6, 11, 16, 21, ...",
+      "answers": [
+        "27",
+        "25",
+        "26",
+        "28"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 6, 11, 16, 21, ...",
+      "answers": [
+        "27",
+        "25",
+        "26",
+        "28"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-2ca9bd55dcf2a1185450",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 4, 8, 16, 32, ... Mi következik?",
+      "answers": [
+        "66",
+        "32",
+        "64",
+        "68"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 4, 8, 16, 32, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "66",
+        "32",
+        "64",
+        "68"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-9b2ccdcd5d630efcc8ab",
+    "priority": "P1",
+    "before": {
+      "text": "A 4. filmbemutató 4:00-kor kezdődik és 20 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "25",
+        "15",
+        "30",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "Az esti vetítés 18:21-kor kezdődik, és 120 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "20:06",
+        "20:36",
+        "21:21",
+        "20:21"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-566bed7a59a27237fae4",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 7, 13, 19, 25, ...",
+      "answers": [
+        "32",
+        "31",
+        "33",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 7, 13, 19, 25, ...",
+      "answers": [
+        "32",
+        "31",
+        "33",
+        "30"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d19875218a35c2abc70f",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 5, 15, 45, 135, ... Mi következik?",
+      "answers": [
+        "410",
+        "405",
+        "408",
+        "135"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 5, 15, 45, 135, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "410",
+        "405",
+        "408",
+        "135"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d5d2e7cd99cedf4c8b8a",
+    "priority": "P1",
+    "before": {
+      "text": "A 5. filmbemutató 5:00-kor kezdődik és 25 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "25",
+        "30",
+        "35",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "A dokumentumfilm 18:28-kor kezdődik, és 135 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "20:43",
+        "20:28",
+        "20:58",
+        "21:43"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-3704b685dde2226a5232",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 8, 15, 22, 29, ...",
+      "answers": [
+        "35",
+        "37",
+        "38",
+        "36"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 8, 15, 22, 29, ...",
+      "answers": [
+        "35",
+        "37",
+        "38",
+        "36"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-56308583719ca972bf78",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 6, 24, 96, 384, ... Mi következik?",
+      "answers": [
+        "384",
+        "1540",
+        "1542",
+        "1536"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 6, 24, 96, 384, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "384",
+        "1540",
+        "1542",
+        "1536"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-f330525e92bdb330829a",
+    "priority": "P1",
+    "before": {
+      "text": "A 6. filmbemutató 6:00-kor kezdődik és 30 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "35",
+        "30",
+        "40",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "A rajzfilm 18:35-kor kezdődik, és 150 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "20:50",
+        "21:05",
+        "21:20",
+        "22:05"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-540b9387f93b94981254",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 9, 17, 25, 33, ...",
+      "answers": [
+        "40",
+        "43",
+        "42",
+        "41"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 9, 17, 25, 33, ...",
+      "answers": [
+        "40",
+        "43",
+        "42",
+        "41"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d22c4abfd5131a569a46",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 7, 14, 28, 56, ... Mi következik?",
+      "answers": [
+        "112",
+        "114",
+        "56",
+        "119"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 7, 14, 28, 56, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "112",
+        "114",
+        "56",
+        "119"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-44827a2aa46fab0b1728",
+    "priority": "P1",
+    "before": {
+      "text": "A 7. filmbemutató 7:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "0",
+        "15",
+        "10",
+        "5"
+      ]
+    },
+    "after": {
+      "text": "A filmfesztivál vetítése 18:42-kor kezdődik, és 165 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "21:12",
+        "21:42",
+        "22:27",
+        "21:27"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-a7424d38d9e94c5b392b",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 10, 19, 28, 37, ...",
+      "answers": [
+        "48",
+        "45",
+        "47",
+        "46"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 10, 19, 28, 37, ...",
+      "answers": [
+        "48",
+        "45",
+        "47",
+        "46"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-4373cdb086650c5d199e",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 8, 24, 72, 216, ... Mi következik?",
+      "answers": [
+        "656",
+        "651",
+        "648",
+        "216"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 8, 24, 72, 216, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "656",
+        "651",
+        "648",
+        "216"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-92488d959d53385374c3",
+    "priority": "P1",
+    "before": {
+      "text": "A 8. filmbemutató 8:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "10",
+        "20",
+        "15",
+        "5"
+      ]
+    },
+    "after": {
+      "text": "Az iskolai filmvetítés 18:49-kor kezdődik, és 180 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "21:49",
+        "21:34",
+        "22:04",
+        "22:49"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-aecc86e086b4a56cf760",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 11, 13, 15, 17, ...",
+      "answers": [
+        "19",
+        "18",
+        "20",
+        "21"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 11, 13, 15, 17, ...",
+      "answers": [
+        "19",
+        "18",
+        "20",
+        "21"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-56fb8696d6aa6a6002a8",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 9, 36, 144, 576, ... Mi következik?",
+      "answers": [
+        "2313",
+        "2304",
+        "2308",
+        "576"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 9, 36, 144, 576, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "2313",
+        "2304",
+        "2308",
+        "576"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d1c34198154e83aee0a5",
+    "priority": "P1",
+    "before": {
+      "text": "A 9. filmbemutató 9:00-kor kezdődik és 15 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "20",
+        "25",
+        "10",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "A kertmozi 18:56-kor kezdődik, és 75 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "19:56",
+        "20:26",
+        "21:11",
+        "20:11"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-1ee393da23e88c18d136",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 12, 15, 18, 21, ...",
+      "answers": [
+        "24",
+        "25",
+        "26",
+        "23"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 12, 15, 18, 21, ...",
+      "answers": [
+        "24",
+        "25",
+        "26",
+        "23"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-43a667babcf6c9b9432b",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 10, 20, 40, 80, ... Mi következik?",
+      "answers": [
+        "80",
+        "170",
+        "162",
+        "160"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 10, 20, 40, 80, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "80",
+        "170",
+        "162",
+        "160"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-56fecc030b44b3bb8a42",
+    "priority": "P1",
+    "before": {
+      "text": "A 10. filmbemutató 10:00-kor kezdődik és 20 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "30",
+        "20",
+        "15",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "A közös filmnézés 19:03-kor kezdődik, és 90 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "20:18",
+        "20:33",
+        "20:48",
+        "21:33"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-693955570b9549cc023a",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 13, 17, 21, 25, ...",
+      "answers": [
+        "31",
+        "29",
+        "28",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 13, 17, 21, 25, ...",
+      "answers": [
+        "31",
+        "29",
+        "28",
+        "30"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-e1def33d1fe22d9d87ab",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 11, 33, 99, 297, ... Mi következik?",
+      "answers": [
+        "902",
+        "894",
+        "297",
+        "891"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 11, 33, 99, 297, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "902",
+        "894",
+        "297",
+        "891"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-c1c2ba7d2423ccacbc73",
+    "priority": "P1",
+    "before": {
+      "text": "A 11. filmbemutató 11:00-kor kezdődik és 25 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "20",
+        "30",
+        "35",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "A mozi 19:10-kor kezdődik, és 105 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "20:40",
+        "21:10",
+        "21:55",
+        "20:55"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-a2eb906cf7379e04303f",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 14, 19, 24, 29, ...",
+      "answers": [
+        "33",
+        "35",
+        "34",
+        "36"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 14, 19, 24, 29, ...",
+      "answers": [
+        "33",
+        "35",
+        "34",
+        "36"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-a0a3abdb981d256fa45f",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 12, 48, 192, 768, ... Mi következik?",
+      "answers": [
+        "768",
+        "3076",
+        "3072",
+        "3084"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 12, 48, 192, 768, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "768",
+        "3076",
+        "3072",
+        "3084"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-6f3e4b7493feddfc3f3c",
+    "priority": "P1",
+    "before": {
+      "text": "A 12. filmbemutató 12:00-kor kezdődik és 30 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "25",
+        "30",
+        "40",
+        "35"
+      ]
+    },
+    "after": {
+      "text": "A szabadtéri vetítés 19:17-kor kezdődik, és 120 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "21:02",
+        "21:17",
+        "21:32",
+        "22:17"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-9b2fb00780345d7998b2",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 15, 21, 27, 33, ...",
+      "answers": [
+        "39",
+        "38",
+        "41",
+        "40"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 15, 21, 27, 33, ...",
+      "answers": [
+        "39",
+        "38",
+        "41",
+        "40"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-71bdfef6d38dddbb9d7c",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 13, 26, 52, 104, ... Mi következik?",
+      "answers": [
+        "221",
+        "208",
+        "210",
+        "104"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 13, 26, 52, 104, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "221",
+        "208",
+        "210",
+        "104"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-fec7e55f199c286263e5",
+    "priority": "P1",
+    "before": {
+      "text": "A 13. filmbemutató 1:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "0",
+        "15",
+        "5",
+        "10"
+      ]
+    },
+    "after": {
+      "text": "A filmklub 19:24-kor kezdődik, és 135 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "21:24",
+        "21:54",
+        "21:39",
+        "22:39"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-cae050c3159b62ce1fa1",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 16, 23, 30, 37, ...",
+      "answers": [
+        "45",
+        "43",
+        "46",
+        "44"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 16, 23, 30, 37, ...",
+      "answers": [
+        "45",
+        "43",
+        "46",
+        "44"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-3eb5c8eb24115b7d7ce6",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 14, 42, 126, 378, ... Mi következik?",
+      "answers": [
+        "1148",
+        "1137",
+        "1134",
+        "378"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 14, 42, 126, 378, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "1148",
+        "1137",
+        "1134",
+        "378"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-4a61523d6b05a3fafba0",
+    "priority": "P1",
+    "before": {
+      "text": "A 14. filmbemutató 2:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "10",
+        "15",
+        "20",
+        "5"
+      ]
+    },
+    "after": {
+      "text": "Az esti vetítés 19:31-kor kezdődik, és 150 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:01",
+        "21:46",
+        "22:16",
+        "23:01"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-45f4a281200d75cbf2ce",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 17, 25, 33, 41, ...",
+      "answers": [
+        "51",
+        "50",
+        "48",
+        "49"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 17, 25, 33, 41, ...",
+      "answers": [
+        "51",
+        "50",
+        "48",
+        "49"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-ac1480c521034de82067",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 15, 60, 240, 960, ... Mi következik?",
+      "answers": [
+        "960",
+        "3844",
+        "3840",
+        "3855"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 15, 60, 240, 960, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "960",
+        "3844",
+        "3840",
+        "3855"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-c6222679381fcd97e8fc",
+    "priority": "P1",
+    "before": {
+      "text": "A 15. filmbemutató 3:00-kor kezdődik és 15 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "25",
+        "15",
+        "20",
+        "10"
+      ]
+    },
+    "after": {
+      "text": "A dokumentumfilm 19:38-kor kezdődik, és 165 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:08",
+        "22:23",
+        "22:38",
+        "23:23"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-688a8b2dbd777e65ed99",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 18, 27, 36, 45, ...",
+      "answers": [
+        "53",
+        "56",
+        "54",
+        "55"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 18, 27, 36, 45, ...",
+      "answers": [
+        "53",
+        "56",
+        "54",
+        "55"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-253ce480d285a231caf6",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 16, 32, 64, 128, ... Mi következik?",
+      "answers": [
+        "272",
+        "256",
+        "128",
+        "258"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 16, 32, 64, 128, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "272",
+        "256",
+        "128",
+        "258"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-e6f5c7cc0fad4a14f360",
+    "priority": "P1",
+    "before": {
+      "text": "A 16. filmbemutató 4:00-kor kezdődik és 20 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "15",
+        "25",
+        "20",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "A rajzfilm 19:45-kor kezdődik, és 180 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:30",
+        "23:00",
+        "22:45",
+        "23:45"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-ad7ddf745f11dae2a4d2",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 19, 21, 23, 25, ...",
+      "answers": [
+        "28",
+        "29",
+        "27",
+        "26"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 19, 21, 23, 25, ...",
+      "answers": [
+        "28",
+        "29",
+        "27",
+        "26"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-30960b5e3550e56aa518",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 17, 51, 153, 459, ... Mi következik?",
+      "answers": [
+        "1380",
+        "1394",
+        "459",
+        "1377"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 17, 51, 153, 459, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "1380",
+        "1394",
+        "459",
+        "1377"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-95e0f902b2efd6579662",
+    "priority": "P1",
+    "before": {
+      "text": "A 17. filmbemutató 5:00-kor kezdődik és 25 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "35",
+        "25",
+        "20",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "A filmfesztivál vetítése 19:52-kor kezdődik, és 75 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "20:52",
+        "21:07",
+        "21:22",
+        "22:07"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-90d890bb878773e96d41",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 3, 6, 9, 12, ...",
+      "answers": [
+        "15",
+        "14",
+        "16",
+        "17"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 3, 6, 9, 12, ...",
+      "answers": [
+        "15",
+        "14",
+        "16",
+        "17"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-9c53b4beca247887b530",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 18, 72, 288, 1152, ... Mi következik?",
+      "answers": [
+        "4612",
+        "4626",
+        "1152",
+        "4608"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 18, 72, 288, 1152, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "4612",
+        "4626",
+        "1152",
+        "4608"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-142937925fa925d143b0",
+    "priority": "P1",
+    "before": {
+      "text": "A 18. filmbemutató 6:00-kor kezdődik és 30 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "25",
+        "40",
+        "35",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "Az iskolai filmvetítés 19:59-kor kezdődik, és 90 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "21:14",
+        "21:44",
+        "22:29",
+        "21:29"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-e2ff3aeee372865f9773",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 4, 8, 12, 16, ...",
+      "answers": [
+        "21",
+        "22",
+        "19",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 4, 8, 12, 16, ...",
+      "answers": [
+        "21",
+        "22",
+        "19",
+        "20"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-4c5773aeb95e95beef4a",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 19, 38, 76, 152, ... Mi következik?",
+      "answers": [
+        "152",
+        "306",
+        "323",
+        "304"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 19, 38, 76, 152, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "152",
+        "306",
+        "323",
+        "304"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-397ae408d791dcd93c5d",
+    "priority": "P1",
+    "before": {
+      "text": "A 19. filmbemutató 7:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "0",
+        "15",
+        "10",
+        "5"
+      ]
+    },
+    "after": {
+      "text": "A kertmozi 20:06-kor kezdődik, és 105 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "21:36",
+        "22:06",
+        "22:51",
+        "21:51"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-56dd0b7ab57ea9e1d98f",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 5, 10, 15, 20, ...",
+      "answers": [
+        "24",
+        "25",
+        "27",
+        "26"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 5, 10, 15, 20, ...",
+      "answers": [
+        "24",
+        "25",
+        "27",
+        "26"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-92c27961d19ec76236b6",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 20, 60, 180, 540, ... Mi következik?",
+      "answers": [
+        "540",
+        "1623",
+        "1620",
+        "1640"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 20, 60, 180, 540, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "540",
+        "1623",
+        "1620",
+        "1640"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-a27ddd67f42797a3aa46",
+    "priority": "P1",
+    "before": {
+      "text": "A 20. filmbemutató 8:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "15",
+        "5",
+        "20",
+        "10"
+      ]
+    },
+    "after": {
+      "text": "A közös filmnézés 20:13-kor kezdődik, és 120 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "21:58",
+        "22:28",
+        "23:13",
+        "22:13"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-4bf74072578540e75dcc",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 6, 12, 18, 24, ...",
+      "answers": [
+        "31",
+        "29",
+        "30",
+        "32"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 6, 12, 18, 24, ...",
+      "answers": [
+        "31",
+        "29",
+        "30",
+        "32"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-88b61bef7ff038193393",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 21, 84, 336, 1344, ... Mi következik?",
+      "answers": [
+        "5376",
+        "1344",
+        "5397",
+        "5380"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 21, 84, 336, 1344, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "5376",
+        "1344",
+        "5397",
+        "5380"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-300c7c50ba6b9a03981f",
+    "priority": "P1",
+    "before": {
+      "text": "A 21. filmbemutató 9:00-kor kezdődik és 15 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "10",
+        "20",
+        "15",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "A mozi 20:20-kor kezdődik, és 135 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:20",
+        "22:50",
+        "22:35",
+        "23:35"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-25800955d6b64dc060eb",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 7, 14, 21, 28, ...",
+      "answers": [
+        "37",
+        "36",
+        "34",
+        "35"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 7, 14, 21, 28, ...",
+      "answers": [
+        "37",
+        "36",
+        "34",
+        "35"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-8f3bd0573d0137a3275b",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 22, 44, 88, 176, ... Mi következik?",
+      "answers": [
+        "374",
+        "176",
+        "354",
+        "352"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 22, 44, 88, 176, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "374",
+        "176",
+        "354",
+        "352"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-b4e6f233fb4f09edec68",
+    "priority": "P1",
+    "before": {
+      "text": "A 22. filmbemutató 10:00-kor kezdődik és 20 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "15",
+        "30",
+        "20",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "A szabadtéri vetítés 20:27-kor kezdődik, és 150 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:42",
+        "23:12",
+        "22:57",
+        "23:57"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-05b2bf226af79dbd561e",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 8, 16, 24, 32, ...",
+      "answers": [
+        "39",
+        "41",
+        "42",
+        "40"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 8, 16, 24, 32, ...",
+      "answers": [
+        "39",
+        "41",
+        "42",
+        "40"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-6df2b0c245db92bab136",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 23, 69, 207, 621, ... Mi következik?",
+      "answers": [
+        "1866",
+        "621",
+        "1863",
+        "1886"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 23, 69, 207, 621, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "1866",
+        "621",
+        "1863",
+        "1886"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-16f3a2cfc6a102317d24",
+    "priority": "P1",
+    "before": {
+      "text": "A 23. filmbemutató 11:00-kor kezdődik és 25 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "25",
+        "20",
+        "35",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "A filmklub 20:34-kor kezdődik, és 165 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "23:19",
+        "23:04",
+        "23:34",
+        "00:19"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-ac1d83abb89201ed7341",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 9, 18, 27, 36, ...",
+      "answers": [
+        "47",
+        "45",
+        "46",
+        "44"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 9, 18, 27, 36, ...",
+      "answers": [
+        "47",
+        "45",
+        "46",
+        "44"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-431254f0bf1c1dc9baa8",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 24, 96, 384, 1536, ... Mi következik?",
+      "answers": [
+        "6168",
+        "6148",
+        "1536",
+        "6144"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 24, 96, 384, 1536, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "6168",
+        "6148",
+        "1536",
+        "6144"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-406beb03974d2d6aa21e",
+    "priority": "P1",
+    "before": {
+      "text": "A 24. filmbemutató 12:00-kor kezdődik és 30 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "35",
+        "40",
+        "25",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "Az esti vetítés 20:41-kor kezdődik, és 180 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "23:26",
+        "23:56",
+        "00:41",
+        "23:41"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-b069caf86ca5b6af30f1",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 10, 12, 14, 16, ...",
+      "answers": [
+        "17",
+        "20",
+        "18",
+        "19"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 10, 12, 14, 16, ...",
+      "answers": [
+        "17",
+        "20",
+        "18",
+        "19"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-f22f87623d14f65c5fac",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 25, 50, 100, 200, ... Mi következik?",
+      "answers": [
+        "400",
+        "425",
+        "402",
+        "200"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 25, 50, 100, 200, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "400",
+        "425",
+        "402",
+        "200"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-5fc4c467103f397624fa",
+    "priority": "P1",
+    "before": {
+      "text": "A 25. filmbemutató 1:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "5",
+        "0",
+        "15",
+        "10"
+      ]
+    },
+    "after": {
+      "text": "A dokumentumfilm 20:48-kor kezdődik, és 75 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:03",
+        "21:48",
+        "22:18",
+        "23:03"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-97eb980e09a481526d4b",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 11, 14, 17, 20, ...",
+      "answers": [
+        "22",
+        "24",
+        "23",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 11, 14, 17, 20, ...",
+      "answers": [
+        "22",
+        "24",
+        "23",
+        "25"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-3f0ef1dda4b2156cc5cb",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 26, 78, 234, 702, ... Mi következik?",
+      "answers": [
+        "702",
+        "2132",
+        "2109",
+        "2106"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 26, 78, 234, 702, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "702",
+        "2132",
+        "2109",
+        "2106"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-0d1d701b0e727bcdc2ea",
+    "priority": "P1",
+    "before": {
+      "text": "A 26. filmbemutató 2:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "20",
+        "15",
+        "10",
+        "5"
+      ]
+    },
+    "after": {
+      "text": "A rajzfilm 20:55-kor kezdődik, és 90 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:10",
+        "22:40",
+        "22:25",
+        "23:25"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-e454dba487b06cf39948",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 12, 16, 20, 24, ...",
+      "answers": [
+        "30",
+        "28",
+        "29",
+        "27"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 12, 16, 20, 24, ...",
+      "answers": [
+        "30",
+        "28",
+        "29",
+        "27"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-2afbd1f64fb82371a4a1",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 27, 108, 432, 1728, ... Mi következik?",
+      "answers": [
+        "1728",
+        "6916",
+        "6939",
+        "6912"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 27, 108, 432, 1728, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "1728",
+        "6916",
+        "6939",
+        "6912"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-8cde654c3d50d0ea93f6",
+    "priority": "P1",
+    "before": {
+      "text": "A 27. filmbemutató 3:00-kor kezdődik és 15 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "10",
+        "25",
+        "20",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "A filmfesztivál vetítése 21:02-kor kezdődik, és 105 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:32",
+        "23:02",
+        "23:47",
+        "22:47"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-5710b4e46ab7f7ee86c5",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 13, 18, 23, 28, ...",
+      "answers": [
+        "35",
+        "32",
+        "34",
+        "33"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 13, 18, 23, 28, ...",
+      "answers": [
+        "35",
+        "32",
+        "34",
+        "33"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-4d12aa6bc00fee4bebdc",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 28, 56, 112, 224, ... Mi következik?",
+      "answers": [
+        "476",
+        "224",
+        "450",
+        "448"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 28, 56, 112, 224, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "476",
+        "224",
+        "450",
+        "448"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-1986b6ed14e5807903cf",
+    "priority": "P1",
+    "before": {
+      "text": "A 28. filmbemutató 4:00-kor kezdődik és 20 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "15",
+        "20",
+        "30",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "Az iskolai filmvetítés 21:09-kor kezdődik, és 120 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:54",
+        "23:09",
+        "23:24",
+        "00:09"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-6a0572906af9e512c2a2",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 14, 20, 26, 32, ...",
+      "answers": [
+        "40",
+        "39",
+        "37",
+        "38"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 14, 20, 26, 32, ...",
+      "answers": [
+        "40",
+        "39",
+        "37",
+        "38"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-e887be8505cafe711873",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 29, 87, 261, 783, ... Mi következik?",
+      "answers": [
+        "2349",
+        "2352",
+        "783",
+        "2378"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 29, 87, 261, 783, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "2349",
+        "2352",
+        "783",
+        "2378"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-92ca09b8d3721a868a3f",
+    "priority": "P1",
+    "before": {
+      "text": "A 29. filmbemutató 5:00-kor kezdődik és 25 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "20",
+        "25",
+        "35",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "A kertmozi 21:16-kor kezdődik, és 135 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "23:16",
+        "23:31",
+        "23:46",
+        "00:31"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-4aaf488be30dc917e940",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 15, 22, 29, 36, ...",
+      "answers": [
+        "43",
+        "44",
+        "42",
+        "45"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 15, 22, 29, 36, ...",
+      "answers": [
+        "43",
+        "44",
+        "42",
+        "45"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d150ba597fba635fbcd9",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 30, 120, 480, 1920, ... Mi következik?",
+      "answers": [
+        "7680",
+        "7710",
+        "7684",
+        "1920"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 30, 120, 480, 1920, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "7680",
+        "7710",
+        "7684",
+        "1920"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-66ca0c6f49f6b5d1c405",
+    "priority": "P1",
+    "before": {
+      "text": "A 30. filmbemutató 6:00-kor kezdődik és 30 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "35",
+        "30",
+        "25",
+        "40"
+      ]
+    },
+    "after": {
+      "text": "A közös filmnézés 21:23-kor kezdődik, és 150 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "23:38",
+        "23:53",
+        "00:08",
+        "00:53"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-c721d15ccd8619e5562e",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 16, 24, 32, 40, ...",
+      "answers": [
+        "50",
+        "47",
+        "49",
+        "48"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 16, 24, 32, 40, ...",
+      "answers": [
+        "50",
+        "47",
+        "49",
+        "48"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-0b6b286066c639e0bfeb",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 31, 62, 124, 248, ... Mi következik?",
+      "answers": [
+        "248",
+        "527",
+        "498",
+        "496"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 31, 62, 124, 248, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "248",
+        "527",
+        "498",
+        "496"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-4623ba69c73d3adf848d",
+    "priority": "P1",
+    "before": {
+      "text": "A 31. filmbemutató 7:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "10",
+        "5",
+        "15",
+        "0"
+      ]
+    },
+    "after": {
+      "text": "A mozi 21:30-kor kezdődik, és 165 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:00",
+        "00:15",
+        "00:30",
+        "01:15"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-265adab9672120be61a6",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 17, 26, 35, 44, ...",
+      "answers": [
+        "54",
+        "55",
+        "52",
+        "53"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 17, 26, 35, 44, ...",
+      "answers": [
+        "54",
+        "55",
+        "52",
+        "53"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-40608e389b23e51d743b",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 32, 96, 288, 864, ... Mi következik?",
+      "answers": [
+        "2595",
+        "864",
+        "2624",
+        "2592"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 32, 96, 288, 864, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "2595",
+        "864",
+        "2624",
+        "2592"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d611c8fc93564df39ff8",
+    "priority": "P1",
+    "before": {
+      "text": "A 32. filmbemutató 8:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "5",
+        "20",
+        "10",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "A szabadtéri vetítés 21:37-kor kezdődik, és 180 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:22",
+        "00:52",
+        "00:37",
+        "01:37"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-855aaa5cbf34abdea651",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 18, 20, 22, 24, ...",
+      "answers": [
+        "28",
+        "27",
+        "26",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 18, 20, 22, 24, ...",
+      "answers": [
+        "28",
+        "27",
+        "26",
+        "25"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-dd38ba347f089cdc431d",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 33, 132, 528, 2112, ... Mi következik?",
+      "answers": [
+        "2112",
+        "8481",
+        "8452",
+        "8448"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 33, 132, 528, 2112, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "2112",
+        "8481",
+        "8452",
+        "8448"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-80595159d21fa7c19c6a",
+    "priority": "P1",
+    "before": {
+      "text": "A 33. filmbemutató 9:00-kor kezdődik és 15 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "15",
+        "10",
+        "20",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "A filmklub 21:44-kor kezdődik, és 75 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "22:59",
+        "22:44",
+        "23:14",
+        "23:59"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-633cebbc8e43fed89db6",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 19, 22, 25, 28, ...",
+      "answers": [
+        "30",
+        "31",
+        "32",
+        "33"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 19, 22, 25, 28, ...",
+      "answers": [
+        "30",
+        "31",
+        "32",
+        "33"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-c34dedc422bfc3466c39",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 34, 68, 136, 272, ... Mi következik?",
+      "answers": [
+        "546",
+        "578",
+        "544",
+        "272"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 34, 68, 136, 272, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "546",
+        "578",
+        "544",
+        "272"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-cc184050695bcdfffb07",
+    "priority": "P1",
+    "before": {
+      "text": "A 34. filmbemutató 10:00-kor kezdődik és 20 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "30",
+        "25",
+        "15",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "Az esti vetítés 21:51-kor kezdődik, és 90 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "23:06",
+        "23:36",
+        "00:21",
+        "23:21"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-c9bd00c78fb97d1709fe",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 3, 7, 11, 15, ...",
+      "answers": [
+        "20",
+        "19",
+        "18",
+        "21"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 3, 7, 11, 15, ...",
+      "answers": [
+        "20",
+        "19",
+        "18",
+        "21"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-54963d5ff1dcbe81a768",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 35, 105, 315, 945, ... Mi következik?",
+      "answers": [
+        "2870",
+        "2838",
+        "945",
+        "2835"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 35, 105, 315, 945, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "2870",
+        "2838",
+        "945",
+        "2835"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-575315839e45a2d9e91a",
+    "priority": "P1",
+    "before": {
+      "text": "A 35. filmbemutató 11:00-kor kezdődik és 25 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "30",
+        "35",
+        "25",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "A dokumentumfilm 21:58-kor kezdődik, és 105 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "23:28",
+        "23:58",
+        "23:43",
+        "00:43"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-3ec6439ab557973992ea",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 4, 9, 14, 19, ...",
+      "answers": [
+        "24",
+        "26",
+        "25",
+        "23"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 4, 9, 14, 19, ...",
+      "answers": [
+        "24",
+        "26",
+        "25",
+        "23"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-5ea7e586225c8dc8cb48",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 36, 144, 576, 2304, ... Mi következik?",
+      "answers": [
+        "9216",
+        "2304",
+        "9252",
+        "9220"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 36, 144, 576, 2304, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "9216",
+        "2304",
+        "9252",
+        "9220"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-46e3c8eb06ecbda21c3c",
+    "priority": "P1",
+    "before": {
+      "text": "A 36. filmbemutató 12:00-kor kezdődik és 30 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "40",
+        "30",
+        "25",
+        "35"
+      ]
+    },
+    "after": {
+      "text": "A rajzfilm 22:05-kor kezdődik, és 120 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "23:50",
+        "00:05",
+        "00:20",
+        "01:05"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-5a865e4f33ee40f40a67",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 5, 11, 17, 23, ...",
+      "answers": [
+        "28",
+        "29",
+        "31",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 5, 11, 17, 23, ...",
+      "answers": [
+        "28",
+        "29",
+        "31",
+        "30"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-cada76e5e180019964fe",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 37, 74, 148, 296, ... Mi következik?",
+      "answers": [
+        "592",
+        "296",
+        "629",
+        "594"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 37, 74, 148, 296, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "592",
+        "296",
+        "629",
+        "594"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-18c958e87900f8e173df",
+    "priority": "P1",
+    "before": {
+      "text": "A 37. filmbemutató 1:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "15",
+        "10",
+        "5",
+        "0"
+      ]
+    },
+    "after": {
+      "text": "A filmfesztivál vetítése 22:12-kor kezdődik, és 135 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:12",
+        "00:42",
+        "00:27",
+        "01:27"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-5af07342d97ed15c9811",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 6, 13, 20, 27, ...",
+      "answers": [
+        "34",
+        "35",
+        "36",
+        "33"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 6, 13, 20, 27, ...",
+      "answers": [
+        "34",
+        "35",
+        "36",
+        "33"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-54cc771e95593e5c362e",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 38, 114, 342, 1026, ... Mi következik?",
+      "answers": [
+        "3078",
+        "3081",
+        "3116",
+        "1026"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 38, 114, 342, 1026, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "3078",
+        "3081",
+        "3116",
+        "1026"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-b3d08684dada5d144b1d",
+    "priority": "P1",
+    "before": {
+      "text": "A 38. filmbemutató 2:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "20",
+        "10",
+        "5",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "Az iskolai filmvetítés 22:19-kor kezdődik, és 150 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:34",
+        "00:49",
+        "01:04",
+        "01:49"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-d744ec9ebd7baecca9dc",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 7, 15, 23, 31, ...",
+      "answers": [
+        "38",
+        "39",
+        "41",
+        "40"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 7, 15, 23, 31, ...",
+      "answers": [
+        "38",
+        "39",
+        "41",
+        "40"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-de84dfa73ccdb992c96b",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 39, 156, 624, 2496, ... Mi következik?",
+      "answers": [
+        "9988",
+        "9984",
+        "10023",
+        "2496"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 39, 156, 624, 2496, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "9988",
+        "9984",
+        "10023",
+        "2496"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-266b0b9312f1f4983f45",
+    "priority": "P1",
+    "before": {
+      "text": "A 39. filmbemutató 3:00-kor kezdődik és 15 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "15",
+        "25",
+        "20",
+        "10"
+      ]
+    },
+    "after": {
+      "text": "A kertmozi 22:26-kor kezdődik, és 165 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "01:11",
+        "00:56",
+        "01:26",
+        "02:11"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-0b2509bf75d58b23c7cc",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 8, 17, 26, 35, ...",
+      "answers": [
+        "46",
+        "45",
+        "44",
+        "43"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 8, 17, 26, 35, ...",
+      "answers": [
+        "46",
+        "45",
+        "44",
+        "43"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-f8de83ba076d9cb4921c",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 40, 80, 160, 320, ... Mi következik?",
+      "answers": [
+        "320",
+        "680",
+        "642",
+        "640"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 40, 80, 160, 320, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "320",
+        "680",
+        "642",
+        "640"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d803c86aa87427c7300d",
+    "priority": "P1",
+    "before": {
+      "text": "A 40. filmbemutató 4:00-kor kezdődik és 20 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "30",
+        "20",
+        "25",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "A közös filmnézés 22:33-kor kezdődik, és 180 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "01:18",
+        "01:33",
+        "01:48",
+        "02:33"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-51c36c6751fed3f9e9cb",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 9, 11, 13, 15, ...",
+      "answers": [
+        "17",
+        "16",
+        "18",
+        "19"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 9, 11, 13, 15, ...",
+      "answers": [
+        "17",
+        "16",
+        "18",
+        "19"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-8dfa74d19ee5b133691a",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 41, 123, 369, 1107, ... Mi következik?",
+      "answers": [
+        "1107",
+        "3321",
+        "3362",
+        "3324"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 41, 123, 369, 1107, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "1107",
+        "3321",
+        "3362",
+        "3324"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-25acb41158ef08171679",
+    "priority": "P1",
+    "before": {
+      "text": "A 41. filmbemutató 5:00-kor kezdődik és 25 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "20",
+        "25",
+        "35",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "A mozi 22:40-kor kezdődik, és 75 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "23:40",
+        "23:55",
+        "00:10",
+        "00:55"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-ca5ddb94d4a59d1b82aa",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 10, 13, 16, 19, ...",
+      "answers": [
+        "23",
+        "24",
+        "22",
+        "21"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 10, 13, 16, 19, ...",
+      "answers": [
+        "23",
+        "24",
+        "22",
+        "21"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-e65025b91b319892043b",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 42, 168, 672, 2688, ... Mi következik?",
+      "answers": [
+        "2688",
+        "10756",
+        "10794",
+        "10752"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 42, 168, 672, 2688, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "2688",
+        "10756",
+        "10794",
+        "10752"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d9765facc925334fdaad",
+    "priority": "P1",
+    "before": {
+      "text": "A 42. filmbemutató 6:00-kor kezdődik és 30 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "30",
+        "40",
+        "25",
+        "35"
+      ]
+    },
+    "after": {
+      "text": "A szabadtéri vetítés 22:47-kor kezdődik, és 90 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:17",
+        "00:02",
+        "00:32",
+        "01:17"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-96272f57b2d0069e4262",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 11, 15, 19, 23, ...",
+      "answers": [
+        "27",
+        "28",
+        "26",
+        "29"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 11, 15, 19, 23, ...",
+      "answers": [
+        "27",
+        "28",
+        "26",
+        "29"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-d2dc04ecaab62a6168da",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 43, 86, 172, 344, ... Mi következik?",
+      "answers": [
+        "731",
+        "688",
+        "690",
+        "344"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 43, 86, 172, 344, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "731",
+        "688",
+        "690",
+        "344"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-9b89db87f8ed601ea696",
+    "priority": "P1",
+    "before": {
+      "text": "A 43. filmbemutató 7:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "0",
+        "10",
+        "15",
+        "5"
+      ]
+    },
+    "after": {
+      "text": "A filmklub 22:54-kor kezdődik, és 105 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:24",
+        "00:54",
+        "01:39",
+        "00:39"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-474221e6e33c8761893a",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 12, 17, 22, 27, ...",
+      "answers": [
+        "32",
+        "34",
+        "31",
+        "33"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 12, 17, 22, 27, ...",
+      "answers": [
+        "32",
+        "34",
+        "31",
+        "33"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-0ade9e2a808e1ef75d0d",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 44, 132, 396, 1188, ... Mi következik?",
+      "answers": [
+        "3608",
+        "1188",
+        "3564",
+        "3567"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 44, 132, 396, 1188, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "3608",
+        "1188",
+        "3564",
+        "3567"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-e8a7a78c34514a196174",
+    "priority": "P1",
+    "before": {
+      "text": "A 44. filmbemutató 8:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "20",
+        "10",
+        "5",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "Az esti vetítés 23:01-kor kezdődik, és 120 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:46",
+        "01:01",
+        "01:16",
+        "02:01"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-b10a9121fd7605ae956a",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 13, 19, 25, 31, ...",
+      "answers": [
+        "39",
+        "38",
+        "37",
+        "36"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 13, 19, 25, 31, ...",
+      "answers": [
+        "39",
+        "38",
+        "37",
+        "36"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-fcfcc6f290a361ea730a",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 45, 180, 720, 2880, ... Mi következik?",
+      "answers": [
+        "11565",
+        "11520",
+        "11524",
+        "2880"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 45, 180, 720, 2880, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "11565",
+        "11520",
+        "11524",
+        "2880"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-64cd6525a3f623fab637",
+    "priority": "P1",
+    "before": {
+      "text": "A 45. filmbemutató 9:00-kor kezdődik és 15 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "10",
+        "15",
+        "25",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "A dokumentumfilm 23:08-kor kezdődik, és 135 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "01:08",
+        "01:23",
+        "01:38",
+        "02:23"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-acca0e8571ca00e36291",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 14, 21, 28, 35, ...",
+      "answers": [
+        "43",
+        "42",
+        "44",
+        "41"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 14, 21, 28, 35, ...",
+      "answers": [
+        "43",
+        "42",
+        "44",
+        "41"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-8148efbbaf7c49d55cbf",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 46, 92, 184, 368, ... Mi következik?",
+      "answers": [
+        "368",
+        "782",
+        "736",
+        "738"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 46, 92, 184, 368, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "368",
+        "782",
+        "736",
+        "738"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-7a8b493b2748318f0f39",
+    "priority": "P1",
+    "before": {
+      "text": "A 46. filmbemutató 10:00-kor kezdődik és 20 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "15",
+        "25",
+        "20",
+        "30"
+      ]
+    },
+    "after": {
+      "text": "A rajzfilm 23:15-kor kezdődik, és 150 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "01:30",
+        "02:00",
+        "01:45",
+        "02:45"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-666e06d82c1e42c3a4e8",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 15, 23, 31, 39, ...",
+      "answers": [
+        "47",
+        "48",
+        "49",
+        "46"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 15, 23, 31, 39, ...",
+      "answers": [
+        "47",
+        "48",
+        "49",
+        "46"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-c7fad0e77aac6f523d5a",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 47, 141, 423, 1269, ... Mi következik?",
+      "answers": [
+        "1269",
+        "3807",
+        "3854",
+        "3810"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 47, 141, 423, 1269, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "1269",
+        "3807",
+        "3854",
+        "3810"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-bbc789a91fb514553c19",
+    "priority": "P1",
+    "before": {
+      "text": "A 47. filmbemutató 11:00-kor kezdődik és 25 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "30",
+        "35",
+        "25",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "A filmfesztivál vetítése 23:22-kor kezdődik, és 165 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "01:52",
+        "02:22",
+        "02:07",
+        "03:07"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-e3d5fa79c876ce9117a3",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 16, 25, 34, 43, ...",
+      "answers": [
+        "53",
+        "54",
+        "52",
+        "51"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 16, 25, 34, 43, ...",
+      "answers": [
+        "53",
+        "54",
+        "52",
+        "51"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-168db6f6c037a6c7e4a7",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 48, 192, 768, 3072, ... Mi következik?",
+      "answers": [
+        "12288",
+        "3072",
+        "12292",
+        "12336"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 48, 192, 768, 3072, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "12288",
+        "3072",
+        "12292",
+        "12336"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-1223e205f34641601bda",
+    "priority": "P1",
+    "before": {
+      "text": "A 48. filmbemutató 12:00-kor kezdődik és 30 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "30",
+        "35",
+        "40",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "Az iskolai filmvetítés 23:29-kor kezdődik, és 180 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "02:29",
+        "02:14",
+        "02:44",
+        "03:29"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-6d0de8c20901033127d3",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 17, 19, 21, 23, ...",
+      "answers": [
+        "27",
+        "24",
+        "26",
+        "25"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 17, 19, 21, 23, ...",
+      "answers": [
+        "27",
+        "24",
+        "26",
+        "25"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-908f7495fa6d419b42d6",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 49, 98, 196, 392, ... Mi következik?",
+      "answers": [
+        "833",
+        "786",
+        "392",
+        "784"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 49, 98, 196, 392, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "833",
+        "786",
+        "392",
+        "784"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-c6db8514d047e8f2d18a",
+    "priority": "P1",
+    "before": {
+      "text": "A 49. filmbemutató 1:00-kor kezdődik és 5 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "5",
+        "10",
+        "0",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "A kertmozi 23:36-kor kezdődik, és 75 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:51",
+        "00:36",
+        "01:06",
+        "01:51"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-9439ebf0304dfc6adae2",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a következő szám? 18, 21, 24, 27, ...",
+      "answers": [
+        "29",
+        "32",
+        "30",
+        "31"
+      ]
+    },
+    "after": {
+      "text": "Melyik szám következik, ha mindig ugyanannyit adunk hozzá? 18, 21, 24, 27, ...",
+      "answers": [
+        "29",
+        "32",
+        "30",
+        "31"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-0c2d7bc143bbd2465a6b",
+    "priority": "P1",
+    "before": {
+      "text": "Számsor: 50, 150, 450, 1350, ... Mi következik?",
+      "answers": [
+        "4050",
+        "4053",
+        "4100",
+        "1350"
+      ]
+    },
+    "after": {
+      "text": "Számsor: 50, 150, 450, 1350, ... Mi következik, ha mindig ugyanazzal a számmal szorzunk?",
+      "answers": [
+        "4050",
+        "4053",
+        "4100",
+        "1350"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "sequence-precision"
+  },
+  {
+    "id": "q-443782f11e2ca9a8f9d6",
+    "priority": "P1",
+    "before": {
+      "text": "A 50. filmbemutató 2:00-kor kezdődik és 10 percig tart. Hány perccel a kezdés után lesz vége?",
+      "answers": [
+        "20",
+        "5",
+        "10",
+        "15"
+      ]
+    },
+    "after": {
+      "text": "A közös filmnézés 23:43-kor kezdődik, és 90 percig tart. Hány órakor ér véget?",
+      "answers": [
+        "00:58",
+        "01:28",
+        "01:13",
+        "02:13"
+      ]
+    },
+    "reason": "Egyértelmű folytatási szabály vagy valódi időpontszámítás; az eredeti helyesválasz-index és a kategória megmarad.",
+    "batch": "clock-challenges"
+  },
+  {
+    "id": "q-98ff7694f7e367dc8c55",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik sportoló nyerte meg a legtöbb olimpiai aranyérmet?",
+      "answers": [
+        "Carl Lewis",
+        "Michael Phelps",
+        "Larissa Latynina",
+        "Usain Bolt"
+      ]
+    },
+    "after": {
+      "text": "Melyik úszó nyert 23 olimpiai aranyérmet 2004 és 2016 között?",
+      "answers": [
+        "Carl Lewis",
+        "Michael Phelps",
+        "Larissa Latynina",
+        "Usain Bolt"
+      ]
+    },
+    "reason": "Időfüggő ranglista helyett forrással és lezárt időszakkal ellenőrzött kérdés. Forrás: https://www.worldaquatics.com/athletes/1001621/michael-phhelps/medals",
+    "batch": "dated-facts"
+  },
+  {
+    "id": "q-93fada9252c5d74916f9",
+    "priority": "P1",
+    "before": {
+      "text": "Ki nyerte a legtöbb Oscar-díjat a filmtörténetben?",
+      "answers": [
+        "Steven Spielberg",
+        "Meryl Streep",
+        "Walt Disney",
+        "Katharine Hepburn"
+      ]
+    },
+    "after": {
+      "text": "Ki vezette az Oscar-díjas személyek örökranglistáját az Akadémia 2016-os összesítésében?",
+      "answers": [
+        "Steven Spielberg",
+        "Meryl Streep",
+        "Walt Disney",
+        "Katharine Hepburn"
+      ]
+    },
+    "reason": "Időfüggő ranglista helyett forrással és lezárt időszakkal ellenőrzött kérdés. Forrás: https://awardsdatabase.oscars.org/Help/Statistics?file=Gen-NomsFacts.pdf",
+    "batch": "dated-facts"
+  },
+  {
+    "id": "q-7cde2e8e9ca5cb39f190",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik színésznő kapta a legtöbb Oscar-jelölést?",
+      "answers": [
+        "Judi Dench",
+        "Katharine Hepburn",
+        "Cate Blanchett",
+        "Meryl Streep"
+      ]
+    },
+    "after": {
+      "text": "Melyik színésznő kapta meg a 21. Oscar-jelölését 2018-ban?",
+      "answers": [
+        "Judi Dench",
+        "Katharine Hepburn",
+        "Cate Blanchett",
+        "Meryl Streep"
+      ]
+    },
+    "reason": "Időfüggő ranglista helyett forrással és lezárt időszakkal ellenőrzött kérdés. Forrás: https://www.oscars.org/sites/oscars/files/90th-oscars_sidebars.pdf",
+    "batch": "dated-facts"
+  },
+  {
+    "id": "q-4832933eb9398cd37676",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik ország a legnépesebb Afrikában?",
+      "answers": [
+        "Etiópia",
+        "Egyiptom",
+        "Dél-Afrika",
+        "Nigéria"
+      ]
+    },
+    "after": {
+      "text": "Melyik volt Afrika legnépesebb országa 2023-ban?",
+      "answers": [
+        "Etiópia",
+        "Egyiptom",
+        "Dél-Afrika",
+        "Nigéria"
+      ]
+    },
+    "reason": "Időfüggő ranglista helyett forrással és lezárt időszakkal ellenőrzött kérdés. Forrás: https://www.unfpa.org/sites/default/files/2023-05/Population%20Dynamics%20%26%20Data%20Evaluation%20Volume%203.pdf",
+    "batch": "dated-facts"
   }
 ]

@@ -59,3 +59,10 @@ test('az új humoros csomagok 18+ nélkül elérhetőek és 24 külön elemet ta
  }
  assert.ok(dilemmas.items.every(c=>Array.isArray(c)&&c.length>=3&&c[1]&&c[2]));
 });
+
+test('a passzolást egyetlen kihívás sem bünteti',()=>{
+ for(const p of packs)for(const c of p.cards){
+  const t=text(c);
+  assert.ok(!/büntetés[^.!?]*ha passzol|passzol[^.!?]*büntetés/i.test(t),p.id+': '+t);
+ }
+});

@@ -1,16 +1,18 @@
-# Tartalmi minőség – részjelentés
+# Tartalmi minőség – aktuális részjelentés
 
-Az audit nincs lezárva. Az alábbiak szerkesztői vélemények a célzottan áttekintett szövegekről, nem objektív pontszámok vagy teljes alkalmazásértékelések.
+Az audit még nincs lezárva. Az alábbiak szerkesztői vélemények a ténylegesen átnézett szövegekről, nem objektív pontszámok.
 
 | Szempont | Páros Est | Társasest |
 | --- | --- | --- |
-| Magyar nyelvhelyesség | Négy alkalmazásszöveg pontosabb, közvetlenebb | 50 hibás szerkezet javítva |
-| Természetesség | A „közösen mérlegeljétek” helyett beszélgetős mondat | 294 gépies szavazás egyedi átdolgozása |
-| Baráti hangnem | A közös igen megfogalmazása jól illik a játékhoz | Az új válaszok hétköznapi helyzeteket idéznek |
-| Humor | Teljes kártyaértékelés még szükséges | Az új szavazásokban változatosabb, helyzetből adódó humor |
-| Érthetőség | A kívánság elrejtése az eredménynézethez kötött | A 30 válaszkészlet ténylegesen kapcsolódik a kérdéshez |
-| Változatosság | Teljes értékelés nyitott | 264 megadott sablonos tétel lecserélve, saját válaszkészletekkel |
-| Játékélmény | A működés változatlan | A javított szavazások között több az érdemi választás |
-| UX-szövegek | Négy célzott javítás; teljes lektorálás nyitott | Teljes gomb- és szabályaudit nyitott |
+| Magyar nyelvhelyesség | A teljes kártyaforrás átolvasva; ragozási, nézőpontbeli és helyesírási hibák javítva | 50 kedvezményes szerkezet, mondatkezdettel hibásan összeálló feladványok és öt Activity18-kártya javítva |
+| Természetesség | Beszélgetősebb szabályok, pontosabb megszólítás | 294 szavazás egyedi átdolgozása; kevesebb sablonos fordulat |
+| Baráti hangnem | Közös döntés és büntetésmentes passz egyértelműbb | Közvetlenebb feliratok és hibaüzenetek |
+| Humor | A szókimondó felnőtt hangnem megmaradt | Az új szavazások humora változatosabb, a helyzetekhez kapcsolódik |
+| Érthetőség | A kategóriaegyezés és a választható pontozás valós működést ír le | 100 számsor egyértelműbb; 50 időpontkérdés valódi számolást kér |
+| Változatosság | Tematikus ismétlések további vizsgálata szükséges | A 264 megadott sablonos tétel lecserélve; 75 további rokon kérdéscsoport még elbírálandó |
+| Játékélmény | A határokra és passzra vonatkozó ellentmondások csökkentek | A javított feladványok több érdemi választást és megoldandó feladatot adnak |
+| UX-szövegek | Célzott javítások elkészültek, teljes dinamikus audit nyitott | Az Arcade utolsó gombja a végeredményt jelzi; a statikus feliratok átnézve, teljes dinamikus audit nyitott |
 
-5000 rekord szerkezeti vizsgálata elkészült. 344 bankjavítás készült; 698 számtani kérdés újraszámolva. Az összes tudáskérdés külső forrásos tényellenőrzése még nem történt meg. Részletes státusz: `PAROS_TARSAS_HU_AUDIT.md`, fájlleltár és azonosítók: `automated-inventory.json`, tételes változások: `quiz-corrections.json`.
+501 bankrekord javult, az 5000-es méret és az azonosítók megmaradtak. 998 számtani kérdés újraszámolva, öt ténykérdés külső forrással ellenőrizve. **3183 tudáskérdés forrásos ellenőrzése még nyitott.** A teljes bank kézi lektorálását sem állítjuk késznek.
+
+Részletes státusz: `PAROS_TARSAS_HU_AUDIT.md`. Tételes eredeti és új szövegek: `quiz-corrections.json`, `ui-corrections.json`. Rekordonkénti bizonyítékszint: `question-review-ledger.jsonl`. Játékonkénti lefedettség: `GAME_REVIEW_MATRIX.md`.

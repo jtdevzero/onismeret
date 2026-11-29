@@ -1,4 +1,4 @@
-const CACHE_NAME = 'homlok-v9';
+const CACHE_NAME = 'homlok-v10';
 const CORE = ['../theme.js?v=66', '../theme.css?v=66', './', './index.html', './styles.css?v=7', '../family-theme.css?v=1', './app.js?v=4', './data.js?v=4', './party-history.js?v=4', './round-recorder.js?v=4', './game-core.js', './favicon.svg', './manifest.webmanifest?v=4'];
 
 self.addEventListener('install', (event) => {

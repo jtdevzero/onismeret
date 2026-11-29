@@ -52,11 +52,11 @@ const g = () => R.games[R.view];
 const players = () => S.players.slice();
 
 const GAMES = {
-  impostor: { name: 'Impostor', emo: '🕵️', c: '#ff5d6c', desc: 'Egy valaki nem tudja a titkos szót. Ki az?' },
+  impostor: { name: 'Impostor', emo: '🕵️', c: '#ff5d6c', desc: 'Valaki nem tudja a titkos szót. Ki lehet az?' },
   never: { name: 'Én még soha nem…', emo: '🙈', c: '#ffcf3f', desc: 'Vallomások, kínos sztorik, nevetés.' },
   likely: { name: 'Ki a legvalószínűbb?', emo: '👉', c: '#4ad6e6', desc: 'Háromra mindenki mutat valakire.' },
   bomb: { name: 'Szóbomba', emo: '💣', c: '#ff8a3d', desc: 'Mondj egy szót, és add tovább, mielőtt robban!' },
-  wolf: { name: 'Vérfarkas', emo: '🐺', c: '#a98bff', desc: 'Mesélő app titkos szerepekkel, Maffia témában is.' },
+  wolf: { name: 'Vérfarkas', emo: '🐺', c: '#a98bff', desc: 'A telefon mesél, ti titkos szerepeket kaptok. Maffiaként is játszható.' },
   codes: { name: 'Kódnevek', emo: '🔤', c: '#4aa8ff', desc: 'Két csapat, egyszavas tippek, 25 kártya.' }
 };
 
@@ -514,7 +514,7 @@ V.likely = () => {
   if (s.phase === 'setup') return `${crewLine(0)}
     <div class="panel"><h3>Csomagok</h3>${catChips(D.likely, s, 'likelyCat')}
       ${!S.settings.spicy ? '<p class="muted small">A pikáns 18+ csomag a beállításokban kapcsolható be.</p>' : ''}
-      <p class="muted small">Felolvassátok a kérdést, a telefon visszaszámol, és háromra mindenki rámutat valakire. Akire a legtöbben mutattak, az kapja a címet. A végén kiderül, ki a társaság bajnoka.</p></div>
+      <p class="muted small">Felolvassátok a kérdést, a telefon visszaszámol, és háromra mindenki rámutat valakire. Akire a legtöbben mutattak, az kapja a címet. Ha megadtátok a neveket, jelöljétek ki a nyertest a telefonon; a címeket az Eredményeknél látjátok.</p></div>
     <button class="btn primary big" data-a="likelyStart" ${s.cats.length ? '' : 'disabled'}>Kezdjük</button>`;
   if (s.phase === 'end') {
     const rows = Object.entries(s.tally).sort((a, b) => b[1].length - a[1].length);
@@ -581,7 +581,7 @@ V.bomb = () => {
     </div>
     ${scoreBoard(s.losses, 'Robbanások')}
     <button class="btn primary big" data-a="bombArm">Élesítés 💣</button>`;
-  if (s.phase === 'end') return `<div class="panel"><h2>A Szóbomba eredménye mentve</h2><p class="muted">A legkevesebb robbanás nyer. Az estpontozáshoz a robbanások negatívját mentjük.</p></div>${scoreBoard(s.losses, 'Robbanások')}<button class="btn primary big" data-a="bombSetup">Folytatjuk</button>`;
+  if (s.phase === 'end') return `<div class="panel"><h2>A Szóbomba eredménye mentve</h2><p class="muted">A legkevesebb robbanás nyer. Az este összesítésében minden robbanás 1 pont levonást jelent.</p></div>${scoreBoard(s.losses, 'Robbanások')}<button class="btn primary big" data-a="bombSetup">Folytatjuk</button>`;
   if (s.phase === 'armed') return `
     <div class="bigcard">
       <div class="kicker">${esc(s.prompt.k)}</div>
