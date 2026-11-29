@@ -31,7 +31,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 - [ ] Játékmenet-végi közös összefoglaló.
 - [ ] Saját est összeállítása.
-- [ ] Kedvenc játékok és gyorsindítás (a meglévő kártyakedvencek külön kezelendők).
+- [~] Kedvenc játékok és gyorsindítás: a játékbeállításból csillagozható játékok a kezdőlapon gyorsindítóként szerepelnek; alapból csak memóriában élnek, opcionális helyi tárolással. Böngészős regressziós teszt hozzáadva, eredménye még ellenőrizendő.
 - [ ] Finom hang- és haptikus visszajelzések.
 - [x] Második telefonos mód külön megtervezése: `MASODIK_TELEFON_TERV.md` protokollal, adatvédelmi elvárásokkal és tesztforgatókönyvekkel. Megvalósítás még nincs; jelenleg egy telefonos és helyi, szerver nélküli modell.
 
@@ -40,7 +40,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 | Teszt | Eredmény | Megjegyzés |
 | --- | --- | --- |
 | `node --test paros/tests/content.test.cjs paros/tests/jackpot.test.cjs` | 11/11 sikeres | Tiltott témák, hossz, csomagismétlés, új humoros csomagok, címkék, jackpot |
-| `node paros/tests/run.cjs` | Blokkolva | Hiányzó Chromium futtatható állomány |
+| `node paros/tests/run.cjs` | Blokkolva | Hiányzó Chromium futtatható állomány; a böngészőletöltés 403-as hibával meghiúsult. Kedvenc játékokra is bővített teszt |
 | `node paros/tests/jackpot-browser.cjs` | Nem futtatott | Ugyanaz a böngészőfeltétel |
 | `node paros/tests/a11y.cjs` | Nem futtatott | Chromium és `axe-core` telepítés szükséges |
 

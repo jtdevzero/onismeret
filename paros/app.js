@@ -151,9 +151,19 @@ let adult = false,
   arc = null;
 // Közös lista és jelölt kártyák: alapból csak memóriában, tárolás külön kapcsolóval (külön kulcsok).
 const TOGETHER_KEY = 'paros.together.v1',
-  MARKS_KEY = 'paros.marks.v1';
+  MARKS_KEY = 'paros.marks.v1',
+  GAME_FAV_KEY = 'paros.favorite-games.v1';
 let together = { remember: false, items: [] },
-  marks = { remember: false, fav: [], never: [] };
+  marks = { remember: false, fav: [], never: [] },
+  favoriteGames = { remember: false, keys: [] };
+try {
+  const stored = JSON.parse(localStorage.getItem(GAME_FAV_KEY));
+  if (stored && Array.isArray(stored.keys))
+    favoriteGames = {
+      remember: true,
+      keys: [...new Set(stored.keys.filter(key => typeof key === 'string' && Object.hasOwn(GAMES, key)))]
+    };
+} catch {}
 try {
   const t = JSON.parse(localStorage.getItem(TOGETHER_KEY));
   if (t && Array.isArray(t.items))
@@ -183,6 +193,7 @@ function saveStore(key, on, data) {
 }
 const saveTogether = () => saveStore(TOGETHER_KEY, together.remember, { items: together.items });
 const saveMarks = () => saveStore(MARKS_KEY, marks.remember, { fav: marks.fav, never: marks.never });
+const saveFavoriteGames = () => saveStore(GAME_FAV_KEY, favoriteGames.remember, { keys: favoriteGames.keys });
 // Saját kártyák: alapból csak memóriában; a tárolás külön kapcsolóval kérhető.
 const CUSTOM_KEY = 'paros.custom.v1',
   KIND = { talk: 'Beszélgetés', truth: 'Igazság', dare: 'Kihívás' };
@@ -452,7 +463,8 @@ function daily() {
 }
 function homeExtras() {
   const visible = together.items.map((x, i) => [x, i]).filter(([x]) => !x.adult || adult);
-  return `<section class="panel"><span class="eyebrow">A mai kérdésetek</span><p class="question daily">${esc(daily())}</p></section>
+  const favorites = favoriteGames.keys.filter(key => !GAMES[key].adult || adult);
+  return `${favorites.length ? `<section class="panel favorite-games"><span class="eyebrow">Egy érintésre</span><h2>Kedvenc játékaitok</h2><div class="favorite-grid">${favorites.map(key => `<a class="btn" href="#${key}">${esc(GAMES[key].name)}</a>`).join('')}</div></section>` : ''}<section class="panel"><span class="eyebrow">A mai kérdésetek</span><p class="question daily">${esc(daily())}</p></section>
  <details class="panel fold evening-planner" id="evening-planner" open><summary>Találjuk ki a mai estét!</summary><p class="muted small">Csak három gyors választás, és ajánlunk egy hozzátok illő játékot. A megadott időkeret becslés, nem időzített kötelezettség.</p><form class="wizard" data-a="plan"><div class="wizard-grid"><label for="plan-min">Mennyi időtök van?<select id="plan-min" name="min"><option value="20">20 perc</option><option value="40" selected>40 perc</option><option value="60">60 perc</option></select></label><label for="plan-mood">Milyen a hangulat?<select id="plan-mood" name="mood">${Object.entries(
    MOODS
  )
@@ -521,7 +533,7 @@ function setup(key) {
     )
     .join(
       ''
-    )}</select></label>${key === 'memories' ? '<label for="since">Mióta vagytok együtt? (nem kötelező)<input id="since" name="since" type="month"></label>' : ''}${g.type === 'truth' ? '<label class="check"><input name="score" type="checkbox"><span>Pontozzunk: az igazság 1, a kihívás 2 pont, a passz 0. Mínusz pont nincs.</span></label>' : ''}${key === 'truth' && pack.id === 'naughty' ? '<label class="check"><input name="escalate" type="checkbox"><span>Fokozatosan durvuljon: a kör első harmada a Flört és szikra csomagból jön.</span></label>' : ''}${['talk', 'truth'].includes(g.type) && !g.spin && custom.cards.length ? `<label for="custom-mode">Saját kártyák<select id="custom-mode" name="custom"><option value="mix">Keverve a csomaggal</option><option value="only">Csak a sajátjaink</option><option value="none">Nélkülük</option></select></label>` : ''}${(g.adult || pack.adult) && !adult ? '<label class="check"><input name="adult" type="checkbox" required><span>Mindketten elmúltunk 18 évesek, és szeretnénk megnyitni ezt a játékot.</span></label>' : ''}<button class="btn primary">Kezdjük · ${esc(prefs.names.join(' és '))}</button></form>`;
+    )}</select></label>${key === 'memories' ? '<label for="since">Mióta vagytok együtt? (nem kötelező)<input id="since" name="since" type="month"></label>' : ''}${g.type === 'truth' ? '<label class="check"><input name="score" type="checkbox"><span>Pontozzunk: az igazság 1, a kihívás 2 pont, a passz 0. Mínusz pont nincs.</span></label>' : ''}${key === 'truth' && pack.id === 'naughty' ? '<label class="check"><input name="escalate" type="checkbox"><span>Fokozatosan durvuljon: a kör első harmada a Flört és szikra csomagból jön.</span></label>' : ''}${['talk', 'truth'].includes(g.type) && !g.spin && custom.cards.length ? `<label for="custom-mode">Saját kártyák<select id="custom-mode" name="custom"><option value="mix">Keverve a csomaggal</option><option value="only">Csak a sajátjaink</option><option value="none">Nélkülük</option></select></label>` : ''}${(g.adult || pack.adult) && !adult ? '<label class="check"><input name="adult" type="checkbox" required><span>Mindketten elmúltunk 18 évesek, és szeretnénk megnyitni ezt a játékot.</span></label>' : ''}<button class="btn primary">Kezdjük · ${esc(prefs.names.join(' és '))}</button></form><div class="favorite-toggle">${btn('gameFav', favoriteGames.keys.includes(key) ? '♥ Kedvenc játék · eltávolítás' : '♡ Kedvenc játékhoz adom', key)}<label class="check"><input type="checkbox" data-store="gamefav" ${favoriteGames.remember ? 'checked' : ''}><span>Kedvenc játékaimat jegyezze meg ez a telefon.</span></label></div>`;
 }
 function start(key, consent, length, packId = 'base', opts = {}) {
   const g = GAMES[key],
@@ -1068,6 +1080,13 @@ A.surprise = () => {
   const key = keys[Math.floor(Math.random() * keys.length)];
   if (key) go(key);
 };
+A.gameFav = key => {
+  if (!Object.hasOwn(GAMES, key)) return;
+  favoriteGames.keys = favoriteGames.keys.includes(key)
+    ? favoriteGames.keys.filter(item => item !== key)
+    : [...favoriteGames.keys, key];
+  saveFavoriteGames();
+};
 A.resume = () => go('play');
 A.mood = () => {
   moodLight = !moodLight;
@@ -1376,6 +1395,11 @@ document.addEventListener('change', e => {
   if (e.target.dataset.store === 'marks') {
     marks.remember = e.target.checked;
     saveMarks();
+    return;
+  }
+  if (e.target.dataset.store === 'gamefav') {
+    favoriteGames.remember = e.target.checked;
+    saveFavoriteGames();
     return;
   }
   const key = e.target.dataset.packGame;

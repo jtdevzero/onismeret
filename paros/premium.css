@@ -32,3 +32,8 @@ body{background:radial-gradient(ellipse at 80% 0%,#5a35404d,transparent 50%),var
 .evening-planner label{font-weight:600;color:var(--text)}
 .evening-planner .btn.primary{width:100%}
 @media(max-width:620px){.evening-planner{padding:22px}.evening-planner summary{font-size:27px}}
+.favorite-toggle{display:grid;gap:12px;border-top:1px solid #e8bea133;padding-top:18px}
+.favorite-toggle>.btn{justify-self:start}
+.favorite-toggle .check{font-size:14px;color:var(--muted)}
+.favorite-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.favorite-games h2{margin:8px 0 18px}
