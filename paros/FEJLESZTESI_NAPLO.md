@@ -6,14 +6,14 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## P0 – Alapvető minőség
 
-- [~] Teljes mobilos és asztali böngészős regressziós teszt. A meglévő Playwright-csomag 320/880 px nézeteket és játékfolyamatokat céloz, de ezen a futtatókörnyezeten a `/usr/bin/chromium` hiányzó belső binárisa miatt nem indul. A `.github/workflows/paros-regression.yml` CI-folyamat működik; az első futás 320 px-nél túl magas kezdőlapot/kártyát jelzett. Kompakt mobil CSS javítás került be, újbóli futtatás szükséges. Külön 320/390/768/1024 px képernyőképes QA-artefaktumot generálunk.
-- [~] Titkos válaszadás és adatvédelmi folyamatok ellenőrzése. Kódszintű kontroll: memóriában tartott válaszok, képernyőtakarás, összevetés utáni törlés; böngészőben még ellenőrizendő.
-- [~] 14 játék indításának és befejezésének végigtesztelése. A teljes csomag meglévő tesztjei több titkos választós, jackpot és felnőtt játékmódot fednek le; új teszt hét közvetlen beszélgetős/kockás/szerepjáték módot teljes körig játszik. A legújabb tesztkiegészítés CI-eredménye még várat magára.
+- [~] Teljes mobilos és asztali böngészős regressziós teszt. A GitHub Actions Playwright-folyamata az új arculatot tartalmazó `f6a4541` commiton sikeres; a 320/880 px regresszió fut, és 320/390/768/1024 px képernyőképek készülnek. A jelen kör teljes, egységesített felületei új CI-futást igényelnek; helyi böngésző a hibás Chromium-telepítés miatt nem érhető el.
+- [~] Titkos válaszadás és adatvédelmi folyamatok ellenőrzése. Kódszintű kontroll: memóriában tartott válaszok, képernyőtakarás, összevetés utáni törlés; a GitHub CI-ben a titkos válaszadás/átadás regressziós tesztjei sikeresek. Valódi eszközös, két résztvevős ellenőrzés még szükséges.
+- [~] 14 játék indításának és befejezésének végigtesztelése. Mind a 14 játék beállítóképernyője CI-ben ellenőrzött; a közvetlen beszélgetős/kockás/szerepjáték és titkos választós módokhoz automatikus végigjátszás tartozik, a jackpotnak külön böngészős tesztje van. A kézi, eszközös 14/14 átvételi teszt hátravan.
 - [~] Felnőtt tartalmak és határszűrés felülvizsgálata. A tiltott mintákra, jelölőkre és a jackpot szűrésére vonatkozó automatizált tesztek sikeresek; a szövegek teljes manuális szerkesztői felülvizsgálata hátravan.
 
 ## P1 – Prémium megújulás
 
-- [~] Egységes design system és CSS-rendezés. A `premium.css` korábbi ütköző tokenjeit összevontuk; közös szín-, fókusz-, kártya- és interakciós szabályok kerültek be. A történetileg egymásra rakott `style.css` teljes tisztítása és eszközös vizuális QA még hátravan.
+- [~] Egységes design system és CSS-rendezés. A jóváhagyott meleg bordó–terrakotta–pezsgő arculat minden képernyőn, a játékbeállításokon, választógombokon, értesítéseken, beállításokon és a jackpot kártyakeretén is egységesítve. A CSS közös betű-, fókusz- és interakciós tokeneket használ; a régi `style.css` teljes szerkezeti takarítása és vizuális QA még hátravan.
 - [~] Kezdőlap és játékkatalógus áttervezése. A meleg, szerkesztőségi kártyák mellé az esti ajánló, kész játékívek, saját est és napi kérdés a 14 elemű katalógus elé került. Teljes információarchitektúra- és vizuális QA még hátravan.
 - [~] Hangulatalapú intelligens játékajánló. A korábbi működő 3 paraméteres ajánló látható, nyitott, hangsúlyos felületet kapott; bővebb hangulatok és determinisztikus ajánlási tesztek hátravan.
 - [~] Egységes játékkártyák, animációk és átadási képernyők. A titkos válaszok, a privát határlisták és a képernyőtakarás közös átadófelületet használ; CSS-alapú lakatpiktogramot, egységes kártyasarkokat, választásjelzéseket és visszafogott átmeneteket kaptak. A CI vizuális csomag már a privát átadást és a beszélgetőkártyát is lefényképezi, személyes válaszok nélkül. Eszközös vizuális QA még kell.
@@ -47,6 +47,6 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 ## Következő ellenőrzési kapu
 
 1. Teljes Playwright + axe teszt működő böngészős CI-n. A `fb124ca` commitnál a teljes tesztcsomag sikeres volt; a következő futás a megváltozott képernyőtakaró feliratot ellenőrző régi teszt miatt hibázott. A tesztet a tényleges titkossági feltételekre javítottuk; az új futás szükséges.
-2. 360/390/430/768/1024/1440 px vizuális ellenőrzés, fókusz- és kontrasztvizsgálat.
+2. 320/390/768/1024 px CI-képek és WCAG axe ellenőrzések, majd 430/1440 px és valódi mobilos szemrevételezés, fókusz- és kontrasztvizsgálat. A CI-képek már a beállításokat és a jackpot indulását is tartalmazzák.
 3. 14 játék végigjátszása, 18+ határlisták és titkos válaszadás kézi ellenőrzése.
 4. Csak sikeres QA és kifejezett jóváhagyás után merge a `main` ágba.

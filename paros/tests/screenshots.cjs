@@ -32,6 +32,10 @@ const server=http.createServer((req,res)=>{
       await page.screenshot({path:path.join(OUT,`handoff-${width}.png`),fullPage:true});
       await page.evaluate(()=>{run=null;start('closer',false,6);render();});
       await page.screenshot({path:path.join(OUT,`card-${width}.png`),fullPage:true});
+      await page.evaluate(()=>{run=null;go('settings');});
+      await page.screenshot({path:path.join(OUT,`settings-${width}.png`),fullPage:true});
+      await page.evaluate(()=>{go('jackpot');});
+      await page.screenshot({path:path.join(OUT,`jackpot-setup-${width}.png`),fullPage:true});
       await page.close();
     }
   }finally{await browser.close();server.close();}
