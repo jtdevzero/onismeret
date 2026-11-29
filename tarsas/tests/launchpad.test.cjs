@@ -31,6 +31,16 @@ test('Prémium indító nem duplázza a régi hero blokkot, és megőrzi a katal
   assert.match(html,/Szóbomba/);
   assert.doesNotMatch(html,/Régi kiemelés/);
 });
+test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabállyal',()=>{
+  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+  const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+  const style=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  const version=html.match(/studio\.css\?v=(\d+)/)?.[1];
+  assert.ok(version);
+  assert.match(sw,new RegExp(`studio\\.css\\?v=${version}`));
+  assert.match(style,/prefers-reduced-motion/);
+  assert.match(style,/--studio-emerald/);
+});
 test('Szobakódos csatlakozás érvénytelen kód esetén nem navigál',()=>{
   const {context,nodes,visited}=launchHarness();
   nodes['launch-room-code'].value='BAD';

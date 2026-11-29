@@ -7,5 +7,6 @@
 .profile-choice {display:grid;place-items:center;width:42px;height:42px;border:1px solid #7489a477;border-radius:12px;background:#283750;font-size:25px;color:white;cursor:pointer;}
 .profile-choice.chosen {border:2px solid #f5ce7b;background:#465473;}.profile-choice:focus-visible {outline:3px solid #f5ce7b;outline-offset:2px;}
 .profile-card>.btn {font-size:14px;min-height:44px;}
+.profile-history {border-top:1px solid #8195b44d;padding-top:18px;}.profile-history h3{margin:0 0 8px;}.profile-history p{font-size:14px;color:#c3d1df;}
 @media(max-width:650px){.profile-card{grid-template-columns:54px minmax(0,1fr);gap:12px;padding:14px;}.profile-face{width:54px;height:54px;font-size:33px;}.profile-card>.btn{grid-column:2;justify-self:start;}.profile-choice{width:44px;height:44px;}}
 @media(prefers-reduced-motion:reduce){.profile-card *{animation:none!important;transition:none!important;}}
