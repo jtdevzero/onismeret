@@ -77,6 +77,10 @@ main {animation:studio-enter .3s ease both;}
 .studio-avatar-art {display:block;width:100%;height:100%;background-image:url('images/studio-avatars.webp');background-size:400% 300%;background-position:var(--avatar-x) var(--avatar-y);background-repeat:no-repeat;}
 .profile-face .studio-avatar-art {width:64px;height:64px;}
 .profile-choice .studio-avatar-art {width:100%;height:100%;}
+.evening-leaderboard-row .evening-avatar {display:inline-block;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background-color:#203c45;vertical-align:middle;}
+.evening-leaderboard-row {grid-template-columns:42px 42px minmax(0,1fr) auto;}
+.hub-score-player {display:inline-flex;align-items:center;gap:8px;min-width:0;}
+.hub-score-player .evening-avatar {display:inline-block;width:32px;height:32px;flex:0 0 32px;border-radius:9px;background-color:#203c45;}
 .game-art {height:155px;}
 .game.cover-card::after {top:98px;background:linear-gradient(transparent,#172838);}
 .game-index {background:#081421c9;border-color:#ffffff38;color:#fff;}
@@ -121,6 +125,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   .game.cover-card::before,.game-art{height:122px;}.game.cover-card::after{top:76px;height:49px;}.card-category{margin-top:123px;font-size:10px;}
   .game.cover-card b{font-size:clamp(21px,5vw,26px);}.game.cover-card small{font-size:12px;}.game.cover-card .card-meta{font-size:11px;}
   .night-dock{bottom:auto;border-radius:18px;}
+  .evening-leaderboard-row {grid-template-columns:32px 38px minmax(0,1fr);gap:8px;}
+  .evening-leaderboard-row .evening-avatar {width:38px;height:38px;flex-basis:38px;}
+  .evening-leaderboard-row .evening-points {grid-column:3;}
   .hub-entry{padding:23px 18px;border-radius:21px;}
 }
 @media(max-width:360px){.games{grid-template-columns:1fr;}.game.cover-card{min-height:275px;}.game.cover-card::before,.game-art{height:145px;}.card-category{margin-top:146px;}}

@@ -189,7 +189,7 @@
         totals.set(entry.name, totals.get(entry.name) + entry.points);
       });
     });
-    return [...totals].sort((a,b)=>b[1]-a[1]).map(([name,points],i)=>`<div class="hub-score-row"><span>${i+1}. ${esc(name)}</span><strong>${points} pont</strong></div>`).join('');
+    return [...totals].sort((a,b)=>b[1]-a[1]).map(([name,points],i)=>`<div class="hub-score-row"><span class="hub-score-player">${i+1}. ${leaderboardAvatar(name)} ${esc(name)}</span><strong>${points} pont</strong></div>`).join('');
   };
   V.hub = () => {
     const game = hubGames[R.hubGame] || hubGames.activity18;
@@ -238,10 +238,16 @@
   const leaderboard = rows => rows.map(([name, points]) => ({
     name, points, rank: 1 + rows.filter(([, other]) => other > points).length
   }));
+  const avatarIds = ['fox','panda','bear','rabbit','penguin','frog','unicorn','dragon','wizard','fairy','lion','octopus'];
+  const leaderboardAvatar = name => {
+    const id = S.avatarPrefs && Object.prototype.hasOwnProperty.call(S.avatarPrefs, name) ? S.avatarPrefs[name] : 'fox';
+    const index = Math.max(0, avatarIds.indexOf(id));
+    return `<span class="evening-avatar studio-avatar-art" style="--avatar-x:${(index%4)*100/3}%;--avatar-y:${Math.floor(index/4)*50}%" aria-hidden="true"></span>`;
+  };
   const leaderboardMarkup = rows => {
     const standing = leaderboard(rows);
     return `<div class="evening-leaderboard" aria-label="Az este ranglistája">${standing.map(({ name, points, rank }) =>
-      `<div class="evening-leaderboard-row"><span class="evening-rank" aria-label="${rank}. helyezés">${rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank + '.'}</span><b>${esc(name)}</b><span class="evening-points">${points} estpont</span></div>`
+      `<div class="evening-leaderboard-row"><span class="evening-rank" aria-label="${rank}. helyezés">${rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank + '.'}</span>${leaderboardAvatar(name)}<b>${esc(name)}</b><span class="evening-points">${points} estpont</span></div>`
     ).join('')}</div>`;
   };
   const eveningScores = () => {
