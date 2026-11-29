@@ -39,6 +39,7 @@
       <div class="launch-actions">
         <button class="launch-button launch-main" data-a="launchBrowse">Játék indítása</button>
         <a class="launch-button launch-online" href="${quizUrl}">Élő kvízaréna</a>
+        <button class="launch-button launch-discover" data-a="nav" data-v="recommend">Segíts választani <span aria-hidden="true">↗</span></button>
       </div>
     </div>
     <div class="launch-join"><span class="launch-icon" aria-hidden="true">✦</span><h3>Van már szobakódod?</h3>
@@ -49,7 +50,7 @@
     </div>
   </section>` + originalHome()
     .replace(/<section class="portal-hero"[\s\S]*?<\/section>/, '')
-    .replace(/<section class="hub-entry" aria-labelledby="live-quiz-title">[\s\S]*?<\/section>/, '')
+    .replace(/<section class="hub-entry" aria-labelledby="live-quiz-title">[\s\S]*?<\/section>/g, '')
     .replace(/(<div class="games">)/, searchMarkup() + '$1');
 
   A.launchBrowse = () => {
