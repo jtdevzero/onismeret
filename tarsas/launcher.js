@@ -35,17 +35,18 @@
   };
   V.home = () => { scheduleSearch(); return `<section class="launchpad" aria-labelledby="launch-title">
     <div class="launchpad-copy">
-      <span class="launch-eyebrow">TÁRSASEST · JÁTÉKKONZOL</span>
-      <h2 id="launch-title">Egy este.<br><em>Végtelen játék.</em></h2>
-      <p>Indítsatok közös játékot, vagy hívjátok össze a társaságot egy élő, többtelefonos kvízre.</p>
+      <span class="launch-eyebrow"><span aria-hidden="true">✳</span> TÁRSASEST · A TI JÁTÉKÉJSZAKÁTOK</span>
+      <h2 id="launch-title">Ma este<br><em>mindenki játszik.</em></h2>
+      <p>Jön a nevetés, a nagy blöff és a „na jó, még egy kör”. Válasszatok játékot, a többi már a társaságon múlik.</p>
       <div class="launch-actions">
-        <button class="launch-button launch-main" data-a="launchBrowse">Játék indítása</button>
-        <a class="launch-button launch-online" href="${quizUrl}">Élő kvízaréna</a>
-        <button class="launch-button launch-discover" data-a="nav" data-v="recommend">Segíts választani <span aria-hidden="true">↗</span></button>
+        <button class="launch-button launch-main" data-a="launchBrowse">✦ Játékot választok</button>
+        <a class="launch-button launch-online" href="${quizUrl}">⚡ Élő kvíz</a>
+        <button class="launch-button launch-discover" data-a="nav" data-v="recommend">Nem tudunk dönteni ↗</button>
       </div>
+      <p class="launch-postscript"><span aria-hidden="true">★</span> Telefonokat elő. Barátokat ide. Kezdődhet!</p>
     </div>
-    <div class="launch-join"><span class="launch-icon" aria-hidden="true">✦</span><h3>Van már szobakódod?</h3>
-      <p>Csatlakozz a többiekhez a saját telefonodról.</p>
+    <div class="launch-join"><span class="launch-icon" aria-hidden="true">✦</span><h3>Van titkos kódod?</h3>
+      <p>Lépj be a többiek kvízszobájába!</p>
       <label for="launch-room-code">Hatjegyű szobakód</label>
       <div class="launch-code-row"><input id="launch-room-code" maxlength="6" minlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC234" aria-describedby="launch-code-help"><button data-a="launchJoin" aria-label="Csatlakozás a megadott szobakóddal">Belépés</button></div>
       <span id="launch-code-help" class="launch-code-help" role="status">A kódot a házigazdától kapod meg.</span>

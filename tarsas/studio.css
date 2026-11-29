@@ -161,3 +161,68 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   .launchpad .launch-actions{flex-wrap:wrap;}
   .game.standalone-game{min-width:0;}
 }
+
+/* Friends Night — an illustrated, warm, nostalgic party console. */
+:root{--studio-gold:#ffd56f;--studio-mint:#baf0d5;--studio-bg:#08171b;--studio-surface:#112529;--studio-surface-2:#18343a;--studio-line:#7fa69a69;}
+body{background:radial-gradient(circle at 4% 8%,#164b45 0,transparent 34%),radial-gradient(circle at 92% 54%,#333a3d 0,transparent 44%),#08171b;}
+.top{background:#0b2021ee;border-bottom-color:#ffd56f2d;}
+.brand-symbol{color:#ffce66;transform:rotate(-12deg);}
+.launchpad{min-height:485px;grid-template-columns:minmax(0,1.16fr) minmax(275px,.67fr);background:linear-gradient(90deg,#071a1bea 0%,#09251edc 40%,#08241c30 75%),url('images/friends-night-hero.webp') 65% 50%/cover no-repeat,#06221c;border:1px solid #ffc65b87;box-shadow:0 25px 0 -18px #f9b95eaa,0 33px 80px #0008;border-radius:30px;}
+.launchpad::before{content:"";z-index:0;left:auto;right:-65px;top:-90px;width:260px;height:260px;border:2px dashed #f9d87847;box-shadow:none;}
+.launchpad::after{content:"✳";color:#ffe19e;right:18px;top:11px;font-size:31px;}
+.launchpad-copy{max-width:620px;}
+.launch-eyebrow{display:inline-flex;align-items:center;gap:9px;max-width:100%;padding:8px 12px;background:#0b342de6;border:1px solid #ffdd7e7a;border-radius:999px;font-size:11px;letter-spacing:.1em;color:#fff0ba;}
+.launch-eyebrow span{font-size:19px;line-height:1;color:#ffcd68;}
+.launchpad h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(53px,5.5vw,84px);line-height:1.01;margin:20px 0 20px;max-width:650px;text-wrap:balance;text-shadow:0 3px 28px #03171690;}
+.launchpad h2 em{color:#ffd36b;font-style:italic;}
+.launchpad-copy>p:not(.launch-postscript){color:#eff9ed;font-size:clamp(16px,1.45vw,19px);max-width:510px;line-height:1.52;text-shadow:0 2px 16px #001c1999;}
+.launch-button{min-height:56px;border-radius:16px;font-weight:850;}
+.launch-main{background:#ffd263;color:#162829;box-shadow:0 7px 0 #b67c2e,0 14px 28px #0005;border-color:#ffe5a4;}
+.launch-main:active{transform:translateY(4px);box-shadow:0 3px 0 #b67c2e,0 8px 19px #0005;}
+.launch-online{background:#f7efdded;color:#143230;border-color:#fff9e3;font-weight:850;}
+.launch-online:hover{background:#fff9e9;color:#143230;}
+.launch-discover{color:#ffe9b4;font-weight:800;text-decoration:underline;text-underline-offset:5px;}
+.launch-postscript{display:flex;align-items:center;gap:9px;color:#e6f8db;font-size:13px!important;letter-spacing:.01em;margin:22px 0 0;}
+.launch-postscript span{color:#ffd36b;font-size:17px;}
+.launch-join{background:linear-gradient(145deg,#0b2927ed,#09211ff2);border:1px solid #ffe3a86b;box-shadow:0 14px 32px #0009;backdrop-filter:blur(5px);}
+.launch-join h3{font-size:clamp(25px,2.8vw,34px);font-weight:700;}
+.launch-code-row button{background:#ffd263;color:#132b26;}
+.night-overview{background:linear-gradient(120deg,#124842,#17373a 62%,#254340);border-color:#90d0af64;}
+.night-overview h2{color:#fff3d9;}
+.night-random{background:#ffd263!important;}
+.portal-library{background:linear-gradient(170deg,#153b3bde,#10292ee8);border-color:#a4cab77a;}
+.browse-chip{border-radius:999px;background:#244c4d;border-color:#9ab8aa72;}
+.browse-chip.active{background:#ffd263;color:#132d2c;}
+.game.cover-card{background:linear-gradient(165deg,#1d3b3e,#112b33);border-color:#c2d6bb55;box-shadow:0 10px 0 -6px #315451,0 18px 30px #0005;}
+.game.cover-card::before{filter:saturate(1.15) contrast(1.03);}
+.game.cover-card:nth-child(4n+1){--card-warm:#ffd46c;}
+.game.cover-card:nth-child(4n+2){--card-warm:#fdad80;}
+.game.cover-card:nth-child(4n+3){--card-warm:#a8e7cb;}
+.game.cover-card:nth-child(4n){--card-warm:#d2b8ff;}
+.game.cover-card .game-index{background:#122e2ef0;border:1px solid var(--card-warm);color:var(--card-warm);}
+.game.cover-card .card-category{color:var(--card-warm);}
+.game.cover-card b{font-family:Georgia,"Times New Roman",serif;}
+.game.cover-card:hover,.game.cover-card:focus-visible{border-color:var(--card-warm);box-shadow:0 10px 0 -6px var(--card-warm),0 19px 42px #0008;}
+.night-dock{background:#0c2a2cf5;border-color:#a9d9c371;}
+.night-dock button:focus-visible{outline:3px solid #ffd263;outline-offset:-3px;}
+@media(max-width:900px){.launchpad{grid-template-columns:1fr;background-position:60% center;}.launchpad-copy{max-width:650px;}.launch-join{max-width:570px;}}
+@media(max-width:620px){
+  .launchpad{display:flex;flex-direction:column;gap:16px;min-height:0;padding:0 18px 22px;background:#0b2c2b;border-radius:24px;overflow:hidden;}
+  .launchpad::before{position:relative;left:auto;right:auto;top:auto;display:block;width:calc(100% + 36px);height:205px;margin:0 -18px -2px;border:0;border-radius:0;background:linear-gradient(0deg,#0b2c2b 0%,#0b2c2b00 28%),url('images/friends-night-hero.webp') 75% 42%/cover no-repeat;box-shadow:none;flex-shrink:0;}
+  .launchpad::after{top:9px;right:17px;}
+  .launchpad-copy{z-index:1;max-width:none;}
+  .launch-eyebrow{font-size:10px;letter-spacing:.045em;}
+  .launchpad h2{font-size:clamp(39px,10.7vw,59px);margin:13px 0 11px;letter-spacing:-.055em;}
+  .launchpad-copy>p:not(.launch-postscript){font-size:16px;line-height:1.5;}
+  .launch-actions{gap:10px;margin-top:18px;}
+  .launch-actions .launch-button{min-height:51px;font-size:14px;padding:10px 13px;}
+  .launch-actions .launch-discover{flex-basis:100%;min-height:40px;}
+  .launch-postscript{font-size:12px!important;margin:8px 0 0;}
+  .launch-join{width:100%;padding:17px 16px;background:#103b36;border-radius:17px;}
+  .launch-join h3{font-size:25px;}
+  .portal-library{padding:19px 13px 24px;}
+  .game.cover-card{border-radius:19px;}
+  .night-dock{border-radius:17px;}
+}
+@media(max-width:350px){.launchpad::before{height:175px;}.launchpad h2{font-size:38px;}.launch-actions{flex-direction:column;}.launch-actions .launch-button{width:100%;}}
+@media(prefers-reduced-motion:reduce){.launch-main:active{transform:none;}.game.cover-card:hover,.game.cover-card:focus-visible{transform:none;}}

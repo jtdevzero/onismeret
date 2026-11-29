@@ -1,9 +1,9 @@
 /* Verziózott, teljes offline csomag. Az új változat megvárja a régi játéklapok bezárását. */
-const CACHE = 'tarsas-v50';
+const CACHE = 'tarsas-v51';
 const HP = ['index.html', 'app.js', 'style.css', 'questions.js', 'images/castle-night-photo.webp', ...['owl', 'diary', 'map', 'goblet', 'quill', 'potion', 'locket', 'hallows'].map(name => 'images/' + name + '.webp')].map(file => 'harry-potter/' + file);
-const SHELL = [...HP, './', 'index.html', 'style.css?v=50', 'data.js?v=50', 'app.js?v=50',
-  'games-party.js?v=50', 'games-social.js?v=50', 'games-bluff.js?v=50', 'games-quiz.js?v=50', 'enhancements.js?v=50', 'games-dreams.js?v=50', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
-  'atkozott/', 'atkozott/index.html', 'premium.css?v=50', 'nightfall.css?v=50', 'launcher.css?v=50', 'launcher.js?v=50', 'profiles.css?v=50', 'profiles.js?v=50', 'studio.css?v=50', 'gameplay.css?v=50', 'updates.js?v=50', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const SHELL = [...HP, './', 'index.html', 'style.css?v=51', 'data.js?v=51', 'app.js?v=51',
+  'games-party.js?v=51', 'games-social.js?v=51', 'games-bluff.js?v=51', 'games-quiz.js?v=51', 'enhancements.js?v=51', 'games-dreams.js?v=51', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/friends-night-hero.webp', 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
+  'atkozott/', 'atkozott/index.html', 'premium.css?v=51', 'nightfall.css?v=51', 'launcher.css?v=51', 'launcher.js?v=51', 'profiles.css?v=51', 'profiles.js?v=51', 'studio.css?v=51', 'gameplay.css?v=51', 'updates.js?v=51', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'homlok/', 'homlok/index.html', 'homlok/styles.css?v=7', 'homlok/app.js?v=4', 'homlok/data.js?v=4',
   'homlok/party-history.js?v=4', 'homlok/round-recorder.js?v=4', 'homlok/game-core.js', 'homlok/favicon.svg',
   'homlok/manifest.webmanifest?v=4', 'homlok/service-worker.js',
