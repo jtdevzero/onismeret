@@ -47,6 +47,9 @@ test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabálly
   assert.match(sw,new RegExp(`studio\\.css\\?v=${version}`));
   assert.match(style,/prefers-reduced-motion/);
   assert.match(style,/--studio-emerald/);
+  assert.match(style,/studio-hero\.webp/);
+  assert.match(sw,/images\/studio-hero\.webp/);
+  assert.match(style,/\.night-dock\s*\{position:relative/);
 });
 test('Szobakódos csatlakozás érvénytelen kód esetén nem navigál',()=>{
   const {context,nodes,visited}=launchHarness();
