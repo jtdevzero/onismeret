@@ -466,6 +466,12 @@ function arcNext() {
     ? btn('arcNext', `Következő: ${GAMES[next[0]].name}`, '', true)
     : `<p class="muted small">Ez volt „${esc(ARCS[arc.id].name)}” utolsó állomása.</p>`;
 }
+function arcCompletion(s) {
+  const i = arcStep();
+  if (i === null || !arc || i !== ARCS[arc.id].steps.length - 1) return '';
+  const names = [...(arc.completed || []), GAMES[s.key].name];
+  return `<section class="panel evening-complete"><span class="eyebrow">Az estetek</span><h2>${esc(ARCS[arc.id].name)} · végigjátszva</h2><p>Szép munka: ${names.length} közös játékot jártatok végig. Az összegzés nem menti el a titkos válaszokat.</p><ol>${names.map(name=>`<li>${esc(name)}</li>`).join('')}</ol><p class="muted small">Melyik pillanatot vinnétek tovább ebből az estéből? Ezt már csak egymásnak mondjátok el.</p></section>`;
+}
 function startStep() {
   const [key, packId, len] = ARCS[arc.id].steps[arc.step],
     pack = packFor(key, packId);
@@ -793,7 +799,7 @@ function playView() {
   if (masked)
     return `<div class="card"><span class="privacy" aria-hidden="true">🔒</span><h2>A kör elrejtve</h2><p>A megfelelő játékosnál van a telefon?</p></div>${btn('unmask', 'Nálam a telefon, folytatom', '', true)}${btn('clear', 'Kör törlése')}`;
   if (s.key === 'jackpot' && s.phase === 'result') return jackpotResult(s);
-  if (s.phase === 'result') return result(s);
+  if (s.phase === 'result') return result(s) + arcCompletion(s);
   if (s.phase === 'limits-cover') return limitsCover(s);
   if (s.phase === 'wish') return wishView(s);
   if (s.phase === 'limits') return limits(s);
@@ -1186,7 +1192,7 @@ A.plan = f => {
 A.arc = id => {
   if (!Object.hasOwn(ARCS, id)) return;
   if (run && run.phase !== 'result' && !confirm('Új est indításakor a megkezdett kör válaszai végleg törlődnek. Mehet?')) return;
-  arc = { id, step: 0, excluded: null };
+  arc = { id, step: 0, excluded: null, completed: [] };
   startStep();
 };
 A.customArc = f => {
@@ -1204,6 +1210,7 @@ A.customArc = f => {
 A.arcNext = () => {
   const i = arcStep();
   if (i === null || !ARCS[arc.id].steps[i + 1]) return;
+  (arc.completed ||= []).push(GAMES[run.key].name);
   arc.step = i + 1;
   startStep();
 };

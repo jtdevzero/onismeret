@@ -29,7 +29,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## P3 – Extra élmény
 
-- [ ] Játékmenet-végi közös összefoglaló.
+- [~] Játékmenet-végi közös összefoglaló: a többjátékos esték utolsó állomásán megjelenik a végigjátszott játékok listája és egy közös zárókérdés, személyes válaszok tárolása nélkül. Automatikus böngészős teszt hozzáadva, CI-verifikáció még kell.
 - [~] Saját est összeállítása: két vagy három játék kiválasztható sorrendben, egyetlen munkamenetre; a következő játék automatikus indítási útvonala a meglévő `arc` logikát használja. Böngészős regressziós teszt hozzáadva, eredménye ellenőrzendő.
 - [~] Kedvenc játékok és gyorsindítás: a játékbeállításból csillagozható játékok a kezdőlapon gyorsindítóként szerepelnek; alapból csak memóriában élnek, opcionális helyi tárolással. Böngészős regressziós teszt hozzáadva, eredménye még ellenőrizendő.
 - [~] Finom hang- és haptikus visszajelzések: beállításokban külön be-/kikapcsolható, alapból néma, rövid szintetizált hang és támogatott eszközön haptika; az engedély csak munkamenetre szól. Böngészős működési teszt és valódi eszközös UX-ellenőrzés még kell.
