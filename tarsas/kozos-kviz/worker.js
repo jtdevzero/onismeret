@@ -52,7 +52,14 @@ export async function handle(request, env, now = Date.now()) {
       const existing = await env.DB.prepare('SELECT id FROM players WHERE room_code=? AND name=? COLLATE NOCASE').bind(roomCode, name).first();
       if (existing) return fail('Ez a név már foglalt ebben a szobában.', 409);
       const playerToken = token();
-      await env.DB.prepare('INSERT INTO players(id,room_code,name,token,joined_at,avatar) SELECT ?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM rooms WHERE code=? AND status=\'lobby\')').bind(token(), roomCode, name, playerToken, now, avatar(payload.avatar), roomCode).run();
+      // Recheck capacity and duplicate names inside the write itself: two joins may
+      // have passed the optimistic checks above at the same time.
+      const inserted = await env.DB.prepare(`INSERT INTO players(id,room_code,name,token,joined_at,avatar)
+        SELECT ?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM rooms WHERE code=? AND status='lobby')
+        AND (SELECT COUNT(*) FROM players WHERE room_code=?) < 24
+        AND NOT EXISTS (SELECT 1 FROM players WHERE room_code=? AND name=? COLLATE NOCASE)`)
+        .bind(token(), roomCode, name, playerToken, now, avatar(payload.avatar), roomCode, roomCode, roomCode, name).run();
+      if (inserted.meta?.changes === 0 || inserted.changes === 0) return fail('A szoba megtelt, a név foglalt, vagy a játék már elkezdődött.', 409);
       return json({ code: roomCode, token: playerToken });
     }
     const match = path.match(/^\/rooms\/([A-Z2-9]{6})(?:\/(start|answer|reveal|next))?$/);

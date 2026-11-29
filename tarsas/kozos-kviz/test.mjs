@@ -80,3 +80,17 @@ test('Hibás kód és jogosulatlan szobavezérlés elutasítása', async () => {
   assert.equal((await call(database,'rooms/'+host.code,{})).httpStatus,401);
   assert.equal((await call(database,'join',{method:'POST',body:{code:host.code,name:'Évi'}})).httpStatus,409);
 });
+
+test('A szobakorlát és az ismételt név íráskor is érvényesül', async () => {
+  const database = db();
+  const host = await call(database, 'rooms', {method:'POST', body:{mode:'phones',name:'Házigazda'}});
+  for (let i = 1; i < 24; i++) {
+    const joined = await call(database,'join',{method:'POST',body:{code:host.code,name:`Játékos ${i}`}});
+    assert.equal(joined.httpStatus,200,`A(z) ${i}. vendég beléphet`);
+  }
+  const overflow = await call(database,'join',{method:'POST',body:{code:host.code,name:'Huszonötödik'}});
+  assert.equal(overflow.httpStatus,409);
+  const duplicate = await call(database,'join',{method:'POST',body:{code:host.code,name:'JÁTÉKOS 1'}});
+  assert.equal(duplicate.httpStatus,409);
+  assert.equal((await call(database,'rooms/'+host.code,{token:host.token})).players.length,24);
+});
