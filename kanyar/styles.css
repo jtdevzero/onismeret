@@ -6,6 +6,7 @@
   --sun: #f5ab1c; --sun-soft: #fff3d6;
   --good: #0f6a3b; --good-bg: #dcf3e5; --warn: #8a4a00; --warn-bg: #fde9c8; --danger: #a8231c;
   --hero-a: #0b2545; --hero-b: #13539a; --hero-c: #2f8fd8;
+  --hot: #ff7a1a; --hot-strong: #ff9447; --hot-text: #1a0d00;
   --shadow: 0 1px 2px rgba(13, 27, 42, .06), 0 6px 18px rgba(13, 27, 42, .07);
   --radius: 18px; --radius-s: 12px;
   color-scheme: light dark;
@@ -39,7 +40,7 @@ h1:focus { outline: none; }
 
 /* ---- tipográfia ---- */
 .page { max-width: 720px; margin: 0 auto; padding: 18px 16px 24px; }
-h1 { font-size: 1.85rem; line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 6px 0 14px; text-wrap: balance; }
+h1 { font-size: 1.95rem; line-height: 1.1; letter-spacing: -.03em; font-weight: 900; font-style: italic; margin: 6px 0 14px; text-wrap: balance; }
 h2 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.01em; font-weight: 750; margin: 0 0 10px; }
 h3 { font-size: .8rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 20px 0 8px; }
 p { margin: 0 0 10px; }
@@ -100,6 +101,8 @@ details.card[open] > summary { margin-bottom: 12px; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent); }
 .btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
 .btn.light { background: #fff; border-color: #fff; color: #0b2545; }
+.btn.hot { background: var(--hot); border-color: var(--hot); color: var(--hot-text); font-weight: 800; box-shadow: 0 6px 18px rgba(255, 122, 26, .38); }
+.btn.hot:hover { background: var(--hot-strong); border-color: var(--hot-strong); }
 .btn.danger { color: var(--danger); }
 .btn.small { min-height: 40px; padding: 6px 14px; font-size: .875rem; border-radius: 10px; }
 .btn:disabled, .btn.disabled { opacity: .45; pointer-events: none; box-shadow: none; }
@@ -185,6 +188,49 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); border-radius
 .live-hud { position: absolute; left: 12px; top: 12px; min-width: 96px; padding: 10px 18px; border-radius: 16px; background: rgba(6, 22, 42, .72); color: #fff; line-height: 1.2; text-align: center; }
 .live-count { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .live-label { font-size: .9rem; font-weight: 600; }
+
+/* ---- fotós nyitó és csempék (nagy, sportos megjelenés) ---- */
+.hero.photo { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(78vh, 620px); margin: -8px -4px 18px; padding: 24px 20px 20px;
+  border-radius: 28px; background-color: var(--hero-a); background-size: cover; background-position: center 30%; background-repeat: no-repeat; isolation: isolate; }
+.hero.photo.sport-snowboard { background-image: url(img/hero-board.webp); }
+.hero.photo.sport-ski { background-image: url(img/hero-ski.webp); }
+.hero.photo::before { right: auto; top: auto; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; z-index: -1;
+  background: linear-gradient(180deg, rgba(3, 10, 22, .05) 0%, rgba(3, 10, 22, 0) 28%, rgba(3, 10, 22, .55) 62%, rgba(3, 10, 22, .92) 100%); }
+.hero.photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; z-index: -1; background: linear-gradient(90deg, var(--hot), #ffd166 55%, transparent); }
+.hero-kicker { display: inline-block; align-self: flex-start; margin: 0 0 6px; padding: 3px 10px; border-radius: 6px; background: var(--hot); color: var(--hot-text);
+  font-size: .78rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; transform: skewX(-10deg); }
+.hero.photo h1 { font-size: clamp(3.3rem, 19vw, 5.6rem); line-height: .9; font-weight: 900; font-style: italic; letter-spacing: -.05em; padding: 0; margin: 0 0 6px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .45); }
+.hero.photo .hero-sub, .hero.photo .hero-lead { text-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+.hero.photo .hero-lead { margin-bottom: 8px; }
+.hero.photo .hero-next { background: rgba(3, 10, 22, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, .16); }
+.tile.photo { position: relative; justify-content: flex-end; min-height: 168px; border: 0; color: #fff; overflow: hidden; isolation: isolate;
+  background-color: var(--hero-a); background-size: cover; background-position: center; }
+.tile.photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 10, 22, .05) 20%, rgba(3, 10, 22, .88) 100%); }
+.tile.photo strong { font-size: 1.15rem; font-style: italic; font-weight: 900; letter-spacing: -.02em; text-shadow: 0 2px 8px rgba(0, 0, 0, .5); }
+.tile.photo > span:last-child { color: rgba(255, 255, 255, .9); }
+.tile.photo .tile-ic { position: absolute; top: 12px; left: 12px; margin: 0; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, .92); color: #0b2545; }
+.tile-prep { background-image: url(img/tile-prep.webp); }
+.tile-snow { background-image: url(img/tile-snow.webp); }
+.tile-learn { background-image: url(img/tile-learn.webp); }
+.tile-slope { background-image: url(img/tile-slope.webp); }
+.grid .tile:not(.photo) { justify-content: flex-end; min-height: 168px; border: 0; color: #fff;
+  background: linear-gradient(150deg, var(--hero-a) 0%, #123a6b 70%, #1b4f8f 100%); box-shadow: var(--shadow); position: relative; }
+.grid .tile:not(.photo) strong { font-size: 1.15rem; font-style: italic; font-weight: 900; letter-spacing: -.02em; }
+.grid .tile:not(.photo) > span:last-child { color: rgba(255, 255, 255, .86); }
+.grid .tile:not(.photo) .tile-ic { position: absolute; top: 12px; left: 12px; margin: 0; width: 38px; height: 38px; border-radius: 12px; background: var(--hot); color: var(--hot-text); }
+@media (prefers-reduced-motion: no-preference) { .tile.photo { transition: transform .12s; } .tile.photo:hover { transform: translateY(-2px); } }
+
+/* fő szekciók: fotós címsáv (a data-view az aktuális útvonal, az app állítja be) */
+:is(html[data-view="#/prep"], html[data-view="#/snow"], html[data-view="#/learn"], html[data-view="#/slope"]) .page > h1:first-child {
+  display: flex; align-items: flex-end; min-height: 132px; margin: 0 0 16px; padding: 16px 18px; border-radius: 22px; color: #fff; isolation: isolate; position: relative; overflow: hidden;
+  font-size: 2.2rem; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); background-color: var(--hero-a); background-size: cover; background-position: center; }
+:is(html[data-view="#/prep"], html[data-view="#/snow"], html[data-view="#/learn"], html[data-view="#/slope"]) .page > h1:first-child::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 10, 22, .1), rgba(3, 10, 22, .78)); }
+html[data-view="#/prep"] .page > h1:first-child { background-image: url(img/tile-prep.webp); }
+html[data-view="#/snow"] .page > h1:first-child { background-image: url(img/tile-snow.webp); }
+html[data-view="#/learn"] .page > h1:first-child { background-image: url(img/tile-learn.webp); }
+html[data-view="#/slope"] .page > h1:first-child { background-image: url(img/tile-slope.webp); }
 
 /* ---- videó-összevetés ---- */
 .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 auto 12px; max-width: 560px; }

@@ -86,3 +86,6 @@ Az `ALLOWED_ORIGINS` a `wrangler.toml`-ban azt az eredetet sorolja fel, ahonnan 
 1. Kipróbálás 20 valódi csúszós és 10 otthoni videón: stabil-e a csontváz, stimmel-e a kanyarszám.
 2. A sávhatárok kalibrálása ezek alapján, oktatóval.
 3. A tananyag, a hibakatalógus, a gyakorlatok és a videók lektorálása.
+
+## Képek
+A kezdőlap és a szekciók fotói (`img/*.webp`) erre az appra AI-val generált, saját képek: nem valódi személyt, márkát vagy logót ábrázolnak. WebP-ben, összesen nagyjából 270 KB, és a service worker előtárolja őket (offline is látszanak).
