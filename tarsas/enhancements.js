@@ -99,12 +99,11 @@
     return m;
   };
   const gameInfo = key => { const m = meta(key); return `${m.min}–${m.max} fő${m.extra ? ' ' + m.extra : ''} · kb. ${m.time} perc · ${m.difficulty}`; };
-  const artwork = { impostor: 0, never: 1, likely: 1, bomb: 2, wolf: 3, codes: 4, taboo: 4, act: 6, wave: 5, story: 7, bluff: 0, scale: 5, estimate: 2, dreams: 7 };
-  const artStyle = index => `--art-x:${(index % 4) * 100 / 3}%;--art-y:${Math.floor(index / 4) * 100 / 3}%;--cover-image:url('images/covers/cover-${String(index).padStart(2,'0')}.webp')`;
+  const artStyle = index => `--cover-image:url('images/club-covers/cover-${String(index).padStart(2,'0')}.svg')`;
   const gameCard = key => {
     const x = GAMES[key];
     const m = meta(key);
-    return `<button class="game cover-card" style="--c:${x.c};${artStyle(artwork[key] || 0)}" data-a="nav" data-v="${key}" data-min="${m.min}" data-max="${m.max}" data-time="${m.time}" data-difficulty="${esc(m.difficulty)}" data-adult="${/18\+|pikáns/i.test(x.name + ' ' + x.desc) ? 'true' : 'false'}"><span class="game-index" aria-hidden="true">${String(Object.keys(GAMES).indexOf(key)+1).padStart(2,'0')}</span><span class="card-category">${esc(m.tags.slice(0, 2).join(' · '))}</span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><small class="card-meta">${esc(gameInfo(key))}</small><span class="card-arrow" aria-hidden="true"><i class="arrow-up-right"></i></span>${inProgress(key) ? '<small class="in-progress">● Folyamatban</small>' : ''}</button>`;
+    return `<button class="game cover-card" style="--c:${x.c};${artStyle(Object.keys(GAMES).indexOf(key))}" data-a="nav" data-v="${key}" data-min="${m.min}" data-max="${m.max}" data-time="${m.time}" data-difficulty="${esc(m.difficulty)}" data-adult="${/18\+|pikáns/i.test(x.name + ' ' + x.desc) ? 'true' : 'false'}"><span class="game-index" aria-hidden="true">${String(Object.keys(GAMES).indexOf(key)+1).padStart(2,'0')}</span><span class="card-category">${esc(m.tags.slice(0, 2).join(' · '))}</span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><small class="card-meta">${esc(gameInfo(key))}</small><span class="card-arrow" aria-hidden="true"><i class="arrow-up-right"></i></span>${inProgress(key) ? '<small class="in-progress">● Folyamatban</small>' : ''}</button>`;
   };
   // The independent game engines keep their own routes and offline state.
   // They belong in the same catalog, without an iframe or JS-engine merge.
@@ -118,7 +117,7 @@
     if (R.portalFilter === 'all') return true;
     return item.tags.includes(R.portalFilter);
   };
-  const standaloneCard = (item,index) => `<a class="game standalone-game cover-card" href="${item.url}" style="--c:#b7ddca;${artStyle(item.art)}" data-min="${item.min}" data-max="${item.max}" data-time="${item.time}" data-difficulty="${item.difficulty}" data-adult="${item.adult}"><span class="game-index" aria-hidden="true">${String(Object.keys(GAMES).length + index + 1).padStart(2,'0')}</span><span class="card-category">${esc(item.category)}</span><b>${esc(item.title)}</b><small>${esc(item.summary)}</small><small class="card-meta">${item.min}–${item.max} fő · kb. ${item.time} perc · ${item.difficulty}</small><span class="card-arrow" aria-hidden="true">↗</span></a>`;
+  const standaloneCard = (item,index) => `<a class="game standalone-game cover-card" href="${item.url}" style="--c:#b7ddca;${artStyle(Object.keys(GAMES).length + index)}" data-min="${item.min}" data-max="${item.max}" data-time="${item.time}" data-difficulty="${item.difficulty}" data-adult="${item.adult}"><span class="game-index" aria-hidden="true">${String(Object.keys(GAMES).length + index + 1).padStart(2,'0')}</span><span class="card-category">${esc(item.category)}</span><b>${esc(item.title)}</b><small>${esc(item.summary)}</small><small class="card-meta">${item.min}–${item.max} fő · kb. ${item.time} perc · ${item.difficulty}</small><span class="card-arrow" aria-hidden="true">↗</span></a>`;
   A.portalBrowse = () => {
     const library = document.getElementById('jatekok');
     if (!library) return false;
