@@ -132,3 +132,10 @@ Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és 
 - **QA:** hét viewport (320/375/390/430/768/1024/1440) × három oldal + helyi kérdés: axe, túlcsordulás, billentyűzetes egyszeri válaszrögzítés, külső kérések hiánya sikeres. Az online kérdésnézethez emulált API-próba készült; ez nem éles szerverteszt. Helyi teljes játék/szavazás, bankböngészés és offline regresszió külön fut. Logika, adat, tárolókulcsok, bankazonosítók és pontszámítás megmaradtak.
 - **Érintett fájlok:** `app.js`, `local-app.mjs`, `style.css`, `bank.mjs`, három HTML-belépő, `design-browser.cjs`, Pages QA és v65 shell/portálverzió. Új függőség vagy generált képasset nincs.
 - **Korlát:** fizikai telefonos/képernyőolvasós, valós többtelefonos backendpróba és LCP/INP/CLS-mérés továbbra nincs. A teljes távoli monorepó-CI és a célzott kiadási QA külön státusz. Publikáció előkészítve, éles utóellenőrzés következik.
+
+### V65 publikálás és éles felületellenőrzés
+
+- #117 normál squash merge: `65978d9a8ebf5f14f6c585ecd6e2335c85f99947`. Pages deployment `8147243493`, `46278811355` build/deploy sikeres; éles HTML és shell v65. Admin bypass vagy repóvédelmi változtatás nem történt; a teljes repó-CI ekkor még futott.
+- **ARENA-01–04: Publikált / Élesben ellenőrzött** a következő keretek között. Éles 390 px-es Chromium: új smaragd/arany nyitó, három mód, kódos panelnyitás, helyi beállítás/játék, négy szín + alakjel, billentyűzetes helyes válasz +100 pont, reveal alatt rejtett időzítő, reload utáni megőrzött eredmény. JS-hiba és külső fontkérés nem volt.
+- Képernyőképek a munkakörnyezetben: `/tmp/tarsas-qa/live-arena-home-v65.png`, `live-arena-question-v65.png`. URL: `https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/`.
+- A helyi teljes regresszióban hét viewport × nyitó/beállítás/bank/kérdés, axe, billentyűzet, teljes tudáskvíz és szavazás, keresés és offline folytatás sikeres. Az online kérdésnézet API-emulációval volt vizsgálva. A többtelefonos szerver éles működése, fizikai mobil/TV és teljes WCAG-megfelelés továbbra sem igazolt.
