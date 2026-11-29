@@ -47,6 +47,6 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 ## Következő ellenőrzési kapu
 
 1. Teljes Playwright + axe teszt működő böngészős CI-n. A `fb124ca` commitnál a teljes tesztcsomag sikeres volt; a következő futás a megváltozott képernyőtakaró feliratot ellenőrző régi teszt miatt hibázott. A tesztet a tényleges titkossági feltételekre javítottuk; az új futás szükséges.
-2. 320/390/768/1024 px CI-képek és WCAG axe ellenőrzések, majd 430/1440 px és valódi mobilos szemrevételezés, fókusz- és kontrasztvizsgálat. A CI-képek már a beállításokat és a jackpot indulását is tartalmazzák.
+2. 320/390/768/1024 px CI-képek és WCAG axe ellenőrzések, majd 430/1440 px és valódi mobilos szemrevételezés, fókusz- és kontrasztvizsgálat. A CI-képek a beállításokat és a jackpot indulását is tartalmazzák. Az első átadási képsorozat hibásan a beállítást mutatta, mert egy 18+-os játékot megerősítés nélkül akart indítani: nem fogadható el QA-bizonyítékként. Javítás: nem 18+-os titkos kvízmóddal készül, kötelező DOM-ellenőrzéssel, hogy valódi privát átadás látszik.
 3. 14 játék végigjátszása, 18+ határlisták és titkos válaszadás kézi ellenőrzése.
 4. Csak sikeres QA és kifejezett jóváhagyás után merge a `main` ágba.

@@ -28,9 +28,11 @@ const server=http.createServer((req,res)=>{
       await page.screenshot({path:path.join(OUT,`home-${width}.png`),fullPage:true});
       await page.evaluate(()=>go('closer'));
       await page.screenshot({path:path.join(OUT,`setup-${width}.png`),fullPage:true});
-      await page.evaluate(()=>{run=null;start('match',false,4);render();});
+      await page.evaluate(()=>{run=null;start('quiz',false,4);render();});
+      if(await page.locator('.handoff-screen [data-a="open"]').count()!==1)throw new Error(`${width}px: the handoff screenshot does not show a real private handoff`);
       await page.screenshot({path:path.join(OUT,`handoff-${width}.png`),fullPage:true});
       await page.evaluate(()=>{run=null;start('closer',false,6);render();});
+      if(await page.locator('.card .question').count()!==1)throw new Error(`${width}px: the card screenshot does not show a playable prompt`);
       await page.screenshot({path:path.join(OUT,`card-${width}.png`),fullPage:true});
       await page.evaluate(()=>{run=null;go('settings');});
       await page.screenshot({path:path.join(OUT,`settings-${width}.png`),fullPage:true});
