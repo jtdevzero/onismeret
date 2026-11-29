@@ -13,6 +13,7 @@ Telefonra telepíthető webapp két részből:
 - **Mentés és visszatöltés:** a Beállításokban a mentésfájl vissza is tölthető (például telefoncserénél). A beolvasott adat mezőnként ellenőrizve kerül be, a hibás bejegyzés kimarad, az AI-szerver beállítása nem változik; a videók nincsenek a mentésben.
 - **Kalibrációs csomag:** a Beállításokban egy gombbal az összes havas mérés (testpontok és mutatók) egy fájlba menthető, videó, kép és beállítás nélkül, a határértékek valódi felvételekhez igazításához.
 - **Célok és jelvények:** heti edzéscél és 13 jelvény a naplóból számolva.
+- **Kezdő mód** (1–2. szinten a kezdőlapon kiemelve): első napom lépésről lépésre (kipipálható), esés és felállás, liftiskola (futószalag, tányéros, csákányos, ülőlift, snowboardos külön tippekkel), az első 5 nap terve önellenőrzéssel és szintlépés-javaslattal, kölcsönzős lista, pályák és táblák (melyik pálya való neked), kereshető szótár, tanácsok félelem ellen, és nagybetűs, felolvasható tippkártya a pályára (a legutóbbi elemzés tippjével kezd).
 - **Felszerelés és öltözet:** hőmérséklet, időjárás és „hamar fázom” alapján rétegek, mire figyelj a kabátnál és a nadrágnál (vízoszlop, lélegzés, varratok, hófogó, kapucni, szellőzők), síszemüveg-lencse (S1–S3), kesztyű, védőfelszerelés, léc- vagy deszkahossz és cipőtanácsok, valamint kipipálható csomagolási lista. Ökölszabályok, márkát nem ajánl.
 - **Havas elemzés:** a csúszásról készült 10–30 másodperces videóból testtartás-mérés, kanyarfelismerés, mutatók, és visszajelzés: mi megy jól, mi a fő hiba, melyik gyakorlat javítja.
 

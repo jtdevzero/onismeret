@@ -537,6 +537,46 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     assert.match(await text(), /1 \/ \d+ becsomagolva/, 'a csomagolási lista megmarad');
   });
 
+  await step('kezdő mód: kezdőlapi kártya, első nap pipák, esés, lift, 5 nap és szintlépés, pályák, szótár, tippkártya', async () => {
+    await page.evaluate(async () => { const d = await import('./js/ui/data.js'); await d.saveSettings({ level: 1 }); });
+    await go(page, '#/');
+    await page.locator('a.begin-card').click();
+    await shown(page, '#/b');
+    let t = await text();
+    assert.match(t, /Kezdő mód[\s\S]*1\. nap: Mozgás a lécen és megállás hóekével/);
+    await shot('beginner');
+    await go(page, '#/b/first');
+    await page.locator('.bstep input').first().check();
+    await page.getByText(/1 \/ \d+ kész/).waitFor();
+    await page.waitForFunction(async () => { const st = await import('./js/ui/store.js'); const b = await st.kvGet('beginner', {}); return !!(b && b.first_ski && b.first_ski[0]); });
+    await go(page, '#/b/first');
+    assert.equal(await page.locator('.bstep input:checked').count(), 1, 'a pipa megmarad');
+    await go(page, '#/b/fall');
+    assert.match(await text(), /térd sérül[\s\S]*Hogyan állj fel/i);
+    await go(page, '#/b/lift');
+    t = await text();
+    assert.match(t, /Ülőlift[\s\S]*biztonsági kart/);
+    assert.doesNotMatch(t, /Snowboarddal/i, 'sízőnek nincs snowboardos rész');
+    await go(page, '#/b/days');
+    for (const box of await page.locator('.bcheck input').all()) await box.check();
+    await page.getByRole('button', { name: 'Igen, 2. szint' }).click();
+    await page.waitForFunction(() => (document.documentElement.dataset.view || '') === '#/learn');
+    assert.equal(await page.evaluate(async () => (await (await import('./js/ui/store.js')).kvGet('settings', {})).level), 2, 'a szint átállt');
+    await go(page, '#/b/pistes');
+    assert.match(await text(), /Kék[\s\S]*Neked való/);
+    await go(page, '#/b/words');
+    await page.getByLabel('Keresés a szótárban').fill('goofy');
+    t = await text();
+    assert.match(t, /Regular és goofy/);
+    assert.doesNotMatch(t, /Hóeke/);
+    await go(page, '#/b/tip');
+    assert.match(await text(), /A legutóbbi elemzésed alapján/);
+    await page.getByRole('button', { name: 'Következő tipp' }).click();
+    assert.match(await text(), /2 \/ \d+/);
+    await shot('tipcard');
+    await page.evaluate(async () => { const d = await import('./js/ui/data.js'); await d.saveSettings({ level: 1 }); });
+  });
+
   await step('kalibrációs csomag: az összes havas mérés egy fájlban, kép nélkül', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mérési adatok mind egy fájlban' }).click()]);
@@ -573,7 +613,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const [snowId, snowId2] = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).filter(i => i.kind === 'snow').map(i => i.id); });
     const found = [];
-    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/vs/' + snowId + '~' + snowId2, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/badges', '#/gear', '#/settings', '#/start']) {
+    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/vs/' + snowId + '~' + snowId2, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/badges', '#/gear', '#/b', '#/b/first', '#/b/days', '#/b/lift', '#/b/pistes', '#/b/words', '#/b/tip', '#/settings', '#/start']) {
       await go(page, hash);
       await page.evaluate(src => { if (!window.axe) (0, eval)(src); }, axe).catch(() => {});
       if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe }).catch(() => {});

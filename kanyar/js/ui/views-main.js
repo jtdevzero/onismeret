@@ -8,6 +8,7 @@ import { TESTS } from '../core/program.js';
 import { getProfile } from './views-train.js';
 import { weeklyActivity, weekStreak, metricTrails, dayPlan, runsOfDay } from '../core/progress.js';
 import { kvSet } from './store.js';
+import { isBeginner } from '../core/beginner.js';
 import { calibrationExport } from '../core/report.js';
 
 const LEVEL_DESC = {
@@ -71,10 +72,14 @@ export async function homeView() {
     h('section', { class: 'focus', 'aria-labelledby': 'focus-h' },
       h('p', { class: 'focus-k' }, 'Mai fókusz'),
       h('h2', { id: 'focus-h' }, next[0]), h('p', null, next[1]), link(next[2], next[3], 'btn hot wide')),
+    isBeginner(s.level) ? h('a', { class: 'begin-card', href: '#/b' },
+      h('span', { class: 'focus-k' }, 'Kezdő mód'), h('strong', null, 'Az első napjaid, lépésről lépésre'),
+      h('span', null, 'Első nap, esés és felállás, liftiskola, az első 5 nap terve')) : null,
     h('div', { class: 'stats', role: 'group', 'aria-label': 'Haladás' },
       stat(profile.done, profile.total, 'felmérő teszt'), stat(progDone, prog ? 18 : null, 'edzés'), stat(runs, null, 'havas elemzés')),
     h('h2', { class: 'home-h' }, 'Fedezd fel'),
     h('div', { class: 'feats' },
+      isBeginner(s.level) ? null : feature('#/b', 'begin', 'Kezdő mód', 'Az első napok útmutatója'),
       feature('#/prep', 'prep', 'Felkészülés', 'Felmérés és 6 hetes program'),
       feature('#/snow', 'snow', 'Havas elemzés', 'Videóból visszajelzés'),
       feature('#/slope', 'slope', 'Pályanap', 'Bemelegítés és napló'),
@@ -103,6 +108,7 @@ export async function learnView() {
     card(h('h2', null, 'Javító gyakorlatok'), h('p', null, 'Ezeket ajánlja az elemzés egy-egy hibára.'),
       h('ul', { class: 'rows' }, lessonsFor(sport, 'drill').map(l => h('li', null, link('#/l/' + l.id, l.title))))),
     card(h('h2', null, 'Útmutatók'), h('ul', { class: 'rows' }, D.lessons.lessons.filter(l => l.kind === 'guide').map(l => h('li', null, link('#/l/' + l.id, l.title))),
+      h('li', null, link('#/b', 'Kezdő mód: első nap, esés, lift, az első 5 nap, szótár')),
       h('li', null, link('#/safety', 'Biztonság: a pálya szabályai és kvíz')),
       h('li', null, link('#/gear', 'Felszerelés és öltözet: rétegek, kabát, szemüveg, csomagolás')),
       sport === 'snowboard' ? h('li', null, link('#/stance', 'Snowboard beállítás: állásszélesség és kötésszög')) : null)),
