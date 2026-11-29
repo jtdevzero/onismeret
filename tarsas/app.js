@@ -314,13 +314,26 @@ function tick() {
     const left = Math.max(0, t.end - Date.now());
     const el = document.getElementById('tmr');
     if (el) { el.textContent = fmt(left); el.classList.toggle('done', left === 0); }
-    if (left === 0 && !t.rang) { t.rang = true; save(); alarm(); }
+    if (left === 0 && !t.rang) { t.rang = true; save(); if (document.visibilityState !== 'hidden') alarm(); }
   }
+  // A háttérben is az abszolút végidő számít, de nem indítunk hangot vagy animációt.
+  if (document.visibilityState === 'hidden') return;
   if (R.view === 'bomb') bombTick(s);
   if (R.view === 'likely') likelyTick(s);
   if (TICKERS[R.view]) TICKERS[R.view](s);
 }
-setInterval(tick, 100);
+// A gyors játékoknak 100 ms, az általános időzítőknek 250 ms,
+// a statikus nézeteknek 1 s elegendő. Háttérben nincs fölösleges 10 Hz-es ciklus.
+function scheduleTick() {
+  tick();
+  const s = g();
+  const fast = (R.view === 'bomb' && s?.phase === 'armed') ||
+    (R.view === 'likely' && s?.phase === 'count') ||
+    (TICKERS[R.view] && s?.phase === 'play');
+  const delay = document.visibilityState === 'hidden' ? 1000 : fast ? 100 : s?.timer && !s.timer.paused ? 250 : 1000;
+  setTimeout(scheduleTick, delay);
+}
+scheduleTick();
 
 const stepper = (a, val, min, max) => `<div class="stepper"><button data-a="${a}" data-v="-1" ${val <= min ? 'disabled' : ''}>−</button><b>${val}</b><button data-a="${a}" data-v="1" ${val >= max ? 'disabled' : ''}>+</button></div>`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

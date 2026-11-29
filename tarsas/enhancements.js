@@ -105,7 +105,13 @@
     const x = GAMES[key];
     return `<button class="game cover-card" style="--c:${x.c};${artStyle(artwork[key] || 0)}" data-a="nav" data-v="${key}"><span class="game-index" aria-hidden="true">${String(Object.keys(GAMES).indexOf(key)+1).padStart(2,'0')}</span><span class="card-category">${esc((meta(key).tags || []).slice(0, 2).join(' · '))}</span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><small class="card-meta">${esc(gameInfo(key))}</small><span class="card-arrow" aria-hidden="true"><i class="arrow-up-right"></i></span>${inProgress(key) ? '<small class="in-progress">● Folyamatban</small>' : ''}</button>`;
   };
-  A.portalBrowse = () => { document.getElementById('jatekok').scrollIntoView({ behavior: 'smooth', block: 'start' }); return false; };
+  A.portalBrowse = () => {
+    const library = document.getElementById('jatekok');
+    if (!library) return false;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    library.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+    return false;
+  };
   const browseFilters = { all: 'Összes', quick: 'Gyors', social: 'Beszélgetős', bluff: 'Blöff', words: 'Szójáték', team: 'Csapatjáték' };
   R.portalFilter = browseFilters[R.portalFilter] ? R.portalFilter : 'all';
   const matchesBrowse = key => {
@@ -123,8 +129,8 @@
   A.portalSurprise = () => {
     const count = S.players.length || 4;
     const eligible = Object.keys(GAMES).filter(key => { const m = meta(key); return count >= m.min && count <= m.max; });
-    const choices = eligible.length ? eligible : Object.keys(GAMES);
-    if (!choices.length) return false;
+    if (!eligible.length) { go('players', 'home'); return false; }
+    const choices = eligible;
     go(choices[Math.floor(Math.random() * choices.length)], 'home');
   };
   const nightOverview = () => {

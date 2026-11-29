@@ -1,0 +1,104 @@
+/* TÁRSASEST / AFTER DARK — one coherent layer for the portal and every in-app game. */
+:root {
+  --bg:#0b1020; --card:#171e32; --card2:#222b43; --line:#35415d;
+  --text:#f8f7ff; --muted:#b8c0d5; --accent:#f5ce7b;
+  --premium-focus:#f5ce7b; --premium-ink:#f8f7ff; --premium-muted:#b8c0d5;
+  --premium-lime:#f5ce7b; --premium-lilac:#c5adff; --premium-peach:#ffa999;
+  --radius:22px; --premium-radius:22px;
+}
+html { scroll-behavior:smooth; }
+body { color:var(--text); background:radial-gradient(ellipse 75% 45% at 9% 0%,#253258 0%,transparent 80%),radial-gradient(ellipse 55% 34% at 100% 48%,#36274a55,transparent 80%),#0b1020; background-attachment:fixed; font-family:Inter,"Avenir Next","Segoe UI",system-ui,sans-serif; }
+.top { background:#0c1224ed; border-bottom:1px solid #b2bdd02c; box-shadow:0 12px 35px #02040e3b; padding-block:12px; }
+.brand { color:#fff; letter-spacing:-.045em; font-weight:850; }
+.brand-symbol { color:var(--accent); filter:drop-shadow(0 0 12px #f5ce7b44); }
+.back,.icon-btn { background:#1e2940; border:1px solid #65718a55; color:#fff; border-radius:13px; }
+.back:hover,.icon-btn:hover { background:#2a3753; }
+.top svg circle { fill:#0c1224; }
+body[data-view="home"] main { max-width:1220px; gap:26px; }
+.portal-hero { position:relative; display:flex; min-height:430px; align-items:center; overflow:hidden; isolation:isolate; background:#10172a; border:1px solid #a8b8db35; border-radius:29px; box-shadow:0 25px 70px #02040e7a; }
+.portal-hero-image { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 55%; filter:saturate(.86) brightness(.76); border-radius:0; }
+.portal-hero::before { content:""; display:block; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#0b1124f9 0%,#10172bf2 34%,#10172b8f 65%,#10172b1a 100%); }
+.portal-hero::after { content:"✦"; position:absolute; top:24px; right:30px; width:auto; height:auto; border:0; border-radius:0; box-shadow:none; color:#f5ce7b; font-size:28px; }
+.portal-hero-content { position:relative; z-index:1; max-width:660px; padding:clamp(32px,5vw,65px); }
+.portal-hero h2 { color:#fff; font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(42px,5vw,70px); line-height:1.04; letter-spacing:-.055em; }
+.portal-hero h2 em { color:#f5ce7b; font-style:italic; }
+.portal-hero-content>.eyebrow,.library-heading .eyebrow { color:#f5ce7b; font-size:12px!important; letter-spacing:.17em; font-weight:850; }
+.portal-hero-content>p:not(.eyebrow) { color:#e0e3ee; font-size:clamp(16px,1.5vw,18px); line-height:1.65; }
+.hero-actions .btn,.feature-card .btn { background:var(--accent); color:#151b2b; box-shadow:0 12px 32px #f5ce7b23; border-radius:14px; }
+.hero-text-link { color:#fff; text-decoration-color:var(--accent); font-weight:750; }
+.hero-note,.hero-note>span { color:#d5dbee; font-size:13px; }
+.night-overview { background:linear-gradient(120deg,#1a243c,#11192e); border:1px solid #a2b5d53b; border-radius:24px; box-shadow:0 16px 48px #03061145; }
+.night-overview::after { color:#f5ce7b0b; }
+.night-live,.night-live-dot { color:var(--accent); }
+.night-live-dot { background:var(--accent); box-shadow:0 0 0 5px #f5ce7b1d,0 0 15px #f5ce7b58; }
+.night-overview h2 { color:#fff; }
+.night-overview p,.night-stat span { color:var(--muted); }
+.night-stat { border-left-color:#8799b23a; }.night-stat b { color:#fff; }
+.night-random { background:var(--accent)!important; color:#12182b!important; box-shadow:none; }
+.night-resume { background:#283450; border:1px solid #8195b44d; color:#f6f7ff; }
+.night-dock { background:#151e34ec; border:1px solid #94a3c24c; box-shadow:0 12px 35px #03081769; }
+.night-dock button { color:#dce3ef; }.night-dock button span:first-child { color:var(--accent); }
+.night-dock button:hover,.night-dock button:focus-visible { color:var(--accent); background:#2b3855; }
+.portal-toolbar { border-bottom-color:#94a3c132; }
+.portal-toolbar .crew,.crew { background:#1b263e; border:1px solid #7285a34d; border-radius:18px; }
+.portal-toolbar .crew:hover,.crew:hover { background:#27344f; border-color:#a8b8d48c; }
+.crew .names,.crew .names b { color:#f1f4ff; }.crew-icon { color:var(--accent); background:#f5ce7b14; border-color:#f5ce7b50; }.crew-edit { color:var(--accent); }
+.portal-toolbar>.btn { background:#293650; border:1px solid #8da0be52; color:#fff; }
+.library-heading h2 { color:#fff; font-family:Georgia,serif; font-weight:400; letter-spacing:-.045em; }
+.library-count { color:#c0cadb; font-size:13px; }
+.browse-chip { background:#1b2943; color:#dce5f3; border-color:#7b8ba758; font-size:14px; }
+.browse-chip:hover { background:#293852; border-color:#d8c48f; }.browse-chip.active { background:var(--accent); color:#151b2b; border-color:var(--accent); box-shadow:none; }
+.games { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.game.cover-card { position:relative; isolation:isolate; min-height:355px; padding:0 20px 20px; border:1px solid #8196b44a; border-radius:22px; background:linear-gradient(160deg,#24304b,#141c30); box-shadow:0 18px 42px #03061154; gap:8px; overflow:hidden; }
+.game.cover-card:hover { background:linear-gradient(160deg,#2b3955,#19233b); border-color:#f5ce7b8a; transform:translateY(-4px); box-shadow:0 23px 48px #02040e7d; }
+.game-art { display:block; height:180px; margin:0 -20px 10px; border-radius:21px 21px 0 0; background-image:url('images/game-covers.webp'); background-size:400% 200%; background-position:var(--art-x) var(--art-y); }
+.game.cover-card::before { display:block; content:""; position:absolute; z-index:-1; inset:0 0 auto; height:180px; background-image:url('images/game-covers.webp'); background-size:400% 200%; background-position:var(--art-x) var(--art-y); border-radius:21px 21px 0 0; filter:saturate(.88); }
+.game.cover-card::after { display:block; content:""; position:absolute; top:115px; left:0; right:0; height:68px; background:linear-gradient(transparent,#24304b); pointer-events:none; }
+.game-index { z-index:2; top:14px; left:14px; background:#0b1122bf; color:#fff; border:1px solid #ffffff54; border-radius:10px; }
+.card-category { z-index:2; margin-top:180px; color:#f5ce7b; font-size:12px; letter-spacing:.07em; }
+.game.cover-card b { z-index:2; color:#fff; font:400 clamp(25px,2.6vw,32px)/1.12 Georgia,serif; letter-spacing:-.035em; }
+.game.cover-card small { z-index:2; color:#cfd6e4; font-size:14px; line-height:1.4; }
+.game.cover-card .card-meta { color:#b7c3d4; font-size:12px; margin-top:auto; padding-top:9px; }
+.game.cover-card .in-progress { color:#f5ce7b; }.card-arrow,.standalone-game b>span { color:var(--accent); }
+.feature-card,.feature-homlok { min-height:310px; border:1px solid #8b9ec04d; border-radius:22px; box-shadow:0 16px 42px #03061155; }
+.feature-potter { background:linear-gradient(110deg,#132038eb,#25314bba),radial-gradient(circle at 82% 10%,#b68b4455,transparent 48%); }
+.feature-homlok { background:linear-gradient(110deg,#1b2240,#34304f); }
+.feature-card::before { display:block; background:linear-gradient(90deg,#111a2af2,#10182873); }
+.feature-card h3 { color:#fff; font-family:Georgia,serif; font-weight:400; }.feature-card p:not(.eyebrow) { color:#d5dbe8; font-size:15px; }.feature-card .eyebrow { color:var(--accent); }
+.portal-bottom { border-color:#7c90ac3b; }.portal-bottom h3 { color:#fff; }.portal-bottom a { color:var(--accent); }.pair-preview { filter:saturate(.85); border-radius:16px; border:1px solid #93a5c453; }
+.portal-footer-note { color:#fff; }.portal-footer-note span,#offlineStatus { color:#acb8cb; }
+body:not([data-view="home"]) main { max-width:790px; }
+.panel,.bigcard { background:linear-gradient(145deg,#1d2943,#141d32); border:1px solid #8195b44d; border-radius:23px; box-shadow:0 15px 42px #03061150; }
+.panel h2,.panel h3 { color:#fff; }.panel a { color:var(--accent); }
+.bigcard { min-height:clamp(310px,45vh,465px); }.bigcard::before { background:linear-gradient(90deg,transparent,var(--c,var(--accent)),transparent); }.bigcard::after { color:#f5ce7b2d; }
+.bigcard .say,.bigcard .huge { color:#fff; }.bigcard .sub { color:#d0d9e8; }.bigcard .kicker { color:var(--c,var(--accent)); }
+.btn { background:#293651; color:#fff; border-radius:14px; }.btn.primary { background:var(--c,var(--accent)); color:#11192a; box-shadow:0 9px 26px #0003; }.btn.ghost { background:#1b2740; border:1px solid #8598b34f; }
+.chip { background:#19253c; color:#ebeff8; border-color:#8796b052; }.chip.on { background:var(--c,var(--accent)); color:#11192a; }
+.stepper button { background:#283751; }.counter,.bigcard .kicker { background:#ffffff0c; border-color:#ffffff29; }
+input:not([type='checkbox']):not([type='range']),textarea,select { background:#0f192d; color:#fff; border-color:#8195b457; }
+.field input:focus,textarea:focus,select:focus { border-color:var(--accent); }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media(max-width:950px) { .games { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) {
+  body[data-view="home"] main { padding:15px 14px 34px; gap:21px; }
+  .portal-hero { min-height:490px; align-items:flex-end; border-radius:24px; }
+  .portal-hero-image { height:100%; object-position:60% center; }
+  .portal-hero::before { background:linear-gradient(0deg,#0b1224fc 0%,#0b1224e8 37%,#0b12244a 80%); }
+  .portal-hero::after { top:16px; right:19px; }
+  .portal-hero-content { padding:28px 23px; }.portal-hero h2 { font-size:clamp(38px,10vw,52px); }
+  .portal-hero-content>p:not(.eyebrow) { font-size:16px; line-height:1.5; }
+  .hero-actions .btn { font-size:14px; }
+  .night-overview { padding:21px 19px; }.night-overview h2 { font-size:31px; }
+  .night-dock { bottom:max(8px,env(safe-area-inset-bottom)); }
+  .games { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+  .game.cover-card { min-height:318px; padding:0 12px 15px; gap:7px; border-radius:18px; }
+  .game.cover-card::before,.game-art { height:128px; }.game-art { margin:0 -12px 8px; }
+  .game.cover-card::after { top:78px; height:53px; }.card-category { margin-top:129px; font-size:11px; }
+  .game.cover-card b { font-size:clamp(21px,5.6vw,27px); }.game.cover-card small { font-size:12px; }
+  .game.cover-card .card-meta { font-size:11px; }.game-index { top:9px; left:9px; }
+  .special-grid { grid-template-columns:1fr; }.feature-card { min-height:270px; }
+  .portal-bottom { grid-template-columns:90px 1fr; }.pair-preview { width:90px; height:135px; }
+  body:not([data-view="home"]) main { padding:16px 14px 30px; }.bigcard { min-height:320px; }
+}
+@media(max-width:360px) { .games { grid-template-columns:1fr; }.game.cover-card { min-height:315px; }.game.cover-card b { font-size:28px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.game.cover-card,.game.cover-card::before { transition:none; } }

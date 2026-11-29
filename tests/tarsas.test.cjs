@@ -91,6 +91,18 @@ test('Activity 18+ is a separate home link without entering the fourteen interna
   assert(!app.html().includes('value="activity18"'),'the external game is not an incompatible evening queue item');
 });
 
+test('random game never launches a mode with an invalid player count', () => {
+  const app = createApp();
+  app.run("S.players=['Anna'];go('home');");
+  app.action('portalSurprise');
+  assert.equal(app.run('R.view'), 'players');
+  app.run("S.players=['Anna','Béla','Csilla','Dani'];go('home');");
+  app.action('portalSurprise');
+  const chosen = app.run('R.view');
+  assert(app.run(`GAMES[${JSON.stringify(chosen)}].min`) <= 4);
+  assert(app.run(`GAMES[${JSON.stringify(chosen)}].max`) >= 4);
+});
+
 test('Impostor final guess keeps the solution hidden until the guess is resolved', () => {
   const app=createApp();
   app.run(`R.view='impostor';R.games.impostor={phase:'vote',mode:'szo',imps:['Anna'],voted:'Anna',word:'SECRET_REGRESSION',catName:'teszt',order:['Anna','Béla','Csilla']};`);
