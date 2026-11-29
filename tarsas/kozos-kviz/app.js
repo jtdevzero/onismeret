@@ -8,8 +8,23 @@ const ROOM_SERVER_READY = !!configuredOrigin || !location.hostname.endsWith('.gi
 const serverNotice = ROOM_SERVER_READY ? '' : '<p class="server-warning" role="status">A többtelefonos kvíz saját felülete elérhető, de a szobaszerver ezen a címen még nincs beállítva. Szobát létrehozni és csatlakozni csak a backend telepítése után lehet.</p>';
 const STORAGE = 'tarsas-multiquiz-session-v1';
 const AVATARS = ['🦊','🐻','🐼','🐸','🐰','🦄','🐉','🧙','🧚','🦁','🐙','🐧'];
+const AVATAR_NAMES = ['Róka','Medve','Panda','Béka','Nyuszi','Unikornis','Sárkány','Varázsló','Tündér','Oroszlán','Polip','Pingvin'];
 const TOPICS = ['⚡ Vegyes villámkvíz','🦊 Állatvilág','🌍 Világjáró','🔬 Tudomány','🏆 Sport','🍕 Gasztro','🐉 Mesés világ','🧩 Logika','🎉 Családi kör','👑 Bajnokok próbája'];
 let session = null, state = null, timer = null, selected = null, busy = false, error = '', serverClockOffset = 0;
+let offline = !navigator.onLine;
+let consecutiveFailures = 0, polling = false, nextPollAt = 0;
+const connection = document.getElementById('connection');
+function setConnection(message = '') {
+  connection.hidden = !message;
+  connection.textContent = message;
+}
+function syncNetwork() {
+  offline = !navigator.onLine;
+  setConnection(offline ? 'Nincs internetkapcsolat. A szoba megmarad, visszacsatlakozunk, amint újra online leszel.' : '');
+  if (!offline && session) poll();
+}
+window.addEventListener('online', syncNetwork);
+window.addEventListener('offline', syncNetwork);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save = () => session ? localStorage.setItem(STORAGE, JSON.stringify(session)) : localStorage.removeItem(STORAGE);
 const urlCode = new URL(location.href).searchParams.get('room');
@@ -30,14 +45,14 @@ const view = html => {
   const form = document.getElementById('join') || document.getElementById('create');
   if (form) {
     const fields = document.createElement('div');
-    fields.innerHTML = `<label for="avatar">Saját mesés vagy állatos avatárod</label><select id="avatar" name="avatar">${AVATARS.map(a=>`<option value="${a}">${a} ${a==='🐉'?'Sárkány':a==='🧙'?'Varázsló':a==='🧚'?'Tündér':'Avatár'}</option>`).join('')}</select>${form.id==='create'?`<label for="pack">100 választható kvízforduló</label><select id="pack" name="pack">${TOPICS.map((topic,t)=>Array.from({length:10},(_,n)=>`<option value="${t*10+n}">${topic} · ${n+1}. kör</option>`).join('')).join('')}</select>`:''}`;
+    fields.innerHTML = `<label for="avatar">Saját mesés vagy állatos avatárod</label><select id="avatar" name="avatar">${AVATARS.map((a,i)=>`<option value="${a}">${a} ${AVATAR_NAMES[i]}</option>`).join('')}</select>${form.id==='create'?`<label for="pack">100 választható kvízforduló</label><select id="pack" name="pack">${TOPICS.map((topic,t)=>Array.from({length:10},(_,n)=>`<option value="${t*10+n}">${topic} · ${n+1}. kör</option>`).join('')).join('')}</select>`:''}`;
     form.querySelector('button').before(fields);
   }
   const errorNode = document.getElementById('error'); if (errorNode) errorNode.textContent = error;
 };
 const leaderboard = () => `<table class="scoreboard" aria-label="Közös ranglista"><tbody>${state.players.map((p,i) => `<tr class="${p.isYou?'mine':''}"><td>${i+1}. ${esc(p.avatar)} ${esc(p.name)} ${p.isYou?'★':''}</td><td>${p.score} pont</td></tr>`).join('')}</tbody></table>`;
 function home() {
-  view(`<section class="hero"><p class="eyebrow">EGY ESTE. SOK TELEFON. KÖZÖS GYŐZELEM.</p><h1>Válasszatok kvízmódot.</h1><p class="lead">Hozz létre egy szobát, oszd meg a kódot, és versenyezzetek élőben. Minden válasz számít.</p></section>${serverNotice}<div class="grid"><button class="card mode" data-action="mode" data-mode="stage"><span class="art">📺</span><strong>Közös képernyő</strong><span>A kérdéseket a házigazda mutatja TV-n vagy projektoron, mindenki a telefonján válaszol.</span></button><button class="card mode" data-action="mode" data-mode="phones"><span class="art">📱</span><strong>Mindenki telefonon</strong><span>A kérdés és a válaszok minden játékos saját képernyőjén megjelennek.</span></button></div><section class="panel" style="margin-top:22px"><h3>Van már szobakódod?</h3><form id="join"><label for="joinname">Játékosnév</label><input id="joinname" name="name" maxlength="24" required autocomplete="nickname" placeholder="Például: Anna"><label for="joincode">Szobakód</label><input id="joincode" name="code" maxlength="6" required autocapitalize="characters" value="${esc(urlCode?.toUpperCase().slice(0,6) || '')}" placeholder="ABC234"><button class="btn primary block" ${ROOM_SERVER_READY?'':'disabled'}>Csatlakozás</button></form><p id="error" class="error" role="alert"></p></section>`);
+  view(`<section class="hero"><p class="eyebrow">EGY ESTE. SOK TELEFON. KÖZÖS GYŐZELEM.</p><h1>Válasszatok kvízmódot.</h1><p class="lead">Hozz létre egy szobát, oszd meg a kódot, és versenyezzetek élőben. Minden válasz számít.</p></section>${serverNotice}<div class="grid"><button class="card mode" data-action="mode" data-mode="stage"><span class="art" aria-hidden="true">📺</span><strong>Közös képernyő</strong><span>A kérdéseket a házigazda mutatja TV-n vagy projektoron, mindenki a telefonján válaszol.</span></button><button class="card mode" data-action="mode" data-mode="phones"><span class="art" aria-hidden="true">📱</span><strong>Mindenki telefonon</strong><span>A kérdés és a válaszok minden játékos saját képernyőjén megjelennek.</span></button></div><section class="panel" style="margin-top:22px"><h3>Van már szobakódod?</h3><form id="join"><label for="joinname">Játékosnév</label><input id="joinname" name="name" maxlength="24" required autocomplete="nickname" placeholder="Például: Anna"><label for="joincode">Szobakód</label><input id="joincode" name="code" maxlength="6" pattern="[A-HJ-NP-Z2-9]{6}" title="6 karakter, 0, 1, I és O nélkül" required autocapitalize="characters" spellcheck="false" value="${esc(urlCode?.toUpperCase().slice(0,6) || '')}" placeholder="ABC234"><button class="btn primary block" ${ROOM_SERVER_READY?'':'disabled'}>Csatlakozás</button></form><p id="error" class="error" role="alert"></p></section>`);
 }
 function setup(mode) {
   view(`<section class="panel"><button class="back" data-action="home">← Vissza</button><p class="eyebrow">${mode==='stage'?'KÖZÖS KÉPERNYŐ':'MINDENKI TELEFONON'}</p><h2>Induljon a játék!</h2><p>Te leszel a házigazda. A szobakóddal legfeljebb 24-en csatlakozhattok.</p>${serverNotice}<form id="create" data-mode="${mode}"><label for="hostname">A neved</label><input id="hostname" name="name" maxlength="24" required autocomplete="nickname" placeholder="Például: Dani"><button class="btn primary block" ${ROOM_SERVER_READY?'':'disabled'}>Szoba létrehozása</button></form><p id="error" class="error" role="alert"></p></section>`);
@@ -56,16 +71,18 @@ function game() {
   const showAnswers = state.mode === 'phones' || !host;
   const revealed = state.status === 'reveal';
   const options = state.question.options.map((answer,i) => `<button class="option ${revealed && i===state.question.correct?'correct':''} ${revealed&&selected===i&&i!==state.question.correct?'wrong':''} ${selected===i?'selected':''}" data-action="answer" data-choice="${i}" ${state.answered||revealed?'disabled':''}><b>${'ABCD'[i]}</b><span>${esc(answer)}</span></button>`).join('');
-  const content = `<p class="eyebrow">${esc(state.question.category)}</p><h2 class="question">${esc(state.question.text)}</h2>${showAnswers?`<div class="answers">${options}</div>`:`<div class="stage-hint">A válaszlehetőségek a játékosok telefonján jelennek meg.</div>`}${state.answered&&!revealed?'<p class="state">Válasz rögzítve. Várd a következő kört!</p>':''}${revealed?`<div class="state">Helyes válasz: <strong>${esc(state.question.options[state.question.correct])}</strong></div>`:''}<div class="headrow" style="margin-top:18px"><span>${state.countAnswered} / ${state.players.length} válasz érkezett</span><span class="timer" id="countdown"></span></div>${host ? `<button class="btn primary block" data-action="${revealed?'next':'reveal'}">${revealed ? state.round + 1 >= state.total ? 'Végeredmény' : 'Következő kérdés' : 'Válaszok felfedése'}</button>` : ''}<p id="error" class="error" role="alert"></p>`;
+  const content = `<p class="eyebrow">${esc(state.question.category)}</p><h2 class="question">${esc(state.question.text)}</h2>${showAnswers?`<div class="answers">${options}</div>`:`<div class="stage-hint">A válaszlehetőségek a játékosok telefonján jelennek meg.</div>`}${state.answered&&!revealed?'<p class="state">Válasz rögzítve. Várd a következő kört!</p>':''}${revealed?`<div class="state">Helyes válasz: <strong>${esc(state.question.options[state.question.correct])}</strong></div>`:''}<div class="headrow" style="margin-top:18px"><span>${state.countAnswered} / ${state.players.length} válasz érkezett</span><span class="timer" id="countdown" role="timer" aria-label="Hátralévő idő"></span></div>${host ? `<button class="btn primary block" data-action="${revealed?'next':'reveal'}">${revealed ? state.round + 1 >= state.total ? 'Végeredmény' : 'Következő kérdés' : 'Válaszok felfedése'}</button>` : ''}<p id="error" class="error" role="alert"></p>`;
   view(`${head}<div class="two-columns"><section class="panel wide">${content}</section><aside class="panel"><h3>Élő ranglista</h3>${leaderboard()}</aside></div>`);
   countdown();
 }
 function countdown() { const target=document.getElementById('countdown'); if(!target||!state)return;const ms=state.deadline-(Date.now()+serverClockOffset);target.textContent=state.status==='reveal'?'Kör lezárva':`${Math.max(0,Math.ceil(ms/1000))} mp`; }
 function render() { session ? game() : home(); }
 async function poll() {
-  if (!session || busy) return;
-  try { const next = await request(`rooms/${session.code}`); serverClockOffset = next.serverTime - Date.now(); const changed=JSON.stringify({...next,serverTime:0})!==JSON.stringify({...state,serverTime:0}); state=next;if(changed)render();else countdown(); setError(''); }
-  catch(err){setError(err.name==='AbortError'?'A szerver nem válaszol. Újrapróbálkozunk.':err.message);}
+  if (!session || busy || offline || polling) return;
+  polling=true;
+  try { const next = await request(`rooms/${session.code}`); serverClockOffset = next.serverTime - Date.now(); const changed=JSON.stringify({...next,serverTime:0})!==JSON.stringify({...state,serverTime:0}); state=next;if(changed)render();else countdown(); setError(''); setConnection(''); consecutiveFailures=0;nextPollAt=0; }
+  catch(err){consecutiveFailures++;nextPollAt=Date.now()+Math.min(10000,1800*consecutiveFailures);setConnection('A szobaszerver nem válaszol. Automatikusan újrapróbálkozunk.');setError(err.name==='AbortError'?'A szerver nem válaszol. Újrapróbálkozunk.':err.message);}
+  finally {polling=false;}
 }
 async function mutate(action, payload) {
   if (!session || busy) return;
@@ -91,6 +108,11 @@ APP.addEventListener('submit',async event=>{
   catch(err){setError(err.message);}
   finally{busy=false;if(submit)submit.disabled=false;}
 });
+APP.addEventListener('input',event=>{
+  if(event.target?.id==='joincode') event.target.value=event.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,'').slice(0,6);
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && session)poll();});
+syncNetwork();
 if(session)poll();else home();
-timer=setInterval(()=>{if(session)poll();},1800);
+timer=setInterval(()=>{if(session && !document.hidden && Date.now()>=nextPollAt)poll();},1800);
 setInterval(countdown,250);

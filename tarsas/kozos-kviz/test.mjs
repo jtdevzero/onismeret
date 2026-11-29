@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { handle } from './worker.js';
+import quizWorker, { handle } from './worker.js';
 
 function db() {
   const sqlite = new DatabaseSync(':memory:');
@@ -93,4 +93,54 @@ test('A szobakorlát és az ismételt név íráskor is érvényesül', async ()
   const duplicate = await call(database,'join',{method:'POST',body:{code:host.code,name:'JÁTÉKOS 1'}});
   assert.equal(duplicate.httpStatus,409);
   assert.equal((await call(database,'rooms/'+host.code,{token:host.token})).players.length,24);
+});
+
+test('Egészségellenőrzés csak elérhető D1 adatbázissal sikeres', async () => {
+  const response = await call(db(), 'health', {});
+  assert.deepEqual(response, {status:'ok',storage:'ready',httpStatus:200});
+  const noDb = await handle(req('health'), {}, 1000000);
+  assert.equal(noDb.status,503);
+});
+
+test('Túlméretes, hibás és tömb típusú kérések elutasítása', async () => {
+  const database=db();
+  assert.equal((await call(database,'rooms',{method:'POST',body:{name:'X'.repeat(5000),mode:'phones'}})).httpStatus,413);
+  const arrayPayload=await handle(new Request('https://example.test/api/rooms',{method:'POST',body:'[]'}),{DB:database});
+  assert.equal(arrayPayload.status,400);
+  const nullPayload=await handle(new Request('https://example.test/api/rooms',{method:'POST',body:'null'}),{DB:database});
+  assert.equal(nullPayload.status,400);
+  const invalid = await handle(new Request('https://example.test/api/rooms',{method:'POST',body:'not-json'}),{DB:database});
+  assert.equal(invalid.status,400);
+});
+
+test('Nem támogatott HTTP metódus visszautasítása', async () => {
+  const response=await handle(new Request('https://example.test/api/health',{method:'PUT'}),{DB:db()});
+  assert.equal(response.status,405);
+});
+
+test('Telepíthető D1 séma összhangban van a futó modell oszlopaival', () => {
+  const sql=readFileSync(new URL('./schema-deploy.sql',import.meta.url),'utf8');
+  const database=new DatabaseSync(':memory:');
+  database.exec(sql);
+  database.exec(sql);
+  const rooms=database.prepare('PRAGMA table_info(rooms)').all().map(r=>r.name);
+  const players=database.prepare('PRAGMA table_info(players)').all().map(r=>r.name);
+  assert.ok(rooms.includes('pack'));
+  assert.ok(players.includes('avatar'));
+});
+
+test('Az idegen weboldalakat tiltja a CORS, a Társasestet engedi',async()=>{
+  const environment={DB:db()};
+  const hostile=await quizWorker.fetch(new Request('https://example.workers.dev/api/health',{headers:{origin:'https://evil.example'}}),environment);
+  assert.equal(hostile.status,403);
+  const allowed=await quizWorker.fetch(new Request('https://example.workers.dev/api/health',{headers:{origin:'https://jtdevzero.github.io'}}),environment);
+  assert.equal(allowed.status,200);
+  assert.equal(allowed.headers.get('access-control-allow-origin'),'https://jtdevzero.github.io');
+});
+
+test('A félreolvasható karakterek nem érvényes szobakódok',async()=>{
+  const database=db();
+  for(const code of ['OOOOOO','IIIIII','000000','111111']){
+    assert.equal((await call(database,'join',{method:'POST',body:{code,name:'Teszt'}})).httpStatus,400);
+  }
 });

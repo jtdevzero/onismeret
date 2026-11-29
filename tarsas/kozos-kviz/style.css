@@ -4,3 +4,47 @@ select{width:100%;border-radius:13px;border:1px solid #687e70;background:#0e1b18
 /* A statikus GitHub Pages kiadás nem állíthat elő D1 szobákat. */
 .server-warning{padding:16px 18px;margin:18px 0;background:#fff4d8;color:#50391b;border:2px solid #b57932;border-radius:15px;font-size:16px;line-height:1.5;}
 button:disabled{opacity:.58;cursor:not-allowed;}
+/* Quiz Club: paper, espresso, burnt-orange and cobalt; shared with warm Társasest. */
+:root{color:#30241d;background:#f7f0e3;color-scheme:light}
+body{background:radial-gradient(ellipse at 85% 3%,#f7d5a8 0,transparent 42%),radial-gradient(ellipse at 0 90%,#e9d6bf 0,transparent 40%),#f7f0e3}
+.top{border-bottom:1px solid #cbb8a4;margin-bottom:36px;padding-bottom:22px}
+.brand{font-size:clamp(18px,2vw,23px);color:#43291e;letter-spacing:-.035em}
+.tag,.eyebrow{color:#995126;letter-spacing:.12em}
+.tag{border-color:#cda684;background:#fff8ee}
+h1,h2,h3{color:#3b291d}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.055em}
+p,.lead{color:#66554a}
+.card,.panel{background:#fffbf3;border:1px solid #d8c7b3;box-shadow:0 20px 50px #61371713}
+.mode{position:relative;overflow:hidden;min-height:260px;border-width:2px}
+.mode:first-child{background:linear-gradient(138deg,#f6d8b4,#fff8e9 70%)}
+.mode:nth-child(2){background:linear-gradient(138deg,#d4e7df,#fff8e9 70%)}
+.mode .art{display:grid;place-items:center;width:82px;height:82px;border-radius:25px;background:#fffbf3;border:2px solid #a97346;box-shadow:6px 6px 0 #cc926344}
+.mode strong{color:#30241d}.mode span:last-child{color:#6e594b}
+.mode:hover,.mode:focus-visible{border-color:#c65c31;box-shadow:0 20px 50px #61371721}
+.btn{background:#fff5e7;color:#4b3021;border-color:#bd9673}
+.btn.primary{background:#c75a31;color:#fffdf9;border-color:#b44924}
+.btn.ghost{background:#f5e9d9;color:#573925}
+.back{color:#864828}
+input,select{background:#fffdf7;color:#30241d;border-color:#bca790}
+input:focus,select:focus{border-color:#b7552e}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #225d85;outline-offset:3px}
+.code{color:#9a4b2b;letter-spacing:.1em}
+.pill{color:#543c2c;background:#f5e8d4;border-color:#d1bba2}
+.option{background:#f4e9d6;color:#39291e;border-color:#c9b59a}
+.option:nth-child(4n+1){background:#e5edf3;border-color:#7897b3}
+.option:nth-child(4n+2){background:#f8e2c8;border-color:#cc9258}
+.option:nth-child(4n+3){background:#e1eee5;border-color:#82a48c}
+.option:nth-child(4n){background:#f2e0e3;border-color:#c68a94}
+.option b{background:#352a23;color:white}
+.option.correct{border-color:#257048;background:#d2e9cc}
+.option.wrong{border-color:#a63a35;background:#f4cbc7}
+.option.selected{outline:3px solid #225d85}
+.scoreboard td{border-color:#e6d7c5}.scoreboard td:last-child{color:#a94d27}.scoreboard .mine,.state{background:#f3dfc5;color:#493021}
+.stage-hint{background:#dce9e4;color:#234c42}
+.timer{color:#a84e29}.error{color:#ad2c29}
+.connection{position:sticky;top:0;z-index:20;margin:0 0 16px;border:2px solid #a9542a;border-radius:14px;background:#fff0d9;color:#672e14;padding:14px 18px;font-weight:700;box-shadow:0 8px 20px #47250f1a}
+.connection[hidden]{display:none}
+footer{color:#756354}
+@media(max-width:700px){.top{margin-bottom:20px}.hero{margin:12px auto 26px}.mode{min-height:195px}.mode .art{width:64px;height:64px;font-size:34px;margin-bottom:14px}.mode strong{font-size:23px}.headrow{align-items:flex-start}.code{font-size:clamp(35px,10vw,60px)}.panel{padding:20px}.question{font-size:clamp(28px,8vw,42px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(min-width:1400px){.shell{max-width:1480px}.question{font-size:clamp(60px,4.7vw,92px)}.option{min-height:128px;font-size:27px}.timer{font-size:42px}.scoreboard{font-size:22px}.code{font-size:92px}}
