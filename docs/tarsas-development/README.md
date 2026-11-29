@@ -62,6 +62,9 @@ Jóváhagyás: 2026-11-29. Cél: a meglévő `tarsas/` portál és a külön fut
 - **T-001:** `onismeret` repository azonosítva, az `beosztas` nem tartalmaz Társasestet; portál és kvíz GitHub Pages URL HTTP 200. A HTTP 200 nem a játékfunkciók éles tesztje.
 - **T-002 akadály:** a workflow `tarsas-quiz-worker.yml` létezik, de nyilvános API-ban nem látható sikeres futás; a kvíz HTML-ben nincs bizonyított éles `quiz-api-origin`. Cloudflare Worker és D1 éles állapotát nem lehet késznek jelölni.
 - **T-009 (részfeladat):** `.github/workflows/party-regression.yml` minden push és PR esetén futtatja a többtelefonos kvíz backend regresszióját is. Helyi ellenőrzés: portál + Activity 28+69 teszt sikeres, prémium V2 15/15 teszt sikeres, backend 14/14 teszt sikeres, `npm run build` sikeres.
+- **T-001 (újabb ellenőrzés):** `tarsas/tools/audit-local-links.mjs` ellenőrzi az összes Társasest HTML-dokumentum statikus helyi `href`/`src` útvonalát; 6 HTML, 48 helyi hivatkozás, 0 hiányzó cél. Az egyetlen külső/speciális hivatkozás, valamint a JavaScriptből generált dinamikus URL-ek külön HTTP/böngészős ellenőrzést igényelnek. Az ellenőrző script bekerült a CI-be.
+- **T-006 (részfeladat):** új negatív teszt igazolja, hogy idegen játékostoken és hamis host-token nem vezérelheti a játékot; az ismételt vagy rossz állapotú körműveletek elutasításra kerülnek. Backend regresszió: 15/15 sikeres.
+- **T-010 (folyamat):** A hitelesített GitHub-kapcsolaton `feat/tarsas-3-p0-20261129` ág és #110 draft PR létrejött. A PR nem éles deploy, az Actions ellenőrzések és a teljes release gate külön ellenőrzendők.
 - **Nyitott:** fizikai többtelefonos próba, éles backend URL, linkleltár teljessége, rate limit, production terhelés, teljes projektregresszió és publish.
 
 ## Kiadás feltételei
