@@ -1,0 +1,3688 @@
+{
+  "scope": "Automatikus teljesbank-ellenőrzés; részleges szerkesztői audit",
+  "records": 5000,
+  "quiz": 4186,
+  "poll": 814,
+  "normalizedDuplicates": [
+    {
+      "text": "mennyi 9 9",
+      "ids": [
+        "q-c8923dc632a442c5e5a5",
+        "q-7ccdc91ab36680e641ca"
+      ]
+    }
+  ],
+  "repeatedAnswerSets": [
+    {
+      "text": "föld|mars|merkúr|vénusz",
+      "ids": [
+        "q-a5c966d7554016e4031a",
+        "q-854e1edc49322db3c68c"
+      ]
+    },
+    {
+      "text": "5|6|7|8",
+      "ids": [
+        "q-ae447fed5a36498a6387",
+        "q-07b613f5fe4137f022a2",
+        "q-64129482016a739fd6b8",
+        "q-da8ea723406c47779050",
+        "q-4f9c6aaca7b1abb7f66c",
+        "q-e76710dffdab62640ec1",
+        "q-474c130ea52f7b4ea9a9",
+        "q-dac4946c1b0e9063c114",
+        "q-447b530b7646ddb0361c",
+        "q-93adc3dbe6cec0ebfaf7",
+        "q-48871a25c65a48b5084f"
+      ]
+    },
+    {
+      "text": "budapest|debrecen|pécs|szeged",
+      "ids": [
+        "q-11f751af135cef9138c8",
+        "q-18529457e9ae7fa69d90"
+      ]
+    },
+    {
+      "text": "10|15|20|25",
+      "ids": [
+        "q-635235d38aa4cf16195d",
+        "q-16422daa6d7399253bee",
+        "q-d1c34198154e83aee0a5",
+        "q-c6222679381fcd97e8fc",
+        "q-300c7c50ba6b9a03981f",
+        "q-8cde654c3d50d0ea93f6",
+        "q-80595159d21fa7c19c6a",
+        "q-266b0b9312f1f4983f45",
+        "q-64cd6525a3f623fab637"
+      ]
+    },
+    {
+      "text": "nyár|tavasz|tél|ősz",
+      "ids": [
+        "q-bfa8de6640def8d4c1b8",
+        "q-dad80e92c6b5dd9355b1"
+      ]
+    },
+    {
+      "text": "10|12|6|8",
+      "ids": [
+        "q-3fa947eb5c8a3945e66f",
+        "q-298967be33ffdfb7a48e"
+      ]
+    },
+    {
+      "text": "franciaország|görögország|olaszország|spanyolország",
+      "ids": [
+        "q-6dd6fbff15d433494f5e",
+        "q-4c77adbaeb41461adc53"
+      ]
+    },
+    {
+      "text": "56|63|72|81",
+      "ids": [
+        "q-18e676432b734b1e21ea",
+        "q-07ba21443ede8cc426ee"
+      ]
+    },
+    {
+      "text": "afrika|amerika|európa|ázsia",
+      "ids": [
+        "q-f7ad2b5f729a4aa10a7b",
+        "q-fe318ab9fbb1cbef0b87"
+      ]
+    },
+    {
+      "text": "atlanti óceán|csendes óceán|indiai óceán|jeges tenger",
+      "ids": [
+        "q-ce4998417465e520af66",
+        "q-04202f5b6a66f122444a",
+        "q-e06b992793acbe219b6f",
+        "q-bad8e645d8db25d6dd54"
+      ]
+    },
+    {
+      "text": "belgium|franciaország|portugália|spanyolország",
+      "ids": [
+        "q-f32babd1b6626e95a8e0",
+        "q-620b8371986bce30dcfb"
+      ]
+    },
+    {
+      "text": "máj|szív|tüdő|vese",
+      "ids": [
+        "q-e53bee30ed5c5013831b",
+        "q-8df8b970e73aadde30c8"
+      ]
+    },
+    {
+      "text": "hold|mars|nap|vénusz",
+      "ids": [
+        "q-e0f8b59f5b30bf1a2de1",
+        "q-362487cb771cf36c8688"
+      ]
+    },
+    {
+      "text": "10|11|12|9",
+      "ids": [
+        "q-8df2a03e9cc0a556ee49",
+        "q-15c0b725bd3ea60925f6",
+        "q-aa744f500971c85772db",
+        "q-e9ff589d2ecb00decc70",
+        "q-a12d01dd4d6fe768a066",
+        "q-f13a51852dbb0a198650"
+      ]
+    },
+    {
+      "text": "3|4|5|6",
+      "ids": [
+        "q-3f95ba920845cc658d29",
+        "q-43c2c5ff68feb7cfa81b",
+        "q-126f603336752bc175cc",
+        "q-5d1cf6bec2c747c01271",
+        "q-1bd30606ebd77fe401b6"
+      ]
+    },
+    {
+      "text": "2|3|4|5",
+      "ids": [
+        "q-f3197e9825cb8cc43571",
+        "q-0cc55bdd0f9dc35273ac"
+      ]
+    },
+    {
+      "text": "20|25|30|35",
+      "ids": [
+        "q-2ec9e3e0f9c800d192d3",
+        "q-d5d2e7cd99cedf4c8b8a",
+        "q-c1c2ba7d2423ccacbc73",
+        "q-95e0f902b2efd6579662",
+        "q-16f3a2cfc6a102317d24",
+        "q-92ca09b8d3721a868a3f",
+        "q-575315839e45a2d9e91a",
+        "q-25acb41158ef08171679",
+        "q-bbc789a91fb514553c19"
+      ]
+    },
+    {
+      "text": "72|81|90|99",
+      "ids": [
+        "q-c8923dc632a442c5e5a5",
+        "q-7ccdc91ab36680e641ca"
+      ]
+    },
+    {
+      "text": "görögország|olaszország|portugália|spanyolország",
+      "ids": [
+        "q-89af79c86877c0afb31b",
+        "q-aa7692940eb6b11b8ae2"
+      ]
+    },
+    {
+      "text": "dánia|finnország|norvégia|svédország",
+      "ids": [
+        "q-2e042d9c8a8b0d05c5a9",
+        "q-307c3c5c739cc1bbd7e4"
+      ]
+    },
+    {
+      "text": "ausztria|horvátország|szlovákia|szlovénia",
+      "ids": [
+        "q-be618e1f1a1187a89c93",
+        "q-8db57fabaa350313f9c0"
+      ]
+    },
+    {
+      "text": "4|5|6|8",
+      "ids": [
+        "q-680f7935d6340133c793",
+        "q-79706ad0d4f54c5daf54",
+        "q-a621ef2b55d06f83d1fd"
+      ]
+    },
+    {
+      "text": "1905|1914|1918|1939",
+      "ids": [
+        "q-fc3e46dea5ee2acdd6cf",
+        "q-5d4320051b18b2156cbe"
+      ]
+    },
+    {
+      "text": "23|44|46|48",
+      "ids": [
+        "q-fb029b8dd4e8c3f672fd",
+        "q-3c7f9ef8e93446b1418f"
+      ]
+    },
+    {
+      "text": "hasnyálmirigy|lép|máj|vese",
+      "ids": [
+        "q-1f65026bce08462a67ae",
+        "q-eb9a48bcc5d0859bdde8",
+        "q-12859fe63d45c8ed4923"
+      ]
+    },
+    {
+      "text": "5|6|7|9",
+      "ids": [
+        "q-ee5a5031850f08e419e9",
+        "q-f972029bde922a3bc010"
+      ]
+    },
+    {
+      "text": "ady endre|arany jános|józsef attila|petőfi sándor",
+      "ids": [
+        "q-e31d78e9994c45c3f304",
+        "q-5d4011702d4bbe3d0c3a",
+        "q-783a3095518492d83c56",
+        "q-fa93612924b78293c49d"
+      ]
+    },
+    {
+      "text": "dráva|duna|maros|tisza",
+      "ids": [
+        "q-6564dcd3ec828a80688e",
+        "q-5cd8a9a9f22c28f8e122"
+      ]
+    },
+    {
+      "text": "180|45|60|90",
+      "ids": [
+        "q-3cb83e95685a8cfa53ff",
+        "q-9addd72ac459e9b7cc27",
+        "q-c2ee525095215e01372b"
+      ]
+    },
+    {
+      "text": "hat|hét|nyolc|öt",
+      "ids": [
+        "q-ad00c867724444d7cad7",
+        "q-e17d13024171dd09f839"
+      ]
+    },
+    {
+      "text": "alexander fleming|louis pasteur|marie curie|robert koch",
+      "ids": [
+        "q-348f1b5bcad93624ce12",
+        "q-91464618406b2dc9208f"
+      ]
+    },
+    {
+      "text": "jupiter|neptunusz|szaturnusz|uránusz",
+      "ids": [
+        "q-b9564c482fd17f0622ef",
+        "q-f071b80ceb05ca710f05",
+        "q-6f3044d394342324d518",
+        "q-84d0faa580148970391b",
+        "q-d497fd76c92efba66737"
+      ]
+    },
+    {
+      "text": "argon|nitrogén|oxigén|szén dioxid",
+      "ids": [
+        "q-9a00cf44c4e5c526eb08",
+        "q-4ebd68776806a1b4f343"
+      ]
+    },
+    {
+      "text": "b12 vitamin|c vitamin|d vitamin|k vitamin",
+      "ids": [
+        "q-a29bf3d3ccaca697c5b7",
+        "q-3168f8984a7ee6c59ef6"
+      ]
+    },
+    {
+      "text": "gárdonyi géza|jókai mór|mikszáth kálmán|móricz zsigmond",
+      "ids": [
+        "q-0b37918277bb0adbe1be",
+        "q-d794fe5424d5140fc1c4",
+        "q-2abeec0d5f447a07064f"
+      ]
+    },
+    {
+      "text": "alumínium|ezüst|réz|vas",
+      "ids": [
+        "q-889ebe6773cdd46bf8d3",
+        "q-96d060891528b7e18dd1"
+      ]
+    },
+    {
+      "text": "hat|három|négy|öt",
+      "ids": [
+        "q-39c8560a4e4f90abd1d8",
+        "q-da6859fb5f4313c7c4c1",
+        "q-9a81a2bbd7a9e6902344",
+        "q-c4ba34a8918cc0404dc7",
+        "q-0fb603700d557450e1f4",
+        "q-cd02492ab5ea3c764664",
+        "q-a793d6d9f370d016f949",
+        "q-414d207db735a9a06c5a",
+        "q-a4f037ec25a71109d9d9"
+      ]
+    },
+    {
+      "text": "három|kettő|négy|öt",
+      "ids": [
+        "q-78350ffaf3c1f8d543c5",
+        "q-d04f5dec30f135634d43"
+      ]
+    },
+    {
+      "text": "agy|bőr|máj|tüdő",
+      "ids": [
+        "q-13a9991789684bdb2af1",
+        "q-3a793f26a0a65d58bbf3"
+      ]
+    },
+    {
+      "text": "hélium|nitrogén|oxigén|szén dioxid",
+      "ids": [
+        "q-a1a0b7254d0ec93fcf9b",
+        "q-20987a96bd455ecc8c94"
+      ]
+    },
+    {
+      "text": "bálnacápa|fehér cápa|kalapácsfejű cápa|tigriscápa",
+      "ids": [
+        "q-5d47c2ba1b014496054e",
+        "q-dbec0c83b7ef64b13508"
+      ]
+    },
+    {
+      "text": "java árok|kurili árok|mariana árok|puerto rico árok",
+      "ids": [
+        "q-cd8e0c1c3bf13faf8df2",
+        "q-8ec0a13b5303fc42b600"
+      ]
+    },
+    {
+      "text": "bajkál tó|felső tó|kaszpi tenger|viktória tó",
+      "ids": [
+        "q-2eb766faea2d614804ef",
+        "q-6ad97a6eae75e2b76d97"
+      ]
+    },
+    {
+      "text": "11|12|13|14",
+      "ids": [
+        "q-efdf60e4575f48638a0d",
+        "q-e3ccd01d52a324fb3ec5"
+      ]
+    },
+    {
+      "text": "japán|korea|kína|thaiföld",
+      "ids": [
+        "q-208ea55cc76f401ba635",
+        "q-3810c04e4433bd78de58"
+      ]
+    },
+    {
+      "text": "kambodzsa|mianmar|thaiföld|vietnam",
+      "ids": [
+        "q-3106f54c60b281f97c48",
+        "q-5aa10aec081837c713f8"
+      ]
+    },
+    {
+      "text": "kazahsztán|kirgizisztán|mongólia|üzbegisztán",
+      "ids": [
+        "q-622db61de91ee2009358",
+        "q-36ddbcb9bc6c07ea5c3a"
+      ]
+    },
+    {
+      "text": "ecuador|kolumbia|peru|venezuela",
+      "ids": [
+        "q-555c37c837a2f11f69ec",
+        "q-50fecaef88ed1f10f1dd"
+      ]
+    },
+    {
+      "text": "bulgária|moldova|románia|szerbia",
+      "ids": [
+        "q-d8bee33e43172d631284",
+        "q-8614d493d69b66674d8b"
+      ]
+    },
+    {
+      "text": "japán|korea|kína|mongólia",
+      "ids": [
+        "q-19b19bacbd6e514a6297",
+        "q-3075a22c194d8c9e5b5d"
+      ]
+    },
+    {
+      "text": "fülöp szigetek|indonézia|malajzia|thaiföld",
+      "ids": [
+        "q-867ed83fda1695827180",
+        "q-79cd52ebf5c9b4415113"
+      ]
+    },
+    {
+      "text": "brunei|indonézia|malajzia|szingapúr",
+      "ids": [
+        "q-cd6bea3aeecf8b443abb",
+        "q-321e4f3237c4014c54b3"
+      ]
+    },
+    {
+      "text": "bahama szigetek|barbados|jamaica|trinidad és tobago",
+      "ids": [
+        "q-5deb0b9c765cd7e6bea7",
+        "q-85580d59248009604210"
+      ]
+    },
+    {
+      "text": "guatemala|honduras|nicaragua|salvador",
+      "ids": [
+        "q-342b8813ae5b617a00f0",
+        "q-bb5c434f8eade77d9ec8"
+      ]
+    },
+    {
+      "text": "costa rica|honduras|nicaragua|panama",
+      "ids": [
+        "q-0ab12de771629e0a9f48",
+        "q-02cfd663c7f09238bafb"
+      ]
+    },
+    {
+      "text": "hat|hét|kilenc|öt",
+      "ids": [
+        "q-d55292a9773cdf7f5b74",
+        "q-4ff515291db8c0d5770a",
+        "q-f3864301c86095d2a23a"
+      ]
+    },
+    {
+      "text": "arisztotelész|nicolaus copernicus|ptolemaiosz|tycho brahe",
+      "ids": [
+        "q-b62ab3dd352c906fed01",
+        "q-3edd2d8da5301a063429"
+      ]
+    },
+    {
+      "text": "arany jános|kölcsey ferenc|petőfi sándor|vörösmarty mihály",
+      "ids": [
+        "q-4a5d2a848b5a733e7320",
+        "q-58cff5ae2beb7ebfedb5",
+        "q-1135c8444d28d7c7b6ed",
+        "q-3876174e57567583bc07"
+      ]
+    },
+    {
+      "text": "christopher marlowe|oscar wilde|samuel beckett|william shakespeare",
+      "ids": [
+        "q-089f5bf6e71eebc3aa70",
+        "q-6d5ffaa6652070a72bbe"
+      ]
+    },
+    {
+      "text": "fekete istván|illyés gyula|szabó lőrinc|tamási áron",
+      "ids": [
+        "q-d30388f0414708bbf7e8",
+        "q-1016d113fe7a36c5679b"
+      ]
+    },
+    {
+      "text": "karinthy frigyes|kosztolányi dezső|molnár ferenc|móra ferenc",
+      "ids": [
+        "q-3c823f7e06bda044fe29",
+        "q-8f73985a2999317eae90"
+      ]
+    },
+    {
+      "text": "dél korea|japán|kína|thaiföld",
+      "ids": [
+        "q-e28c40a0afcbc6c1849c",
+        "q-547fd7be7c5f572e9e28",
+        "q-930fb39bd4c54af9a26d",
+        "q-15c26d0f82379bc789e8"
+      ]
+    },
+    {
+      "text": "jim carrey|kevin costner|robin williams|tom hanks",
+      "ids": [
+        "q-e9694b4f963acdddb9dc",
+        "q-05b42df885b9fc68f0ec"
+      ]
+    },
+    {
+      "text": "1990|1994|1998|2001",
+      "ids": [
+        "q-c6f61969b9bbbd94106c",
+        "q-a5de90321033a97a9922"
+      ]
+    },
+    {
+      "text": "george lucas|james cameron|ridley scott|steven spielberg",
+      "ids": [
+        "q-ca409edd586c3191dbf4",
+        "q-c91a487252206c3eec13"
+      ]
+    },
+    {
+      "text": "james cameron|peter jackson|ridley scott|steven spielberg",
+      "ids": [
+        "q-917004a29d27f68de40c",
+        "q-3bbdd734c03116ed485d",
+        "q-e5d1e80ac14be91bfc42"
+      ]
+    },
+    {
+      "text": "hősök|szörnyek rt|toy story|vadon",
+      "ids": [
+        "q-8f87c3467f183da7fbb1",
+        "q-5cb6b6054ffe0bfd93f5",
+        "q-243a0c21f48369ff5240",
+        "q-b6d35117f7ae23c41cdd"
+      ]
+    },
+    {
+      "text": "2005|2009|2012|2014",
+      "ids": [
+        "q-2e67e98f3e9e93e0ebc2",
+        "q-5389e64ca9b713e607f1"
+      ]
+    },
+    {
+      "text": "christopher nolan|james cameron|peter jackson|ridley scott",
+      "ids": [
+        "q-24e4eff934975dcc1e85",
+        "q-4efd4b1ba3c8160151b6"
+      ]
+    },
+    {
+      "text": "madarak|psycho|rebecca|vertigo",
+      "ids": [
+        "q-9f2e9ffd64dcb30068f3",
+        "q-ca81269872752a5a89ec",
+        "q-d4516729c6281f1b8faa",
+        "q-07801c9b69d5488f6ef1"
+      ]
+    },
+    {
+      "text": "alfred hitchcock|billy wilder|fritz lang|orson welles",
+      "ids": [
+        "q-0601662935d79cc77931",
+        "q-e02c91328e058ec9e90a"
+      ]
+    },
+    {
+      "text": "al pacino|dustin hoffman|jack nicholson|robert de niro",
+      "ids": [
+        "q-d3c6ee9fe2c14fa9611a",
+        "q-142eeda999ab43d4a9d3",
+        "q-dea3f99e6620bbf7b4dc",
+        "q-9666cf6752bf86a5ab2e"
+      ]
+    },
+    {
+      "text": "al pacino|james caan|marlon brando|robert de niro",
+      "ids": [
+        "q-7c473a22268ba6803432",
+        "q-eba2054a4aec4dc65405",
+        "q-72d3b068c7dfb44e41b7"
+      ]
+    },
+    {
+      "text": "1965|1972|1979|1985",
+      "ids": [
+        "q-50988b37e0ee75979104",
+        "q-8c5c15ec2712b607c9ca"
+      ]
+    },
+    {
+      "text": "aladdin|mulan|pinokkió|tarzan",
+      "ids": [
+        "q-842e84085e94df087f66",
+        "q-910dfa6180007a3159d5"
+      ]
+    },
+    {
+      "text": "carlo collodi|charles perrault|grimm testvérek|hans christian andersen",
+      "ids": [
+        "q-83dd9ae6d0fe99f8a7d8",
+        "q-58c3ead809b12746ee01"
+      ]
+    },
+    {
+      "text": "1999|2005|2010|2016",
+      "ids": [
+        "q-1cb89552a9b5a174c79f",
+        "q-991cd02d4c57e8def10e"
+      ]
+    },
+    {
+      "text": "12|18|24|9",
+      "ids": [
+        "q-7eea5be802bf48cd1cff",
+        "q-61d286569250d1d17012",
+        "q-159fe34ceee4a72c9a02"
+      ]
+    },
+    {
+      "text": "aaron paul|bryan cranston|dean norris|giancarlo esposito",
+      "ids": [
+        "q-06caa4ce6ea932b848bb",
+        "q-575eb254e7044485370b"
+      ]
+    },
+    {
+      "text": "courteney cox|jennifer aniston|lisa kudrow|matt leblanc",
+      "ids": [
+        "q-9a0ea08cfd391c873e8e",
+        "q-f65f9655a222911b9629"
+      ]
+    },
+    {
+      "text": "barátok|frasier|nagy bumm elmélet|szomszédok",
+      "ids": [
+        "q-9b794d60577053705b84",
+        "q-d5db3e1d19859b470ead"
+      ]
+    },
+    {
+      "text": "jim parsons|johnny galecki|kunal nayyar|simon helberg",
+      "ids": [
+        "q-ac149f646df174b5d4e2",
+        "q-0b727b4d8d17c44d32b5"
+      ]
+    },
+    {
+      "text": "battlestar galactica|doctor who|lost|star trek",
+      "ids": [
+        "q-3bc004caf8a15e8ccc3a",
+        "q-77f9126870136718029e"
+      ]
+    },
+    {
+      "text": "bartók béla|erkel ferenc|kodály zoltán|liszt ferenc",
+      "ids": [
+        "q-7ec7579277a5d2464ab8",
+        "q-b7b73b3ae2f56a77b103"
+      ]
+    },
+    {
+      "text": "0|0 5|1|1",
+      "ids": [
+        "q-b31976d559769c95f6e7",
+        "q-fcc89fee685831f2ff41"
+      ]
+    },
+    {
+      "text": "11|13|7|9",
+      "ids": [
+        "q-cc73c4fca9e23396b88c",
+        "q-c2fa9bc75741a0ff7237"
+      ]
+    },
+    {
+      "text": "joule|newton|pascal|watt",
+      "ids": [
+        "q-6edda21c0dc748dccb22",
+        "q-090840d28686e99c4b6e"
+      ]
+    },
+    {
+      "text": "0|1|2|8",
+      "ids": [
+        "q-1f464d1f3e300bfd183c",
+        "q-6626c34860a17e220dbb"
+      ]
+    },
+    {
+      "text": "antonio banderas|cameron diaz|eddie murphy|mike myers",
+      "ids": [
+        "q-487954ce39009b510e88",
+        "q-7fb915a9f9e2bff632ef"
+      ]
+    },
+    {
+      "text": "arnold schwarzenegger|bruce willis|jean claude van damme|sylvester stallone",
+      "ids": [
+        "q-a95249ebb7f4bf50df80",
+        "q-8e08efb5e3dea79b1200"
+      ]
+    },
+    {
+      "text": "die hard|predator|rambo|terminátor",
+      "ids": [
+        "q-ae085bae54a1ab577e3b",
+        "q-6c65d0328eaeaf36c24b"
+      ]
+    },
+    {
+      "text": "audrey hepburn|judy garland|julie andrews|shirley temple",
+      "ids": [
+        "q-eb1a9f3b91acbeaf0ee0",
+        "q-33d08298b64612f310c8"
+      ]
+    },
+    {
+      "text": "heath ledger|jack nicholson|jared leto|joaquin phoenix",
+      "ids": [
+        "q-5418e58fc915451451a0",
+        "q-398ac0576f5806910954",
+        "q-398fcc02661ce562d407"
+      ]
+    },
+    {
+      "text": "bohemian rhapsody|elvis|rocketman|walk the line",
+      "ids": [
+        "q-80e25db9db61c4ffee9c",
+        "q-5c74368ceac9caa545e8"
+      ]
+    },
+    {
+      "text": "béla tarr|istván szabó|miklós jancsó|nimród antal",
+      "ids": [
+        "q-c0253d183a3d60399d1d",
+        "q-bf11f820da536ac94653"
+      ]
+    },
+    {
+      "text": "angol|olasz|portugál|spanyol",
+      "ids": [
+        "q-0a3ac87ddf87100f6351",
+        "q-4882fcb68e7ccb045e4d"
+      ]
+    },
+    {
+      "text": "csehország|lengyelország|oroszország|ukrajna",
+      "ids": [
+        "q-48d46a85684f908fd29f",
+        "q-0d93a59d76e074de16ba"
+      ]
+    },
+    {
+      "text": "hat|nyolc|négy|tíz",
+      "ids": [
+        "q-537e290fe44b97a6c8ca",
+        "q-4be72702a518b1c00869"
+      ]
+    },
+    {
+      "text": "alumínium|arany|argon|ezüst",
+      "ids": [
+        "q-6bda05ddda1ff83c66d0",
+        "q-2c9696d8f1878a0fd0a7"
+      ]
+    },
+    {
+      "text": "28|29|30|31",
+      "ids": [
+        "q-4fc5d1f930a27a2f220d",
+        "q-693955570b9549cc023a",
+        "q-955df06ef0fb16bfe60e",
+        "q-5a865e4f33ee40f40a67"
+      ]
+    },
+    {
+      "text": "12|24|36|48",
+      "ids": [
+        "q-a4dc4245829d7dbe6368",
+        "q-a53a7cad6d4ab4d85c51"
+      ]
+    },
+    {
+      "text": "10|100|1000|10000",
+      "ids": [
+        "q-f81869c536c12e9d4ab2",
+        "q-80240608b588f7efe54f"
+      ]
+    },
+    {
+      "text": "jupiter|mars|merkúr|vénusz",
+      "ids": [
+        "q-b4d8a2ab1d9de9d244bc",
+        "q-f05f1d1ebe969d63eb30",
+        "q-9cd9d47dcae51e339085"
+      ]
+    },
+    {
+      "text": "biológia|csillagászat|geológia|meteorológia",
+      "ids": [
+        "q-b9a5f56047df89444ad8",
+        "q-cb00468b2e61eb680725"
+      ]
+    },
+    {
+      "text": "chrome|edge|firefox|safari",
+      "ids": [
+        "q-b513266af1af6aac5ce1",
+        "q-5d55d4f74c6fb23fa605"
+      ]
+    },
+    {
+      "text": "hat|nyolc|négy|öt",
+      "ids": [
+        "q-ed3b1891fe761fe90039",
+        "q-01aaad14837f2f029957"
+      ]
+    },
+    {
+      "text": "forrest gump|gladiátor|ragyogás|terminátor",
+      "ids": [
+        "q-9ced2df2f5dcb213c1cc",
+        "q-22dbd5ce4ee569070ec3"
+      ]
+    },
+    {
+      "text": "barbie|dűne|joker|oppenheimer",
+      "ids": [
+        "q-f78369e823ed261a2c29",
+        "q-26f2d645304d64918427"
+      ]
+    },
+    {
+      "text": "aranyhaj|csipkerózsika|hamupipőke|hófehérke",
+      "ids": [
+        "q-6617a00478474cabd865",
+        "q-6e63e93375ac26f9de72"
+      ]
+    },
+    {
+      "text": "casino royale|quantum of solace|skyfall|spectre",
+      "ids": [
+        "q-f9a3557bb48fa5ff5c79",
+        "q-06417a639bf37bbfbdc7"
+      ]
+    },
+    {
+      "text": "ben affleck|brad pitt|matt damon|tom cruise",
+      "ids": [
+        "q-1acdbbb4cb93ccd7d9dd",
+        "q-cd375ee9629804954935"
+      ]
+    },
+    {
+      "text": "ben hur|gladiátor|spartacus|troy",
+      "ids": [
+        "q-82b95626647a6f88a7c6",
+        "q-f8b7f0222a49c82b7db9"
+      ]
+    },
+    {
+      "text": "dirty dancing|ghost|grease|top gun",
+      "ids": [
+        "q-cc886f3dac106b2ead20",
+        "q-c58227973ab482f1767a",
+        "q-2d5759563efad8a5a267"
+      ]
+    },
+    {
+      "text": "ice age|kung fu panda|madagaszkár|shrek",
+      "ids": [
+        "q-8669997731f1ddcef99f",
+        "q-921c9a74b54eeaa70659",
+        "q-da9e9043ed94080c9751"
+      ]
+    },
+    {
+      "text": "david schwimmer|matt damon|matt leblanc|matthew perry",
+      "ids": [
+        "q-43f0f68c0f06331e5458",
+        "q-15f97a35c34a956fbc80"
+      ]
+    },
+    {
+      "text": "baratheon|lannister|stark|targaryen",
+      "ids": [
+        "q-5a551bbbe802112e6a71",
+        "q-2528b655db1a44495a35"
+      ]
+    },
+    {
+      "text": "breaking bad|dexter|lost|sopranos",
+      "ids": [
+        "q-9a5e1e5c3651cc35c6ad",
+        "q-d40d61f158f729970dfd",
+        "q-048c9fbdd22f5e79ba00"
+      ]
+    },
+    {
+      "text": "battlestar galactica|csillagkapu|doctor who|star trek",
+      "ids": [
+        "q-f2f85d14bfcdc6543584",
+        "q-f04326db28f235a85f86"
+      ]
+    },
+    {
+      "text": "csillagkapu|dexter|lost|sopranos",
+      "ids": [
+        "q-b25ce74d6be598436830",
+        "q-3d64d82607c8d16cc049"
+      ]
+    },
+    {
+      "text": "cheers|frasier|friends|szomszédok",
+      "ids": [
+        "q-1c4b6679e50b6b0fae41",
+        "q-fe44dd69ed831c6ca4f0"
+      ]
+    },
+    {
+      "text": "led zeppelin|the doors|the rolling stones|the who",
+      "ids": [
+        "q-a4736c508a71f08d54fa",
+        "q-4f05e44acc6e0e520bfe"
+      ]
+    },
+    {
+      "text": "led zeppelin|queen|the doors|the who",
+      "ids": [
+        "q-da0e17edab4749e79d46",
+        "q-2e69c67d8995485cbd70"
+      ]
+    },
+    {
+      "text": "coldplay|oasis|radiohead|u2",
+      "ids": [
+        "q-cc0ebb7484461600e07b",
+        "q-6eaaf3a3dcb2cf510208",
+        "q-6983f7e5aa051bcceff1"
+      ]
+    },
+    {
+      "text": "blur|oasis|radiohead|u2",
+      "ids": [
+        "q-a60cf19a90bde524b791",
+        "q-f990d543f1cfb858cfda",
+        "q-990edb36bded65f4f67b"
+      ]
+    },
+    {
+      "text": "alice in chains|nirvana|pearl jam|soundgarden",
+      "ids": [
+        "q-9c6451d42565bb17d737",
+        "q-bc8a5b713d7a24139c37"
+      ]
+    },
+    {
+      "text": "bee gees|eagles|fleetwood mac|steely dan",
+      "ids": [
+        "q-0892125dd4c1d8c71104",
+        "q-618bacd3fb08be9eb5a4"
+      ]
+    },
+    {
+      "text": "abba|bee gees|eagles|fleetwood mac",
+      "ids": [
+        "q-439692a1ad94f6037fb8",
+        "q-b378b3354af0ea907bc8"
+      ]
+    },
+    {
+      "text": "david bowie|elton john|freddie mercury|rod stewart",
+      "ids": [
+        "q-55d03edf132e4c6047d3",
+        "q-8f3105a28bbb05fc9889"
+      ]
+    },
+    {
+      "text": "aretha franklin|celine dion|mariah carey|whitney houston",
+      "ids": [
+        "q-df5bc5a3254d2e4aca0e",
+        "q-6994f1ab533a2dcac548"
+      ]
+    },
+    {
+      "text": "drake|eminem|jay z|kanye west",
+      "ids": [
+        "q-09ff691b0f989cc56893",
+        "q-f06bbbcfc299ab59b425",
+        "q-6a28b50093ea32509d87"
+      ]
+    },
+    {
+      "text": "demi lovato|hilary duff|miley cyrus|selena gomez",
+      "ids": [
+        "q-e33cff76c7a4bee2e6c0",
+        "q-1e48d329735376384dee",
+        "q-e412f88610eb52ad1581"
+      ]
+    },
+    {
+      "text": "lionel richie|michael jackson|prince|stevie wonder",
+      "ids": [
+        "q-adb22ddd67b975067d63",
+        "q-49e3c0f9898fc3a490e1"
+      ]
+    },
+    {
+      "text": "buddy holly|chuck berry|jerry lee lewis|little richard",
+      "ids": [
+        "q-0cd7700a33c6fe2bc4f6",
+        "q-e7c5fe253ba2201ba742"
+      ]
+    },
+    {
+      "text": "blur|coldplay|oasis|radiohead",
+      "ids": [
+        "q-07e2f6c6efba8d854810",
+        "q-7508f0a656d3dd2278b4"
+      ]
+    },
+    {
+      "text": "anthrax|megadeth|metallica|slayer",
+      "ids": [
+        "q-980d6a8d512e47f5f314",
+        "q-349be96f26fc95fcbb7b"
+      ]
+    },
+    {
+      "text": "aerosmith|bon jovi|def leppard|guns n roses",
+      "ids": [
+        "q-57963e309b8ea1f059d3",
+        "q-b5c9e1f723a491e41c18"
+      ]
+    },
+    {
+      "text": "all saints|destiny s child|spice girls|tlc",
+      "ids": [
+        "q-02a37ffe06f35920c0fe",
+        "q-6b3a1d684a4ffbbab170"
+      ]
+    },
+    {
+      "text": "chicago|foreigner|journey|toto",
+      "ids": [
+        "q-50f852f1c21c3511b642",
+        "q-9f7371ae718ea9e74d9b"
+      ]
+    },
+    {
+      "text": "drégely|eger|kőszeg|szigetvár",
+      "ids": [
+        "q-20d9eb336dbe3764e6e9",
+        "q-70409fa3358fc6d792f8"
+      ]
+    },
+    {
+      "text": "boka jános|geréb dezső|nemecsek ernő|áts feri",
+      "ids": [
+        "q-bfb96fb4030e40d54245",
+        "q-4a81d635141cce7c6b5d"
+      ]
+    },
+    {
+      "text": "10|12|14|16",
+      "ids": [
+        "q-a963ce515f497515ade9",
+        "q-ebd19a377af13d04e810",
+        "q-9ac7218c1cd9717c2742"
+      ]
+    },
+    {
+      "text": "1848|1867|1873|1896",
+      "ids": [
+        "q-139c4de6dd67fc8fed9f",
+        "q-148483896f8c6d9c1877"
+      ]
+    },
+    {
+      "text": "1|2|3|5",
+      "ids": [
+        "q-a1e0e431f02da1d5d44a",
+        "q-f10b4394825b977cee8c"
+      ]
+    },
+    {
+      "text": "alkálifémek|alkáliföldfémek|halogének|nemesgázok",
+      "ids": [
+        "q-0d52f24739e0d2e2f51c",
+        "q-7cfd7b1c61dbd5632751"
+      ]
+    },
+    {
+      "text": "afrika|dél amerika|európa|ázsia",
+      "ids": [
+        "q-4b827d5b93f1d33e4568",
+        "q-4fea4ecb384fd99b0968"
+      ]
+    },
+    {
+      "text": "csütörtök|kedd|péntek|szerda",
+      "ids": [
+        "q-48f542c5d1c2c9f0c9ab",
+        "q-527390ad2b21e1c52aeb",
+        "q-88cef18090445f54b2e3",
+        "q-ebf9d65c32d576191869",
+        "q-682111a6ad16549ba447",
+        "q-9449d3bf2b4fa4be2d62"
+      ]
+    },
+    {
+      "text": "halloween|péntek 13|rémálom az elm utcában|sikoly",
+      "ids": [
+        "q-9d516f8d750ef2a188bc",
+        "q-0a0c44b504ca8ffab94a"
+      ]
+    },
+    {
+      "text": "alan rickman|gary oldman|jason isaacs|ralph fiennes",
+      "ids": [
+        "q-9c017d0a350910b01adf",
+        "q-59f15be5baee05c35d07"
+      ]
+    },
+    {
+      "text": "hat|hét|négy|öt",
+      "ids": [
+        "q-5be2160101028ab7ee94",
+        "q-d40bad03b37ace449cbc",
+        "q-e5edbadfd4371e83651d",
+        "q-48e2d439786335aa0148"
+      ]
+    },
+    {
+      "text": "dargay attila|jankovics marcell|nepp józsef|ternovszky béla",
+      "ids": [
+        "q-a5b6d640651145d8868d",
+        "q-e4362ebfee2f53b16cce"
+      ]
+    },
+    {
+      "text": "bálint ágnes|csukás istván|fekete istván|lázár ervin",
+      "ids": [
+        "q-e5c95d2b9374a98bd6f2",
+        "q-74b6f3c822bd1428f482"
+      ]
+    },
+    {
+      "text": "apollo 13|gravitáció|interstellar|mentőexpedíció",
+      "ids": [
+        "q-89bce00ddfbe6e2bd345",
+        "q-efc5edda58effdd43976"
+      ]
+    },
+    {
+      "text": "columbia|paramount|universal|warner bros",
+      "ids": [
+        "q-e4a24b71dbcc45497002",
+        "q-33bffa732763e2eb82a3"
+      ]
+    },
+    {
+      "text": "eger|szekszárd|tokaj|villány",
+      "ids": [
+        "q-dd80b290b18fd26a3599",
+        "q-09b9dd21cd2a19e631fc"
+      ]
+    },
+    {
+      "text": "gusztáv|kukori|mekk elek|pumukli",
+      "ids": [
+        "q-81b2e32df54a296802ac",
+        "q-e1d3be1db5ecf0488247"
+      ]
+    },
+    {
+      "text": "antonio vivaldi|georg friedrich händel|johann sebastian bach|joseph haydn",
+      "ids": [
+        "q-6e941b9fc6a11d356985",
+        "q-eb742d86b399bc876211"
+      ]
+    },
+    {
+      "text": "a ha|abba|europe|roxette",
+      "ids": [
+        "q-64bdea884c39b984ec79",
+        "q-f22e9451c2c5d17fcc19"
+      ]
+    },
+    {
+      "text": "flamenco|salsa|szamba|tangó",
+      "ids": [
+        "q-6034303161bf5d441148",
+        "q-b490444da44da1bfca4f"
+      ]
+    },
+    {
+      "text": "gyorsan|halkan|hangosan|lassan",
+      "ids": [
+        "q-1150fccef63ae7913b84",
+        "q-64ef0e6e9e5cdd1b243f"
+      ]
+    },
+    {
+      "text": "bevállalnám|csak megfelelő helyzetben|inkább passzolok|nem az én világom",
+      "ids": [
+        "q-b06c69e6246122ec6439",
+        "q-977315b2a2591253e1b8",
+        "q-697857cc61bf73ad21c2",
+        "q-8ac2808996b92e8c2991",
+        "q-1e9bd615139fccf2e96c",
+        "q-a24aae7f8196bd6bcdc7",
+        "q-ffff9b3f3a07307f2c0f",
+        "q-52065c485e6c83954d51",
+        "q-7311847b7a9da48f2bdb",
+        "q-c17978f17edaebfbdf0f",
+        "q-ea20ff94f5787cd49f07",
+        "q-63f8ec152caebb5d5ed5",
+        "q-f39827759da9f54f5c9f",
+        "q-e42fe189a9cc53e52a9f",
+        "q-2cca6266a8ce56eb3d6f",
+        "q-ca8038fff57cfa762903",
+        "q-ac5ede35c50c38555038",
+        "q-49ef29bdf79be31ecda6",
+        "q-3ce5ac2987e1410bc78b",
+        "q-d9a4c5b9fa407abf9341",
+        "q-d97d2ba0fde2bdc3ae6a",
+        "q-d6f3e7b243719a96cca1",
+        "q-ea43ca145434df6ac9c7",
+        "q-5c04a5ab04f47ae1d83b",
+        "q-128d3d66bd50e1ac8347",
+        "q-dc241dc44d0829cd9633",
+        "q-04b9ec96caef60a94a2f",
+        "q-bbc48f8ffcaf1ddb67e2",
+        "q-010520dee88da6482e0f",
+        "q-c5ac909f41597cc074c6",
+        "q-a75fee881ce3586f8d2d",
+        "q-01749fd1cc02795a165b",
+        "q-b71d1df6d6d617389b34",
+        "q-0abea6295e654810afe1",
+        "q-893bccdda862f452528b",
+        "q-25685bcbc57f2cd036d5",
+        "q-0d296e2c88f1688664d4",
+        "q-35740b28b025091c9d21",
+        "q-feac9e4c2d9c8ffc6d23",
+        "q-100345dfbc14dfb3322b",
+        "q-e43f161ba28dcd74712a",
+        "q-f52ca120c51976c8c602",
+        "q-59896a472573f0e82864",
+        "q-2c3cbf258f37faf3333a",
+        "q-12ba64c0e442011d5db2",
+        "q-98eaf0aada5be28f1b00",
+        "q-217ad4d54091fed48c3b",
+        "q-31df3d9f6560da48be85",
+        "q-f717dcd9580f898b3c66",
+        "q-9c67007f2803b881dd88",
+        "q-fb58e96db7cc1f4c3d00",
+        "q-1b547c3e394e27e02162",
+        "q-8d821ad98dec5a1fb541",
+        "q-807f55759196ff343bef",
+        "q-c3e9f97f77e159565af2",
+        "q-ebb957dba3e76c931a61",
+        "q-fda42f5bb4affd6564d2",
+        "q-27abd7833cc98bb5e158",
+        "q-e0345ea0de96ff969d94",
+        "q-be2920e4475de9b4c043",
+        "q-489cafa0e7e8d9b16463",
+        "q-7487dc06941082f9cee5",
+        "q-980d385ca343ef8c0a1b",
+        "q-d99ee78668544b1dbbda",
+        "q-16be4b7c142f355cc717",
+        "q-76858812a08997f5acde",
+        "q-d083f4841433097d6cdc",
+        "q-468d55511faa66bbb6e1",
+        "q-235665980d77d993fd29",
+        "q-8d1e9d12962eb8dd84ae",
+        "q-1e0c18b933cd928d0771",
+        "q-68e5bec9c5fa613baca9",
+        "q-76b60f232b32d41543c9",
+        "q-af3be362dbb1cfc0c66b",
+        "q-8443db3068ba94290af5",
+        "q-b834791df131adbc3bf4",
+        "q-a939c8e786aec3e51c68",
+        "q-17b5d78eb485b395f141",
+        "q-8a428969e6190782adba",
+        "q-9b617d11f960da301e5f",
+        "q-2deec215b67e7966e3b8",
+        "q-fd84a28d569d7eb0d9de",
+        "q-853b7e1a82c9cda5ce94",
+        "q-33aaf3266d321d79fe90",
+        "q-09d6f4d4dcbc8f9b960c",
+        "q-9b2f6cdb4d6561512854",
+        "q-a01544768715abb1707a",
+        "q-5ed50848e4a3ef2373f8",
+        "q-c48f3ddb51e036f83e2e",
+        "q-de6df6e345c6e0572f36",
+        "q-3cb826622dd6e5be2a47",
+        "q-b8e84afe5c7b3205c18a",
+        "q-435533f7b7144f56ae66",
+        "q-54c782dbd28ed460d3b7",
+        "q-bada07014c243ade724f",
+        "q-700864aa40efc1896c97",
+        "q-3713098e41713b0d1418",
+        "q-3e8e3919cea5faa3128d",
+        "q-ab685de972011219cb92",
+        "q-8af1bd462515517306e5",
+        "q-2601910fdab934450d3c",
+        "q-fb3c0d6b395847f7c0ad",
+        "q-80b46b76abb7a61f0641",
+        "q-f1ea2d1f37ebfe77dc02",
+        "q-2fa01e91ca219ab77100",
+        "q-315f98514576ed1381dc",
+        "q-e5b37cee457e7a924fc7",
+        "q-040f87ae2fb581ff8c27",
+        "q-b93b98d13a4414e4b29b",
+        "q-9f0fcfb52af526baad26",
+        "q-2857bb33e94203814a18",
+        "q-77d07dfc5fdc08e7db7f",
+        "q-fb04ff23815014de55e6",
+        "q-a40891bb6c1fc8f35c0c",
+        "q-543a98922b3c6ec365ff",
+        "q-e2185cb01fe878456e45",
+        "q-910e675c3ab91f7b8b15",
+        "q-a997a8e324e3dd4a53a1",
+        "q-a6a43ff1678bd0864b4c",
+        "q-388619d8b90fc89614f9",
+        "q-2ec24516ea273de0488b",
+        "q-3d4f9e6e59dd89c68c57",
+        "q-f249c47b08583443fff8",
+        "q-434beaeda4d48b8f8afa",
+        "q-6e3b8cd9e03450029ccc",
+        "q-4c9cfb42ef1304aebfe4",
+        "q-cd3b201888503525e451",
+        "q-0a5e8aa09f97e86732f5",
+        "q-09f6337941f102ad4fd8",
+        "q-9236a88ed15a4f34178f",
+        "q-69ab925df69bf4589832",
+        "q-a72ca0c7b9089d4fb1df",
+        "q-9c2b9382ccd8b4b1c921",
+        "q-7741265cdfddc16cfb2e",
+        "q-ea368c87774410b59849",
+        "q-51c8be65ecffd75698ba",
+        "q-869440f22e8d68a5203e",
+        "q-cb670b237f4dc504f763",
+        "q-b4edb187ed36fc3c9e92",
+        "q-cbb5e5aba99d0b41dc63",
+        "q-9a6bc95f365d3b80fe59",
+        "q-eb49bda7d99cc1409da8",
+        "q-43950702123a69cefcf3",
+        "q-afe137a483e557c60be2",
+        "q-ddcc153ed111a5d11ac3",
+        "q-ff0298b9d4246e3edc47",
+        "q-ace00fb69c85369d48e4",
+        "q-6fe6232c0b3479a483ad",
+        "q-dd4d7e1914808f9bad63",
+        "q-7deec8d6f783049b3ff8",
+        "q-4d204a597af1def7ae51",
+        "q-695683906a61a46ca62b",
+        "q-d245c3a963d4b73f42fa",
+        "q-11f53c4f68deec71952e",
+        "q-714ad563dbc4cf262dcf",
+        "q-e14cbc8df8c8e7016e73",
+        "q-6a4c3c6830af29170024",
+        "q-22cd552a05650b66f5b5",
+        "q-4b1f9af3ed72c9377512",
+        "q-d2dc9e372b43f78ac72d",
+        "q-98b537fc94e7f4e38b88",
+        "q-bf45413f1d4523e0dd3f",
+        "q-b94da8fa9cc7e912aa29",
+        "q-21b0100ccf1bce7e5649",
+        "q-2d7878f95d0120d065ad",
+        "q-eda686dcdd17efcaa946",
+        "q-7750142809255b2216b4",
+        "q-421515669e36cc83a0be",
+        "q-7c77d023fe91e90de387",
+        "q-9339e70f179f3d51895f",
+        "q-e35d2b99122a09cebd70",
+        "q-93e3fc2d1534452ca0e9",
+        "q-bd9c01f7a55bfe758a8b",
+        "q-a5e2462eabe7506a49a8",
+        "q-ee4e871d53b0918e9eae"
+      ]
+    },
+    {
+      "text": "a többségnél|csak keveseknél|nem tippelek|szinte mindenkinél",
+      "ids": [
+        "q-00539779ab32e5a63eec",
+        "q-456f8fef2244c0e8d0dc",
+        "q-ecef7f5cd00c39fe17f1",
+        "q-5f26f72947f202adbcde",
+        "q-4f9bf64bcd6037b5e608",
+        "q-a03ba12fb0f66bd8b281",
+        "q-3754b29a80247df9da57",
+        "q-09531d515a710eea8a64",
+        "q-963a40ddba434f597307",
+        "q-8e770fa926455806421f",
+        "q-93c72620b7de8d35033d",
+        "q-0ec0c79fa73af3fcf95f",
+        "q-de97ddf6ee18e4242d37",
+        "q-a63e3f98563c54abbb24",
+        "q-c65110babb601e5f4b1b",
+        "q-8ff72462e19ce5c363b8",
+        "q-5ddb47f42989dbc12dfb",
+        "q-f6dbeed88ed7ffb9de0c",
+        "q-d95901cbf18a0517faaf",
+        "q-4c9b5a2f635a0b6a85ed",
+        "q-582500ed952fc4400340",
+        "q-89d2674b83bed998a522",
+        "q-5f44d57b7554e9724c4d",
+        "q-8ea888f8b8c0d08ba122",
+        "q-69684fba0b8d2dce9263",
+        "q-7974b17eb5d0f4fb7519",
+        "q-55cdd1d808cbe2c537c8",
+        "q-5efe30e261d3fe93d7ba",
+        "q-c5a5207a2c0fbff77b1f",
+        "q-545292945ec67bfd4ed9",
+        "q-fbb84a54a71610150916",
+        "q-0c28ead3230b6bb8d242",
+        "q-6f4302004cb39bcde066",
+        "q-be30579bf33c64bdade5",
+        "q-34698f69abce78466706",
+        "q-f01cfd93da81587ecd34",
+        "q-210a769c6b1220f059d5",
+        "q-3c418600e74ec4f042c1",
+        "q-2f9d0cfe664521f2a09b",
+        "q-ed7ac986dc21154db43f",
+        "q-20b165b0dbf4edd86b89",
+        "q-34ce7156a709682aa399",
+        "q-b1fd371ec5b78deb22b8",
+        "q-15d4fb7e9b88755354cb",
+        "q-669a0aa431df41ae7c1b",
+        "q-9b6e582c03f5f593a91d",
+        "q-9553c09a618b4fa662f1",
+        "q-7991fdf49e2ab6f9d016",
+        "q-bb4769fc570841978806",
+        "q-73b46573ec68cf256d01",
+        "q-5211588a6db74141c80e",
+        "q-ee3795fbe9f43e7b7364",
+        "q-7f821bc349278cd390c4",
+        "q-6f416bf473a43beb4500",
+        "q-941a518d6e46487021fc",
+        "q-a53da4c339a2ff08e2db",
+        "q-d2a13244942c8f8396e9",
+        "q-1087f76dc0059377cbd4",
+        "q-b5a240ce437ea4ae25c7",
+        "q-c0e28ca20c586a976f60",
+        "q-295972a86a2da7c4a145",
+        "q-100c39c5329ee43c20f3",
+        "q-3c3c010e4d73d2ed2e28",
+        "q-f464468bcbbe71058b1f",
+        "q-ce64d70ca2bf15c927d5",
+        "q-ac03162c72f0afc76467",
+        "q-be472974c770e4cf5236",
+        "q-cac47862e2d72e1f48c8",
+        "q-9818021bda57b91de5c1",
+        "q-e8950676cbe9a4289153",
+        "q-3d7119e975c3f74bdfc2",
+        "q-ba61f763452f6375cc2d",
+        "q-4e4b2736876be486427e",
+        "q-3ce503b0d1ba4a623961",
+        "q-d71b6115d60606340295",
+        "q-92bce67b6712d24cb584",
+        "q-d5f73dd611c76d2709e5",
+        "q-0c400f06c09f4276a13a",
+        "q-b46aea4bb6515fef5cdf",
+        "q-eb9837db5b33076ea8a2",
+        "q-94e07c70a1933c0db924",
+        "q-8f1dee6b089f56b617f2",
+        "q-1ef41d50ce5baa2317f3",
+        "q-f1ef5897e735529f71f2",
+        "q-ab446472bc173ab48622",
+        "q-fd8d267abb61614e19bc",
+        "q-af9b4cd68e62a10db080",
+        "q-d77ad00e30e183262f0d",
+        "q-63a1e2106c786d9def52",
+        "q-c5b814598ccf3860ec6f",
+        "q-b3c1e3f4b60f357163e0",
+        "q-636fa1e1751bddc663b6",
+        "q-60d5d8d6f1729f3839ac",
+        "q-f7dcc50c7a6a7735ceb6",
+        "q-be57996755b773c6907a",
+        "q-2b81bd92508566491468",
+        "q-295021399a28d0665498",
+        "q-0c728d7a1ef88b1af8d4",
+        "q-d4eedbfeff05b2c1f5d9",
+        "q-8c33d3a44aefb04956ec",
+        "q-db41ce3b27b423834355",
+        "q-166855c6d3e96475a37a",
+        "q-0099703a6fcd2539a2d5",
+        "q-a8e1c1584bbc6e0a3c9a",
+        "q-604870d2d0fa3bde17b6",
+        "q-288f5b0695686bcbac3c",
+        "q-451e1de878d3d441fd2b",
+        "q-88e5b8f659f3f790106f",
+        "q-f2fa4f3846a8822ce40d",
+        "q-81627dafae9211ff5269",
+        "q-60d8463791fee3f8d99b",
+        "q-bac407069538b5908e06",
+        "q-f0d3123d04238f9ec75e",
+        "q-233823c45f3400d012be",
+        "q-aacd51fe7c050d2be4a2",
+        "q-89bd6e94a2fd3c0fcd7f",
+        "q-64e50ea2a3726d714f28",
+        "q-4218f2b39258c32b8be5",
+        "q-aae5402792d72b137f0b",
+        "q-3ee8ba399299fa301eec",
+        "q-dd8e770faec352014680",
+        "q-c6b68a8f803c34f75d9e",
+        "q-e12103992ae8553a34b4",
+        "q-8973a7b26f0044b67952",
+        "q-63335720fd5eefaa4f6a",
+        "q-ff8108063bd2440c80ee",
+        "q-1067ac1f37e003d38401",
+        "q-83492b16841820428ca8",
+        "q-1e373b7450d53eeb4dca",
+        "q-b5bcdfcb0b4c2e977b88",
+        "q-1eed2ff90b07ab4f538c",
+        "q-3f62b5b1caf6ce7b1440",
+        "q-387efb2f0420a218c2b6",
+        "q-b6835a9b8fca88d64337",
+        "q-94bc4c5963f122cb9d1c",
+        "q-e193e45bff2c9dae9593",
+        "q-0e652bd2fb4e9010a3c4",
+        "q-36ddd69de33959306cf0",
+        "q-2f939ceb3513b06f287f",
+        "q-755d7fc2daa20bada36f",
+        "q-6de08154c37960830767",
+        "q-6fcafe72cad71cdaf96c",
+        "q-6b4f782f3d83e3fe6c58",
+        "q-dd7e38bbbd04983bc204",
+        "q-c7c8cbab90eac8f21f9e",
+        "q-f49709a28f936176cf5a",
+        "q-6261b5799233291ee38c",
+        "q-d477ffabb9f8f5786165",
+        "q-2f43e31aedba2148c90e",
+        "q-208166c95134556fce0e",
+        "q-b90ed76bd7fc5d0faa18",
+        "q-ada2603feb89237bb0d3",
+        "q-1799fa502ec1bf89ad0b",
+        "q-d9268eb73d09eeb18e4f",
+        "q-3d477c7515e3e1cc780a",
+        "q-e6741569d8a0e74cbefc",
+        "q-81a79bc1da11d07ab2f2",
+        "q-2244bfb304424f691d67",
+        "q-216c75a1ec21a508ffc4",
+        "q-f3b23551fe5a11aa77c4",
+        "q-85287268f21dacccdada",
+        "q-3de3e63c1753a2d1a4b9",
+        "q-bfa3c8c4af98483c9ab2",
+        "q-015cf86c8bff951ac12c",
+        "q-a28c01e43eeb8b24889c",
+        "q-c540405aaf5f3fa747e6",
+        "q-5ba3b9de850d1c84f374",
+        "q-a458b88103554a28717e",
+        "q-57a24b47f3f8a2dedac8",
+        "q-cdeb62aa5cfd415472eb",
+        "q-3fd05d9a844f797f61dd",
+        "q-0ca289e11acb21f0977e",
+        "q-dbf9a83205ac833dbfe9",
+        "q-7960cf041f9ecbfd1610",
+        "q-430ba274a8e5a9aa10cf",
+        "q-ebb4f203ac16ff1bb0c9",
+        "q-812e50ac3cf94874ff8b",
+        "q-cc74438428a1ee0d3c7a",
+        "q-0c9a0134cd6905ca2b63",
+        "q-74afc935626fe383c4a0",
+        "q-ed73335c52d9937e7033",
+        "q-22330a41d84e22e49cc5",
+        "q-b27dbe2e89801d8b30da",
+        "q-092289665607c8eae950",
+        "q-d59e35440b97ee117699",
+        "q-37a6af69959afa5a8601",
+        "q-253e924f9961111a058c",
+        "q-c27021240953bd20cb2b",
+        "q-bf193eab54b91739632d",
+        "q-9cc4c6979f53b00a6932",
+        "q-0e81777315b9de3e6604",
+        "q-de90bf452699652b3ed3",
+        "q-d928c192e78f623dd056",
+        "q-247326227b61c6d96ce9",
+        "q-0e10bcb92156b9f2995a",
+        "q-d2ced7f0d2a43c7686e3",
+        "q-6c19e7c3609d05f3dd7c",
+        "q-528ca78eef74906288ff",
+        "q-d949bb582f467abe8676",
+        "q-b8c6f801a3cb53e323b3"
+      ]
+    },
+    {
+      "text": "biztosan nem|már megtettem|még nem de lehet|passzolok",
+      "ids": [
+        "q-a95c469e889fe28be438",
+        "q-4d61e7fb692d6df4abd2",
+        "q-cd9d0fbdb0606ce2b1f7",
+        "q-2c7f578850e04deb5930",
+        "q-14d7af2342650e09d1bf",
+        "q-ba4469512bf4e8604284",
+        "q-178570618753de61f676",
+        "q-1f7178e6e9d786302863",
+        "q-37bf6476abf9599bc12a",
+        "q-7522a6563ce389e325bf",
+        "q-1319ed9d1935a17bd406",
+        "q-945cca705b4d99c5f292",
+        "q-45d01a4c1dd1b134dd21",
+        "q-0a4bfe045f97de9df29c",
+        "q-0fcf8197c24e65760da2",
+        "q-4d46811c4b907ad84831",
+        "q-456ee6e7010ee69a8dcb",
+        "q-57c079f0374875982a79",
+        "q-ad08a73d0fc7ed24f78d",
+        "q-1c59fe98a043f9973747",
+        "q-bb8ecb36e2c4b4549d9e",
+        "q-8a229fdbf108b3b85e08",
+        "q-d8527c4209a4b4ed5c30",
+        "q-08c8cdca67362e32391a",
+        "q-ebb3e902c12d0735094a"
+      ]
+    },
+    {
+      "text": "drámai kivonulás|hangos nevetés és taps|rögtönzött paródia|teljesen komoly arc",
+      "ids": [
+        "q-d5f23ea87fa99835c486",
+        "q-59d650fc8536e3882157",
+        "q-bcba3b7733657af99f5d",
+        "q-3c120cf7ea263c99fba9",
+        "q-b0df56d3afcc723b97d7",
+        "q-6767a171640991d57ce5",
+        "q-07874b495a8c2d2b8c41",
+        "q-07532ff866bbd8ddc9e5",
+        "q-31dd0ee6e5a43b5d2f71",
+        "q-9cd4d0145cbf005e82fb",
+        "q-63147ec6126661139449",
+        "q-d15afee7c6f81661c925",
+        "q-853518efeac4dc20bb14",
+        "q-1d86269f1dc6c02131e7",
+        "q-e4e045059ded3c303b76",
+        "q-5abfcbd63a2fb83f4fab",
+        "q-10f0f1de7719757a0e05",
+        "q-f03ec5b2205c9c100f06",
+        "q-ec171b4004de0d330b64",
+        "q-a727791e87376f0d8fe2",
+        "q-f46d48ac6e50e38eb7c2",
+        "q-76308e6409df468669a1",
+        "q-284d71d49641d8fe96d8",
+        "q-69afd6751494b805ce43",
+        "q-5c1e2c01f403170663da",
+        "q-438c6577da207f7c79d7",
+        "q-b7e31f4b144aa23dbf0f",
+        "q-57f3b92b1fa6d96b572c",
+        "q-bc08f9238a336fd347df",
+        "q-2ff3102c7f63c3c4ddea"
+      ]
+    },
+    {
+      "text": "békítő diplomata|csendes megfigyelő|káoszkapitány|mémgyártó kommentátor",
+      "ids": [
+        "q-c9ff10903ef28d1a2c22",
+        "q-e7e88e192d9f666859a8",
+        "q-b1d0329d852649faee12",
+        "q-3356c5242066abd21ad9",
+        "q-9d5aa65c3eb564026176",
+        "q-89b85f692b8feb231534",
+        "q-b7847715f0271bcc71a5",
+        "q-906b5c2d58442c75db9b",
+        "q-2881f0b07f177d6286e8",
+        "q-66cc1691f07be4d39188",
+        "q-066f83b7d4eddeb6edaf",
+        "q-40fd55d83514c9b009e9",
+        "q-2640b067b83a06f932d3",
+        "q-055656cc5c5c6fc3fb01",
+        "q-99be3593a189c3eca799",
+        "q-d970d9ef6219caf63a20",
+        "q-51d1c8a6f90f883d8176",
+        "q-a54efce0328989b5dbff",
+        "q-0e5214fcbb9f7820b988",
+        "q-bf409c9b049aa7ccf15b",
+        "q-c21d5077da3dab0c51af",
+        "q-fb500d94cc0dce105f81",
+        "q-8f5af7b9e79caa5173e2",
+        "q-74af7372ba380fb344e2",
+        "q-901552b5747192b72ae8",
+        "q-bcdd74e6f895146d6764",
+        "q-d486118dc1772420e5fb",
+        "q-6bf7be180d682b454ae3",
+        "q-eed8cf2d7d5986c52a2a",
+        "q-baf1b9d2907dc92df3bc"
+      ]
+    },
+    {
+      "text": "játékkártyapakli|karaokemikrofon|konfettágyú|óriási napszemüveg",
+      "ids": [
+        "q-e80c81a792eb86d57501",
+        "q-948a6bf6323e0642bb57",
+        "q-0df84054ac9fb38a4bfd",
+        "q-b68cfbf68c8ad97d9974",
+        "q-fc62fed1ba6b6aca4173",
+        "q-d8d4f7451883aa895388",
+        "q-a87bf30738f2e7c8793a",
+        "q-04dbd94cf2ac09346262",
+        "q-bf4c50324dc293cbe745",
+        "q-5149c403e28294c8be23",
+        "q-bc63e6b1a10ead687d32",
+        "q-094035d98a77bb1e1464",
+        "q-23319abd106e0b721995",
+        "q-75588e11f3f6d6cc2666",
+        "q-75c81aec7f045520b532",
+        "q-d0d7ae27ed5f674d8501",
+        "q-cde8a0e364072c51ddc8",
+        "q-f82b2387f873fe381bb0",
+        "q-d545750962efeb7ebb25",
+        "q-532e434af2fa23b9a828",
+        "q-534c425c323641a946be",
+        "q-fbad194963fb05f381a0",
+        "q-6f4c61edfe0750242b1c",
+        "q-a7690da48c90a0b6ddc4",
+        "q-f9f8690a1d0514ef1dbf",
+        "q-a96bfb61814f66da762d",
+        "q-81b9bbadd72432c70ba1",
+        "q-4ad1dec4208244b50fb2",
+        "q-64a1e223737b55bb5f0c",
+        "q-165507c873c4dde04042"
+      ]
+    },
+    {
+      "text": "egyetlen mémben|három szavas címként|hőseposzként|titkosított belsős poénként",
+      "ids": [
+        "q-6cbdf44cfd0d59a17d8f",
+        "q-bc8814011a97072a07a1",
+        "q-1b3a15e9f101e4c36ff5",
+        "q-cc070f840e5aacfbf8bf",
+        "q-dd6b14c18c8f5c71adf1",
+        "q-649cc7d06eec3a03425c",
+        "q-67d0645f4555e0c8c2de",
+        "q-313b8b48349b6e1318ee",
+        "q-dd72eaecc72c338404f5",
+        "q-15fceb049c7e6af88931",
+        "q-fb78c4a7a0846f866279",
+        "q-2632bc21cf4d7f76980b",
+        "q-49d24f098d2eb8124ccc",
+        "q-cd4bb83fd2972e74f8f3",
+        "q-7b2733a01cf4b8e2c6d3",
+        "q-a7410772550e4dd0577f",
+        "q-4a379836922d12d0b039",
+        "q-6e063602cccec8973a80",
+        "q-9fb0f45e5caf50e79163",
+        "q-07cb59ad9c26942957a4",
+        "q-3bfb63e1eaecd7ce1e57",
+        "q-1cd3398a2d31866c3916",
+        "q-49d7acc3744431a244a2",
+        "q-792897f35a888e2252e5",
+        "q-9cdf70a1d9ab651f7aff",
+        "q-b12841651e15b2a47d96",
+        "q-84459a56378f17a82b32",
+        "q-b7b5b54f633f9d6f8072",
+        "q-9a13d8dca8341851147e",
+        "q-875382ca1561e0387256"
+      ]
+    },
+    {
+      "text": "első|harmadik|második|negyedik",
+      "ids": [
+        "q-b29e601656338eb3ff61",
+        "q-ce41c401aea09adb5407"
+      ]
+    },
+    {
+      "text": "csak februárban|kettőben|mind a tizenkettőben|tizenegyben",
+      "ids": [
+        "q-c83676feefb93c9fef9e",
+        "q-1aaddf6191b0bbf54bcb"
+      ]
+    },
+    {
+      "text": "a gyertyát|a gyufát|a kandallót|a lámpát",
+      "ids": [
+        "q-2321307f8e4201e68170",
+        "q-e5611a8b84e9c73dc9a4"
+      ]
+    },
+    {
+      "text": "a határon|a másik országban|az egyik országban|sehol",
+      "ids": [
+        "q-57ef2978f114d7c39a26",
+        "q-fbeb8f51380abcf43e77"
+      ]
+    },
+    {
+      "text": "hárman|ketten|négyen|öten",
+      "ids": [
+        "q-ccebdb10481302775341",
+        "q-dbc69c046cd1100cf86f"
+      ]
+    },
+    {
+      "text": "a toll|a vas|egyforma nehéz|nem összehasonlítható",
+      "ids": [
+        "q-ca54a93cfd24abe99dec",
+        "q-f64e8676be59523a8a1f"
+      ]
+    },
+    {
+      "text": "annyi ahány éves|egy|minden évben kettő|tizenkettő",
+      "ids": [
+        "q-cacd138cadd847c4ff2c",
+        "q-9a754a11490a1d0adc56"
+      ]
+    },
+    {
+      "text": "alszol|nevetsz|éhes vagy|ülsz",
+      "ids": [
+        "q-86bef6919a25f22cd6cd",
+        "q-312e10a0fa63cdb59b22"
+      ]
+    },
+    {
+      "text": "a hajszárító|a napsugár|a radiátor|a törölköző",
+      "ids": [
+        "q-321c48a095dc8dd912c3",
+        "q-c1e407ead1b964993710"
+      ]
+    },
+    {
+      "text": "a csend|a jeget|a titkosírás|az üveg",
+      "ids": [
+        "q-2cf799043ae0c450493e",
+        "q-804e8587e0e85763091f"
+      ]
+    },
+    {
+      "text": "a cipőd|a hátad|a jövő|az árnyékod",
+      "ids": [
+        "q-191bb825b954470c33ba",
+        "q-c17c391639046fc896e8"
+      ]
+    },
+    {
+      "text": "betű|hibásan|mindig|szótár",
+      "ids": [
+        "q-867cc7831b457b685501",
+        "q-7278105d69e7abe9462e"
+      ]
+    },
+    {
+      "text": "egy gödör|egy pohár víz|egy pénztárca|egy torta",
+      "ids": [
+        "q-8639decec009a7595de6",
+        "q-386bc6f7e79d7c8ef09d"
+      ]
+    },
+    {
+      "text": "100|24|30|60",
+      "ids": [
+        "q-581d1ff51b188cc6f3c8",
+        "q-bdd34bcbf505e19593c2"
+      ]
+    },
+    {
+      "text": "csak nyáron|csak télen|igen|nem",
+      "ids": [
+        "q-de8cee5c71e2ddde3829",
+        "q-2e84ab83d1b654fdffb2"
+      ]
+    },
+    {
+      "text": "egyikben sem kötelező|két kézben egyszerre|mindig a bal kézben|mindig a jobb kézben",
+      "ids": [
+        "q-5e4f0694965625bb93d8",
+        "q-04c3c01cadfdabef188e"
+      ]
+    },
+    {
+      "text": "egy macska|egy palack|egy szobor|egy teknős",
+      "ids": [
+        "q-c6bc70736b27eaaa625c",
+        "q-65d900da21c0709c1506"
+      ]
+    },
+    {
+      "text": "a cápa|a farkas|a fésű|a krokodil",
+      "ids": [
+        "q-2770f071ccb3c5d85dd2",
+        "q-63b1f79984080a8255be"
+      ]
+    },
+    {
+      "text": "a kilincs|a kulcscsomó|a lakat|a zongora",
+      "ids": [
+        "q-5003365cdd869f5e02fe",
+        "q-9f9075087d22bbdc1d69"
+      ]
+    },
+    {
+      "text": "a bagoly|a macska|a szemüveg|a tű",
+      "ids": [
+        "q-919148c7d09c9f05cba6",
+        "q-08bbaa4c56c11703e037"
+      ]
+    },
+    {
+      "text": "a gereblye|a háló|a szita|a szivacs",
+      "ids": [
+        "q-040ccb1398ec1e7ff25d",
+        "q-640f0cbfd46f5c9a6061"
+      ]
+    },
+    {
+      "text": "a kulcsot|a követ|a labdát|a megfázást",
+      "ids": [
+        "q-fe4c50df389d232a6457",
+        "q-7656d939b15be692628d"
+      ]
+    },
+    {
+      "text": "egy ceruzát|egy poharat|egy tányért|egy ígéretet",
+      "ids": [
+        "q-5e454af7a3ae8e4c6403",
+        "q-b1a783f5e18ab4ffc6d6"
+      ]
+    },
+    {
+      "text": "a bicikli|a lift|a lépcső|a vonat",
+      "ids": [
+        "q-037e3870080f11bf6354",
+        "q-ace5c2f3caf6b360a931"
+      ]
+    },
+    {
+      "text": "a bélyeg|a levélíró|a postaautó|a térkép",
+      "ids": [
+        "q-ae517859cb0dcc7d325f",
+        "q-55fc3cd1959ebc789d18"
+      ]
+    },
+    {
+      "text": "a fényből|a levegőből|a sötétségből|a vízből",
+      "ids": [
+        "q-4e29c6fb901b0424cfc1",
+        "q-17319cfddb543e11bacc"
+      ]
+    },
+    {
+      "text": "egy|három|kettő|nulla",
+      "ids": [
+        "q-416fc90f9d191c02c46d",
+        "q-351f62f10fe5e7692672"
+      ]
+    },
+    {
+      "text": "délre|keletre|sehova|északra",
+      "ids": [
+        "q-58c8c5fe437084458ade",
+        "q-1e5566f8f3935eeee45d"
+      ]
+    },
+    {
+      "text": "csak tavasszal|csak télen|csak ősszel|mindegyikben",
+      "ids": [
+        "q-545dfdd8e34a4f8b740e",
+        "q-dafb077976f8cdeb8c2e"
+      ]
+    },
+    {
+      "text": "balra|jobbra|lefelé|semerre",
+      "ids": [
+        "q-ec33c306e532708a326c",
+        "q-97d3c96c550c3637cac5"
+      ]
+    },
+    {
+      "text": "egy óra|fél óra|két óra|másfél óra",
+      "ids": [
+        "q-bbf6b12caed2d538b539",
+        "q-c81d1cc1a9aebb55878e"
+      ]
+    },
+    {
+      "text": "a második emberé|a sütőé|az első emberé|nem tudható",
+      "ids": [
+        "q-968abfb986a6b902755e",
+        "q-dda3e6678ef823f7ec85"
+      ]
+    },
+    {
+      "text": "augusztus|június|május|szeptember",
+      "ids": [
+        "q-3c174e3ad99a3bca1500",
+        "q-6101dc6a377097f56d35"
+      ]
+    },
+    {
+      "text": "10|15|20|5",
+      "ids": [
+        "q-90f88c69a606ab248d64",
+        "q-95526b9130af195f4e6c",
+        "q-92488d959d53385374c3",
+        "q-4a61523d6b05a3fafba0",
+        "q-a27ddd67f42797a3aa46",
+        "q-0d1d701b0e727bcdc2ea",
+        "q-d611c8fc93564df39ff8",
+        "q-b3d08684dada5d144b1d",
+        "q-e8a7a78c34514a196174",
+        "q-443782f11e2ca9a8f9d6"
+      ]
+    },
+    {
+      "text": "mert elromlott a csengő|mert kétkerekű|mert nincs lába|mert piros",
+      "ids": [
+        "q-2c515762f540a91755ae",
+        "q-eb99c4bea8ba8b460a81"
+      ]
+    },
+    {
+      "text": "festi a homokot|főzi a tengert|számolja a hullámokat|árulja a napszemüveget",
+      "ids": [
+        "q-5489cdb7bbfc402dde87",
+        "q-2bf7f189d0f6428ebd3f"
+      ]
+    },
+    {
+      "text": "az ember|egy kutya|egy robot|egy szék",
+      "ids": [
+        "q-02c99f34d940d4863db6",
+        "q-e6fd4fe78582b62a3f5e"
+      ]
+    },
+    {
+      "text": "csiga|kutya|macska|veréb",
+      "ids": [
+        "q-3271d40949e8ec699558",
+        "q-6fe37014f2d15d5bb5e3"
+      ]
+    },
+    {
+      "text": "a palánta|a postás|a szomszéd|a tanár",
+      "ids": [
+        "q-df53dee8dd33dc9971db",
+        "q-a5bb460146e3c5be0a35"
+      ]
+    },
+    {
+      "text": "egy kilincsből|egy kulcsból|egy lakatból|egy regényből",
+      "ids": [
+        "q-5beb9b76b36f78d4bb48",
+        "q-c7db039e17b29aa1e309"
+      ]
+    },
+    {
+      "text": "homok|köd kizárólag|por|víz",
+      "ids": [
+        "q-c35ff5ce44d6e0919c8d",
+        "q-950f2dd93ae72300f5dc"
+      ]
+    },
+    {
+      "text": "a faliórától|a kilincstől|a napfénytől|a szőnyegtől",
+      "ids": [
+        "q-f5d51d87be9efc3c6766",
+        "q-0ed383411af0dc347742"
+      ]
+    },
+    {
+      "text": "az egyenes szakasz|egy cikcakk|egy félkör|egy spirál",
+      "ids": [
+        "q-9af7cd74fc467f726f2d",
+        "q-10b008ec14eaff887e2e"
+      ]
+    },
+    {
+      "text": "folyó|kabát|macska|párna",
+      "ids": [
+        "q-ec054ffd5ce4256f7268",
+        "q-f7c5633f4123f972fe6c"
+      ]
+    },
+    {
+      "text": "esőkabát|fa|kanál|papucs",
+      "ids": [
+        "q-9dbb117bbad1e171dca6",
+        "q-f1ad164d13ba4ddc602b"
+      ]
+    },
+    {
+      "text": "bögre|lámpa|szék|óra",
+      "ids": [
+        "q-2dc33d61fadd94ce7ce0",
+        "q-b7b776d09784ee8f5993"
+      ]
+    },
+    {
+      "text": "csiga|hal|kavics|repülő",
+      "ids": [
+        "q-742d39529166da4fe2db",
+        "q-bbf2a4e8e339c28db933"
+      ]
+    },
+    {
+      "text": "ceruza|palack|pénzérme|szék",
+      "ids": [
+        "q-51b5eb247fd5f131366c",
+        "q-24571ab7ac9fa75320a5"
+      ]
+    },
+    {
+      "text": "bagoly|cipő|egér|gólya",
+      "ids": [
+        "q-cab4eda696193de30f2f",
+        "q-e48789b43b0f70797375"
+      ]
+    },
+    {
+      "text": "folyó|könyv|labda|macska",
+      "ids": [
+        "q-1a51bcc540e14c853186",
+        "q-db88320a5df9457a8a9c"
+      ]
+    },
+    {
+      "text": "asztal|bögre|gyertya|kilincs",
+      "ids": [
+        "q-0a0465f0e1059a7796b3",
+        "q-df9930f214f6c352a893"
+      ]
+    },
+    {
+      "text": "asztal|hangya|kutya|légy",
+      "ids": [
+        "q-1c644b4872142c1916bc",
+        "q-ba5f0723c4e9672244fb"
+      ]
+    },
+    {
+      "text": "kutyus|papagáj|zebra|érme",
+      "ids": [
+        "q-201e08b051cb7f47c25e",
+        "q-17a15b242f9c3680f794"
+      ]
+    },
+    {
+      "text": "füzet|napló|telefon|tükör",
+      "ids": [
+        "q-754ecba88d637c2293bf",
+        "q-16e46a2a81632752dc64"
+      ]
+    },
+    {
+      "text": "a horgonyt|a kabátot|a sapkát|a térképet",
+      "ids": [
+        "q-a41934394d4babf79a31",
+        "q-0e7bd98774c00d0006fb"
+      ]
+    },
+    {
+      "text": "az árnyékod|egy cipő|egy kavics|egy könyv",
+      "ids": [
+        "q-a65ba463e02a8666d44b",
+        "q-ae13c94347f4b79b34e4"
+      ]
+    },
+    {
+      "text": "homok|kavics|titok|torta",
+      "ids": [
+        "q-5e0056296191bdc925c3",
+        "q-10cfb3fb08f4b96e229c"
+      ]
+    },
+    {
+      "text": "a nyitott ajtó|a postaláda ajtaja|a páncélszekrény ajtaja|a zárt ajtó",
+      "ids": [
+        "q-0de8e7ac4e250358bc51",
+        "q-bf3f0790881968c469b1"
+      ]
+    },
+    {
+      "text": "analóg faliórának|digitális órának|kakukkos órának|zsebórának",
+      "ids": [
+        "q-2655d9eb948b576a75fe",
+        "q-c6e19d061e57933c004c"
+      ]
+    },
+    {
+      "text": "10|7|8|9",
+      "ids": [
+        "q-4d85838a7b27be3a5dfc",
+        "q-ccc552b67e532b35545c",
+        "q-98b12564295330346fa1",
+        "q-1c1f5982f29178554c18",
+        "q-b96167ce2e3c34827861",
+        "q-a91be18ba224c0af379d",
+        "q-96f5c0194785d8c70ad9",
+        "q-e46d29d544cf817539dc",
+        "q-9ad922df9bc79bc58db0",
+        "q-418b2582bcc97e8fb5d4",
+        "q-4301a7244d70dd5dc12a",
+        "q-a967249cc694e57be223"
+      ]
+    },
+    {
+      "text": "6|7|8|9",
+      "ids": [
+        "q-e7367be54865ae093a58",
+        "q-4b8c10149965a1fe37fa",
+        "q-a1acf0197e82dd490f3d",
+        "q-8fc82531ae0e1d015147",
+        "q-eccc5ba28155e5366411",
+        "q-9662265006e0c83758ad",
+        "q-b856ef4eb6c727a069fa",
+        "q-f2e5bb7e16f40d5d244d",
+        "q-17821402775a9d83c2b4",
+        "q-ad8542b58b41eee5a804",
+        "q-16e7ea77f4deaa57fe07",
+        "q-70c821227964a496f2d2",
+        "q-951378c358c4ddcb1e17",
+        "q-967fa49f6f1fb5b92490",
+        "q-358f4d13eb8cd26a6e3a",
+        "q-105a3b9a37220756237c"
+      ]
+    },
+    {
+      "text": "10|11|8|9",
+      "ids": [
+        "q-d60a5d90759f9da1b0c8",
+        "q-9f6360fcfcb7d75bb9dd",
+        "q-a9f29ef6ddc8cfefcda7",
+        "q-4a26127b85e27fbb1c49",
+        "q-e4bc603767fb38c043ee",
+        "q-4d38760c42d31a3c97ca",
+        "q-9beac1bf40ad81bec37e",
+        "q-089c53f42c04bdd6ad9e"
+      ]
+    },
+    {
+      "text": "10|11|12|13",
+      "ids": [
+        "q-5af3f96778c3446970a6",
+        "q-2a18b5b4a76ba4d258af",
+        "q-0a44f7f284ec3afc3d1c",
+        "q-e7949f16ef2395b2518b",
+        "q-48e03dba2bbcca45b312"
+      ]
+    },
+    {
+      "text": "4|5|6|7",
+      "ids": [
+        "q-ebbf878d70bc8757a8fa",
+        "q-14e4a90458d5b2e112a2",
+        "q-485cd88cd0e17cbdb6c0",
+        "q-2c06b74e4ccbfbd35cda",
+        "q-d2584528266e096d2b50",
+        "q-8593c3d723cf68f1a68c",
+        "q-80327d758c290cace9cf",
+        "q-0449d4a505b04e483b07",
+        "q-933dd88385f52db791c2",
+        "q-0ad90c5d43e958edc735",
+        "q-15d0ad5a8017dd2ff7b7"
+      ]
+    },
+    {
+      "text": "27|28|29|30",
+      "ids": [
+        "q-83a08fb7e2c6bdd36982",
+        "q-e9b8a344dd5d552e6948",
+        "q-e454dba487b06cf39948"
+      ]
+    },
+    {
+      "text": "0|10|15|5",
+      "ids": [
+        "q-a83548315b2a2366f079",
+        "q-44827a2aa46fab0b1728",
+        "q-fec7e55f199c286263e5",
+        "q-397ae408d791dcd93c5d",
+        "q-5fc4c467103f397624fa",
+        "q-4623ba69c73d3adf848d",
+        "q-18c958e87900f8e173df",
+        "q-9b89db87f8ed601ea696",
+        "q-c6db8514d047e8f2d18a"
+      ]
+    },
+    {
+      "text": "kedd|péntek|szerda|szombat",
+      "ids": [
+        "q-39aa54249bb48ca9393a",
+        "q-5a36ca24af332ff37772"
+      ]
+    },
+    {
+      "text": "15|16|17|18",
+      "ids": [
+        "q-1ebf52ec91f49291283e",
+        "q-eab5a2b0a1f6905ca9fb"
+      ]
+    },
+    {
+      "text": "32|33|34|35",
+      "ids": [
+        "q-4716565a321df64ae761",
+        "q-5710b4e46ab7f7ee86c5",
+        "q-2144d734366fa7a05f2c"
+      ]
+    },
+    {
+      "text": "csütörtök|hétfő|kedd|szombat",
+      "ids": [
+        "q-caa6f9fc6bd71bfa98ef",
+        "q-2203618766e1cf27ff05",
+        "q-58fdc288d718f783f737",
+        "q-6ec39d1c92b9b0ff3ca3"
+      ]
+    },
+    {
+      "text": "20|21|22|23",
+      "ids": [
+        "q-023758a4e6c62a005241",
+        "q-7d31b11e1260b57f89a2"
+      ]
+    },
+    {
+      "text": "37|38|39|40",
+      "ids": [
+        "q-c5d36c7b10bf54391a21",
+        "q-6a0572906af9e512c2a2",
+        "q-d7c8e66e4defa919424d"
+      ]
+    },
+    {
+      "text": "csütörtök|hétfő|szerda|szombat",
+      "ids": [
+        "q-6d743b08bdd881cf26d2",
+        "q-c6675cb91abeb53b61dd",
+        "q-b50a7c7796f4e6db5ebb"
+      ]
+    },
+    {
+      "text": "25|26|27|28",
+      "ids": [
+        "q-7706864fcc80a43c7fa2",
+        "q-e02b03d0c388d042e14c",
+        "q-855aaa5cbf34abdea651"
+      ]
+    },
+    {
+      "text": "42|43|44|45",
+      "ids": [
+        "q-86bbafd90a47669222e3",
+        "q-4aaf488be30dc917e940",
+        "q-4c8678d2b89ba8c2d150"
+      ]
+    },
+    {
+      "text": "15|20|25|30",
+      "ids": [
+        "q-9b2ccdcd5d630efcc8ab",
+        "q-56fecc030b44b3bb8a42",
+        "q-e6f5c7cc0fad4a14f360",
+        "q-b4e6f233fb4f09edec68",
+        "q-1986b6ed14e5807903cf",
+        "q-cc184050695bcdfffb07",
+        "q-d803c86aa87427c7300d",
+        "q-7a8b493b2748318f0f39"
+      ]
+    },
+    {
+      "text": "30|31|32|33",
+      "ids": [
+        "q-566bed7a59a27237fae4",
+        "q-14d8348a198387ae112e",
+        "q-633cebbc8e43fed89db6"
+      ]
+    },
+    {
+      "text": "47|48|49|50",
+      "ids": [
+        "q-f0462e29a5ef44395c4a",
+        "q-c721d15ccd8619e5562e",
+        "q-48cac47e4cc4c6fae665"
+      ]
+    },
+    {
+      "text": "35|36|37|38",
+      "ids": [
+        "q-3704b685dde2226a5232",
+        "q-2eb1e4d984742efdeac0"
+      ]
+    },
+    {
+      "text": "52|53|54|55",
+      "ids": [
+        "q-8fa798511fc910f91f1a",
+        "q-265adab9672120be61a6",
+        "q-425998fd07f169de7d2c"
+      ]
+    },
+    {
+      "text": "25|30|35|40",
+      "ids": [
+        "q-f330525e92bdb330829a",
+        "q-6f3e4b7493feddfc3f3c",
+        "q-142937925fa925d143b0",
+        "q-406beb03974d2d6aa21e",
+        "q-66ca0c6f49f6b5d1c405",
+        "q-46e3c8eb06ecbda21c3c",
+        "q-d9765facc925334fdaad",
+        "q-1223e205f34641601bda"
+      ]
+    },
+    {
+      "text": "kedd|péntek|szombat|vasárnap",
+      "ids": [
+        "q-261778933e23e066cba9",
+        "q-05873716b6071bd46f2f",
+        "q-0d9d34d6811a1a85cae7"
+      ]
+    },
+    {
+      "text": "40|41|42|43",
+      "ids": [
+        "q-540b9387f93b94981254",
+        "q-a477c0138aece94af1e2"
+      ]
+    },
+    {
+      "text": "hétfő|kedd|szombat|vasárnap",
+      "ids": [
+        "q-3e9f004a04c4a0083fc2",
+        "q-d23890b5a210e462f8bc",
+        "q-50af5c7c037fe1f927d7"
+      ]
+    },
+    {
+      "text": "45|46|47|48",
+      "ids": [
+        "q-a7424d38d9e94c5b392b",
+        "q-0b846459ed72a9f0478b",
+        "q-41ef8e695747b3594086"
+      ]
+    },
+    {
+      "text": "18|19|20|21",
+      "ids": [
+        "q-aecc86e086b4a56cf760",
+        "q-a9c1938c4a3fd606379c",
+        "q-c9bd00c78fb97d1709fe"
+      ]
+    },
+    {
+      "text": "csütörtök|szerda|szombat|vasárnap",
+      "ids": [
+        "q-133dd0efa147f62b547e",
+        "q-d0be40ce3da0cd69641e",
+        "q-be497d61f63142a98727",
+        "q-88afa09a07340c38d15c"
+      ]
+    },
+    {
+      "text": "23|24|25|26",
+      "ids": [
+        "q-1ee393da23e88c18d136",
+        "q-f565a04d8dfcbe7b66c8",
+        "q-3ec6439ab557973992ea"
+      ]
+    },
+    {
+      "text": "36|37|38|39",
+      "ids": [
+        "q-6929de78f7a4313c8f83",
+        "q-13810a7997169943016b",
+        "q-b10a9121fd7605ae956a"
+      ]
+    },
+    {
+      "text": "41|42|43|44",
+      "ids": [
+        "q-bcb016a6c0ef8ba73ec4",
+        "q-aa52559a854ad562731c",
+        "q-acca0e8571ca00e36291"
+      ]
+    },
+    {
+      "text": "33|34|35|36",
+      "ids": [
+        "q-a2eb906cf7379e04303f",
+        "q-0e3913189363e9707dda",
+        "q-5af07342d97ed15c9811"
+      ]
+    },
+    {
+      "text": "46|47|48|49",
+      "ids": [
+        "q-df9692523050c85dc209",
+        "q-032ef86b4242c3a9a8d6",
+        "q-666e06d82c1e42c3a4e8"
+      ]
+    },
+    {
+      "text": "14|15|16|17",
+      "ids": [
+        "q-b6b06fc196678ba1fd98",
+        "q-90d890bb878773e96d41"
+      ]
+    },
+    {
+      "text": "38|39|40|41",
+      "ids": [
+        "q-9b2fb00780345d7998b2",
+        "q-5859d861256ea62cf400",
+        "q-d744ec9ebd7baecca9dc"
+      ]
+    },
+    {
+      "text": "51|52|53|54",
+      "ids": [
+        "q-9f64fc027eaaa1a1c88d",
+        "q-e3d5fa79c876ce9117a3",
+        "q-cfb3cb6bc4968abdffe8"
+      ]
+    },
+    {
+      "text": "hétfő|péntek|szombat|vasárnap",
+      "ids": [
+        "q-de76739294ae0ead6cc0",
+        "q-4d4f41ebcfdada970bd9"
+      ]
+    },
+    {
+      "text": "43|44|45|46",
+      "ids": [
+        "q-cae050c3159b62ce1fa1",
+        "q-0b2509bf75d58b23c7cc",
+        "q-c60bedc99a10ec7d9e9d"
+      ]
+    },
+    {
+      "text": "16|17|18|19",
+      "ids": [
+        "q-7aac966b342e0df87648",
+        "q-51c36c6751fed3f9e9cb"
+      ]
+    },
+    {
+      "text": "48|49|50|51",
+      "ids": [
+        "q-45f4a281200d75cbf2ce",
+        "q-cecd0dbbaa275d83b074"
+      ]
+    },
+    {
+      "text": "17|18|19|20",
+      "ids": [
+        "q-c35f77cf2caecf74fe25",
+        "q-b069caf86ca5b6af30f1"
+      ]
+    },
+    {
+      "text": "csütörtök|hétfő|péntek|vasárnap",
+      "ids": [
+        "q-7c160f1337e9b7aea569",
+        "q-84318816b36576d4b11c"
+      ]
+    },
+    {
+      "text": "26|27|28|29",
+      "ids": [
+        "q-ad7ddf745f11dae2a4d2",
+        "q-2b53df0668f4797a974d",
+        "q-96272f57b2d0069e4262"
+      ]
+    },
+    {
+      "text": "19|20|21|22",
+      "ids": [
+        "q-fd664d74a22d1dbb6702",
+        "q-e2ff3aeee372865f9773"
+      ]
+    },
+    {
+      "text": "csütörtök|hétfő|péntek|szombat",
+      "ids": [
+        "q-ae3a410c05f6c36a4261",
+        "q-dd21bb50952fc402f784",
+        "q-8362b47daf8357d8fff1",
+        "q-8a3315b734959a9828a1"
+      ]
+    },
+    {
+      "text": "21|22|23|24",
+      "ids": [
+        "q-6e3ea08d96f9114788de",
+        "q-ca5ddb94d4a59d1b82aa"
+      ]
+    },
+    {
+      "text": "24|25|26|27",
+      "ids": [
+        "q-56dd0b7ab57ea9e1d98f",
+        "q-c4dfe7657d31167412e2",
+        "q-6d0de8c20901033127d3"
+      ]
+    },
+    {
+      "text": "50|51|52|53",
+      "ids": [
+        "q-3cb1d52dcb9b23472932",
+        "q-c1cc6f8442b41ef5da32"
+      ]
+    },
+    {
+      "text": "22|23|24|25",
+      "ids": [
+        "q-22e5ce5902b394a59872",
+        "q-97eb980e09a481526d4b"
+      ]
+    },
+    {
+      "text": "29|30|31|32",
+      "ids": [
+        "q-4bf74072578540e75dcc",
+        "q-7fea68f655cecbff85e2",
+        "q-9439ebf0304dfc6adae2"
+      ]
+    },
+    {
+      "text": "34|35|36|37",
+      "ids": [
+        "q-25800955d6b64dc060eb",
+        "q-4e23d153082a58b6786b"
+      ]
+    },
+    {
+      "text": "39|40|41|42",
+      "ids": [
+        "q-05b2bf226af79dbd561e",
+        "q-92861fa629efd03ca0d8"
+      ]
+    },
+    {
+      "text": "44|45|46|47",
+      "ids": [
+        "q-ac1d83abb89201ed7341",
+        "q-22d560a0be0dad7b0826"
+      ]
+    },
+    {
+      "text": "31|32|33|34",
+      "ids": [
+        "q-fc5ec6fae9c1c6322bf4",
+        "q-474221e6e33c8761893a"
+      ]
+    },
+    {
+      "text": "csütörtök|hétfő|szerda|vasárnap",
+      "ids": [
+        "q-33ccfe6bf6188ea1865c",
+        "q-81eb951e1fc8ebe07bd3"
+      ]
+    },
+    {
+      "text": "csütörtök|péntek|szombat|vasárnap",
+      "ids": [
+        "q-8f9d68ff5e9343eccaff",
+        "q-03943e2e5f3fe0d40318"
+      ]
+    },
+    {
+      "text": "csütörtök|kedd|péntek|szombat",
+      "ids": [
+        "q-fe44516ef47a2be30052",
+        "q-9cc823b1434aa894e6bc"
+      ]
+    },
+    {
+      "text": "fényképezni az emléket|kicsit improvizálni|nevetni egy nagyot|összefogni",
+      "ids": [
+        "q-dfe019c530858210621d",
+        "q-62ae4e09ab23980034ee",
+        "q-a7dad5824ac415fc1927",
+        "q-59231e1675c4a0a87d25",
+        "q-b7880dfbe90a18e6f2ec",
+        "q-07a66a188e53c08994c7",
+        "q-767b9c64de5f4e3a530f",
+        "q-95eca2b43019052fdb16",
+        "q-2167369108459463336f",
+        "q-7b8a72160687a401a623",
+        "q-75270321e3a4ee01ecb4",
+        "q-a43db5fe007cc02bf696",
+        "q-1e2d44f95f679f296d0a",
+        "q-1b4aca31a6a70b279c39",
+        "q-156cf46781d177558710",
+        "q-8e165e262a0b4cf5be9c",
+        "q-afecbcb37d19f4a40744",
+        "q-b6d5c385efdfe415decc",
+        "q-1dd0f4778bd0b2739a8a",
+        "q-42b26b71bf849e495ceb",
+        "q-9631c0ecc2da9e5bc664",
+        "q-7fe9a6b59924a486dd85",
+        "q-dfb7522503592e3edc47",
+        "q-36ee036c4ed7aed494ce",
+        "q-9c8b4133aad7e419ac07",
+        "q-a26c9580b1de30df1106",
+        "q-88d67df27b48606c7ad6",
+        "q-ed50afcb9e84b373f930",
+        "q-6ca78b3cb28351fc3eb6",
+        "q-d743393e4e192885384c",
+        "q-e199404fc9aa57d38ab3",
+        "q-c811a6d7667dc35669e6",
+        "q-eb6113578fd577daa95d",
+        "q-f4d0e660f55d204c466e",
+        "q-b7e498f4616146337ec7",
+        "q-6a9e3e2689ce7a4dc58b",
+        "q-1598a65905b0a4768b63",
+        "q-658770cb6c65156fc4d4",
+        "q-24f433ea42c5ee456854",
+        "q-0f8417c07f2cad713592",
+        "q-43350584e3c01e202010",
+        "q-8aba57add8379a20b426",
+        "q-114db9529de39a8f3130",
+        "q-1cb6b612febfbbbc6e49"
+      ]
+    },
+    {
+      "text": "a bátor jelentkezőt|a békítőt|a humorfelelőst|a szervezőt",
+      "ids": [
+        "q-6cbcf98a2d0b56ee12a4",
+        "q-74e1beb2e520c465a0a6",
+        "q-c00fc110ec2a7e3f1899",
+        "q-44cd7b98b7baba4c8503",
+        "q-0cddc6a9bffe6310fe47",
+        "q-5e027a92d506c8601d0e",
+        "q-0849d8c142afb22ccbe2",
+        "q-37184e0dd0195f050dd9",
+        "q-2e09993de0296de99108",
+        "q-aa211a0f4310c7568fc7",
+        "q-62c1c9dc92877c891381",
+        "q-df912e7a51697ca009ae",
+        "q-d215d21ad32800b38579",
+        "q-d52e4b2a3241ebbec920",
+        "q-f506c3a6f605ab99834f",
+        "q-94cbf55243b762a10a35",
+        "q-7ed924c2ec9ad2f40939",
+        "q-487f37abd7ec113bc208",
+        "q-337db90ff759d6125bb2",
+        "q-cdedff52ad775a203968",
+        "q-0fe0072c3e15314241c1",
+        "q-f0c0e4a7c677bf0312e7",
+        "q-15025e483b594c9351d1",
+        "q-c39fbaa58f6f705993b4",
+        "q-b8c92f0342db8469b6dd",
+        "q-e2b792d5fe6c44fce05f",
+        "q-44933147df8688324035",
+        "q-a9365620ec478a7dbb29",
+        "q-eb91fb4209f560bd0865",
+        "q-0fff3393069eb72082ba",
+        "q-5da2a9198f44e8458635",
+        "q-68d7d9866fe2788b6ce3",
+        "q-dde0f7e5b61d29f8a84c",
+        "q-71560471d7fe868d78c2",
+        "q-42a138d870e2fb84d665",
+        "q-7379f8f94ad1cbdad4f4",
+        "q-f9688d93088b2069caef",
+        "q-1151cd21feedfeb49b56",
+        "q-7b769827d23af5eaadaa",
+        "q-743ec098d02ea11a651c",
+        "q-210d90ef4b80757d3e75",
+        "q-cb30dd66f5a5cc3a5643",
+        "q-9b292b26e5beadf0a493",
+        "q-bc08118f7c7fda792816"
+      ]
+    },
+    {
+      "text": "egy belsős poénnal|egy dallal|egy gyors játékkal|egy közös szavazással",
+      "ids": [
+        "q-8fb81aba6e3e87bee290",
+        "q-72d32ab783b99d64bd05",
+        "q-a5fd2c8c2860c602ebf4",
+        "q-e66854fe3957b584fd80",
+        "q-429442de1f1d4e4dc7da",
+        "q-75779b762233ff0a4fa1",
+        "q-559d231a72cff46b0e06",
+        "q-6ed6edc3e168f38315c8",
+        "q-c3a5024ffe8976c64f4a",
+        "q-64908eff4e6233a10232",
+        "q-2756b3170a5040fce065",
+        "q-8ee55e27024066fd716b",
+        "q-861c5af97773f3262e73",
+        "q-d577a6b16fc0a41cf038",
+        "q-bebf5653fe134f0cf2a1",
+        "q-46b50ca956d59369be7f",
+        "q-28a7150111d383e63a7a",
+        "q-a8048001275a7dafc646",
+        "q-c88b8dc85ffea4a57eea",
+        "q-86b54da38f6afc91aae9",
+        "q-3982c670a3b407de33cb",
+        "q-b97f2beeca68ba3a25c4",
+        "q-827751b8ebeb513c0f90",
+        "q-5bcc8657a5a811a78077",
+        "q-90817a7a411093f1fa3d",
+        "q-50feed0d93aebe3ce978",
+        "q-97a428b52e5864d706a6",
+        "q-e74a98c7b632a73e0b43",
+        "q-28ccd14d5bc402c57f6a",
+        "q-1b161949a49960d5eeba",
+        "q-6dfea72bb20c580385c9",
+        "q-fa98e1d3b8e9ab9c50fe",
+        "q-74c43ae28701e560c2f3",
+        "q-2e4edc281b30cbbb7076",
+        "q-336d41066d87086c4091",
+        "q-9d44fa88026462a483eb",
+        "q-1155a21235e9cd583900",
+        "q-22ba269ca688cd08b6e5",
+        "q-b699df748a2391809261",
+        "q-b64dc951a0bc717a29b0",
+        "q-abbc5b0c099ee4c98e83",
+        "q-2b09efdd80c6a20b80c3",
+        "q-7283e4a5625e4c999603",
+        "q-83c9c05798ee715ee8e9"
+      ]
+    },
+    {
+      "text": "három emojival leírnánk|képregényt rajzolnánk róla|podcastot csinálnánk belőle|túlzó legendává formálnánk",
+      "ids": [
+        "q-8f1c2b24351ef24bb2a1",
+        "q-047fe2d17220ddec543c",
+        "q-8b983cc3e8a8d1e90064",
+        "q-340530e35c91d26c53c7",
+        "q-a19c23e5bb0a14a65ace",
+        "q-4ecbb9f6d79dc1e47098",
+        "q-fc28c0419503d1a58534",
+        "q-e745dce44b880dac9a04",
+        "q-427d8b38f962b51d5bd5",
+        "q-89addb1b79c860d114b3",
+        "q-fc11f17bd15aa952b434",
+        "q-8e0a89b91e9b5152d391",
+        "q-1c34baffef4753d3679d",
+        "q-36205119878549a59dc2",
+        "q-ae6da8375fa9e9b03152",
+        "q-54ba9debb555be336793",
+        "q-c379f8b58e5239273b6a",
+        "q-f01854fc3ba49764d036",
+        "q-c8ceaeb71c6f1acdf2b5",
+        "q-4db9f9e02b75df5f0a59",
+        "q-9ed3bd8f69487744a814",
+        "q-0f8823627391f83a50c5",
+        "q-e218e720a895c62e2b57",
+        "q-516c527b01c945d8fbd8",
+        "q-a0b32f2743133fffecc5",
+        "q-3f56ecc0870f8e24af1d",
+        "q-4801a0c60f2451475f24",
+        "q-2a91b63e657ad9444546",
+        "q-d8cac62ea442733ceadd",
+        "q-2682df39390f99c1ace9",
+        "q-78a2bebb01040994aca9",
+        "q-a00d156393bd0f613c83",
+        "q-e1c01547fb9c44b43218",
+        "q-482b27df9156cfaf60a1",
+        "q-40a7da37848817843021",
+        "q-be0e29a96a05e878f9a8",
+        "q-2498879f498b7723c1b3",
+        "q-d3c921aa6736bb1f68d7",
+        "q-a19297cd874a061b575d",
+        "q-7a3399aed96341b9ec04",
+        "q-a606bb1e5a263804d7ce",
+        "q-d49af3365e4ca3a6bcf0",
+        "q-54b8693c2bdcd457b7ec",
+        "q-33e31fa48d673638bbe5"
+      ]
+    },
+    {
+      "text": "a kreativitás bajnoka|a káosz királya|a legnagyobb meglepetés|az este hőse",
+      "ids": [
+        "q-b1b2b95e749a86b4b8c1",
+        "q-b7f342d40724a4d34975",
+        "q-7c87f51e19c2d3216b77",
+        "q-2fbfaedb21552d20460d",
+        "q-3eb9f477375256ba9181",
+        "q-4d41e6bed2246d5fa504",
+        "q-d363b621e4c762b1ed29",
+        "q-8e294656c292890d187d",
+        "q-241effc745c8b2140bd7",
+        "q-4838e093c15ba23e6c88",
+        "q-961aab7082cefc47cd1c",
+        "q-44c55dfaa251f618a234",
+        "q-765e576b7be75b58d7a6",
+        "q-71681aa340eb199187e1",
+        "q-9293958dfcaf2da17419",
+        "q-d600d0de5a6a0f22cd79",
+        "q-352acdb5fcf961ccbc5f",
+        "q-fd89fec61df9ed79044c",
+        "q-fcedc11a5a85b7bcdb93",
+        "q-a64e59a9792dab0e8d04",
+        "q-8cb1b1042ec1a28c9792",
+        "q-404b9ff66a487c094106",
+        "q-18d29a4c3743a66ea16a",
+        "q-8d4b99d94510c391d299",
+        "q-68fcc3395f9a5913285a",
+        "q-bbb520c7c22ea44cf27d",
+        "q-381e9ef9843dcf5db6de",
+        "q-d8c4e4c7ae59f42a0b82",
+        "q-d7c4d663074cfa4ea753",
+        "q-6e72779a140d139bb2d5",
+        "q-515757fcbcc039a63e63",
+        "q-2e0a977f132935c10a5e",
+        "q-5208f3c397e48d038aeb",
+        "q-3d2a1c241301325cc0fb",
+        "q-f45f0233b0a8fce25ec1",
+        "q-21a371ddd3d790d2302d",
+        "q-3d748ef27bdc9b4b2971",
+        "q-75c2944681222c873f09",
+        "q-264e229e5bbf849fdb5f",
+        "q-fd81bfc7583da26b6f9f",
+        "q-613ee0d3edfbc208b9b7",
+        "q-7bab81e4fb4c8e611ff5",
+        "q-c07c3de1d3c39c42c16e",
+        "q-6934ca62b5f56a9d2236"
+      ]
+    },
+    {
+      "text": "bónuszkörrel|csoportképpel|egy titkos kézfogással|közös tánccal",
+      "ids": [
+        "q-5f2a6f2897caaeb625b1",
+        "q-34a63c043c2cfc8365d5",
+        "q-9680b8e9ce8923511e19",
+        "q-a5aabd98d3372b4d0881",
+        "q-764e14c5d30ebf139414",
+        "q-27a8f2c8d2089866c42b",
+        "q-8fa8c7f0ea074a7157b6",
+        "q-338f1a0484234c160367",
+        "q-c5424cbb64098e105e1e",
+        "q-b3f91334bbd50426f978",
+        "q-fbbc8241df60d47ba620",
+        "q-81b70ff5747975af08e5",
+        "q-4e56f49fce5ba969fb24",
+        "q-36d1b246dbfe1937aa88",
+        "q-a4812388bd1c9d40f115",
+        "q-eaf6d13728c6f2cb20fd",
+        "q-f63e796c241a5ecdf301",
+        "q-adba905e8f45d2bed71c",
+        "q-ab6957b68488294206c8",
+        "q-3e5a70a2b78105ffb6a2",
+        "q-9e7a0444904af376ce88",
+        "q-8e67be04da8b635930d3",
+        "q-b681d421fef6c08addda",
+        "q-fb613e10c0ee7b31c46e",
+        "q-e78575ada56058c6d79f",
+        "q-2d714593d3e1ed6192dc",
+        "q-96707037636f53a44b42",
+        "q-d560b80ee2ffde0bb219",
+        "q-ad7fd7c7fdb14976a93a",
+        "q-1f761f3e5569b7ee5d7e",
+        "q-be866f0b17a3a1ac1f60",
+        "q-85eb6567cfc57d4d7523",
+        "q-eb4ab1555e66b6acab46",
+        "q-5e483833620a1c718930",
+        "q-3cc3fbf52c2e585c87f1",
+        "q-3252eec80123f3c2baf1",
+        "q-8f0ed221b1b3fa9144c9",
+        "q-416f95534d3fa431606e",
+        "q-41bdd2e598b729f8b0e6",
+        "q-95a766b5221786186706",
+        "q-c12ff8ad5635612e5e34",
+        "q-58302d1ecae52e1fe802",
+        "q-9c2c30c917226f65f124",
+        "q-c3082130ea47f7ff7205"
+      ]
+    }
+  ],
+  "templateGroups": [
+    {
+      "prefix": "Mi lenne a legjobb első reakció",
+      "ids": [
+        "q-dfe019c530858210621d",
+        "q-62ae4e09ab23980034ee",
+        "q-a7dad5824ac415fc1927",
+        "q-59231e1675c4a0a87d25",
+        "q-b7880dfbe90a18e6f2ec",
+        "q-07a66a188e53c08994c7",
+        "q-767b9c64de5f4e3a530f",
+        "q-95eca2b43019052fdb16",
+        "q-2167369108459463336f",
+        "q-7b8a72160687a401a623",
+        "q-75270321e3a4ee01ecb4",
+        "q-a43db5fe007cc02bf696",
+        "q-1e2d44f95f679f296d0a",
+        "q-1b4aca31a6a70b279c39",
+        "q-156cf46781d177558710",
+        "q-8e165e262a0b4cf5be9c",
+        "q-afecbcb37d19f4a40744",
+        "q-b6d5c385efdfe415decc",
+        "q-1dd0f4778bd0b2739a8a",
+        "q-42b26b71bf849e495ceb",
+        "q-9631c0ecc2da9e5bc664",
+        "q-7fe9a6b59924a486dd85",
+        "q-dfb7522503592e3edc47",
+        "q-36ee036c4ed7aed494ce",
+        "q-9c8b4133aad7e419ac07",
+        "q-a26c9580b1de30df1106",
+        "q-88d67df27b48606c7ad6",
+        "q-ed50afcb9e84b373f930",
+        "q-6ca78b3cb28351fc3eb6",
+        "q-d743393e4e192885384c",
+        "q-e199404fc9aa57d38ab3",
+        "q-c811a6d7667dc35669e6",
+        "q-eb6113578fd577daa95d",
+        "q-f4d0e660f55d204c466e",
+        "q-b7e498f4616146337ec7",
+        "q-6a9e3e2689ce7a4dc58b",
+        "q-1598a65905b0a4768b63",
+        "q-658770cb6c65156fc4d4",
+        "q-24f433ea42c5ee456854",
+        "q-0f8417c07f2cad713592",
+        "q-43350584e3c01e202010",
+        "q-8aba57add8379a20b426",
+        "q-114db9529de39a8f3130",
+        "q-1cb6b612febfbbbc6e49"
+      ]
+    },
+    {
+      "prefix": "Melyik szerepet választanád",
+      "ids": [
+        "q-6cbcf98a2d0b56ee12a4",
+        "q-74e1beb2e520c465a0a6",
+        "q-c00fc110ec2a7e3f1899",
+        "q-44cd7b98b7baba4c8503",
+        "q-0cddc6a9bffe6310fe47",
+        "q-5e027a92d506c8601d0e",
+        "q-0849d8c142afb22ccbe2",
+        "q-37184e0dd0195f050dd9",
+        "q-2e09993de0296de99108",
+        "q-aa211a0f4310c7568fc7",
+        "q-62c1c9dc92877c891381",
+        "q-df912e7a51697ca009ae",
+        "q-d215d21ad32800b38579",
+        "q-d52e4b2a3241ebbec920",
+        "q-f506c3a6f605ab99834f",
+        "q-94cbf55243b762a10a35",
+        "q-7ed924c2ec9ad2f40939",
+        "q-487f37abd7ec113bc208",
+        "q-337db90ff759d6125bb2",
+        "q-cdedff52ad775a203968",
+        "q-0fe0072c3e15314241c1",
+        "q-f0c0e4a7c677bf0312e7",
+        "q-15025e483b594c9351d1",
+        "q-c39fbaa58f6f705993b4",
+        "q-b8c92f0342db8469b6dd",
+        "q-e2b792d5fe6c44fce05f",
+        "q-44933147df8688324035",
+        "q-a9365620ec478a7dbb29",
+        "q-eb91fb4209f560bd0865",
+        "q-0fff3393069eb72082ba",
+        "q-5da2a9198f44e8458635",
+        "q-68d7d9866fe2788b6ce3",
+        "q-dde0f7e5b61d29f8a84c",
+        "q-71560471d7fe868d78c2",
+        "q-42a138d870e2fb84d665",
+        "q-7379f8f94ad1cbdad4f4",
+        "q-f9688d93088b2069caef",
+        "q-1151cd21feedfeb49b56",
+        "q-7b769827d23af5eaadaa",
+        "q-743ec098d02ea11a651c",
+        "q-210d90ef4b80757d3e75",
+        "q-cb30dd66f5a5cc3a5643",
+        "q-9b292b26e5beadf0a493",
+        "q-bc08118f7c7fda792816"
+      ]
+    },
+    {
+      "prefix": "Mivel mentenéd meg a helyzetet",
+      "ids": [
+        "q-8fb81aba6e3e87bee290",
+        "q-72d32ab783b99d64bd05",
+        "q-a5fd2c8c2860c602ebf4",
+        "q-e66854fe3957b584fd80",
+        "q-429442de1f1d4e4dc7da",
+        "q-75779b762233ff0a4fa1",
+        "q-559d231a72cff46b0e06",
+        "q-6ed6edc3e168f38315c8",
+        "q-c3a5024ffe8976c64f4a",
+        "q-64908eff4e6233a10232",
+        "q-2756b3170a5040fce065",
+        "q-8ee55e27024066fd716b",
+        "q-861c5af97773f3262e73",
+        "q-d577a6b16fc0a41cf038",
+        "q-bebf5653fe134f0cf2a1",
+        "q-46b50ca956d59369be7f",
+        "q-28a7150111d383e63a7a",
+        "q-a8048001275a7dafc646",
+        "q-c88b8dc85ffea4a57eea",
+        "q-86b54da38f6afc91aae9",
+        "q-3982c670a3b407de33cb",
+        "q-b97f2beeca68ba3a25c4",
+        "q-827751b8ebeb513c0f90",
+        "q-5bcc8657a5a811a78077",
+        "q-90817a7a411093f1fa3d",
+        "q-50feed0d93aebe3ce978",
+        "q-97a428b52e5864d706a6",
+        "q-e74a98c7b632a73e0b43",
+        "q-28ccd14d5bc402c57f6a",
+        "q-1b161949a49960d5eeba",
+        "q-6dfea72bb20c580385c9",
+        "q-fa98e1d3b8e9ab9c50fe",
+        "q-74c43ae28701e560c2f3",
+        "q-2e4edc281b30cbbb7076",
+        "q-336d41066d87086c4091",
+        "q-9d44fa88026462a483eb",
+        "q-1155a21235e9cd583900",
+        "q-22ba269ca688cd08b6e5",
+        "q-b699df748a2391809261",
+        "q-b64dc951a0bc717a29b0",
+        "q-abbc5b0c099ee4c98e83",
+        "q-2b09efdd80c6a20b80c3",
+        "q-7283e4a5625e4c999603",
+        "q-83c9c05798ee715ee8e9"
+      ]
+    },
+    {
+      "prefix": "Mi lenne a legviccesebb másnapi sztori",
+      "ids": [
+        "q-8f1c2b24351ef24bb2a1",
+        "q-047fe2d17220ddec543c",
+        "q-8b983cc3e8a8d1e90064",
+        "q-340530e35c91d26c53c7",
+        "q-a19c23e5bb0a14a65ace",
+        "q-4ecbb9f6d79dc1e47098",
+        "q-fc28c0419503d1a58534",
+        "q-e745dce44b880dac9a04",
+        "q-427d8b38f962b51d5bd5",
+        "q-89addb1b79c860d114b3",
+        "q-fc11f17bd15aa952b434",
+        "q-8e0a89b91e9b5152d391",
+        "q-1c34baffef4753d3679d",
+        "q-36205119878549a59dc2",
+        "q-ae6da8375fa9e9b03152",
+        "q-54ba9debb555be336793",
+        "q-c379f8b58e5239273b6a",
+        "q-f01854fc3ba49764d036",
+        "q-c8ceaeb71c6f1acdf2b5",
+        "q-4db9f9e02b75df5f0a59",
+        "q-9ed3bd8f69487744a814",
+        "q-0f8823627391f83a50c5",
+        "q-e218e720a895c62e2b57",
+        "q-516c527b01c945d8fbd8",
+        "q-a0b32f2743133fffecc5",
+        "q-3f56ecc0870f8e24af1d",
+        "q-4801a0c60f2451475f24",
+        "q-2a91b63e657ad9444546",
+        "q-d8cac62ea442733ceadd",
+        "q-2682df39390f99c1ace9",
+        "q-78a2bebb01040994aca9",
+        "q-a00d156393bd0f613c83",
+        "q-e1c01547fb9c44b43218",
+        "q-482b27df9156cfaf60a1",
+        "q-40a7da37848817843021",
+        "q-be0e29a96a05e878f9a8",
+        "q-2498879f498b7723c1b3",
+        "q-d3c921aa6736bb1f68d7",
+        "q-a19297cd874a061b575d",
+        "q-7a3399aed96341b9ec04",
+        "q-a606bb1e5a263804d7ce",
+        "q-d49af3365e4ca3a6bcf0",
+        "q-54b8693c2bdcd457b7ec",
+        "q-33e31fa48d673638bbe5"
+      ]
+    },
+    {
+      "prefix": "Melyik díjat adnád ki",
+      "ids": [
+        "q-b1b2b95e749a86b4b8c1",
+        "q-b7f342d40724a4d34975",
+        "q-7c87f51e19c2d3216b77",
+        "q-2fbfaedb21552d20460d",
+        "q-3eb9f477375256ba9181",
+        "q-4d41e6bed2246d5fa504",
+        "q-d363b621e4c762b1ed29",
+        "q-8e294656c292890d187d",
+        "q-241effc745c8b2140bd7",
+        "q-4838e093c15ba23e6c88",
+        "q-961aab7082cefc47cd1c",
+        "q-44c55dfaa251f618a234",
+        "q-765e576b7be75b58d7a6",
+        "q-71681aa340eb199187e1",
+        "q-9293958dfcaf2da17419",
+        "q-d600d0de5a6a0f22cd79",
+        "q-352acdb5fcf961ccbc5f",
+        "q-fd89fec61df9ed79044c",
+        "q-fcedc11a5a85b7bcdb93",
+        "q-a64e59a9792dab0e8d04",
+        "q-8cb1b1042ec1a28c9792",
+        "q-404b9ff66a487c094106",
+        "q-18d29a4c3743a66ea16a",
+        "q-8d4b99d94510c391d299",
+        "q-68fcc3395f9a5913285a",
+        "q-bbb520c7c22ea44cf27d",
+        "q-381e9ef9843dcf5db6de",
+        "q-d8c4e4c7ae59f42a0b82",
+        "q-d7c4d663074cfa4ea753",
+        "q-6e72779a140d139bb2d5",
+        "q-515757fcbcc039a63e63",
+        "q-2e0a977f132935c10a5e",
+        "q-5208f3c397e48d038aeb",
+        "q-3d2a1c241301325cc0fb",
+        "q-f45f0233b0a8fce25ec1",
+        "q-21a371ddd3d790d2302d",
+        "q-3d748ef27bdc9b4b2971",
+        "q-75c2944681222c873f09",
+        "q-264e229e5bbf849fdb5f",
+        "q-fd81bfc7583da26b6f9f",
+        "q-613ee0d3edfbc208b9b7",
+        "q-7bab81e4fb4c8e611ff5",
+        "q-c07c3de1d3c39c42c16e",
+        "q-6934ca62b5f56a9d2236"
+      ]
+    },
+    {
+      "prefix": "Hogyan zárnád le az estét",
+      "ids": [
+        "q-5f2a6f2897caaeb625b1",
+        "q-34a63c043c2cfc8365d5",
+        "q-9680b8e9ce8923511e19",
+        "q-a5aabd98d3372b4d0881",
+        "q-764e14c5d30ebf139414",
+        "q-27a8f2c8d2089866c42b",
+        "q-8fa8c7f0ea074a7157b6",
+        "q-338f1a0484234c160367",
+        "q-c5424cbb64098e105e1e",
+        "q-b3f91334bbd50426f978",
+        "q-fbbc8241df60d47ba620",
+        "q-81b70ff5747975af08e5",
+        "q-4e56f49fce5ba969fb24",
+        "q-36d1b246dbfe1937aa88",
+        "q-a4812388bd1c9d40f115",
+        "q-eaf6d13728c6f2cb20fd",
+        "q-f63e796c241a5ecdf301",
+        "q-adba905e8f45d2bed71c",
+        "q-ab6957b68488294206c8",
+        "q-3e5a70a2b78105ffb6a2",
+        "q-9e7a0444904af376ce88",
+        "q-8e67be04da8b635930d3",
+        "q-b681d421fef6c08addda",
+        "q-fb613e10c0ee7b31c46e",
+        "q-e78575ada56058c6d79f",
+        "q-2d714593d3e1ed6192dc",
+        "q-96707037636f53a44b42",
+        "q-d560b80ee2ffde0bb219",
+        "q-ad7fd7c7fdb14976a93a",
+        "q-1f761f3e5569b7ee5d7e",
+        "q-be866f0b17a3a1ac1f60",
+        "q-85eb6567cfc57d4d7523",
+        "q-eb4ab1555e66b6acab46",
+        "q-5e483833620a1c718930",
+        "q-3cc3fbf52c2e585c87f1",
+        "q-3252eec80123f3c2baf1",
+        "q-8f0ed221b1b3fa9144c9",
+        "q-416f95534d3fa431606e",
+        "q-41bdd2e598b729f8b0e6",
+        "q-95a766b5221786186706",
+        "q-c12ff8ad5635612e5e34",
+        "q-58302d1ecae52e1fe802",
+        "q-9c2c30c917226f65f124",
+        "q-c3082130ea47f7ff7205"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "path": "paros/app.js",
+      "bytes": 71474,
+      "review": "két szöveg célzott ellenőrzése"
+    },
+    {
+      "path": "paros/data.js",
+      "bytes": 96605,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "paros/index.html",
+      "bytes": 1865,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "paros/jackpot-3d.js",
+      "bytes": 5173,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "paros/jackpot-core.js",
+      "bytes": 5164,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "paros/manifest.webmanifest",
+      "bytes": 309,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "paros/sw.js",
+      "bytes": 1183,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/app.js",
+      "bytes": 37667,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/custom-pack.js",
+      "bytes": 2690,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/difficulty.js",
+      "bytes": 3346,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/game.js",
+      "bytes": 21611,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/index.html",
+      "bytes": 20436,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/manifest.webmanifest",
+      "bytes": 428,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/offline.js",
+      "bytes": 3148,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/package.json",
+      "bytes": 205,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/prompt-metadata.js",
+      "bytes": 42631,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/prompts.js",
+      "bytes": 27160,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/activity18/sw.js",
+      "bytes": 2680,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/app.js",
+      "bytes": 62839,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/arcade/app.mjs",
+      "bytes": 7921,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/arcade/index.html",
+      "bytes": 525,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/arcade/logic.mjs",
+      "bytes": 765,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/atkozott/index.html",
+      "bytes": 63800,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/data.js",
+      "bytes": 19954,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/enhancements.js",
+      "bytes": 50950,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/games-bluff.js",
+      "bytes": 14035,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/games-dreams.js",
+      "bytes": 9778,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/games-party.js",
+      "bytes": 20440,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/games-quiz.js",
+      "bytes": 19873,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/games-social.js",
+      "bytes": 16125,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/harry-potter/app.js",
+      "bytes": 31007,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/harry-potter/index.html",
+      "bytes": 1734,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/harry-potter/questions.js",
+      "bytes": 8500,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/app.js",
+      "bytes": 30351,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/data.js",
+      "bytes": 13792,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/game-core.js",
+      "bytes": 4832,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/index.html",
+      "bytes": 14886,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/manifest.webmanifest",
+      "bytes": 367,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/package.json",
+      "bytes": 308,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/party-history.js",
+      "bytes": 3180,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/round-recorder.js",
+      "bytes": 12819,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/scripts/serve.mjs",
+      "bytes": 3201,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/homlok/service-worker.js",
+      "bytes": 1479,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/index.html",
+      "bytes": 2881,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/answer-flow-browser.cjs",
+      "bytes": 3016,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/app.js",
+      "bytes": 18122,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank/provenance.json",
+      "bytes": 302,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank/questions.mjs",
+      "bytes": 1368207,
+      "review": "5000 szerkezeti; 43 szerkesztői; 13 számítási ellenőrzés"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank-browser.cjs",
+      "bytes": 2469,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank-browser.mjs",
+      "bytes": 2011,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank.mjs",
+      "bytes": 2218,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank.test.mjs",
+      "bytes": 1406,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/content-review.test.mjs",
+      "bytes": 996,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/design-browser.cjs",
+      "bytes": 3126,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/helyi.html",
+      "bytes": 1174,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/index.html",
+      "bytes": 1149,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/kerdesek.html",
+      "bytes": 1984,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-app.mjs",
+      "bytes": 12193,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-browser.cjs",
+      "bytes": 3011,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-logic.mjs",
+      "bytes": 4560,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-sessions.mjs",
+      "bytes": 2432,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-sessions.test.mjs",
+      "bytes": 2254,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local.test.mjs",
+      "bytes": 2604,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/pictures.mjs",
+      "bytes": 3192,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/pictures.test.mjs",
+      "bytes": 1562,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/questions.js",
+      "bytes": 6836,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/screen-topics-browser.cjs",
+      "bytes": 5153,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/test.mjs",
+      "bytes": 15166,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/worker.js",
+      "bytes": 12126,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/launcher.js",
+      "bytes": 8785,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/manifest.webmanifest",
+      "bytes": 663,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/profiles.js",
+      "bytes": 4760,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/quickfive/app.mjs",
+      "bytes": 4846,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/quickfive/index.html",
+      "bytes": 534,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/quickfive/logic.mjs",
+      "bytes": 3633,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/shared-session.js",
+      "bytes": 1642,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/signals.js",
+      "bytes": 1300,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/sw.js",
+      "bytes": 5685,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/theme.js",
+      "bytes": 1997,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/tools/apply-quiz-corrections.mjs",
+      "bytes": 1351,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/tools/audit-local-links.mjs",
+      "bytes": 2009,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/tools/build-club-covers.mjs",
+      "bytes": 4437,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/tools/import-quiz-bank.mjs",
+      "bytes": 1258,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/updates.js",
+      "bytes": 2284,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    }
+  ]
+}

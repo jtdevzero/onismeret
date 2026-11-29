@@ -1,0 +1,991 @@
+[
+  {
+    "id": "q-0f22b2a530f3226e0d7d",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki a bulin végig magáról mesél?",
+      "answers": [
+        "Sorsolni a nevekből",
+        "Közös szavazást tartani",
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni"
+      ]
+    },
+    "after": {
+      "text": "Valaki egész este magáról mesél. Hogyan terelnéd másra a szót?",
+      "answers": [
+        "Kérdeznék a többiektől",
+        "Bedobnék egy közös játékot",
+        "Elmesélnék egy kapcsolódó sztorit",
+        "Megkérném, hogy ő kérdezzen"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-2ca2e6885ef01f7bfa0e",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a csapatból ketten titokban ugyanarra a randira mennének?",
+      "answers": [
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "Két barátod ugyanazzal az emberrel készül randizni. Mit tennél?",
+      "answers": [
+        "Szólnék nekik négyszemközt",
+        "Hagynám, hogy ők tisztázzák",
+        "Előbb megnézném, nem félreértés-e",
+        "Megkérdezném, tudnak-e egymásról"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-e6eeb3ceb1e0bb8bcc99",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a házigazda elfelejtett ételt rendelni?",
+      "answers": [
+        "Közös szavazást tartani",
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni"
+      ]
+    },
+    "after": {
+      "text": "A házigazda elfelejtett vacsorát rendelni. Mi legyen a mentőakció?",
+      "answers": [
+        "Közös pizzarendelés",
+        "Hűtőből rögtönzött lakoma",
+        "Éjféli séta a büféhez",
+        "Mindenki összedob egy szendvicset"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-2048ea1ae49870261196",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki véletlenül rossz embernek küldött flörtölős üzenetet?",
+      "answers": [
+        "Közös szavazást tartani",
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni"
+      ]
+    },
+    "after": {
+      "text": "Rossz embernek ment a flörtölős üzeneted. Mi az első lépésed?",
+      "answers": [
+        "Rögtön tisztázom",
+        "Előbb veszek egy nagy levegőt",
+        "Elküldöm a jó címzettnek is",
+        "Megkérek egy barátot, hogy segítsen válaszolni"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-00e35a207040727a3b62",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha egy barátod a saját születésnapján elalszik?",
+      "answers": [
+        "Egy percig improvizálni",
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "Az ünnepelt elalszik a saját buliján. Ti mit csináltok?",
+      "answers": [
+        "Csendben folytatjuk",
+        "Mi is hazamegyünk",
+        "Elpakolunk helyette",
+        "Hagyunk neki egy kedves üzenetet"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-626a94e295f9251a4b45",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a társaságból valaki mindig késik?",
+      "answers": [
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Egy percig improvizálni"
+      ]
+    },
+    "after": {
+      "text": "Milyen nevet kapna a rendszeresen késő barátotok saját időzónája?",
+      "answers": [
+        "Majd Jövök-idő",
+        "Öt Perc Múlva-idő",
+        "Már Úton-idő",
+        "Mindjárt Ott-idő"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-bab484985a67997c80c2",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a karaoke közben elszáll az internet?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "Karaoke közben elmegy a net. Hogyan folytatnád?",
+      "answers": [
+        "Fejből énekelnék",
+        "Dúdolós kitalálóst indítanék",
+        "Közös refrént kérnék",
+        "Előadnám a saját slágeremet"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-6a916ed5716e730daa99",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki a bulin minden fotón hunyorog?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Közös szavazást tartani",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "Minden közös képen hunyorogsz. Melyiket vállalnád be?",
+      "answers": [
+        "A legőszintébb nevetőset",
+        "A napszemüvegeset",
+        "A szándékosan csukott szeműt",
+        "Azt, amelyiken mindenki grimaszol"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-a7214930daa92a528d21",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a közös nyaralásnál csak egy hálószoba maradt?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Sorsolni a nevekből",
+        "Egy percig improvizálni"
+      ]
+    },
+    "after": {
+      "text": "A nyaraláson csak egy hálószoba maradt. Mi alapján döntenél?",
+      "answers": [
+        "Kinek fontosabb a külön szoba",
+        "Milyen más szállás van a közelben",
+        "Kinek kényelmes a kanapé",
+        "Megéri-e máshová költözni"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-74d41eac5faa1f89c104",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a szomszéd becsönget a túl hangos nevetés miatt?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "A szomszéd becsönget a hangos nevetés miatt. Mit mondanál neki?",
+      "answers": [
+        "Bocsánat, halkabbak leszünk",
+        "Köszönjük, hogy szóltál",
+        "Átmegyünk a másik szobába",
+        "Lassan úgyis befejezzük"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-9a536f02dc48592b1059",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha az egyik játékos mindig nyerni akar?",
+      "answers": [
+        "Egy percig improvizálni",
+        "Közös szavazást tartani",
+        "Kő-papír-ollóval dönteni",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "A barátotok mindenáron nyerni akar. Melyik játékot vennéd elő?",
+      "answers": [
+        "Közös nyomozást",
+        "Egymásra hangolódós kvízt",
+        "Pontozás nélküli mesélést",
+        "Csapatban megoldható fejtörőt"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-bdd71bfa228ebd5de1bd",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki randira hívja a társaság egyik tagját?",
+      "answers": [
+        "Közös szavazást tartani",
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni"
+      ]
+    },
+    "after": {
+      "text": "Valaki randira hívja a barátodat a bulin. Te hogyan reagálsz?",
+      "answers": [
+        "Hagyom őket beszélgetni",
+        "Diszkréten arrébb ülök",
+        "Összemosolygok a barátommal",
+        "Csak akkor segítek, ha jelzi"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-b07a1e68056e1e6df1ef",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a társaság egy teljes napra elveszíti a telefonját?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "Egy napig senkinél nincs telefon. Mi hiányozna neked először?",
+      "answers": [
+        "A térkép",
+        "A közös fotózás",
+        "A zene",
+        "Az, hogy rákereshetek mindenre"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-9bfea96be1b4ade3251c",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki véletlenül a családi csoportba küld egy bulifotót?",
+      "answers": [
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Egy percig improvizálni"
+      ]
+    },
+    "after": {
+      "text": "A bulifotó a családi csoportban landol. Melyik választól tartasz?",
+      "answers": [
+        "Ki az a háttérben?",
+        "Ez nálatok van?",
+        "Mikor jöttök át hozzánk?",
+        "Nagyi is jöhet legközelebb?"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-68050709affd32ced399",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a barátod meghívja az exét a következő társasestre?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "A barátod az exét is meghívná. Mit kérdeznél először?",
+      "answers": [
+        "Nektek ez tényleg rendben van?",
+        "Tudja, kik lesznek ott?",
+        "Mire számítasz ettől az estétől?",
+        "Beszéltetek már róla?"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-ba60bfc0fbe3c156bd09",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a csapat nyer egy közös wellnesshétvégét?",
+      "answers": [
+        "Közös szavazást tartani",
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "Közös wellnesshétvégét nyertetek. Hol keresnénk téged?",
+      "answers": [
+        "A pezsgőfürdőben",
+        "A svédasztalnál",
+        "Egy nyugágyban alva",
+        "A környéken kirándulva"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-a3109825b231513441d2",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki titokban a tükör előtt gyakorol beszólásokat?",
+      "answers": [
+        "Egy percig improvizálni",
+        "Kő-papír-ollóval dönteni",
+        "Sorsolni a nevekből",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "Kiderül, hogy a barátod tükör előtt gyakorolja a beszólásait. Mit kérnél tőle?",
+      "answers": [
+        "Egy rögtönzött bemutatót",
+        "Tanácsot a saját visszavágásomhoz",
+        "A legrosszabb félresikerült mondatát",
+        "Belépőt a következő próbára"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-48f5d7f995d6a2a2ad12",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a pincér teljesen más ételt hoz ki?",
+      "answers": [
+        "Sorsolni a nevekből",
+        "Közös szavazást tartani",
+        "Egy percig improvizálni",
+        "Kő-papír-ollóval dönteni"
+      ]
+    },
+    "after": {
+      "text": "A pincér más ételt hoz. Mi lenne nálad a döntő szempont?",
+      "answers": [
+        "Szívesen megenném-e",
+        "Van-e benne allergén",
+        "Mennyi idő az eredeti rendelés",
+        "Nem valaki más várja-e"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-1d849b7e38a18bd3e0ac",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a közös lejátszási lista hirtelen mulatósra vált?",
+      "answers": [
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Egy percig improvizálni"
+      ]
+    },
+    "after": {
+      "text": "A lejátszási lista mulatósra vált. Mi lesz belőled?",
+      "answers": [
+        "Táncparkettfelelős",
+        "Csendes megfigyelő",
+        "Kívánságműsor-szerkesztő",
+        "A refrén leghangosabb énekese"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-6a6d75fe639ba4fe96f3",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki egyedül akarja átvenni a dj-pultot?",
+      "answers": [
+        "Közös szavazást tartani",
+        "Kő-papír-ollóval dönteni",
+        "Sorsolni a nevekből",
+        "Egy percig improvizálni"
+      ]
+    },
+    "after": {
+      "text": "Valaki kisajátítja a zenét. Hogyan osztanád el a DJ-szerepet?",
+      "answers": [
+        "Mindenki kérhet egy számot",
+        "Félóránként váltanánk",
+        "Közös listát írnánk",
+        "Hangulat alapján választanánk"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-6246787155309e1e2eab",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha egy barátod régi beceneve véletlenül kiderül?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Közös szavazást tartani",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "Előkerül a gyerekkori beceneved. Mitől függ, hogy nevetsz-e rajta?",
+      "answers": [
+        "Kitől hallom",
+        "Milyen emlék kötődik hozzá",
+        "Kik előtt hangzik el",
+        "Használják-e még utána is"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-6b6f19ff217023e60d42",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki egy óra alatt háromszor átöltözik?",
+      "answers": [
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "A barátod egy óra alatt harmadszor öltözik át. Mi lehet a következő szett?",
+      "answers": [
+        "Gálaműsorhoz illő estélyi",
+        "Teljes pizsamaszerelés",
+        "Egy váratlan jelmez",
+        "Ugyanaz, amiben érkezett"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-56f917bc3be21bd00d7c",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a házibuliban eltűnik a kedvenc bögréd?",
+      "answers": [
+        "Sorsolni a nevekből",
+        "Egy percig improvizálni",
+        "Közös szavazást tartani",
+        "Kő-papír-ollóval dönteni"
+      ]
+    },
+    "after": {
+      "text": "Eltűnt a kedvenc bögréd a házibuliban. Hol keresnéd először?",
+      "answers": [
+        "A mikróban",
+        "Az erkélyen",
+        "Valaki keze ügyében",
+        "A mosogató legalján"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-e98c59484152892817e9",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha egy ismerős hírességnek nézi a csapat egyik tagját?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "Hírességnek nézik a barátodat. Mi buktatná le leghamarabb?",
+      "answers": [
+        "Az aláírása",
+        "Az első megszólalása",
+        "A barátai nevetése",
+        "Az, hogy ő kér közös képet"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-975dd2b09fd87db37101",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a csapat véletlenül egy jelmezbálba téved?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Sorsolni a nevekből",
+        "Egy percig improvizálni",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "Jelmez nélkül tévedtek egy jelmezbálba. Minek adnád ki magad?",
+      "answers": [
+        "Szabadnapos szuperhősnek",
+        "Láthatatlan jelmez próbababájának",
+        "Civil ruhás nyomozónak",
+        "Egy másik vendég hasonmásának"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-71a863c2deabafef552d",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha egy játékos élőben kommentálja a többiek döntéseit?",
+      "answers": [
+        "Sorsolni a nevekből",
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "Valaki sportkommentátorként közvetíti a játékot. Melyik mondat illene hozzád?",
+      "answers": [
+        "Merész húzás, meglátjuk!",
+        "Ezt még visszasírja!",
+        "Itt bizony hosszabbítás lesz!",
+        "Higgadt játék, komoly tartalékokkal!"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-2bc8f8b3e5c74b0da17e",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha valaki a legrosszabb pillanatban kezd viccet mesélni?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Egy percig improvizálni",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "A legrosszabb pillanatban jut eszedbe egy vicc. Mi árul el?",
+      "answers": [
+        "Rázkódni kezd a vállam",
+        "Feltűnően a poharamat nézem",
+        "Megpróbálok köhögni",
+        "Már az arcomon látszik"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-56c55d72f2b953b9a550",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a társaság kap egy közös meghívást egy tévés vetélkedőbe?",
+      "answers": [
+        "Egy percig improvizálni",
+        "Kő-papír-ollóval dönteni",
+        "Sorsolni a nevekből",
+        "Közös szavazást tartani"
+      ]
+    },
+    "after": {
+      "text": "Tévés vetélkedőbe hívják a csapatot. Melyik feladat lenne a tiéd?",
+      "answers": [
+        "Gyors válaszadás",
+        "Logikai feladványok",
+        "Zene felismerése",
+        "A többiek megnyugtatása"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-950afee8f0710dfcf32a",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a legcsendesebb ember hirtelen mikrofont ragad?",
+      "answers": [
+        "Egy percig improvizálni",
+        "Kő-papír-ollóval dönteni",
+        "Közös szavazást tartani",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "A legcsendesebb barátotok mikrofont ragad. Mire számítasz?",
+      "answers": [
+        "Meglepően jó dalra",
+        "Rövid, de ütős beszédre",
+        "Egy régóta tartogatott poénra",
+        "Arra, hogy csak szól: kész a vacsora"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-f6bc4c9b0978c4d39fe9",
+    "priority": "P1",
+    "before": {
+      "text": "Mi lenne a legjobb partijátékos megoldás, ha a buli végén csak egy szelet pizza marad?",
+      "answers": [
+        "Kő-papír-ollóval dönteni",
+        "Egy percig improvizálni",
+        "Közös szavazást tartani",
+        "Sorsolni a nevekből"
+      ]
+    },
+    "after": {
+      "text": "Egy szelet pizza maradt. Hogyan döntenétek a sorsáról?",
+      "answers": [
+        "Elfelezzük",
+        "Az kapja, aki még éhes",
+        "Kisorsoljuk a jelentkezők között",
+        "Megrendeljük a következőt"
+      ]
+    },
+    "reason": "A helyzethez illő, eltérő válaszok és természetes kérdés."
+  },
+  {
+    "id": "q-6b027d0b080f6f4c2124",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 80 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "8",
+        "16",
+        "88",
+        "72"
+      ]
+    },
+    "after": {
+      "text": "Egy 80 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "8",
+        "16",
+        "88",
+        "72"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-5d72f004c3210e4cceb0",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 160 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "32",
+        "144",
+        "176",
+        "16"
+      ]
+    },
+    "after": {
+      "text": "Egy 160 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "32",
+        "144",
+        "176",
+        "16"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-d2e0d5508cd854f49526",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 240 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "264",
+        "48",
+        "24",
+        "216"
+      ]
+    },
+    "after": {
+      "text": "Egy 240 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "264",
+        "48",
+        "24",
+        "216"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-5d252cb2ebc4cb19bc3e",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 320 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "352",
+        "288",
+        "64",
+        "32"
+      ]
+    },
+    "after": {
+      "text": "Egy 320 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "352",
+        "288",
+        "64",
+        "32"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-b42b052881fd5ddc1ed6",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 400 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "40",
+        "440",
+        "80",
+        "360"
+      ]
+    },
+    "after": {
+      "text": "Egy 400 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "40",
+        "440",
+        "80",
+        "360"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-2a7aeded0bf61f58c058",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 480 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "432",
+        "528",
+        "48",
+        "96"
+      ]
+    },
+    "after": {
+      "text": "Egy 480 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "432",
+        "528",
+        "48",
+        "96"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-f124855f9e70fc248767",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 560 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "112",
+        "56",
+        "504",
+        "616"
+      ]
+    },
+    "after": {
+      "text": "Egy 560 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "112",
+        "56",
+        "504",
+        "616"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-73cb8d69882d47b0fc97",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 640 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "576",
+        "128",
+        "64",
+        "704"
+      ]
+    },
+    "after": {
+      "text": "Egy 640 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "576",
+        "128",
+        "64",
+        "704"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-0142a46daa84a0b2d2bb",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 720 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "648",
+        "72",
+        "792",
+        "144"
+      ]
+    },
+    "after": {
+      "text": "Egy 720 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "648",
+        "72",
+        "792",
+        "144"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-e2d460ba2678ebc3d68a",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 800 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "80",
+        "160",
+        "720",
+        "880"
+      ]
+    },
+    "after": {
+      "text": "Egy 800 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "80",
+        "160",
+        "720",
+        "880"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-0bc8f679ada912b67413",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 880 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "88",
+        "792",
+        "968",
+        "176"
+      ]
+    },
+    "after": {
+      "text": "Egy 880 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "88",
+        "792",
+        "968",
+        "176"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-0d1c410bcff46a44b8c4",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 960 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "96",
+        "864",
+        "192",
+        "1056"
+      ]
+    },
+    "after": {
+      "text": "Egy 960 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "96",
+        "864",
+        "192",
+        "1056"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  },
+  {
+    "id": "q-6d715c699c5f349fee71",
+    "priority": "P2",
+    "before": {
+      "text": "Egy 1040 Ft-os termék 10%-os akciós. Hány forintot spórolsz?",
+      "answers": [
+        "1144",
+        "104",
+        "936",
+        "208"
+      ]
+    },
+    "after": {
+      "text": "Egy 1040 Ft-os termék 10% kedvezménnyel kapható. Hány forintot spórolsz?",
+      "answers": [
+        "1144",
+        "104",
+        "936",
+        "208"
+      ]
+    },
+    "reason": "Hibás melléknévi szerkezet javítása; a számítás változatlan."
+  }
+]
