@@ -528,13 +528,24 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     await page.getByText(/elemzés mérési adatai egy fájlban/).waitFor();
   });
 
-  await step('mentés fájlba: a belépőkód nem kerül bele', async () => {
+  await step('mentés fájlba és visszatöltés: a belépőkód nem kerül bele, a hibás bejegyzés kimarad', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);
     const data = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
     assert.equal(data.app, 'kanyar');
     assert.ok(data.items.length >= 3);
     assert.ok(!JSON.stringify(data).includes('titkos-kod-123'));
+    /* visszatöltés: a saját mentés plusz egy új és két hibás bejegyzés; a hibás kimarad, a szöveg nem lesz HTML */
+    data.items.push({ id: 'import-day-1', kind: 'day', date: Date.now() - 864e5, sport: 'ski', snow: 0, vis: 9, tired: 1, note: '<img src=x onerror=alert(1)> importált nap' },
+      { id: 'bad one!', kind: 'day', date: Date.now() }, { id: 'evil-snow', kind: 'snow', date: Date.now(), sport: 'ski', analysis: 'x', coach: {} });
+    page.once('dialog', d => d.accept());
+    await page.setInputFiles('input[type=file][accept^="application/json"]', { name: 'kanyar-mentes.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) });
+    await page.getByText(/bejegyzés visszatöltve, 2 hibás kimaradt/).waitFor();
+    await go(page, '#/log');
+    assert.match(await text(), /<img src=x onerror=alert\(1\)> importált nap/, 'a jegyzet szövegként jelenik meg');
+    assert.equal(await page.locator('.log img').count(), 0);
+    await go(page, '#/settings');
+    assert.equal(await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.kvGet('settings', {})).ai.code; }), 'titkos-kod-123', 'az AI-beállítás megmarad');
   });
 
   await step('akadálymentesség (axe, WCAG 2 A/AA): a fő képernyőkön nincs hiba', async () => {

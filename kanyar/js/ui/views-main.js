@@ -2,7 +2,9 @@
 import { h, clear, fmtDate, fmtSec, toast } from './dom.js';
 import { page, card, btn, link, note, list, choice, benchmark } from './widgets.js';
 import { D, S, saveSettings, sportName, levelName, lessonsFor } from './data.js';
-import { kvGet, itemsAll, itemDelete, wipeAll, exportAll } from './store.js';
+import { kvGet, itemsAll, itemDelete, wipeAll, exportAll, importClean } from './store.js';
+import { sanitizeBackup } from '../core/backup.js';
+import { TESTS } from '../core/program.js';
 import { getProfile } from './views-train.js';
 import { weeklyActivity, weekStreak, metricTrails, dayPlan, runsOfDay } from '../core/progress.js';
 import { kvSet } from './store.js';
@@ -252,6 +254,22 @@ export async function settingsView() {
     const a = h('a', { href: URL.createObjectURL(blob), download: 'kanyar-mentes.json' });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
+  const impMsg = h('p', { class: 'small', 'aria-live': 'polite' });
+  const impInput = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', 'aria-label': 'Mentésfájl kiválasztása' });
+  impInput.addEventListener('change', async () => {
+    const file = impInput.files && impInput.files[0];
+    impInput.value = '';
+    if (!file) return;
+    if (file.size > 50 * 1024 * 1024) { impMsg.textContent = 'A fájl túl nagy (legfeljebb 50 MB).'; return; }
+    let data;
+    try { data = JSON.parse(await file.text()); } catch { impMsg.textContent = 'Ez nem egy Kanyar mentésfájl.'; return; }
+    const clean = sanitizeBackup(data, { exerciseIds: Object.keys(D.ex), tests: TESTS, slope: D.slope });
+    if (clean.error) { impMsg.textContent = 'Ez nem egy Kanyar mentésfájl, vagy egy újabb változat készítette.'; return; }
+    if (!confirm(`Visszatöltöd a mentést? ${clean.items.length} bejegyzés kerül be; az azonos bejegyzések felülíródnak, a többi megmarad.` + (clean.program ? ' A program is lecserélődik.' : ''))) return;
+    try { await importClean(clean); } catch (e) { console.error(e); impMsg.textContent = 'A visszatöltés közben hiba történt, a mentés egy része kimaradhatott.'; return; }
+    if (clean.settings) S.settings = { ...clean.settings, ai: (S.settings && S.settings.ai) || null };
+    impMsg.textContent = `Kész: ${clean.items.length} bejegyzés visszatöltve` + (clean.skipped ? `, ${clean.skipped} hibás kimaradt.` : '.') + ' A videók nincsenek a mentésben.';
+  });
   const calMsg = h('p', { class: 'small', 'aria-live': 'polite' });
   const exportCalibration = async () => {
     const data = calibrationExport(await itemsAll());
@@ -279,8 +297,8 @@ export async function settingsView() {
       btn('Mentés', saveAi, 'primary'), aiMsg),
     card(h('h2', null, 'Adataid'),
       h('p', null, 'Minden adatod ezen a készüléken van. Fiók és felhő nincs.'),
-      h('div', { class: 'row' }, btn('Mentés fájlba', exportData),
-        btn('Minden adat törlése', async () => { if (confirm('Biztosan törlöd az összes elemzést, videót, a programot és a beállításokat?')) { await wipeAll(); S.settings = null; toast('Minden adat törölve.'); location.hash = '#/start'; } }, 'danger'))),
+      h('div', { class: 'row' }, btn('Mentés fájlba', exportData), btn('Visszatöltés fájlból', () => impInput.click()), impInput,
+        btn('Minden adat törlése', async () => { if (confirm('Biztosan törlöd az összes elemzést, videót, a programot és a beállításokat?')) { await wipeAll(); S.settings = null; toast('Minden adat törölve.'); location.hash = '#/start'; } }, 'danger')), impMsg),
     card(h('h2', null, 'Segíts pontosítani a mérést'),
       h('p', null, 'A határértékek most szakmai becslések. Ha összegyűlt néhány elemzésed oldalról és szemből, ezzel a gombbal egy fájlba mentheted az összes mérési adatot: testpontok és mutatók, videó, kép és beállítás nélkül. Ezt a fájlt küldd el annak, aki a mérést hangolja.'),
       btn('Mérési adatok mind egy fájlban', exportCalibration), calMsg,

@@ -61,5 +61,17 @@ export async function wipeAll() {
 export async function exportAll() {
   const settings = { ...(await kvGet('settings', {})) };
   delete settings.ai;
-  return { app: 'kanyar', version: 1, exported: new Date().toISOString(), settings, profileResults: await kvGet('assessment', {}), program: await kvGet('program', null), items: await itemsAll() };
+  return { app: 'kanyar', version: 1, exported: new Date().toISOString(), settings, profileResults: await kvGet('assessment', {}), program: await kvGet('program', null), items: await itemsAll(),
+    extra: { goal: await kvGet('goal', null), safetyQuiz: await kvGet('safetyQuiz', null) } };
+}
+
+/* Visszatöltés: a már ellenőrzött adat (sanitizeBackup) beírása. Az elemek azonosító szerint felülírják a meglévőket,
+   a többi meglévő elem megmarad. Az AI-szerver beállítása nem változik. */
+export async function importClean(c) {
+  if (c.settings) { const cur = await kvGet('settings', {}); await kvSet('settings', { ...c.settings, ai: cur && cur.ai ? cur.ai : null }); }
+  if (Object.keys(c.assessment).length) await kvSet('assessment', { ...(await kvGet('assessment', {})), ...c.assessment });
+  if (c.program) await kvSet('program', c.program);
+  if (c.extra.goal) await kvSet('goal', c.extra.goal);
+  if (c.extra.safetyQuiz) await kvSet('safetyQuiz', c.extra.safetyQuiz);
+  for (const it of c.items) await itemPut(it);
 }
