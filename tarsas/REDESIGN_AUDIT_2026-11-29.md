@@ -126,3 +126,49 @@ A szűréshez a kártyák strukturált `data-*` metaadatot kaptak; a katalógus 
 10. Látható billentyűzetfókusz, reduced-motion és megnövelt kontraszt támogatása.
 
 Az új `gameplay.css` kizárólag a nem kezdőlap típusú nézetekben érvényesül. A játéklogika, kérdések és a mentési formátum nem változott. A célzott tesztek stílus- és csomagolási invariánsokat ellenőriznek; valós iPhone/Android/TV vizuális QA külön feladat.
+
+## Társasest 3.0 — újraellenőrzés és P0/P1 ciklus
+
+Vizsgált alap: `main` = `4d70c21`, tiszta, frissen klónozott munkafa (2026-11-29).
+A gyökér `AGENTS.md` az egyetlen repóbeli ügynökutasítás. A felhasználó ebben a munkamenetben engedélyezte a brancheket, PR-eket és a meglévő Pages publikálását.
+
+### Ellenőrzött leltár
+
+- **Előzmények:** #108 beolvasztott, merge: `62b2cb29253d4681f98e063bf4c792b85a7d44f3`. #109 is a main része. #110 draft (`feat/tarsas-3-p0-20261129`) már tartalmazza az új játékokat; nem készül belőlük második implementáció. A nyitott #82 és #63 más termékhez tartozik.
+- **Éles verzió:** a letöltött `https://jtdevzero.github.io/onismeret/tarsas/` HTML v58 CSS/JS címeket tartalmazott. A mainhez tartozó mobilos és Társasest QA workflow sikeres. Ez nem igazol Cloudflare-szobaműködést.
+- **Források:** 157 fájl a `tarsas/` alatt; a gyökér JS és CSS források összesen 359 371 bájt (tömörítetlen forrásméret, nem hálózati mérés). `app.js` + 5 játékmodul, `enhancements.js`, `launcher.js`, `profiles.js`, `updates.js`; a stílusok több történeti rétegből állnak. A jelen ciklus nem töröl rétegeket vakon.
+- **Útvonalak:** `tarsas/`, `paros/`, `tarsas/kozos-kviz/`, `activity18/`, `homlok/`, `atkozott/`, `harry-potter/`. A portál 14 belső játékot és 4 különálló katalógusjátékot kezel. A `tarsas-studio/` meglévő helyreállító belépő, nem új termék.
+- **Adatok:** meglévő helyi játékmentések, játékosprofilok és eredménynaplók változatlan kulcsokkal maradnak. Nincs tárolótörlés vagy adatbázis-migráció.
+- **Függőségek:** gyökér: rögzített Playwright 1.63.0, axe-core 4.10.2. A portál futásidejéhez nincs új csomag. A gyökér HTML-build `python3 tools/build.py`; a Társasest fájljai közvetlen források.
+- **Játékmenet:** helyi, közös telefonos játékok; kvíz: stage/phones mód, szerveroldali sorrend, tokenek, válaszok és pontozás, 1,8 mp polling. Fizikai telefonos szobateszt nem történt.
+- **Deploy:** Pages a main alapján; `pages-deploy.yml` QA és éles útvonalellenőrzés, külön kézi `tarsas-quiz-worker.yml` Cloudflare deploy. Worker + D1 létezik forrásként, Durable Object nincs. D1-ről való átírás jelenleg nem indokolt bizonyított terhelési mérés nélkül.
+- **Backend-blokkoló:** nincs beállított `quiz-api-origin`, a Worker-workflowhoz nem találtunk futást. A GitHub secrets névlistázása 403 `Resource not accessible by integration`. Ebből nem következik, hogy a titkok hiányoznak; a rendelkezésre állásuk nem bizonyítható. Telepítési lépések: `kozos-kviz/README.md`. Nem futtattunk távoli sémamódosítást.
+- **Képek:** a v58 hero 182 KiB, Páros est 180 KiB, avatartábla 240 KiB, 18 külön SVG-borító kb. 1,7 KiB/db. A mobiloldal képernyőképét megvizsgáltuk; a meglévő képeket megtartjuk. OpenAI ImageGen és Higgsfield eszközök elérhetők a munkamenetben, generálási próba és új kép nem készült.
+- **Kérdésbank:** eredetileg 100 bejegyzés, 99 egyedi kérdésszöveg. A `9 × 7` ismétlés helyett most `8 × 8` szerepel, az indexek nem változtak. 100 fordulócímke csak 47 eltérő kérdéssorrendet ad; ez nem 100 önálló kvíz. 48 generált szorzási feladat van. Teljes szerkesztői lektorálás, nehézségi és korhatár-metaadat még hiányzik.
+
+### Prioritásos feladatnapló
+
+A #110 ág meglévő `docs/tarsas-development/README.md` a teljes backlog; ez az audit a mainen elérhető ellenőrzési napló, nem helyettesítő nyilvántartás.
+
+| ID | Prioritás | Elfogadási feltétel | Állapot | Fájlok / ellenőrzés | Publikáció |
+|---|---|---|---|---|---|
+| AUD-01 | P0 | A késleltetett host felfedés nem érinti az új kört | Tesztelt | `worker.js`, `test.mjs`: reprodukált DB-verseny, 409, új kérdés titkos marad; 14 backendteszt sikeres | PR, backend nem telepített |
+| AUD-02 | P1 | Olvasható szobabelépés, társaságnév, véletlen és frissítés gomb | Tesztelt | `studio.css`; meglévő szabályok célzott javítása, hét viewport + axe | v60 csomag előkészítve |
+| AUD-03 | P4 | 100 egyedi kérdésszöveg; az ismétlés nem tér vissza | Tesztelt | `questions.js`, `test.mjs`, normalizált egyediségvizsgálat | PR |
+| AUD-04 | P0 | Worker health + telepített API + szobafolyamat igazolt | Blokkolt | nincs igazolt Worker URL / titok-hozzáférés | Nem publikált |
+| AUD-05 | P1 | #110 új játékok UI, időzítő, háttérbe kerülés és offline QA | Folyamatban másik PR-ben | #110 draft meglévő implementáció | Nem publikált |
+| AUD-06 | P1 | Rövidebb mobilos kezdőlap és egységes navigáció | Tervezett | A hero, páros ajánló, társaság és esti ajánló még hosszú görgetést okoz | Nem publikált |
+| AUD-07 | P4 | Valóban önálló, lektorált kvízek pontos metaadatokkal | Tervezett | 47 sorrend / 100 címke eltérés megszüntetése és tartalmi bővítés | Nem publikált |
+
+### QA és korlátok
+
+- Build sikeres. Backend: 14/14 (helyi SQLite, nem Cloudflare D1 terheléspróba).
+- A hét fő útvonal 390 és 320 px-en hibamentesen betöltött; dilemma-szavazás, 13 Páros est útvonal, beszélgetés-indítás/léptetés/befejezés, esti terv mentése, újratöltés és offline visszaállítás sikeres.
+- `viewport-audit.cjs`: a kért 320/375/390/430/768/1024/1440 px, kereső, üres állapot, reset, túlcsordulás és automatizált WCAG axe-ellenőrzés. Képek: `/tmp/tarsas-qa/` (helyi QA, nem verziózott).
+- Automatizált axe-vizsgálat nem teljes WCAG 2.2 AA tanúsítás. Fizikai iPhone/Android, képernyőolvasó, TV/távirányító, 2/5/8 éles kliens nem tesztelt.
+- LCP/INP/CLS, hálózati és valódi készülékes teljesítménymérés még nincs; forrásbájtokat nem nevezünk betöltési mérésnek.
+
+- Végső célzott eredmény: hét viewporton nulla axe-szabálysértés a vizsgált kezdőképernyőn; keresés/reset/túlcsordulás 7/7 sikeres. Portál: 28/28; Activity tesztcsomag sikeres; hat Társasest tesztfájl sikeres. A `tarsas-studio/` korábbi v55 asseteltérése szintén javítva v60-ra.
+- GitHub Pages API: `built`, main gyökérből publikál; deployment `8146117242`, SHA `4d70c2198467c3e3c561570020dcb664fcbefacf`, státusz `success` (14:00:33 UTC). Ez az audit előtti verzió, nem a jelen ág publikálása.
+- Teljes gyökérregresszió (`npm test`): **547 rendben, 0 hiba**. A korábbi hiányzó böngésző miatti futtatási akadályt a rögzített Playwright-böngésző telepítése megoldotta.
+- A külön megadott `https://tarsasest-kozos-kviz.turcsi.chatgpt.site/` HTTP 401-et ad ebből a környezetből; a játékot ezen a címen nem teszteltük. A main branch-protection API is 403-at ad az integrációnak; nincs bizonyíték a védelem hiányára, nem kerülünk meg szabályt.

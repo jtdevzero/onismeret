@@ -328,9 +328,9 @@ body[data-view="home"] .launch-join{
   color:#3c2a20;
 }
 body[data-view="home"] .launch-join h3{color:#8b472d;}
-body[data-view="home"] .launch-join p,body[data-view="home"] .launch-code-help{color:#715846;}
+body[data-view="home"] .launch-join label,body[data-view="home"] .launch-join p,body[data-view="home"] .launch-code-help{color:#715846;}
 body[data-view="home"] .launch-code-row input{background:#fffaf0;color:#362a20;border-color:#bb9070;}
-body[data-view="home"] .launch-code-row button{background:#ad6547;color:#fff9ec;border-color:#7e4836;}
+body[data-view="home"] .launch-code-row button{background:#925036;color:#fff9ec;border-color:#7e4836;}
 body[data-view="home"] .pair-spotlight{
   border:2px solid #ba7a5d;border-radius:29px;
   box-shadow:0 11px 0 -4px #d99e7b,0 22px 45px #51352248;
@@ -342,6 +342,7 @@ body[data-view="home"] .portal-toolbar{border-color:#b58a6b66;}
 body[data-view="home"] .portal-toolbar .crew{
   background:#fff8ed;border:1px solid #b18d73;color:#36291e;
 }
+body[data-view="home"] .portal-toolbar .crew .names b,
 body[data-view="home"] .portal-toolbar .crew .names,
 body[data-view="home"] .portal-toolbar .crew-edit{color:#71513b;}
 body[data-view="home"] .portal-toolbar .btn{background:#e2cfb7;border-color:#af8b6e;color:#493123;}
@@ -356,7 +357,7 @@ body[data-view="home"] .night-overview p,
 body[data-view="home"] .night-stat span{color:#715b49;}
 body[data-view="home"] .night-live{color:#8e5037;}
 body[data-view="home"] .night-stat{border-color:#ad9075;}
-body[data-view="home"] .night-random{background:#bc6a4b!important;color:#fff6e7!important;}
+body[data-view="home"] .night-random{background:#925036!important;color:#fff6e7!important;}
 body[data-view="home"] .night-resume{background:#e7d1b3;border:1px solid #9f785b;color:#4d3325;}
 body[data-view="home"] .night-dock{
   background:#fff8ee;border:1px solid #a98266;box-shadow:0 8px 0 -4px #c3a17f;
@@ -494,3 +495,6 @@ body[data-view="home"] .night-dock{position:relative;bottom:auto;margin:0;}
   body[data-view="home"] .pair-spotlight::before{background:linear-gradient(0deg,#71383b 0%,#71383b00 35%),url('images/club-pairs-v2.webp') 66% 50%/cover no-repeat;}
   body[data-view="home"] .game.cover-card{min-height:315px;}
 }
+
+/* A frissítési értesítés sötét felületén is olvasható művelet. */
+#updateButton{background:#f2b950;color:#30241f;}

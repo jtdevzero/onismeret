@@ -9,7 +9,7 @@ const STARTER = [
   { q: 'Melyik évszak követi a tavaszt?', a: ['Ősz', 'Tél', 'Nyár', 'Tavasz'], correct: 2, category: 'Villámkérdés' },
   { q: 'Hány lába van egy póknak?', a: ['6', '8', '10', '12'], correct: 1, category: 'Természet' },
   { q: 'Melyik országban található Róma?', a: ['Spanyolország', 'Görögország', 'Olaszország', 'Franciaország'], correct: 2, category: 'Földrajz' },
-  { q: 'Mennyi 9 × 7?', a: ['56', '63', '72', '81'], correct: 1, category: 'Logika' },
+  { q: 'Mennyi 8 × 8?', a: ['56', '64', '72', '81'], correct: 1, category: 'Logika' },
   { q: 'Melyik a víz kémiai képlete?', a: ['CO₂', 'O₂', 'H₂O', 'NaCl'], correct: 2, category: 'Tudomány' },
 ];
 
