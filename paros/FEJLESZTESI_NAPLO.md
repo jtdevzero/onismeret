@@ -32,7 +32,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 - [ ] Játékmenet-végi közös összefoglaló.
 - [~] Saját est összeállítása: két vagy három játék kiválasztható sorrendben, egyetlen munkamenetre; a következő játék automatikus indítási útvonala a meglévő `arc` logikát használja. Böngészős regressziós teszt hozzáadva, eredménye ellenőrzendő.
 - [~] Kedvenc játékok és gyorsindítás: a játékbeállításból csillagozható játékok a kezdőlapon gyorsindítóként szerepelnek; alapból csak memóriában élnek, opcionális helyi tárolással. Böngészős regressziós teszt hozzáadva, eredménye még ellenőrizendő.
-- [ ] Finom hang- és haptikus visszajelzések.
+- [~] Finom hang- és haptikus visszajelzések: beállításokban külön be-/kikapcsolható, alapból néma, rövid szintetizált hang és támogatott eszközön haptika; az engedély csak munkamenetre szól. Böngészős működési teszt és valódi eszközös UX-ellenőrzés még kell.
 - [x] Második telefonos mód külön megtervezése: `MASODIK_TELEFON_TERV.md` protokollal, adatvédelmi elvárásokkal és tesztforgatókönyvekkel. Megvalósítás még nincs; jelenleg egy telefonos és helyi, szerver nélküli modell.
 
 ## Tesztnapló

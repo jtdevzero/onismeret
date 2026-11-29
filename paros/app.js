@@ -141,6 +141,7 @@ try {
     prefs.names = p.names.map((x, i) => (typeof x === 'string' && x.trim() ? x.trim().slice(0, 24) : prefs.names[i]));
 } catch {}
 let moodLight = false,
+  feedbackEnabled = false,
   installPrompt = null;
 let adult = false,
   run = null,
@@ -969,9 +970,28 @@ function render() {
   document.body.dataset.view = view;
   document.body.classList.toggle('mood-light', moodLight && view === 'play' && !!run && !masked);
   if (Object.hasOwn(GAMES, view)) app.innerHTML = setup(view);
-  else app.innerHTML = view === 'settings' ? settings() : view === 'play' ? play() : home();
+  else app.innerHTML = view === 'settings' ? settings() + feedbackSettings() : view === 'play' ? play() : home();
   if (notice) app.innerHTML = `<p class="notice" role="status">${esc(notice)}</p>` + app.innerHTML;
   jackpotMount();
+}
+function feedbackSettings() {
+  return `<section class="panel"><h3>Finom visszajelzések</h3><p class="muted small">Diszkrét hang és – ha az eszköz támogatja – rövid rezgés a fontos lépéseknél. Alapból kikapcsolva; a választás újratöltéskor törlődik.</p>${btn('feedbackToggle', feedbackEnabled ? 'Hang és rezgés kikapcsolása' : 'Hang és rezgés bekapcsolása', '', feedbackEnabled)}</section>`;
+}
+function interactionFeedback(action) {
+  if (!feedbackEnabled || !['select','confirm','next','pass','draw','jackpotRoll','jackpotNext','gameFav'].includes(action)) return;
+  try { navigator.vibrate?.(12); } catch {}
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    const ctx = new Audio(), oscillator = ctx.createOscillator(), gain = ctx.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.value = action === 'confirm' ? 660 : 520;
+    gain.gain.setValueAtTime(0.012, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
+    oscillator.connect(gain).connect(ctx.destination);
+    oscillator.start(); oscillator.stop(ctx.currentTime + 0.06);
+    oscillator.onended = () => { ctx.close().catch(()=>{}); };
+  } catch {}
 }
 // Vágyjackpot keeps all custom text and progress in this run only.
 let jackpotDisposer = null, jackpotTimeout = null;
@@ -1116,6 +1136,9 @@ A.gameFav = key => {
 A.resume = () => go('play');
 A.mood = () => {
   moodLight = !moodLight;
+};
+A.feedbackToggle = () => {
+  feedbackEnabled = !feedbackEnabled;
 };
 A.follow = () => {
   const s = run,
@@ -1416,6 +1439,7 @@ document.addEventListener('click', e => {
     notice = '';
     const v = view;
     action(el.dataset.v);
+    interactionFeedback(el.dataset.a);
     render();
     if (v === view) keepFocus(el.dataset.a, el.dataset.v || '');
   }

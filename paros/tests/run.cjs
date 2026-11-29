@@ -26,6 +26,7 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('paros.favorite-games.v1')).keys.includes('closer')),'favorite games persist only after explicit opt-in');
  await page.evaluate(()=>{favoriteGames.remember=false;saveFavoriteGames();A.gameFav('closer');go('home');});
  ok(await page.evaluate(()=>localStorage.getItem('paros.favorite-games.v1')===null),'favorite-game opt-out removes stored data');
+ ok(await page.evaluate(()=>{go('settings');const off=!feedbackEnabled;A.feedbackToggle();const on=feedbackEnabled;A.feedbackToggle();return off&&on&&!feedbackEnabled;}),'audio and haptic feedback are opt-in and session-only');
  ok(await page.evaluate(()=>cardCount()===1472),'all 1472 base and extra cards counted once');
  ok(await page.evaluate(()=>Object.keys(GAMES).every(k=>packsFor(k).every(p=>[...(p.items||[]),...(p.truth||[]),...(p.dare||[])].every(c=>typeof c.t==='string'&&c.t&&[1,2,3].includes(c.lvl)&&c.tags.every(t=>TAGS.has(t))&&(!c.opts||c.opts.length===2))))),'every card normalises with text, level and known tags');
  ok(await page.evaluate(()=>window.PAIR_LINES('Csókold meg tíz másodpercig. ~10 #erintes !3\nSima sor').every((c,i)=>i?c==='Sima sor':c.t==='Csókold meg tíz másodpercig.'&&c.sec===10&&c.lvl===3&&c.tags[0]==='erintes')),'card line markers parse and strip correctly');
