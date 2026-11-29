@@ -172,3 +172,14 @@ A #110 ág meglévő `docs/tarsas-development/README.md` a teljes backlog; ez az
 - GitHub Pages API: `built`, main gyökérből publikál; deployment `8146117242`, SHA `4d70c2198467c3e3c561570020dcb664fcbefacf`, státusz `success` (14:00:33 UTC). Ez az audit előtti verzió, nem a jelen ág publikálása.
 - Teljes gyökérregresszió (`npm test`): **547 rendben, 0 hiba**. A korábbi hiányzó böngésző miatti futtatási akadályt a rögzített Playwright-böngésző telepítése megoldotta.
 - A külön megadott `https://tarsasest-kozos-kviz.turcsi.chatgpt.site/` HTTP 401-et ad ebből a környezetből; a játékot ezen a címen nem teszteltük. A main branch-protection API is 403-at ad az integrációnak; nincs bizonyíték a védelem hiányára, nem kerülünk meg szabályt.
+
+## Következő P1 ciklus — kompakt játékest (v61)
+
+- **AUD-06 — Implementált:** a kezdőlapról külön `#library` nézetbe került a teljes katalógus. A régi játékútvonalak, katalógusadatok, szűrők és mentések megmaradtak. A `V.home` és `V.library` közvetlen sablonok, nincs rejtett második katalógus a főoldalon.
+- **Fő műveletek:** Játék indítása → katalógus; Csatlakozás kóddal → azonnali mezőfókusz, felesleges history-bejegyzés nélkül; Játékok felfedezése → katalógus. Öt célpontos, normál dokumentumfolyamban maradó navigáció, aktív oldaljelzéssel. Nem takar tartalmat fix alsó sáv.
+- **Személyes kezdőlap:** társaság nevei/szerkesztése, esttervező, meglévő játék folytatása vagy ajánló, véletlen játék. A Páros est és Kvízaréna két kompakt, külön karakterű ajánló.
+- **Dizájn:** rövidebb magyar szöveg és hero, krém/smaragd katalógus, olvasható magyar metaadatok, mobilon egyoszlopos játékkártyák. Meglévő WebP/SVG képek, torzítás nélkül. A navigáció kizárólag a klub főnézetein látszik, a titkos szerepek képernyőjét nem zavarja.
+- **Érintett fájlok:** `app.js`, `enhancements.js`, `launcher.js`, `studio.css`, két belépő HTML, `sw.js`, Pages QA, regressziós és viewporttesztek. Közös v61 cache és assetverzió.
+- **Tesztelt:** build, 28 portálregresszió, Activity-csomag, hat Társasest tesztfájl és backendcsomag sikeres. Kezdőlap és katalógus axe-ellenőrzése hét előírt viewporton sikeres; keresés, reset és navigáció ellenőrizve. A korábbi, főoldali teljes katalógust feltételező tesztek az új külön nézetet ellenőrzik.
+- **Korlát:** ez mobil/desktop Chromium-emuláció, nem fizikai eszközös teszt vagy teljes WCAG-tanúsítás. Új LCP/INP/CLS mérés nem történt. Backend deployment továbbra is blokkolt; nincs új szerver- vagy tartalmi teljességígéret. A #110 új játékokat tartalmazó PR külön munka, nem lett beolvasztva.
+- **Publikáció:** előkészítve; csak sikeres távoli CI és tényleges éles ellenőrzés után nevezhető publikáltnak. A jelen ciklus a #111 PR kiterjesztése.

@@ -498,3 +498,68 @@ body[data-view="home"] .night-dock{position:relative;bottom:auto;margin:0;}
 
 /* A frissítési értesítés sötét felületén is olvasható művelet. */
 #updateButton{background:#f2b950;color:#30241f;}
+
+/* Társasest 3.0: kompakt kezdőlap és önálló játéktár. */
+.club-navigation{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 16px;padding:6px;background:#fff9f0;border:1px solid #c8aa8d;border-radius:18px;}
+.club-navigation button,.club-navigation a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:6px 2px;border:0;border-radius:12px;background:transparent;color:#50372b;font:600 12px/1.2 system-ui;text-decoration:none;cursor:pointer;}
+.club-navigation span{font-size:20px;line-height:1;}.club-navigation [aria-current]{background:#184e49;color:#fff9f0;}
+.club-navigation :is(a,button):focus-visible,.club-feature:focus-visible{outline:3px solid #184e49;outline-offset:3px;}
+body[data-view="home"] .launchpad{padding:28px;min-height:0;margin-bottom:16px;}
+body[data-view="home"] .launchpad h2{font-size:clamp(38px,5vw,62px);line-height:1.02;}
+body[data-view="home"] .launchpad-copy>p{max-width:31ch;margin:12px 0;}
+body[data-view="home"] .launch-postscript{display:none;}
+body[data-view="home"] .launch-join{padding:16px;}
+body[data-view="home"] .launch-join .launch-icon{display:none;}
+body[data-view="home"] .launch-join h3{font-size:23px;margin:0 0 6px;}
+body[data-view="home"] .launch-join p{font-size:14px;margin:0 0 10px;}
+body[data-view="home"] .portal-toolbar{margin:12px 0;}
+body[data-view="home"] .night-overview{padding:18px;margin:12px 0 18px;box-shadow:none;border-width:1px;}
+body[data-view="home"] .night-overview-title h2{font-size:25px;margin:6px 0;}
+body[data-view="home"] .night-overview-title p{margin:6px 0;}
+body[data-view="home"] .night-stats{display:none;}
+body[data-view="home"] .night-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+body[data-view="home"] .night-actions .btn{min-height:46px;padding:12px;flex:1;}
+.club-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;}
+.club-feature{display:flex;flex-direction:column;justify-content:flex-end;min-height:210px;padding:22px;border-radius:24px;border:1px solid #b67d65;color:#fff9f0;text-decoration:none;overflow:hidden;}
+.club-feature span{font-size:11px;font-weight:800;letter-spacing:.08em;}.club-feature h2{font:36px/1.1 Georgia,serif;margin:12px 0 4px;color:inherit;}.club-feature p{max-width:28ch;line-height:1.5;margin:8px 0 16px;}.club-feature strong{font-size:14px;}
+.club-pair{background:linear-gradient(90deg,#652f36f5,#652f36c9),url('images/club-pairs-v2.webp') 70% center/cover;}.club-quiz{background:#184e49;}
+body[data-view="library"]{background:#f5ebdd;color:#30241f;}
+body[data-view="library"] .portal-library{background:#fff9f0;border:1px solid #c8aa8d;border-radius:24px;padding:22px;color:#30241f;}
+body[data-view="library"] :is(.library-heading h2,.launch-search label,.launch-search-count,.launch-search-summary,.library-count){color:#50372b;}
+body[data-view="library"] .launch-search-filters{background:#f5ebdd;border-color:#c8aa8d;}
+body[data-view="library"] :is(input,select){background:#fff9f0;color:#30241f;border-color:#a8886c;}
+body[data-view="library"] .game.cover-card{background:#f5ebdd;color:#30241f;border:1px solid #b59678;border-radius:20px;box-shadow:0 4px 0 #c8aa8d;}
+body[data-view="library"] .game.cover-card::before{background-image:var(--cover-image);background-size:cover;background-position:center;filter:none;}
+body[data-view="library"] .game.cover-card::after{background:linear-gradient(transparent,#f5ebdd);}
+body[data-view="library"] .game :is(b,small){color:#50372b;}
+body[data-view="library"] .browse-chip{background:#f5ebdd;color:#50372b;border-color:#c8aa8d;}
+body[data-view="library"] .browse-chip.active{background:#184e49;color:#fff9f0;}
+body[data-view="library"] .club-tools .btn{background:#fff9f0;color:#50372b;}
+@media(max-width:620px){
+ .club-navigation{gap:0;margin-bottom:12px;}.club-navigation button,.club-navigation a{font-size:10px;min-height:52px;}
+ body[data-view="home"] .launchpad{padding:20px 16px;gap:16px;}
+ body[data-view="home"] .launchpad::before{inset:0;background:linear-gradient(90deg,#4a2b23f5 15%,#4a2b23d9 65%,#4a2b2399),url('images/club-hero-v2.webp') 68% center/cover no-repeat;}
+ body[data-view="home"] .launchpad h2{font-size:40px;}
+ body[data-view="home"] .launch-eyebrow{font-size:9px;padding:6px;}
+ body[data-view="home"] .launch-actions{gap:10px;}
+ body[data-view="home"] .launch-actions .launch-button{font-size:13px;min-height:46px;padding:12px 10px;}
+ body[data-view="home"] .launch-join{border-radius:16px;padding:14px;}
+ body[data-view="home"] .launch-join p{display:none;}
+ body[data-view="home"] .launch-code-help{font-size:11px;}
+ .club-highlights{gap:10px;}.club-feature{padding:16px;min-height:210px;border-radius:18px;}.club-feature h2{font-size:27px;}.club-feature p{font-size:13px;}.club-feature span{font-size:9px;}
+ body[data-view="library"] .portal-library{padding:18px 12px;}
+ body[data-view="library"] .games{grid-template-columns:1fr;}
+ body[data-view="library"] .game.cover-card{min-height:310px;}
+}
+body[data-view="home"] main{display:block;}
+body[data-view="home"] .portal-toolbar{display:flex;flex-wrap:wrap;padding:0;border:0;gap:8px;}
+body[data-view="home"] .portal-toolbar .crew{flex:1;min-width:220px;min-height:72px;}
+body[data-view="home"] .night-overview{display:block;}
+body[data-view="home"] .night-actions{min-height:0;}
+body[data-view="library"] :is(.eyebrow,#launch-search-count,.portal-footer-note,.portal-footer-note span,#offlineStatus){color:#50372b;}
+body[data-view="library"] .club-tools .btn,body[data-view="library"] .launch-reset{background:#fff9f0!important;color:#50372b;}
+@media(max-width:620px){body[data-view="home"] .launchpad::before{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none;}body[data-view="home"] .launchpad{gap:14px;}body[data-view="home"] main{padding-bottom:24px;}}
+body[data-view="home"] .portal-toolbar .crew{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;flex-basis:100%;padding:14px;text-align:left;}
+body[data-view="home"] .portal-toolbar .crew .names{display:block;min-width:0;overflow-wrap:anywhere;}
+body[data-view="home"] .portal-toolbar .crew .names b{display:block;}
+body[data-view="home"] .portal-toolbar .crew-edit{white-space:nowrap;}

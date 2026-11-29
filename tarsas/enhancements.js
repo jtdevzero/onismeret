@@ -118,13 +118,7 @@
     return item.tags.includes(R.portalFilter);
   };
   const standaloneCard = (item,index) => `<a class="game standalone-game cover-card" href="${item.url}" style="--c:#b7ddca;${artStyle(Object.keys(GAMES).length + index)}" data-min="${item.min}" data-max="${item.max}" data-time="${item.time}" data-difficulty="${item.difficulty}" data-adult="${item.adult}"><span class="game-index" aria-hidden="true">${String(Object.keys(GAMES).length + index + 1).padStart(2,'0')}</span><span class="card-category">${esc(item.category)}</span><b>${esc(item.title)}</b><small>${esc(item.summary)}</small><small class="card-meta">${item.min}–${item.max} fő · kb. ${item.time} perc · ${item.difficulty}</small><span class="card-arrow" aria-hidden="true">↗</span></a>`;
-  A.portalBrowse = () => {
-    const library = document.getElementById('jatekok');
-    if (!library) return false;
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    library.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
-    return false;
-  };
+  A.portalBrowse = () => { go('library', 'home'); return false; };
   const browseFilters = { all: 'Összes', quick: 'Gyors', social: 'Beszélgetős', bluff: 'Blöff', words: 'Szójáték', team: 'Csapatjáték' };
   R.portalFilter = browseFilters[R.portalFilter] ? R.portalFilter : 'all';
   const matchesBrowse = key => {
@@ -155,7 +149,8 @@
   const filterBar = () => `<div class="browse-filters" role="group" aria-label="Játékok szűrése">${Object.entries(browseFilters).map(([key,label]) => `<button type="button" class="browse-chip ${R.portalFilter === key ? 'active' : ''}" aria-pressed="${R.portalFilter === key}" data-a="portalFilter" data-v="${key}">${label}</button>`).join('')}</div>`;
   V.home = () => `
     <div class="portal-toolbar"><button class="crew" data-a="nav" data-v="players"><span class="crew-icon" aria-hidden="true">♧</span><span class="names"><b>A ti társaságotok · ${S.players.length} fő</b>${S.players.length ? esc(S.players.join(', ')) : 'Adjátok meg a neveket, és kezdődhet az este.'}</span><span class="crew-edit">Szerkesztés <span class="arrow-up-right" aria-hidden="true"></span></span></button><button class="btn ghost" data-a="nav" data-v="evening">Esttervező${R.evening && R.evening.queue ? ' · ' + R.evening.queue.filter(x => !x.done).length + ' hátra' : ''} <span class="arrow-up-right" aria-hidden="true"></span></button></div>
-    ${nightOverview()}<nav class="night-dock" aria-label="Gyors navigáció"><button data-a="portalBrowse"><span aria-hidden="true">▦</span><span>Játékok</span></button><button data-a="nav" data-v="players"><span aria-hidden="true">♧</span><span>Játékosok</span></button><button data-a="nav" data-v="evening"><span aria-hidden="true">◷</span><span>Esttervező</span></button><button data-a="portalSurprise"><span aria-hidden="true">✦</span><span>Véletlen</span></button></nav><section class="portal-library" id="jatekok" aria-labelledby="library-heading"><div class="library-heading"><div><p class="eyebrow">Játékra fel</p><h2 id="library-heading">Mi legyen a mai játék?</h2></div><span class="library-count">${Object.keys(GAMES).length + standaloneCatalog.length} játék · minden hangulathoz</span></div>
+    ${nightOverview()}`;
+  V.library = () => `<section class="portal-library" id="jatekok" aria-labelledby="library-heading"><div class="library-heading"><div><p class="eyebrow">Játékra fel</p><h2 id="library-heading">Mi legyen a mai játék?</h2></div><span class="library-count">${Object.keys(GAMES).length + standaloneCatalog.length} játék · minden hangulathoz</span></div>
     ${filterBar()}<div class="games">${Object.keys(GAMES).filter(matchesBrowse).map(gameCard).join('')}${standaloneCatalog.filter(standaloneVisible).map(item=>standaloneCard(item,standaloneCatalog.indexOf(item))).join('')}${!Object.keys(GAMES).some(matchesBrowse) && !standaloneCatalog.some(standaloneVisible) ? '<p class="panel">Ebben a kategóriában még nincs játék.</p>' : ''}</div></section>
 
     <nav class="club-tools" aria-label="Saját játékgyűjtemény"><button class="btn ghost" data-a="nav" data-v="packs">Saját csomagok</button><button class="btn ghost" data-a="nav" data-v="favorites">Kedvenc kérdések</button></nav>
