@@ -57,3 +57,5 @@ footer{color:#756354}
 .pill{display:inline-flex;align-items:center;gap:8px}.pill .quiz-avatar{width:36px;height:36px}
 .score-name{display:inline-flex;align-items:center;gap:8px}.score-name span:last-child{overflow-wrap:anywhere}
 .winner-names{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.winner-names .quiz-avatar{width:64px;height:64px;border-radius:18px}
+
+input[type="checkbox"]{width:24px;height:24px;padding:0;vertical-align:middle;accent-color:#184e49;}#questions .panel h2{font-size:clamp(22px,3vw,30px);}details summary{cursor:pointer;min-height:44px;padding:10px 0;}

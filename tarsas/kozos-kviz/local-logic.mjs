@@ -1,21 +1,35 @@
 import {QUESTIONS} from './questions.js';
+import {BY_ID,filterBank} from './bank.mjs';
+export const questionFor=game=>game.version===1?QUESTIONS[game.order[game.turn]]:asLegacy(BY_ID.get(game.order[game.turn]));
+const asLegacy=q=>q&&({q:q.text,a:q.answers,correct:q.correct,category:q.category});
 export const DURATION=25000;
-export function createGame(names, random=Math.random){
+export function createGame(names, random=Math.random, options={}){
  const players=[...new Set(names.map(n=>String(n).trim().replace(/\s+/g,' ').slice(0,24)).filter(Boolean))];
  if(!players.length||players.length>12)throw Error('1–12 játékos nevét add meg.');
- const order=QUESTIONS.map((_,i)=>i);
+ const selected=filterBank(options);
+ if(selected.length<8)throw Error('Ehhez a szűréshez nincs legalább 8 kérdés. Válassz tágabb kategóriát.');
+ if(options.kind==='poll'&&!options.adult)throw Error('A szavazókártyákhoz minden résztvevő 18+ beleegyezése szükséges.');
+ const order=selected.map(q=>q.id);
  for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
- return {version:1,players,scores:players.map(()=>0),order:order.slice(0,players.length*8),turn:0,phase:'ready',deadline:0,choice:null};
+ const poll=options.kind==='poll';
+ if(!poll&&order.length<players.length*8)throw Error('Nincs elég különböző kérdés ennyi játékosnak. Tágítsd a szűrést.');
+ const scenarios=new Set();
+ const pollOrder=order.filter(id=>{const key=BY_ID.get(id).scenario||id;if(scenarios.has(key))return false;scenarios.add(key);return true;});
+ if(poll&&pollOrder.length<8)throw Error('Ehhez a szűréshez nincs 8 különböző helyzet.');
+ return {version:2,kind:poll?'poll':'quiz',adultConfirmed:!!options.adult,votes:[],players,scores:players.map(()=>0),order:poll?pollOrder.slice(0,8).flatMap(id=>players.map(()=>id)):order.slice(0,players.length*8),turn:0,phase:'ready',deadline:0,choice:null};
 }
 export function restore(value){
- if(!value||value.version!==1||!Array.isArray(value.players)||!value.players.length||value.players.length>12||value.players.some(n=>typeof n!=='string'||!n||n.length>24)||!Array.isArray(value.scores)||value.scores.length!==value.players.length||value.scores.some(n=>!Number.isInteger(n)||n<0||n>800)||!Array.isArray(value.order)||value.order.length!==value.players.length*8||new Set(value.order).size!==value.order.length||value.order.some(n=>!Number.isInteger(n)||!QUESTIONS[n])||!Number.isInteger(value.turn)||value.turn<0||value.turn>=value.order.length||!['ready','question','reveal','finished'].includes(value.phase)||!Number.isFinite(value.deadline)||!(value.choice===null||Number.isInteger(value.choice)&&value.choice>=0&&value.choice<4))return null;
+ if(!value||![1,2].includes(value.version)||!Array.isArray(value.players)||!value.players.length||value.players.length>12||value.players.some(n=>typeof n!=='string'||!n||n.length>24)||!Array.isArray(value.scores)||value.scores.length!==value.players.length||value.scores.some(n=>!Number.isInteger(n)||n<0||n>800)||!Array.isArray(value.order)||value.order.length!==value.players.length*8||(value.kind!=='poll'&&new Set(value.order).size!==value.order.length)||value.order.some(n=>(value.version===1?!Number.isInteger(n):typeof n!=='string')||!(value.version===1?QUESTIONS[n]:BY_ID.has(n)))||!Number.isInteger(value.turn)||value.turn<0||value.turn>=value.order.length||!['ready','question','reveal','finished'].includes(value.phase)||!Number.isFinite(value.deadline)||!(value.choice===null||Number.isInteger(value.choice)&&value.choice>=0&&value.choice<4))return null;
+ if(value.version===2&&(!['quiz','poll'].includes(value.kind)||!Array.isArray(value.votes)||value.order.some(id=>{const q=BY_ID.get(id);return q.kind!==value.kind||(q.audience==='adult'&&!value.adultConfirmed);})||value.votes.length>value.order.length||value.votes.some(v=>!(v===null||Number.isInteger(v)&&v>=0&&v<4))))return null;
+ if(value.version===2&&value.kind==='poll'&&(new Set(value.order.filter((_,i)=>i%value.players.length===0)).size!==8||value.order.some((id,i)=>id!==value.order[Math.floor(i/value.players.length)*value.players.length])))return null;
  return value;
 }
 export function begin(game,now=Date.now()){if(game.phase!=='ready')return false;game.phase='question';game.deadline=now+DURATION;game.choice=null;return true;}
 export function answer(game,choice,now=Date.now()){
  if(game.phase!=='question'||!(choice===null||Number.isInteger(choice)&&choice>=0&&choice<4))return false;
  game.choice=now<game.deadline?choice:null;
- if(game.choice===QUESTIONS[game.order[game.turn]].correct)game.scores[game.turn%game.players.length]+=100;
+ if(game.version===2)game.votes[game.turn]=game.choice;
+ if(game.kind!=='poll'&&game.choice===questionFor(game).correct)game.scores[game.turn%game.players.length]+=100;
  game.phase='reveal';return true;
 }
 export function advance(game){if(game.phase!=='reveal')return false;if(game.turn===game.order.length-1)game.phase='finished';else{game.turn++;game.phase='ready';game.choice=null;}return true;}

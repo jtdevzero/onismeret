@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  await page.setViewportSize({width:390,height:844});await page.locator('#local-names').fill('Anna, Dani');await page.getByRole('button',{name:'Helyi játék indítása'}).click();
  for(let turn=0;turn<16;turn++){
   await page.getByRole('button',{name:'Készen állok'}).click();
-  const index=await page.evaluate(async()=>{const {QUESTIONS}=await import('./questions.js');const g=JSON.parse(localStorage.getItem('tarsas.quiz.local.v1'));return QUESTIONS[g.order[g.turn]].correct;});
+  const index=await page.evaluate(async()=>{const {questionFor}=await import('./local-logic.mjs');const g=JSON.parse(localStorage.getItem('tarsas.quiz.local.v1'));return questionFor(g).correct;});
   await page.locator(`[data-choice="${index}"]`).click();assert.ok((await page.locator('.state').innerText()).includes('+100'));
   if(turn===0){await page.reload();assert.ok((await page.locator('.state').innerText()).includes('+100'));}
   await page.getByRole('button',{name:turn===15?'Végeredmény':'Következő játékos'}).click();
