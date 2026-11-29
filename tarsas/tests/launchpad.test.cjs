@@ -26,11 +26,11 @@ function launchHarness(cards = [], inheritedHome = '<section class="portal-hero"
 test('Prémium indító nem duplázza a régi hero blokkot, és megőrzi a katalógust',()=>{
   const {context}=launchHarness();
   const html=context.V.home();
-  assert.match(html,/Játék indítása/);
+  assert.match(html,/Játékot választok/);
   assert.match(html,/launch-game-search/);
   assert.match(html,/Szóbomba/);
   assert.doesNotMatch(html,/Régi kiemelés/);
-  assert.match(html,/Segíts választani/);
+  assert.match(html,/Nem tudunk dönteni/);
 });
 test('A korábbi kvízreklám nem ismétlődik a nyitóképernyőn',()=>{
   const {context}=launchHarness([], '<section class="hub-entry" aria-labelledby="live-quiz-title"><div>Kvízreklám</div></section><section class="hub-entry" aria-labelledby="hub-entry-title">Játékklub</section><div class="games"></div>');
@@ -47,6 +47,15 @@ test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabálly
   assert.match(sw,new RegExp(`studio\\.css\\?v=${version}`));
   assert.match(style,/prefers-reduced-motion/);
   assert.match(style,/--studio-emerald/);
+  assert.match(style,/studio-hero\.webp/);
+  assert.match(sw,/images\/studio-hero\.webp/);
+  assert.match(style,/\.night-dock\s*\{position:relative/);
+  assert.match(style,/studio-covers\.webp/);
+  assert.match(style,/studio-avatars\.webp/);
+  assert.match(sw,/images\/studio-covers\.webp/);
+  assert.match(sw,/images\/studio-avatars\.webp/);
+  assert.match(style,/friends-night-hero\.webp/);
+  assert.match(sw,/images\/friends-night-hero\.webp/);
 });
 test('Szobakódos csatlakozás érvénytelen kód esetén nem navigál',()=>{
   const {context,nodes,visited}=launchHarness();
@@ -61,6 +70,15 @@ test('Szobakódos csatlakozás helyes kódot továbbít',()=>{
   context.A.launchJoin();
   assert.equal(visited.length,1);
   assert.match(visited[0],/\?room=ABC234$/);
+});
+test('Szobakódmező kizárja a félreolvasható 0, 1, I és O karaktereket',()=>{
+  const {listeners,nodes}=launchHarness();
+  const input=nodes['launch-room-code'];
+  input.id='launch-room-code';
+  input.value='a0bi1o23';
+  listeners.input({target:input});
+  assert.equal(input.value,'AB23');
+  assert.match(nodes['launch-code-help'].textContent,/házigazdától/);
 });
 test('A katalógusszűrők kombinálhatók és jelzik az üres eredményt',()=>{
   const cards=[
@@ -81,4 +99,16 @@ test('A katalógusszűrők kombinálhatók és jelzik az üres eredményt',()=>{
   assert.equal(cards[0].hidden,false);
   listeners.change({target:{id:'launch-filter-audience',value:'family'}});
   assert.equal(cards[1].hidden,true);
+});
+test('A kereső ékezet nélkül is megtalálja a játékokat, és visszaállítható',()=>{
+  const cards=[{textContent:'Álomképek',dataset:{min:'3',max:'6',time:'20',difficulty:'Közepes',adult:'false'},hidden:false}];
+  const {context,listeners,nodes}=launchHarness(cards);
+  context.V.home();
+  listeners.input({target:{id:'launch-game-search',value:'alomkepek'}});
+  assert.equal(cards[0].hidden,false);
+  listeners.change({target:{id:'launch-filter-time',value:'5'}});
+  assert.equal(cards[0].hidden,true);
+  context.A.launchReset();
+  assert.equal(cards[0].hidden,false);
+  assert.equal(nodes['launch-search-count'].textContent,'1 találat');
 });

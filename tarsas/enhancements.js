@@ -100,12 +100,25 @@
   };
   const gameInfo = key => { const m = meta(key); return `${m.min}–${m.max} fő${m.extra ? ' ' + m.extra : ''} · kb. ${m.time} perc · ${m.difficulty}`; };
   const artwork = { impostor: 0, never: 1, likely: 1, bomb: 2, wolf: 3, codes: 4, taboo: 4, act: 6, wave: 5, story: 7, bluff: 0, scale: 5, estimate: 2, dreams: 7 };
-  const artStyle = index => `--art-x:${(index % 4) * 100 / 3}%;--art-y:${index < 4 ? 0 : 100}%`;
+  const artStyle = index => `--art-x:${(index % 4) * 100 / 3}%;--art-y:${Math.floor(index / 4) * 100 / 3}%`;
   const gameCard = key => {
     const x = GAMES[key];
     const m = meta(key);
     return `<button class="game cover-card" style="--c:${x.c};${artStyle(artwork[key] || 0)}" data-a="nav" data-v="${key}" data-min="${m.min}" data-max="${m.max}" data-time="${m.time}" data-difficulty="${esc(m.difficulty)}" data-adult="${/18\+|pikáns/i.test(x.name + ' ' + x.desc) ? 'true' : 'false'}"><span class="game-index" aria-hidden="true">${String(Object.keys(GAMES).indexOf(key)+1).padStart(2,'0')}</span><span class="card-category">${esc(m.tags.slice(0, 2).join(' · '))}</span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><small class="card-meta">${esc(gameInfo(key))}</small><span class="card-arrow" aria-hidden="true"><i class="arrow-up-right"></i></span>${inProgress(key) ? '<small class="in-progress">● Folyamatban</small>' : ''}</button>`;
   };
+  // The independent game engines keep their own routes and offline state.
+  // They belong in the same catalog, without an iframe or JS-engine merge.
+  const standaloneCatalog = [
+    { title:'Activity 18+', url:'activity18/', summary:'Kreatív, pikáns csapatfeladványok.', category:'Csapatjáték · 18+', min:2, max:24, time:20, difficulty:'Közepes', adult:true, art:8, tags:['team'] },
+    { title:'Homlokra!', url:'homlok/', summary:'Tartsd a telefont a homlokodra, és találjátok ki a feladványt.', category:'Mozgás · filmek', min:2, max:24, time:10, difficulty:'Könnyű', adult:false, art:9, tags:['quick','social','team'] },
+    { title:'Harry Potter-kvíz', url:'harry-potter/', summary:'Roxfort világa, egyéni és közös kvízfordulókkal.', category:'Kvíz · filmek', min:1, max:24, time:15, difficulty:'Közepes', adult:false, art:10, tags:['social'] },
+    { title:'Átkozott döntések', url:'atkozott/', summary:'Két kellemetlen lehetőség. Te melyiket választanád?', category:'Dilemma · beszélgetős', min:2, max:24, time:10, difficulty:'Könnyű', adult:true, art:11, tags:['quick','social'] }
+  ];
+  const standaloneVisible = item => {
+    if (R.portalFilter === 'all') return true;
+    return item.tags.includes(R.portalFilter);
+  };
+  const standaloneCard = (item,index) => `<a class="game standalone-game cover-card" href="${item.url}" style="--c:#b7ddca;${artStyle(item.art)}" data-min="${item.min}" data-max="${item.max}" data-time="${item.time}" data-difficulty="${item.difficulty}" data-adult="${item.adult}"><span class="game-index" aria-hidden="true">${String(Object.keys(GAMES).length + index + 1).padStart(2,'0')}</span><span class="card-category">${esc(item.category)}</span><b>${esc(item.title)}</b><small>${esc(item.summary)}</small><small class="card-meta">${item.min}–${item.max} fő · kb. ${item.time} perc · ${item.difficulty}</small><span class="card-arrow" aria-hidden="true">↗</span></a>`;
   A.portalBrowse = () => {
     const library = document.getElementById('jatekok');
     if (!library) return false;
@@ -138,14 +151,14 @@
     const queue = Array.isArray(R.evening?.queue) ? R.evening.queue : [];
     const pending = queue.filter(item => !item.done);
     const active = Object.keys(GAMES).find(inProgress);
-    return `<section class="night-overview" aria-label="A ma esti játékállapot"><div class="night-overview-title"><span class="night-live"><span class="night-live-dot" aria-hidden="true"></span> YOUR GAME NIGHT</span><h2>Az este a tiétek.</h2><p>Válasszatok egy játékot, vagy bízzátok a véletlenre.</p></div><div class="night-stats"><div class="night-stat"><b>${S.players.length || '—'}</b><span>játékos</span></div><div class="night-stat"><b>${queue.length ? pending.length : '—'}</b><span>hátralévő játék</span></div><div class="night-stat"><b>${Array.isArray(R.results) ? R.results.length : 0}</b><span>eredmény</span></div></div><div class="night-actions"><button class="btn night-random" data-a="portalSurprise"><span aria-hidden="true">✦</span> Lepj meg egy játékkal</button>${active ? `<button class="btn night-resume" data-a="nav" data-v="${active}">Folytatás: ${esc(GAMES[active].name)} →</button>` : '<button class="btn night-resume" data-a="nav" data-v="recommend">Játékajánló →</button>'}</div></section>`;
+    return `<section class="night-overview ${!S.players.length && !queue.length && !(R.results?.length) ? 'is-empty' : ''}" aria-label="A ma esti játékállapot"><div class="night-overview-title"><span class="night-live"><span class="night-live-dot" aria-hidden="true"></span> MA ESTE</span><h2>Az este a tiétek.</h2><p>Válasszatok egy játékot, vagy bízzátok a véletlenre.</p></div><div class="night-stats"><div class="night-stat"><b>${S.players.length || '—'}</b><span>játékos</span></div><div class="night-stat"><b>${queue.length ? pending.length : '—'}</b><span>hátralévő játék</span></div><div class="night-stat"><b>${Array.isArray(R.results) ? R.results.length : 0}</b><span>eredmény</span></div></div><div class="night-actions"><button class="btn night-random" data-a="portalSurprise"><span aria-hidden="true">✦</span> Lepj meg egy játékkal</button>${active ? `<button class="btn night-resume" data-a="nav" data-v="${active}">Folytatás: ${esc(GAMES[active].name)} →</button>` : '<button class="btn night-resume" data-a="nav" data-v="recommend">Játékajánló →</button>'}</div></section>`;
   };
   const filterBar = () => `<div class="browse-filters" role="group" aria-label="Játékok szűrése">${Object.entries(browseFilters).map(([key,label]) => `<button type="button" class="browse-chip ${R.portalFilter === key ? 'active' : ''}" aria-pressed="${R.portalFilter === key}" data-a="portalFilter" data-v="${key}">${label}</button>`).join('')}</div>`;
   V.home = () => `<section class="portal-hero" aria-labelledby="portal-heading"><img class="portal-hero-image" src="images/game-night-photo.webp" alt="" fetchpriority="high" width="1536" height="1024"><div class="portal-hero-content"><p class="eyebrow">A legjobb esték itt kezdődnek</p><h2 id="portal-heading">Jó társaság.<br><em>Emlékezetes esték.</em></h2><p>Egy kis játék. Sok közös történet.<br>Találjátok meg a következő kedvenceteket.</p><div class="hero-actions"><button class="btn primary" data-a="portalBrowse">Felfedezem a játékokat <span class="arrow-up-right" aria-hidden="true"></span></button><button class="hero-text-link" data-a="nav" data-v="recommend">Segíts választani →</button></div><div class="hero-note"><span aria-hidden="true">✦</span> Ingyenes · Regisztráció nélkül · Offline is</div></div></section>
     <div class="portal-toolbar"><button class="crew" data-a="nav" data-v="players"><span class="crew-icon" aria-hidden="true">♧</span><span class="names"><b>A ti társaságotok · ${S.players.length} fő</b>${S.players.length ? esc(S.players.join(', ')) : 'Adjátok meg a neveket, és kezdődhet az este.'}</span><span class="crew-edit">Szerkesztés <span class="arrow-up-right" aria-hidden="true"></span></span></button><button class="btn ghost" data-a="nav" data-v="evening">Esttervező${R.evening && R.evening.queue ? ' · ' + R.evening.queue.filter(x => !x.done).length + ' hátra' : ''} <span class="arrow-up-right" aria-hidden="true"></span></button></div>
-    ${nightOverview()}<nav class="night-dock" aria-label="Gyors navigáció"><button data-a="portalBrowse"><span aria-hidden="true">▦</span><span>Játékok</span></button><button data-a="nav" data-v="players"><span aria-hidden="true">♧</span><span>Játékosok</span></button><button data-a="nav" data-v="evening"><span aria-hidden="true">◷</span><span>Esttervező</span></button><button data-a="portalSurprise"><span aria-hidden="true">✦</span><span>Véletlen</span></button></nav><section class="portal-library" id="jatekok" aria-labelledby="library-heading"><div class="library-heading"><div><p class="eyebrow">Játékra fel</p><h2 id="library-heading">Mi legyen a mai játék?</h2></div><span class="library-count">${Object.keys(GAMES).length + 1} játék · minden hangulathoz</span></div>
-    ${filterBar()}<div class="games">${Object.keys(GAMES).filter(matchesBrowse).map(gameCard).join('')}${R.portalFilter !== 'all' && !Object.keys(GAMES).some(matchesBrowse) ? '<p class="panel">Ebben a kategóriában még nincs játék. Válassz másik szűrőt!</p>' : ''}${R.portalFilter === 'all' || R.portalFilter === 'team' ? '<a class="game standalone-game cover-card" data-min="2" data-max="24" data-time="20" data-difficulty="Közepes" data-adult="true" style="--c:#d9b288;--art-x:66.6667%;--art-y:100%" href="./activity18/"><span class="game-index" aria-hidden="true">15</span><span class="card-category">Csapatjáték · 18+</span><b>Activity 18+ <span class="arrow-up-right" aria-hidden="true"></span></b><small>840 rövid feladvány, pikáns és kreatív paklikkal, káoszkörrel.</small><small class="card-meta">2–6 csapat · saját csapatok és beállítások</small></a>' : ''}</div></section>
-    <section class="portal-specials" aria-label="Különleges játékok"><div class="library-heading"><div><p class="eyebrow">Egy másik világ</p><h2>Különleges próbatételek</h2></div></div><div class="special-grid"><article class="feature-card feature-potter"><div><p class="eyebrow">Harry Potter-kvíz · Egyéni és közös</p><h3>Roxfort vár rád.</h3><p>Nyolc film titkai. Egyedül vagy közös kóddal, külön telefonokról.</p><a class="btn primary" href="harry-potter/">Irány Roxfort <span class="arrow-up-right" aria-hidden="true"></span></a></div></article><article class="feature-card feature-homlok"><div><p class="eyebrow">Homlok! · Színészek és filmek</p><h3>Most tiétek a főszerep.</h3><p>570 feladvány. Egy telefon. Rengeteg nevetés.</p><a class="btn primary big" href="homlok/">Homlok! indítása <span class="arrow-up-right" aria-hidden="true"></span></a></div></article></div></section>
+    ${nightOverview()}<nav class="night-dock" aria-label="Gyors navigáció"><button data-a="portalBrowse"><span aria-hidden="true">▦</span><span>Játékok</span></button><button data-a="nav" data-v="players"><span aria-hidden="true">♧</span><span>Játékosok</span></button><button data-a="nav" data-v="evening"><span aria-hidden="true">◷</span><span>Esttervező</span></button><button data-a="portalSurprise"><span aria-hidden="true">✦</span><span>Véletlen</span></button></nav><section class="portal-library" id="jatekok" aria-labelledby="library-heading"><div class="library-heading"><div><p class="eyebrow">Játékra fel</p><h2 id="library-heading">Mi legyen a mai játék?</h2></div><span class="library-count">${Object.keys(GAMES).length + standaloneCatalog.length} játék · minden hangulathoz</span></div>
+    ${filterBar()}<div class="games">${Object.keys(GAMES).filter(matchesBrowse).map(gameCard).join('')}${standaloneCatalog.filter(standaloneVisible).map(item=>standaloneCard(item,standaloneCatalog.indexOf(item))).join('')}${!Object.keys(GAMES).some(matchesBrowse) && !standaloneCatalog.some(standaloneVisible) ? '<p class="panel">Ebben a kategóriában még nincs játék.</p>' : ''}</div></section>
+
     <div class="portal-bottom"><img class="pair-preview" src="images/together-photo.webp" alt="" width="180" height="210" loading="lazy"><div><span class="eyebrow">Ketten is jó társaság</span><h3>Egy este csak nektek.</h3><a class="pair-launch" href="../paros/">Páros est megnyitása →</a></div><div class="portal-bottom-actions"><button class="btn ghost" data-a="nav" data-v="packs">Saját csomagok</button><button class="btn ghost" data-a="nav" data-v="favorites">Kedvenc kérdések</button></div></div><p class="portal-footer-note">Társasest <span>Kevesebb képernyő. Több közös pillanat.</span></p>`;
 
   // Egyetlen játékközpont: a különálló motorok izoláltan futnak, közös keretben.
@@ -189,7 +202,7 @@
         totals.set(entry.name, totals.get(entry.name) + entry.points);
       });
     });
-    return [...totals].sort((a,b)=>b[1]-a[1]).map(([name,points],i)=>`<div class="hub-score-row"><span>${i+1}. ${esc(name)}</span><strong>${points} pont</strong></div>`).join('');
+    return [...totals].sort((a,b)=>b[1]-a[1]).map(([name,points],i)=>`<div class="hub-score-row"><span class="hub-score-player">${i+1}. ${leaderboardAvatar(name)} ${esc(name)}</span><strong>${points} pont</strong></div>`).join('');
   };
   V.hub = () => {
     const game = hubGames[R.hubGame] || hubGames.activity18;
@@ -238,10 +251,16 @@
   const leaderboard = rows => rows.map(([name, points]) => ({
     name, points, rank: 1 + rows.filter(([, other]) => other > points).length
   }));
+  const avatarIds = ['fox','panda','bear','rabbit','penguin','frog','unicorn','dragon','wizard','fairy','lion','octopus'];
+  const leaderboardAvatar = name => {
+    const id = S.avatarPrefs && Object.prototype.hasOwnProperty.call(S.avatarPrefs, name) ? S.avatarPrefs[name] : 'fox';
+    const index = Math.max(0, avatarIds.indexOf(id));
+    return `<span class="evening-avatar studio-avatar-art" style="--avatar-x:${(index%4)*100/3}%;--avatar-y:${Math.floor(index/4)*50}%" aria-hidden="true"></span>`;
+  };
   const leaderboardMarkup = rows => {
     const standing = leaderboard(rows);
     return `<div class="evening-leaderboard" aria-label="Az este ranglistája">${standing.map(({ name, points, rank }) =>
-      `<div class="evening-leaderboard-row"><span class="evening-rank" aria-label="${rank}. helyezés">${rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank + '.'}</span><b>${esc(name)}</b><span class="evening-points">${points} estpont</span></div>`
+      `<div class="evening-leaderboard-row"><span class="evening-rank" aria-label="${rank}. helyezés">${rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank + '.'}</span>${leaderboardAvatar(name)}<b>${esc(name)}</b><span class="evening-points">${points} estpont</span></div>`
     ).join('')}</div>`;
   };
   const eveningScores = () => {

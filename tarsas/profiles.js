@@ -9,6 +9,7 @@
   ];
   S.avatarPrefs = S.avatarPrefs && typeof S.avatarPrefs === 'object' && !Array.isArray(S.avatarPrefs) ? S.avatarPrefs : {};
   const avatarFor = name => AVATARS.find(x => x[0] === S.avatarPrefs[name]) || AVATARS[0];
+  const avatarArt = avatar => { const index=AVATARS.indexOf(avatar); return `<span class="studio-avatar-art" style="--avatar-x:${(index%4)*100/3}%;--avatar-y:${Math.floor(index/4)*50}%" aria-hidden="true"></span>`; };
   const sharedResults = () => {
     try {
       const parsed=JSON.parse(localStorage.getItem('tarsas.shared.results.v1') || '[]');
@@ -33,7 +34,7 @@
   V.players = () => basePlayers() + `<section class="profile-panel panel" aria-labelledby="profile-title"><h2 id="profile-title">A társaság karakterei</h2><p>Válasszatok saját avatart. A profilok ezen a készüléken maradnak.</p>
     ${S.players.map((name,i)=>{
       const character=avatarFor(name), stat=statsFor(name), active=localStorage.getItem('tarsas.shared.activePlayer.v1') === JSON.stringify(name);
-      return `<article class="profile-card"><div class="profile-face" aria-hidden="true">${character[1]}</div><div class="profile-info"><h3>${esc(name)}</h3><p>${stat.games} eredmény · ${stat.wins} első hely · ${stat.points} játékpont</p><div class="profile-picker" role="group" aria-label="${esc(name)} avatárja">${AVATARS.map(a=>`<button type="button" data-a="profileAvatar" data-v="${i}:${a[0]}" class="profile-choice ${a[0]===character[0]?'chosen':''}" aria-label="${esc(a[2])}" aria-pressed="${a[0]===character[0]}">${a[1]}</button>`).join('')}</div></div><button type="button" class="btn ${active?'primary':'ghost'}" data-a="profileActive" data-v="${i}" aria-pressed="${active}">${active?'Aktív játékos':'Én vagyok'}</button></article>`;
+      return `<article class="profile-card"><div class="profile-face" aria-hidden="true">${avatarArt(character)}</div><div class="profile-info"><h3>${esc(name)}</h3><p>${stat.games} eredmény · ${stat.wins} első hely · ${stat.points} játékpont</p><div class="profile-picker" role="group" aria-label="${esc(name)} avatárja">${AVATARS.map(a=>`<button type="button" data-a="profileAvatar" data-v="${i}:${a[0]}" class="profile-choice ${a[0]===character[0]?'chosen':''}" aria-label="${esc(a[2])}" aria-pressed="${a[0]===character[0]}">${avatarArt(a)}</button>`).join('')}</div></div><button type="button" class="btn ${active?'primary':'ghost'}" data-a="profileActive" data-v="${i}" aria-pressed="${active}">${active?'Aktív játékos':'Én vagyok'}</button></article>`;
     }).join('') || '<p class="muted">Először adj hozzá játékosokat!</p>'}
     <div class="profile-history"><h3>Eredménynapló</h3><p>${combinedResults().length} mentett eredmény ezen a készüléken. Az aktív játékot a napló törlése nem állítja vissza.</p><div class="btn-row"><button class="btn ghost" data-a="profileExport">Eredmények exportálása</button><button class="btn ghost" data-a="profileClearHistory">Eredménynapló törlése</button></div></div></section>`;
   A.profileAvatar = value => {
