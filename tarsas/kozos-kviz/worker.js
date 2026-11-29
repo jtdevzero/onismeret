@@ -16,9 +16,23 @@ export async function handle(request, env, now = Date.now()) {
   const u = new URL(request.url);
   const path = u.pathname.replace(/^\/api/, '').replace(/\/$/, '') || '/';
   const method = request.method;
+  if (path === '/health' && method === 'GET') {
+    try {
+      await env.DB.prepare('SELECT 1 AS ok').bind().first();
+      return json({ status: 'ok', storage: 'ready' });
+    } catch { return fail('Az adatbázis nem érhető el.', 503); }
+  }
+  if (!['GET', 'POST'].includes(method)) return fail('Nem támogatott kérés.', 405);
+  if (method === 'POST' && Number(request.headers.get('content-length') || 0) > 4096)
+    return fail('A kérés túl nagy.', 413);
   let payload = {};
   if (method === 'POST') {
-    try { payload = await request.json(); } catch { return fail('Érvénytelen kérés.'); }
+    try {
+      const raw = await request.text();
+      if (raw.length > 4096) return fail('A kérés túl nagy.', 413);
+      payload = JSON.parse(raw);
+      if (!payload || Array.isArray(payload) || typeof payload !== 'object') return fail('Érvénytelen kérés.');
+    } catch { return fail('Érvénytelen kérés.'); }
   }
   try {
     if (path === '/rooms' && method === 'POST') {
@@ -43,7 +57,7 @@ export async function handle(request, env, now = Date.now()) {
     if (path === '/join' && method === 'POST') {
       const roomCode = String(payload.code || '').trim().toUpperCase();
       const name = normalize(payload.name);
-      if (!/^[A-Z2-9]{6}$/.test(roomCode) || !name) return fail('Hatkarakteres szobakód és név szükséges.');
+      if (!/^[A-HJ-NP-Z2-9]{6}$/.test(roomCode) || !name) return fail('Hatkarakteres szobakód és név szükséges.');
       const room = await env.DB.prepare('SELECT status FROM rooms WHERE code=?').bind(roomCode).first();
       if (!room) return fail('Nincs ilyen szoba.', 404);
       if (room.status !== 'lobby') return fail('A játék már elkezdődött.', 409);
@@ -62,7 +76,7 @@ export async function handle(request, env, now = Date.now()) {
       if (inserted.meta?.changes === 0 || inserted.changes === 0) return fail('A szoba megtelt, a név foglalt, vagy a játék már elkezdődött.', 409);
       return json({ code: roomCode, token: playerToken });
     }
-    const match = path.match(/^\/rooms\/([A-Z2-9]{6})(?:\/(start|answer|reveal|next))?$/);
+    const match = path.match(/^\/rooms\/([A-HJ-NP-Z2-9]{6})(?:\/(start|answer|reveal|next))?$/);
     if (!match) return fail('Ismeretlen végpont.', 404);
     const [, roomCode, action] = match;
     const room = await env.DB.prepare('SELECT * FROM rooms WHERE code=?').bind(roomCode).first();
