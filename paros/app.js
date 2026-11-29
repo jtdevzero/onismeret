@@ -758,7 +758,10 @@ const LIMITS = [
   ['meztelen', 'Meztelenség']
 ];
 function limitsCover(s) {
-  return `<div class="panel"><span class="eyebrow">Határok · titokban</span><h2>Most ${esc(s.names[s.limitPlayer])} következik</h2><p class="muted">A másik játékos forduljon el. Kijelölheted, mi nem fér most bele. A másik nem látja, mit választottál.</p></div><div class="card"><span class="privacy" aria-hidden="true">◒</span><p class="question">Nálad van a telefon?</p></div>${btn('openLimits', 'Igen, mutasd', '', true)}${btn('clear', 'Kör törlése')}`;
+  return handoffCard('Titkos határválasztás', s.names[s.limitPlayer], 'A másik játékos forduljon el. A kijelölt határok sosem jelennek meg név szerint a másik előtt.', 'openLimits', 'Nálam van a telefon, mutasd');
+}
+function handoffCard(label, name, description, action, actionLabel) {
+  return `<section class="card handoff-screen" aria-label="Telefon átadása"><span class="handoff-lock" aria-hidden="true">●</span><span class="eyebrow">${esc(label)}</span><h2>Most ${esc(name)} következik</h2><p>${esc(description)}</p><div class="handoff-divider" aria-hidden="true"></div><p class="handoff-prompt">Nálad van a telefon, és a másik már nem látja a képernyőt?</p>${btn(action, actionLabel, '', true)}<p class="muted small handoff-hint">A következő tartalom csak a gomb megnyomása után látszik.</p></section>${btn('clear', 'Kör törlése')}`;
 }
 function limitsFor(key) {
   return key === 'jackpot' ? [...LIMITS, ['erintes', 'Érintés, csók, ölelés'], ['pozicio', 'Testhelyzet']] : LIMITS;
@@ -782,7 +785,7 @@ function wishView(s) {
   return `<div class="counter">${esc(s.names[s.player])} · Titkos kívánság</div><form class="panel" data-a="wishSave"><h2>Mire vágysz most?</h2><p class="muted small">Válassz egy témát, és írd le pár szóban. A kívánságod csak akkor derül ki, ha a másik ugyanazt a témát választja; különben senki nem látja.</p><label for="wish-cat">Téma<select id="wish-cat" name="cat">${WISH_CATS.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join('')}</select></label><label for="wish-text">A kívánságod<textarea id="wish-text" name="text" maxlength="140" rows="3" required></textarea></label><button class="btn primary">Titokban elmentem</button></form>`;
 }
 function cover(s) {
-  return `${s.short ? `<p class="muted small">A határaitok miatt ez a kör ${s.deck.length} kártyás.</p>` : ''}<div class="panel"><span class="eyebrow">${GAMES[s.key].name}</span><h2>Most ${esc(s.names[s.player])} következik</h2><p class="muted">A másik játékos forduljon el. A válaszaid a megerősítés után eltűnnek a kijelzőről.</p></div><div class="card"><span class="privacy" aria-hidden="true">◒</span><p class="question">Nálad van a telefon?</p></div>${btn('open', 'Igen, mutasd', '', true)}${btn('clear', 'Kör törlése')}`;
+  return `${s.short ? `<p class="muted small">A határaitok miatt ez a kör ${s.deck.length} kártyás.</p>` : ''}${handoffCard(GAMES[s.key].name + ' · Titkos válasz', s.names[s.player], 'A másik játékos forduljon el. A választ csak akkor mutatjuk, amikor biztonságosan nálad van a készülék.', 'open', 'Nálam van a telefon, mutasd')}`;
 }
 function play() {
   const html = playView(),
@@ -797,7 +800,7 @@ function playView() {
   if (!s)
     return `<div class="panel"><h2>A korábbi kör már nincs meg</h2><p>A személyes válaszokat nem mentjük. Kezdjetek új játékot!</p></div>${back()}`;
   if (masked)
-    return `<div class="card"><span class="privacy" aria-hidden="true">🔒</span><h2>A kör elrejtve</h2><p>A megfelelő játékosnál van a telefon?</p></div>${btn('unmask', 'Nálam a telefon, folytatom', '', true)}${btn('clear', 'Kör törlése')}`;
+    return handoffCard('Képernyő elrejtve', 'a megfelelő játékos', 'A kényes tartalmat eltakartuk. Csak akkor folytasd, ha a készülék már nálad van.', 'unmask', 'Nálam a telefon, folytatom');
   if (s.key === 'jackpot' && s.phase === 'result') return jackpotResult(s);
   if (s.phase === 'result') return result(s) + arcCompletion(s);
   if (s.phase === 'limits-cover') return limitsCover(s);

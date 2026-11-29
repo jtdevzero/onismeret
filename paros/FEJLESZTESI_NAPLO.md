@@ -16,7 +16,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 - [~] Egységes design system és CSS-rendezés. Új közös, meleg editorial színréteg a `premium.css`-ben; a történetileg egymásra rakott `style.css` szabályok tisztítása és vizuális QA hátravan.
 - [~] Kezdőlap és játékkatalógus áttervezése. A meleg, szerkesztőségi kártyák mellé az esti ajánló, kész játékívek, saját est és napi kérdés a 14 elemű katalógus elé került. Teljes információarchitektúra- és vizuális QA még hátravan.
 - [~] Hangulatalapú intelligens játékajánló. A korábbi működő 3 paraméteres ajánló látható, nyitott, hangsúlyos felületet kapott; bővebb hangulatok és determinisztikus ajánlási tesztek hátravan.
-- [ ] Egységes játékkártyák, animációk és átadási képernyők.
+- [~] Egységes játékkártyák, animációk és átadási képernyők. A titkos válaszok, a két privát határlista és a képernyőtakarás közös, visszafogott átadófelületet használ, csak megerősítés után látható tartalommal; automatizált ellenőrzés hozzáadva. A játék-specifikus kártyák további vizuális egységesítése és eszközös QA hátravan.
 - [~] Csomagválasztás és beállítások egyszerűsítése. A „Szexről őszintén” alapból a nyugodt alapcsomaggal indul; a nyers 18+ csomag kifejezett kiválasztást igényel. Az egyéb játékonkénti beállítások további UX-egyszerűsítése még hátravan.
 
 ## P2 – Tartalmi fejlesztés

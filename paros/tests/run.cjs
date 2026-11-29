@@ -70,7 +70,8 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.goto(origin+'/paros/#__proto__');ok(await page.locator('.game').count()===14,'invalid prototype hash safely falls back to home');
  await page.evaluate(()=>{adult=false;start('match',false);});ok(await page.evaluate(()=>run===null),'18+ cannot start without confirmation');
  await page.evaluate(()=>go('match'));await page.locator('form[data-a="start"] input[type="checkbox"]').check();await page.locator('form[data-a="start"] button').click();
- ok(await page.locator('.privacy').count()===1,'private handoff covers first answers');
+ ok(await page.locator('.handoff-screen').count()===1&&await page.locator('.handoff-screen [data-a="open"]').count()===1,'private handoff covers first answers and requires an explicit reveal');
+ ok(!await page.locator('.choices').count()&&await page.locator('.handoff-screen').getAttribute('aria-label')==='Telefon átadása','no private answer controls appear before handoff confirmation');
  // Player1 yes,no,maybe,pass; player2 yes,yes,yes,yes: only item0 and4 can be shown.
  const one=[0,1,2,-1,0,1,2,-1],two=Array(8).fill(0);
  for(const answers of [one,two]){await page.locator('[data-a="open"]').click();for(const n of answers){await page.locator(`[data-a="select"][data-v="${n}"]`).click();await page.locator('[data-a="confirm"]').click();}}
@@ -92,6 +93,7 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.evaluate(()=>{A.clear();start('truth',true);});await page.locator('[data-a="draw"][data-v="truth"]').click();ok(await page.evaluate(()=>typeof run.prompt?.t==='string'),'truth draws a question');await page.locator('[data-a="pass"]').click();await page.locator('[data-a="draw"][data-v="dare"]').click();ok(await page.evaluate(()=>run.kind==='dare'&&run.pos===1&&run.skipped===1),'pass switches player without penalty');await page.locator('[data-a="stop"]').click();
  await page.evaluate(()=>{A.clear();start('truth',true,24,'naughty');render();});
  ok(await page.locator('[data-a="openLimits"]').count()===1,'spicy rounds start with a private limits step');
+ ok(await page.locator('.handoff-screen').count()===1&&!await page.locator('[data-a="limit"]').count(),'adult limits remain hidden until private handoff is confirmed');
  for(const pick of [['anal'],['foto','fajdalom']]){await page.locator('[data-a="openLimits"]').click();for(const id of pick)await page.locator(`[data-a="limit"][data-v="${id}"]`).click();await page.locator('[data-a="limitsDone"]').click();}
  ok(await page.evaluate(()=>run.phase==='talk'&&[...run.truth,...run.dare].length>0&&[...run.truth,...run.dare].every(c=>!c.tags.some(t=>['anal','foto','fajdalom'].includes(t)))),'excluded categories never reach the deck');
  ok(await page.evaluate(()=>run.excluded===null&&run.draft===null),'per-player limits are discarded once the deck is built');
