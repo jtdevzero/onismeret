@@ -146,3 +146,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:360px){.games{grid-template-columns:1fr;}.game.cover-card{min-height:275px;}.game.cover-card::before,.game-art{height:145px;}.card-category{margin-top:146px;}}
 @media(max-width:460px){.games{grid-template-columns:1fr;}.game.cover-card{min-height:250px;}.game.cover-card::before,.game-art{height:126px;}.card-category{margin-top:127px;}.launch-actions{align-items:stretch;}.launch-actions .launch-main,.launch-actions .launch-online{flex:1 1 auto;text-align:center;}.launch-discover{flex:1 1 100%;}.launch-join{padding:18px 15px;}.launch-code-row{gap:8px;}.launch-code-row input{min-width:0;}.launch-code-row button{padding-inline:12px;}}
 @media(prefers-reduced-motion:reduce){main,.game.cover-card,.launch-button,.hub-entry-card{animation:none!important;transition:none!important;transform:none!important;}}
+
+/* v50: Every game, including independent routes, uses one readable catalog. */
+.game.standalone-game{display:flex;flex-direction:column;text-align:left;color:var(--studio-ink);text-decoration:none;cursor:pointer;}
+.game.standalone-game:focus-visible{outline:3px solid var(--studio-gold);outline-offset:3px;}
+.game.standalone-game .card-arrow{margin-top:auto;align-self:flex-end;font-size:24px;color:var(--studio-gold);}
+.game.standalone-game .card-meta{margin-top:auto;}
+@media(max-width:620px){
+  .game.cover-card .card-category{font-size:12px;line-height:1.45;letter-spacing:.035em;}
+  .game.cover-card .card-meta{font-size:13px;line-height:1.5;}
+  .library-heading .eyebrow,.launch-eyebrow{font-size:12px;}
+  .library-count,.hero-note{font-size:12px;}
+  .portal-toolbar .crew .names,.portal-toolbar .crew-edit{font-size:13px;}
+  .launchpad .launch-actions{flex-wrap:wrap;}
+  .game.standalone-game{min-width:0;}
+}
