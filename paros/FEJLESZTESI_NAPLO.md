@@ -25,7 +25,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 - [x] Keresztcsomagos pontos ismétlések eltávolítása: 6 átfedés javítva, új globális tartalmi regressziós teszt hozzáadva.
 - [x] Új humoros és abszurd kérdéscsomagok: `Nevessünk!` (Közelebb hozzád) és `Lehetetlen döntések` (Flörtradar), 24+24 új, nem 18+-os elem; tartalmi teszt sikeres.
 - [ ] Romantikus és explicit intenzitás külön szabályozása.
-- [~] Tematikus 20/40/60 perces esték. Az ajánló időválasztója 20/40/60 perces, az időkeret becslés; az egyetlen ajánlott játékot kiválasztó logikát még valódi többjátékos, időkeretes esték összeállítására kell bővíteni.
+- [~] Tematikus 20/40/60 perces esték. Három új, több játékból álló kész játékív (`quick20`, `together40`, `deeper60`) és a korábbi 20/40/60 perces egyjátékos ajánló; az időkeret becslés, nem garantált játékidő. Böngészős végigjátszás és kézi időmérés még szükséges.
 
 ## P3 – Extra élmény
 

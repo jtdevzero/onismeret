@@ -405,6 +405,30 @@ function planPick(min, mood, lvl) {
   return top[Math.floor(Math.random() * top.length)];
 }
 const ARCS = {
+  quick20: {
+    name: '20 perc · könnyed kezdés',
+    steps: [
+      ['closer', 'base', 6],
+      ['quiz', 'base', 4]
+    ]
+  },
+  together40: {
+    name: '40 perc · nevetés és felfedezés',
+    steps: [
+      ['closer', 'abszurd', 6],
+      ['radar', 'dilemmas', 8],
+      ['truth', 'base', 6]
+    ]
+  },
+  deeper60: {
+    name: '60 perc · közelebb egymáshoz',
+    steps: [
+      ['closer', 'base', 12],
+      ['memories', 'base', 12],
+      ['future', 'base', 12],
+      ['radar', 'base', 8]
+    ]
+  },
   slow: {
     name: 'Lassú tűz',
     steps: [
@@ -472,7 +496,7 @@ function homeExtras() {
    .join(
      ''
    )}</select></label><label for="plan-lvl">Mennyire merész?<select id="plan-lvl" name="lvl"><option value="1">Könnyed</option><option value="2">Flörtös</option><option value="3">Merész (18+)</option></select></label></div><button class="btn primary">Mutasd az ajánlott játékot</button></form></details>
- <details class="panel fold"><summary>Az este íve · több játék egymás után</summary><p class="muted small">Több játék egymás után, egyre közelebb. A határlistát elég egyszer kitölteni, az egész ívre érvényes, és az ív végén törlődik.</p><div class="actions">${Object.entries(
+ <details class="panel fold"><summary>Kész esték · 20 / 40 / 60 perc</summary><p class="muted small">Több játék követi egymást, a választott időtartam csak tájékoztató becslés. A határlistát a felnőtt játékíveknél elég egyszer kitölteni; a végén törlődik.</p><div class="actions">${Object.entries(
    ARCS
  )
    .map(([id, a]) => btn('arc', `${a.name} · ${a.steps.length} állomás`, id))
