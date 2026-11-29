@@ -25,7 +25,8 @@ test('A tizenkét avatár közül választás menthető a játékosnévhez',()=>
   assert.equal((h.V.players().match(/data-a="profileAvatar"/g)||[]).length,24);
   h.A.profileAvatar('0:dragon');
   assert.equal(h.S.avatarPrefs.Anna,'dragon');
-  assert.match(h.V.players(),/🐉/);
+  assert.match(h.V.players(),/class="profile-face"[^>]*>\s*<span class="studio-avatar-art" style="--avatar-x:100%;--avatar-y:50%"/);
+  assert.match(h.V.players(),/aria-label="Sárkány" aria-pressed="true"/);
   assert.equal(h.A.profileAvatar('0:unknown'),false);
 });
 test('Az aktív játékos ugyanazt a kulcsot használja, mint a közös session',()=>{

@@ -1,9 +1,9 @@
 /* Verziózott, teljes offline csomag. Az új változat megvárja a régi játéklapok bezárását. */
-const CACHE = 'tarsas-v45';
+const CACHE = 'tarsas-v46';
 const HP = ['index.html', 'app.js', 'style.css', 'questions.js', 'images/castle-night-photo.webp', ...['owl', 'diary', 'map', 'goblet', 'quill', 'potion', 'locket', 'hallows'].map(name => 'images/' + name + '.webp')].map(file => 'harry-potter/' + file);
-const SHELL = [...HP, './', 'index.html', 'style.css?v=45', 'data.js?v=45', 'app.js?v=45',
-  'games-party.js?v=45', 'games-social.js?v=45', 'games-bluff.js?v=45', 'games-quiz.js?v=45', 'enhancements.js?v=45', 'games-dreams.js?v=45', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/together-photo.webp', 'images/game-covers.webp',
-  'atkozott/', 'atkozott/index.html', 'premium.css?v=45', 'nightfall.css?v=45', 'launcher.css?v=45', 'launcher.js?v=45', 'profiles.css?v=45', 'profiles.js?v=45', 'studio.css?v=45', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const SHELL = [...HP, './', 'index.html', 'style.css?v=46', 'data.js?v=46', 'app.js?v=46',
+  'games-party.js?v=46', 'games-social.js?v=46', 'games-bluff.js?v=46', 'games-quiz.js?v=46', 'enhancements.js?v=46', 'games-dreams.js?v=46', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
+  'atkozott/', 'atkozott/index.html', 'premium.css?v=46', 'nightfall.css?v=46', 'launcher.css?v=46', 'launcher.js?v=46', 'profiles.css?v=46', 'profiles.js?v=46', 'studio.css?v=46', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'homlok/', 'homlok/index.html', 'homlok/styles.css?v=7', 'homlok/app.js?v=4', 'homlok/data.js?v=4',
   'homlok/party-history.js?v=4', 'homlok/round-recorder.js?v=4', 'homlok/game-core.js', 'homlok/favicon.svg',
   'homlok/manifest.webmanifest?v=4', 'homlok/service-worker.js',

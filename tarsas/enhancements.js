@@ -100,7 +100,7 @@
   };
   const gameInfo = key => { const m = meta(key); return `${m.min}–${m.max} fő${m.extra ? ' ' + m.extra : ''} · kb. ${m.time} perc · ${m.difficulty}`; };
   const artwork = { impostor: 0, never: 1, likely: 1, bomb: 2, wolf: 3, codes: 4, taboo: 4, act: 6, wave: 5, story: 7, bluff: 0, scale: 5, estimate: 2, dreams: 7 };
-  const artStyle = index => `--art-x:${(index % 4) * 100 / 3}%;--art-y:${index < 4 ? 0 : 100}%`;
+  const artStyle = index => `--art-x:${(index % 4) * 100 / 3}%;--art-y:${Math.floor(index / 4) * 100 / 3}%`;
   const gameCard = key => {
     const x = GAMES[key];
     const m = meta(key);
