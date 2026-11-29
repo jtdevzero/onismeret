@@ -560,7 +560,7 @@ function setup(key) {
     )
     .join(
       ''
-    )}</select></label>${key === 'memories' ? '<label for="since">Mióta vagytok együtt? (nem kötelező)<input id="since" name="since" type="month"></label>' : ''}${g.type === 'truth' ? '<label class="check"><input name="score" type="checkbox"><span>Pontozzunk: az igazság 1, a kihívás 2 pont, a passz 0. Mínusz pont nincs.</span></label>' : ''}${key === 'truth' && pack.id === 'naughty' ? '<label class="check"><input name="escalate" type="checkbox"><span>Fokozatosan durvuljon: a kör első harmada a Flört és szikra csomagból jön.</span></label>' : ''}${['talk', 'truth'].includes(g.type) && !g.spin && custom.cards.length ? `<label for="custom-mode">Saját kártyák<select id="custom-mode" name="custom"><option value="mix">Keverve a csomaggal</option><option value="only">Csak a sajátjaink</option><option value="none">Nélkülük</option></select></label>` : ''}${(g.adult || pack.adult) && !adult ? '<label class="check"><input name="adult" type="checkbox" required><span>Mindketten elmúltunk 18 évesek, és szeretnénk megnyitni ezt a játékot.</span></label>' : ''}<button class="btn primary">Kezdjük · ${esc(prefs.names.join(' és '))}</button></form><div class="favorite-toggle">${btn('gameFav', favoriteGames.keys.includes(key) ? '♥ Kedvenc játék · eltávolítás' : '♡ Kedvenc játékhoz adom', key)}<label class="check"><input type="checkbox" data-store="gamefav" ${favoriteGames.remember ? 'checked' : ''}><span>Kedvenc játékaimat jegyezze meg ez a telefon.</span></label></div>`;
+    )}</select></label>${g.graded && !pack.adult ? '<label for="emotional-depth">Beszélgetés mélysége<select id="emotional-depth" name="depth"><option value="1">Könnyed</option><option value="2">Személyes</option><option value="3" selected>Mélyebb kérdések is</option></select></label><p class="muted small">Ez az érzelmi mélységet szabályozza, nem a 18+ tartalmat. Szűkebb szintnél rövidebb lehet a kör.</p>' : ''}${key === 'memories' ? '<label for="since">Mióta vagytok együtt? (nem kötelező)<input id="since" name="since" type="month"></label>' : ''}${g.type === 'truth' ? '<label class="check"><input name="score" type="checkbox"><span>Pontozzunk: az igazság 1, a kihívás 2 pont, a passz 0. Mínusz pont nincs.</span></label>' : ''}${key === 'truth' && pack.id === 'naughty' ? '<label class="check"><input name="escalate" type="checkbox"><span>Fokozatosan durvuljon: a kör első harmada a Flört és szikra csomagból jön.</span></label>' : ''}${['talk', 'truth'].includes(g.type) && !g.spin && custom.cards.length ? `<label for="custom-mode">Saját kártyák<select id="custom-mode" name="custom"><option value="mix">Keverve a csomaggal</option><option value="only">Csak a sajátjaink</option><option value="none">Nélkülük</option></select></label>` : ''}${(g.adult || pack.adult) && !adult ? '<label class="check"><input name="adult" type="checkbox" required><span>Mindketten elmúltunk 18 évesek, és szeretnénk megnyitni ezt a játékot.</span></label>' : ''}<button class="btn primary">Kezdjük · ${esc(prefs.names.join(' és '))}</button></form><div class="favorite-toggle">${btn('gameFav', favoriteGames.keys.includes(key) ? '♥ Kedvenc játék · eltávolítás' : '♡ Kedvenc játékhoz adom', key)}<label class="check"><input type="checkbox" data-store="gamefav" ${favoriteGames.remember ? 'checked' : ''}><span>Kedvenc játékaimat jegyezze meg ez a telefon.</span></label></div>`;
 }
 function start(key, consent, length, packId = 'base', opts = {}) {
   const g = GAMES[key],
@@ -642,7 +642,7 @@ function buildDeck(s, pack) {
     s.opts.custom && s.opts.custom !== 'none' && ['talk', 'truth'].includes(s.type) && !GAMES[s.key].spin
       ? custom.cards.filter(c => c.kind === kind).map(c => card(c.t, 2))
       : [];
-  const pool = (cards, kind) => (only ? mine(kind) : [...(cards || []).filter(ok), ...mine(kind)]);
+  const pool = (cards, kind) => (only ? mine(kind) : [...(cards || []).filter(c => ok(c) && (!GAMES[s.key].graded || (c.lvl <= (Number(s.opts.depth) || 3)))), ...mine(kind)]);
   if (GAMES[s.key].spin)
     s.deck = Array.from({ length: s.length }, () => spinOnce(s.excluded || new Set())).filter(Boolean);
   else if (GAMES[s.key].dice)
@@ -1095,6 +1095,7 @@ A.start = f => {
     jp: f.dataset.v === 'jackpot' ? jackpotOptions(f) : undefined,
     escalate: !!f.elements.escalate?.checked,
     custom: f.elements.custom?.value || 'none',
+    depth: Number(f.elements.depth?.value) || 3,
     score: !!f.elements.score?.checked,
     since: f.elements.since?.value || ''
   });

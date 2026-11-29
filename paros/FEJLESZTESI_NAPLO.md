@@ -24,7 +24,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 - [~] Teljes kérdésbank szerkesztői ellenőrzése. Automatikus tiltott téma-, hossz-, címke- és csomagon belüli hasonlóságteszt sikeres; manuális hangnemi ellenőrzés hátravan.
 - [x] Keresztcsomagos pontos ismétlések eltávolítása: 6 átfedés javítva, új globális tartalmi regressziós teszt hozzáadva.
 - [x] Új humoros és abszurd kérdéscsomagok: `Nevessünk!` (Közelebb hozzád) és `Lehetetlen döntések` (Flörtradar), 24+24 új, nem 18+-os elem; tartalmi teszt sikeres.
-- [ ] Romantikus és explicit intenzitás külön szabályozása.
+- [~] Romantikus/érzelmi és explicit intenzitás szétválasztása: a „Közelebb hozzád” játék külön érzelmi mélység szűrőt kapott (1–3), míg az explicit tartalom továbbra is külön, 18+-os csomagválasztással és megerősítéssel érhető el. A többi játékra való kiterjesztés és teljes böngészős QA még szükséges.
 - [~] Tematikus 20/40/60 perces esték. Három új, több játékból álló kész játékív (`quick20`, `together40`, `deeper60`) és a korábbi 20/40/60 perces egyjátékos ajánló; az időkeret becslés, nem garantált játékidő. Böngészős végigjátszás és kézi időmérés még szükséges.
 
 ## P3 – Extra élmény
