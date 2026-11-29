@@ -9,3 +9,26 @@ button:disabled{cursor:not-allowed}
 [data-premium-action]{min-height:48px;border-radius:15px;font-weight:800}
 [data-premium-title]{font-weight:900;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Páros Est editorial tokens — shared across home, setup and play screens.
+   The jackpot's intentionally distinct neon stage stays scoped to .jackpot-machine. */
+:root{--bg:#1d1719;--panel:#302529;--line:#695157;--text:#fff3e8;--muted:#d2bfc1;--accent:#f0d0ad;--rose:#ecc0c4;--premium-ink:#fff3e8;--premium-muted:#d2bfc1;--premium-lime:#f0d0ad;--premium-lilac:#d4b2b9;--premium-peach:#f0d0ad;--premium-focus:#ffe0ab}
+body{background:radial-gradient(ellipse at 80% 0%,#5a35404d,transparent 50%),var(--bg)}
+.top{background:#241c20e8;border-bottom-color:#e5c3b32a}
+.hero:not(.jackpot-intro){background:linear-gradient(145deg,#432c34,#2d2429);border-color:#a77b7a55}
+.panel,.card,.game,.game:nth-child(2n){background:linear-gradient(145deg,#3d2b32,#2b242a);border-color:#c7a4a044}
+.game:hover{background:#443039;border-color:#e0bebc99}
+.game .symbol{color:#f1d0ae;border-color:#f1d0ae55}
+.game .desc,.game .meta,.counter,.small.muted{color:var(--muted)}
+.btn:not(.primary):not(.selected){background:#382b32;border-color:#916b76;color:var(--text)}
+.btn.primary{background:var(--accent);color:#2a1b22;border-color:var(--accent)}
+.btn.selected,.choices button.selected{background:#e7bfbe;color:#261820;border-color:#e7bfbe}
+.pair-filters>.btn:not(.selected){background:transparent}
+.pair-hero-visual{border:1px solid #d8b4a344}
+.evening-planner{scroll-margin-top:20px;background:linear-gradient(130deg,#51343a,#34272d);border:1px solid #e8bea17a;box-shadow:0 16px 45px #0e090d40}
+.evening-planner summary{font:600 clamp(24px,4vw,34px)/1.15 Georgia,serif;letter-spacing:-.03em;color:var(--text)}
+.evening-planner .wizard{margin-top:20px}
+.evening-planner .wizard-grid{gap:14px}
+.evening-planner label{font-weight:600;color:var(--text)}
+.evening-planner .btn.primary{width:100%}
+@media(max-width:620px){.evening-planner{padding:22px}.evening-planner summary{font-size:27px}}

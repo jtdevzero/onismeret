@@ -24,6 +24,14 @@ test('nincs pontos vagy majdnem-ismétlés egy csomagon belül',()=>{
  for(const p of packs){const t=p.cards.map(text);
   for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++)assert.ok(sim(t[i],t[j])<.85,`${p.id}: „${t[i]}” ~ „${t[j]}”`);}
 });
+test('nincs pontosan ismétlődő kérdés különböző csomagok között',()=>{
+ const seen=new Map();
+ for(const p of packs.filter(p=>p.id!=='szerepjatek'&&p.id!=='jackpot'))for(const c of p.cards){
+  const t=text(c).toLocaleLowerCase('hu').replace(/[^\p{L}\p{N}]/gu,'');
+  assert.ok(!seen.has(t),`${p.id}: „${text(c)}” már szerepel itt: ${seen.get(t)}`);
+  seen.set(t,p.id);
+ }
+});
 test('minden csomag elég nagy a leghosszabb körhöz',()=>{
  for(const p of packs)assert.ok(p.cards.length>=12,`${p.id}: ${p.cards.length}`);
 });

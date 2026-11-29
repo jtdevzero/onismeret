@@ -1,0 +1,52 @@
+# Páros Est – fejlesztési nyilvántartás
+
+Indulás: 2026-11-29. Fejlesztői ág: `codex/paros-premium-phase-1`. Az éles `main` és a GitHub Pages oldal e szakaszban nem módosul.
+
+Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` folyamatban vagy részben igazolt; `[ ]` tervezett.
+
+## P0 – Alapvető minőség
+
+- [~] Teljes mobilos és asztali böngészős regressziós teszt. A meglévő Playwright-csomag 320/880 px nézeteket és játékfolyamatokat céloz, de ezen a futtatókörnyezeten a `/usr/bin/chromium` hiányzó belső binárisa miatt nem indul. CI-n vagy telepített Chromium mellett újrafuttatandó.
+- [~] Titkos válaszadás és adatvédelmi folyamatok ellenőrzése. Kódszintű kontroll: memóriában tartott válaszok, képernyőtakarás, összevetés utáni törlés; böngészőben még ellenőrizendő.
+- [~] 14 játék indításának és befejezésének végigtesztelése. A tesztforgatókönyvek a repositoryban léteznek, de itt még nem futottak sikerrel.
+- [~] Felnőtt tartalmak és határszűrés felülvizsgálata. A tiltott mintákra, jelölőkre és a jackpot szűrésére vonatkozó automatizált tesztek sikeresek; a szövegek teljes manuális szerkesztői felülvizsgálata hátravan.
+
+## P1 – Prémium megújulás
+
+- [~] Egységes design system és CSS-rendezés. Új közös, meleg editorial színréteg a `premium.css`-ben; a történetileg egymásra rakott `style.css` szabályok tisztítása és vizuális QA hátravan.
+- [~] Kezdőlap és játékkatalógus áttervezése. A meglévő kártyák új színt és állapotokat kaptak; teljes információarchitektúra-áttervezés hátravan.
+- [~] Hangulatalapú intelligens játékajánló. A korábbi működő 3 paraméteres ajánló látható, nyitott, hangsúlyos felületet kapott; bővebb hangulatok és determinisztikus ajánlási tesztek hátravan.
+- [ ] Egységes játékkártyák, animációk és átadási képernyők.
+- [ ] Csomagválasztás és beállítások egyszerűsítése.
+
+## P2 – Tartalmi fejlesztés
+
+- [~] Teljes kérdésbank szerkesztői ellenőrzése. Automatikus tiltott téma-, hossz-, címke- és csomagon belüli hasonlóságteszt sikeres; manuális hangnemi ellenőrzés hátravan.
+- [x] Keresztcsomagos pontos ismétlések eltávolítása: 6 átfedés javítva, új globális tartalmi regressziós teszt hozzáadva.
+- [ ] Új humoros és abszurd kérdéscsomagok.
+- [ ] Romantikus és explicit intenzitás külön szabályozása.
+- [ ] Tematikus 20/40/60 perces esték (a korábbi rövid/30/60 perces ajánló és előre összeállított játékívek megtartásával).
+
+## P3 – Extra élmény
+
+- [ ] Játékmenet-végi közös összefoglaló.
+- [ ] Saját est összeállítása.
+- [ ] Kedvenc játékok és gyorsindítás (a meglévő kártyakedvencek külön kezelendők).
+- [ ] Finom hang- és haptikus visszajelzések.
+- [ ] Második telefonos mód külön megtervezése; jelenleg egy telefonos és helyi, szerver nélküli modell.
+
+## Tesztnapló
+
+| Teszt | Eredmény | Megjegyzés |
+| --- | --- | --- |
+| `node --test paros/tests/content.test.cjs paros/tests/jackpot.test.cjs` | 10/10 sikeres | Tiltott témák, hossz, csomagismétlés, címkék, jackpot |
+| `node paros/tests/run.cjs` | Blokkolva | Hiányzó Chromium futtatható állomány |
+| `node paros/tests/jackpot-browser.cjs` | Nem futtatott | Ugyanaz a böngészőfeltétel |
+| `node paros/tests/a11y.cjs` | Nem futtatott | Chromium és `axe-core` telepítés szükséges |
+
+## Következő ellenőrzési kapu
+
+1. Teljes Playwright + axe teszt működő böngészős CI-n.
+2. 360/390/430/768/1024/1440 px vizuális ellenőrzés, fókusz- és kontrasztvizsgálat.
+3. 14 játék végigjátszása, 18+ határlisták és titkos válaszadás kézi ellenőrzése.
+4. Csak sikeres QA és kifejezett jóváhagyás után merge a `main` ágba.

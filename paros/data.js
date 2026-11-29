@@ -311,8 +311,8 @@ window.PAIR_PACKS = (() => {
  ['A közeledés tempója inkább…','Lassan kibontakozó','Gyorsabb, ha mindketten szeretnénk'],
  ['Egy késő esti beszélgetéshez…','Lágy zene','Csend és figyelem'],
  ['A romantikus meglepetés legyen…','Személyes és apró','Együtt megélt program'],
- ['Mitől érzed magad kívánatosnak?','Ha ezt ki is mondják','Ha külön időt szánnak rám'],
- ['Egy közös emléket inkább…','Újra átélnék','Új nézőpontból beszélnék meg'],
+ ['Mitől érzed magad igazán vonzónak egy randin?','Ha ezt ki is mondják','Ha külön időt szánnak rám'],
+ ['Egy régi randinkat inkább…','Újra átélnék','Új nézőpontból beszélnék meg'],
  ['Mikor könnyebb kimondanod a vágyadat?','Ha előbb megkérdeznek','Ha én választhatom meg a pillanatot'],
  ['Egy ismerkedős estén inkább…','Sokat nevetnék','Mélyebb témákat érintenék'],
  ['Mi esik jobban egy randi után?','Rögtön egy kedves üzenet','Másnap egy személyes visszajelzés'],
@@ -325,7 +325,7 @@ window.PAIR_PACKS = (() => {
  ['A közelséghez inkább…','Időre van szükségem','Jólesik a nyílt beszélgetés'],
  ['Mivel teremtenél romantikus hangulatot?','Zenével és fénnyel','Figyelmes beszélgetéssel'],
  ['Milyen üzenetet őriznél meg?','Egy vicces belső utalást','Egy őszinte vallomást'],
- ['Egy szabad estén inkább…','Új közös élményt keresnék','Egy kedves emléket idéznék fel']
+ ['Egy váratlan szabad estén inkább…','Új közös élményt keresnék','Egy kedves emléket idéznék fel']
  ]}],
  truth:[{id:'spark',name:'Flört és szikra · 18+',adult:true,truth:L(`Mi volt az a pillanat, amikor más szemmel kezdtél nézni rám?
 Milyen bókot szeretnél egyszer hallani tőlem?
@@ -507,7 +507,7 @@ Szájba élvezés és lenyelés #oral #testnedv @penisz
 Anális szex lassan, sok síkosítóval #anal
 Kikötözve, teljesen kiszolgáltatva, stopszóval #kotozes
 Fenékpaskolás, amíg ki nem pirul #fajdalom
-Hajhúzás dugás közben #fajdalom
+Hajhúzás együttlét közben, csak külön egyeztetve #fajdalom
 Egy éjszaka, amikor az egyikünk a másik szexrabszolgája, stopszóval #kotozes
 Szexvideó felvétele és közös visszanézése #foto
 Vibrátor, amíg többször el nem élvezek #jatekszer
@@ -1203,10 +1203,10 @@ Strandröplabda`));
  ['Egy illatban inkább…','Friss','Fűszeres'],
  ['A legszexibb rajtam inkább…','A mosolyom','A hangom'],
  ['Csábításnál inkább…','Szóbeli játék','Érintések'],
- ['Egy randin inkább…','Te tervezel','Én tervezek'],
+ ['A következő randinkat inkább…','Te tervezel','Én tervezek'],
  ['Egy meglepetés csókra…','Imádom','Előbb szólj'],
  ['Egy közös fürdésre…','Igen, gyertyával','Inkább később'],
- ['Telefonon inkább…','Hosszú hívás','Gyors flört'],
+ ['Ha távol vagyunk, inkább…','Hosszú hívás','Gyors flört'],
  ['A vonzalom jele nálad inkább…','Pirulás','Bátorság'],
  ['Egy romantikus helyszín inkább…','Tetőterasz','Tengerpart'],
  ['Egy hosszú nap után inkább…','Masszázs','Csók'],

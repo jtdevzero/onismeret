@@ -453,13 +453,13 @@ function daily() {
 function homeExtras() {
   const visible = together.items.map((x, i) => [x, i]).filter(([x]) => !x.adult || adult);
   return `<section class="panel"><span class="eyebrow">A mai kérdésetek</span><p class="question daily">${esc(daily())}</p></section>
- <details class="panel fold"><summary>Ma este… · ajánlj nekünk valamit</summary><form class="wizard" data-a="plan"><div class="wizard-grid"><label for="plan-min">Időtök<select id="plan-min" name="min"><option value="10">kb. 10 perc</option><option value="30" selected>kb. 30 perc</option><option value="60">egy óra vagy több</option></select></label><label for="plan-mood">Hangulat<select id="plan-mood" name="mood">${Object.entries(
+ <details class="panel fold evening-planner" id="evening-planner" open><summary>Találjuk ki a mai estét!</summary><p class="muted small">Csak három gyors választás, és ajánlunk egy hozzátok illő játékot. Később bármikor válthattok.</p><form class="wizard" data-a="plan"><div class="wizard-grid"><label for="plan-min">Mennyi időtök van?<select id="plan-min" name="min"><option value="10">10 perc</option><option value="30" selected>30 perc</option><option value="60">60 perc</option></select></label><label for="plan-mood">Milyen a hangulat?<select id="plan-mood" name="mood">${Object.entries(
    MOODS
  )
    .map(([k, v]) => `<option value="${k}">${v}</option>`)
    .join(
      ''
-   )}</select></label><label for="plan-lvl">Merészség<select id="plan-lvl" name="lvl"><option value="1">Szelíd</option><option value="2">Flörtös</option><option value="3">Mocskos (18+)</option></select></label></div><button class="btn primary">Ajánlj valamit</button></form></details>
+   )}</select></label><label for="plan-lvl">Mennyire merész?<select id="plan-lvl" name="lvl"><option value="1">Könnyed</option><option value="2">Flörtös</option><option value="3">Merész (18+)</option></select></label></div><button class="btn primary">Mutasd az ajánlott játékot</button></form></details>
  <details class="panel fold"><summary>Az este íve · több játék egymás után</summary><p class="muted small">Több játék egymás után, egyre közelebb. A határlistát elég egyszer kitölteni, az egész ívre érvényes, és az ív végén törlődik.</p><div class="actions">${Object.entries(
    ARCS
  )
