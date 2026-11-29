@@ -1,7 +1,7 @@
 /* Kanyar service worker. GENERÁLT FÁJL (kanyar/build.py), ne szerkeszd kézzel.
    Az app váza, a kód és a tananyag telepítéskor a gyorsítótárba kerül. A pózbecslő (kb. 16 MB) az első
    használatkor, vagy a Beállítások „Letöltés offline használatra” gombjával. Az AI-kérések nem mennek át rajta. */
-const SHELL = 'kanyar-shell-d8378d7414';
+const SHELL = 'kanyar-shell-026cf96b6e';
 const VENDOR = 'kanyar-vendor-62fc9e8c57';
 const PRECACHE = [
 "./",
@@ -30,6 +30,7 @@ const PRECACHE = [
 "js/core/geometry.js",
 "js/core/program.js",
 "js/core/progress.js",
+"js/core/report.js",
 "js/core/series.js",
 "js/core/snow.js",
 "js/core/stance.js",

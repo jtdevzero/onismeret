@@ -467,6 +467,25 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     await page.getByRole('button', { name: 'Rajz törlése' }).click();
   });
 
+  await step('összefoglaló az oktatónak: a naplóból nyílik, tartalmazza a felmérést és az elemzéseket, szövegként megosztható', async () => {
+    await go(page, '#/log');
+    await page.getByRole('link', { name: 'Összefoglaló az oktatónak' }).click();
+    await shown(page, '#/report');
+    const t = await text();
+    assert.match(t, /Mozgásfelmérés[\s\S]*teszt kész/);
+    assert.match(t, /Havas elemzések[\s\S]*Hátraülsz/i);
+    assert.match(t, /Fejlődés[\s\S]*Mély guggolás/i);
+    await shot('report');
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }).catch(() => null), page.getByRole('button', { name: 'Megosztás szövegként' }).click()]);
+    if (dl) {
+      const body = fs.readFileSync(await dl.path(), 'utf8');
+      assert.match(body, /Kanyar – összefoglaló/);
+      assert.ok(!/titkos-kod-123/.test(body));
+    } else {
+      await page.getByText(/Vágólapra másolva/).waitFor();
+    }
+  });
+
   await step('mentés fájlba: a belépőkód nem kerül bele', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);
@@ -480,7 +499,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const snowId = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).find(i => i.kind === 'snow').id; });
     const found = [];
-    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/settings', '#/start']) {
+    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/settings', '#/start']) {
       await go(page, hash);
       await page.evaluate(src => { if (!window.axe) (0, eval)(src); }, axe).catch(() => {});
       if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe }).catch(() => {});

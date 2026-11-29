@@ -378,3 +378,24 @@ test('videó-összevetés: kanyarkezdetre igazított közös óra, vonal dőlés
   assert.equal(lineAngle({ x: 0, y: 10 }, { x: 10, y: 0 }), 45);
   assert.equal(lineAngle({ x: 1, y: 1 }, { x: 1, y: 1 }), null);
 });
+
+test('összefoglaló az oktatónak: adatlap és sima szöveg, visszatérő hiba', async () => {
+  const { reportData, reportText } = await import('../js/core/report.js');
+  const snow = (date, id) => ({ kind: 'snow', date, sport: 'ski', view: 'side', coach: { main_issue: { id, what: 'Hátraülsz: a csípőd a sarkad mögött van.' }, cue: 'Előre!' },
+    analysis: { metrics: { foreAft: { usable: true, confidence: 0.9, band: 'low' }, kneeFlex: { usable: true, confidence: 0.2, band: 'ok' } } } });
+  const items = [snow(1, 'backseat'), snow(3, 'backseat'), snow(2, 'stiff'), { kind: 'workout', date: 1 }, { kind: 'day', date: 1 }];
+  const profile = { weak: ['knee_control'], asym: [{ test: 'sl_squat', weaker: 'left', pct: 22 }], scores: {}, done: 3, total: 8 };
+  const program = { done: { '1-0': 1, '1-1': 2 }, program: { weeks: [{}, {}, {}, {}, {}, {}] } };
+  const r = reportData({ items, profile, program, tests: ['deep_squat'], runs: 2 });
+  assert.equal(r.runs.length, 2);
+  assert.equal(r.runs[0].date, 3, 'a legújabb elöl');
+  assert.deepEqual(r.runs[0].metrics, [{ id: 'foreAft', band: 'low' }], 'csak a megbízható mutató');
+  assert.deepEqual(r.recurring, [{ id: 'backseat', n: 2 }]);
+  assert.deepEqual(r.program, { done: 2, total: 18 });
+  assert.equal(r.workouts, 1); assert.equal(r.days, 1);
+  const txt = reportText(r, { sport: 'Sí', level: '2. szint', ex: { sl_squat: 'Egylábas guggolás' }, weak: { knee_control: 'térdkontroll' }, metric: { foreAft: 'Súlypont' }, band: { foreAft: { low: 'hátul' } }, issue: { backseat: 'Hátraülsz' } }, new Date(2026, 11, 1));
+  for (const want of ['Fejlesztendő: térdkontroll.', 'a bal oldal gyengébb, 22%', '2/18 edzés', 'Súlypont: hátul', 'Visszatérő fő hiba: Hátraülsz (2×)', 'Pályanapok a naplóban: 1']) assert.ok(txt.includes(want), want);
+  assert.ok(!/[<>]/.test(txt), 'sima szöveg');
+  const none = reportData({});
+  assert.equal(none.runs.length, 0); assert.equal(none.program, null);
+});

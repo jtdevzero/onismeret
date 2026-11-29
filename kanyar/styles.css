@@ -290,3 +290,13 @@ ul.rows.plan > li { align-items: center; }
 
 @media (min-width: 560px) { .hero { padding: 30px 28px 26px; } .hero h1 { font-size: 2.8rem; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* ---- összefoglaló és nyomtatás ---- */
+.report-run { padding: 8px 0; border-top: 1px solid var(--line); }
+.report-run:first-of-type { border-top: 0; }
+@media print {
+  #nav, .no-print, .toast { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .page { padding: 0; }
+}
