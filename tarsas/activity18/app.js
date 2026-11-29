@@ -448,6 +448,26 @@ $('#setup-form').addEventListener('submit', event => {
   catch (error) { $('#setup-error').textContent = error.message; $('#setup-error').hidden = false; }
 });
 $('#add-team').addEventListener('click', () => addTeam());
+// Importálás az azonos eredetű Társasest közös játékosnévsorából, kizárólag kérésre.
+const importRosterButton = document.createElement('button');
+importRosterButton.type = 'button';
+importRosterButton.className = 'button button-quiet';
+importRosterButton.textContent = 'Társasest-játékosok betöltése';
+$('#add-team').insertAdjacentElement('afterend', importRosterButton);
+importRosterButton.addEventListener('click', () => {
+  let names = [];
+  try {
+    const data = JSON.parse(localStorage.getItem('tarsas.v1') || '{}');
+    if (Array.isArray(data.players)) names = data.players.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0,18)).slice(0,24);
+  } catch { /* Hiányzó vagy hibás névsor esetén nincs import. */ }
+  if (names.length < 4) { notify('Legalább négy játékost adjatok meg a Társasest közös névsorában.'); return; }
+  const teamInputs = $$('.team-players');
+  if (teamInputs.length < 2) return;
+  const rosters = teamInputs.map(() => []);
+  names.forEach((name,index) => rosters[index % teamInputs.length].push(name));
+  teamInputs.forEach((input,index) => { input.value = rosters[index].join(', '); });
+  notify(`${names.length} játékost beosztottunk ${teamInputs.length} csapatba. A sorrendet szabadon módosíthatjátok.`);
+});
 $('#duration').addEventListener('change', updateEstimate);
 $('#rounds').addEventListener('change', updateEstimate);
 $('#open-rounds').addEventListener('change', updateOpenInfo);

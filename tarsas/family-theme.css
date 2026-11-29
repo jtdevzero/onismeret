@@ -1,0 +1,80 @@
+/* Társasest / After Dark — shared brand shell and non-intrusive game feedback. */
+:root {
+  --tarsas-night:#0b1020;
+  --tarsas-surface:#171e32;
+  --tarsas-surface-2:#222b43;
+  --tarsas-border:#45526c;
+  --tarsas-gold:#f5ce7b;
+  --tarsas-ink:#f8f7ff;
+  --tarsas-muted:#b8c0d5;
+}
+
+/* Activity 18+ */
+body:has(#lobby) { --bg:var(--tarsas-night);--surface:var(--tarsas-surface);--surface-raised:var(--tarsas-surface-2);--line:var(--tarsas-border);--text:var(--tarsas-ink);--muted:var(--tarsas-muted);--lime:var(--tarsas-gold);--lilac:#c5adff;--peach:#ffa999; background:radial-gradient(ellipse at 8% 2%,#263454,transparent 48%),var(--tarsas-night); }
+body:has(#lobby) .site-header { background:#0d1527e8; border-bottom:1px solid #7e8da944; backdrop-filter:blur(16px); }
+body:has(#lobby) .panel,body:has(#lobby) .custom-editor,body:has(#lobby) .result-panel { background:linear-gradient(145deg,#202c46,#141d32); border-color:#8997b24a; box-shadow:0 16px 45px #02050f45; border-radius:22px; }
+body:has(#lobby) .button-primary { background:var(--tarsas-gold); color:#141b2a; }
+body:has(#lobby) .parent-navigation a { color:var(--tarsas-gold); }
+body:has(#lobby) .art-card { box-shadow:0 24px 65px #0006; }
+body:has(#lobby) .page:not([hidden]),body:has(#lobby) .game-card:not([hidden]) { animation:ad-rise .42s cubic-bezier(.2,.7,.2,1) both; }
+body:has(#lobby) .prompt-card { animation:ad-rise .28s ease-out both; }
+body:has(#lobby) .round-summary .summary-number { animation:ad-pop .48s cubic-bezier(.16,1,.3,1) both; }
+body:has(#lobby) .finish-panel .winner-mark { animation:ad-victory .9s cubic-bezier(.15,.9,.2,1) both; }
+body:has(#lobby) .finish-panel .final-score { animation:ad-rise .45s ease-out both; }
+
+/* Homlok! — the in-game landscape layout remains untouched. */
+body:has(#home-screen) { --paper:var(--tarsas-night);--background:var(--tarsas-night);--bg:var(--tarsas-night);--ink:var(--tarsas-ink);--muted:var(--tarsas-muted);--line:#52617b;--white:#1a2540;--mint:#65724b;--coral:#f5ce7b; background:var(--tarsas-night);color:var(--tarsas-ink); }
+body:has(#home-screen) .home-screen { background:radial-gradient(ellipse at 87% 8%,#2b3656,transparent 55%),var(--tarsas-night); }
+body:has(#home-screen) .hero-copy p,body:has(#home-screen) .setup-footnote,body:has(#home-screen) .how-to p,body:has(#home-screen) .helper,body:has(#home-screen) .party-progress { color:var(--tarsas-muted); }
+body:has(#home-screen) .deck-card,body:has(#home-screen) .setup-panel,body:has(#home-screen) .party-strip,body:has(#home-screen) .how-to { background:#1b2942;color:var(--tarsas-ink); }
+body:has(#home-screen) input,body:has(#home-screen) select { color:var(--tarsas-ink); }
+body:has(#home-screen) .button-light,body:has(#home-screen) .icon-button { background:#293651;color:#f8f7ff;border-color:#7a8da8; }
+body:has(#home-screen) .results-screen { background:radial-gradient(ellipse at 75% 5%,#253554,transparent 60%),var(--tarsas-night);color:var(--tarsas-ink); }
+body:has(#home-screen) .remaining-summary { background:#253850;color:#d9e7d6;border-color:#819d86; }
+body:has(#home-screen) .round-video-panel,body:has(#home-screen) .round-details,body:has(#home-screen) .result-stats>div { background:#1c2941;color:var(--tarsas-ink);border-color:#8190aa56; }
+body:has(#home-screen) .brand-mark,body:has(#home-screen) .brand-bang,body:has(#home-screen) .title-accent { color:var(--tarsas-gold); }
+body:has(#home-screen) .setup-panel,body:has(#home-screen) .deck-card { border-color:#8898b54d; box-shadow:0 12px 35px #02050f35; }
+body:has(#home-screen) .start-button { background:var(--tarsas-gold); color:#11192c; }
+body:has(#home-screen) .hero-copy { animation:ad-rise .5s ease-out both; }
+body:has(#home-screen) #results-screen:not([hidden]) .result-star { animation:ad-victory .9s cubic-bezier(.15,.9,.2,1) both; color:var(--tarsas-gold); }
+body:has(#home-screen) #results-screen:not([hidden]) .result-stats > div { animation:ad-pop .52s ease-out both; }
+body:has(#home-screen) #results-screen:not([hidden]) .result-stats > div:nth-child(2) { animation-delay:.09s; }
+body:has(#home-screen) #results-screen:not([hidden]) .result-stats > div:nth-child(3) { animation-delay:.18s; }
+body:has(#home-screen) #answer-feedback:not([hidden]) { animation:ad-pop .32s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Harry Potter quiz retains its own castle illustration and film atmosphere. */
+body:has(#app):has(.brand) { --bg:var(--tarsas-night);--gold:var(--tarsas-gold);--ink:var(--tarsas-ink);--muted:var(--tarsas-muted); background:radial-gradient(ellipse at 80% 0%,#2d334e,transparent 55%),var(--tarsas-night); }
+body:has(#app):has(.brand) header { border-color:#8c9cb33f; }
+body:has(#app):has(.brand) .panel,body:has(#app):has(.brand) .question { background:linear-gradient(145deg,#1d2940f2,#121c30f5); border-color:#a7a6a04a; border-radius:22px; }
+body:has(#app):has(.brand) .answer { background:#24314b; border-color:#7e92af50; min-height:64px; font-size:16px; }
+body:has(#app):has(.brand) .answer.correct { background:#1d4c3d; border-color:#6cddac; animation:ad-correct .5s ease-out; }
+body:has(#app):has(.brand) .answer.wrong { background:#4c2739; border-color:#f2a1a9; animation:ad-shake .3s ease-out; }
+body:has(#app):has(.brand) .question { animation:ad-rise .32s ease-out both; }
+body:has(#app):has(.brand) .result { animation:ad-victory .7s ease-out both; }
+
+/* Átkozott döntések uses inline styles; higher-specificity rules unify it. */
+body:has(#categories) { background:radial-gradient(ellipse at 8% 0%,#28324f,transparent 52%),radial-gradient(ellipse at 95% 60%,#352b4e,transparent 48%),var(--tarsas-night); color:var(--tarsas-ink); }
+body:has(#categories) .eyebrow,body:has(#categories) .head a { color:var(--tarsas-gold); }
+body:has(#categories) .panel { background:linear-gradient(145deg,#202b44,#131d32); border-color:#8797b253; box-shadow:0 18px 46px #02040d5c; }
+body:has(#categories) .chip { background:#1c2941; border-color:#8798b366; color:#f3f5ff; }
+body:has(#categories) .chip.active,body:has(#categories) .next { background:var(--tarsas-gold); border-color:var(--tarsas-gold); color:#121a2c; }
+body:has(#categories) .choice { background:linear-gradient(125deg,#263351,#1a253d); border-color:#8298b860; box-shadow:0 10px 30px #03061155; }
+body:has(#categories) .choice.selected { background:linear-gradient(125deg,#3e3a51,#2b2f49); border-color:var(--tarsas-gold); }
+body:has(#categories) .choice span { color:var(--tarsas-gold); }
+body:has(#categories) .choice:not(:disabled):active { transform:scale(.98); }
+body:has(#categories) .result { background:#202d46; border-color:#a6b2c54f; animation:ad-pop .42s ease-out both; }
+body:has(#categories) #game > * { animation:ad-rise .32s ease-out both; }
+body:has(#categories) .meter > div { background:linear-gradient(90deg,#f5ce7b,#c5adff); }
+body:has(#categories) p { color:var(--tarsas-muted); }
+
+/* Consistent focus, large touch targets and a measured motion language. */
+body:has(#lobby) :focus-visible,body:has(#home-screen) :focus-visible,body:has(#categories) :focus-visible,body:has(#app):has(.brand) :focus-visible { outline:3px solid var(--tarsas-gold); outline-offset:3px; }
+body:has(#categories) button,body:has(#categories) a,body:has(#app):has(.brand) button { min-height:44px; }
+@keyframes ad-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes ad-pop { 0% { opacity:.45; transform:scale(.9); } 65% { transform:scale(1.055); } 100% { opacity:1; transform:scale(1); } }
+@keyframes ad-victory { 0% { opacity:0; transform:translateY(12px) rotate(-18deg) scale(.65); } 60% { opacity:1; transform:translateY(-7px) rotate(8deg) scale(1.13); } 100% { transform:none; } }
+@keyframes ad-correct { 0% { box-shadow:0 0 0 0 #6cddac80; } 100% { box-shadow:0 0 0 14px transparent; } }
+@keyframes ad-shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
+@media(prefers-reduced-motion:reduce) {
+  body:has(#lobby) *,body:has(#home-screen) *,body:has(#app):has(.brand) *,body:has(#categories) * { animation-duration:.01ms!important; animation-delay:0ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}

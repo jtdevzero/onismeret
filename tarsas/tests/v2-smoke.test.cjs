@@ -86,6 +86,21 @@ test('Ultimate 3.0: vezérlőpanel és véletlen játék navigációja', () => {
   assert.match(premium, /prefers-reduced-motion/);
   assert.match(sw, /images\/game-covers\.webp/);
 });
+test('After Dark közös arculat és játékközpont mind a négy külön játékhoz', () => {
+  const family = read('family-theme.css');
+  const portal = read('index.html');
+  const enhancements = read('enhancements.js');
+  for (const game of ['activity18','homlok','potter','atkozott']) {
+    assert.match(enhancements, new RegExp(game + ':\\s*\\{'));
+  }
+  assert.match(portal, /nightfall\.css\?v=37/);
+  assert.match(enhancements, /V\.hub\s*=\s*\(\)\s*=>/);
+  assert.match(family, /prefers-reduced-motion/);
+  for (const file of ['activity18/index.html','homlok/index.html','harry-potter/index.html']) {
+    assert.match(read(file), /family-theme\.css\?v=1/, file);
+  }
+  assert.match(read('sw.js'), /family-theme\.css\?v=1/);
+});
 test('Átkozott döntések: egyéni mód csak a végén mutat eredményt', () => {
   const fs = require('node:fs');
   const path = require('node:path');

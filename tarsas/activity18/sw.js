@@ -1,11 +1,11 @@
 // Change this release id whenever any app-shell file changes.
-const RELEASE = '2026-11-01-ui-1';
+const RELEASE = '2026-11-29-after-dark-1';
 const CACHE_PREFIX = `ejfel-utan-activity18:${self.registration.scope}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${RELEASE}`;
 const SHELL_FILES = [
   './', './index.html', './styles.css', './app.js', './game.js',
   './prompts.js', './prompt-metadata.js', './difficulty.js', './custom-pack.js',
-  './offline.js', './favicon.svg', './manifest.webmanifest', './icon.svg'
+  './offline.js', './favicon.svg', './manifest.webmanifest', './icon.svg', '../family-theme.css?v=1'
 ];
 const SHELL_URLS = SHELL_FILES.map(path => new URL(path, self.registration.scope).href);
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;

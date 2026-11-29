@@ -169,7 +169,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
-  const fn = A[e.target.dataset.a]; if (fn) { fn(e.target); save(); render(); }
+  const fn = A[e.target.dataset.a]; if (fn && fn(e.target) !== false) { save(); render(); }
 });
 
 /* ---------- Render ---------- */

@@ -1,9 +1,9 @@
 /* Verziózott, teljes offline csomag. Az új változat megvárja a régi játéklapok bezárását. */
-const CACHE = 'tarsas-v36';
+const CACHE = 'tarsas-v37';
 const HP = ['index.html', 'app.js', 'style.css', 'questions.js', 'images/castle-night-photo.webp', ...['owl', 'diary', 'map', 'goblet', 'quill', 'potion', 'locket', 'hallows'].map(name => 'images/' + name + '.webp')].map(file => 'harry-potter/' + file);
-const SHELL = [...HP, './', 'index.html', 'style.css?v=36', 'data.js?v=36', 'app.js?v=36',
-  'games-party.js?v=36', 'games-social.js?v=36', 'games-bluff.js?v=36', 'games-quiz.js?v=36', 'enhancements.js?v=36', 'games-dreams.js?v=36', 'images/dreams-atlas.webp', 'images/game-night-photo.webp', 'images/together-photo.webp', 'images/game-covers.webp',
-  'atkozott/', 'atkozott/index.html', 'premium.css?v=36', 'nightfall.css?v=36', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const SHELL = [...HP, './', 'index.html', 'style.css?v=37', 'data.js?v=37', 'app.js?v=37',
+  'games-party.js?v=37', 'games-social.js?v=37', 'games-bluff.js?v=37', 'games-quiz.js?v=37', 'enhancements.js?v=37', 'games-dreams.js?v=37', 'images/dreams-atlas.webp', 'images/game-night-photo.webp', 'images/together-photo.webp', 'images/game-covers.webp',
+  'atkozott/', 'atkozott/index.html', 'premium.css?v=37', 'nightfall.css?v=37', 'family-theme.css?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'homlok/', 'homlok/index.html', 'homlok/styles.css?v=7', 'homlok/app.js?v=4', 'homlok/data.js?v=4',
   'homlok/party-history.js?v=4', 'homlok/round-recorder.js?v=4', 'homlok/game-core.js', 'homlok/favicon.svg',
   'homlok/manifest.webmanifest?v=4', 'homlok/service-worker.js',

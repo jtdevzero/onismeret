@@ -103,6 +103,29 @@ test('random game never launches a mode with an invalid player count', () => {
   assert(app.run(`GAMES[${JSON.stringify(chosen)}].max`) >= 4);
 });
 
+test('all four standalone games open inside the shared game hub', () => {
+  const app = createApp();
+  for (const [key,path] of Object.entries({activity18:'activity18/',homlok:'homlok/',potter:'harry-potter/',atkozott:'atkozott/'})) {
+    app.action('hubOpen', key);
+    assert.equal(app.run('R.view'), 'hub');
+    assert(app.html().includes(`src="${path}"`), `${key} uses its existing game engine`);
+    app.action('hubBack');
+    assert.equal(app.run('R.view'), 'home');
+  }
+  assert.match(app.html(), /A teljes játékklub/);
+});
+
+test('shared hub scores reject unknown players and retain valid evening points', () => {
+  const app = createApp();
+  app.run("S.players=['Anna','Béla'];R.hubGame='homlok';");
+  const result = app.run("A.hubScore({elements:{player:{value:'Anna'},points:{value:'3'}}})");
+  assert.equal(result,false,'recording points must not reload the embedded game');
+  assert.equal(app.run("R.results.at(-1).entries[0].points"),3);
+  const before = app.run('R.results.length');
+  app.run("A.hubScore({elements:{player:{value:'Ismeretlen'},points:{value:'99'}}})");
+  assert.equal(app.run('R.results.length'),before);
+});
+
 test('Impostor final guess keeps the solution hidden until the guess is resolved', () => {
   const app=createApp();
   app.run(`R.view='impostor';R.games.impostor={phase:'vote',mode:'szo',imps:['Anna'],voted:'Anna',word:'SECRET_REGRESSION',catName:'teszt',order:['Anna','Béla','Csilla']};`);

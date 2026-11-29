@@ -147,6 +147,65 @@
     <section class="portal-specials" aria-label="Különleges játékok"><div class="library-heading"><div><p class="eyebrow">Egy másik világ</p><h2>Különleges próbatételek</h2></div></div><div class="special-grid"><article class="feature-card feature-potter"><div><p class="eyebrow">Harry Potter-kvíz · Egyéni és közös</p><h3>Roxfort vár rád.</h3><p>Nyolc film titkai. Egyedül vagy közös kóddal, külön telefonokról.</p><a class="btn primary" href="harry-potter/">Irány Roxfort <span class="arrow-up-right" aria-hidden="true"></span></a></div></article><article class="feature-card feature-homlok"><div><p class="eyebrow">Homlok! · Színészek és filmek</p><h3>Most tiétek a főszerep.</h3><p>570 feladvány. Egy telefon. Rengeteg nevetés.</p><a class="btn primary big" href="homlok/">Homlok! indítása <span class="arrow-up-right" aria-hidden="true"></span></a></div></article></div></section>
     <div class="portal-bottom"><img class="pair-preview" src="images/together-photo.webp" alt="" width="180" height="210" loading="lazy"><div><span class="eyebrow">Ketten is jó társaság</span><h3>Egy este csak nektek.</h3><a class="pair-launch" href="../paros/">Páros est megnyitása →</a></div><div class="portal-bottom-actions"><button class="btn ghost" data-a="nav" data-v="packs">Saját csomagok</button><button class="btn ghost" data-a="nav" data-v="favorites">Kedvenc kérdések</button></div></div><p class="portal-footer-note">Társasest <span>Kevesebb képernyő. Több közös pillanat.</span></p>`;
 
+  // Egyetlen játékközpont: a különálló motorok izoláltan futnak, közös keretben.
+  // Így a saját mentésük, orientációjuk és offline szolgáltatásuk nem sérül.
+  const hubGames = {
+    activity18: { title: 'Activity 18+', path: 'activity18/', subtitle: 'Csapatok · magyarázás · rajzolás' },
+    homlok: { title: 'Homlok!', path: 'homlok/', subtitle: 'Színészek és filmek · mozgásvezérlés' },
+    potter: { title: 'Harry Potter-kvíz', path: 'harry-potter/', subtitle: 'Nyolc film · kvíz · szobakód' },
+    atkozott: { title: 'Átkozott döntések', path: 'atkozott/', subtitle: 'Kellemetlen dilemmák · titkos választások' }
+  };
+  const baseHome = V.home;
+  V.home = () => baseHome() + `<section class="hub-entry" aria-labelledby="hub-entry-title"><div><span class="eyebrow">Minden egy helyen</span><h2 id="hub-entry-title">A teljes játékklub.</h2><p>Nyissatok meg bármelyik különleges játékot az egységes Társasest-keretben.</p>${hubGames[R.hubLastPlayed?.game] ? `<button class="btn primary hub-continue" data-a="hubOpen" data-v="${R.hubLastPlayed.game}">Legutóbbi játék folytatása: ${esc(hubGames[R.hubLastPlayed.game].title)}</button>` : ''}</div><div class="hub-entry-grid">${Object.entries(hubGames).map(([key,x])=>`<button class="hub-entry-card" data-a="hubOpen" data-v="${key}"><strong>${esc(x.title)}</strong><span>${esc(x.subtitle)}</span></button>`).join('')}</div></section>`;
+  A.hubOpen = key => {
+    if (!Object.hasOwn(hubGames, key)) return false;
+    R.hubGame = key;
+    R.hubLastPlayed = { game:key, at:Date.now() };
+    if (S.settings.sound) {
+      const tone = { activity18:640,homlok:740,potter:520,atkozott:430 }[key];
+      beep(tone,.07,.13,'sine');
+    }
+    go('hub', 'home');
+    return false;
+  };
+  A.hubBack = () => { go('home', 'home'); return false; };
+  A.hubScore = form => {
+    const game = hubGames[R.hubGame];
+    const name = String(form.elements.player?.value || '');
+    const points = Number(form.elements.points?.value);
+    if (!game || !S.players.includes(name) || !Number.isInteger(points) || points < -50 || points > 100) return false;
+    recordResult('hub:' + R.hubGame, [{ name, points }]);
+    const list = document.getElementById('hub-score-list');
+    if (list) list.innerHTML = hubScores();
+    return false; // Az iframe játékmenetét nem indítjuk újra pontmentés miatt.
+  };
+  const hubScores = () => {
+    const totals = new Map(S.players.map(name => [name, 0]));
+    (Array.isArray(R.results) ? R.results : []).forEach(result => {
+      if (!Array.isArray(result?.entries)) return;
+      result.entries.forEach(entry => {
+        if (!totals.has(entry.name) || !Number.isFinite(entry.points)) return;
+        totals.set(entry.name, totals.get(entry.name) + entry.points);
+      });
+    });
+    return [...totals].sort((a,b)=>b[1]-a[1]).map(([name,points],i)=>`<div class="hub-score-row"><span>${i+1}. ${esc(name)}</span><strong>${points} pont</strong></div>`).join('');
+  };
+  V.hub = () => {
+    const game = hubGames[R.hubGame] || hubGames.activity18;
+    const roster = S.players.length ? `${S.players.length} játékos: ${esc(S.players.join(', '))}` : 'Még nincs közös játékosnévsor';
+    return `<section class="hub-shell"><header class="hub-bar"><div><span class="hub-overline">TÁRSASEST · JÁTÉKKÖZPONT</span><h2>${esc(game.title)}</h2></div><div class="hub-bar-actions"><a href="${game.path}" target="_blank" rel="noopener" class="hub-external">Külön ablakban</a><button class="btn primary" data-a="hubBack">Játékválasztó</button></div></header><details class="hub-session"><summary>★ Közös társaság és pontállás <span>${S.players.length} játékos</span></summary><div class="hub-session-content"><div><p>${roster}</p><button class="btn ghost" data-a="nav" data-v="players">Játékosok szerkesztése</button>${S.players.length ? `<form data-a="hubScore" class="hub-score-form"><label>Játékos <select name="player">${S.players.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></label><label>Pontváltozás <input type="number" name="points" min="-50" max="100" value="1" required></label><button class="btn primary">Pont rögzítése</button></form>` : ''}</div><div><strong>Az este közös pontállása</strong><p class="hub-score-help">A belső játékok eredményei automatikusak; a külön modulok pontjai itt kézzel rögzíthetők.</p><div id="hub-score-list">${hubScores() || '<p>Még nincs eredmény.</p>'}</div></div></div></details><iframe class="hub-frame" src="${game.path}" title="${esc(game.title)} játék" allow="fullscreen; camera; microphone; screen-wake-lock" allowfullscreen loading="eager"></iframe></section>`;
+  };
+  // A régi különálló hivatkozások is az egységes játékközpontot nyitják.
+  const hubPaths = { 'activity18/':'activity18', './activity18/':'activity18', 'homlok/':'homlok', 'harry-potter/':'potter', 'atkozott/':'atkozott' };
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const key = hubPaths[link.getAttribute('href')];
+    if (!key || R.view !== 'home') return;
+    event.preventDefault();
+    A.hubOpen(key);
+  });
+
   const moods = { any: 'Bármi jöhet', laza: 'Laza, beszélgetős', pörgős: 'Pörgős', blöff: 'Blöff és taktika', szavak: 'Szavak és ötletek', közös: 'Közösen, verseny nélkül' };
   const moodMatch = (m, mood) => {
     const tags = Array.isArray(m.tags) ? m.tags.join(' ').toLocaleLowerCase('hu') : String(m.tags || '').toLocaleLowerCase('hu');
