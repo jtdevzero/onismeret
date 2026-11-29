@@ -7,13 +7,14 @@ import { snowView, analysisView } from './views-snow.js';
 import { slopeView } from './views-slope.js';
 import { safetyView, stanceView, reportView, badgesView, gearView } from './views-extra.js';
 import { compareView } from './views-compare.js';
+import { beginnerView } from './views-beginner.js';
 
 const main = document.getElementById('main'), nav = document.getElementById('nav');
 const ROUTES = {
   '': homeView, start: startView, prep: prepView, program: programView, ex: exerciseView, snow: snowView,
-  a: analysisView, learn: learnView, l: lessonView, log: logView, settings: settingsView, session: sessionView, day: dayView, slope: slopeView, safety: safetyView, stance: stanceView, vs: compareView, report: reportView, badges: badgesView, gear: gearView,
+  a: analysisView, learn: learnView, l: lessonView, log: logView, settings: settingsView, session: sessionView, day: dayView, slope: slopeView, safety: safetyView, stance: stanceView, vs: compareView, report: reportView, badges: badgesView, gear: gearView, b: beginnerView,
 };
-const TAB = { '': '', prep: 'prep', program: 'prep', ex: 'prep', session: 'prep', day: 'snow', slope: 'snow', vs: 'snow', snow: 'snow', a: 'snow', learn: 'learn', l: 'learn', safety: 'learn', stance: 'learn', gear: 'learn', log: 'log', report: 'log', badges: 'log', settings: 'settings' };
+const TAB = { '': '', prep: 'prep', program: 'prep', ex: 'prep', session: 'prep', day: 'snow', slope: 'snow', vs: 'snow', snow: 'snow', a: 'snow', learn: 'learn', l: 'learn', safety: 'learn', stance: 'learn', gear: 'learn', b: 'learn', log: 'log', report: 'log', badges: 'log', settings: 'settings' };
 let cleanups = [], seq = 0;
 
 async function route() {

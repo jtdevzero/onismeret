@@ -511,3 +511,31 @@ test('felszerelésajánló: rétegek, kabát, lencse és hossz az időjárás, a
   const all = JSON.stringify([sunny, wet, sb]);
   assert.ok(!/undefined|NaN/.test(all));
 });
+
+test('kezdő mód: tartalom mindkét sportágra, pályaválasztás, napi haladás, tippkártya', async () => {
+  const B = JSON.parse(readFileSync(new URL('../data/beginner.json', import.meta.url)));
+  const { pisteAdvice, dayProgress, levelUpSuggestion, tipDeck, isBeginner } = await import('../js/core/beginner.js');
+  for (const sp of ['ski', 'snowboard']) {
+    assert.ok(B.firstDay[sp].length >= 6 && B.firstDay[sp].every(s => s.title && s.text), sp + ' első nap');
+    assert.ok(B.falling[sp].fall.length >= 3 && B.falling[sp].getup.length >= 3, sp + ' esés');
+    assert.deepEqual(B.days[sp].map(d => d.day), [1, 2, 3, 4, 5], sp + ' 5 nap');
+    assert.ok(B.days[sp].every(d => d.goal && d.steps.length && d.check));
+    assert.ok(B.tips[sp].length >= 5);
+  }
+  assert.ok(B.lifts.length >= 3 && B.lifts.every(l => l.title && l.up.length && l.dont.length));
+  assert.ok(B.glossary.length >= 12 && B.glossary.every(g => g.term && g.def));
+  assert.ok(B.rental.length >= 6 && B.fear.length >= 5 && B.pistes.colors.length === 4);
+  assert.deepEqual(pisteAdvice(1), { ok: ['learn'], stretch: 'blue' });
+  assert.ok(pisteAdvice(5).ok.includes('black') && !pisteAdvice(3).ok.includes('red'));
+  assert.deepEqual(pisteAdvice(99), pisteAdvice(5));
+  const days = B.days.ski;
+  assert.deepEqual(dayProgress({ 1: true, 2: true }, days), { done: 2, next: 3, all: false });
+  const all = dayProgress({ 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 }, days);
+  assert.ok(all.all && all.next === null);
+  assert.equal(levelUpSuggestion(all, 1), 2);
+  assert.equal(levelUpSuggestion(all, 3), null, 'haladónak nem javasol');
+  assert.equal(levelUpSuggestion(dayProgress({}, days), 1), null);
+  assert.deepEqual(tipDeck(['a', 'b'], 'b'), ['b', 'a'], 'az elemzés tippje elöl, duplán nem');
+  assert.deepEqual(tipDeck(['a'], null), ['a']);
+  assert.ok(isBeginner(1) && isBeginner(2) && !isBeginner(3));
+});
