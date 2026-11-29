@@ -1,8 +1,12 @@
 /* Biztonság (a pálya szabályai, kvíz, pályán kívüli csúszás) és snowboard beállítás-segéd. */
-import { h, clear } from './dom.js';
+import { h, clear, fmtDate, toast } from './dom.js';
 import { page, card, btn, link, note, list, choice } from './widgets.js';
-import { D, S } from './data.js';
+import { D, S, sportName, levelName } from './data.js';
+import { kvGet, kvSet, itemsAll } from './store.js';
 import { stanceAdvice, STYLES, fmtAngle } from '../core/stance.js';
+import { reportData, reportText } from '../core/report.js';
+import { badges, weeklyGoal, newlyEarned } from '../core/badges.js';
+import { TESTS, buildProfile } from '../core/program.js';
 
 export async function safetyView() {
   const Q = D.safety.quiz, answered = new Map();
@@ -16,7 +20,9 @@ export async function safetyView() {
     return h('fieldset', { class: 'quiz' }, h('legend', null, `${qi + 1}. ${q.q}`),
       choice('q' + qi, q.options.map((o, i) => [i, o]), null, v => {
         const ok = Number(v) === q.answer;
-        answered.set(qi, ok);
+        /* csak az első válasz számít: a visszajelzés után átkattintva nem lesz jó a rossz válasz */
+        if (!answered.has(qi)) answered.set(qi, ok);
+        if (answered.size === Q.length && [...answered.values()].every(Boolean)) kvSet('safetyQuiz', { perfect: Date.now() }).catch(() => {});
         clear(fb).append(h('p', { class: 'badge ' + (ok ? 'good' : 'warn') }, ok ? 'Jó válasz' : 'Nem ez a jó válasz'), h('p', { class: 'small' }, q.why));
         update();
       }), fb);
@@ -62,4 +68,80 @@ export async function stanceView() {
       choice('style', Object.entries(STYLES).map(([k, s]) => [k, s.name]), f.style, v => { f.style = v; }),
       btn('Kiszámolom', calc, 'primary'), out),
     link('#/learn', '← Tananyag', 'btn'));
+}
+
+/* Összefoglaló az oktatónak: nyomtatható (PDF-be menthető) lap, és sima szöveges megosztás. Minden a telefonon készül. */
+export async function reportView() {
+  const items = await itemsAll(), profile = buildProfile(await kvGet('assessment', {})), program = await kvGet('program', null);
+  const r = reportData({ items, profile, program, tests: TESTS });
+  const set = S.settings, F = D.faults;
+  const names = {
+    sport: sportName(set.sport), level: `${set.level}. szint (${levelName(set.sport, set.level)})`,
+    ex: Object.fromEntries(Object.values(D.ex).map(e => [e.id, e.name])), weak: D.exercises.weakNames,
+    metric: F.metricNames, band: F.bandNames, issue: Object.fromEntries(F.faults.map(f => [f.id, f.what.split(':')[0]])),
+  };
+  const T = { better: ['Javult', 'good'], worse: ['Romlott', 'warn'], same: ['Változatlan', ''] };
+  const share = async () => {
+    const text = reportText(r, names);
+    try { if (navigator.share) { await navigator.share({ title: 'Kanyar – összefoglaló', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text); toast('Vágólapra másolva: beillesztheted üzenetbe.'); return; } catch { /* nincs vágólap-engedély */ }
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const a = h('a', { href: url, download: 'kanyar-osszefoglalo.txt' });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  };
+  const empty = !r.testsDone && !r.snowCount && !r.workouts;
+  return page('Összefoglaló az oktatónak',
+    h('p', { class: 'muted' }, `${names.sport} · ${names.level} · ${fmtDate(Date.now())}`),
+    h('div', { class: 'row no-print' }, btn('Nyomtatás vagy PDF', () => window.print(), 'primary'), btn('Megosztás szövegként', share)),
+    note('A lap csak a telefonodon készül. Te döntöd el, kinek küldöd el; videó és kép nem kerül bele.', 'small no-print'),
+    empty ? card(h('p', null, 'Még nincs miből összefoglalót készíteni. Végezz el néhány felmérő tesztet, vagy tölts fel egy videót.')) : null,
+    card(h('h2', null, 'Mozgásfelmérés'),
+      h('p', null, `${r.testsDone} / ${r.testsTotal} teszt kész.`),
+      r.weak.length ? h('p', null, 'Fejlesztendő: ', h('strong', null, r.weak.map(w => names.weak[w] || w).join(', ')), '.') : r.testsDone ? h('p', null, 'Nincs kiemelt gyenge pont.') : null,
+      r.asym.length ? list(r.asym.map(a => `${names.ex[a.test] || a.test}: a ${a.weaker === 'left' ? 'bal' : 'jobb'} oldal gyengébb (${a.pct}%)`)) : null,
+      r.progress.length ? [h('h3', null, 'Fejlődés'), h('ul', { class: 'rows' }, r.progress.map(p => h('li', null,
+        h('span', null, names.ex[p.test] || p.test, h('span', { class: 'muted small' }, ` · javítandó pont ${p.first.fixes} → ${p.last.fixes}`)),
+        h('span', { class: 'badge ' + T[p.trend][1] }, T[p.trend][0]))))] : null,
+      r.program ? h('p', null, `Felkészülési program: ${r.program.done} / ${r.program.total} edzés kész.`) : null),
+    r.runs.length ? card(h('h2', null, 'Havas elemzések'),
+      h('p', { class: 'muted' }, `Összesen ${r.snowCount}, itt a legutóbbiak.`),
+      r.runs.map(s => h('div', { class: 'report-run' },
+        h('h3', null, `${fmtDate(s.date)} · ${s.view === 'side' ? 'oldalról' : 'szemből/hátulról'}`),
+        h('p', null, h('strong', null, s.issue)), s.cue ? h('p', { class: 'small' }, 'Tipp: ' + s.cue) : null,
+        s.metrics.length ? h('p', { class: 'small muted' }, s.metrics.map(m => `${names.metric[m.id] || m.id}: ${(names.band[m.id] && names.band[m.id][m.band]) || m.band}`).join(' · ')) : null)),
+      r.recurring.length ? note('Visszatérő fő hiba: ' + r.recurring.map(x => `${names.issue[x.id] || x.id} (${x.n}×)`).join(', ') + '.') : null) : null,
+    r.days ? card(h('h2', null, 'Pályanapok'), h('p', null, `${r.days} pályanap a naplóban.`)) : null,
+    note('A mérés egy kamerából, automatikusan készült, és tévedhet. A határértékeket szakember még nem lektorálta.', 'small'),
+    h('div', { class: 'no-print' }, link('#/log', '← Napló', 'btn')));
+}
+
+/* Célok és jelvények: heti edzéscél és a naplóból számolt jelvények. */
+export async function badgesView() {
+  const items = await itemsAll(), profile = buildProfile(await kvGet('assessment', {})), program = await kvGet('program', null);
+  const quiz = await kvGet('safetyQuiz', null), seen = await kvGet('badgesSeen', []);
+  const list = badges({ items, profile, program, tests: TESTS, quizPerfect: !!(quiz && quiz.perfect) });
+  const fresh = newlyEarned(list, seen);
+  await kvSet('badgesSeen', list.filter(b => b.earned).map(b => b.id));
+  let goal = (await kvGet('goal', null)) || 3;
+  const goalBox = h('div', { 'aria-live': 'polite' });
+  const drawGoal = () => {
+    const g = weeklyGoal(items, goal);
+    clear(goalBox).append(
+      h('p', { class: 'lead' }, g.met ? `Megvan a heti cél: ${g.have} / ${g.goal} edzés.` : `Ezen a héten: ${g.have} / ${g.goal} edzés.`),
+      h('progress', { max: g.goal, value: Math.min(g.have, g.goal), 'aria-label': 'Heti edzéscél' }));
+  };
+  drawGoal();
+  const earned = list.filter(b => b.earned).length;
+  return page('Célok és jelvények',
+    card(h('h2', null, 'Heti cél'),
+      h('p', null, 'Hány edzést szeretnél egy héten? A szezon előtt heti három a legjobb, de a kevesebb is számít.'),
+      choice('goal', [1, 2, 3, 4, 5].map(n => [n, n + ' edzés']), goal, async v => { goal = Number(v); await kvSet('goal', goal); drawGoal(); }),
+      goalBox),
+    card(h('h2', null, 'Jelvények'), h('p', { class: 'muted' }, `${earned} / ${list.length} megszerezve.`),
+      h('ul', { class: 'badges' }, list.map(b => h('li', { class: 'bdg' + (b.earned ? ' on' : '') },
+        h('span', { class: 'bdg-ic', 'aria-hidden': 'true' }, h('span', { class: 'ic ic-' + (b.earned ? 'check' : 'shield') })),
+        h('strong', null, b.title, fresh.includes(b.id) ? h('span', { class: 'badge good' }, 'Új!') : null),
+        h('span', { class: 'small' }, b.desc),
+        b.earned ? h('span', { class: 'small muted' }, 'Megszerezve') : h('span', { class: 'small muted' }, `${b.have} / ${b.need}`))))),
+    link('#/log', '← Napló', 'btn'));
 }

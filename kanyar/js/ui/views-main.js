@@ -2,10 +2,13 @@
 import { h, clear, fmtDate, fmtSec, toast } from './dom.js';
 import { page, card, btn, link, note, list, choice, benchmark } from './widgets.js';
 import { D, S, saveSettings, sportName, levelName, lessonsFor } from './data.js';
-import { kvGet, itemsAll, itemDelete, wipeAll, exportAll } from './store.js';
+import { kvGet, itemsAll, itemDelete, wipeAll, exportAll, importClean } from './store.js';
+import { sanitizeBackup } from '../core/backup.js';
+import { TESTS } from '../core/program.js';
 import { getProfile } from './views-train.js';
 import { weeklyActivity, weekStreak, metricTrails, dayPlan, runsOfDay } from '../core/progress.js';
 import { kvSet } from './store.js';
+import { calibrationExport } from '../core/report.js';
 
 const LEVEL_DESC = {
   ski: ['Most kezdem, vagy hóekével csúszom és fékezek.', 'Kék pályán kanyarodom, a kanyar végén már zárom a léceket.', 'Párhuzamos lécekkel kanyarodom kék és piros pályán.', 'Piros pályán élen vezetett íveket is húzok.', 'Bármilyen pályán magabiztosan, élen csúszom.'],
@@ -165,8 +168,10 @@ export async function logView() {
           h('span', { class: 'muted' }, it.coach.main_issue.what)));
       if (it.kind === 'day') {
         const L = D.slope, runs = runsOfDay(list, it).length;
-        const facts = [it.snow != null ? 'Hó: ' + L.snow[it.snow].toLowerCase() : null, it.vis != null ? 'látás: ' + L.visibility[it.vis].toLowerCase() : null,
-          it.tired != null ? L.tired[it.tired].toLowerCase() : null, it.runs != null ? it.runs + ' lesiklás' : null, runs ? runs + ' elemzés' : null].filter(Boolean).join(' · ');
+        const pick = (arr, i) => (Number.isInteger(i) && arr[i] ? arr[i].toLowerCase() : null);
+        const snow = pick(L.snow, it.snow), vis = pick(L.visibility, it.vis), tired = pick(L.tired, it.tired);
+        const facts = [snow ? 'Hó: ' + snow : null, vis ? 'látás: ' + vis : null, tired,
+          Number.isInteger(it.runs) ? it.runs + ' lesiklás' : null, runs ? runs + ' elemzés' : null].filter(Boolean).join(' · ');
         return h('li', null,
           h('div', { class: 'log-item' },
             h('strong', null, `Pályanap · ${fmtDate(it.date)}`),
@@ -188,7 +193,7 @@ export async function logView() {
     }));
   };
   draw(items);
-  return page('Napló', progressCard(items), rows);
+  return page('Napló', progressCard(items), h('div', { class: 'row' }, link('#/badges', 'Célok és jelvények', 'btn'), link('#/report', 'Összefoglaló az oktatónak', 'btn')), rows);
 }
 
 export async function settingsView() {
@@ -249,6 +254,31 @@ export async function settingsView() {
     const a = h('a', { href: URL.createObjectURL(blob), download: 'kanyar-mentes.json' });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
+  const impMsg = h('p', { class: 'small', 'aria-live': 'polite' });
+  const impInput = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', 'aria-label': 'Mentésfájl kiválasztása' });
+  impInput.addEventListener('change', async () => {
+    const file = impInput.files && impInput.files[0];
+    impInput.value = '';
+    if (!file) return;
+    if (file.size > 50 * 1024 * 1024) { impMsg.textContent = 'A fájl túl nagy (legfeljebb 50 MB).'; return; }
+    let data;
+    try { data = JSON.parse(await file.text()); } catch { impMsg.textContent = 'Ez nem egy Kanyar mentésfájl.'; return; }
+    const clean = sanitizeBackup(data, { exerciseIds: Object.keys(D.ex), tests: TESTS, slope: D.slope });
+    if (clean.error) { impMsg.textContent = 'Ez nem egy Kanyar mentésfájl, vagy egy újabb változat készítette.'; return; }
+    if (!confirm(`Visszatöltöd a mentést? ${clean.items.length} bejegyzés kerül be; az azonos bejegyzések felülíródnak, a többi megmarad.` + (clean.program ? ' A program is lecserélődik.' : ''))) return;
+    try { await importClean(clean); } catch (e) { console.error(e); impMsg.textContent = 'A visszatöltés közben hiba történt, a mentés egy része kimaradhatott.'; return; }
+    if (clean.settings) S.settings = { ...clean.settings, ai: (S.settings && S.settings.ai) || null };
+    impMsg.textContent = `Kész: ${clean.items.length} bejegyzés visszatöltve` + (clean.skipped ? `, ${clean.skipped} hibás kimaradt.` : '.') + ' A videók nincsenek a mentésben.';
+  });
+  const calMsg = h('p', { class: 'small', 'aria-live': 'polite' });
+  const exportCalibration = async () => {
+    const data = calibrationExport(await itemsAll());
+    if (!data.count) { calMsg.textContent = 'Még nincs havas elemzésed. Előbb tölts fel néhány videót.'; return; }
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: 'kanyar-kalibracio.json' });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    calMsg.textContent = `Kész: ${data.count} elemzés mérési adatai egy fájlban.`;
+  };
   return page('Beállítások',
     card(h('h2', null, 'Sportág és szint'),
       h('p', null, `${sportName(s.sport)} · ${s.level}. szint: ${levelName(s.sport, s.level)}` + (s.stance ? ` · ${s.stance}` : '')),
@@ -267,8 +297,12 @@ export async function settingsView() {
       btn('Mentés', saveAi, 'primary'), aiMsg),
     card(h('h2', null, 'Adataid'),
       h('p', null, 'Minden adatod ezen a készüléken van. Fiók és felhő nincs.'),
-      h('div', { class: 'row' }, btn('Mentés fájlba', exportData),
-        btn('Minden adat törlése', async () => { if (confirm('Biztosan törlöd az összes elemzést, videót, a programot és a beállításokat?')) { await wipeAll(); S.settings = null; toast('Minden adat törölve.'); location.hash = '#/start'; } }, 'danger'))),
+      h('div', { class: 'row' }, btn('Mentés fájlba', exportData), btn('Visszatöltés fájlból', () => impInput.click()), impInput,
+        btn('Minden adat törlése', async () => { if (confirm('Biztosan törlöd az összes elemzést, videót, a programot és a beállításokat?')) { await wipeAll(); S.settings = null; toast('Minden adat törölve.'); location.hash = '#/start'; } }, 'danger')), impMsg),
+    card(h('h2', null, 'Segíts pontosítani a mérést'),
+      h('p', null, 'A határértékek most szakmai becslések. Ha összegyűlt néhány elemzésed oldalról és szemből, ezzel a gombbal egy fájlba mentheted az összes mérési adatot: testpontok és mutatók, videó, kép és beállítás nélkül. Ezt a fájlt küldd el annak, aki a mérést hangolja.'),
+      btn('Mérési adatok mind egy fájlban', exportCalibration), calMsg,
+      link('#/l/guide_filming', 'Hogyan filmezz, hogy jó legyen a mérés')),
     card(h('h2', null, 'Az appról'), list([link('#/l/guide_limits', 'Mit tud és mit nem az elemzés'), link('#/l/guide_fis', 'A FIS 10 szabálya'), link('#/l/guide_filming', 'Filmezési útmutató')]),
       note('A pózbecslést a MediaPipe Pose Landmarker végzi (Apache-2.0), a készüléken.', 'small')));
 }

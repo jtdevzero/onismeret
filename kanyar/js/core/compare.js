@@ -34,3 +34,24 @@ export function compareRuns(prev, cur) {
   const count = k => rows.filter(r => r.change === k).length;
   return { rows, better: count('better'), worse: count('worse'), same: count('same') };
 }
+
+/* ---- videó-összevetés egymás mellett ----
+   Közös óra: a két felvétel az első kanyar kezdetére igazítható. A t közös időhöz tartozó saját idő:
+   clipTime(i) = t + off_i − M, ahol M a két eltolás közül a nagyobb (így t = M-nél mindkettő a kanyar elején tart). */
+/* Az első teljes kanyar kezdete: ha a felvétel kanyar közben indul, az első (csonka) kanyar kezdete csak a felvétel eleje. */
+export function firstTurnStart(a) {
+  const turns = a && Array.isArray(a.turns) ? a.turns : [];
+  const whole = turns.find(k => !k.partial);
+  return whole ? whole.t0 : turns.length ? turns[0].t0 : 0;
+}
+export function syncPlan(durations, offsets) {
+  const M = Math.max(...offsets);
+  const total = Math.max(...durations.map((d, i) => d - offsets[i] + M));
+  return { M, total: Math.max(0, total), clipTime: (i, t) => Math.min(durations[i], Math.max(0, t + offsets[i] - M)) };
+}
+/* Egy rajzolt vonal dőlése a függőlegeshez képest, fokban (0 = függőleges, 90 = vízszintes). Képpontban mért végpontok. */
+export function lineAngle(p, q) {
+  const dx = q.x - p.x, dy = q.y - p.y;
+  if (!dx && !dy) return null;
+  return Math.round(Math.atan2(Math.abs(dx), Math.abs(dy)) * 180 / Math.PI);
+}

@@ -338,3 +338,151 @@ test('snowboard beállítás: szélesség a magassággal nő, stílusonként má
   assert.ok(Object.values(STYLES).every(s => s.front >= s.back));
   assert.deepEqual([fmtAngle(15), fmtAngle(-6), fmtAngle(0)], ['+15°', '−6°', '0°']);
 });
+
+test('előtte–utána: első és utolsó mérés tesztenként, kevesebb javítandó pont = javult', async () => {
+  const { testProgress } = await import('../js/core/progress.js');
+  const r = (fix, extra = {}) => ({ ok: true, checks: [{ id: 'depth', band: 'ok' }, { id: 'knees_out', band: fix ? 'fix' : 'ok' }], ...extra });
+  const items = [
+    { kind: 'exercise', exercise: 'deep_squat', date: 1000, result: r(true) },
+    { kind: 'exercise', exercise: 'deep_squat', date: 3000, result: r(false) },
+    { kind: 'exercise', exercise: 'deep_squat', date: 2000, result: { ok: false, checks: [] } },
+    { kind: 'exercise', exercise: 'wall_sit', date: 1000, result: { ok: true, checks: [], holdSeconds: 30 } },
+    { kind: 'exercise', exercise: 'wall_sit', date: 2000, result: { ok: true, checks: [], holdSeconds: 45 } },
+    { kind: 'exercise', exercise: 'sl_stand', date: 1000, result: { ok: true, checks: [] } },
+  ];
+  const tp = testProgress(items, ['deep_squat', 'wall_sit', 'sl_stand']);
+  assert.equal(tp.length, 2, 'egy mérésnél nincs összevetés');
+  assert.deepEqual(tp[0].changed, [{ id: 'knees_out', from: 'fix', to: 'ok' }]);
+  assert.equal(tp[0].trend, 'better');
+  assert.equal(tp[0].count, 2, 'a sikertelen mérés nem számít');
+  assert.equal(tp[1].trend, 'better', 'hosszabb tartás döntetlennél javulás');
+  const worse = testProgress([{ kind: 'exercise', exercise: 'squat', date: 1, result: r(false) }, { kind: 'exercise', exercise: 'squat', date: 2, result: r(true) }], ['squat']);
+  assert.equal(worse[0].trend, 'worse');
+});
+
+test('videó-összevetés: kanyarkezdetre igazított közös óra, vonal dőlésszöge', async () => {
+  const { syncPlan, firstTurnStart, lineAngle } = await import('../js/core/compare.js');
+  assert.equal(firstTurnStart({ turns: [{ t0: 2.5 }, { t0: 4 }] }), 2.5);
+  assert.equal(firstTurnStart({ turns: [] }), 0);
+  const p = syncPlan([10, 8], [3, 1]);
+  assert.equal(p.M, 3);
+  assert.equal(p.clipTime(0, 3), 3, 't = M-nél az első a kanyar elején');
+  assert.equal(p.clipTime(1, 3), 1, 't = M-nél a második is a kanyar elején');
+  assert.equal(p.clipTime(1, 0), 0, 'a negatív saját idő nullára vágva');
+  assert.equal(p.total, 10, 'a hosszabbik végéig tart');
+  assert.equal(p.clipTime(1, 100), 8, 'a vége után az utolsó képkockán áll');
+  const flat = syncPlan([5, 7], [0, 0]);
+  assert.equal(flat.total, 7);
+  assert.equal(lineAngle({ x: 0, y: 0 }, { x: 0, y: 10 }), 0);
+  assert.equal(lineAngle({ x: 0, y: 0 }, { x: 10, y: 0 }), 90);
+  assert.equal(lineAngle({ x: 0, y: 10 }, { x: 10, y: 0 }), 45);
+  assert.equal(lineAngle({ x: 1, y: 1 }, { x: 1, y: 1 }), null);
+});
+
+test('összefoglaló az oktatónak: adatlap és sima szöveg, visszatérő hiba', async () => {
+  const { reportData, reportText } = await import('../js/core/report.js');
+  const snow = (date, id) => ({ kind: 'snow', date, sport: 'ski', view: 'side', coach: { main_issue: { id, what: 'Hátraülsz: a csípőd a sarkad mögött van.' }, cue: 'Előre!' },
+    analysis: { metrics: { foreAft: { usable: true, confidence: 0.9, band: 'low' }, kneeFlex: { usable: true, confidence: 0.2, band: 'ok' } } } });
+  const items = [snow(1, 'backseat'), snow(3, 'backseat'), snow(2, 'stiff'), { kind: 'workout', date: 1 }, { kind: 'day', date: 1 }];
+  const profile = { weak: ['knee_control'], asym: [{ test: 'sl_squat', weaker: 'left', pct: 22 }], scores: {}, done: 3, total: 8 };
+  const program = { done: { '1-0': 1, '1-1': 2 }, program: { weeks: [{}, {}, {}, {}, {}, {}] } };
+  const r = reportData({ items, profile, program, tests: ['deep_squat'], runs: 2 });
+  assert.equal(r.runs.length, 2);
+  assert.equal(r.runs[0].date, 3, 'a legújabb elöl');
+  assert.deepEqual(r.runs[0].metrics, [{ id: 'foreAft', band: 'low' }], 'csak a megbízható mutató');
+  assert.deepEqual(r.recurring, [{ id: 'backseat', n: 2 }]);
+  assert.deepEqual(r.program, { done: 2, total: 18 });
+  assert.equal(r.workouts, 1); assert.equal(r.days, 1);
+  const txt = reportText(r, { sport: 'Sí', level: '2. szint', ex: { sl_squat: 'Egylábas guggolás' }, weak: { knee_control: 'térdkontroll' }, metric: { foreAft: 'Súlypont' }, band: { foreAft: { low: 'hátul' } }, issue: { backseat: 'Hátraülsz' } }, new Date(2026, 11, 1));
+  for (const want of ['Fejlesztendő: térdkontroll.', 'a bal oldal gyengébb, 22%', '2/18 edzés', 'Súlypont: hátul', 'Visszatérő fő hiba: Hátraülsz (2×)', 'Pályanapok a naplóban: 1']) assert.ok(txt.includes(want), want);
+  assert.ok(!/[<>]/.test(txt), 'sima szöveg');
+  const none = reportData({});
+  assert.equal(none.runs.length, 0); assert.equal(none.program, null);
+});
+
+test('jelvények és heti cél: a naplóból számolva, határon belül', async () => {
+  const { badges, weeklyGoal, newlyEarned } = await import('../js/core/badges.js');
+  const none = badges({ tests: ['a', 'b'] });
+  assert.ok(none.length >= 10 && none.every(b => !b.earned && b.have === 0 && b.need >= 1));
+  const now = new Date(2026, 11, 3, 12).getTime(), day = 24 * 3600e3;
+  const items = [
+    ...[0, 7, 14].map(k => ({ kind: 'workout', date: now - k * day })),
+    { kind: 'snow', date: now }, { kind: 'day', date: now },
+  ];
+  const profile = { weak: [], asym: [], scores: { drop_landing: 'ok' }, done: 8, total: 8 };
+  const program = { done: Object.fromEntries([...Array(9)].map((_, i) => ['k' + i, 1])), program: { weeks: [1, 2, 3, 4, 5, 6] } };
+  const b = Object.fromEntries(badges({ items, profile, program, tests: [], quizPerfect: true, now }).map(x => [x.id, x]));
+  for (const id of ['first_test', 'assessment', 'knee_ok', 'first_workout', 'program_half', 'streak_3', 'first_run', 'slope_day', 'safety']) assert.ok(b[id].earned, id);
+  for (const id of ['program_done', 'streak_6', 'runs_5', 'improved']) assert.ok(!b[id].earned, id);
+  assert.deepEqual([b.program_done.have, b.program_done.need], [9, 18]);
+  const weak = badges({ items, profile: { ...profile, weak: ['knee_control'] }, now });
+  assert.ok(!weak.find(x => x.id === 'knee_ok').earned, 'gyenge térdkontrollnál nincs jelvény');
+  assert.deepEqual(weeklyGoal(items, 2, now), { goal: 2, have: 1, met: false });
+  assert.equal(weeklyGoal(items, 99, now).goal, 3, 'érvénytelen cél helyett 3');
+  assert.deepEqual(newlyEarned([{ id: 'a', earned: true }, { id: 'b', earned: true }, { id: 'c', earned: false }], ['a']), ['b']);
+});
+
+test('kalibrációs csomag: minden havas mérés, videó, kép és beállítás nélkül', async () => {
+  const { calibrationExport } = await import('../js/core/report.js');
+  const items = [
+    { kind: 'snow', id: 'x', date: 2000, sport: 'ski', view: 'side', level: 2, aspect: 1.77, analysis: { ok: true }, coach: { main_issue: { id: 'backseat', what: 'szöveg' }, confidence: 'high', source: 'local' }, frames: [{ t: 0, lm: null }], thumb: 'data:image/jpeg;base64,AAAA', hasVideo: true, feedback: 'up' },
+    { kind: 'snow', id: 'y', date: 1000, sport: 'snowboard', view: 'front', analysis: { ok: false } },
+    { kind: 'workout', date: 1 }, { kind: 'snow', date: 3 },
+  ];
+  const d = calibrationExport(items, new Date(Date.UTC(2026, 10, 29)));
+  assert.equal(d.count, 2);
+  assert.equal(d.runs[0].sport, 'snowboard', 'időrendben');
+  assert.deepEqual(d.runs[1].coach, { main_issue: 'backseat', confidence: 'high', source: 'local' });
+  const txt = JSON.stringify(d);
+  assert.ok(!txt.includes('base64') && !txt.includes('hasVideo') && !txt.includes('szöveg'), 'nincs kép, videójelzés és szabad szöveg');
+  assert.equal(calibrationExport([]).count, 0);
+});
+
+test('kódátnézés javításai: csonka első kanyar, igazítás korlátja', async () => {
+  const { firstTurnStart } = await import('../js/core/compare.js');
+  assert.equal(firstTurnStart({ turns: [{ t0: 0, partial: true }, { t0: 2.1 }, { t0: 3.4 }] }), 2.1, 'a csonka első kanyar kimarad');
+  assert.equal(firstTurnStart({ turns: [{ t0: 0.4, partial: true }] }), 0.4, 'ha csak csonka van, az számít');
+  const s = { blocks: [{ exercise: 'squat', sets: 3, reps: 10 }] };
+  assert.equal(adjustSession(s, { squat: 1000 }).blocks[0].reps, 13, 'a lépcső legfeljebb +3');
+  assert.equal(adjustSession(s, { squat: -50 }).blocks[0].reps, 8, 'a lépcső legalább −2');
+  assert.deepEqual(adjustSession(s, { squat: 'x' }), s, 'érvénytelen érték: változatlan');
+});
+
+test('visszatöltés: a mentés mezőnként ellenőrizve, a hibás rész kimarad', async () => {
+  const { sanitizeBackup } = await import('../js/core/backup.js');
+  const slope = JSON.parse(readFileSync(new URL('../data/slope.json', import.meta.url)));
+  const ctx = { exerciseIds: ['squat', 'deep_squat'], tests: ['deep_squat'], slope, now: Date.UTC(2026, 10, 29) };
+  const d = Date.UTC(2026, 10, 1);
+  const good = {
+    app: 'kanyar', version: 1, settings: { sport: 'snowboard', level: 3, stance: 'goofy', health: { pain: true }, accepted: d, ai: { code: 'x' } },
+    profileResults: { deep_squat: { ok: true, reps: 6, checks: [{ id: 'depth', band: 'ok' }] }, bogus: { ok: true, checks: [] } },
+    program: { created: d, program: { weeks: [{ week: 1, sessions: [{ key: 'strength', blocks: [{ exercise: 'squat', sets: 2, reps: 12 }] }] }] }, done: { '1-0': d, x: 5 }, adjust: { squat: 2, nope: 1, deep_squat: 99 } },
+    items: [
+      { id: 'a1', kind: 'snow', date: d, sport: 'ski', analysis: { metrics: {} }, coach: { main_issue: { what: 'x' } }, hasVideo: true, thumb: 'javascript:alert(1)' },
+      { id: 'a2', kind: 'exercise', date: d, exercise: 'squat', result: { ok: true, reps: 5, checks: [] } },
+      { id: 'a3', kind: 'exercise', date: d, exercise: 'unknown', result: { ok: true, reps: 5, checks: [] } },
+      { id: 'a4', kind: 'workout', date: d, week: 1, session: 0, name: 'Erő', minutes: 20, steps: 10, extra: '<b>' },
+      { id: 'a5', kind: 'day', date: d, snow: 1, vis: 99, tired: 2, note: '<i>x</i>' },
+      { id: '../evil', kind: 'day', date: d }, { id: 'a6', kind: 'virus', date: d }, { id: 'a7', kind: 'day', date: 5 },
+    ],
+    extra: { goal: 4, safetyQuiz: { perfect: d } },
+  };
+  const c = sanitizeBackup(good, ctx);
+  assert.deepEqual(c.settings, { sport: 'snowboard', level: 3, stance: 'goofy', health: { pain: true }, accepted: d }, 'az AI-kód nem jön át');
+  assert.deepEqual(Object.keys(c.assessment), ['deep_squat']);
+  assert.deepEqual(c.program.done, { '1-0': d });
+  assert.deepEqual(c.program.adjust, { squat: 2 });
+  assert.deepEqual(c.items.map(i => i.id), ['a1', 'a2', 'a4', 'a5']);
+  assert.equal(c.items[0].hasVideo, false, 'a videó nincs a mentésben');
+  assert.equal(c.items[0].thumb, null, 'csak data:image kép marad');
+  assert.equal(c.items[2].extra, undefined, 'az edzésbejegyzés csak ismert mezőket kap');
+  assert.equal(c.items[3].vis, null);
+  assert.equal(c.skipped, 4);
+  assert.deepEqual(c.extra, { goal: 4, safetyQuiz: { perfect: d } });
+  assert.equal(sanitizeBackup({ app: 'mas' }, ctx).error, 'format');
+  assert.equal(sanitizeBackup(null, ctx).error, 'format');
+  assert.equal(sanitizeBackup({ app: 'kanyar', version: 1, items: 'x' }, ctx).error, 'items');
+  const badProg = sanitizeBackup({ ...good, program: { program: { weeks: [{ week: 1, sessions: [{ key: 's', blocks: [{ exercise: 'rm -rf', sets: 1, reps: 1 }] }] }] } } }, ctx);
+  assert.equal(badProg.program, null, 'ismeretlen gyakorlatú program kimarad');
+  assert.equal(sanitizeBackup({ ...good, settings: { sport: 'golf', level: 2 } }, ctx).settings, null);
+});

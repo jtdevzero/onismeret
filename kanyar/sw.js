@@ -1,7 +1,7 @@
 /* Kanyar service worker. GENERÁLT FÁJL (kanyar/build.py), ne szerkeszd kézzel.
    Az app váza, a kód és a tananyag telepítéskor a gyorsítótárba kerül. A pózbecslő (kb. 16 MB) az első
    használatkor, vagy a Beállítások „Letöltés offline használatra” gombjával. Az AI-kérések nem mennek át rajta. */
-const SHELL = 'kanyar-shell-c9781bcfde';
+const SHELL = 'kanyar-shell-905c7ae047';
 const VENDOR = 'kanyar-vendor-62fc9e8c57';
 const PRECACHE = [
 "./",
@@ -22,6 +22,8 @@ const PRECACHE = [
 "icons/ui-shield.svg",
 "icons/ui-train.svg",
 "icons/ui-video.svg",
+"js/core/backup.js",
+"js/core/badges.js",
 "js/core/calendar.js",
 "js/core/coach.js",
 "js/core/compare.js",
@@ -30,6 +32,7 @@ const PRECACHE = [
 "js/core/geometry.js",
 "js/core/program.js",
 "js/core/progress.js",
+"js/core/report.js",
 "js/core/series.js",
 "js/core/snow.js",
 "js/core/stance.js",
@@ -44,6 +47,7 @@ const PRECACHE = [
 "js/ui/pose.js",
 "js/ui/recorder.js",
 "js/ui/store.js",
+"js/ui/views-compare.js",
 "js/ui/views-extra.js",
 "js/ui/views-main.js",
 "js/ui/views-slope.js",

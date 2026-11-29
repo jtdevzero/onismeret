@@ -9,6 +9,7 @@ import { buildIcs } from '../core/calendar.js';
 import { prepCoach } from './coach-client.js';
 import { liveCounter, speak } from './live.js';
 import { figureStrip } from './figure.js';
+import { testProgress } from '../core/progress.js';
 
 const pain = () => !!(S.settings.health && S.settings.health.pain);
 const exMap = () => Object.fromEntries(Object.values(D.ex).map(e => [e.id, e]));
@@ -22,6 +23,7 @@ const CHECK_NAMES = {
   depth: 'Mélység', knees_out: 'Térdek kifelé', chest_up: 'Törzstartás', tempo: 'Tempó', knee_line: 'Térd vonala', pelvis_level: 'Medence',
   other_leg_straight: 'Nyújtott láb', hips_high: 'Csípő magassága', rhythm: 'Ritmus', soft_landing: 'Puha érkezés', knee_angle: 'Térdszög',
   steady: 'Stabilitás', straight_line: 'Egyenes testvonal', still: 'Kilengés', hold_time: 'Kitartás', range: 'Mozgástartomány', ankle_range: 'Bokahajlás',
+  even_landing: 'Egyenletes érkezés',
 };
 
 export async function prepView() {
@@ -59,11 +61,23 @@ export async function prepView() {
       h('li', null, link('#/ex/' + e.id, e.name), isAnalyzable(e.id) ? h('span', { class: 'badge' }, 'Elemezhető') : null)))));
   const follow = (D.exercises.workouts[S.settings.sport] || []);
 
+  const BAND = { ok: 'rendben', fix: 'javítandó' }, TREND = { better: ['Javult', 'good'], worse: ['Romlott', 'warn'], same: ['Változatlan', ''] };
+  const tp = testProgress(await itemsAll(), TESTS);
+  const compareCard = tp.length ? card(h('h2', null, 'Előtte–utána'),
+    h('p', { class: 'muted' }, 'Tesztenként az első és a legutóbbi mérésed. Az újrafelmérés a 3. és a 6. héten a legérdemesebb.'),
+    h('ul', { class: 'rows' }, tp.map(t => h('li', null,
+      h('div', { class: 'log-item' },
+        h('strong', null, D.ex[t.test].name),
+        h('span', { class: 'muted small' }, `${fmtDate(t.first.date)} → ${fmtDate(t.last.date)} · javítandó pont: ${t.first.fixes} → ${t.last.fixes}`),
+        t.changed.length ? h('span', { class: 'small' }, t.changed.map(c => `${CHECK_NAMES[c.id] || c.id}: ${BAND[c.from]} → ${BAND[c.to]}`).join(' · ')) : null),
+      h('span', { class: 'badge ' + TREND[t.trend][1] }, TREND[t.trend][0]))))) : null;
+
   return page('Felkészülés',
     pain() ? note('Fájdalmat vagy friss sérülést jeleztél. A program ugrások nélkül készül, és nem javasol nehezítést. Kezdés előtt beszélj orvossal vagy gyógytornásszal.', 'warn') : null,
     card(h('h2', null, 'Mozgásfelmérés'),
       h('p', null, `Nyolc rövid teszt a telefon kamerájával, összesen nagyjából 10 perc. Eddig ${profile.done} / ${profile.total} készült el.`),
       tests, weak, asym),
+    compareCard,
     programCard,
     card(h('h2', null, 'Gyakorlatok'), groups),
     follow.length ? card(h('h2', null, 'Végigkövethető edzések'), videoLinks({ videos: follow, query: S.settings.sport === 'snowboard' ? 'snowboard workout at home' : 'ski fitness workout at home' })) : null,

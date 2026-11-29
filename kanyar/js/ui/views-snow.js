@@ -105,7 +105,7 @@ export async function analysisView(id, onCleanup) {
           h('span', null, M[r.id], h('span', { class: 'muted small' }, ` (${(B[r.id] && B[r.id][r.from]) || r.from} → ${(B[r.id] && B[r.id][r.to]) || r.to})`)),
           h('span', { class: 'badge ' + (r.change === 'better' ? 'good' : r.change === 'worse' ? 'warn' : '') }, LABEL[r.change]))))
         : note('Nincs olyan mutató, amely mindkét felvételen megbízhatóan mérhető volt.', 'small'),
-      link('#/a/' + o.id, 'Az előző elemzés megnyitása'));
+      h('div', { class: 'row' }, link(`#/vs/${it.id}~${o.id}`, 'Videók egymás mellett', 'btn'), link('#/a/' + o.id, 'Az előző elemzés megnyitása')));
     break;
   }
   /* a megadott nézet nem egyezik azzal, amit a testtartás mutat: a tárolt testpontokból újraszámolható, videó nélkül */
@@ -160,7 +160,7 @@ export async function analysisView(id, onCleanup) {
         const el = h('a', { href: url, download: 'kanyar-meres-' + it.id + '.json' });
         document.body.append(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
       })),
-    h('div', { class: 'row' }, link('#/day', 'Mai terv a hegyen', 'btn primary'), btn('Eredmény megosztása', () => shareCard(it)), link('#/snow', 'Új elemzés', 'btn'), link('#/log', 'Napló', 'btn'),
+    h('div', { class: 'row' }, link('#/day', 'Mai terv a hegyen', 'btn primary'), btn('Eredmény megosztása', () => shareCard(it)), link('#/vs/' + id, 'Összevetés', 'btn'), link('#/snow', 'Új elemzés', 'btn'), link('#/log', 'Napló', 'btn'),
       btn('Törlés', async () => { if (confirm('Törlöd ezt az elemzést és a hozzá mentett videót?')) { await itemDelete(id); toast('Törölve.'); location.hash = '#/log'; } }, 'danger')));
 }
 

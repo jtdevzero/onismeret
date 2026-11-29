@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { BONES, KEY_POINTS } from '../core/geometry.js';
 
 /* A t időponthoz legközelebbi mért képkocka (bináris keresés). */
-function frameAt(frames, t) {
+export function frameAt(frames, t) {
   let lo = 0, hi = frames.length - 1;
   while (lo < hi) { const m = (lo + hi) >> 1; if (frames[m].t < t) lo = m + 1; else hi = m; }
   const a = frames[Math.max(0, lo - 1)], b = frames[lo];

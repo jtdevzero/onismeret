@@ -423,20 +423,136 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     await shot('stance');
   });
 
-  await step('mentés fájlba: a belépőkód nem kerül bele', async () => {
+  await step('előtte–utána: az újramért teszt javulása látszik a felkészülés oldalon', async () => {
+    await page.evaluate(async () => {
+      const st = await import('./js/ui/store.js');
+      await st.itemPut({ id: 'retest-1', kind: 'exercise', date: Date.now() + 1000, exercise: 'deep_squat', isTest: true, live: true,
+        result: { ok: true, reps: 6, holdSeconds: null, checks: [{ id: 'depth', band: 'ok', value: 95, unit: 'deg' }, { id: 'knees_out', band: 'ok', value: 0.9, unit: 'ratio' }, { id: 'tempo', band: 'ok', value: 3, unit: 's' }], confidence: 0.9 } });
+    });
+    await go(page, '#/prep');
+    const t = await text();
+    assert.match(t, /Előtte–utána[\s\S]*Mély guggolás \(teszt\)[\s\S]*Térdek kifelé: javítandó → rendben[\s\S]*Javult/);
+    await shot('before-after');
+  });
+
+  await step('videó-összevetés: két lesiklás egymás mellett, léptetés, lejátszás, vonal rajzolása', async () => {
+    const ids = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).filter(i => i.kind === 'snow').map(i => i.id); });
+    assert.ok(ids.length >= 2, 'legalább két elemzés kell');
+    await go(page, '#/a/' + ids[0]);
+    await page.getByRole('link', { name: 'Összevetés', exact: true }).click();
+    await page.waitForFunction(() => (document.documentElement.dataset.view || '').startsWith('#/vs/'));
+    assert.match(await text(), /Melyik lesiklással vessük össze/);
+    await page.locator('a[href^="#/vs/"][href*="~"]').first().click();
+    await page.waitForFunction(() => /~/.test(document.documentElement.dataset.view || ''));
+    assert.equal(await page.locator('.vs-canvas').count(), 2);
+    const timeText = () => page.locator('.vs-slider').inputValue();
+    const t0 = Number(await timeText());
+    await page.getByRole('button', { name: 'Képkocka ▶' }).click();
+    assert.ok(Number(await timeText()) > t0, 'a léptetés előre visz');
+    await page.getByRole('button', { name: 'Lejátszás' }).click();
+    await page.waitForTimeout(400);
+    await page.getByRole('button', { name: 'Szünet' }).click();
+    assert.ok(Number(await timeText()) > t0 + 0.05, 'a lejátszás halad');
+    await page.getByRole('button', { name: 'Vonal rajzolása' }).click();
+    const box = await page.locator('.vs-canvas').first().boundingBox();
+    await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.2);
+    await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.8);
+    const yellow = await page.locator('.vs-canvas').first().evaluate(c => {
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 230 && d[i + 1] > 190 && d[i + 2] < 100) n++;
+      return n;
+    });
+    assert.ok(yellow > 50, 'a rajzolt vonal látszik: ' + yellow);
+    await page.getByText(/rajzolt csontváz fut/).waitFor();
+    await shot('compare');
+    await page.getByRole('button', { name: 'Rajz törlése' }).click();
+  });
+
+  await step('összefoglaló az oktatónak: a naplóból nyílik, tartalmazza a felmérést és az elemzéseket, szövegként megosztható', async () => {
+    await go(page, '#/log');
+    await page.getByRole('link', { name: 'Összefoglaló az oktatónak' }).click();
+    await shown(page, '#/report');
+    const t = await text();
+    assert.match(t, /Mozgásfelmérés[\s\S]*teszt kész/);
+    assert.match(t, /Havas elemzések[\s\S]*Hátraülsz/i);
+    assert.match(t, /Fejlődés[\s\S]*Mély guggolás/i);
+    await shot('report');
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }).catch(() => null), page.getByRole('button', { name: 'Megosztás szövegként' }).click()]);
+    if (dl) {
+      const body = fs.readFileSync(await dl.path(), 'utf8');
+      assert.match(body, /Kanyar – összefoglaló/);
+      assert.ok(!/titkos-kod-123/.test(body));
+    } else {
+      await page.getByText(/Vágólapra másolva/).waitFor();
+    }
+  });
+
+  await step('célok és jelvények: a hibátlan kvíz és a napló jelvényt ad, a heti cél állítható', async () => {
+    /* csak az első válasz számít: rossz válasz után átkattintva nincs jelvény */
+    await go(page, '#/safety');
+    await page.getByText('Csak balról', { exact: true }).click();
+    await page.getByText('Bármelyik oldalról, de bőséges távolsággal', { exact: true }).click();
+    for (const a of ['Neked, mert hátulról érkezel', 'A lehető leghamarabb a pálya szélére húzódom', 'Felnézni a pályán, hogy jön-e valaki',
+      'Lassabban csúszom, hogy mindig meg tudjak állni', 'Segítek, biztosítom a helyet, segítséget hívok, és megadom az adataim']) await page.getByText(a, { exact: true }).click();
+    await page.getByText(/5 \/ 6 jó válasz/).waitFor();
+    assert.equal(await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return await st.kvGet('safetyQuiz', null); }), null, 'átkattintással nem jár jelvény');
+    await go(page, '#/safety');
+    const answers = ['Neked, mert hátulról érkezel', 'A lehető leghamarabb a pálya szélére húzódom', 'Felnézni a pályán, hogy jön-e valaki',
+      'Bármelyik oldalról, de bőséges távolsággal', 'Lassabban csúszom, hogy mindig meg tudjak állni', 'Segítek, biztosítom a helyet, segítséget hívok, és megadom az adataim'];
+    for (const a of answers) await page.getByText(a, { exact: true }).click();
+    await page.getByText(/6 \/ 6 jó válasz/).waitFor();
+    await go(page, '#/log');
+    await page.getByRole('link', { name: 'Célok és jelvények' }).click();
+    await shown(page, '#/badges');
+    let t = await text();
+    assert.match(t, /Szabálytudó[\s\S]*Új![\s\S]*Megszerezve|Szabálytudó\s*Új!/);
+    assert.match(t, /Elindultál/);
+    assert.ok(await page.locator('.bdg.on').count() >= 4, 'több jelvény is megvan');
+    await page.getByText('2 edzés', { exact: true }).click();
+    await page.getByText(/\d+ \/ 2 edzés/).waitFor();
+    await shot('badges');
+    await go(page, '#/badges');
+    assert.doesNotMatch(await text(), /Új!/, 'a második látogatáskor már nem új');
+    assert.match(await text(), /\d+ \/ 2 edzés/, 'a heti cél megmarad');
+  });
+
+  await step('kalibrációs csomag: az összes havas mérés egy fájlban, kép nélkül', async () => {
+    await go(page, '#/settings');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mérési adatok mind egy fájlban' }).click()]);
+    assert.equal(dl.suggestedFilename(), 'kanyar-kalibracio.json');
+    const data = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+    assert.equal(data.kind, 'calibration');
+    assert.ok(data.count >= 2 && data.runs.every(r => Array.isArray(r.frames)));
+    const raw = JSON.stringify(data);
+    assert.ok(!raw.includes('data:image') && !raw.includes('titkos-kod-123'), 'kép és belépőkód nincs benne');
+    await page.getByText(/elemzés mérési adatai egy fájlban/).waitFor();
+  });
+
+  await step('mentés fájlba és visszatöltés: a belépőkód nem kerül bele, a hibás bejegyzés kimarad', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);
     const data = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
     assert.equal(data.app, 'kanyar');
     assert.ok(data.items.length >= 3);
     assert.ok(!JSON.stringify(data).includes('titkos-kod-123'));
+    /* visszatöltés: a saját mentés plusz egy új és két hibás bejegyzés; a hibás kimarad, a szöveg nem lesz HTML */
+    data.items.push({ id: 'import-day-1', kind: 'day', date: Date.now() - 864e5, sport: 'ski', snow: 0, vis: 9, tired: 1, note: '<img src=x onerror=alert(1)> importált nap' },
+      { id: 'bad one!', kind: 'day', date: Date.now() }, { id: 'evil-snow', kind: 'snow', date: Date.now(), sport: 'ski', analysis: 'x', coach: {} });
+    page.once('dialog', d => d.accept());
+    await page.setInputFiles('input[type=file][accept^="application/json"]', { name: 'kanyar-mentes.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) });
+    await page.getByText(/bejegyzés visszatöltve, 2 hibás kimaradt/).waitFor();
+    await go(page, '#/log');
+    assert.match(await text(), /<img src=x onerror=alert\(1\)> importált nap/, 'a jegyzet szövegként jelenik meg');
+    assert.equal(await page.locator('.log img').count(), 0);
+    await go(page, '#/settings');
+    assert.equal(await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.kvGet('settings', {})).ai.code; }), 'titkos-kod-123', 'az AI-beállítás megmarad');
   });
 
   await step('akadálymentesség (axe, WCAG 2 A/AA): a fő képernyőkön nincs hiba', async () => {
     const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-    const snowId = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).find(i => i.kind === 'snow').id; });
+    const [snowId, snowId2] = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).filter(i => i.kind === 'snow').map(i => i.id); });
     const found = [];
-    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/settings', '#/start']) {
+    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/vs/' + snowId + '~' + snowId2, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/badges', '#/settings', '#/start']) {
       await go(page, hash);
       await page.evaluate(src => { if (!window.axe) (0, eval)(src); }, axe).catch(() => {});
       if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe }).catch(() => {});
