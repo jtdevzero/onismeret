@@ -9,9 +9,16 @@
   ];
   S.avatarPrefs = S.avatarPrefs && typeof S.avatarPrefs === 'object' && !Array.isArray(S.avatarPrefs) ? S.avatarPrefs : {};
   const avatarFor = name => AVATARS.find(x => x[0] === S.avatarPrefs[name]) || AVATARS[0];
+  const sharedResults = () => {
+    try {
+      const parsed=JSON.parse(localStorage.getItem('tarsas.shared.results.v1') || '[]');
+      return Array.isArray(parsed) ? parsed.slice(-120).filter(x=>x&&Array.isArray(x.entries)) : [];
+    } catch { return []; }
+  };
+  const combinedResults = () => [...(Array.isArray(R.results) ? R.results : []),...sharedResults()];
   const statsFor = name => {
     let games = 0, wins = 0, points = 0;
-    for (const result of Array.isArray(R.results) ? R.results : []) {
+    for (const result of combinedResults()) {
       if (!result || !Array.isArray(result.entries)) continue;
       const rows = result.entries.filter(x => x && typeof x.name === 'string' && Number.isFinite(Number(x.points)));
       const mine = rows.find(x => x.name === name);
@@ -27,7 +34,8 @@
     ${S.players.map((name,i)=>{
       const character=avatarFor(name), stat=statsFor(name), active=localStorage.getItem('tarsas.shared.activePlayer.v1') === JSON.stringify(name);
       return `<article class="profile-card"><div class="profile-face" aria-hidden="true">${character[1]}</div><div class="profile-info"><h3>${esc(name)}</h3><p>${stat.games} eredmény · ${stat.wins} első hely · ${stat.points} játékpont</p><div class="profile-picker" role="group" aria-label="${esc(name)} avatárja">${AVATARS.map(a=>`<button type="button" data-a="profileAvatar" data-v="${i}:${a[0]}" class="profile-choice ${a[0]===character[0]?'chosen':''}" aria-label="${esc(a[2])}" aria-pressed="${a[0]===character[0]}">${a[1]}</button>`).join('')}</div></div><button type="button" class="btn ${active?'primary':'ghost'}" data-a="profileActive" data-v="${i}" aria-pressed="${active}">${active?'Aktív játékos':'Én vagyok'}</button></article>`;
-    }).join('') || '<p class="muted">Először adj hozzá játékosokat!</p>'}</section>`;
+    }).join('') || '<p class="muted">Először adj hozzá játékosokat!</p>'}
+    <div class="profile-history"><h3>Eredménynapló</h3><p>${combinedResults().length} mentett eredmény ezen a készüléken. Az aktív játékot a napló törlése nem állítja vissza.</p><div class="btn-row"><button class="btn ghost" data-a="profileExport">Eredmények exportálása</button><button class="btn ghost" data-a="profileClearHistory">Eredménynapló törlése</button></div></div></section>`;
   A.profileAvatar = value => {
     const [i,id] = String(value).split(':');
     const name = S.players[Number(i)];
@@ -39,5 +47,18 @@
     if (typeof name !== 'string') return false;
     try { localStorage.setItem('tarsas.shared.activePlayer.v1',JSON.stringify(name)); }
     catch { return false; }
+  };
+  A.profileExport = () => {
+    const data={version:1,exportedAt:new Date().toISOString(),results:combinedResults()};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    const link=document.createElement('a');link.href=url;link.download='tarsasest-eredmenyek.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    return false;
+  };
+  A.profileClearHistory = () => {
+    if (!confirm('Biztosan törlöd a helyben mentett eredménynaplót? A művelet nem vonható vissza.')) return false;
+    R.results=[];
+    try { localStorage.removeItem('tarsas.results.v1');localStorage.removeItem('tarsas.shared.results.v1'); }
+    catch { /* Browser storage may be unavailable. */ }
   };
 })();

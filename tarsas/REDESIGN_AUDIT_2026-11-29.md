@@ -77,3 +77,13 @@ A szűréshez a kártyák strukturált `data-*` metaadatot kaptak; a katalógus 
 5. Az elérhető helyi eredményekből profilonként játék-, elsőhely- és pontszámösszesítés látszik; automatizált regressziós tesztek védik az adatkapcsolatot.
 
 **Korlát:** az emoji-avatarok csak funkcionális első körös elemek, nem minősülnek kész, saját prémium 3D/2.5D illusztrációnak. Az eredmények jelenleg a meglévő session-adatforrást tükrözik, nem teljes, eszközök között szinkronizált profilok.
+
+## Ötödik kör — Studio arculat és tartós eredmények, v43
+
+- Teljes, egységesített Studio vizuális CSS-réteg a kezdőlap, katalógus, játékborítók, mobilnavigáció, profilok és panelkomponensek számára; adaptív 360/620/800/1120 px töréspontok, kontrasztos fókuszjelzés és reduced-motion.
+- Duplikált kezdőlap-hero és élő kvízajánló eltávolítása a megjelenítésből; játékok és állapotok megmaradnak.
+- Az eredményadatok a meglévő session mellett `tarsas.results.v1` helyi tartós tárolóba kerülnek, régi session-adatokkal azonosító alapján egyesítve.
+- A játékosstatisztika a különálló játékok `tarsas.shared.results.v1` helyi naplóját is összesíti.
+- Eredménynapló JSON-export és kifejezett megerősítést kérő törlési lehetőség.
+
+**Korlát:** a Studio egy egységes vizuális réteg a jelenlegi CSS-architektúra felett, nem az összes különálló játék teljes képernyőszintű újratervezése. Eszközön végzett vizuális ellenőrzés és teljes WCAG-audit még szükséges.

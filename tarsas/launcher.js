@@ -49,6 +49,7 @@
     </div>
   </section>` + originalHome()
     .replace(/<section class="portal-hero"[\s\S]*?<\/section>/, '')
+    .replace(/<section class="hub-entry" aria-labelledby="live-quiz-title">[\s\S]*?<\/section>/, '')
     .replace(/(<div class="games">)/, searchMarkup() + '$1');
 
   A.launchBrowse = () => {
