@@ -1,0 +1,122 @@
+[
+  {
+    "id": "portrait-einstein",
+    "name": "Albert Einstein",
+    "answers": [
+      "Albert Einstein",
+      "Isaac Newton",
+      "Niels Bohr",
+      "Max Planck"
+    ],
+    "image": "images/person-einstein.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_(Nobel).png",
+    "title": "File:Albert Einstein (Nobel).png",
+    "license": "Public domain",
+    "artist": "<bdi>Possibly <a href=\"https://en.wikipedia.org/wiki/en:Herman_Mishkin\" class=\"extiw\" title=\"w:en:Herman Mishkin\"><span title=\"Russian American photographer (1871–1948)\">Herman Mishkin</span></a></bdi>"
+  },
+  {
+    "id": "portrait-curie",
+    "name": "Marie Curie",
+    "answers": [
+      "Marie Curie",
+      "Ada Lovelace",
+      "Rosalind Franklin",
+      "Lise Meitner"
+    ],
+    "image": "images/person-curie.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Marie_Curie_-_Henri_Manuel.jpg",
+    "title": "File:Marie Curie - Henri Manuel.jpg",
+    "license": "Public domain",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Henri_Manuel\" class=\"extiw\" title=\"w:en:Henri Manuel\"><span title=\"French photographer (1874–1947)\">Henri Manuel</span></a></bdi>"
+  },
+  {
+    "id": "portrait-tesla",
+    "name": "Nikola Tesla",
+    "answers": [
+      "Nikola Tesla",
+      "Thomas Edison",
+      "Alexander Graham Bell",
+      "Guglielmo Marconi"
+    ],
+    "image": "images/person-tesla.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:NSRW_Tesla_Nikola.jpg",
+    "title": "File:NSRW Tesla Nikola.jpg",
+    "license": "Public domain",
+    "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>"
+  },
+  {
+    "id": "portrait-darwin",
+    "name": "Charles Darwin",
+    "answers": [
+      "Charles Darwin",
+      "Louis Pasteur",
+      "Gregor Mendel",
+      "Alfred Nobel"
+    ],
+    "image": "images/person-darwin.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_by_Julia_Margaret_Cameron,_c._1868.jpg",
+    "title": "File:Charles Darwin by Julia Margaret Cameron, c. 1868.jpg",
+    "license": "Public domain",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Julia_Margaret_Cameron\" class=\"extiw\" title=\"w:en:Julia Margaret Cameron\"><span title=\"British photographer (1815–1879)\">Julia Margaret Cameron</span></a></bdi> / <bdi><a href=\"https://en.wikipedia.org/wiki/User:Adam_Cuerden\" class=\"extiw\" title=\"en:User:Adam Cuerden\">Adam Cuerden</a></bdi>"
+  },
+  {
+    "id": "portrait-lovelace",
+    "name": "Ada Lovelace",
+    "answers": [
+      "Ada Lovelace",
+      "Florence Nightingale",
+      "Jane Austen",
+      "Mary Shelley"
+    ],
+    "image": "images/person-lovelace.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_Chalon_portrait.jpg",
+    "title": "File:Ada Lovelace Chalon portrait.jpg",
+    "license": "Public domain",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Alfred_Edward_Chalon\" class=\"extiw\" title=\"w:en:Alfred Edward Chalon\"><span title=\"Swiss-born British portrait painter (1780–1860)\">Alfred Edward Chalon</span></a></bdi>"
+  },
+  {
+    "id": "portrait-beethoven",
+    "name": "Ludwig van Beethoven",
+    "answers": [
+      "Ludwig van Beethoven",
+      "Wolfgang Amadeus Mozart",
+      "Joseph Haydn",
+      "Franz Schubert"
+    ],
+    "image": "images/person-beethoven.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Beethoven.jpg",
+    "title": "File:Beethoven.jpg",
+    "license": "Public domain",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Joseph_Karl_Stieler\" class=\"extiw\" title=\"w:en:Joseph Karl Stieler\"><span title=\"German painter (1781–1858)\">Joseph Karl Stieler</span></a></bdi>"
+  },
+  {
+    "id": "portrait-mozart",
+    "name": "Wolfgang Amadeus Mozart",
+    "answers": [
+      "Wolfgang Amadeus Mozart",
+      "Johann Sebastian Bach",
+      "Franz Liszt",
+      "Richard Wagner"
+    ],
+    "image": "images/person-mozart.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbara_Krafft_-_Portr%C3%A4t_Wolfgang_Amadeus_Mozart_(1819).jpg",
+    "title": "File:Barbara Krafft - Porträt Wolfgang Amadeus Mozart (1819).jpg",
+    "license": "Public domain",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Barbara_Krafft\" class=\"extiw\" title=\"w:en:Barbara Krafft\"><span title=\"Austrian painter (1764-1825)\">Barbara Krafft</span></a></bdi>"
+  },
+  {
+    "id": "portrait-newton",
+    "name": "Isaac Newton",
+    "answers": [
+      "Isaac Newton",
+      "Galileo Galilei",
+      "Johannes Kepler",
+      "René Descartes"
+    ],
+    "image": "images/person-newton.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg",
+    "title": "File:Portrait of Sir Isaac Newton, 1689.jpg",
+    "license": "Public domain",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Godfrey_Kneller\" class=\"extiw\" title=\"w:en:Godfrey Kneller\"><span title=\"German-born British painter (1646–1723)\">Godfrey Kneller</span></a></bdi>"
+  }
+]
