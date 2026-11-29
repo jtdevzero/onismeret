@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { handle } from './worker.js';
+
+function db() {
+  const sqlite = new DatabaseSync(':memory:');
+  sqlite.exec('PRAGMA foreign_keys=ON');
+  sqlite.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  sqlite.exec(readFileSync(new URL('./0001_avatars.sql', import.meta.url), 'utf8'));
+  return {
+    prepare(sql) {
+      const stmt = sqlite.prepare(sql);
+      return { bind(...values) { return { run: async () => stmt.run(...values), first: async () => stmt.get(...values) || null, all: async () => ({ results: stmt.all(...values) }) }; } };
+    },
+    async batch(statements) {
+      sqlite.exec('BEGIN');
+      try { const results=[]; for (const statement of statements) results.push(await statement.run()); sqlite.exec('COMMIT'); return results; }
+      catch(e) { sqlite.exec('ROLLBACK'); throw e; }
+    }
+  };
+}
+function req(path, { method='GET', token='', hostToken='', body }={}) {
+  return new Request('https://example.test/api/'+path, { method, headers: { ...(token ? {authorization:'Bearer '+token} : {}), ...(hostToken ? {'x-host-token':hostToken} : {}), ...(method==='POST' ? {'content-type':'application/json'} : {}) }, ...(method==='POST' ? {body:JSON.stringify(body||{})} : {}) });
+}
+async function call(database, path, options, now=1000000) {
+  const response=await handle(req(path,options), {DB:database},now);
+  return {...await response.json(),httpStatus:response.status};
+}
+
+for (const mode of ['stage','phones']) test(`${mode}: két telefon, élő pontozás és ranglista`, async () => {
+  const database=db();
+  const host=await call(database,'rooms',{method:'POST',body:{mode,name:'Dani',avatar:'🐉',pack:13}});
+  assert.equal(host.httpStatus,200);
+  assert.match(host.code,/^[A-Z2-9]{6}$/);
+  const guest=await call(database,'join',{method:'POST',body:{code:host.code,name:'Anna',avatar:'🦄'}});
+  assert.equal(guest.httpStatus,200);
+  const path='rooms/'+host.code;
+  const h={token:host.token,hostToken:host.hostToken};
+  const g={token:guest.token};
+  assert.equal((await call(database,path,g)).players.length,2);
+  assert.equal((await call(database,path,g)).players.find(p=>p.name==='Anna').avatar,'🦄');
+  assert.match((await call(database,path,h)).pack,/Állatvilág/);
+  assert.equal((await call(database,path+'/start',{method:'POST',...g})).httpStatus,403);
+  const started=await call(database,path+'/start',{method:'POST',...h});
+  assert.equal(started.httpStatus,200);
+  assert.equal(started.question.correct,undefined,'Ne szivárogjon ki a helyes válasz a kör alatt');
+  assert.equal(started.mode,mode);
+  const correctIndex = (await import('./questions.js')).QUESTIONS.find(q=>q.q===started.question.text).correct;
+  await call(database,path+'/answer',{method:'POST',...g,body:{choice:correctIndex}},1001000);
+  await call(database,path+'/answer',{method:'POST',...h,body:{choice:(correctIndex+1)%4}},1002000);
+  const replay=await call(database,path+'/answer',{method:'POST',...g,body:{choice:(correctIndex+1)%4}},1003000);
+  assert.equal(replay.countAnswered,2,'Egy játékos csak egyszer válaszolhat');
+  assert.equal(replay.players.find(p=>p.name==='Anna').score,0,'A válaszok a felfedés előtt nem járnak ponttal');
+  const reveal=await call(database,path+'/reveal',{method:'POST',...h},1005000);
+  assert.equal(reveal.question.correct,correctIndex);
+  assert.equal(reveal.players[0].name,'Anna');
+  assert.ok(reveal.players[0].score>=100);
+  const second=await call(database,path+'/next',{method:'POST',...h},1006000);
+  assert.equal(second.round,1);
+  assert.ok(second.players[0].score>=100,'Az előző kör eredménye megmarad');
+  assert.equal((await call(database,'join',{method:'POST',body:{code:host.code,name:'Késő'}})).httpStatus,409);
+  assert.equal((await call(database,path+'/answer',{method:'POST',...g,body:{choice:0}},1032000)).httpStatus,409,'Lejárt idő után nincs válasz');
+});
+
+test('100 tematikus kvízforduló, 100 különböző feladat, 8 ismétlés nélküli kérdés',async()=>{
+  const {QUESTIONS,PACKS,questionsForPack}=await import('./questions.js');
+  assert.equal(QUESTIONS.length,100);
+  assert.equal(PACKS.length,100);
+  for(const p of PACKS){const ids=questionsForPack(p.id);assert.equal(ids.length,8);assert.equal(new Set(ids).size,8);}
+  for(const q of QUESTIONS){assert.equal(q.a.length,4);assert.equal(new Set(q.a).size,4);assert.ok(q.correct>=0&&q.correct<4);}
+});
+
+test('Hibás kód és jogosulatlan szobavezérlés elutasítása', async () => {
+  const database=db();
+  assert.equal((await call(database,'join',{method:'POST',body:{code:'XXXXXX',name:'Évi'}})).httpStatus,404);
+  assert.equal((await call(database,'rooms',{method:'POST',body:{mode:'invalid',name:'Évi'}})).httpStatus,400);
+  const host=await call(database,'rooms',{method:'POST',body:{mode:'stage',name:'Évi'}});
+  assert.equal((await call(database,'rooms/'+host.code,{})).httpStatus,401);
+  assert.equal((await call(database,'join',{method:'POST',body:{code:host.code,name:'Évi'}})).httpStatus,409);
+});

@@ -1,0 +1,124 @@
+import { QUESTIONS, PACKS, questionsForPack } from './questions.js';
+
+const ORIGINS = new Set(['https://jtdevzero.github.io', 'http://localhost:3000', 'http://127.0.0.1:3000']);
+const CLOCK = 25000;
+const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
+const fail = (message, status = 400) => json({ error: message }, status);
+const token = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), n => n.toString(16).padStart(2, '0')).join('');
+const code = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), n => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('');
+const normalize = name => String(name ?? '').trim().replace(/\s+/g, ' ').slice(0, 24);
+const AVATARS = ['🦊','🐻','🐼','🐸','🐰','🦄','🐉','🧙','🧚','🦁','🐙','🐧'];
+const avatar = value => AVATARS.includes(value) ? value : AVATARS[0];
+const headerToken = req => (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+
+export async function handle(request, env, now = Date.now()) {
+  if (!env?.DB) return fail('Az adatbázis nincs beállítva.', 503);
+  const u = new URL(request.url);
+  const path = u.pathname.replace(/^\/api/, '').replace(/\/$/, '') || '/';
+  const method = request.method;
+  let payload = {};
+  if (method === 'POST') {
+    try { payload = await request.json(); } catch { return fail('Érvénytelen kérés.'); }
+  }
+  try {
+    if (path === '/rooms' && method === 'POST') {
+      if (!['stage', 'phones'].includes(payload.mode)) return fail('Válassz játékmódot.');
+      const name = normalize(payload.name);
+      if (!name) return fail('Add meg a neved.');
+      const hostToken = token(), playerToken = token(), playerId = token();
+      const pack = Number.isInteger(payload.pack) && PACKS[payload.pack] ? payload.pack : 0;
+      const order = questionsForPack(pack);
+      for (let attempts = 0; attempts < 4; attempts++) {
+        const roomCode = code();
+        try {
+          await env.DB.batch([
+            env.DB.prepare('INSERT INTO rooms(code,host_token,mode,question_order,created_at,pack) VALUES(?,?,?,?,?,?)').bind(roomCode, hostToken, payload.mode, JSON.stringify(order), now, pack),
+            env.DB.prepare('INSERT INTO players(id,room_code,name,token,joined_at,avatar) VALUES(?,?,?,?,?,?)').bind(playerId, roomCode, name, playerToken, now, avatar(payload.avatar))
+          ]);
+          return json({ code: roomCode, token: playerToken, hostToken });
+        } catch (err) { if (!String(err).includes('UNIQUE')) throw err; }
+      }
+      return fail('Nem sikerült szobát létrehozni.', 503);
+    }
+    if (path === '/join' && method === 'POST') {
+      const roomCode = String(payload.code || '').trim().toUpperCase();
+      const name = normalize(payload.name);
+      if (!/^[A-Z2-9]{6}$/.test(roomCode) || !name) return fail('Hatkarakteres szobakód és név szükséges.');
+      const room = await env.DB.prepare('SELECT status FROM rooms WHERE code=?').bind(roomCode).first();
+      if (!room) return fail('Nincs ilyen szoba.', 404);
+      if (room.status !== 'lobby') return fail('A játék már elkezdődött.', 409);
+      const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM players WHERE room_code=?').bind(roomCode).first();
+      if (count.n >= 24) return fail('A szoba megtelt.', 409);
+      const existing = await env.DB.prepare('SELECT id FROM players WHERE room_code=? AND name=? COLLATE NOCASE').bind(roomCode, name).first();
+      if (existing) return fail('Ez a név már foglalt ebben a szobában.', 409);
+      const playerToken = token();
+      await env.DB.prepare('INSERT INTO players(id,room_code,name,token,joined_at,avatar) SELECT ?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM rooms WHERE code=? AND status=\'lobby\')').bind(token(), roomCode, name, playerToken, now, avatar(payload.avatar), roomCode).run();
+      return json({ code: roomCode, token: playerToken });
+    }
+    const match = path.match(/^\/rooms\/([A-Z2-9]{6})(?:\/(start|answer|reveal|next))?$/);
+    if (!match) return fail('Ismeretlen végpont.', 404);
+    const [, roomCode, action] = match;
+    const room = await env.DB.prepare('SELECT * FROM rooms WHERE code=?').bind(roomCode).first();
+    if (!room) return fail('A szoba nem található.', 404);
+    const bearer = headerToken(request);
+    const player = await env.DB.prepare('SELECT id,name FROM players WHERE room_code=? AND token=?').bind(roomCode, bearer).first();
+    if (!player) return fail('Érvénytelen játékosazonosító.', 401);
+    const host = request.headers.get('x-host-token') === room.host_token;
+    const order = JSON.parse(room.question_order);
+    const q = QUESTIONS[order[room.round]];
+    const expired = room.status === 'question' && now >= room.round_started + CLOCK;
+    if (action) {
+      if (method !== 'POST') return fail('A művelethez POST szükséges.', 405);
+      if (action === 'answer') {
+        if (room.status !== 'question' || expired) return fail('Ez a kör már lezárult.', 409);
+        if (!Number.isInteger(payload.choice) || payload.choice < 0 || payload.choice >= q.a.length) return fail('Érvénytelen válasz.');
+        await env.DB.prepare('INSERT OR IGNORE INTO answers(room_code,player_id,round,choice,answered_at,round_started) VALUES(?,?,?,?,?,?)').bind(roomCode, player.id, room.round, payload.choice, now, room.round_started).run();
+      } else {
+        if (!host) return fail('Csak a házigazda vezérelheti a játékot.', 403);
+        if (action === 'start' && room.status === 'lobby') await env.DB.prepare("UPDATE rooms SET status='question',round_started=? WHERE code=? AND status='lobby'").bind(now, roomCode).run();
+        else if (action === 'reveal' && room.status === 'question') await env.DB.prepare("UPDATE rooms SET status='reveal' WHERE code=? AND status='question'").bind(roomCode).run();
+        else if (action === 'next' && room.status === 'reveal') await env.DB.prepare("UPDATE rooms SET round=round+1,status=?,round_started=? WHERE code=? AND status='reveal'").bind(room.round + 1 >= order.length ? 'finished' : 'question', now, roomCode).run();
+        else return fail('Ez a művelet most nem végezhető el.', 409);
+      }
+    } else if (method !== 'GET') return fail('A művelet nem támogatott.', 405);
+    const updated = await env.DB.prepare('SELECT status,round,round_started,mode FROM rooms WHERE code=?').bind(roomCode).first();
+    const players = (await env.DB.prepare('SELECT id,name,avatar FROM players WHERE room_code=? ORDER BY joined_at,id').bind(roomCode).all()).results;
+    const answers = (await env.DB.prepare('SELECT player_id,round,choice,answered_at,round_started FROM answers WHERE room_code=?').bind(roomCode).all()).results;
+    const revealed = updated.status === 'reveal' || updated.status === 'finished';
+    const leaderboard = players.map(p => {
+      const score = answers.reduce((sum, a) => {
+        if (a.player_id !== p.id || (a.round >= updated.round && !revealed)) return sum;
+        const question = QUESTIONS[order[a.round]];
+        if (a.choice !== question.correct) return sum;
+        const bonus = Math.max(0, Math.floor((CLOCK - Math.max(0, a.answered_at - a.round_started)) / 5000));
+        return sum + 100 + Math.min(5, bonus) * 10;
+      }, 0);
+      return { name: p.name, avatar: p.avatar, score, id: p.id };
+    }).sort((a,b) => b.score - a.score || a.name.localeCompare(b.name, 'hu'));
+    const current = QUESTIONS[order[Math.min(updated.round, order.length - 1)]];
+    const result = { code: roomCode, mode: updated.mode, status: updated.status, round: updated.round, total: order.length,
+      deadline: updated.round_started + CLOCK, serverTime: now, host, you: player.id,
+      pack: PACKS[room.pack]?.title || PACKS[0].title,
+      players: leaderboard.map(({ name, avatar, score, id }) => ({ name, avatar, score, isYou: id === player.id })),
+      answered: answers.some(a => a.player_id === player.id && a.round === updated.round),
+      countAnswered: answers.filter(a => a.round === updated.round).length };
+    if (updated.status !== 'lobby') result.question = { category: current.category, text: current.q, options: current.a, ...(revealed ? { correct: current.correct } : {}) };
+    return json(result);
+  } catch (err) {
+    console.error('quiz api', err);
+    return fail('Átmeneti szerverhiba.', 500);
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get('origin');
+    if (origin && !ORIGINS.has(origin) && origin !== new URL(request.url).origin) return fail('Nem engedélyezett eredet.', 403);
+    const headers = { 'access-control-allow-origin': origin || new URL(request.url).origin, 'vary': 'Origin', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'Authorization, Content-Type, X-Host-Token' };
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    const response = await handle(request, env);
+    const output = new Response(response.body, response);
+    for (const [k,v] of Object.entries(headers)) output.headers.set(k,v);
+    return output;
+  }
+};
