@@ -25,18 +25,18 @@ Minden játékhoz ellenőrizendő: csomag és körhossz, szükség esetén feln�
 
 - [ ] Közelebb hozzád (`closer`)
 - [ ] Flörtradar (`radar`)
-- [ ] Felelsz vagy mersz? (`truth`)
-- [ ] Mennyire ismersz? (`match`)
+- [ ] Igazság vagy kihívás (`truth`)
+- [ ] Igen, nem, talán (`match`)
 - [ ] Szexről őszintén (`honest`)
-- [ ] Páros kvíz (`quiz`)
-- [ ] Közös emlékek (`memories`)
-- [ ] Közös jövő (`future`)
-- [ ] Bakancslista (`bucket`)
-- [ ] Pörgess és cselekedj (`spin`)
+- [ ] Mennyire ismersz? (`quiz`)
+- [ ] Emlékösvény (`memories`)
+- [ ] Jövőnk mozaikja (`future`)
+- [ ] Közös bakancslista (`bucket`)
+- [ ] Pajzán pörgető (`spin`)
 - [ ] Szerepjáték (`scene`)
-- [ ] Kockajáték (`dice`)
-- [ ] Kívánságok (`wish`)
-- [ ] Páros Jackpot (`jackpot`)
+- [ ] Póz- és helyszínkocka (`dice`)
+- [ ] Titkos kívánság (`wish`)
+- [ ] Vágyjackpot (`jackpot`)
 
 ## 3. Szerkesztői és biztonsági ellenőrzés
 
