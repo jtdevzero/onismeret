@@ -48,8 +48,7 @@ const GAMES = {
     desc: 'Nyugodt beszélgetés a közelségről, vágyakról, határokról és figyelemről.',
     type: 'talk',
     time: '15–25 perc',
-    adult: true,
-    defaultPack: 'taboo'
+    adult: true
   },
   quiz: {
     name: 'Mennyire ismersz?',
@@ -141,6 +140,7 @@ try {
     prefs.names = p.names.map((x, i) => (typeof x === 'string' && x.trim() ? x.trim().slice(0, 24) : prefs.names[i]));
 } catch {}
 let moodLight = false,
+  feedbackEnabled = false,
   installPrompt = null;
 let adult = false,
   run = null,
@@ -151,9 +151,19 @@ let adult = false,
   arc = null;
 // Közös lista és jelölt kártyák: alapból csak memóriában, tárolás külön kapcsolóval (külön kulcsok).
 const TOGETHER_KEY = 'paros.together.v1',
-  MARKS_KEY = 'paros.marks.v1';
+  MARKS_KEY = 'paros.marks.v1',
+  GAME_FAV_KEY = 'paros.favorite-games.v1';
 let together = { remember: false, items: [] },
-  marks = { remember: false, fav: [], never: [] };
+  marks = { remember: false, fav: [], never: [] },
+  favoriteGames = { remember: false, keys: [] };
+try {
+  const stored = JSON.parse(localStorage.getItem(GAME_FAV_KEY));
+  if (stored && Array.isArray(stored.keys))
+    favoriteGames = {
+      remember: true,
+      keys: [...new Set(stored.keys.filter(key => typeof key === 'string' && Object.hasOwn(GAMES, key)))]
+    };
+} catch {}
 try {
   const t = JSON.parse(localStorage.getItem(TOGETHER_KEY));
   if (t && Array.isArray(t.items))
@@ -183,6 +193,7 @@ function saveStore(key, on, data) {
 }
 const saveTogether = () => saveStore(TOGETHER_KEY, together.remember, { items: together.items });
 const saveMarks = () => saveStore(MARKS_KEY, marks.remember, { fav: marks.fav, never: marks.never });
+const saveFavoriteGames = () => saveStore(GAME_FAV_KEY, favoriteGames.remember, { keys: favoriteGames.keys });
 // Saját kártyák: alapból csak memóriában; a tárolás külön kapcsolóval kérhető.
 const CUSTOM_KEY = 'paros.custom.v1',
   KIND = { talk: 'Beszélgetés', truth: 'Igazság', dare: 'Kihívás' };
@@ -365,19 +376,29 @@ const progress = s =>
   `${s.short ? `<p class="muted small">A határaitok miatt ez a kör ${s.deck.length} kártyás.</p>` : ''}<div class="counter">${esc(s.packName)} · ${s.pos + 1} / ${s.deck.length}${s.opts.score ? ` · ${esc(s.names[0])} ${s.points[0]} – ${s.points[1]} ${esc(s.names[1])}` : ''}</div><progress max="${s.deck.length}" value="${s.pos + 1}" aria-label="Haladás"></progress>`;
 const pass = () =>
   `<div class="actions">${btn('pass', 'Passzolok')}${btn('stop', 'Kör lezárása')}</div><p class="muted small">Passzolni bármikor lehet, indoklás nélkül. Egy válasz sem ígéret vagy kötelezettség.</p>`;
-const MOODS = { talk: 'Beszélgetős', play: 'Játékos', spicy: 'Pajzán' };
+const MOODS = { talk: 'Beszélgetős', laugh: 'Nevetős', romance: 'Romantikus', play: 'Játékos', spicy: 'Pajzán' };
 const PLAN = [
   [10, 'talk', 1, 'closer', 'base', 6],
   [20, 'talk', 1, 'memories', 'base', 12],
   [30, 'talk', 2, 'future', 'base', 12],
   [30, 'talk', 2, 'honest', 'intimacy', 12],
   [60, 'talk', 3, 'honest', 'frank', 24],
+  [10, 'laugh', 1, 'closer', 'abszurd', 6],
+  [20, 'laugh', 1, 'radar', 'dilemmas', 8],
+  [30, 'laugh', 1, 'truth', 'base', 12],
+  [60, 'laugh', 2, 'closer', 'abszurd', 24],
+  [10, 'romance', 1, 'closer', 'base', 6],
+  [20, 'romance', 1, 'memories', 'base', 12],
+  [30, 'romance', 2, 'future', 'base', 12],
+  [60, 'romance', 2, 'closer', 'base', 24],
   [10, 'play', 1, 'quiz', 'base', 4],
   [20, 'play', 1, 'radar', 'base', 8],
   [30, 'play', 2, 'radar', 'chemistry', 8],
   [30, 'play', 2, 'truth', 'spark', 12],
   [30, 'play', 3, 'radar', 'fire', 8],
   [60, 'play', 3, 'truth', 'naughty', 24],
+  [10, 'spicy', 1, 'truth', 'base', 6],
+  [20, 'spicy', 1, 'radar', 'base', 8],
   [10, 'spicy', 2, 'match', 'desires', 4],
   [10, 'spicy', 3, 'spin', 'base', 6],
   [30, 'spicy', 3, 'match', 'wishlist', 8],
@@ -394,6 +415,30 @@ function planPick(min, mood, lvl) {
   return top[Math.floor(Math.random() * top.length)];
 }
 const ARCS = {
+  quick20: {
+    name: '20 perc · könnyed kezdés',
+    steps: [
+      ['closer', 'base', 6],
+      ['quiz', 'base', 4]
+    ]
+  },
+  together40: {
+    name: '40 perc · nevetés és felfedezés',
+    steps: [
+      ['closer', 'abszurd', 6],
+      ['radar', 'dilemmas', 8],
+      ['truth', 'base', 6]
+    ]
+  },
+  deeper60: {
+    name: '60 perc · közelebb egymáshoz',
+    steps: [
+      ['closer', 'base', 12],
+      ['memories', 'base', 12],
+      ['future', 'base', 12],
+      ['radar', 'base', 8]
+    ]
+  },
   slow: {
     name: 'Lassú tűz',
     steps: [
@@ -431,6 +476,12 @@ function arcNext() {
     ? btn('arcNext', `Következő: ${GAMES[next[0]].name}`, '', true)
     : `<p class="muted small">Ez volt „${esc(ARCS[arc.id].name)}” utolsó állomása.</p>`;
 }
+function arcCompletion(s) {
+  const i = arcStep();
+  if (i === null || !arc || i !== ARCS[arc.id].steps.length - 1) return '';
+  const names = [...(arc.completed || []), GAMES[s.key].name];
+  return `<section class="panel evening-complete"><span class="eyebrow">Az estetek</span><h2>${esc(ARCS[arc.id].name)} · végigjátszva</h2><p>Szép munka: ${names.length} közös játékot jártatok végig. Az összegzés nem menti el a titkos válaszokat.</p><ol>${names.map(name=>`<li>${esc(name)}</li>`).join('')}</ol><p class="muted small">Melyik pillanatot vinnétek tovább ebből az estéből? Ezt már csak egymásnak mondjátok el.</p></section>`;
+}
 function startStep() {
   const [key, packId, len] = ARCS[arc.id].steps[arc.step],
     pack = packFor(key, packId);
@@ -452,23 +503,26 @@ function daily() {
 }
 function homeExtras() {
   const visible = together.items.map((x, i) => [x, i]).filter(([x]) => !x.adult || adult);
-  return `<section class="panel"><span class="eyebrow">A mai kérdésetek</span><p class="question daily">${esc(daily())}</p></section>
- <details class="panel fold"><summary>Ma este… · ajánlj nekünk valamit</summary><form class="wizard" data-a="plan"><div class="wizard-grid"><label for="plan-min">Időtök<select id="plan-min" name="min"><option value="10">kb. 10 perc</option><option value="30" selected>kb. 30 perc</option><option value="60">egy óra vagy több</option></select></label><label for="plan-mood">Hangulat<select id="plan-mood" name="mood">${Object.entries(
+  const favorites = favoriteGames.keys.filter(key => !GAMES[key].adult || adult);
+  return `${favorites.length ? `<section class="panel favorite-games"><span class="eyebrow">Egy érintésre</span><h2>Kedvenc játékaitok</h2><div class="favorite-grid">${favorites.map(key => `<a class="btn" href="#${key}">${esc(GAMES[key].name)}</a>`).join('')}</div></section>` : ''}<section class="panel"><span class="eyebrow">A mai kérdésetek</span><p class="question daily">${esc(daily())}</p></section>
+ <details class="panel fold evening-planner" id="evening-planner" open><summary>Találjuk ki a mai estét!</summary><p class="muted small">Csak három gyors választás, és ajánlunk egy hozzátok illő játékot. A megadott időkeret becslés, nem időzített kötelezettség.</p><form class="wizard" data-a="plan"><div class="wizard-grid"><label for="plan-min">Mennyi időtök van?<select id="plan-min" name="min"><option value="20">20 perc</option><option value="40" selected>40 perc</option><option value="60">60 perc</option></select></label><label for="plan-mood">Milyen a hangulat?<select id="plan-mood" name="mood">${Object.entries(
    MOODS
  )
    .map(([k, v]) => `<option value="${k}">${v}</option>`)
    .join(
      ''
-   )}</select></label><label for="plan-lvl">Merészség<select id="plan-lvl" name="lvl"><option value="1">Szelíd</option><option value="2">Flörtös</option><option value="3">Mocskos (18+)</option></select></label></div><button class="btn primary">Ajánlj valamit</button></form></details>
- <details class="panel fold"><summary>Az este íve · több játék egymás után</summary><p class="muted small">Több játék egymás után, egyre közelebb. A határlistát elég egyszer kitölteni, az egész ívre érvényes, és az ív végén törlődik.</p><div class="actions">${Object.entries(
+   )}</select></label><label for="plan-lvl">Mennyire merész?<select id="plan-lvl" name="lvl"><option value="1">Könnyed</option><option value="2">Flörtös</option><option value="3">Merész (18+)</option></select></label></div><button class="btn primary">Mutasd az ajánlott játékot</button></form></details>
+ <details class="panel fold"><summary>Kész esték · 20 / 40 / 60 perc</summary><p class="muted small">Több játék követi egymást, a választott időtartam csak tájékoztató becslés. A határlistát a felnőtt játékíveknél elég egyszer kitölteni; a végén törlődik.</p><div class="actions">${Object.entries(
    ARCS
  )
+   .filter(([id]) => id !== 'custom')
    .map(([id, a]) => btn('arc', `${a.name} · ${a.steps.length} állomás`, id))
    .join('')}</div></details>
+ <details class="panel fold"><summary>Saját est összeállítása</summary><p class="muted small">Válasszatok két vagy három játékot sorrendben. A választás csak erre az alkalomra él; minden játék indítása előtt módosíthatjátok a közös döntéseteket.</p><form class="wizard" data-a="customArc"><div class="custom-evening-grid">${[1,2,3].map((n,i)=>`<label for="evening-${n}">${n}. játék<select id="evening-${n}" name="game${n}">${i===2?'<option value="" selected>Nem kérek harmadikat</option>':''}${Object.entries(GAMES).filter(([key])=>key!=='jackpot').map(([key,g])=>`<option value="${key}" ${key===(i===0?'closer':i===1?'quiz':'')?'selected':''}>${esc(g.name)}${g.adult?' · 18+':''}</option>`).join('')}</select></label>`).join('')}</div><button class="btn primary">Saját est indítása</button></form></details>
  ${visible.length ? `<section class="panel"><h2>Közös listánk</h2><ul class="custom-list">${visible.map(([x, i]) => `<li><span${x.done ? ' class="muted"' : ''}>${x.done ? '✓ ' : ''}${esc(x.t)}</span><span class="actions">${btn('togetherDone', x.done ? 'Mégsem' : 'Megvolt', String(i))}${btn('togetherDel', 'Törlés', String(i))}</span></li>`).join('')}</ul></section>` : ''}`;
 }
 function home() {
-  return `${updateReady && !run ? `<div class="panel update-banner" role="status"><span>Új változat érhető el.</span>${btn('reload', 'Frissítés', '', true)}</div>` : ''}<section class="hero pair-hero"><div class="pair-hero-copy"><div class="eyebrow">Páros est / Egy telefon · Két ember</div><h1>Egy kicsit<br>közelebb egymáshoz.</h1><p>${Object.keys(GAMES).length} játék és ${cardCount()} kérdés, kihívás vagy közös ötlet. Van helye a kíváncsiságnak, a nevetésnek és a passzolásnak is.</p><div class="actions hero-actions"><a class="btn primary" href="#closer">Kezdjük egy beszélgetéssel <span class="link-arrow" aria-hidden="true"></span></a><button class="btn adult-entry" data-a="filter" data-v="adult">18+ játékok és mocskos csomagok</button>${btn('surprise', 'Lepj meg egy játékkal')}</div><div class="pair-hero-meta"><span>${Object.keys(GAMES).length} játék</span><span>Csak ti ketten</span><span>A saját tempótokban</span></div></div><figure class="pair-hero-visual"><img src="images/together-photo.webp" alt="" width="900" height="1350" fetchpriority="high"><figcaption>Idő, amit egymásnak adtok.</figcaption></figure></section>${run ? `<div class="panel"><h3>Van egy megkezdett körötök</h3><div class="actions">${btn('resume', 'Folytatjuk', '', true)}${btn('clear', 'Törlöm a kört')}</div></div>` : ''}<section class="pair-library-heading"><div><span class="eyebrow">Egy este, több lehetőség</span><h2>Most mire lenne kedvetek?</h2></div><span class="muted">Beszélgetés. Kíváncsiság. Közös élmények.</span></section><div class="actions pair-filters" role="group" aria-label="Játékok szűrése">${Object.entries(
+  return `${updateReady && !run ? `<div class="panel update-banner" role="status"><span>Új változat érhető el.</span>${btn('reload', 'Frissítés', '', true)}</div>` : ''}<section class="hero pair-hero"><div class="pair-hero-copy"><div class="eyebrow">Páros est / Egy telefon · Két ember</div><h1>Egy kicsit<br>közelebb egymáshoz.</h1><p>${Object.keys(GAMES).length} játék és ${cardCount()} kérdés, kihívás vagy közös ötlet. Van helye a kíváncsiságnak, a nevetésnek és a passzolásnak is.</p><div class="actions hero-actions"><a class="btn primary" href="#closer">Kezdjük egy beszélgetéssel <span class="link-arrow" aria-hidden="true"></span></a><button class="btn adult-entry" data-a="filter" data-v="adult">18+ · Merészebb játékok</button>${btn('surprise', 'Lepj meg egy játékkal')}</div><div class="pair-hero-meta"><span>${Object.keys(GAMES).length} játék</span><span>Csak ti ketten</span><span>A saját tempótokban</span></div></div><figure class="pair-hero-visual"><img src="images/evening-editorial-v2.webp" alt="Egy pár meghitt, gyertyafényes estén beszélget" width="900" height="1350" fetchpriority="high"><figcaption>Idő, amit egymásnak adtok.</figcaption></figure></section>${run ? `<div class="panel"><h3>Van egy megkezdett körötök</h3><div class="actions">${btn('resume', 'Folytatjuk', '', true)}${btn('clear', 'Törlöm a kört')}</div></div>` : ''}${homeExtras()}<section class="pair-library-heading"><div><span class="eyebrow">Egy este, több lehetőség</span><h2>Most mire lenne kedvetek?</h2></div><span class="muted">Beszélgetés. Kíváncsiság. Közös élmények.</span></section><div class="actions pair-filters" role="group" aria-label="Játékok szűrése">${Object.entries(
     { all: 'Minden játék', talk: 'Beszélgetés', private: 'Titkos választás', adult: '18+' }
   )
     .map(
@@ -477,7 +531,7 @@ function home() {
     )
     .join(
       ''
-    )}</div>${filter === 'adult' ? '<p class="adult-banner">Új: négy mocskos csomag. A játékon belül a Kérdéscsomag menüben választhatók.</p>' : ''}<div class="games">${Object.entries(
+    )}</div>${filter === 'adult' ? '<p class="adult-banner">További 18+ kérdéscsomagok a játékbeállításoknál választhatók, külön megerősítéssel.</p>' : ''}<div class="games">${Object.entries(
     GAMES
   )
     .filter(([key, g]) => visibleGame(g, key))
@@ -487,7 +541,7 @@ function home() {
     )
     .join(
       ''
-    )}</div>${homeExtras()}<div class="panel small muted privacy-note">A válaszaitok csak a most nyitott oldal memóriájában maradnak. Újratöltéskor vagy a kör törlésekor elvesznek. A neveket ezen az eszközön megjegyezzük.</div>`;
+    )}</div><div class="panel small muted privacy-note">A válaszaitok csak a most nyitott oldal memóriájában maradnak. Újratöltéskor vagy a kör törlésekor elvesznek. A neveket ezen az eszközön megjegyezzük.</div>`;
 }
 function settings() {
   return `${back()}<section class="panel"><h2>Ti ketten</h2><form data-a="names"><div class="names"><label>Első játékos<input name="first" maxlength="24" required value="${esc(prefs.names[0])}" autocomplete="off"></label><label>Második játékos<input name="second" maxlength="24" required value="${esc(prefs.names[1])}" autocomplete="off"></label></div><button class="btn primary">Nevek mentése</button></form><p class="muted small">A megkezdett körben a korábban megadott nevek maradnak.</p></section><section class="panel"><h3>18+ játékok</h3><p class="muted small">A felnőtt témák kapcsolati beszélgetést és kölcsönös döntéseket segítenek. A hozzáférést ezen az oldalon kell bekapcsolni.</p>${adult ? btn('adultOff', '18+ játékok kikapcsolása') : btn('adultOn', '18+ játékok bekapcsolása')}</section><section class="panel"><h3>Saját kártyák</h3><p class="muted small">Saját kérdések és kihívások a beszélgetős játékokhoz és az Igazság vagy kihíváshoz. Alapból csak addig maradnak meg, amíg az oldal nyitva van.</p><form data-a="customAdd"><label for="custom-text">Új kártya<input id="custom-text" name="text" maxlength="140" required autocomplete="off"></label><label for="custom-kind">Típus<select id="custom-kind" name="kind">${Object.entries(
@@ -521,7 +575,7 @@ function setup(key) {
     )
     .join(
       ''
-    )}</select></label>${key === 'memories' ? '<label for="since">Mióta vagytok együtt? (nem kötelező)<input id="since" name="since" type="month"></label>' : ''}${g.type === 'truth' ? '<label class="check"><input name="score" type="checkbox"><span>Pontozzunk: az igazság 1, a kihívás 2 pont, a passz 0. Mínusz pont nincs.</span></label>' : ''}${key === 'truth' && pack.id === 'naughty' ? '<label class="check"><input name="escalate" type="checkbox"><span>Fokozatosan durvuljon: a kör első harmada a Flört és szikra csomagból jön.</span></label>' : ''}${['talk', 'truth'].includes(g.type) && !g.spin && custom.cards.length ? `<label for="custom-mode">Saját kártyák<select id="custom-mode" name="custom"><option value="mix">Keverve a csomaggal</option><option value="only">Csak a sajátjaink</option><option value="none">Nélkülük</option></select></label>` : ''}${(g.adult || pack.adult) && !adult ? '<label class="check"><input name="adult" type="checkbox" required><span>Mindketten elmúltunk 18 évesek, és szeretnénk megnyitni ezt a játékot.</span></label>' : ''}<button class="btn primary">Kezdjük · ${esc(prefs.names.join(' és '))}</button></form>`;
+    )}</select></label>${g.graded && !pack.adult ? '<label for="emotional-depth">Beszélgetés mélysége<select id="emotional-depth" name="depth"><option value="1">Könnyed</option><option value="2">Személyes</option><option value="3" selected>Mélyebb kérdések is</option></select></label><p class="muted small">Ez az érzelmi mélységet szabályozza, nem a 18+ tartalmat. Szűkebb szintnél rövidebb lehet a kör.</p>' : ''}${key === 'memories' ? '<label for="since">Mióta vagytok együtt? (nem kötelező)<input id="since" name="since" type="month"></label>' : ''}${g.type === 'truth' ? '<label class="check"><input name="score" type="checkbox"><span>Pontozzunk: az igazság 1, a kihívás 2 pont, a passz 0. Mínusz pont nincs.</span></label>' : ''}${key === 'truth' && pack.id === 'naughty' ? '<label class="check"><input name="escalate" type="checkbox"><span>Fokozatosan durvuljon: a kör első harmada a Flört és szikra csomagból jön.</span></label>' : ''}${['talk', 'truth'].includes(g.type) && !g.spin && custom.cards.length ? `<label for="custom-mode">Saját kártyák<select id="custom-mode" name="custom"><option value="mix">Keverve a csomaggal</option><option value="only">Csak a sajátjaink</option><option value="none">Nélkülük</option></select></label>` : ''}${(g.adult || pack.adult) && !adult ? '<label class="check"><input name="adult" type="checkbox" required><span>Mindketten elmúltunk 18 évesek, és szeretnénk megnyitni ezt a játékot.</span></label>' : ''}<button class="btn primary">Kezdjük · ${esc(prefs.names.join(' és '))}</button></form><div class="favorite-toggle">${btn('gameFav', favoriteGames.keys.includes(key) ? '♥ Kedvenc játék · eltávolítás' : '♡ Kedvenc játékhoz adom', key)}<label class="check"><input type="checkbox" data-store="gamefav" ${favoriteGames.remember ? 'checked' : ''}><span>Kedvenc játékaimat jegyezze meg ez a telefon.</span></label></div>`;
 }
 function start(key, consent, length, packId = 'base', opts = {}) {
   const g = GAMES[key],
@@ -603,7 +657,7 @@ function buildDeck(s, pack) {
     s.opts.custom && s.opts.custom !== 'none' && ['talk', 'truth'].includes(s.type) && !GAMES[s.key].spin
       ? custom.cards.filter(c => c.kind === kind).map(c => card(c.t, 2))
       : [];
-  const pool = (cards, kind) => (only ? mine(kind) : [...(cards || []).filter(ok), ...mine(kind)]);
+  const pool = (cards, kind) => (only ? mine(kind) : [...(cards || []).filter(c => ok(c) && (!GAMES[s.key].graded || (c.lvl <= (Number(s.opts.depth) || 3)))), ...mine(kind)]);
   if (GAMES[s.key].spin)
     s.deck = Array.from({ length: s.length }, () => spinOnce(s.excluded || new Set())).filter(Boolean);
   else if (GAMES[s.key].dice)
@@ -714,7 +768,10 @@ const LIMITS = [
   ['meztelen', 'Meztelenség']
 ];
 function limitsCover(s) {
-  return `<div class="panel"><span class="eyebrow">Határok · titokban</span><h2>Most ${esc(s.names[s.limitPlayer])} következik</h2><p class="muted">A másik játékos forduljon el. Kijelölheted, mi nem fér most bele. A másik nem látja, mit választottál.</p></div><div class="card"><span class="privacy" aria-hidden="true">◒</span><p class="question">Nálad van a telefon?</p></div>${btn('openLimits', 'Igen, mutasd', '', true)}${btn('clear', 'Kör törlése')}`;
+  return handoffCard('Titkos határválasztás', s.names[s.limitPlayer], 'A másik játékos forduljon el. A kijelölt határok sosem jelennek meg név szerint a másik előtt.', 'openLimits', 'Nálam van a telefon, mutasd');
+}
+function handoffCard(label, name, description, action, actionLabel) {
+  return `<section class="card handoff-screen" aria-label="Telefon átadása"><span class="handoff-lock" aria-hidden="true"></span><span class="eyebrow">${esc(label)}</span><h2>Most ${esc(name)} következik</h2><p>${esc(description)}</p><div class="handoff-divider" aria-hidden="true"></div><p class="handoff-prompt">Nálad van a telefon, és a másik már nem látja a képernyőt?</p>${btn(action, actionLabel, '', true)}<p class="muted small handoff-hint">A következő tartalom csak a gomb megnyomása után látszik.</p></section>${btn('clear', 'Kör törlése')}`;
 }
 function limitsFor(key) {
   return key === 'jackpot' ? [...LIMITS, ['erintes', 'Érintés, csók, ölelés'], ['pozicio', 'Testhelyzet']] : LIMITS;
@@ -738,7 +795,7 @@ function wishView(s) {
   return `<div class="counter">${esc(s.names[s.player])} · Titkos kívánság</div><form class="panel" data-a="wishSave"><h2>Mire vágysz most?</h2><p class="muted small">Válassz egy témát, és írd le pár szóban. A kívánságod csak akkor derül ki, ha a másik ugyanazt a témát választja; különben senki nem látja.</p><label for="wish-cat">Téma<select id="wish-cat" name="cat">${WISH_CATS.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join('')}</select></label><label for="wish-text">A kívánságod<textarea id="wish-text" name="text" maxlength="140" rows="3" required></textarea></label><button class="btn primary">Titokban elmentem</button></form>`;
 }
 function cover(s) {
-  return `${s.short ? `<p class="muted small">A határaitok miatt ez a kör ${s.deck.length} kártyás.</p>` : ''}<div class="panel"><span class="eyebrow">${GAMES[s.key].name}</span><h2>Most ${esc(s.names[s.player])} következik</h2><p class="muted">A másik játékos forduljon el. A válaszaid a megerősítés után eltűnnek a kijelzőről.</p></div><div class="card"><span class="privacy" aria-hidden="true">◒</span><p class="question">Nálad van a telefon?</p></div>${btn('open', 'Igen, mutasd', '', true)}${btn('clear', 'Kör törlése')}`;
+  return `${s.short ? `<p class="muted small">A határaitok miatt ez a kör ${s.deck.length} kártyás.</p>` : ''}${handoffCard(GAMES[s.key].name + ' · Titkos válasz', s.names[s.player], 'A másik játékos forduljon el. A választ csak akkor mutatjuk, amikor biztonságosan nálad van a készülék.', 'open', 'Nálam van a telefon, mutasd')}`;
 }
 function play() {
   const html = playView(),
@@ -753,9 +810,9 @@ function playView() {
   if (!s)
     return `<div class="panel"><h2>A korábbi kör már nincs meg</h2><p>A személyes válaszokat nem mentjük. Kezdjetek új játékot!</p></div>${back()}`;
   if (masked)
-    return `<div class="card"><span class="privacy" aria-hidden="true">🔒</span><h2>A kör elrejtve</h2><p>A megfelelő játékosnál van a telefon?</p></div>${btn('unmask', 'Nálam a telefon, folytatom', '', true)}${btn('clear', 'Kör törlése')}`;
+    return handoffCard('Képernyő elrejtve', 'a megfelelő játékos', 'A kényes tartalmat eltakartuk. Csak akkor folytasd, ha a készülék már nálad van.', 'unmask', 'Nálam a telefon, folytatom');
   if (s.key === 'jackpot' && s.phase === 'result') return jackpotResult(s);
-  if (s.phase === 'result') return result(s);
+  if (s.phase === 'result') return result(s) + arcCompletion(s);
   if (s.phase === 'limits-cover') return limitsCover(s);
   if (s.phase === 'wish') return wishView(s);
   if (s.phase === 'limits') return limits(s);
@@ -931,9 +988,28 @@ function render() {
   document.body.dataset.view = view;
   document.body.classList.toggle('mood-light', moodLight && view === 'play' && !!run && !masked);
   if (Object.hasOwn(GAMES, view)) app.innerHTML = setup(view);
-  else app.innerHTML = view === 'settings' ? settings() : view === 'play' ? play() : home();
+  else app.innerHTML = view === 'settings' ? settings() + feedbackSettings() : view === 'play' ? play() : home();
   if (notice) app.innerHTML = `<p class="notice" role="status">${esc(notice)}</p>` + app.innerHTML;
   jackpotMount();
+}
+function feedbackSettings() {
+  return `<section class="panel"><h3>Finom visszajelzések</h3><p class="muted small">Diszkrét hang és – ha az eszköz támogatja – rövid rezgés a fontos lépéseknél. Alapból kikapcsolva; a választás újratöltéskor törlődik.</p>${btn('feedbackToggle', feedbackEnabled ? 'Hang és rezgés kikapcsolása' : 'Hang és rezgés bekapcsolása', '', feedbackEnabled)}</section>`;
+}
+function interactionFeedback(action) {
+  if (!feedbackEnabled || !['select','confirm','next','pass','draw','jackpotRoll','jackpotNext','gameFav'].includes(action)) return;
+  try { navigator.vibrate?.(12); } catch {}
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    const ctx = new Audio(), oscillator = ctx.createOscillator(), gain = ctx.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.value = action === 'confirm' ? 660 : 520;
+    gain.gain.setValueAtTime(0.012, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
+    oscillator.connect(gain).connect(ctx.destination);
+    oscillator.start(); oscillator.stop(ctx.currentTime + 0.06);
+    oscillator.onended = () => { ctx.close().catch(()=>{}); };
+  } catch {}
 }
 // Vágyjackpot keeps all custom text and progress in this run only.
 let jackpotDisposer = null, jackpotTimeout = null;
@@ -1037,6 +1113,7 @@ A.start = f => {
     jp: f.dataset.v === 'jackpot' ? jackpotOptions(f) : undefined,
     escalate: !!f.elements.escalate?.checked,
     custom: f.elements.custom?.value || 'none',
+    depth: Number(f.elements.depth?.value) || 3,
     score: !!f.elements.score?.checked,
     since: f.elements.since?.value || ''
   });
@@ -1068,9 +1145,19 @@ A.surprise = () => {
   const key = keys[Math.floor(Math.random() * keys.length)];
   if (key) go(key);
 };
+A.gameFav = key => {
+  if (!Object.hasOwn(GAMES, key)) return;
+  favoriteGames.keys = favoriteGames.keys.includes(key)
+    ? favoriteGames.keys.filter(item => item !== key)
+    : [...favoriteGames.keys, key];
+  saveFavoriteGames();
+};
 A.resume = () => go('play');
 A.mood = () => {
   moodLight = !moodLight;
+};
+A.feedbackToggle = () => {
+  feedbackEnabled = !feedbackEnabled;
 };
 A.follow = () => {
   const s = run,
@@ -1117,12 +1204,26 @@ A.plan = f => {
 };
 A.arc = id => {
   if (!Object.hasOwn(ARCS, id)) return;
-  arc = { id, step: 0, excluded: null };
+  if (run && run.phase !== 'result' && !confirm('Új est indításakor a megkezdett kör válaszai végleg törlődnek. Mehet?')) return;
+  arc = { id, step: 0, excluded: null, completed: [] };
   startStep();
+};
+A.customArc = f => {
+  const selected = [f.elements.game1?.value, f.elements.game2?.value, f.elements.game3?.value].filter(Boolean);
+  if (selected.length < 2 || selected.some(key => !Object.hasOwn(GAMES, key) || key === 'jackpot')) {
+    notice = 'Válasszatok legalább két érvényes játékot.';
+    return;
+  }
+  ARCS.custom = {
+    name: 'Saját estétek',
+    steps: selected.map(key => [key, 'base', lengths(key)[0]])
+  };
+  A.arc('custom');
 };
 A.arcNext = () => {
   const i = arcStep();
   if (i === null || !ARCS[arc.id].steps[i + 1]) return;
+  (arc.completed ||= []).push(GAMES[run.key].name);
   arc.step = i + 1;
   startStep();
 };
@@ -1358,6 +1459,7 @@ document.addEventListener('click', e => {
     notice = '';
     const v = view;
     action(el.dataset.v);
+    interactionFeedback(el.dataset.a);
     render();
     if (v === view) keepFocus(el.dataset.a, el.dataset.v || '');
   }
@@ -1376,6 +1478,11 @@ document.addEventListener('change', e => {
   if (e.target.dataset.store === 'marks') {
     marks.remember = e.target.checked;
     saveMarks();
+    return;
+  }
+  if (e.target.dataset.store === 'gamefav') {
+    favoriteGames.remember = e.target.checked;
+    saveFavoriteGames();
     return;
   }
   const key = e.target.dataset.packGame;

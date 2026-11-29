@@ -40,7 +40,7 @@ Tesztek: `npm run test:paros` = tartalom-ellenőrző (`tests/content.test.cjs`),
 
 ## Vágyjackpot
 
-14 játék, összesen 1424 beépített kérdés, feladat és ötlet. Az új `#jackpot` játékban két felnőtt egy telefonon, felváltva dob három 3D szimbólumkockával. Hat kategória, kategóriánként hat flörtös vagy érzéki feladat; 6/12/24 dobásos kör, alapból 12.
+14 játék, összesen 1472 beépített kérdés, feladat és ötlet (beleértve a 24 elemű „Nevessünk!” és a 24 elemű „Lehetetlen döntések” csomagot). Az új `#jackpot` játékban két felnőtt egy telefonon, felváltva dob három 3D szimbólumkockával. Hat kategória, kategóriánként hat flörtös vagy érzéki feladat; 6/12/24 dobásos kör, alapból 12.
 
 Minden kocka egymástól függetlenül, hat jelből egyenlő eséllyel dob. Különböző jelek: egy feladat a kidobott kategóriák egyikéből. Két egyező: két eltérő feladat közötti választás az egyező kategóriából. Három egyező: a játék előtt megadott jackpot (1/36 esély). Nincs pénztét, zseton vagy passzolási büntetés.
 
@@ -49,3 +49,7 @@ Kategóriánként legfeljebb tíz saját feladat adható meg. A jackpot és a sa
 A `jackpot-core.js` tartalmazza a játékszabályokat, a `jackpot-3d.js` a megjelenítést. A helyi `vendor/three-r160.min.js` (Three.js 0.160.0, MIT, licenc mellette) csak aktív játékban töltődik be, és az offline csomag része. WebGL-hiba esetén olvasható szimbólumnézet marad; csökkentett mozgásnál nincs kockapörgés. Elrejtéskor, leállításkor és navigációkor az animáció és a WebGL-erőforrások felszabadulnak.
 
 Az `npm run test:paros` a teljes 216 elemű dobásteret, határszűrést, új játékmenetet, mobilos/offline működést és akadálymentességet is ellenőrzi. Helyi megnyitás: `http://localhost:8000/paros/#jackpot`.
+
+## Páros Est 3.0 – fejlesztői ág
+
+A folyamatban lévő munkát és a QA-kapukat a [FEJLESZTESI_NAPLO.md](FEJLESZTESI_NAPLO.md) követi. A 20/40/60 perces ajánló és a kezdőlapi kedvencjáték-gyorsindítás külön élesítési ellenőrzésre vár. A kedvenc játékok alapból munkamenetben maradnak, csak a játékbeállításoknál külön engedélyezett kapcsolóval írhatók a helyi tárhelyre (`paros.favorite-games.v1`). A kéttelefonos mód egyelőre csak [műszaki terv](MASODIK_TELEFON_TERV.md).
