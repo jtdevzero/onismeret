@@ -81,8 +81,8 @@ test('All independent games are catalog links without entering the fourteen inte
   const app=createApp();
   app.run("go('library');");
   const home=app.html();
-  assert.equal((home.match(/class="game(?:\s|\")/g)||[]).length,18);
-  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/'])
+  assert.equal((home.match(/class="game(?:\s|\")/g)||[]).length,20);
+  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/','quickfive/','arcade/'])
     assert.ok(home.includes(`href="${route}"`),`Missing catalog card: ${route}`);
   assert.equal(app.run('Object.keys(GAMES).length'),14);
   app.run("go('recommend');");

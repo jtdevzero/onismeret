@@ -121,7 +121,7 @@ test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabálly
   assert.match(style,/friends-night-hero\.webp/);
   assert.match(sw,/images\/friends-night-hero\.webp/);
 });
-test('Social Club v58: új hero, Páros est és 12 karakter minden releváns felületen',()=>{
+test('Social Club: új hero, Páros est és 12 karakter minden releváns felületen',()=>{
   const style=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
   const quiz=fs.readFileSync(path.join(__dirname,'../kozos-kviz/app.js'),'utf8');
   const quizStyle=fs.readFileSync(path.join(__dirname,'../kozos-kviz/style.css'),'utf8');
@@ -134,7 +134,7 @@ test('Social Club v58: új hero, Páros est és 12 karakter minden releváns fel
   assert.match(quizStyle,/club-avatars-v2\.webp/);
   assert.match(quiz,/ATLAS_ORDER/);
   assert.match(quiz,/winner-names/);
-  assert.match(sw,/length:18/);
+  assert.match(sw,/length:20/);
 });
 test('Szobakódos csatlakozás érvénytelen kód esetén nem navigál',()=>{
   const {context,nodes,visited}=launchHarness();

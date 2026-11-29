@@ -28,9 +28,9 @@ test('A friss belépő kikerüli a régi worker hatókörét és nem töröl men
   assert.doesNotMatch(clean,/serviceWorker\.register|caches\.delete|localStorage\.clear/);
   assert.match(clean,/initTarsas\(\)/);
 });
-test('A katalógus mind a négy független játékot saját útvonalra linkeli',()=>{
+test('A katalógus mind a hat független játékot saját útvonalra linkeli',()=>{
   const source=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
-  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/'])
+  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/','quickfive/','arcade/'])
     assert.ok(source.includes(`url:'${route}'`), `${route} hiányzik`);
   assert.match(source,/standaloneCatalog\.filter\(standaloneVisible\)/);
   assert.match(source,/href="\$\{item\.url\}"/);

@@ -27,3 +27,6 @@ jobs:
 
       - name: Quiz authority and round race regression
         run: node --test tarsas/kozos-kviz/test.mjs tarsas/kozos-kviz/local.test.mjs
+
+      - name: New party game logic
+        run: node --test tarsas/tests/new-games.test.mjs

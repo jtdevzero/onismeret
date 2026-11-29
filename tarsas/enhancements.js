@@ -112,6 +112,8 @@
     { title:'Homlokra!', url:'homlok/', summary:'Tartsd a telefont a homlokodra, és találjátok ki a feladványt.', category:'Mozgás · filmek', min:2, max:24, time:10, difficulty:'Könnyű', adult:false, art:9, tags:['quick','social','team'] },
     { title:'Harry Potter-kvíz', url:'harry-potter/', summary:'Roxfort világa, egyéni és közös kvízfordulókkal.', category:'Kvíz · filmek', min:1, max:24, time:15, difficulty:'Közepes', adult:false, art:10, tags:['social'] },
     { title:'Átkozott döntések', url:'atkozott/', summary:'Két kellemetlen lehetőség. Te melyiket választanád?', category:'Dilemma · beszélgetős', min:2, max:24, time:10, difficulty:'Könnyű', adult:true, art:11, tags:['quick','social'] }
+    ,{ title:'5 másodperced van!', url:'quickfive/', summary:'Mondj három választ öt másodperc alatt!', category:'Gyorsasági · szavak', min:2, max:16, time:15, difficulty:'Könnyű', adult:false, art:12, tags:['quick','social'] }
+    ,{ title:'Mini Arcade', url:'arcade/', summary:'Reflex, célvadászat és memória egy közös bajnokságban.', category:'Ügyességi · bajnokság', min:2, max:16, time:20, difficulty:'Könnyű', adult:false, art:13, tags:['quick','social'] }
   ];
   const standaloneVisible = item => {
     if (R.portalFilter === 'all') return true;

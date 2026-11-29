@@ -83,6 +83,32 @@ test('Hibás kód és jogosulatlan szobavezérlés elutasítása', async () => {
   assert.equal((await call(database,'join',{method:'POST',body:{code:host.code,name:'Évi'}})).httpStatus,409);
 });
 
+test('Játékos nem szerezhet host jogot, és a körváltás csak a megfelelő állapotból engedett', async () => {
+  const database=db();
+  const host=await call(database,'rooms',{method:'POST',body:{mode:'stage',name:'Házigazda'}});
+  const guest=await call(database,'join',{method:'POST',body:{code:host.code,name:'Vendég'}});
+  const path='rooms/'+host.code;
+  const h={token:host.token,hostToken:host.hostToken};
+  const g={token:guest.token};
+  assert.equal((await call(database,path,g)).host,false);
+  assert.equal((await call(database,path,{...g,hostToken:'bad-host-token'})).host,false);
+  for(const action of ['start','reveal','next']) {
+    assert.equal((await call(database,path+'/'+action,{method:'POST',...g})).httpStatus,403);
+    assert.equal((await call(database,path+'/'+action,{method:'POST',...g,hostToken:'bad-host-token'})).httpStatus,403);
+  }
+  assert.equal((await call(database,path+'/reveal',{method:'POST',...h})).httpStatus,409);
+  assert.equal((await call(database,path+'/next',{method:'POST',...h})).httpStatus,409);
+  assert.equal((await call(database,path+'/start',{method:'POST',...h})).httpStatus,200);
+  assert.equal((await call(database,path+'/start',{method:'POST',...h})).httpStatus,409);
+  assert.equal((await call(database,path+'/next',{method:'POST',...h})).httpStatus,409);
+  const state=await call(database,path,g);
+  assert.equal(state.question.correct,undefined);
+  assert.equal((await call(database,path+'/reveal',{method:'POST',...h})).httpStatus,200);
+  assert.equal((await call(database,path+'/reveal',{method:'POST',...h})).httpStatus,409);
+  assert.equal((await call(database,path+'/next',{method:'POST',...h})).round,1);
+  assert.equal((await call(database,path+'/next',{method:'POST',...h})).httpStatus,409);
+});
+
 test('A szobakorlát és az ismételt név íráskor is érvényesül', async () => {
   const database = db();
   const host = await call(database, 'rooms', {method:'POST', body:{mode:'phones',name:'Házigazda'}});
@@ -154,6 +180,32 @@ test('A 24 óránál régebbi szoba nem fogad új játékost vagy új fordulót'
   const later=time+24*60*60*1000;
   assert.equal((await call(database,'join',{method:'POST',body:{code:host.code,name:'Későn érkező'}},later)).httpStatus,410);
   assert.equal((await call(database,'rooms/'+host.code,{token:host.token,hostToken:host.hostToken},later)).httpStatus,410);
+});
+
+test('Belépés közben lejáró szobába az adatbázis sem enged új játékost',async()=>{
+  const base=db();
+  const now=2000000;
+  const host=await call(base,'rooms',{method:'POST',body:{mode:'phones',name:'Házigazda'}},now);
+  let moved=false;
+  const database={
+    batch: (...args)=>base.batch(...args),
+    prepare(sql){
+      const statement=base.prepare(sql);
+      if (!sql.includes('INSERT INTO players(id,room_code,name,token,joined_at,avatar)\n')) return statement;
+      return {bind(...values){
+        const bound=statement.bind(...values);
+        return {run:async()=>{
+          moved=true;
+          await base.prepare('UPDATE rooms SET created_at=? WHERE code=?').bind(now-24*60*60*1000,host.code).run();
+          return bound.run();
+        }};
+      }};
+    }
+  };
+  const result=await call(database,'join',{method:'POST',body:{code:host.code,name:'Késő vendég'}},now);
+  assert.equal(moved,true,'A tesztnek a belépés ellenőrzése és írása közti állapotváltozást kell szimulálnia');
+  assert.equal(result.httpStatus,409);
+  assert.equal((await base.prepare('SELECT COUNT(*) AS n FROM players WHERE room_code=?').bind(host.code).first()).n,1);
 });
 
 test('Nyolc egyidejű játékos külön pontozódik és körváltásra konzisztens marad',async()=>{

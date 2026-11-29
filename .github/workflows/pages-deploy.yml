@@ -35,6 +35,7 @@ jobs:
           node tarsas/tests/mobile-smoke.cjs
           node tarsas/tests/viewport-audit.cjs
           node tarsas/kozos-kviz/local-browser.cjs
+          node tarsas/tests/new-games-browser.cjs
       - name: Save screenshots on any outcome
         if: always()
         uses: actions/upload-artifact@v4
@@ -67,10 +68,10 @@ jobs:
           for i in $(seq 1 36); do
             curl --fail --location --silent --show-error "$BASE/tarsas/" -o /tmp/tarsas-live.html
             curl --fail --location --silent --show-error "$BASE/tarsas-studio/" -o /tmp/studio-live.html
-            if grep -q 'studio.css?v=62' /tmp/tarsas-live.html && grep -q 'recovery.js?v=55' /tmp/studio-live.html; then
-              echo 'Published Társasest Social Club v62 verified'; exit 0
+            if grep -q 'studio.css?v=63' /tmp/tarsas-live.html && grep -q 'recovery.js?v=55' /tmp/studio-live.html; then
+              echo 'Published Társasest Social Club v63 verified'; exit 0
             fi
             sleep 10
           done
-          echo 'The automatic Pages deployment did not serve v62 within six minutes' >&2
+          echo 'The automatic Pages deployment did not serve v63 within six minutes' >&2
           exit 1

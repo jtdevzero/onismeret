@@ -1,0 +1,94 @@
+# Társasest 3.0 — végrehajtási nyilvántartás
+
+Jóváhagyás: 2026-11-29. Cél: a meglévő `tarsas/` portál és a külön futó `tarsas/kozos-kviz/` működő, tesztelt, mobilra és nagy kijelzőre optimalizált fejlesztése. Ez a dokumentum a következő munkamenetek belépési pontja.
+
+## Munkaszabályok
+
+- Állapotok: **Tervezett → Jóváhagyva → Folyamatban → Tesztelés alatt → Javítás alatt → Ellenőrizve → Publikálva**, illetve **Blokkolva**.
+- Egy feladatot csak akkor jelöljünk `Ellenőrizve` állapotúnak, ha a kapcsolódó automatizált és szükséges manuális elfogadási tesztek sikeresek. `Publikálva` csak igazolt éles telepítés és élő ellenőrzés után lehet.
+- Ciklus: PLAN → IMPLEMENT → BUILD → TEST → REVIEW → FIX → RETEST → COMPLETE.
+- Minden kódváltozás mellett legyen teszteredmény és ismert korlát. A helyi teszt nem bizonyítja a produkciós Cloudflare/D1 működést.
+- Nem cseréljük ki az eredeti játékmentéseket, nem töröljük az adatbázist és nem változtatunk hozzáférési szinten külön döntés nélkül.
+
+## Érintett architektúra
+
+- Portál: GitHub Pages, `tarsas/index.html`, `app.js`, `launcher.js`, `enhancements.js`, `profiles.js`, CSS-rétegek, helyi tároló.
+- Kvíz: `tarsas/kozos-kviz/` kliens, külön Cloudflare Worker + D1 adatbázis; szobakód, host-token, válaszok és szerveroldali pontozás.
+- Automatizálás: `tests/tarsas.test.cjs`, Activity-tesztek, `tarsas/kozos-kviz/test.mjs`, GitHub Actions.
+- A publikus kvízoldalon a tényleges `quiz-api-origin` konfiguráció szükséges: forrásban egyelőre nincs igazolt éles Worker URL.
+
+## Feladatok
+
+| ID | Prioritás | Függőség | Cél / ellenőrizhető elfogadás | Állapot |
+| --- | --- | --- | --- | --- |
+| T-001 | P0 | – | Belső/külső linkek és modulok ellenőrzött leltára | Folyamatban |
+| T-002 | P0 | T-001 | Cloudflare `/api/health`, D1 és Worker deploy igazolt | Blokkolva: éles URL/jogosultság ellenőrizendő |
+| T-003 | P0 | T-002 | 2/5/8 fizikai klienssel teljes szoba-flow | Jóváhagyva |
+| T-004 | P0 | T-003 | Újracsatlakozás frissítés/hálózatkiesés után | Jóváhagyva |
+| T-005 | P0 | T-002 | Dupla válasz és konkurens állapotváltás nem eredményez hibás pontot | Folyamatban |
+| T-006 | P0 | T-002 | Minden admin művelet jogosultsága és rate limit bizonyított | Jóváhagyva |
+| T-007 | P0 | T-003 | Ugyanaz a ranglista több kliensen; késleltetés dokumentált | Jóváhagyva |
+| T-008 | P0 | T-003 | Offline/timeout/jogvesztés érthető, adatvesztés nélküli kezelése | Jóváhagyva |
+| T-009 | P0 | T-005–008 | Backend, portál és regresszió CI-ben | Folyamatban |
+| T-010 | P0 | T-009 | Külön staging, release gate és deploy utáni teszt | Jóváhagyva |
+| T-011 | P1 | T-001 | Egységes krém/dió/terrakotta/arany tokenek | Jóváhagyva |
+| T-012 | P1 | T-011 | Mobil gyorsindító és félreérthetetlen navigáció | Jóváhagyva |
+| T-013 | P1 | T-011 | Kereső/szűrők együtt, üres állapot, hozzáférhető kártyák | Jóváhagyva |
+| T-014 | P1 | T-012 | Közös játékindítási komponens, régi játékok regresszió nélkül | Jóváhagyva |
+| T-015 | P1 | T-011 | 12 optimalizált eredeti avatar és fallback | Jóváhagyva |
+| T-016 | P1 | T-004, T-015 | Helyi és online profilok védett, migrálható kapcsolata | Jóváhagyva |
+| T-017 | P1 | T-016 | Konzisztens eredménynapló, export, helyes összesítők | Jóváhagyva |
+| T-018 | P1 | T-012 | Távoli TV/projektor használat fókusz- és olvashatóságteszttel | Jóváhagyva |
+| T-019 | P2 | T-014 | Kikapcsolható hang/haptika, nem zavaró alapbeállítás | Jóváhagyva |
+| T-020 | P1 | T-011–019 | Kontraszt, billentyűzet, reduced-motion, 320px mobil audit | Jóváhagyva |
+| T-021 | P1 | T-003–007 | Kahoot-szerű host/telefonos teljes játék | Jóváhagyva |
+| T-022 | P1 | T-023 | 100 önálló, szerkesztett és tesztelt kvízforduló | Jóváhagyva |
+| T-023 | P1 | T-006 | Import, validáció, deduplikáció és tartalmi QA | Jóváhagyva |
+| T-024 | P2 | T-023 | Logikai kérdések egyértelmű, lektorált helyes válasszal | Jóváhagyva |
+| T-025 | P2 | T-023 | Popkultúra és híresség kérdések időtálló forrásellenőrzéssel | Jóváhagyva |
+| T-026 | P1 | T-013, T-023 | 18+ opt-in és pakliszintű tartalomszűrés | Jóváhagyva |
+| T-027 | P2 | T-014 | Minimum 3 játszható arcade minijáték, regresszióval | Jóváhagyva |
+| T-028 | P1 | T-006 | Titkos szavazat csak lezárás után felfedve | Jóváhagyva |
+| T-029 | P2 | T-017, T-021 | Több játékon átívelő ellenőrizhető bajnoki pontozás | Jóváhagyva |
+| T-030 | P2 | T-013, T-023 | Létszám/idő/hangulat szerinti értelmes ajánlás | Jóváhagyva |
+| T-031 | P1 | T-013 | „5 másodperced van!”: 2–16 játékos, öt kör/fő, 5 mp, titkosítatlan helyi pontozás, reset és regresszió | Tesztelés alatt |
+| T-032 | P1 | T-013, T-027 | „Mini Arcade”: reakció, 10 célpontos ügyesség, 5 szintű memória, közös eredmény | Tesztelés alatt |
+
+## Változási és tesztnapló
+
+### 2026-11-29 — első P0 kör
+
+- **T-005 (részfeladat):** A `worker.js` JOIN művelete már az adatbázis-beszúrás pillanatában is ellenőrzi a szoba 24 órás élettartamát. A korábbi olvasás és az írás között lejáró szoba így nem fogadhat új játékost.
+- **Módosított fájlok:** `tarsas/kozos-kviz/worker.js`, `tarsas/kozos-kviz/test.mjs`.
+- **Teszt:** új, belépés közbeni lejáratot szimuláló eset; 14/14 backendteszt sikeres.
+- **T-001:** `onismeret` repository azonosítva, az `beosztas` nem tartalmaz Társasestet; portál és kvíz GitHub Pages URL HTTP 200. A HTTP 200 nem a játékfunkciók éles tesztje.
+- **T-002 akadály:** a workflow `tarsas-quiz-worker.yml` létezik, de nyilvános API-ban nem látható sikeres futás; a kvíz HTML-ben nincs bizonyított éles `quiz-api-origin`. Cloudflare Worker és D1 éles állapotát nem lehet késznek jelölni.
+- **T-009 (részfeladat):** `.github/workflows/party-regression.yml` minden push és PR esetén futtatja a többtelefonos kvíz backend regresszióját is. Helyi ellenőrzés: portál + Activity 28+69 teszt sikeres, prémium V2 15/15 teszt sikeres, backend 14/14 teszt sikeres, `npm run build` sikeres.
+- **T-001 (újabb ellenőrzés):** `tarsas/tools/audit-local-links.mjs` ellenőrzi az összes Társasest HTML-dokumentum statikus helyi `href`/`src` útvonalát; 6 HTML, 48 helyi hivatkozás, 0 hiányzó cél. Az egyetlen külső/speciális hivatkozás, valamint a JavaScriptből generált dinamikus URL-ek külön HTTP/böngészős ellenőrzést igényelnek. Az ellenőrző script bekerült a CI-be.
+- **T-006 (részfeladat):** új negatív teszt igazolja, hogy idegen játékostoken és hamis host-token nem vezérelheti a játékot; az ismételt vagy rossz állapotú körműveletek elutasításra kerülnek. Backend regresszió: 15/15 sikeres.
+- **T-010 (folyamat):** A hitelesített GitHub-kapcsolaton `feat/tarsas-3-p0-20261129` ág és #110 draft PR létrejött. A PR nem éles deploy, az Actions ellenőrzések és a teljes release gate külön ellenőrzendők.
+
+### 2026-11-29 — új játékok fejlesztési köre
+
+- **Jóváhagyott bővítés:** T-031 és T-032. Átfedésvizsgálat: a Szóbomba betűalapú szókitalálós játék, míg a „5 másodperced van!” három szabadválaszt öt másodperc alatt igényel. A meglévő beépített játékok között nincs hárommódos önálló ügyességi bajnokság.
+- **T-031:** `tarsas/quickfive/` tartalmaz 60 különböző feladványt, 2–16 fős névlistát, öt fordulót játékosonként, öt másodperces visszaszámlálást, társasági pontelfogadást és végeredményt.
+- **T-032:** `tarsas/arcade/` három minijátékot tartalmaz: reflex (korai rajt 0 pont), tíz célpont koppintása, fokozatos színsorrend-visszajátszás. A bajnokság összesítve pontoz, és jelzi a holtversenyt.
+- **Módosított fájlok:** `tarsas/enhancements.js`, `tarsas/index.html`, `tarsas/sw.js`, `tests/tarsas.test.cjs`, `package.json`; új játékmodulok, közös CSS és `tarsas/tests/new-games.test.mjs`.
+- **Ellenőrzés:** a portálregresszió, 5 új logikai és integrációs ellenőrzés, 69 Activity-teszt, HTML-linkaudit és build helyben sikeres. A régi 14 beépített játék maradt, a katalógus 20 kártyát ad.
+- **Nyitott:** valós mobilos/asztali vizuális és érintéses próba, háttérbe kerülés és képernyőzár teszt, GitHub CI és publikáció. A két új játék offline előtöltési listán szerepel, de a valós offline telepítést még ellenőrizni kell.
+- **Nyitott:** fizikai többtelefonos próba, éles backend URL, linkleltár teljessége, rate limit, production terhelés, teljes projektregresszió és publish.
+
+## Kiadás feltételei
+
+Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és versenyhelyzetek; nincs kritikus regresszió; mobil/tablet/TV UX ellenőrzés; publikus URL és Worker health működik; deploy sikeres; verzió és ismert korlát dokumentált.
+
+
+### V63 — a meglévő #110 stabilizálása
+
+- Main (`8c6a944`) összevezetve: a v62 helyi Kvízaréna, kompakt kezdőlap és külön katalógus megmaradt. A PR mainhez képest nem módosít Kanyar-fájlokat.
+- T-031: könnyű hétköznapi / nehezebb kulturális / vegyes feladványválasztás. 60 feladvány; a kiválasztott pakli kimerülése után ismétlődhetnek. Öt kör/fő, társasági pontelfogadás. Háttérbe kerüléskor a kör pontelbírálásra vált.
+- T-032: Arcade reakciójel után 5 mp válaszidő, célvadászat 30 mp, memóriaválasz 15 mp; a végtelenül nyitott körök megszűntek. Memóriamezők számot is kaptak, nem csak színt; normál gombokként billentyűzetről is kezelhetők. Háttérbe kerüléskor az aktuális próbálkozás lezárul.
+- Mindkét játék a húszkártyás katalógusban, saját SVG borítóval és a v63 offline shellben szerepel. Nincs új függőség.
+- Teszt: hét előírt viewport túlcsordulásvizsgálata, axe setup-ellenőrzés; mindkét játék teljes kétjátékos menete és holtversenye Chromiumban sikeres. Az 5 mp-es játék 10 lejáró köre, Arcade korai rajt, 10 célpont/fő és memóriatimeout ellenőrizve. Portálregresszió, Activity, backend és célzott tesztfájlok sikeresek; build sikeres.
+- Korlát: új játékok menet közben csak memóriában tárolnak; újratöltéskor új bajnokságot kell indítani. Ez nem változtatja vagy törli a régi játékok mentéseit. Fizikai eszközös és képernyőolvasós próba nem történt. A kosárra dobás nem része a jelen három minijátéknak.
+- Állapot: T-031/T-032 implementált és automatizáltan tesztelt, publikálás és éles visszaellenőrzés még következik.
