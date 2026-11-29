@@ -13,6 +13,7 @@ Telefonra telepíthető webapp két részből:
 - **Mentés és visszatöltés:** a Beállításokban a mentésfájl vissza is tölthető (például telefoncserénél). A beolvasott adat mezőnként ellenőrizve kerül be, a hibás bejegyzés kimarad, az AI-szerver beállítása nem változik; a videók nincsenek a mentésben.
 - **Kalibrációs csomag:** a Beállításokban egy gombbal az összes havas mérés (testpontok és mutatók) egy fájlba menthető, videó, kép és beállítás nélkül, a határértékek valódi felvételekhez igazításához.
 - **Célok és jelvények:** heti edzéscél és 13 jelvény a naplóból számolva.
+- **Felszerelés és öltözet:** hőmérséklet, időjárás és „hamar fázom” alapján rétegek, mire figyelj a kabátnál és a nadrágnál (vízoszlop, lélegzés, varratok, hófogó, kapucni, szellőzők), síszemüveg-lencse (S1–S3), kesztyű, védőfelszerelés, léc- vagy deszkahossz és cipőtanácsok, valamint kipipálható csomagolási lista. Ökölszabályok, márkát nem ajánl.
 - **Havas elemzés:** a csúszásról készült 10–30 másodperces videóból testtartás-mérés, kanyarfelismerés, mutatók, és visszajelzés: mi megy jól, mi a fő hiba, melyik gyakorlat javítja.
 
 A videó a készüléken marad. A pózbecslés (MediaPipe Pose Landmarker) a böngészőben fut, a `vendor/` mappából.

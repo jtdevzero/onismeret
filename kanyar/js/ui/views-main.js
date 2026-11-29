@@ -68,7 +68,9 @@ export async function homeView() {
       tile('#/learn', 'book', 'Tananyag', 'Leckék és gyakorlatok', 'learn'),
       tile('#/log', 'log', 'Napló', items.length + ' bejegyzés'),
       tile('#/slope', 'mountain', 'Pályanap', 'Bemelegítés és napló', 'slope'),
-      tile('#/safety', 'shield', 'Biztonság', 'Szabályok és kvíz')),
+      tile('#/safety', 'shield', 'Biztonság', 'Szabályok és kvíz'),
+      tile('#/gear', 'check', 'Felszerelés', 'Öltözet és lista', 'gear'),
+      tile('#/badges', 'star', 'Célok', 'Heti cél és jelvények')),
     s.health && s.health.pain ? note('Fájdalmat vagy sérülést jeleztél: a program kíméletes, ugrások nélkül. A Beállításokban módosíthatod.', 'warn') : null);
 }
 
@@ -87,6 +89,7 @@ export async function learnView() {
       h('ul', { class: 'rows' }, lessonsFor(sport, 'drill').map(l => h('li', null, link('#/l/' + l.id, l.title))))),
     card(h('h2', null, 'Útmutatók'), h('ul', { class: 'rows' }, D.lessons.lessons.filter(l => l.kind === 'guide').map(l => h('li', null, link('#/l/' + l.id, l.title))),
       h('li', null, link('#/safety', 'Biztonság: a pálya szabályai és kvíz')),
+      h('li', null, link('#/gear', 'Felszerelés és öltözet: rétegek, kabát, szemüveg, csomagolás')),
       sport === 'snowboard' ? h('li', null, link('#/stance', 'Snowboard beállítás: állásszélesség és kötésszög')) : null)),
     D.lessons.reviewed ? null : note('A tananyagot képesített oktató még nem lektorálta.', 'small'));
 }

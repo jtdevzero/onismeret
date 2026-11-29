@@ -64,6 +64,7 @@ p { margin: 0 0 10px; }
 .ic-mountain { --i: url(icons/ui-mountain.svg); }
 .ic-shield { --i: url(icons/ui-shield.svg); }
 .ic-check { --i: url(icons/ui-check.svg); }
+.ic-star { --i: url(icons/ui-star.svg); }
 
 /* ---- nyitó sáv a kezdőlapon ---- */
 .hero {
@@ -214,6 +215,8 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); border-radius
 .tile-snow { background-image: url(img/tile-snow.webp); }
 .tile-learn { background-image: url(img/tile-learn.webp); }
 .tile-slope { background-image: url(img/tile-slope.webp); }
+.tile-gear { background-image: url(img/tile-gear.webp); }
+html[data-view="#/gear"] .page > h1:first-child { background-image: url(img/tile-gear.webp); }
 .grid .tile:not(.photo) { justify-content: flex-end; min-height: 168px; border: 0; color: #fff;
   background: linear-gradient(150deg, var(--hero-a) 0%, #123a6b 70%, #1b4f8f 100%); box-shadow: var(--shadow); position: relative; }
 .grid .tile:not(.photo) strong { font-size: 1.15rem; font-style: italic; font-weight: 900; letter-spacing: -.02em; }
@@ -222,10 +225,10 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); border-radius
 @media (prefers-reduced-motion: no-preference) { .tile.photo { transition: transform .12s; } .tile.photo:hover { transform: translateY(-2px); } }
 
 /* fő szekciók: fotós címsáv (a data-view az aktuális útvonal, az app állítja be) */
-:is(html[data-view="#/prep"], html[data-view="#/snow"], html[data-view="#/learn"], html[data-view="#/slope"]) .page > h1:first-child {
+:is(html[data-view="#/prep"], html[data-view="#/snow"], html[data-view="#/learn"], html[data-view="#/slope"], html[data-view="#/gear"]) .page > h1:first-child {
   display: flex; align-items: flex-end; min-height: 132px; margin: 0 0 16px; padding: 16px 18px; border-radius: 22px; color: #fff; isolation: isolate; position: relative; overflow: hidden;
   font-size: 2.2rem; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); background-color: var(--hero-a); background-size: cover; background-position: center; }
-:is(html[data-view="#/prep"], html[data-view="#/snow"], html[data-view="#/learn"], html[data-view="#/slope"]) .page > h1:first-child::before {
+:is(html[data-view="#/prep"], html[data-view="#/snow"], html[data-view="#/learn"], html[data-view="#/slope"], html[data-view="#/gear"]) .page > h1:first-child::before {
   content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 10, 22, .1), rgba(3, 10, 22, .78)); }
 html[data-view="#/prep"] .page > h1:first-child { background-image: url(img/tile-prep.webp); }
 html[data-view="#/snow"] .page > h1:first-child { background-image: url(img/tile-snow.webp); }
@@ -337,6 +340,11 @@ ul.rows.plan > li { align-items: center; }
 
 @media (min-width: 560px) { .hero { padding: 30px 28px 26px; } .hero h1 { font-size: 2.8rem; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* ---- felszerelés ---- */
+ul.rows > li.stack { flex-direction: column; align-items: flex-start; gap: 2px; }
+ul.rows > li.stack > strong { white-space: normal; }
+.packing li { margin: 0 0 4px; }
 
 /* ---- jelvények ---- */
 .badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
