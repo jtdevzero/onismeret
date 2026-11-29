@@ -2,6 +2,7 @@ import { QUESTIONS, PACKS, questionsForPack } from './questions.js';
 
 const ORIGINS = new Set(['https://jtdevzero.github.io', 'http://localhost:3000', 'http://127.0.0.1:3000']);
 const CLOCK = 25000;
+const ROOM_LIFETIME = 24 * 60 * 60 * 1000;
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
 const fail = (message, status = 400) => json({ error: message }, status);
 const token = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), n => n.toString(16).padStart(2, '0')).join('');
@@ -16,9 +17,23 @@ export async function handle(request, env, now = Date.now()) {
   const u = new URL(request.url);
   const path = u.pathname.replace(/^\/api/, '').replace(/\/$/, '') || '/';
   const method = request.method;
+  if (path === '/health' && method === 'GET') {
+    try {
+      await env.DB.prepare('SELECT 1 AS ok').bind().first();
+      return json({ status: 'ok', storage: 'ready' });
+    } catch { return fail('Az adatbázis nem érhető el.', 503); }
+  }
+  if (!['GET', 'POST'].includes(method)) return fail('Nem támogatott kérés.', 405);
+  if (method === 'POST' && Number(request.headers.get('content-length') || 0) > 4096)
+    return fail('A kérés túl nagy.', 413);
   let payload = {};
   if (method === 'POST') {
-    try { payload = await request.json(); } catch { return fail('Érvénytelen kérés.'); }
+    try {
+      const raw = await request.text();
+      if (raw.length > 4096) return fail('A kérés túl nagy.', 413);
+      payload = JSON.parse(raw);
+      if (!payload || Array.isArray(payload) || typeof payload !== 'object') return fail('Érvénytelen kérés.');
+    } catch { return fail('Érvénytelen kérés.'); }
   }
   try {
     if (path === '/rooms' && method === 'POST') {
@@ -43,9 +58,10 @@ export async function handle(request, env, now = Date.now()) {
     if (path === '/join' && method === 'POST') {
       const roomCode = String(payload.code || '').trim().toUpperCase();
       const name = normalize(payload.name);
-      if (!/^[A-Z2-9]{6}$/.test(roomCode) || !name) return fail('Hatkarakteres szobakód és név szükséges.');
-      const room = await env.DB.prepare('SELECT status FROM rooms WHERE code=?').bind(roomCode).first();
+      if (!/^[A-HJ-NP-Z2-9]{6}$/.test(roomCode) || !name) return fail('Hatkarakteres szobakód és név szükséges.');
+      const room = await env.DB.prepare('SELECT status,created_at FROM rooms WHERE code=?').bind(roomCode).first();
       if (!room) return fail('Nincs ilyen szoba.', 404);
+      if (now - room.created_at >= ROOM_LIFETIME) return fail('Ez a szoba lejárt. Indítsatok újat!', 410);
       if (room.status !== 'lobby') return fail('A játék már elkezdődött.', 409);
       const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM players WHERE room_code=?').bind(roomCode).first();
       if (count.n >= 24) return fail('A szoba megtelt.', 409);
@@ -62,11 +78,12 @@ export async function handle(request, env, now = Date.now()) {
       if (inserted.meta?.changes === 0 || inserted.changes === 0) return fail('A szoba megtelt, a név foglalt, vagy a játék már elkezdődött.', 409);
       return json({ code: roomCode, token: playerToken });
     }
-    const match = path.match(/^\/rooms\/([A-Z2-9]{6})(?:\/(start|answer|reveal|next))?$/);
+    const match = path.match(/^\/rooms\/([A-HJ-NP-Z2-9]{6})(?:\/(start|answer|reveal|next))?$/);
     if (!match) return fail('Ismeretlen végpont.', 404);
     const [, roomCode, action] = match;
     const room = await env.DB.prepare('SELECT * FROM rooms WHERE code=?').bind(roomCode).first();
     if (!room) return fail('A szoba nem található.', 404);
+    if (now - room.created_at >= ROOM_LIFETIME) return fail('Ez a szoba lejárt. Indítsatok újat!', 410);
     const bearer = headerToken(request);
     const player = await env.DB.prepare('SELECT id,name FROM players WHERE room_code=? AND token=?').bind(roomCode, bearer).first();
     if (!player) return fail('Érvénytelen játékosazonosító.', 401);
@@ -97,7 +114,7 @@ export async function handle(request, env, now = Date.now()) {
         if (!host) return fail('Csak a házigazda vezérelheti a játékot.', 403);
         if (action === 'start' && room.status === 'lobby') await env.DB.prepare("UPDATE rooms SET status='question',round_started=? WHERE code=? AND status='lobby'").bind(now, roomCode).run();
         else if (action === 'reveal' && room.status === 'question') await env.DB.prepare("UPDATE rooms SET status='reveal' WHERE code=? AND status='question'").bind(roomCode).run();
-        else if (action === 'next' && room.status === 'reveal') await env.DB.prepare("UPDATE rooms SET round=round+1,status=?,round_started=? WHERE code=? AND status='reveal'").bind(room.round + 1 >= order.length ? 'finished' : 'question', now, roomCode).run();
+        else if (action === 'next' && room.status === 'reveal') await env.DB.prepare("UPDATE rooms SET round=round+1,status=?,round_started=? WHERE code=? AND status='reveal' AND round=?").bind(room.round + 1 >= order.length ? 'finished' : 'question', now, roomCode, room.round).run();
         else return fail('Ez a művelet most nem végezhető el.', 409);
       }
     } else if (method !== 'GET') return fail('A művelet nem támogatott.', 405);

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img">
+  <defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#243F4C"/><stop offset="1" stop-color="#EAB778"/></linearGradient>
+  <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#BDCDD0" opacity=".13"/></pattern></defs>
+  <rect width="640" height="400" fill="url(#b)"/><rect width="640" height="400" fill="url(#g)"/>
+  <path d="M-30 360Q160 190 340 360T670 320" fill="none" stroke="#BDCDD0" stroke-width="24" opacity=".13"/>
+  <circle cx="515" cy="-25" r="155" fill="#BDCDD0" opacity=".12"/>
+  <rect x="30" y="30" width="580" height="340" rx="27" fill="none" stroke="#BDCDD0" stroke-width="2" opacity=".55"/>
+  <path d="M45 65h68M45 77h42M527 325h68" stroke="#BDCDD0" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+  <circle cx="138" cy="168" r="2" fill="#BDCDD0" opacity=".53"/><circle cx="225" cy="235" r="4" fill="#BDCDD0" opacity=".53"/><circle cx="312" cy="302" r="2" fill="#BDCDD0" opacity=".53"/><circle cx="399" cy="99" r="4" fill="#BDCDD0" opacity=".53"/><circle cx="486" cy="166" r="2" fill="#BDCDD0" opacity=".53"/><circle cx="73" cy="233" r="4" fill="#BDCDD0" opacity=".53"/><circle cx="160" cy="300" r="2" fill="#BDCDD0" opacity=".53"/>
+  <circle cx="320" cy="198" r="133" fill="#BDCDD0" opacity=".15"/>
+  <circle cx="320" cy="190" r="109" fill="#BDCDD0" opacity=".12" stroke="#BDCDD0" stroke-width="2"/>
+  <g transform="translate(202 69) scale(9.8)" fill="none" stroke="#BDCDD0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 7 3l5 3 5-3 3 5v8l-8 6-8-6Z"/><path d="M9 14h.1M15 14h.1M10 18h4"/></g>
+  </svg>

@@ -226,3 +226,271 @@ body{background:radial-gradient(circle at 4% 8%,#164b45 0,transparent 34%),radia
 }
 @media(max-width:350px){.launchpad::before{height:175px;}.launchpad h2{font-size:38px;}.launch-actions{flex-direction:column;}.launch-actions .launch-button{width:100%;}}
 @media(prefers-reduced-motion:reduce){.launch-main:active{transform:none;}.game.cover-card:hover,.game.cover-card:focus-visible{transform:none;}}
+
+/* v52: unsquashed individual game covers and an editorial spotlight for couples. */
+.game.cover-card::before,.game-art{background-image:var(--cover-image);background-size:cover;background-position:center center;background-repeat:no-repeat;}
+.game.cover-card::before{height:178px;}
+.game.cover-card::after{top:119px;height:62px;}
+.game.cover-card .card-category{margin-top:177px;}
+.game.cover-card{min-height:342px;}
+.pair-spotlight{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:330px;padding:clamp(26px,4.4vw,52px);border:1px solid #ffbb9d8c;border-radius:28px;background:#1b3034 url('images/pair-night.webp') 73% 44%/cover no-repeat;box-shadow:0 16px 0 -10px #ca77688c,0 26px 60px #0007;}
+.pair-spotlight::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#192b30f9 0%,#162c2ee8 32%,#1b30336b 60%,#1b303300 100%);z-index:-1;}
+.pair-spotlight-copy{max-width:560px;position:relative;z-index:1;}
+.pair-spotlight-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:850;letter-spacing:.12em;color:#ffe4bb;background:#613d3dcc;border:1px solid #f4ac8d8c;padding:8px 12px;border-radius:999px;}
+.pair-spotlight h2{font:400 clamp(35px,4.25vw,58px)/1.08 Georgia,serif;margin:18px 0 14px;letter-spacing:-.046em;color:#fff9e9;text-wrap:balance;}
+.pair-spotlight h2 em{font-style:italic;color:#ffbc9e;}
+.pair-spotlight p{font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:#fff3e5;max-width:440px;}
+.pair-spotlight-cta{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:54px;padding:14px 22px;margin-top:18px;background:#ffc29c;color:#2c2626;border:1px solid #ffe1ca;border-radius:15px;text-decoration:none;font-size:16px;font-weight:850;box-shadow:0 6px 0 #a65d52;transition:transform .16s;}
+.pair-spotlight-cta:hover{transform:translateY(-2px);}
+.pair-spotlight-cta:focus-visible{outline:3px solid #fff;outline-offset:4px;}
+@media(max-width:800px){.pair-spotlight{background-position:67% center;}}
+@media(max-width:620px){
+  .pair-spotlight{min-height:0;display:block;padding:215px 20px 24px;background:#25343a;border-radius:23px;}
+  .pair-spotlight::before{inset:0 0 auto;height:238px;background:linear-gradient(0deg,#25343a 0%,#25343a00 32%),url('images/pair-night.webp') 70% 48%/cover no-repeat;}
+  .pair-spotlight h2{font-size:clamp(33px,8.2vw,44px);margin:15px 0 10px;}
+  .pair-spotlight p{font-size:15px;}
+  .pair-spotlight-cta{width:100%;min-height:52px;margin-top:15px;}
+  .game.cover-card::before,.game-art{height:166px;}
+  .game.cover-card::after{top:106px;height:63px;}
+  .game.cover-card .card-category{margin-top:167px;}
+  .game.cover-card{min-height:315px;}
+}
+@media(prefers-reduced-motion:reduce){.pair-spotlight-cta{transition:none;}.pair-spotlight-cta:hover{transform:none;}}
+
+/* Native hidden must win over authored card display:grid, including on narrow screens. */
+#jatekok .games > .game[hidden]{display:none!important;}
+/* Allow keyboard focus to remain visible while the catalog is scrolled beneath the header. */
+#jatekok .game:focus-visible{scroll-margin-block:96px 32px;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}main{animation:none;}}
+
+/* v55 — SUNDAY SOCIAL CLUB: warm paper, walnut and terracotta.
+   The lighter palette is scoped to the home console; private game views keep
+   the strong contrast and distinct rules required during gameplay. */
+body[data-view="home"]{
+  --studio-ink:#33251e;--studio-muted:#725f50;--studio-gold:#9b543b;
+  --club-paper:#f2e6d6;--club-ivory:#fff8ec;--club-walnut:#35251f;
+  --club-terracotta:#bb6147;--club-sage:#b8c996;--club-honey:#e7b767;
+  background:radial-gradient(ellipse 70% 30% at 100% 8%,#d7b18b7a,transparent),
+    radial-gradient(ellipse 60% 27% at -8% 55%,#b7b88b6b,transparent),
+    linear-gradient(180deg,#f7ebda,#e9d8c4 55%,#f2e5d4);
+  color:var(--club-walnut);
+}
+body[data-view="home"] .top{
+  background:#faf0e1ef;border-bottom:1px solid #9c765a77;
+  box-shadow:0 6px 0 -4px #bd7653;
+}
+body[data-view="home"] .brand,body[data-view="home"] .top .icon-btn{color:#392921;}
+body[data-view="home"] .brand-symbol{color:#b96949;font-size:31px;}
+body[data-view="home"] .top .icon-btn{background:#ead7be;border-color:#ac8467;}
+body[data-view="home"] main{max-width:1450px;gap:clamp(20px,2.8vw,34px);}
+body[data-view="home"] .launchpad{
+  isolation:isolate;min-height:510px;
+  grid-template-columns:minmax(0,1.15fr) minmax(280px,.65fr);
+  background:linear-gradient(90deg,#30211df5 0%,#3d2924df 39%,#4a2b1e45 78%),
+    url('images/friends-night-hero.webp') 64% 46%/cover no-repeat,#382820;
+  border:2px solid #81583f;border-radius:33px;
+  box-shadow:0 11px 0 -4px #b96849,0 23px 0 -11px #e7b767,0 33px 65px #4f30254a;
+}
+body[data-view="home"] .launchpad::before{
+  z-index:0;left:auto;right:-78px;top:-96px;width:260px;height:260px;
+  border:2px dashed #f5d1a263;box-shadow:none;
+}
+body[data-view="home"] .launchpad::after{content:"✳";right:26px;top:14px;color:#f3cb84;font-size:39px;}
+body[data-view="home"] .launchpad-copy{max-width:670px;}
+body[data-view="home"] .launch-eyebrow{
+  padding:10px 14px;border:1px solid #ffe2ac;background:#f3c776;
+  color:#41281d;letter-spacing:.07em;border-radius:8px;
+  transform:rotate(-1deg);font-size:12px;font-weight:900;
+  box-shadow:4px 4px 0 #a34e3f;
+}
+body[data-view="home"] .launch-eyebrow span{color:#53321d;}
+body[data-view="home"] .launchpad h2{
+  color:#fff7e8;font-family:Inter,"Arial Black",system-ui,sans-serif;
+  font-size:clamp(54px,5.6vw,89px);font-weight:950;line-height:1.01;
+  letter-spacing:-.078em;max-width:650px;text-wrap:balance;text-shadow:0 4px 25px #28150dab;
+}
+body[data-view="home"] .launchpad h2 em{
+  font-family:Georgia,serif;color:#f4c37c;font-weight:400;font-style:italic;
+}
+body[data-view="home"] .launchpad-copy>p:not(.launch-postscript){color:#fff2df;}
+body[data-view="home"] .launch-main{
+  background:#f1c67c;color:#34231d;border:1px solid #ffe4ae;
+  box-shadow:0 7px 0 #aa6c3b,0 13px 23px #27170b8a;
+}
+body[data-view="home"] .launch-online{
+  background:#d5dfb8;color:#2c3729;border-color:#edf1d8;
+}
+body[data-view="home"] .launch-discover{color:#ffe3ad;}
+body[data-view="home"] .launch-postscript{color:#fff0d5;}
+body[data-view="home"] .launch-join{
+  background:#f8ecdaee;border:2px solid #f6d5a5;border-radius:22px;
+  box-shadow:8px 9px 0 #2b1a1585;backdrop-filter:none;
+  color:#3c2a20;
+}
+body[data-view="home"] .launch-join h3{color:#8b472d;}
+body[data-view="home"] .launch-join p,body[data-view="home"] .launch-code-help{color:#715846;}
+body[data-view="home"] .launch-code-row input{background:#fffaf0;color:#362a20;border-color:#bb9070;}
+body[data-view="home"] .launch-code-row button{background:#ad6547;color:#fff9ec;border-color:#7e4836;}
+body[data-view="home"] .pair-spotlight{
+  border:2px solid #ba7a5d;border-radius:29px;
+  box-shadow:0 11px 0 -4px #d99e7b,0 22px 45px #51352248;
+}
+body[data-view="home"] .pair-spotlight-cta{
+  background:#f4c27f;color:#352319;border-color:#fff0ca;box-shadow:0 6px 0 #9d6840;
+}
+body[data-view="home"] .portal-toolbar{border-color:#b58a6b66;}
+body[data-view="home"] .portal-toolbar .crew{
+  background:#fff8ed;border:1px solid #b18d73;color:#36291e;
+}
+body[data-view="home"] .portal-toolbar .crew .names,
+body[data-view="home"] .portal-toolbar .crew-edit{color:#71513b;}
+body[data-view="home"] .portal-toolbar .btn{background:#e2cfb7;border-color:#af8b6e;color:#493123;}
+body[data-view="home"] .night-overview{
+  background:linear-gradient(120deg,#fff5e6,#ebd6b9 64%,#d2d5ab);
+  border:2px solid #b18a65;border-radius:27px;
+  box-shadow:0 10px 0 -4px #c2a080,0 23px 42px #5a392638;
+  color:#382921;
+}
+body[data-view="home"] .night-overview h2{color:#462d24;}
+body[data-view="home"] .night-overview p,
+body[data-view="home"] .night-stat span{color:#715b49;}
+body[data-view="home"] .night-live{color:#8e5037;}
+body[data-view="home"] .night-stat{border-color:#ad9075;}
+body[data-view="home"] .night-random{background:#bc6a4b!important;color:#fff6e7!important;}
+body[data-view="home"] .night-resume{background:#e7d1b3;border:1px solid #9f785b;color:#4d3325;}
+body[data-view="home"] .night-dock{
+  background:#fff8ee;border:1px solid #a98266;box-shadow:0 8px 0 -4px #c3a17f;
+}
+body[data-view="home"] .night-dock button{color:#493426;}
+body[data-view="home"] .night-dock button span:first-child{color:#9d5034;}
+body[data-view="home"] .night-dock button:hover{background:#efdfc9;color:#412a1e;}
+body[data-view="home"] .portal-library{
+  background:linear-gradient(170deg,#fff8ed,#f1e2cf 68%,#f7e9d6);
+  border:2px solid #b28d6f;border-radius:31px;
+  box-shadow:0 15px 44px #69452b28;
+}
+body[data-view="home"] .library-heading h2{
+  color:#412d21;font-family:Inter,"Arial Black",system-ui,sans-serif;
+  font-size:clamp(32px,3.6vw,49px);font-weight:900;letter-spacing:-.06em;
+}
+body[data-view="home"] .library-heading .eyebrow{color:#9d5135!important;}
+body[data-view="home"] .library-count{color:#775f4d;}
+body[data-view="home"] .browse-chip{
+  background:#ead7bc;color:#4e392c;border:1px solid #b59578;border-radius:11px;
+  min-height:46px;font-size:14px;
+}
+body[data-view="home"] .browse-chip.active{
+  color:#fff8ee;background:#8c5139;border-color:#8c5139;box-shadow:0 4px 0 #c49872;
+}
+body[data-view="home"] .launch-search>label,
+body[data-view="home"] .launch-search-filters label{color:#5d4533;}
+body[data-view="home"] .launch-search input,
+body[data-view="home"] .launch-search-filters select{
+  color:#3e2e23;background:#fffaf2;border:1px solid #ae8d72;
+}
+body[data-view="home"] .launch-search-filters{background:#f3e5d1;border:1px solid #c5a789;}
+body[data-view="home"] .launch-search-summary{color:#725b48;}
+body[data-view="home"] .launch-reset{color:#70402e;border-color:#aa8065;}
+body[data-view="home"] .launch-reset:hover{background:#e6d0b6;}
+body[data-view="home"] .game.cover-card{
+  border:2px solid #b18c6b;border-radius:20px;
+  background:linear-gradient(180deg,#fffaf0,#f3e4cf 75%,#e9d6be);
+  box-shadow:0 7px 0 -3px #c9a689,0 15px 24px #5a382a27;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  --card-warm:#9a523c;
+}
+body[data-view="home"] .game.cover-card:nth-child(4n+2){--card-warm:#735f86;}
+body[data-view="home"] .game.cover-card:nth-child(4n+3){--card-warm:#557567;}
+body[data-view="home"] .game.cover-card:nth-child(4n){--card-warm:#9b6036;}
+body[data-view="home"] .game.cover-card .game-index{
+  background:#37251ee9;border:1px solid #f4d3a5;color:#fff5e9;border-radius:9px;
+}
+body[data-view="home"] .game.cover-card .card-category{font-size:12px;letter-spacing:.075em;color:var(--card-warm);font-weight:850;}
+body[data-view="home"] .game.cover-card b{
+  color:#38251f;font-family:Inter,"Arial Black",system-ui,sans-serif;
+  font-size:clamp(22px,2.1vw,30px);font-weight:850;letter-spacing:-.055em;
+}
+body[data-view="home"] .game.cover-card small{color:#624d3f;font-size:14px;}
+body[data-view="home"] .game.cover-card .card-meta{color:#75604e;font-size:13px;}
+body[data-view="home"] .game.cover-card::after{background:linear-gradient(transparent,#fffaf0);}
+body[data-view="home"] .game.cover-card:hover,body[data-view="home"] .game.cover-card:focus-visible{
+  border-color:#9b513a;box-shadow:0 7px 0 -3px #b76a50,0 17px 30px #5a382a3e;
+}
+body[data-view="home"] .game.cover-card:focus-visible{outline:3px solid #734229;outline-offset:3px;}
+.club-tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+body[data-view="home"] .club-tools .btn{background:#e8d4b9;border:1px solid #a98466;color:#4b3024;min-height:48px;}
+body[data-view="home"] .club-tools .btn:hover{background:#f3e4cc;border-color:#8c5139;}
+body[data-view="home"] .portal-footer-note{color:#826c58;}
+@media(max-width:900px){
+  body[data-view="home"] .launchpad{grid-template-columns:1fr;background-position:60% center;}
+}
+@media(max-width:620px){
+  body[data-view="home"] main{padding:12px 12px 90px;gap:21px;}
+  body[data-view="home"] .launchpad{
+    display:flex;flex-direction:column;min-height:0;padding:0 17px 22px;
+    background:#3a2923;border-radius:25px;gap:15px;
+  }
+  body[data-view="home"] .launchpad::before{
+    left:auto;right:auto;top:auto;position:relative;display:block;
+    width:calc(100% + 34px);height:224px;margin:0 -17px -8px;
+    border:0;border-radius:0;background:
+    linear-gradient(0deg,#3a2923 0%,#3a292300 32%),
+    url('images/friends-night-hero.webp') 68% 44%/cover no-repeat;
+  }
+  body[data-view="home"] .launchpad h2{font-size:clamp(40px,10.7vw,60px);margin:14px 0 12px;}
+  body[data-view="home"] .launch-eyebrow{font-size:10px;padding:8px 11px;}
+  body[data-view="home"] .launch-join{padding:18px 16px;width:100%;}
+  body[data-view="home"] .launch-actions .launch-button{font-size:14px;}
+  body[data-view="home"] .night-overview{padding:20px 17px;}
+  body[data-view="home"] .portal-library{padding:20px 12px 25px;}
+  body[data-view="home"] .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  body[data-view="home"] .game.cover-card{min-height:322px;padding:0 12px 14px;}
+  body[data-view="home"] .game.cover-card b{font-size:clamp(19px,5.6vw,25px);}
+  body[data-view="home"] .game.cover-card small{font-size:13px;}
+  body[data-view="home"] .game.cover-card .card-meta{font-size:12px;}
+  body[data-view="home"] .game.cover-card::before{height:143px;}
+  body[data-view="home"] .game.cover-card::after{top:92px;}
+  body[data-view="home"] .game.cover-card .card-category{margin-top:143px;}
+}
+@media(max-width:350px){
+  body[data-view="home"] .games{grid-template-columns:1fr;}
+  body[data-view="home"] .game.cover-card::before{height:165px;}
+  body[data-view="home"] .game.cover-card::after{top:113px;}
+  body[data-view="home"] .game.cover-card .card-category{margin-top:165px;}
+}
+@media(prefers-reduced-motion:reduce){body[data-view="home"] .game.cover-card{transition:none;}}
+
+/* Social Club v58: a single warm, illustrated tabletop identity. */
+:root{--studio-bg:#f5ecdd;--studio-surface:#fffaf1;--studio-surface-2:#ebd9c2;--studio-ink:#35251e;--studio-muted:#725849;--studio-line:#b99779;--studio-gold:#e2a85c;--studio-mint:#396c5b;--studio-emerald:#245447;--studio-shadow:0 18px 40px #53331f22;}
+body{background:radial-gradient(circle at 8% 8%,#fae5ca,transparent 35%),radial-gradient(circle at 95% 60%,#e3d2b9,transparent 42%),#f5ecdd;color:#35251e;}
+.top{background:#fbf5e9ed;border-bottom:1px solid #c5a588;box-shadow:0 8px 25px #53331f14;backdrop-filter:blur(12px);}
+.top .brand,.top .brand-symbol{color:#4a3023;}.top .icon-btn,.top .back{background:#f0e1cb;border:1px solid #b68b6c;color:#493323;}
+.top .icon-btn:hover,.top .back:hover{background:#e7d0b1;border-color:#8f573e;}
+body[data-view="home"] .launchpad{background:linear-gradient(90deg,#3d241dec 0%,#43281fc9 35%,#43281f28 70%),url('images/club-hero-v2.webp') 62% center/cover no-repeat,#42271e;border:2px solid #cf9c69;box-shadow:0 9px 0 -3px #b58b65,0 25px 48px #4f301f45;}
+body[data-view="home"] .launchpad h2{color:#fff4e4;text-shadow:0 3px 22px #2b170ec4;}
+body[data-view="home"] .launchpad h2 em{color:#f4c780;}
+body[data-view="home"] .launch-eyebrow{background:#4e342cd9;border-color:#f2c78f88;color:#ffe8c4;}
+body[data-view="home"] .launch-main{background:#e9af66;color:#352318;border-color:#ffe0a7;box-shadow:0 7px 0 #9e633c,0 14px 27px #24140d55;}
+body[data-view="home"] .launch-online{background:#fff6e5;color:#3b2a21;}
+body[data-view="home"] .launch-join{background:#fff8edee;border:1px solid #d1a880;color:#3a291f;box-shadow:0 9px 0 -4px #c6986a;backdrop-filter:none;}
+body[data-view="home"] .launch-join h3,body[data-view="home"] .launch-join p{color:#38271f;text-shadow:none;}
+body[data-view="home"] .pair-spotlight{background:#6b2d30 url('images/club-pairs-v2.webp') 70% center/cover no-repeat;border-color:#cc8273;}
+body[data-view="home"] .pair-spotlight::before{background:linear-gradient(90deg,#6d2d31f2,#6d2d31c4 35%,#6d2d3121 75%);}
+body[data-view="home"] .pair-spotlight h2{color:#fff7ec;}
+body[data-view="home"] .pair-spotlight h2 em{color:#ffd5a7;}
+body[data-view="home"] .pair-spotlight-label{background:#562831dc;border-color:#ffd09c85;}
+body[data-view="home"] .game.cover-card::before,body[data-view="home"] .game-art{background-image:var(--cover-image);background-size:cover;background-position:center center;filter:none;}
+body[data-view="home"] .game.cover-card::after{background:linear-gradient(transparent,#fffaf0);opacity:.95;}
+body[data-view="home"] .game.cover-card:hover::before{transform:none;filter:brightness(1.07);}
+.studio-avatar-art{background-image:url('images/club-avatars-v2.webp');background-size:400% 300%;}
+.profile-face,.profile-choice{background:#f4e0c5;border:1px solid #c6a27f;}
+.profile-choice.chosen{outline:3px solid #a75839;outline-offset:1px;}
+.profile-panel .profile-card{background:#fff9ee;border-color:#c5a482;color:#3c2b23;}
+body[data-view="home"] .night-dock{position:relative;bottom:auto;margin:0;}
+@media(max-width:620px){
+  body[data-view="home"] .launchpad{background:#4a2b23;border-radius:25px;}
+  body[data-view="home"] .launchpad::before{background:linear-gradient(0deg,#4a2b23 0%,#4a2b2300 38%),url('images/club-hero-v2.webp') 67% 50%/cover no-repeat;}
+  body[data-view="home"] .pair-spotlight{background:#71383b;}
+  body[data-view="home"] .pair-spotlight::before{background:linear-gradient(0deg,#71383b 0%,#71383b00 35%),url('images/club-pairs-v2.webp') 66% 50%/cover no-repeat;}
+  body[data-view="home"] .game.cover-card{min-height:315px;}
+}

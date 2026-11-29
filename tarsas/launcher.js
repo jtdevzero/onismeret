@@ -1,7 +1,7 @@
 /* Társasest launch surface: preserves the existing games and their state. */
 (() => {
   'use strict';
-  const quizUrl = 'https://tarsasest-kozos-kviz.turcsi.chatgpt.site/';
+  const quizUrl = 'kozos-kviz/';
   const originalHome = V.home;
   let searchTerm = '';
   const filters = {players:0,time:0,difficulty:'all',audience:'all'};
@@ -18,9 +18,10 @@
   const applySearch = () => {
     const cards = [...document.querySelectorAll('#jatekok .games > .game')];
     if (!cards.length) return;
+    const query = normalized(searchTerm);
     let visible = 0;
     for (const card of cards) {
-      const found = normalized(card.textContent).includes(normalized(searchTerm))
+      const found = normalized(card.textContent).includes(query)
         && (!filters.players || (+card.dataset.min <= filters.players && +card.dataset.max >= filters.players))
         && (!filters.time || +card.dataset.time <= filters.time)
         && (filters.difficulty === 'all' || card.dataset.difficulty === filters.difficulty)
@@ -51,9 +52,7 @@
       <div class="launch-code-row"><input id="launch-room-code" maxlength="6" minlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC234" aria-describedby="launch-code-help"><button data-a="launchJoin" aria-label="Csatlakozás a megadott szobakóddal">Belépés</button></div>
       <span id="launch-code-help" class="launch-code-help" role="status">A kódot a házigazdától kapod meg.</span>
     </div>
-  </section>` + originalHome()
-    .replace(/<section class="portal-hero"[\s\S]*?<\/section>/, '')
-    .replace(/<section class="hub-entry" aria-labelledby="live-quiz-title">[\s\S]*?<\/section>/g, '')
+  </section><section class="pair-spotlight" aria-labelledby="pair-spotlight-title"><div class="pair-spotlight-copy"><span class="pair-spotlight-label">♥ KÜLÖN KETTŐTÖKNEK</span><h2 id="pair-spotlight-title">Ketten vagytok?<br><em>Induljon a Páros est!</em></h2><p>Kérdések, titkos válaszok és az a bizonyos „ezt még nem is mesélted!” pillanat.</p><a class="pair-spotlight-cta" href="../paros/">Páros est indítása <span aria-hidden="true">↗</span></a></div></section>` + originalHome()
     .replace(/(<div class="games">)/, searchMarkup() + '$1'); };
 
   A.launchReset = () => {
@@ -71,7 +70,7 @@
 
   A.launchBrowse = () => {
     const library = document.getElementById('jatekok');
-    if (library) library.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (library) library.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     return false;
   };
   A.launchJoin = () => {
@@ -85,7 +84,7 @@
       input.focus();
       return false;
     }
-    location.assign(quizUrl + '?room=' + encodeURIComponent(room));
+    location.assign(new URL(quizUrl + '?room=' + encodeURIComponent(room), document.baseURI).href);
     return false;
   };
   document.addEventListener('input', event => {

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { handle } from './worker.js';
+import quizWorker, { handle } from './worker.js';
 
 function db() {
   const sqlite = new DatabaseSync(':memory:');
@@ -93,4 +93,82 @@ test('A szobakorlát és az ismételt név íráskor is érvényesül', async ()
   const duplicate = await call(database,'join',{method:'POST',body:{code:host.code,name:'JÁTÉKOS 1'}});
   assert.equal(duplicate.httpStatus,409);
   assert.equal((await call(database,'rooms/'+host.code,{token:host.token})).players.length,24);
+});
+
+test('Egészségellenőrzés csak elérhető D1 adatbázissal sikeres', async () => {
+  const response = await call(db(), 'health', {});
+  assert.deepEqual(response, {status:'ok',storage:'ready',httpStatus:200});
+  const noDb = await handle(req('health'), {}, 1000000);
+  assert.equal(noDb.status,503);
+});
+
+test('Túlméretes, hibás és tömb típusú kérések elutasítása', async () => {
+  const database=db();
+  assert.equal((await call(database,'rooms',{method:'POST',body:{name:'X'.repeat(5000),mode:'phones'}})).httpStatus,413);
+  const arrayPayload=await handle(new Request('https://example.test/api/rooms',{method:'POST',body:'[]'}),{DB:database});
+  assert.equal(arrayPayload.status,400);
+  const nullPayload=await handle(new Request('https://example.test/api/rooms',{method:'POST',body:'null'}),{DB:database});
+  assert.equal(nullPayload.status,400);
+  const invalid = await handle(new Request('https://example.test/api/rooms',{method:'POST',body:'not-json'}),{DB:database});
+  assert.equal(invalid.status,400);
+});
+
+test('Nem támogatott HTTP metódus visszautasítása', async () => {
+  const response=await handle(new Request('https://example.test/api/health',{method:'PUT'}),{DB:db()});
+  assert.equal(response.status,405);
+});
+
+test('Telepíthető D1 séma összhangban van a futó modell oszlopaival', () => {
+  const sql=readFileSync(new URL('./schema-deploy.sql',import.meta.url),'utf8');
+  const database=new DatabaseSync(':memory:');
+  database.exec(sql);
+  database.exec(sql);
+  const rooms=database.prepare('PRAGMA table_info(rooms)').all().map(r=>r.name);
+  const players=database.prepare('PRAGMA table_info(players)').all().map(r=>r.name);
+  assert.ok(rooms.includes('pack'));
+  assert.ok(players.includes('avatar'));
+});
+
+test('Az idegen weboldalakat tiltja a CORS, a Társasestet engedi',async()=>{
+  const environment={DB:db()};
+  const hostile=await quizWorker.fetch(new Request('https://example.workers.dev/api/health',{headers:{origin:'https://evil.example'}}),environment);
+  assert.equal(hostile.status,403);
+  const allowed=await quizWorker.fetch(new Request('https://example.workers.dev/api/health',{headers:{origin:'https://jtdevzero.github.io'}}),environment);
+  assert.equal(allowed.status,200);
+  assert.equal(allowed.headers.get('access-control-allow-origin'),'https://jtdevzero.github.io');
+});
+
+test('A félreolvasható karakterek nem érvényes szobakódok',async()=>{
+  const database=db();
+  for(const code of ['OOOOOO','IIIIII','000000','111111']){
+    assert.equal((await call(database,'join',{method:'POST',body:{code,name:'Teszt'}})).httpStatus,400);
+  }
+});
+
+test('A 24 óránál régebbi szoba nem fogad új játékost vagy új fordulót',async()=>{
+  const database=db();
+  const time=2000000;
+  const host=await call(database,'rooms',{method:'POST',body:{mode:'phones',name:'Házigazda'}},time);
+  const later=time+24*60*60*1000;
+  assert.equal((await call(database,'join',{method:'POST',body:{code:host.code,name:'Későn érkező'}},later)).httpStatus,410);
+  assert.equal((await call(database,'rooms/'+host.code,{token:host.token,hostToken:host.hostToken},later)).httpStatus,410);
+});
+
+test('Nyolc egyidejű játékos külön pontozódik és körváltásra konzisztens marad',async()=>{
+  const database=db();
+  const host=await call(database,'rooms',{method:'POST',body:{mode:'phones',name:'Házigazda'}},1000000);
+  const players=await Promise.all(Array.from({length:7},(_,i)=>call(database,'join',{method:'POST',body:{code:host.code,name:`Vendég ${i+1}`}},1000000)));
+  assert.ok(players.every(p=>p.httpStatus===200));
+  const path='rooms/'+host.code;
+  const h={token:host.token,hostToken:host.hostToken};
+  const started=await call(database,path+'/start',{method:'POST',...h},1001000);
+  const question=(await import('./questions.js')).QUESTIONS.find(q=>q.q===started.question.text);
+  await Promise.all(players.map((p,i)=>call(database,path+'/answer',{method:'POST',token:p.token,body:{choice:i%2?question.correct:(question.correct+1)%4}},1002000+i)));
+  const revealed=await call(database,path+'/reveal',{method:'POST',...h},1004000);
+  assert.equal(revealed.players.length,8);
+  assert.equal(revealed.countAnswered,7);
+  assert.equal(revealed.players.filter(p=>p.score>0).length,3);
+  const after=await call(database,path+'/next',{method:'POST',...h},1005000);
+  assert.equal(after.round,1);
+  assert.equal(after.players.filter(p=>p.score>0).length,3);
 });
