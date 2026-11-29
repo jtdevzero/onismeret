@@ -437,3 +437,13 @@ test('kalibrációs csomag: minden havas mérés, videó, kép és beállítás 
   assert.ok(!txt.includes('base64') && !txt.includes('hasVideo') && !txt.includes('szöveg'), 'nincs kép, videójelzés és szabad szöveg');
   assert.equal(calibrationExport([]).count, 0);
 });
+
+test('kódátnézés javításai: csonka első kanyar, igazítás korlátja', async () => {
+  const { firstTurnStart } = await import('../js/core/compare.js');
+  assert.equal(firstTurnStart({ turns: [{ t0: 0, partial: true }, { t0: 2.1 }, { t0: 3.4 }] }), 2.1, 'a csonka első kanyar kimarad');
+  assert.equal(firstTurnStart({ turns: [{ t0: 0.4, partial: true }] }), 0.4, 'ha csak csonka van, az számít');
+  const s = { blocks: [{ exercise: 'squat', sets: 3, reps: 10 }] };
+  assert.equal(adjustSession(s, { squat: 1000 }).blocks[0].reps, 13, 'a lépcső legfeljebb +3');
+  assert.equal(adjustSession(s, { squat: -50 }).blocks[0].reps, 8, 'a lépcső legalább −2');
+  assert.deepEqual(adjustSession(s, { squat: 'x' }), s, 'érvénytelen érték: változatlan');
+});

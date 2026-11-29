@@ -38,7 +38,12 @@ export function compareRuns(prev, cur) {
 /* ---- videó-összevetés egymás mellett ----
    Közös óra: a két felvétel az első kanyar kezdetére igazítható. A t közös időhöz tartozó saját idő:
    clipTime(i) = t + off_i − M, ahol M a két eltolás közül a nagyobb (így t = M-nél mindkettő a kanyar elején tart). */
-export const firstTurnStart = a => (a && Array.isArray(a.turns) && a.turns.length ? a.turns[0].t0 : 0);
+/* Az első teljes kanyar kezdete: ha a felvétel kanyar közben indul, az első (csonka) kanyar kezdete csak a felvétel eleje. */
+export function firstTurnStart(a) {
+  const turns = a && Array.isArray(a.turns) ? a.turns : [];
+  const whole = turns.find(k => !k.partial);
+  return whole ? whole.t0 : turns.length ? turns[0].t0 : 0;
+}
 export function syncPlan(durations, offsets) {
   const M = Math.max(...offsets);
   const total = Math.max(...durations.map((d, i) => d - offsets[i] + M));

@@ -488,6 +488,14 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   });
 
   await step('célok és jelvények: a hibátlan kvíz és a napló jelvényt ad, a heti cél állítható', async () => {
+    /* csak az első válasz számít: rossz válasz után átkattintva nincs jelvény */
+    await go(page, '#/safety');
+    await page.getByText('Csak balról', { exact: true }).click();
+    await page.getByText('Bármelyik oldalról, de bőséges távolsággal', { exact: true }).click();
+    for (const a of ['Neked, mert hátulról érkezel', 'A lehető leghamarabb a pálya szélére húzódom', 'Felnézni a pályán, hogy jön-e valaki',
+      'Lassabban csúszom, hogy mindig meg tudjak állni', 'Segítek, biztosítom a helyet, segítséget hívok, és megadom az adataim']) await page.getByText(a, { exact: true }).click();
+    await page.getByText(/5 \/ 6 jó válasz/).waitFor();
+    assert.equal(await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return await st.kvGet('safetyQuiz', null); }), null, 'átkattintással nem jár jelvény');
     await go(page, '#/safety');
     const answers = ['Neked, mert hátulról érkezel', 'A lehető leghamarabb a pálya szélére húzódom', 'Felnézni a pályán, hogy jön-e valaki',
       'Bármelyik oldalról, de bőséges távolsággal', 'Lassabban csúszom, hogy mindig meg tudjak állni', 'Segítek, biztosítom a helyet, segítséget hívok, és megadom az adataim'];

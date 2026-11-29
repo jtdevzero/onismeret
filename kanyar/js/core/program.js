@@ -117,7 +117,7 @@ export function adjustSession(session, adjust = {}) {
   return {
     ...session,
     blocks: session.blocks.map(b => {
-      const step = adjust[b.exercise] || 0;
+      const raw = Number(adjust[b.exercise]) || 0, step = Math.max(ADJ_MIN, Math.min(ADJ_MAX, Math.round(raw)));
       if (!step) return b;
       const f = 1 + ADJ_STEP * step, out = { ...b, adjusted: step };
       if (b.seconds) out.seconds = Math.max(5, Math.round(b.seconds * f / 5) * 5);

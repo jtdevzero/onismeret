@@ -166,8 +166,10 @@ export async function logView() {
           h('span', { class: 'muted' }, it.coach.main_issue.what)));
       if (it.kind === 'day') {
         const L = D.slope, runs = runsOfDay(list, it).length;
-        const facts = [it.snow != null ? 'Hó: ' + L.snow[it.snow].toLowerCase() : null, it.vis != null ? 'látás: ' + L.visibility[it.vis].toLowerCase() : null,
-          it.tired != null ? L.tired[it.tired].toLowerCase() : null, it.runs != null ? it.runs + ' lesiklás' : null, runs ? runs + ' elemzés' : null].filter(Boolean).join(' · ');
+        const pick = (arr, i) => (Number.isInteger(i) && arr[i] ? arr[i].toLowerCase() : null);
+        const snow = pick(L.snow, it.snow), vis = pick(L.visibility, it.vis), tired = pick(L.tired, it.tired);
+        const facts = [snow ? 'Hó: ' + snow : null, vis ? 'látás: ' + vis : null, tired,
+          Number.isInteger(it.runs) ? it.runs + ' lesiklás' : null, runs ? runs + ' elemzés' : null].filter(Boolean).join(' · ');
         return h('li', null,
           h('div', { class: 'log-item' },
             h('strong', null, `Pályanap · ${fmtDate(it.date)}`),

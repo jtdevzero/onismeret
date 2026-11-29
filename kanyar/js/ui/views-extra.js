@@ -20,7 +20,8 @@ export async function safetyView() {
     return h('fieldset', { class: 'quiz' }, h('legend', null, `${qi + 1}. ${q.q}`),
       choice('q' + qi, q.options.map((o, i) => [i, o]), null, v => {
         const ok = Number(v) === q.answer;
-        answered.set(qi, ok);
+        /* csak az első válasz számít: a visszajelzés után átkattintva nem lesz jó a rossz válasz */
+        if (!answered.has(qi)) answered.set(qi, ok);
         if (answered.size === Q.length && [...answered.values()].every(Boolean)) kvSet('safetyQuiz', { perfect: Date.now() }).catch(() => {});
         clear(fb).append(h('p', { class: 'badge ' + (ok ? 'good' : 'warn') }, ok ? 'Jó válasz' : 'Nem ez a jó válasz'), h('p', { class: 'small' }, q.why));
         update();
@@ -96,10 +97,10 @@ export async function reportView() {
     empty ? card(h('p', null, 'Még nincs miből összefoglalót készíteni. Végezz el néhány felmérő tesztet, vagy tölts fel egy videót.')) : null,
     card(h('h2', null, 'Mozgásfelmérés'),
       h('p', null, `${r.testsDone} / ${r.testsTotal} teszt kész.`),
-      r.weak.length ? h('p', null, 'Fejlesztendő: ', h('strong', null, r.weak.map(w => names.weak[w]).join(', ')), '.') : r.testsDone ? h('p', null, 'Nincs kiemelt gyenge pont.') : null,
-      r.asym.length ? list(r.asym.map(a => `${names.ex[a.test]}: a ${a.weaker === 'left' ? 'bal' : 'jobb'} oldal gyengébb (${a.pct}%)`)) : null,
+      r.weak.length ? h('p', null, 'Fejlesztendő: ', h('strong', null, r.weak.map(w => names.weak[w] || w).join(', ')), '.') : r.testsDone ? h('p', null, 'Nincs kiemelt gyenge pont.') : null,
+      r.asym.length ? list(r.asym.map(a => `${names.ex[a.test] || a.test}: a ${a.weaker === 'left' ? 'bal' : 'jobb'} oldal gyengébb (${a.pct}%)`)) : null,
       r.progress.length ? [h('h3', null, 'Fejlődés'), h('ul', { class: 'rows' }, r.progress.map(p => h('li', null,
-        h('span', null, names.ex[p.test], h('span', { class: 'muted small' }, ` · javítandó pont ${p.first.fixes} → ${p.last.fixes}`)),
+        h('span', null, names.ex[p.test] || p.test, h('span', { class: 'muted small' }, ` · javítandó pont ${p.first.fixes} → ${p.last.fixes}`)),
         h('span', { class: 'badge ' + T[p.trend][1] }, T[p.trend][0]))))] : null,
       r.program ? h('p', null, `Felkészülési program: ${r.program.done} / ${r.program.total} edzés kész.`) : null),
     r.runs.length ? card(h('h2', null, 'Havas elemzések'),
@@ -107,7 +108,7 @@ export async function reportView() {
       r.runs.map(s => h('div', { class: 'report-run' },
         h('h3', null, `${fmtDate(s.date)} · ${s.view === 'side' ? 'oldalról' : 'szemből/hátulról'}`),
         h('p', null, h('strong', null, s.issue)), s.cue ? h('p', { class: 'small' }, 'Tipp: ' + s.cue) : null,
-        s.metrics.length ? h('p', { class: 'small muted' }, s.metrics.map(m => `${names.metric[m.id]}: ${(names.band[m.id] && names.band[m.id][m.band]) || m.band}`).join(' · ')) : null)),
+        s.metrics.length ? h('p', { class: 'small muted' }, s.metrics.map(m => `${names.metric[m.id] || m.id}: ${(names.band[m.id] && names.band[m.id][m.band]) || m.band}`).join(' · ')) : null)),
       r.recurring.length ? note('Visszatérő fő hiba: ' + r.recurring.map(x => `${names.issue[x.id] || x.id} (${x.n}×)`).join(', ') + '.') : null) : null,
     r.days ? card(h('h2', null, 'Pályanapok'), h('p', null, `${r.days} pályanap a naplóban.`)) : null,
     note('A mérés egy kamerából, automatikusan készült, és tévedhet. A határértékeket szakember még nem lektorálta.', 'small'),

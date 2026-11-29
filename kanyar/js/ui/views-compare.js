@@ -11,7 +11,7 @@ import { firstTurnStart, syncPlan, lineAngle } from '../core/compare.js';
 const STEP = 1 / 30;
 const fmtT = s => (Math.round(s * 10) / 10).toFixed(1).replace('.', ',') + ' mp';
 
-function stage(it, blob, label) {
+function stage(it, blob, label, onReady) {
   const frames = it.frames || [];
   const duration = Math.max(it.analysis && it.analysis.duration || 0, frames.length ? frames[frames.length - 1].t : 0);
   const canvas = h('canvas', { class: 'vs-canvas', 'aria-label': label + ': testtartás rajza' });
@@ -21,7 +21,9 @@ function stage(it, blob, label) {
   if (blob) {
     url = URL.createObjectURL(blob);
     video = h('video', { src: url, playsInline: true, muted: true, preload: 'auto', class: 'vs-video' });
-    video.addEventListener('loadeddata', () => { videoOk = true; });
+    /* a doboz a videó valódi képarányát veszi fel, így a csontváz és a rajz a képre esik, nem a fekete sávra */
+    video.addEventListener('loadedmetadata', () => { if (video.videoWidth && video.videoHeight) box.style.aspectRatio = String(video.videoWidth / video.videoHeight); });
+    video.addEventListener('loadeddata', () => { videoOk = true; if (onReady) onReady(); });
     video.addEventListener('error', () => { videoOk = false; video.hidden = true; box.dispatchEvent(new CustomEvent('novideo', { bubbles: true })); });
     box.append(video);
   }
@@ -88,7 +90,9 @@ export async function compareView(arg, onCleanup) {
   /* a régebbi bal oldalra kerül */
   const [L, R] = A.date <= B.date ? [A, B] : [B, A];
   const [bl, br] = await Promise.all([L.hasVideo ? videoGet(L.id) : null, R.hasVideo ? videoGet(R.id) : null]);
-  const sl = stage(L, bl, 'Korábbi · ' + fmtDate(L.date)), sr = stage(R, br, 'Újabb · ' + fmtDate(R.date));
+  /* amikor egy videó betöltődött, a közös órához igazítjuk (különben az első képkockán állna) */
+  const ready = () => { if (plan) render(true); };
+  const sl = stage(L, bl, 'Korábbi · ' + fmtDate(L.date), ready), sr = stage(R, br, 'Újabb · ' + fmtDate(R.date), ready);
   const stages = [sl, sr];
 
   let align = true, speed = 0.5, playing = false, t = 0, last = 0, raf = 0, drawMode = false;
@@ -158,7 +162,7 @@ export async function compareView(arg, onCleanup) {
   replan();
   requestAnimationFrame(() => render(true));
   const fallback = note('Ahol a videó nincs meg ezen a telefonon, vagy nem játszható le, ott a mért testpontokból rajzolt csontváz fut.', 'small');
-  fallback.hidden = !stages.some(s => !s.it.hasVideo);
+  fallback.hidden = !!(bl && br);
   stages.forEach(s => s.el.addEventListener('novideo', () => { fallback.hidden = false; }));
   return page('Összevetés',
     h('p', { class: 'muted' }, `${sportName(L.sport)} · ${fmtDate(L.date)} és ${fmtDate(R.date)}`),
