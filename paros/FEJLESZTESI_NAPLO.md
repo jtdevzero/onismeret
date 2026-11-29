@@ -6,7 +6,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## P0 – Alapvető minőség
 
-- [~] Teljes mobilos és asztali böngészős regressziós teszt. A meglévő Playwright-csomag 320/880 px nézeteket és játékfolyamatokat céloz, de ezen a futtatókörnyezeten a `/usr/bin/chromium` hiányzó belső binárisa miatt nem indul. Új `.github/workflows/paros-regression.yml` telepíti a böngészőt és a teljes tesztcsomagot futtatja a fejlesztői ágon; eredményét ellenőrizni kell.
+- [~] Teljes mobilos és asztali böngészős regressziós teszt. A meglévő Playwright-csomag 320/880 px nézeteket és játékfolyamatokat céloz, de ezen a futtatókörnyezeten a `/usr/bin/chromium` hiányzó belső binárisa miatt nem indul. A `.github/workflows/paros-regression.yml` CI-folyamat működik; az első futás 320 px-nél túl magas kezdőlapot/kártyát jelzett. Kompakt mobil CSS javítás került be, újbóli futtatás szükséges. Külön 320/390/768/1024 px képernyőképes QA-artefaktumot generálunk.
 - [~] Titkos válaszadás és adatvédelmi folyamatok ellenőrzése. Kódszintű kontroll: memóriában tartott válaszok, képernyőtakarás, összevetés utáni törlés; böngészőben még ellenőrizendő.
 - [~] 14 játék indításának és befejezésének végigtesztelése. A tesztforgatókönyvek a repositoryban léteznek, de itt még nem futottak sikerrel.
 - [~] Felnőtt tartalmak és határszűrés felülvizsgálata. A tiltott mintákra, jelölőkre és a jackpot szűrésére vonatkozó automatizált tesztek sikeresek; a szövegek teljes manuális szerkesztői felülvizsgálata hátravan.

@@ -39,3 +39,13 @@ jobs:
           node --check paros/jackpot-3d.js
       - name: Run full regression including privacy, offline and accessibility
         run: npm run test:paros
+      - name: Capture mobile and desktop screenshots
+        if: always()
+        run: node paros/tests/screenshots.cjs
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paros-visual-qa
+          path: test-artifacts/paros/
+          if-no-files-found: ignore
