@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 (async () => {
  const browser = await chromium.launch({headless:true});
- const routes=['tarsas/','paros/','tarsas/activity18/','tarsas/homlok/','tarsas/atkozott/','tarsas/harry-potter/'];
+ const routes=['tarsas/','paros/','tarsas/kozos-kviz/','tarsas/activity18/','tarsas/homlok/','tarsas/atkozott/','tarsas/harry-potter/'];
  const failures=[];
  fs.mkdirSync('test-artifacts',{recursive:true});
  for(const route of routes){

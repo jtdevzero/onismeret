@@ -1,14 +1,12 @@
-name: GitHub Pages – közzététel
+name: Társasest QA és éles ellenőrzés
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: github-pages
+  group: tarsas-qa-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -48,35 +46,28 @@ jobs:
           node --check paros/app.js
           node --check tarsas/sw.js
           node --check paros/sw.js
-  deploy:
-    needs: verify
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
   live-check:
-    needs: deploy
+    # GitHub Pages already deploys from the main branch. A second deployment
+    # races the automatic one and GitHub rejects it with HTTP 400.
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - name: Verify published GitHub Pages routes
         run: |
           set -eu
           BASE="https://jtdevzero.github.io/onismeret"
-          for route in tarsas/ tarsas-studio/ paros/ tarsas/activity18/ tarsas/homlok/ tarsas/atkozott/ tarsas/harry-potter/; do
+          for route in tarsas/ tarsas-studio/ paros/ tarsas/kozos-kviz/ tarsas/activity18/ tarsas/homlok/ tarsas/atkozott/ tarsas/harry-potter/; do
             echo "Checking $BASE/$route"
             curl --fail --location --retry 5 --retry-delay 3 --retry-connrefused --silent --show-error "$BASE/$route" -o /tmp/page.html
             test -s /tmp/page.html
           done
-          curl --fail --location --silent --show-error "$BASE/tarsas/" -o /tmp/tarsas-live.html
-          grep -q 'studio.css?v=54' /tmp/tarsas-live.html
-          curl --fail --location --silent --show-error "$BASE/tarsas-studio/" -o /tmp/studio-live.html
-          grep -q 'recovery.js?v=54' /tmp/studio-live.html
+          for i in $(seq 1 36); do
+            curl --fail --location --silent --show-error "$BASE/tarsas/" -o /tmp/tarsas-live.html
+            curl --fail --location --silent --show-error "$BASE/tarsas-studio/" -o /tmp/studio-live.html
+            if grep -q 'studio.css?v=55' /tmp/tarsas-live.html && grep -q 'recovery.js?v=55' /tmp/studio-live.html; then
+              echo 'Published v55 verified'; exit 0
+            fi
+            sleep 10
+          done
+          echo 'The automatic Pages deployment did not serve v55 within six minutes' >&2
+          exit 1

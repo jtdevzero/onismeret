@@ -465,8 +465,7 @@
       return content;
     };
   });
-  const previousHome = V.home;
-  V.home = () => previousHome() + '<section class="panel" aria-label="Átkozott döntések"><h2>💀 Átkozott döntések</h2><p>Két rossz lehetőség, egy döntés. 460 abszurd, kínos és beteg humorú dilemma, titkos szavazással.</p><a class="btn primary big" href="atkozott/?v=20">Játék indítása →</a></section>';
+  // Átkozott döntések már saját kártya a katalógusban; nincs második ajánlóblokk.
   const baseSettings = V.settings;
   V.settings = () => baseSettings() + '<div class="btn-row"><button class="btn ghost" data-a="nav" data-v="packs">Saját csomagok</button><button class="btn ghost" data-a="nav" data-v="favorites">Kedvencek és elrejtések</button></div>';
 })();
