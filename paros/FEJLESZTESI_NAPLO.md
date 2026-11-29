@@ -46,6 +46,8 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## Következő ellenőrzési kapu
 
+**2026-11-29, friss QA-állapot:** a `369cd007` commit GitHub Actions `46291809487` böngészős regressziója **sikeres** (Playwright, axe, képernyőképek). A 320/390/768/1024 px-es képsorozat elkészült; a 390 px-es *valódi* titkos átadási képet megnyitva is ellenőriztük, és a `setup-390.png` képtől eltér. A helyi 12/12 Node-tartalmi teszt sikeres. A korábbi, „új CI szükséges” megjegyzések itt historikusak, a friss állapotot ez a bejegyzés írja felül. A valós eszközös és teljes szerkesztői QA **továbbra is nyitott**; részletes teendők: [`QA_KEZI_ATVETEL.md`](QA_KEZI_ATVETEL.md).
+
 1. Teljes Playwright + axe teszt működő böngészős CI-n. A `fb124ca` commitnál a teljes tesztcsomag sikeres volt; a következő futás a megváltozott képernyőtakaró feliratot ellenőrző régi teszt miatt hibázott. A tesztet a tényleges titkossági feltételekre javítottuk; az új futás szükséges.
 2. 320/390/768/1024 px CI-képek és WCAG axe ellenőrzések, majd 430/1440 px és valódi mobilos szemrevételezés, fókusz- és kontrasztvizsgálat. A CI-képek a beállításokat és a jackpot indulását is tartalmazzák. Az első átadási képsorozat hibásan a beállítást mutatta, mert egy 18+-os játékot megerősítés nélkül akart indítani: nem fogadható el QA-bizonyítékként. Javítás: nem 18+-os titkos kvízmóddal készül, kötelező DOM-ellenőrzéssel, hogy valódi privát átadás látszik.
 3. 14 játék végigjátszása, 18+ határlisták és titkos válaszadás kézi ellenőrzése.
