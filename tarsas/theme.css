@@ -1,0 +1,55 @@
+/* Shared final colour layer. Light: lavender paper. Dark: midnight violet/plum. */
+html[data-theme=light]{--club-bg:#f8f4ff;--club-surface:#fffaff;--club-raised:#e9def7;--club-ink:#30243e;--club-muted:#625070;--club-line:#b6a2cb;--club-accent:#642cce;--club-button:#642cce;--club-button-ink:#fffaff;--club-focus:#1563a4;color-scheme:light}
+html[data-theme=dark]{--club-bg:#241b39;--club-surface:#322747;--club-raised:#45365d;--club-ink:#fff3fa;--club-muted:#dbc6e5;--club-line:#9682b1;--club-accent:#f3c466;--club-button:#efc16a;--club-button-ink:#31223f;--club-focus:#8cdded;color-scheme:dark}
+html[data-theme]{--bg:var(--club-bg);--card:var(--club-surface);--card2:var(--club-raised);--text:var(--club-ink);--muted:var(--club-muted);--line:var(--club-line)}
+html[data-theme] body,html[data-theme] body[data-view]{background:var(--club-bg);color:var(--club-ink)}
+html[data-theme] :is(.panel,.bigcard,.profile-card,.portal-library,.club-navigation,.crew,.night-overview,.card,.game.cover-card){background:var(--club-surface);color:var(--club-ink);border-color:var(--club-line)}
+html[data-theme] :is(.panel,.bigcard,.profile-card,.portal-library,.crew,.night-overview) :is(h1,h2,h3,h4,p,ol,ul,li,label,.toggle,.muted,.small,.sub,.kicker,.script,.say,.hint,.names,.names b,.crew-edit,.card-meta,.library-count,.eyebrow){color:var(--club-ink)}
+html[data-theme] :is(.panel,.bigcard,.profile-card) :is(.muted,.small,.sub,.hint,.kicker){color:var(--club-muted)!important}
+html[data-theme] :is(.game.cover-card b,.game.cover-card small,.card-category,.portal-footer-note,.portal-footer-note span,#offlineStatus,footer,.library-heading h2,.launch-search-summary,.launch-search label,.theme-choices){color:var(--club-ink)}
+html[data-theme] .game.cover-card::after{background:linear-gradient(transparent,var(--club-surface))}
+html[data-theme] :is(.top,.arena-nav){background:var(--club-bg);color:var(--club-ink);border-color:var(--club-line)}
+html[data-theme] :is(.brand,.top a,.arena-nav a,.club-navigation button,.club-navigation a){color:var(--club-ink)}
+html[data-theme] :is(.club-navigation [aria-current],.arena-nav [aria-current]){background:var(--club-button);color:var(--club-button-ink)}
+html[data-theme] :is(.btn,.btn.ghost,.browse-chip,.chip,.theme-choices button,.theme-toggle){background:var(--club-raised);color:var(--club-ink);border:1px solid var(--club-line)}
+html[data-theme] :is(.btn.primary,.chip.on,.browse-chip.active,.theme-choices [aria-pressed=true]){background:var(--club-button);color:var(--club-button-ink);border-color:var(--club-button)}
+html[data-theme] :is(input:not([type=checkbox]):not([type=range]),select,textarea){background:var(--club-surface);color:var(--club-ink);border-color:var(--club-line)}
+html[data-theme] input::placeholder,html[data-theme] textarea::placeholder{color:var(--club-muted);opacity:1}
+html[data-theme] :is(.panel,.bigcard) a:not(.btn){color:var(--club-accent)}
+html[data-theme] :focus-visible{outline:3px solid var(--club-focus);outline-offset:3px}
+.theme-toggle{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:13px;font:800 24px/1 system-ui;cursor:pointer;flex:none}.theme-choices{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.theme-choices button{min-height:48px;border-radius:12px;padding:10px 18px;font:750 16px system-ui;cursor:pointer}
+html[data-theme=dark] :is(.tag,.score-pill,.pill,.state,.stage-hint,.winner,.scoreboard tr:first-child,.scoreboard .mine,.bank-filters,.launch-search-filters){background:var(--club-raised);color:var(--club-ink);border-color:var(--club-line)}
+html[data-theme=dark] :is(.eyebrow,.round-hud p,.question-meta,.scoreboard td:last-child,.scoreboard caption,.scoreboard th,.bank-link,.back,.setup-heading p,.mode-heading a){color:var(--club-ink)}
+html[data-theme=dark] :is(.play-mode,.launch-join,.profile-face,.profile-choice){background:var(--club-surface);color:var(--club-ink);border-color:var(--club-line)}
+html[data-theme=dark] :is(.play-mode h3,.play-mode p,.mode-number,.mode-status,.mode-symbol,.launch-join h3,.launch-join p,.launch-join label,.launch-code-help){color:var(--club-ink)}
+html[data-theme=dark] .timer{color:#ffe3a2;background:radial-gradient(closest-side,var(--club-surface) 78%,transparent 80%),conic-gradient(#f2c365 calc(var(--time,1)*100%),#657d78 0)}
+html[data-theme=dark] .timer.urgent{background:#692c42;color:#fff3fa;border-color:#eda0ad}
+html[data-theme=dark] :is(.error,.feedback-wrong){color:#ffd6ce}html[data-theme=dark] .feedback-wrong{background:#553642}
+html[data-theme=dark] .adult-settings{background:#513d4d}html[data-theme=dark] .adult-settings p,html[data-theme=dark] .adult-settings label{color:#fff3fa}
+html[data-theme=dark] .server-warning{background:#4c4030;color:#ffedc6;border-color:#cba85e}
+html[data-theme] .game-poster{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:18px;padding:26px;border:1px solid var(--club-line);border-radius:24px;background:var(--club-surface);margin:0 0 18px;color:var(--club-ink);overflow:hidden}
+.game-poster h2{font-size:clamp(28px,6vw,48px);line-height:1.05;margin:10px 0;letter-spacing:-.04em}.game-poster p{margin:0;line-height:1.55}.game-poster .poster-art{width:100px;aspect-ratio:1;background:var(--poster) center/cover;border-radius:18px;box-shadow:5px 6px 0 var(--club-raised)}.poster-tag{font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.game-poster .poster-meta{font-size:13px;color:var(--club-muted);margin-top:10px}
+html[data-theme] .bomb{position:relative;width:150px;height:170px;margin:20px auto;font-size:initial;animation:none}.bomb-shell{position:absolute;left:18px;bottom:0;width:122px;height:122px;border-radius:50%;background:radial-gradient(circle at 32% 27%,#748d9c 0,#263e50 35%,#182b3a 70%);box-shadow:inset -8px -10px 0 #132230,0 9px 0 #0c1e2840}.bomb-shell:before{content:'';position:absolute;top:-15px;left:47px;width:27px;height:23px;background:#6e9293;transform:rotate(18deg);border-radius:5px}.bomb-spark{position:absolute;right:22px;top:0;font-size:46px;color:#b74627;text-shadow:0 0 12px #ffc65d}.bomb-shell:after{content:'💬';position:absolute;inset:23px;display:grid;place-items:center;font-size:42px}.bomb-feedback{font-size:20px!important;font-weight:850;opacity:1!important;color:var(--club-ink)!important;text-align:center}
+html[data-theme] .bomb.pulse-tick{animation:club-tick .3s ease-out}.bomb.fast .bomb-spark{color:#d43c37}.bomb-signal{display:flex;align-items:center;justify-content:center;gap:8px}.bomb-light{width:14px;height:14px;border-radius:50%;background:#ba3b2f;box-shadow:0 0 0 5px #dba66c55}body[data-bomb-state=boom] .bigcard{border:4px solid #c34238!important}.bomb-result{font-size:clamp(42px,12vw,82px);color:var(--club-ink);font-weight:900}
+@keyframes club-tick{0%,100%{transform:scale(1)}40%{transform:scale(1.1);filter:brightness(1.3)}}
+@media(max-width:400px){.game-poster{grid-template-columns:1fr 72px;padding:20px;gap:12px}.game-poster .poster-art{width:72px}.theme-toggle{min-width:42px;font-size:22px}}
+@media(prefers-reduced-motion:reduce){html[data-theme] .bomb.pulse-tick{animation:none}.bomb-light{outline:3px solid var(--club-accent)}}
+@media(max-width:620px){html[data-theme] header.top{gap:7px;padding-inline:12px}html[data-theme] header.top h1.brand{font-size:22px;min-width:0;flex:1}html[data-theme] header.top .theme-toggle{width:42px;min-width:42px;padding:0}}
+html[data-theme] :is(#back,#settingsBtn,.settings-link){background:var(--club-raised);color:var(--club-ink);border-color:var(--club-line)}html[data-theme] .brand-symbol{color:var(--club-accent)}html[data-theme] #offlineStatus{background:var(--club-bg);color:var(--club-ink)}
+html[data-theme] body[data-signal=end] :is(.panel,.bigcard){outline:3px solid #cd7256;outline-offset:2px}html[data-theme] body[data-signal=go] :is(.panel,.bigcard){outline:3px solid #6daa86;outline-offset:2px}html[data-theme] body[data-signal=win] :is(.panel,.bigcard){outline:3px solid #cda24c;outline-offset:2px}
+html[data-theme] .game:not(.cover-card){background:var(--club-surface);color:var(--club-ink);border-color:var(--club-line)}html[data-theme] :where(.game .title,.game .desc,.game .meta,.eyebrow,footer a,.backlink,.intro p,main>p,#count){color:var(--club-muted)}
+html[data-theme] .arena-hero .eyebrow{color:#e0ece3}html[data-theme=dark] :is(.intro h1 em,.setup-heading h1 em){color:#f2c16a}
+html[data-theme] body[data-view=library] :is(.eyebrow,#launch-search-count){color:var(--club-ink)}html[data-theme] body[data-view=library] .club-tools .btn{background:var(--club-raised)!important;color:var(--club-ink)!important}
+html[data-theme] body:has(#home-screen) :is(.deck-card,.setup-panel,.party-strip,.how-to){background:var(--club-surface);color:var(--club-ink);border-color:var(--club-line)}html[data-theme] :is(.deck-count,.deck-remaining,.step-number){background:var(--club-surface);color:var(--club-muted)}html[data-theme] #duration-options label span{background:var(--club-raised);color:var(--club-ink)}
+html[data-theme]{--tarsas-muted:var(--club-muted);--tarsas-ink:var(--club-ink);--tarsas-night:var(--club-bg);--tarsas-surface:var(--club-surface);--tarsas-surface-2:var(--club-raised);--ink:var(--club-ink)}html[data-theme] :is(.game .symbol,.game .tag){color:var(--club-muted)}html[data-theme] #manage-exclusions{background:var(--club-raised);color:var(--club-ink);border-color:var(--club-line)}
+@media(prefers-reduced-motion:reduce){html[data-theme] body.flash{animation:none!important}}
+
+html[data-theme] :is(.game .desc,.game .meta){color:var(--club-muted)!important}html[data-theme] :is(.brand-mark,.brand-bang){background:var(--club-raised);color:var(--club-ink)}html[data-theme] button[data-mode="online"]{background:var(--club-raised);color:var(--club-ink)}
+html[data-theme] body:has(#home-screen) .brand-mark{background:var(--club-raised);color:var(--club-ink)}
+html[data-theme] body:has(#home-screen) .demo-phone{background:var(--club-raised);color:var(--club-ink)}
+/* Active rounds share the same readable surfaces as setup and rules. */
+html[data-theme] :is(.bigcard .huge,.counter,.bigcard .timer){color:var(--club-ink);text-shadow:none}
+html[data-theme] :is(.score,.tally){background:var(--club-surface);color:var(--club-ink);border-color:var(--club-line)}
+html[data-theme] body[data-view] .timer{color:var(--club-ink);text-shadow:none}
+html[data-theme=light] .score .r{color:#ae263f}html[data-theme=light] .score .b{color:#175cb4}
+html[data-theme] .arena-hero .btn.primary{background:#f4c452;border-color:#f4c452;color:#302043}

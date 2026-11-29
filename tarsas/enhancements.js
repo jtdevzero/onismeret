@@ -443,6 +443,8 @@
   };
   A.practiceReveal = () => { if (R.practice) R.practice.revealed = true; };
 
+  const posterLines={impostor:'Egy szó. Egy gyanús pillantás. Ki lóg ki a sorból?',never:'A legjobb sztorik egy ártatlan kérdéssel kezdődnek.',likely:'A barátaid már döntöttek. Vajon rólad?',bomb:'Még egy szó belefér. Vagy már késő?',wolf:'Leszáll az éj. A faluban valaki titkot őriz.',codes:'Egyetlen nyom. Huszonöt lehetőség. Kiben bízol?',taboo:'A megfejtés a nyelved hegyén. Csak épp nem mondhatod ki.',act:'Nagy mozdulatok. Hangos nevetés. Egy közös megfejtés.',wave:'Más szavakból indultok. Ugyanoda érkeztek?',story:'A történet elszabadult. Most te következel.',bluff:'A legjobb válasz néha a legmerészebb kamu.',scale:'Valahol a két véglet között ott a közös hullámhossz.',estimate:'Pontos tudás nélkül is nagyot lehet találni.',dreams:'Egy kép. Egy sejtés. Egy másik világ.'};
+  const poster = key => {const m=meta(key);return `<section class="game-poster" aria-label="${esc(GAMES[key].name)} bemutató"><div><span class="poster-tag">MA ESTE TI VAGYTOK A FŐSZEREPLŐK</span><h2>${esc(GAMES[key].name)}</h2><p>${esc(posterLines[key]||GAMES[key].desc)}</p><p class="poster-meta">${m.min}–${m.max} fő · kb. ${m.time} perc · ${esc(m.difficulty)}</p></div><div class="poster-art" style="--poster:url('images/club-covers/cover-${String(Object.keys(GAMES).indexOf(key)).padStart(2,'0')}.svg')" aria-hidden="true"></div></section>`;};
   Object.keys(GAMES).forEach(key => {
     const original = V[key]; if (typeof original !== 'function') return;
     V[key] = () => {
@@ -451,7 +453,7 @@
       if (['never', 'likely'].includes(key) && s && s.phase === 'exhausted') content = `<div class="panel"><h2>Ezeket a kérdéseket már láttátok</h2>${key === 'likely' ? '<button class="btn primary" data-a="likelyEnd">Az este címei és eredményei</button>' : ''}<p>Az este során nem ismételjük meg automatikusan a kártyákat. Válassz másik csomagot, vagy indíts új kört a látott kérdésekkel is.</p><button class="btn primary" data-a="cardSeenReset" data-v="${key}">Látott kérdések újrakeverése</button><button class="btn ghost" data-a="${key}Setup">Másik csomagot választok</button></div>`;
       else content = original();
       const state = R.games[key];
-      if (state && state.phase === 'setup' && tutorials[key]) content = `<button class="btn ghost" data-a="help" data-v="${key}">❔ Szabályok és rövid próbakör</button>` + content;
+      if (state && state.phase === 'setup' && tutorials[key]) content = poster(key) + `<button class="btn ghost" data-a="help" data-v="${key}">❔ Szabályok és rövid próbakör</button>` + content;
       if (['never', 'likely'].includes(key) && state && !['setup', 'end', 'exhausted'].includes(state.phase)) {
         const card = currentCard(key);
         if (card && !(R.cardSeen[key] || []).includes(card.id)) { markSeen(key); save(); }
