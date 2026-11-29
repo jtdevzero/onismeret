@@ -49,3 +49,14 @@ export function reportText(r, names, today = new Date()) {
   L.push('', 'A mérés egy kamerából, automatikusan készült, és tévedhet. A határértékeket szakember még nem lektorálta.');
   return L.join('\n');
 }
+
+/* Kalibrációs csomag: az összes havas mérés egy fájlban, videó, kép és személyes beállítás nélkül.
+   Ebből lehet a határértékeket valódi felvételekhez igazítani. */
+export function calibrationExport(items, now = new Date()) {
+  const runs = items.filter(i => i.kind === 'snow' && i.analysis).sort((a, b) => a.date - b.date).map(i => ({
+    date: new Date(i.date).toISOString(), sport: i.sport, view: i.view, level: i.level ?? null, aspect: i.aspect ?? null,
+    analysis: i.analysis, coach: i.coach ? { main_issue: i.coach.main_issue && i.coach.main_issue.id || null, confidence: i.coach.confidence ?? null, source: i.coach.source || null } : null,
+    feedback: i.feedback || null, frames: i.frames || [],
+  }));
+  return { app: 'kanyar', kind: 'calibration', version: 1, exported: now.toISOString(), count: runs.length, runs };
+}

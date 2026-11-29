@@ -6,6 +6,7 @@ import { kvGet, itemsAll, itemDelete, wipeAll, exportAll } from './store.js';
 import { getProfile } from './views-train.js';
 import { weeklyActivity, weekStreak, metricTrails, dayPlan, runsOfDay } from '../core/progress.js';
 import { kvSet } from './store.js';
+import { calibrationExport } from '../core/report.js';
 
 const LEVEL_DESC = {
   ski: ['Most kezdem, vagy hóekével csúszom és fékezek.', 'Kék pályán kanyarodom, a kanyar végén már zárom a léceket.', 'Párhuzamos lécekkel kanyarodom kék és piros pályán.', 'Piros pályán élen vezetett íveket is húzok.', 'Bármilyen pályán magabiztosan, élen csúszom.'],
@@ -249,6 +250,15 @@ export async function settingsView() {
     const a = h('a', { href: URL.createObjectURL(blob), download: 'kanyar-mentes.json' });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
+  const calMsg = h('p', { class: 'small', 'aria-live': 'polite' });
+  const exportCalibration = async () => {
+    const data = calibrationExport(await itemsAll());
+    if (!data.count) { calMsg.textContent = 'Még nincs havas elemzésed. Előbb tölts fel néhány videót.'; return; }
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: 'kanyar-kalibracio.json' });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    calMsg.textContent = `Kész: ${data.count} elemzés mérési adatai egy fájlban.`;
+  };
   return page('Beállítások',
     card(h('h2', null, 'Sportág és szint'),
       h('p', null, `${sportName(s.sport)} · ${s.level}. szint: ${levelName(s.sport, s.level)}` + (s.stance ? ` · ${s.stance}` : '')),
@@ -269,6 +279,10 @@ export async function settingsView() {
       h('p', null, 'Minden adatod ezen a készüléken van. Fiók és felhő nincs.'),
       h('div', { class: 'row' }, btn('Mentés fájlba', exportData),
         btn('Minden adat törlése', async () => { if (confirm('Biztosan törlöd az összes elemzést, videót, a programot és a beállításokat?')) { await wipeAll(); S.settings = null; toast('Minden adat törölve.'); location.hash = '#/start'; } }, 'danger'))),
+    card(h('h2', null, 'Segíts pontosítani a mérést'),
+      h('p', null, 'A határértékek most szakmai becslések. Ha összegyűlt néhány elemzésed oldalról és szemből, ezzel a gombbal egy fájlba mentheted az összes mérési adatot: testpontok és mutatók, videó, kép és beállítás nélkül. Ezt a fájlt küldd el annak, aki a mérést hangolja.'),
+      btn('Mérési adatok mind egy fájlban', exportCalibration), calMsg,
+      link('#/l/guide_filming', 'Hogyan filmezz, hogy jó legyen a mérés')),
     card(h('h2', null, 'Az appról'), list([link('#/l/guide_limits', 'Mit tud és mit nem az elemzés'), link('#/l/guide_fis', 'A FIS 10 szabálya'), link('#/l/guide_filming', 'Filmezési útmutató')]),
       note('A pózbecslést a MediaPipe Pose Landmarker végzi (Apache-2.0), a készüléken.', 'small')));
 }

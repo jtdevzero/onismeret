@@ -10,6 +10,7 @@ Telefonra telepíthető webapp két részből:
 - **Előtte–utána:** tesztenként az első és a legutóbbi mérés összevetése (mi javult, mi romlott) a Felkészülés oldalon.
 - **Két lesiklás egymás mellett:** közös óra, lassítás (0,5× és 0,25×), képkockánkénti léptetés, igazítás az első kanyar kezdetére, és vonal rajzolása a dőlésszöggel. Videó nélkül a tárolt testpontokból rajzolt csontváz fut.
 - **Összefoglaló az oktatónak:** nyomtatható (PDF-be menthető) lap és szöveges megosztás a felmérésről, a fejlődésről és a legutóbbi elemzésekről; a telefonon készül, videó és kép nélkül.
+- **Kalibrációs csomag:** a Beállításokban egy gombbal az összes havas mérés (testpontok és mutatók) egy fájlba menthető, videó, kép és beállítás nélkül, a határértékek valódi felvételekhez igazításához.
 - **Célok és jelvények:** heti edzéscél és 13 jelvény a naplóból számolva.
 - **Havas elemzés:** a csúszásról készült 10–30 másodperces videóból testtartás-mérés, kanyarfelismerés, mutatók, és visszajelzés: mi megy jól, mi a fő hiba, melyik gyakorlat javítja.
 

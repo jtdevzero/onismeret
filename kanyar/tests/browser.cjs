@@ -508,6 +508,18 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     assert.match(await text(), /\d+ \/ 2 edzés/, 'a heti cél megmarad');
   });
 
+  await step('kalibrációs csomag: az összes havas mérés egy fájlban, kép nélkül', async () => {
+    await go(page, '#/settings');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mérési adatok mind egy fájlban' }).click()]);
+    assert.equal(dl.suggestedFilename(), 'kanyar-kalibracio.json');
+    const data = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+    assert.equal(data.kind, 'calibration');
+    assert.ok(data.count >= 2 && data.runs.every(r => Array.isArray(r.frames)));
+    const raw = JSON.stringify(data);
+    assert.ok(!raw.includes('data:image') && !raw.includes('titkos-kod-123'), 'kép és belépőkód nincs benne');
+    await page.getByText(/elemzés mérési adatai egy fájlban/).waitFor();
+  });
+
   await step('mentés fájlba: a belépőkód nem kerül bele', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);

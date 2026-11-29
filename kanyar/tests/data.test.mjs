@@ -421,3 +421,19 @@ test('jelvények és heti cél: a naplóból számolva, határon belül', async 
   assert.equal(weeklyGoal(items, 99, now).goal, 3, 'érvénytelen cél helyett 3');
   assert.deepEqual(newlyEarned([{ id: 'a', earned: true }, { id: 'b', earned: true }, { id: 'c', earned: false }], ['a']), ['b']);
 });
+
+test('kalibrációs csomag: minden havas mérés, videó, kép és beállítás nélkül', async () => {
+  const { calibrationExport } = await import('../js/core/report.js');
+  const items = [
+    { kind: 'snow', id: 'x', date: 2000, sport: 'ski', view: 'side', level: 2, aspect: 1.77, analysis: { ok: true }, coach: { main_issue: { id: 'backseat', what: 'szöveg' }, confidence: 'high', source: 'local' }, frames: [{ t: 0, lm: null }], thumb: 'data:image/jpeg;base64,AAAA', hasVideo: true, feedback: 'up' },
+    { kind: 'snow', id: 'y', date: 1000, sport: 'snowboard', view: 'front', analysis: { ok: false } },
+    { kind: 'workout', date: 1 }, { kind: 'snow', date: 3 },
+  ];
+  const d = calibrationExport(items, new Date(Date.UTC(2026, 10, 29)));
+  assert.equal(d.count, 2);
+  assert.equal(d.runs[0].sport, 'snowboard', 'időrendben');
+  assert.deepEqual(d.runs[1].coach, { main_issue: 'backseat', confidence: 'high', source: 'local' });
+  const txt = JSON.stringify(d);
+  assert.ok(!txt.includes('base64') && !txt.includes('hasVideo') && !txt.includes('szöveg'), 'nincs kép, videójelzés és szabad szöveg');
+  assert.equal(calibrationExport([]).count, 0);
+});
