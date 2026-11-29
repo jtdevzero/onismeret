@@ -30,7 +30,7 @@ function createApp(seed = {}) {
   const setLocation = value => { if (typeof value !== 'string') return; location.hash = value.includes('#') ? '#' + value.split('#')[1] : ''; location.href = location.origin + (value.startsWith('/') ? value : location.pathname + location.hash); };
   const document = {
     getElementById:node, querySelector:() => null, querySelectorAll:() => [], visibilityState:'visible', hidden:false,
-    documentElement:{style:{setProperty:noop}}, body:node('body'),
+    documentElement:{dataset:{},style:{setProperty:noop}}, body:node('body'),
     addEventListener:(name,fn) => { const list=listeners.get(name)||[]; list.push(fn); listeners.set(name,list); }
   };
   const context = {

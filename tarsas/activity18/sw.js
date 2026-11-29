@@ -1,8 +1,8 @@
 // Change this release id whenever any app-shell file changes.
-const RELEASE = '2026-11-29-after-dark-1';
+const RELEASE = '2026-11-29-theme-2';
 const CACHE_PREFIX = `ejfel-utan-activity18:${self.registration.scope}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${RELEASE}`;
-const SHELL_FILES = [
+const SHELL_FILES = ['../theme.js?v=66', '../theme.css?v=66',
   './', './index.html', './styles.css', './app.js', './game.js',
   './prompts.js', './prompt-metadata.js', './difficulty.js', './custom-pack.js',
   './offline.js', './favicon.svg', './manifest.webmanifest', './icon.svg', '../family-theme.css?v=1'
@@ -35,8 +35,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   const scope = new URL(self.registration.scope);
-  if (event.request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
-  const canonical = `${url.origin}${url.pathname}`;
+  if (event.request.method !== 'GET' || url.origin !== scope.origin || (!url.pathname.startsWith(scope.pathname) && !SHELL_URLS.includes(url.href))) return;
+  const canonical = SHELL_URLS.includes(url.href) ? url.href : `${url.origin}${url.pathname}`;
   const navigation = event.request.mode === 'navigate';
   if (!navigation && !SHELL_URLS.includes(canonical)) return;
   event.respondWith((async () => {
