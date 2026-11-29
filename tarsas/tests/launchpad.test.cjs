@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 
-function launchHarness(cards = [], inheritedHome = '<section class="portal-hero">Régi kiemelés</section><section id="jatekok"><div class="games"><button class="game">Szóbomba</button></div></section>') {
+function launchHarness(cards = [], inheritedHome = '<section id="jatekok"><div class="games"><button class="game">Szóbomba</button></div></section>') {
   const listeners = {};
   const nodes = {
     'launch-room-code': {value:'', attrs:{}, setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},focus(){this.focused=true;}},
@@ -23,7 +23,7 @@ function launchHarness(cards = [], inheritedHome = '<section class="portal-hero"
   return {context,nodes,listeners,visited};
 }
 
-test('Prémium indító nem duplázza a régi hero blokkot, és megőrzi a katalógust',()=>{
+test('Prémium indító a katalógus előtt jelenik meg, régi hero nélkül',()=>{
   const {context}=launchHarness();
   const html=context.V.home();
   assert.match(html,/Játékot választok/);
@@ -32,14 +32,16 @@ test('Prémium indító nem duplázza a régi hero blokkot, és megőrzi a katal
   assert.doesNotMatch(html,/Régi kiemelés/);
   assert.match(html,/Nem tudunk dönteni/);
 });
-test('A korábbi kvízreklám nem ismétlődik a nyitóképernyőn',()=>{
-  const {context}=launchHarness([], '<section class="hub-entry" aria-labelledby="live-quiz-title"><div>Kvízreklám</div></section><section class="hub-entry" aria-labelledby="hub-entry-title">Játékklub</section><div class="games"></div>');
+test('A régi, duplikált kvízreklámot a főoldal forrása már nem állítja elő',()=>{
+  const code=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
+  assert.match(code,/V\.home = \(\) => baseHome\(\);/);
+  const {context}=launchHarness([], '<div class="games"></div>');
   const html=context.V.home();
   assert.doesNotMatch(html,/Kvízreklám/);
-  assert.match(html,/Játékklub/);
+  assert.doesNotMatch(html,/Játékklub/);
 });
 test('A Páros est kiemelése a katalógus előtt van, nem ismétlődik a láblécben',()=>{
-  const {context}=launchHarness([], '<div class="portal-bottom">Régi páros blokk</div><p class="portal-footer-note">Lábléc</p><div class="games"></div>');
+  const {context}=launchHarness([], '<p class="portal-footer-note">Lábléc</p><div class="games"></div>');
   const html=context.V.home();
   assert.match(html,/pair-spotlight-title/);
   assert.match(html,/href="\.\.\/paros\/"/);
@@ -72,6 +74,23 @@ test('A mobilos játékborítókat nem méretezzük atlaszszélességre',()=>{
   const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
   assert.match(css,/background-image:var\(--cover-image\);background-size:cover/);
   assert.match(css,/@media\(max-width:620px\)[\s\S]*?\.game\.cover-card::before,\.game-art\{height:166px/);
+});
+test('A főoldal nem manipulálja regexszel a régi hero és páros ajánló HTML-jét',()=>{
+  const launcher=fs.readFileSync(path.join(__dirname,'../launcher.js'),'utf8');
+  const enhancements=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
+  assert.doesNotMatch(launcher,/\.replace\(\/<section class=/);
+  assert.doesNotMatch(launcher,/\.replace\(\/<div class="portal-bottom"/);
+  assert.doesNotMatch(enhancements,/V\.home = \(\) => \x60<section class="portal-hero"/);
+  assert.doesNotMatch(enhancements,/<div class="portal-bottom">/);
+  assert.match(enhancements,/class="club-tools"/);
+});
+test('After Hours arculat: erős színhierarchia és mobilra igazított kártyarács',()=>{
+  const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  assert.match(css,/--club-electric:#e0ff76/);
+  assert.match(css,/--club-coral:#ff797e/);
+  assert.match(css,/body\[data-view="home"\] \.launchpad h2/);
+  assert.match(css,/\.games\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css,/max-width:350px/);
 });
 test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabállyal',()=>{
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
