@@ -5,6 +5,8 @@
   const originalHome = V.home;
   let searchTerm = '';
   const filters = {players:0,time:0,difficulty:'all',audience:'all'};
+  const scheduleSearch = () => typeof queueMicrotask === 'function' ? queueMicrotask(applySearch) : Promise.resolve().then(applySearch);
+  const normalized = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('hu');
   const selected = (value, current) => value === current ? ' selected' : '';
   const searchMarkup = () => `<div class="launch-search"><label for="launch-game-search">Játék keresése</label><input id="launch-game-search" type="search" placeholder="Pl. blöff, szavak, Activity…" value="${esc(searchTerm)}" autocomplete="off">
     <div class="launch-search-filters">
@@ -12,13 +14,13 @@
       <label for="launch-filter-time">Időtartam</label><select id="launch-filter-time"><option value="0">Bármennyi</option>${[5,10,20,30].map(n=>`<option value="${n}"${selected(n,filters.time)}>Max. ${n} perc</option>`).join('')}</select>
       <label for="launch-filter-difficulty">Nehézség</label><select id="launch-filter-difficulty"><option value="all">Mindegy</option><option value="Könnyű"${selected('Könnyű',filters.difficulty)}>Könnyű</option><option value="Közepes"${selected('Közepes',filters.difficulty)}>Közepes</option><option value="Összetettebb"${selected('Összetettebb',filters.difficulty)}>Összetettebb</option></select>
       <label for="launch-filter-audience">Tartalom</label><select id="launch-filter-audience"><option value="all">Minden játék</option><option value="family"${selected('family',filters.audience)}>18+ nélkül</option></select>
-    </div><span id="launch-search-count" role="status" aria-live="polite"></span><p class="launch-empty" id="launch-search-empty" hidden>Nincs ilyen játék ezekkel a feltételekkel. Próbálj másik szűrőt!</p></div>`;
+    </div><div class="launch-search-summary"><span id="launch-search-count" role="status" aria-live="polite"></span><button type="button" class="launch-reset" data-a="launchReset">Szűrők törlése</button></div><p class="launch-empty" id="launch-search-empty" hidden>Nincs ilyen játék ezekkel a feltételekkel. Próbálj másik szűrőt!</p></div>`;
   const applySearch = () => {
     const cards = [...document.querySelectorAll('#jatekok .games > .game')];
     if (!cards.length) return;
     let visible = 0;
     for (const card of cards) {
-      const found = card.textContent.toLocaleLowerCase('hu').includes(searchTerm.toLocaleLowerCase('hu'))
+      const found = normalized(card.textContent).includes(normalized(searchTerm))
         && (!filters.players || (+card.dataset.min <= filters.players && +card.dataset.max >= filters.players))
         && (!filters.time || +card.dataset.time <= filters.time)
         && (filters.difficulty === 'all' || card.dataset.difficulty === filters.difficulty)
@@ -31,7 +33,7 @@
     const empty = document.getElementById('launch-search-empty');
     if (empty) empty.hidden = visible !== 0;
   };
-  V.home = () => `<section class="launchpad" aria-labelledby="launch-title">
+  V.home = () => { scheduleSearch(); return `<section class="launchpad" aria-labelledby="launch-title">
     <div class="launchpad-copy">
       <span class="launch-eyebrow">TÁRSASEST · JÁTÉKKONZOL</span>
       <h2 id="launch-title">Egy este.<br><em>Végtelen játék.</em></h2>
@@ -51,7 +53,20 @@
   </section>` + originalHome()
     .replace(/<section class="portal-hero"[\s\S]*?<\/section>/, '')
     .replace(/<section class="hub-entry" aria-labelledby="live-quiz-title">[\s\S]*?<\/section>/g, '')
-    .replace(/(<div class="games">)/, searchMarkup() + '$1');
+    .replace(/(<div class="games">)/, searchMarkup() + '$1'); };
+
+  A.launchReset = () => {
+    searchTerm = '';
+    filters.players = 0; filters.time = 0; filters.difficulty = 'all'; filters.audience = 'all';
+    const search = document.getElementById('launch-game-search');
+    if (search) search.value = '';
+    for (const id of ['players','time','difficulty','audience']) {
+      const control = document.getElementById('launch-filter-' + id);
+      if (control) control.value = id === 'difficulty' || id === 'audience' ? 'all' : '0';
+    }
+    applySearch();
+    return false;
+  };
 
   A.launchBrowse = () => {
     const library = document.getElementById('jatekok');
@@ -79,8 +94,10 @@
       return;
     }
     if (event.target.id !== 'launch-room-code') return;
-    event.target.value = event.target.value.toUpperCase().replace(/[^A-Z2-9]/g, '').slice(0, 6);
+    event.target.value = event.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 6);
     event.target.removeAttribute('aria-invalid');
+    const feedback = document.getElementById('launch-code-help');
+    if (feedback) feedback.textContent = event.target.value.length === 6 ? 'A kód kész a csatlakozáshoz.' : 'A kódot a házigazdától kapod meg.';
   });
   document.addEventListener('change', event => {
     const map = {'launch-filter-players':'players','launch-filter-time':'time','launch-filter-difficulty':'difficulty','launch-filter-audience':'audience'};
@@ -91,7 +108,7 @@
   });
   // The original catalog re-renders when changing category filters.
   document.addEventListener('click', event => {
-    if (event.target.closest('[data-a="portalFilter"]')) queueMicrotask(applySearch);
+    if (event.target.closest('[data-a="portalFilter"]')) scheduleSearch();
   });
   document.addEventListener('keydown', event => {
     if (event.target.id !== 'launch-room-code' || event.key !== 'Enter') return;

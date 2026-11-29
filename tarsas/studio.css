@@ -44,6 +44,10 @@ main {animation:studio-enter .3s ease both;}
 .night-overview-title,.night-stats,.night-actions {position:relative;z-index:1;}
 .night-overview h2 {font:400 clamp(31px,3.2vw,46px)/1.12 Georgia,serif;letter-spacing:-.045em;}
 .night-overview p {font-size:16px;color:#d0dfdf;}
+.night-overview.is-empty {grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:24px 30px;}
+.night-overview.is-empty .night-stats {display:none;}
+.night-overview.is-empty .night-actions {grid-column:2;flex-direction:column;min-width:190px;}
+.night-overview.is-empty h2 {font-size:30px;}
 .night-live {font-size:12px;letter-spacing:.16em;color:var(--studio-mint);}
 .night-stats {display:flex;gap:12px;justify-content:flex-end;}
 .night-stat {min-width:90px;padding-inline:14px;border-left:1px solid #a3bdb350;}
@@ -68,6 +72,13 @@ main {animation:studio-enter .3s ease both;}
 .launch-search input {background:#101e2b;border:1px solid #6a8c9b76;color:#fff;}
 .launch-search-filters {background:#0a1825a6;border:1px solid #74939b44;padding:13px;border-radius:15px;gap:11px;}
 .launch-search-filters select {background:#172c39;border:1px solid #72939a77;color:#f7fbf8;border-radius:11px;min-height:45px;font-size:15px;}
+.launch-search-summary {display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--studio-muted);font-size:14px;}
+.launch-reset {background:transparent;border:1px solid #75979a80;border-radius:10px;color:var(--studio-mint);min-height:40px;padding:8px 12px;font-size:14px;cursor:pointer;}
+.launch-reset:hover {background:#2b4b4a;}
+.update-panel {position:fixed;z-index:1000;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));padding:14px 16px;background:#11322f;border:2px solid var(--studio-gold);box-shadow:0 16px 40px #000a;border-radius:17px;display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;}
+.update-panel[hidden] {display:none;}
+.update-panel button {flex-shrink:0;background:var(--studio-gold);color:#142628;border:0;border-radius:10px;font-weight:800;min-height:44px;padding:9px 14px;cursor:pointer;}
+.update-panel button:disabled {opacity:.6;cursor:wait;}
 .games {grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;}
 .game.cover-card {min-height:325px;padding:0 16px 17px;border-radius:20px;background:linear-gradient(180deg,#203648,#132534);border:1px solid #88a4b34f;box-shadow:0 12px 30px #0005;transform:translateZ(0);transition:transform .19s ease,border-color .19s ease,box-shadow .19s ease;}
 .game.cover-card:hover,.game.cover-card:focus-visible {transform:translateY(-4px);border-color:var(--studio-gold);box-shadow:0 19px 42px #0008;}
@@ -120,10 +131,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   .portal-toolbar .crew{padding:12px 14px;}.portal-library{border-radius:22px;padding:22px 13px 26px;}.profile-face .studio-avatar-art{width:54px;height:54px;}
   .library-heading h2{font-size:34px;}.library-count{font-size:12px;}
   .launch-search{align-items:stretch;}.launch-search>input{max-width:none;flex-basis:100%;}.launch-search-filters{padding:11px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 9px;}
+  .update-panel{flex-direction:column;align-items:stretch;}
   .launch-search-filters label{font-size:13px;align-self:end;}.launch-search-filters select{width:100%;max-width:none;min-width:0;}
   .games{gap:10px;}.game.cover-card{min-height:285px;padding:0 12px 14px;border-radius:17px;}
   .game.cover-card::before,.game-art{height:122px;}.game.cover-card::after{top:76px;height:49px;}.card-category{margin-top:123px;font-size:10px;}
-  .game.cover-card b{font-size:clamp(21px,5vw,26px);}.game.cover-card small{font-size:12px;}.game.cover-card .card-meta{font-size:11px;}
+  .game.cover-card b{font-size:clamp(22px,5vw,27px);}.game.cover-card small{font-size:15px;}.game.cover-card .card-meta{font-size:13px;}
+  .night-overview.is-empty {grid-template-columns:1fr;padding:21px 18px;}.night-overview.is-empty .night-actions {grid-column:1;min-width:0;}
   .night-dock{bottom:auto;border-radius:18px;}
   .evening-leaderboard-row {grid-template-columns:32px 38px minmax(0,1fr);gap:8px;}
   .evening-leaderboard-row .evening-avatar {width:38px;height:38px;flex-basis:38px;}

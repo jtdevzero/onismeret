@@ -10,12 +10,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="premium.css?v=47">
-<link rel="stylesheet" href="nightfall.css?v=47">
-<link rel="stylesheet" href="launcher.css?v=47">
-<link rel="stylesheet" href="profiles.css?v=47">
-<link rel="stylesheet" href="studio.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="premium.css?v=48">
+<link rel="stylesheet" href="nightfall.css?v=48">
+<link rel="stylesheet" href="launcher.css?v=48">
+<link rel="stylesheet" href="profiles.css?v=48">
+<link rel="stylesheet" href="studio.css?v=48">
 </head>
 <body>
 <header class="top">
@@ -26,27 +26,20 @@
 </header>
 <main id="app" tabindex="-1"><p class="muted center">Betöltés…</p></main>
 <p id="offlineStatus" class="muted small center" role="status"></p>
-<script src="data.js?v=47"></script>
-<script src="app.js?v=47"></script>
-<script src="games-party.js?v=47"></script>
-<script src="games-social.js?v=47"></script>
-<script src="games-bluff.js?v=47"></script>
-<script src="games-quiz.js?v=47"></script>
-<script src="games-dreams.js?v=47"></script>
-<script src="enhancements.js?v=47"></script>
-<script src="launcher.js?v=47"></script>
-<script src="profiles.js?v=47"></script>
+<aside id="updatePanel" class="update-panel" aria-label="Alkalmazásfrissítés" hidden><span>Új Társasest-verzió érhető el. A folyamatban lévő játékot fejezd be frissítés előtt.</span><button id="updateButton" type="button">Frissítés most</button></aside>
+<script src="data.js?v=48"></script>
+<script src="app.js?v=48"></script>
+<script src="games-party.js?v=48"></script>
+<script src="games-social.js?v=48"></script>
+<script src="games-bluff.js?v=48"></script>
+<script src="games-quiz.js?v=48"></script>
+<script src="games-dreams.js?v=48"></script>
+<script src="enhancements.js?v=48"></script>
+<script src="launcher.js?v=48"></script>
+<script src="profiles.js?v=48"></script>
+<script src="updates.js?v=48"></script>
 <script>
 initTarsas();
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const status = document.getElementById('offlineStatus');
-  status.textContent = 'Offline csomag előkészítése…';
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
-    status.textContent = navigator.onLine ? 'Offline használatra kész ✓' : 'Offline mód · a játékok elérhetők';
-    window.addEventListener('online', () => { status.textContent = 'Offline használatra kész ✓'; });
-    window.addEventListener('offline', () => { status.textContent = 'Offline mód · a játékok elérhetők'; });
-  }).catch(() => { status.textContent = 'Az offline csomag még nem érhető el. Próbáld újra hálózaton.'; });
-}
 </script>
 </body>
 </html>
