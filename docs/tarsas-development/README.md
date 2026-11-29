@@ -120,3 +120,4 @@ Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és 
 - Éles 390 px-es Chromium-próba: „Poker Face” keresés találatot ad; opt-in nélkül nincs szavazókártya; opt-in után 814 találat; Filmek / közepes szűréssel helyi játék indul, helyes válasz +100 pont, reload megőrzi. A tényleges éles v64 PWA-shellből offline kérdésböngészés sikeres. JavaScript-hiba nem jelentkezett.
 - Áttekinthető bank: `https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/kerdesek.html`; játék: `https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/helyi.html`.
 - Ez a tényleges éles funkcionális ellenőrzés nem teljes tényellenőrzés, fizikai mobilteszt vagy az online 5000 kérdéses szobák igazolása. Az online Worker és annak bankja változatlan.
+- Utóellenőrzés: a `46275784302` „Társasest QA és éles ellenőrzés” futás `verify` és `live-check` jobja egyaránt sikeres. A célzott távoli kiadási QA tehát sikeres; a teljes repó-CI ettől külön státusz.
