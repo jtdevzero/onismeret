@@ -47,3 +47,13 @@
 5. Publikálási engedély és éles deploy utáni ellenőrzés.
 
 **Kiadási státusz:** helyben megvalósított és automatizált tesztekkel ellenőrzött első lépés, **nem publikált** teljes redesign.
+
+## Második, öt feladatos fejlesztési kör
+
+1. A főoldali kétszeres hero megszüntetve a régi belépőblokk eltávolításával; a katalógus és a játékok maradnak.
+2. A játékkatalógus magyar keresőmezőt, találatszámot és azonnali szűrést kapott, kategóriaváltás után is megőrzi a keresést.
+3. A szobakódos gyorsbelépéshez pozitív és negatív automatizált tesztek készültek.
+4. A backend válaszrögzítése az adatbázis-beszúráskor is ellenőrzi a szoba körének azonosságát és a határidőt.
+5. A kvízkliens időzítője folyamatos, szerveridőhöz korrigált visszaszámlálást kapott; a szerveridő változása önmagában már nem indít teljes képernyő-újrarajzolást.
+
+Az új portálverzió `v40`. A külön Site backend- és klienskódjának éles közzététele külön, még ellenőrizendő művelet.
