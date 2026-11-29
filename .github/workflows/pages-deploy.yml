@@ -38,6 +38,7 @@ jobs:
           node tarsas/kozos-kviz/bank-browser.cjs
           node tarsas/kozos-kviz/design-browser.cjs
           node tarsas/kozos-kviz/answer-flow-browser.cjs
+          node tarsas/kozos-kviz/screen-topics-browser.cjs
           node tarsas/tests/visual-feedback-flow.cjs
           node tarsas/tests/theme-feedback-browser.cjs
           node tarsas/tests/new-games-browser.cjs
@@ -74,10 +75,10 @@ jobs:
             curl --fail --location --silent --show-error "$BASE/tarsas/" -o /tmp/tarsas-live.html
             curl --fail --location --silent --show-error "$BASE/tarsas-studio/" -o /tmp/studio-live.html
             curl --fail --location --silent --show-error "$BASE/tarsas/kozos-kviz/helyi.html" -o /tmp/quiz-live.html
-            if grep -q 'local-app.mjs?v=67' /tmp/quiz-live.html && grep -q 'studio.css?v=67' /tmp/tarsas-live.html && grep -q 'recovery.js?v=55' /tmp/studio-live.html; then
-              echo 'Published Társasest Kvízaréna v67 verified'; exit 0
+            if grep -q 'local-app.mjs?v=68' /tmp/quiz-live.html && grep -q 'studio.css?v=68' /tmp/tarsas-live.html && grep -q 'recovery.js?v=55' /tmp/studio-live.html; then
+              echo 'Published Társasest Kvízaréna v68 verified'; exit 0
             fi
             sleep 10
           done
-          echo 'The automatic Pages deployment did not serve v67 within six minutes' >&2
+          echo 'The automatic Pages deployment did not serve v68 within six minutes' >&2
           exit 1

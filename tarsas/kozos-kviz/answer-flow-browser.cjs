@@ -45,7 +45,7 @@ const BASE=process.env.TARSAS_BASE||'http://127.0.0.1:8765/tarsas/kozos-kviz/';
    await page.clock.fastForward(26000);
    assert.match(await page.locator('.state').innerText(),/Lejárt az idő/);
    assert.equal(await page.locator('button.option').count(),0);
-   assert.equal(await page.locator('.answer-review li').count(),4);
+   assert.equal(await page.locator('.answer-review li').count(),0);
    assert.equal(await page.getByRole('button',{name:'Új játék',exact:true}).count(),0);
    assert.deepEqual(errors,[]);
    await context.close();
