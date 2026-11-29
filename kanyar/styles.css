@@ -143,7 +143,10 @@ ol.blocks > li:first-child { border-top: 0; }
 ol.blocks a { font-weight: 650; text-decoration: none; }
 .log-item { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; flex: 1; }
 meter { width: 56px; height: 10px; }
-progress { width: 100%; height: 10px; accent-color: var(--accent); border-radius: 999px; }
+progress { width: 100%; height: 10px; border: 0; border-radius: 999px; overflow: hidden; background: var(--bg-2); accent-color: var(--accent); -webkit-appearance: none; appearance: none; }
+progress::-webkit-progress-bar { background: var(--bg-2); border-radius: 999px; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, var(--accent), #3aa0ff); border-radius: 999px; }
+progress::-moz-progress-bar { background: linear-gradient(90deg, var(--accent), #3aa0ff); border-radius: 999px; }
 
 /* ---- űrlapelemek ---- */
 .choice { display: grid; gap: 8px; }
@@ -363,3 +366,73 @@ ul.rows > li.stack > strong { white-space: normal; }
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
   .page { padding: 0; }
 }
+
+/* ==== prémium kezdőlap: sötét, szélétől széléig érő fotó, fókuszkártya, számok, vízszintes kártyasor ==== */
+body:has(.page.home) { background: #05080e; color: #eef3f9; }
+body:has(.page.home) #nav { background: rgba(5, 8, 14, .82); border-top-color: rgba(255, 255, 255, .08); }
+body:has(.page.home) #nav a { color: rgba(238, 243, 249, .62); }
+body:has(.page.home) #nav a.on { color: #fff; background: rgba(255, 122, 26, .18); }
+.page.home { max-width: 760px; padding-top: 0; }
+.home-hero { position: relative; display: flex; flex-direction: column; justify-content: flex-start; min-height: min(78vh, 660px); margin: 0 -16px; padding: calc(44px + env(safe-area-inset-top, 0)) 22px 90px;
+  color: #fff; background-color: #0b1626; background-size: cover; background-position: center 40%; isolation: isolate; overflow: hidden; }
+.home-hero.sport-snowboard { background-image: url(img/hero-board.webp); }
+.home-hero.sport-ski { background-image: url(img/hero-ski.webp); }
+.home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 8, 14, .55) 0%, rgba(5, 8, 14, .15) 30%, rgba(5, 8, 14, 0) 50%, rgba(5, 8, 14, .55) 82%, #05080e 100%); }
+.home-hero h1 { margin: 0; color: #fff; font-size: clamp(3.6rem, 21vw, 6.4rem); line-height: .86; font-weight: 900; font-style: italic; letter-spacing: -.055em;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, .45); }
+.home-kicker { margin: 0 0 10px; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #ffb37a; }
+.home-tag { margin: 12px 0 0; max-width: 28ch; font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: rgba(255, 255, 255, .88); }
+.snowfall { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image: radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 70% 10%, #fff 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 40% 70%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 85% 55%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 10% 85%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 55% 40%, #fff 50%, transparent 51%);
+  background-size: 220px 220px, 160px 160px, 260px 260px, 190px 190px, 240px 240px, 140px 140px; }
+@media (prefers-reduced-motion: no-preference) {
+  .snowfall { animation: snow 14s linear infinite; }
+  @keyframes snow { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 30px 220px, -20px 160px, 40px 260px, -30px 190px, 20px 240px, -10px 140px; } }
+}
+.focus { position: relative; margin: -40px 0 18px; padding: 20px; border-radius: 24px; color: #eef3f9;
+  background: linear-gradient(160deg, rgba(23, 36, 56, .96), rgba(12, 20, 33, .98)); border: 1px solid rgba(255, 255, 255, .09); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+.focus::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--hot), #ffd166); }
+.focus-k { margin: 0 0 4px; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #ffb37a; }
+.focus h2 { margin: 0 0 6px; font-size: 1.4rem; font-weight: 850; color: #fff; }
+.focus p { color: rgba(238, 243, 249, .8); }
+.btn.wide { width: 100%; margin-top: 6px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 26px; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: 14px 12px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
+.stat-n { font-size: 1.9rem; font-weight: 900; font-style: italic; letter-spacing: -.04em; line-height: 1; color: #fff; }
+.stat-n small { font-size: .9rem; font-weight: 700; font-style: normal; color: rgba(238, 243, 249, .55); letter-spacing: 0; }
+.stat-l { font-size: .78rem; font-weight: 600; color: rgba(238, 243, 249, .7); }
+.home-h { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(238, 243, 249, .62); }
+.feats { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px; margin: 0 -16px 28px; padding: 0 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.feats::-webkit-scrollbar { display: none; }
+.feat.tile { position: relative; scroll-snap-align: start; justify-content: flex-end; min-height: 250px; padding: 16px; border: 0; border-radius: 22px; color: #fff; overflow: hidden; isolation: isolate;
+  background-color: #0b1626; background-size: cover; background-position: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
+.feat.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 8, 14, 0) 35%, rgba(5, 8, 14, .9) 100%); }
+.feat.tile strong { font-size: 1.3rem; font-weight: 900; font-style: italic; letter-spacing: -.02em; }
+.feat.tile > span:last-child { color: rgba(255, 255, 255, .82); font-size: .86rem; }
+@media (min-width: 640px) { .feats { grid-auto-columns: 38%; } }
+.tools { display: grid; gap: 2px; margin: 0 0 14px; border-radius: 22px; overflow: hidden; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08); }
+.tool { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 16px; color: #eef3f9; text-decoration: none; background: rgba(5, 8, 14, .55); }
+.tool:active { background: rgba(255, 255, 255, .06); }
+.tool-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 122, 26, .16); color: #ffb37a; }
+.tool-txt { flex: 1; display: flex; flex-direction: column; }
+.tool-txt strong { font-weight: 750; }
+.tool-txt span { font-size: .84rem; color: rgba(238, 243, 249, .62); }
+.tool-go { font-size: 1.6rem; line-height: 1; color: rgba(238, 243, 249, .4); }
+.page.home .note.warn { color: #ffd59e; background: rgba(255, 166, 0, .12); }
+
+/* első indítás: ugyanaz a sötét, prémium megjelenés, sötét kártyákkal */
+.page.start .home-hero { min-height: min(70vh, 560px); }
+.page.start .card { margin-top: 0; background: linear-gradient(160deg, rgba(23, 36, 56, .96), rgba(12, 20, 33, .98)); border-color: rgba(255, 255, 255, .09); color: #eef3f9; box-shadow: 0 14px 40px rgba(0, 0, 0, .4); }
+.page.start .home-hero + .card { margin-top: -50px; position: relative; }
+.page.start .card h2 { color: #fff; }
+.page.start .card h3 { color: rgba(238, 243, 249, .7); }
+.page.start .choice-item { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .14); color: #eef3f9; }
+.page.start .choice-item:has(input:checked) { border-color: var(--hot); background: rgba(255, 122, 26, .14); }
+.page.start .choice-item input, .page.start .check input { accent-color: var(--hot); }
+.page.start .note { color: rgba(238, 243, 249, .78); background: rgba(255, 255, 255, .05); }
+.page.start .card li { color: rgba(238, 243, 249, .88); }
+.page.start > .btn.primary { width: 100%; background: var(--hot); border-color: var(--hot); color: var(--hot-text); font-weight: 800; box-shadow: 0 8px 22px rgba(255, 122, 26, .35); }
+.page.start .card li::marker { color: var(--hot); }

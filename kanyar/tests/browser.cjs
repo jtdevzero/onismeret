@@ -371,7 +371,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   await step('pályanap: vezetett bemelegítés, napló mentése és szerkesztése, a nap elemzései', async () => {
     await page.evaluate(async () => { const w = await import('./js/ui/widgets.js'); w.setRunner({ tick: 2 }); });
     await go(page, '#/');
-    await page.locator('a.tile[href="#/slope"]').click();
+    await page.locator('.page.home a[href="#/slope"]').click();
     await shown(page, '#/slope');
     let t = await text();
     assert.match(t, /Bemelegítés sícipőben/);
@@ -398,7 +398,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
 
   await step('biztonság: szabályok, kvíz azonnali visszajelzéssel; snowboard beállítás-segéd', async () => {
     await go(page, '#/');
-    await page.locator('a.tile[href="#/safety"]').click();
+    await page.locator('.page.home a[href="#/safety"]').click();
     await shown(page, '#/safety');
     let t = await text();
     assert.match(t, /A pálya szabályai[\s\S]*Az elöl haladónak elsőbbsége van/);
@@ -518,7 +518,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
 
   await step('felszerelés és öltözet: időjárás szerinti javaslat, léchossz, megmaradó csomagolási lista', async () => {
     await go(page, '#/');
-    await page.locator('a.tile[href="#/gear"]').click();
+    await page.locator('.page.home a[href="#/gear"]').click();
     await shown(page, '#/gear');
     let t = await text();
     assert.match(t, /Rétegek[\s\S]*Alsó réteg[\s\S]*Pamutot ne vegyél/i);
