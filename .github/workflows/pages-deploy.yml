@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tarsas/tests/v2-smoke.test.cjs
-      - run: node --test tarsas/tests/launchpad.test.cjs tarsas/kozos-kviz/test.mjs
+      - run: node --test tarsas/tests/launchpad.test.cjs tarsas/tests/profiles.test.cjs tarsas/kozos-kviz/test.mjs
       - run: npm install --no-save playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - name: Start preview server
