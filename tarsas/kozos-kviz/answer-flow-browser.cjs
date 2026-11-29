@@ -32,6 +32,7 @@ const BASE=process.env.TARSAS_BASE||'http://127.0.0.1:8765/tarsas/kozos-kviz/';
     if(turn===0){
      await page.getByRole('link',{name:'Kilépés · játék mentése'}).click();
      await page.goto(BASE+'helyi.html');
+     assert.equal(await page.locator('.question').count(),0);await page.getByRole('button',{name:'Mentett játék folytatása'}).click();
      assert.equal(await page.locator('.state').count(),1);
      assert.equal(await page.locator('#local-setup').count(),0);
     }

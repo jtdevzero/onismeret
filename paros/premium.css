@@ -1,5 +1,4 @@
-/* Premium editorial design system, grounded in Activity 18+ */
-:root{--premium-ink:#f5f0e8;--premium-muted:#c0b5c9;--premium-lime:#dbff7a;--premium-lilac:#bb99ff;--premium-peach:#ffb79c;--premium-radius:22px;--premium-focus:#dbff7a;--premium-space:clamp(16px,4vw,28px);--premium-shadow:0 16px 45px rgba(10,6,24,.22)}
+/* Premium editorial design system — Páros Est */
 html{font-synthesis:none;-webkit-text-size-adjust:100%}
 button,a,input,select,summary{touch-action:manipulation}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--premium-focus);outline-offset:3px}
@@ -10,5 +9,136 @@ button:disabled{cursor:not-allowed}
 [data-premium-title]{font-weight:900;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Readable return link on both shared themes, including dynamically rendered setup. */
-html[data-theme] a.back{color:var(--club-ink,#30243e)}
+/* Páros Est editorial tokens — shared across home, setup and play screens.
+   The jackpot's intentionally distinct neon stage stays scoped to .jackpot-machine. */
+:root{--bg:#1d1719;--panel:#302529;--line:#695157;--text:#fff3e8;--muted:#d2bfc1;--accent:#f0d0ad;--rose:#ecc0c4;--premium-ink:#fff3e8;--premium-muted:#d2bfc1;--premium-lime:#f0d0ad;--premium-lilac:#d4b2b9;--premium-peach:#f0d0ad;--premium-focus:#ffe0ab;--premium-radius:22px;--premium-space:clamp(16px,4vw,28px);--premium-shadow:0 16px 45px rgba(10,6,24,.22)}
+body{background:radial-gradient(ellipse at 80% 0%,#5a35404d,transparent 50%),var(--bg)}
+.top{background:#241c20e8;border-bottom-color:#e5c3b32a}
+.hero:not(.jackpot-intro){background:linear-gradient(145deg,#432c34,#2d2429);border-color:#a77b7a55}
+.panel,.card,.game,.game:nth-child(2n){background:linear-gradient(145deg,#3d2b32,#2b242a);border-color:#c7a4a044}
+.game:hover{background:#443039;border-color:#e0bebc99}
+.game:focus-visible{outline-offset:5px;border-color:var(--accent)}
+.game .title{font-family:Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.game .tag{max-width:100%;vertical-align:middle;overflow-wrap:anywhere}
+.game .meta{display:flex;align-items:center;gap:8px;color:var(--accent)}
+.game{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.game:hover,.game:focus-visible{box-shadow:0 12px 32px #0e090d44}
+.game .symbol{color:#f1d0ae;border-color:#f1d0ae55}
+.game .desc,.game .meta,.counter,.small.muted{color:var(--muted)}
+.btn:not(.primary):not(.selected){background:#382b32;border-color:#916b76;color:var(--text)}
+.btn.primary{background:var(--accent);color:#2a1b22;border-color:var(--accent)}
+.btn.selected,.choices button.selected{background:#e7bfbe;color:#261820;border-color:#e7bfbe}
+.pair-filters>.btn:not(.selected){background:transparent}
+.pair-hero-visual{border:1px solid #d8b4a344}
+.evening-planner{scroll-margin-top:20px;background:linear-gradient(130deg,#51343a,#34272d);border:1px solid #e8bea17a;box-shadow:0 16px 45px #0e090d40}
+.evening-planner summary{font:600 clamp(24px,4vw,34px)/1.15 Georgia,serif;letter-spacing:-.03em;color:var(--text)}
+.evening-planner .wizard{margin-top:20px}
+.evening-planner .wizard-grid{gap:14px}
+.evening-planner label{font-weight:600;color:var(--text)}
+.evening-planner .btn.primary{width:100%}
+@media(max-width:620px){.evening-planner{padding:22px}.evening-planner summary{font-size:27px}}
+.favorite-toggle{display:grid;gap:12px;border-top:1px solid #e8bea133;padding-top:18px}
+.favorite-toggle>.btn{justify-self:start}
+.favorite-toggle .check{font-size:14px;color:var(--muted)}
+.favorite-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.favorite-games h2{margin:8px 0 18px}
+.hero.pair-hero{padding:clamp(18px,3.8vw,36px);gap:clamp(16px,3vw,36px)}
+.pair-hero-copy{min-width:0}
+.pair-hero h1{overflow-wrap:normal;text-wrap:balance}
+input:not([type=checkbox]),select,textarea{background:#251d22;border-color:#95777b;color:var(--text)}
+select option{background:#251d22;color:var(--text)}
+.custom-evening-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.evening-complete{border-color:#e8bea180;background:linear-gradient(135deg,#52343d,#33252d)}
+.evening-complete ol{display:grid;gap:8px;padding-left:22px;color:var(--text)}
+.handoff-screen{align-items:center;text-align:center;gap:16px;min-height:380px;padding:clamp(24px,5vw,54px);border:1px solid #f0d0ad99;background:radial-gradient(circle at 50% 0%,#69424a66,transparent 65%),linear-gradient(160deg,#4b3039,#2b242a)}
+.handoff-screen .eyebrow{color:#f0d0ad}
+.handoff-screen h2{font:400 clamp(30px,6vw,46px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+.handoff-screen>p{max-width:480px;margin:0;color:var(--muted);line-height:1.65}
+.handoff-lock{display:grid;place-items:center;width:66px;height:66px;border:1px solid #f0d0ad88;border-radius:50%;font-size:14px;color:var(--accent);box-shadow:0 0 0 9px #f0d0ad0b}
+.handoff-lock::before{content:"";display:block;width:20px;height:17px;margin-top:7px;border:2px solid currentColor;border-radius:4px;background:linear-gradient(180deg,#f0d0ad33,#f0d0ad0a)}
+.handoff-lock::after{content:"";position:absolute;width:12px;height:12px;margin-top:-18px;border:2px solid currentColor;border-bottom:0;border-radius:9px 9px 0 0}
+.handoff-lock{position:relative}
+.card:not(.handoff-screen):not(.jackpot-machine){border-radius:var(--premium-radius);box-shadow:var(--premium-shadow);gap:clamp(15px,3vw,22px)}
+.card:not(.handoff-screen) .question{max-width:28ch;text-wrap:pretty}
+.choices{display:grid;gap:10px}
+.choices .btn{border-radius:13px;transition:border-color .15s ease,background-color .15s ease}
+.choices .btn:hover{border-color:var(--accent)}
+.choices .btn.selected{box-shadow:inset 4px 0 #f0d0ad;border-color:var(--accent)}
+.handoff-divider{height:1px;width:min(100%,320px);background:linear-gradient(90deg,transparent,#d8b4a3aa,transparent)}
+.handoff-screen .handoff-prompt{font-weight:650;color:var(--text);font-size:17px}
+.handoff-screen .btn.primary{width:min(100%,360px);min-height:56px}
+.handoff-screen .handoff-hint{font-size:12px}
+@media(max-width:620px){.hero.pair-hero{padding:20px}.pair-hero h1{font-size:clamp(36px,10.5vw,47px)}.custom-evening-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.handoff-screen{min-height:340px;padding:28px 20px}.handoff-lock{width:52px;height:52px}.handoff-screen .handoff-prompt{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.game,.choices .btn{transition:none!important}}
+/* Narrow phones: the catalog stays scannable even when a game has many packs. */
+@media(max-width:360px){
+  .games{gap:8px}
+  .game,.game:nth-child(2n){min-height:0;padding:12px 13px;grid-template-columns:29px minmax(0,1fr);column-gap:10px;row-gap:2px}
+  .game .symbol{font-size:11px;padding:5px;margin:0}
+  .game .title{font-size:18px;line-height:1.17;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .game .desc{font-size:12px;line-height:1.25;-webkit-line-clamp:1}
+  .game .meta{font-size:11px;line-height:1.3;padding-top:0}
+  .pair-hero-visual{max-height:142px}
+  .pair-hero-visual img{height:142px}
+}
+
+/* Páros Est 3.0 · warm cinema palette, one type system, vivid imagery. */
+:root{--bg:#25120f;--panel:#47261f;--line:#a66b51;--text:#fff5e6;--muted:#eac9b6;--accent:#ffc48b;--rose:#ff9b83;--premium-focus:#fff0a5}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 8% 0%,#b7543540,transparent 52%),radial-gradient(ellipse at 90% 35%,#8d402b40,transparent 58%),var(--bg);color:var(--text)}
+h1,h2,h3,.question,.game .title,.evening-planner summary{font-family:Georgia,"Times New Roman",serif}
+.top{background:#321914f5;border-bottom:1px solid #e8a97766}
+.brand,.settings-link{color:var(--text)}
+.settings-link{border-color:#d89a73aa}
+.hero:not(.jackpot-intro){background:linear-gradient(128deg,#8d3e2e,#4a201b 72%,#3d1d19);border:1px solid #d18a5e88;box-shadow:0 22px 55px #17080666}
+.hero.pair-hero{border-radius:24px}
+.pair-hero .eyebrow,.pair-hero-meta,.pair-library-heading>.muted{color:#ffddbc}
+.pair-hero-visual{border-color:#ffd6a577;border-radius:16px}
+.pair-hero-visual img{filter:none;object-position:center 45%;transform:none}
+.pair-hero-visual figcaption{color:#fff9ef;text-shadow:0 2px 8px #210e0bcc}
+.panel,.card,.game,.game:nth-child(2n){background:linear-gradient(155deg,#65382c,#43231e 78%);border-color:#dc926a66}
+.game:hover,.game:focus-visible{background:#78402e;border-color:#ffc48b}
+.game .desc,.game .meta,.counter,.small.muted{color:#f0c9b6}
+.game .symbol{color:#ffd19e;border-color:#f3b88199}
+.game .tag{color:#fff1dd;border-color:#ecb18a99;background:#8d483855}
+.btn:not(.primary):not(.selected){background:#5b3028;color:#fff5e6;border-color:#b97a5e}
+.btn.primary{background:#ffc48b;color:#3a1a13;border-color:#ffc48b;font-weight:750}
+.btn.selected,.choices button.selected{background:#ffd7a8;color:#3a1a13;border-color:#ffd7a8}
+.pair-filters>.btn:not(.selected){background:#45251f}
+.evening-planner{background:linear-gradient(130deg,#a6533b,#5e2c22);border:1px solid #ffc48b99;box-shadow:0 16px 45px #16080555}
+.handoff-screen{background:radial-gradient(circle at 50% 0%,#ad644055,transparent 65%),linear-gradient(160deg,#853f2d,#46221d)}
+input:not([type=checkbox]),select,textarea{background:#2f1815;border-color:#c28e6b;color:#fff5e6}
+select option{background:#2f1815}
+footer,.privacy-note{color:#e9bfa9;border-color:#ad6c5066}
+@media(max-width:620px){.hero.pair-hero{border-radius:18px}.pair-hero-visual{height:270px}}
+
+/* Application-wide typography and controls: no leftover Avenir/purple/grey screens. */
+:root{--font-body:system-ui,-apple-system,"Segoe UI",sans-serif;--font-display:Georgia,"Times New Roman",serif}
+body,button,input,select,textarea,.btn,.tag{font-family:var(--font-body)}
+h1,h2,h3,.question,.game .title,.fold summary{font-family:var(--font-display)}
+main .hero:not(.pair-hero):not(.jackpot-intro){padding:clamp(22px,4vw,38px);border-radius:22px}
+main .hero:not(.pair-hero) h1{margin:10px 0 16px;text-wrap:balance}
+main .hero:not(.pair-hero) p{color:#f6d7c4;line-height:1.7}
+.panel{border-radius:20px;box-shadow:0 12px 30px #1a080733}
+.panel h2,.panel h3{color:var(--text);letter-spacing:-.028em}
+.panel p,.panel li{line-height:1.7}
+.fold summary{color:var(--text);font-size:clamp(21px,3vw,28px);font-weight:500;line-height:1.25}
+.fold summary::marker{color:var(--accent)}
+.btn{border-radius:13px;transition:background-color .16s ease,border-color .16s ease,transform .12s ease}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary:hover:not(:disabled){background:#ffdaa9}
+.btn:focus-visible,.game:focus-visible{outline:3px solid var(--premium-focus);outline-offset:3px}
+.check{color:var(--text)}
+.check input{accent-color:#ffbe83}
+.back{color:var(--accent)}
+.halt-row .btn,.card-tools .btn{background:#5b3028;border-color:#b97a5e}
+.scene-detail,.follow{color:#ffd1aa}
+body.mood-light{animation:none;background:radial-gradient(ellipse at 50% 20%,#a94f4155,transparent 62%),var(--bg)}
+.jackpot-intro{background:radial-gradient(circle at 50% 35%,#ac603a55,transparent 70%)}
+.jackpot-preview{color:#ffdc98;text-shadow:0 0 24px #ffae6366}
+.jackpot-preview span{color:#ffab82}
+.jackpot-machine{border-color:#ecb071;border-radius:24px;background:radial-gradient(ellipse at 20% 30%,#9f4c3366,transparent 60%),radial-gradient(ellipse at 90% 10%,#bc7a3e55,transparent 60%),#351914;box-shadow:inset 0 0 50px #f5b16c0d,0 16px 60px #16080566}
+.jackpot-machine .eyebrow,.jackpot-topline{color:#ffe1b7}
+@media(prefers-reduced-motion:reduce){.btn{transition:none!important}}
+/* Keep the return link legible on the dedicated warm Páros Est palette. */
+html[data-theme] a.back{color:var(--text,#fff3e8)}

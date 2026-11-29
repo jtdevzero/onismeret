@@ -68,10 +68,12 @@ test('a prémium stílus minden céloldalon és a cache-ben szerepel', () => {
   for (const rootName of ['tarsas','paros']) {
     const html = readRoot(rootName+'/index.html');
     const worker = readRoot(rootName+'/sw.js');
-    const version = html.match(/(?:style|styles)\.css\?v=(\d+)/)?.[1];
-    assert.ok(version, rootName+' asset version');
-    assert.ok(worker.includes(rootName+'-v'+version), rootName+' cache version');
-    assert.match(worker, new RegExp('premium\\.css\\?v='+version));
+    const styleVersion = html.match(/(?:style|styles)\.css\?v=(\d+)/)?.[1];
+    const premiumVersion = html.match(/premium\.css\?v=(\d+)/)?.[1];
+    assert.ok(styleVersion && premiumVersion, rootName+' asset versions');
+    assert.match(worker, new RegExp(rootName+'-v\\d+'), rootName+' cache namespace');
+    assert.ok(worker.includes('style.css?v='+styleVersion), rootName+' style cache version');
+    assert.ok(worker.includes('premium.css?v='+premiumVersion), rootName+' premium cache version');
   }
 });
 

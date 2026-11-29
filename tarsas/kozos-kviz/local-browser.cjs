@@ -19,6 +19,6 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  assert.deepEqual(errors,[]);
  // The parent PWA owns offline caching; verify a real installed shell.
  await page.goto('http://127.0.0.1:8765/tarsas/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await page.context().setOffline(true);
- await page.goto('http://127.0.0.1:8765/tarsas/kozos-kviz/helyi.html');await page.getByRole('button',{name:'Következő játékos'}).waitFor();assert.ok((await page.locator('.state').innerText()).includes('Lejárt'));await page.context().setOffline(false);
+ await page.goto('http://127.0.0.1:8765/tarsas/kozos-kviz/helyi.html');await page.getByRole('button',{name:'Mentett játék folytatása'}).click();await page.getByRole('button',{name:'Következő játékos'}).waitFor();assert.ok((await page.locator('.state').innerText()).includes('Lejárt'));await page.context().setOffline(false);
  console.log('PASS helyi kvíz: 7 viewport, 2 játékos, 16 kérdés, holtverseny, mentés, időtúllépés, offline folytatás');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
