@@ -13,10 +13,10 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## P1 – Prémium megújulás
 
-- [~] Egységes design system és CSS-rendezés. Új közös, meleg editorial színréteg a `premium.css`-ben; a történetileg egymásra rakott `style.css` szabályok tisztítása és vizuális QA hátravan.
+- [~] Egységes design system és CSS-rendezés. A `premium.css` korábbi ütköző tokenjeit összevontuk; közös szín-, fókusz-, kártya- és interakciós szabályok kerültek be. A történetileg egymásra rakott `style.css` teljes tisztítása és eszközös vizuális QA még hátravan.
 - [~] Kezdőlap és játékkatalógus áttervezése. A meleg, szerkesztőségi kártyák mellé az esti ajánló, kész játékívek, saját est és napi kérdés a 14 elemű katalógus elé került. Teljes információarchitektúra- és vizuális QA még hátravan.
 - [~] Hangulatalapú intelligens játékajánló. A korábbi működő 3 paraméteres ajánló látható, nyitott, hangsúlyos felületet kapott; bővebb hangulatok és determinisztikus ajánlási tesztek hátravan.
-- [~] Egységes játékkártyák, animációk és átadási képernyők. A titkos válaszok, a két privát határlista és a képernyőtakarás közös, visszafogott átadófelületet használ, csak megerősítés után látható tartalommal; automatizált ellenőrzés hozzáadva. A játék-specifikus kártyák további vizuális egységesítése és eszközös QA hátravan.
+- [~] Egységes játékkártyák, animációk és átadási képernyők. A titkos válaszok, a privát határlisták és a képernyőtakarás közös átadófelületet használ; CSS-alapú lakatpiktogramot, egységes kártyasarkokat, választásjelzéseket és visszafogott átmeneteket kaptak. A CI vizuális csomag már a privát átadást és a beszélgetőkártyát is lefényképezi, személyes válaszok nélkül. Eszközös vizuális QA még kell.
 - [~] Csomagválasztás és beállítások egyszerűsítése. A „Szexről őszintén” alapból a nyugodt alapcsomaggal indul; a nyers 18+ csomag kifejezett kiválasztást igényel. Az egyéb játékonkénti beállítások további UX-egyszerűsítése még hátravan.
 
 ## P2 – Tartalmi fejlesztés
@@ -46,7 +46,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## Következő ellenőrzési kapu
 
-1. Teljes Playwright + axe teszt működő böngészős CI-n. A `f2edfc5` commitnál a teljes tesztcsomag sikeres volt; az utána hozzáadott funkciók és új tesztek újbóli zöld futtatást igényelnek.
+1. Teljes Playwright + axe teszt működő böngészős CI-n. A `fb124ca` commitnál a teljes tesztcsomag sikeres volt; a következő futás a megváltozott képernyőtakaró feliratot ellenőrző régi teszt miatt hibázott. A tesztet a tényleges titkossági feltételekre javítottuk; az új futás szükséges.
 2. 360/390/430/768/1024/1440 px vizuális ellenőrzés, fókusz- és kontrasztvizsgálat.
 3. 14 játék végigjátszása, 18+ határlisták és titkos válaszadás kézi ellenőrzése.
 4. Csak sikeres QA és kifejezett jóváhagyás után merge a `main` ágba.

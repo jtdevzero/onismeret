@@ -761,7 +761,7 @@ function limitsCover(s) {
   return handoffCard('Titkos határválasztás', s.names[s.limitPlayer], 'A másik játékos forduljon el. A kijelölt határok sosem jelennek meg név szerint a másik előtt.', 'openLimits', 'Nálam van a telefon, mutasd');
 }
 function handoffCard(label, name, description, action, actionLabel) {
-  return `<section class="card handoff-screen" aria-label="Telefon átadása"><span class="handoff-lock" aria-hidden="true">●</span><span class="eyebrow">${esc(label)}</span><h2>Most ${esc(name)} következik</h2><p>${esc(description)}</p><div class="handoff-divider" aria-hidden="true"></div><p class="handoff-prompt">Nálad van a telefon, és a másik már nem látja a képernyőt?</p>${btn(action, actionLabel, '', true)}<p class="muted small handoff-hint">A következő tartalom csak a gomb megnyomása után látszik.</p></section>${btn('clear', 'Kör törlése')}`;
+  return `<section class="card handoff-screen" aria-label="Telefon átadása"><span class="handoff-lock" aria-hidden="true"></span><span class="eyebrow">${esc(label)}</span><h2>Most ${esc(name)} következik</h2><p>${esc(description)}</p><div class="handoff-divider" aria-hidden="true"></div><p class="handoff-prompt">Nálad van a telefon, és a másik már nem látja a képernyőt?</p>${btn(action, actionLabel, '', true)}<p class="muted small handoff-hint">A következő tartalom csak a gomb megnyomása után látszik.</p></section>${btn('clear', 'Kör törlése')}`;
 }
 function limitsFor(key) {
   return key === 'jackpot' ? [...LIMITS, ['erintes', 'Érintés, csók, ölelés'], ['pozicio', 'Testhelyzet']] : LIMITS;

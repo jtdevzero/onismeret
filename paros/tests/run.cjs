@@ -198,7 +198,7 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.evaluate(()=>{filter='adult';go('honest');});ok(await page.locator('#pack-select').inputValue()==='frank','the 18+ filter explicitly prefers a mature pack');
  await page.evaluate(()=>{filter='all';go('home');});
  // Background and return with a private response selected.
- await page.evaluate(()=>{A.clear();start('match',true);A.open();A.select('1');render();conceal();});ok(await page.locator('#app').innerText().then(t=>t.includes('A kör elrejtve')),'background veil hides an opened answer');
+ await page.evaluate(()=>{A.clear();start('match',true);A.open();A.select('1');render();conceal();});ok(await page.evaluate(()=>masked)&&await page.locator('.handoff-screen [data-a="unmask"]').count()===1&&!await page.locator('.choices').count(),'background veil hides an opened answer and its controls');
  await page.locator('[data-a="unmask"]').click();ok(await page.evaluate(()=>!masked&&run.phase==='cover'&&run.selected===null),'veil drops the pending choice and returns to the handoff screen');
  await page.locator('[data-a="open"]').click();ok(await page.evaluate(()=>run.phase==='answer'&&run.pos===0),'owner resumes the same private question');
  await page.evaluate(()=>{A.clear();start('quiz',false,4);A.open();A.select('0');A.confirm();A.select('1');conceal();masked=false;A.open();});ok(await page.evaluate(()=>run.phase==='guess'&&run.pos===0),'veil keeps a quiz player in the guess phase');

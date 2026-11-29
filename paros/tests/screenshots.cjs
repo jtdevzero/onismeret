@@ -28,6 +28,10 @@ const server=http.createServer((req,res)=>{
       await page.screenshot({path:path.join(OUT,`home-${width}.png`),fullPage:true});
       await page.evaluate(()=>go('closer'));
       await page.screenshot({path:path.join(OUT,`setup-${width}.png`),fullPage:true});
+      await page.evaluate(()=>{run=null;start('match',false,4);render();});
+      await page.screenshot({path:path.join(OUT,`handoff-${width}.png`),fullPage:true});
+      await page.evaluate(()=>{run=null;start('closer',false,6);render();});
+      await page.screenshot({path:path.join(OUT,`card-${width}.png`),fullPage:true});
       await page.close();
     }
   }finally{await browser.close();server.close();}
