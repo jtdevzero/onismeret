@@ -25,7 +25,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 - [x] Keresztcsomagos pontos ismétlések eltávolítása: 6 átfedés javítva, új globális tartalmi regressziós teszt hozzáadva.
 - [x] Új humoros és abszurd kérdéscsomagok: `Nevessünk!` (Közelebb hozzád) és `Lehetetlen döntések` (Flörtradar), 24+24 új, nem 18+-os elem; tartalmi teszt sikeres.
 - [ ] Romantikus és explicit intenzitás külön szabályozása.
-- [ ] Tematikus 20/40/60 perces esték (a korábbi rövid/30/60 perces ajánló és előre összeállított játékívek megtartásával).
+- [~] Tematikus 20/40/60 perces esték. Az ajánló időválasztója 20/40/60 perces, az időkeret becslés; az egyetlen ajánlott játékot kiválasztó logikát még valódi többjátékos, időkeretes esték összeállítására kell bővíteni.
 
 ## P3 – Extra élmény
 
@@ -33,7 +33,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 - [ ] Saját est összeállítása.
 - [ ] Kedvenc játékok és gyorsindítás (a meglévő kártyakedvencek külön kezelendők).
 - [ ] Finom hang- és haptikus visszajelzések.
-- [ ] Második telefonos mód külön megtervezése; jelenleg egy telefonos és helyi, szerver nélküli modell.
+- [x] Második telefonos mód külön megtervezése: `MASODIK_TELEFON_TERV.md` protokollal, adatvédelmi elvárásokkal és tesztforgatókönyvekkel. Megvalósítás még nincs; jelenleg egy telefonos és helyi, szerver nélküli modell.
 
 ## Tesztnapló
 

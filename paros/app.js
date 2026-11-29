@@ -453,7 +453,7 @@ function daily() {
 function homeExtras() {
   const visible = together.items.map((x, i) => [x, i]).filter(([x]) => !x.adult || adult);
   return `<section class="panel"><span class="eyebrow">A mai kérdésetek</span><p class="question daily">${esc(daily())}</p></section>
- <details class="panel fold evening-planner" id="evening-planner" open><summary>Találjuk ki a mai estét!</summary><p class="muted small">Csak három gyors választás, és ajánlunk egy hozzátok illő játékot. Később bármikor válthattok.</p><form class="wizard" data-a="plan"><div class="wizard-grid"><label for="plan-min">Mennyi időtök van?<select id="plan-min" name="min"><option value="10">10 perc</option><option value="30" selected>30 perc</option><option value="60">60 perc</option></select></label><label for="plan-mood">Milyen a hangulat?<select id="plan-mood" name="mood">${Object.entries(
+ <details class="panel fold evening-planner" id="evening-planner" open><summary>Találjuk ki a mai estét!</summary><p class="muted small">Csak három gyors választás, és ajánlunk egy hozzátok illő játékot. A megadott időkeret becslés, nem időzített kötelezettség.</p><form class="wizard" data-a="plan"><div class="wizard-grid"><label for="plan-min">Mennyi időtök van?<select id="plan-min" name="min"><option value="20">20 perc</option><option value="40" selected>40 perc</option><option value="60">60 perc</option></select></label><label for="plan-mood">Milyen a hangulat?<select id="plan-mood" name="mood">${Object.entries(
    MOODS
  )
    .map(([k, v]) => `<option value="${k}">${v}</option>`)
