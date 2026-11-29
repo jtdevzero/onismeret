@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 
-function launchHarness(cards = []) {
+function launchHarness(cards = [], inheritedHome = '<section class="portal-hero">Régi kiemelés</section><section id="jatekok"><div class="games"><button class="game">Szóbomba</button></div></section>') {
   const listeners = {};
   const nodes = {
     'launch-room-code': {value:'', attrs:{}, setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},focus(){this.focused=true;}},
@@ -14,7 +14,7 @@ function launchHarness(cards = []) {
   };
   const visited=[];
   const context={
-    V:{home:()=>'<section class="portal-hero">Régi kiemelés</section><section id="jatekok"><div class="games"><button class="game">Szóbomba</button></div></section>'},
+    V:{home:()=>inheritedHome},
     A:{},esc:x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),
     document:{getElementById:id=>nodes[id],addEventListener:(type,fn)=>{listeners[type]=fn;},querySelectorAll:()=>cards},
     location:{assign:url=>visited.push(url)},matchMedia:()=>({matches:true}),queueMicrotask
@@ -30,6 +30,13 @@ test('Prémium indító nem duplázza a régi hero blokkot, és megőrzi a katal
   assert.match(html,/launch-game-search/);
   assert.match(html,/Szóbomba/);
   assert.doesNotMatch(html,/Régi kiemelés/);
+  assert.match(html,/Segíts választani/);
+});
+test('A korábbi kvízreklám nem ismétlődik a nyitóképernyőn',()=>{
+  const {context}=launchHarness([], '<section class="hub-entry" aria-labelledby="live-quiz-title"><div>Kvízreklám</div></section><section class="hub-entry" aria-labelledby="hub-entry-title">Játékklub</section><div class="games"></div>');
+  const html=context.V.home();
+  assert.doesNotMatch(html,/Kvízreklám/);
+  assert.match(html,/Játékklub/);
 });
 test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabállyal',()=>{
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
