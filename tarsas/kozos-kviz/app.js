@@ -29,6 +29,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const save = () => session ? localStorage.setItem(STORAGE, JSON.stringify(session)) : localStorage.removeItem(STORAGE);
 const urlCode = new URL(location.href).searchParams.get('room');
 try { session = JSON.parse(localStorage.getItem(STORAGE)); } catch { session = null; }
+if (session && (!/^[A-HJ-NP-Z2-9]{6}$/.test(session.code || '') || !/^[0-9a-f]{48}$/.test(session.token || ''))) session = null;
 if (urlCode && session?.code !== urlCode.toUpperCase()) session = null;
 function setError(message) { error = message; const node = document.getElementById('error'); if (node) node.textContent = message; }
 async function request(path, method = 'GET', payload = null) {
@@ -36,7 +37,7 @@ async function request(path, method = 'GET', payload = null) {
   const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 9000);
   try {
     const response = await fetch(new URL(path.replace(/^\//, ''), API), { method, signal: controller.signal, headers: { ...(method === 'POST' ? { 'content-type': 'application/json' } : {}), ...(session?.token ? { authorization: `Bearer ${session.token}` } : {}), ...(session?.hostToken ? { 'x-host-token': session.hostToken } : {}) }, ...(method === 'POST' ? { body: JSON.stringify(payload || {}) } : {}), cache:'no-store' });
-    const data = await response.json(); if (!response.ok) throw new Error(data.error || 'A kapcsolat megszakadt.');
+    const data = await response.json(); if (!response.ok) { const err=new Error(data.error || 'A kapcsolat megszakadt.'); err.status=response.status; throw err; }
     return data;
   } finally { clearTimeout(timeout); }
 }
@@ -50,7 +51,7 @@ const view = html => {
   }
   const errorNode = document.getElementById('error'); if (errorNode) errorNode.textContent = error;
 };
-const leaderboard = () => `<table class="scoreboard" aria-label="Közös ranglista"><tbody>${state.players.map((p,i) => `<tr class="${p.isYou?'mine':''}"><td>${i+1}. ${esc(p.avatar)} ${esc(p.name)} ${p.isYou?'★':''}</td><td>${p.score} pont</td></tr>`).join('')}</tbody></table>`;
+const leaderboard = () => `<table class="scoreboard" aria-label="Közös ranglista"><tbody>${state.players.map((p,i) => `<tr class="${p.isYou?'mine':''}"><td>${state.players.findIndex(q=>q.score===p.score)+1}. ${esc(p.avatar)} ${esc(p.name)} ${p.isYou?'(te)':''}</td><td>${p.score} pont</td></tr>`).join('')}</tbody></table>`;
 function home() {
   view(`<section class="hero"><p class="eyebrow">EGY ESTE. SOK TELEFON. KÖZÖS GYŐZELEM.</p><h1>Válasszatok kvízmódot.</h1><p class="lead">Hozz létre egy szobát, oszd meg a kódot, és versenyezzetek élőben. Minden válasz számít.</p></section>${serverNotice}<div class="grid"><button class="card mode" data-action="mode" data-mode="stage"><span class="art" aria-hidden="true">📺</span><strong>Közös képernyő</strong><span>A kérdéseket a házigazda mutatja TV-n vagy projektoron, mindenki a telefonján válaszol.</span></button><button class="card mode" data-action="mode" data-mode="phones"><span class="art" aria-hidden="true">📱</span><strong>Mindenki telefonon</strong><span>A kérdés és a válaszok minden játékos saját képernyőjén megjelennek.</span></button></div><section class="panel" style="margin-top:22px"><h3>Van már szobakódod?</h3><form id="join"><label for="joinname">Játékosnév</label><input id="joinname" name="name" maxlength="24" required autocomplete="nickname" placeholder="Például: Anna"><label for="joincode">Szobakód</label><input id="joincode" name="code" maxlength="6" pattern="[A-HJ-NP-Z2-9]{6}" title="6 karakter, 0, 1, I és O nélkül" required autocapitalize="characters" spellcheck="false" value="${esc(urlCode?.toUpperCase().slice(0,6) || '')}" placeholder="ABC234"><button class="btn primary block" ${ROOM_SERVER_READY?'':'disabled'}>Csatlakozás</button></form><p id="error" class="error" role="alert"></p></section>`);
 }
@@ -61,27 +62,31 @@ function game() {
   if (!state) return;
   const host = !!state.host;
   const shareUrl = new URL(location.href); shareUrl.searchParams.set('room',state.code);
-  const head = `<div class="headrow"><div><p class="eyebrow">${state.mode==='stage'?'KÖZÖS KÉPERNYŐ':'TELEFONOS KVÍZ'} · ${esc(state.code)}</p><strong>${state.status==='lobby'?'Várakozószoba':`Kérdés ${Math.min(state.round+1,state.total)} / ${state.total}`}</strong></div><div class="btn-row"><button class="btn ghost" data-action="copy">Meghívó másolása</button><button class="btn ghost" data-action="leave">Kilépés</button></div></div>`;
+  const head = `<div class="headrow"><div><p class="eyebrow">${state.mode==='stage'?'KÖZÖS KÉPERNYŐ':'TELEFONOS KVÍZ'} · ${esc(state.code)}</p><strong>${state.status==='lobby'?'Várakozószoba':`Kérdés ${Math.min(state.round+1,state.total)} / ${state.total}`}</strong></div><div class="btn-row"><button class="btn ghost" data-action="copy">Meghívó megosztása</button><button class="btn ghost" data-action="leave">Kilépés</button></div></div>`;
   if (state.status === 'lobby') {
     view(`<div class="panel wide">${head}<h2>Gyűlik a csapat!</h2><p>Nyissátok meg a Társasest közös kvízét minden telefonon, és adjátok meg ezt a kódot:</p><div class="code">${esc(state.code)}</div><div class="roster">${state.players.map(p => `<span class="pill">${esc(p.name)}</span>`).join('')}</div><p class="muted">${state.players.length} játékos · 8 kérdés · 25 másodperc kérdésenként</p>${host?'<button class="btn primary block" data-action="start">Játék indítása</button>':'<div class="state">A házigazda indítja a játékot.</div>'}<p id="error" class="error" role="alert"></p></div>`); return;
   }
   if (state.status === 'finished') {
-    view(`<div class="panel wide">${head}<p class="eyebrow">VÉGEREDMÉNY</p><h1>Ez aztán menet volt!</h1><p>A közös ranglista minden résztvevőnél azonos.</p>${leaderboard()}<button class="btn primary block" data-action="leave">Új játék</button></div>`); return;
+    const leaders=state.players.filter(p=>p.score===state.players[0]?.score);
+    view(`<div class="panel wide">${head}<p class="eyebrow">VÉGEREDMÉNY</p><h1>Ez aztán menet volt!</h1><div class="winner" role="status"><span aria-hidden="true">🏆</span><strong>${leaders.length>1?'Holtverseny!':'A győztes:'}</strong><div>${leaders.map(p=>`${esc(p.avatar)} ${esc(p.name)}`).join(' · ')}</div><small>${leaders[0]?.score||0} pont</small></div><p>A közös ranglista minden résztvevőnél azonos.</p>${leaderboard()}<button class="btn primary block" data-action="leave">Új játék</button></div>`); return;
   }
   const showAnswers = state.mode === 'phones' || !host;
   const revealed = state.status === 'reveal';
   const options = state.question.options.map((answer,i) => `<button class="option ${revealed && i===state.question.correct?'correct':''} ${revealed&&selected===i&&i!==state.question.correct?'wrong':''} ${selected===i?'selected':''}" data-action="answer" data-choice="${i}" ${state.answered||revealed?'disabled':''}><b>${'ABCD'[i]}</b><span>${esc(answer)}</span></button>`).join('');
-  const content = `<p class="eyebrow">${esc(state.question.category)}</p><h2 class="question">${esc(state.question.text)}</h2>${showAnswers?`<div class="answers">${options}</div>`:`<div class="stage-hint">A válaszlehetőségek a játékosok telefonján jelennek meg.</div>`}${state.answered&&!revealed?'<p class="state">Válasz rögzítve. Várd a következő kört!</p>':''}${revealed?`<div class="state">Helyes válasz: <strong>${esc(state.question.options[state.question.correct])}</strong></div>`:''}<div class="headrow" style="margin-top:18px"><span>${state.countAnswered} / ${state.players.length} válasz érkezett</span><span class="timer" id="countdown" role="timer" aria-label="Hátralévő idő"></span></div>${host ? `<button class="btn primary block" data-action="${revealed?'next':'reveal'}">${revealed ? state.round + 1 >= state.total ? 'Végeredmény' : 'Következő kérdés' : 'Válaszok felfedése'}</button>` : ''}<p id="error" class="error" role="alert"></p>`;
+  const content = `<p class="eyebrow">${esc(state.question.category)}</p><progress class="round-progress" max="${state.total}" value="${Math.min(state.round+1,state.total)}" aria-label="Kvíz előrehaladása"></progress><h2 class="question">${esc(state.question.text)}</h2>${showAnswers?`<div class="answers">${options}</div>`:`<div class="stage-hint">A válaszlehetőségek a játékosok telefonján jelennek meg.</div>`}${state.answered&&!revealed?'<p class="state">Válasz rögzítve. Várd a következő kört!</p>':''}${revealed?`<div class="state">Helyes válasz: <strong>${esc(state.question.options[state.question.correct])}</strong></div>`:''}<div class="headrow" style="margin-top:18px"><span>${state.countAnswered} / ${state.players.length} válasz érkezett</span><span class="timer" id="countdown" role="timer" aria-label="Hátralévő idő"></span></div>${host ? `<button class="btn primary block" data-action="${revealed?'next':'reveal'}">${revealed ? state.round + 1 >= state.total ? 'Végeredmény' : 'Következő kérdés' : 'Válaszok felfedése'}</button>` : ''}<p id="error" class="error" role="alert"></p>`;
   view(`${head}<div class="two-columns"><section class="panel wide">${content}</section><aside class="panel"><h3>Élő ranglista</h3>${leaderboard()}</aside></div>`);
   countdown();
 }
-function countdown() { const target=document.getElementById('countdown'); if(!target||!state)return;const ms=state.deadline-(Date.now()+serverClockOffset);target.textContent=state.status==='reveal'?'Kör lezárva':`${Math.max(0,Math.ceil(ms/1000))} mp`; }
+function countdown() { const target=document.getElementById('countdown'); if(!target||!state)return;const ms=state.deadline-(Date.now()+serverClockOffset);target.textContent=state.status==='reveal'?'Kör lezárva':`${Math.max(0,Math.ceil(ms/1000))} mp`;if(ms<=0&&state.status==='question'){for(const btn of APP.querySelectorAll('[data-action="answer"]'))btn.disabled=true;} }
 function render() { session ? game() : home(); }
 async function poll() {
   if (!session || busy || offline || polling) return;
   polling=true;
   try { const next = await request(`rooms/${session.code}`); serverClockOffset = next.serverTime - Date.now(); const changed=JSON.stringify({...next,serverTime:0})!==JSON.stringify({...state,serverTime:0}); state=next;if(changed)render();else countdown(); setError(''); setConnection(''); consecutiveFailures=0;nextPollAt=0; }
-  catch(err){consecutiveFailures++;nextPollAt=Date.now()+Math.min(10000,1800*consecutiveFailures);setConnection('A szobaszerver nem válaszol. Automatikusan újrapróbálkozunk.');setError(err.name==='AbortError'?'A szerver nem válaszol. Újrapróbálkozunk.':err.message);}
+  catch(err){
+    if([401,404,410].includes(err.status)){session=null;state=null;selected=null;save();history.replaceState(null,'',location.pathname);error=err.message;home();setConnection('');return;}
+    consecutiveFailures++;nextPollAt=Date.now()+Math.min(10000,1800*consecutiveFailures);setConnection('A szobaszerver nem válaszol. Automatikusan újrapróbálkozunk.');setError(err.name==='AbortError'?'A szerver nem válaszol. Újrapróbálkozunk.':err.message);
+  }
   finally {polling=false;}
 }
 async function mutate(action, payload) {
@@ -97,7 +102,7 @@ APP.addEventListener('click', async event => {
   if(action==='mode')setup(btn.dataset.mode);
   if(action==='home')home();
   if(action==='leave'){session=null;state=null;selected=null;save();history.replaceState(null,'',location.pathname);home();}
-  if(action==='copy'){const share=new URL(location.href);share.searchParams.set('room',state.code);try{await navigator.clipboard.writeText(share.href);btn.textContent='Link másolva!';}catch{setError('Másold ki a szobakódot a képernyőről.');}}
+  if(action==='copy'){const share=new URL(location.href);share.searchParams.set('room',state.code);try{if(navigator.share){await navigator.share({title:'Társasest kvíz',text:`Csatlakozz a ${state.code} szobához!`,url:share.href});}else{await navigator.clipboard.writeText(share.href);btn.textContent='Link másolva!';}}catch(err){if(err.name!=='AbortError')setError('A megosztás nem sikerült. A szobakód: '+state.code);}}
   if(['start','reveal','next'].includes(action))mutate(action);
   if(action==='answer'&&!state?.answered&&state?.status==='question'){ selected=Number(btn.dataset.choice);await mutate('answer',{choice:selected}); }
 });
