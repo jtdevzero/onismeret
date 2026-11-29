@@ -32,6 +32,17 @@ test('nincs pontosan ismétlődő kérdés különböző csomagok között',()=>
   seen.set(t,p.id);
  }
 });
+test('nincs 90% feletti szöveghasonlóság különböző kérdéscsomagok között',()=>{
+ const cards=packs.filter(p=>!['szerepjatek','jackpot'].includes(p.id))
+  .flatMap(p=>p.cards.map(c=>({pack:p.id,t:text(c),grams:tri(text(c))})));
+ for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){
+  const a=cards[i],b=cards[j];
+  if(a.pack===b.pack)continue;
+  let common=0;
+  for(const gram of a.grams)if(b.grams.has(gram))common++;
+  assert.ok(2*common/(a.grams.size+b.grams.size)<.9,`${a.pack} / ${b.pack}: „${a.t}” ~ „${b.t}”`);
+ }
+});
 test('minden csomag elég nagy a leghosszabb körhöz',()=>{
  for(const p of packs)assert.ok(p.cards.length>=12,`${p.id}: ${p.cards.length}`);
 });

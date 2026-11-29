@@ -374,7 +374,7 @@ Találjatok ki egy közösen választott, telefonmentes randiötletet.
 Mondj egy tulajdonságot, amelyben szerinted jól kiegészítjük egymást.
 Írj egy rövid meghívást egy következő, nyugodt beszélgetésre.
 Kérdezd meg, van-e olyan közös emlék, amit szívesen felidézne most.`)}],
- match:[{id:'desires',name:'Vágyak, közös igenek · 18+',adult:true,items:L(`Nyugodt beszélgetés arról, mitől érezzük magunkat kívánatosnak
+ match:[{id:'desires',name:'Vágyak, közös igenek · 18+',adult:true,items:L(`Három érzéki bók, amelyet szívesen hallanánk egymástól
 Egymásnak elmondott romantikus fantáziák megbeszélése
 Annak megosztása, milyen kezdeményezés esik jól
 Közös romantikus lejátszási lista összeállítása
@@ -599,7 +599,7 @@ Hogyan ébresszelek fel holnap reggel?
 Melyik pornójelenet jut eszedbe rólunk?
 Mennyire szereted, ha karmolás, harapás vagy szívásnyom marad rajtad? #fajdalom
 Mit éreznél, ha végignéznéd, ahogy magamhoz nyúlok? #erintes
-Mit csinálnál velem, ha egy estére a szexrabszolgád lennék? #kotozes
+Milyen szabályt alkotnánk egy közösen vállalt domináns játékhoz? #kotozes
 Mi a legmocskosabb üzenet, amit munka közben szívesen kapnál tőlem?
 Halkan vagy üvöltve akarod hallani, ahogy elélvezek? #testnedv
 Ha egy napig parancsolhatnál nekem, mi lenne az első utasításod? #kotozes
@@ -770,7 +770,7 @@ Melyik utazásod változtatott meg valamit benned?
 Mi az a kis dolog, amitől jó lesz egy napod?
 Mit csinálnál, ha egy évig nem kellene dolgoznod?
 Milyen kérdést szeretsz, ha feltesznek neked?
-Mi volt az első benyomásod ma rólam?
+Melyik apró részletet vetted észre rajtam elsőként?
 Mit szeretnél még megtudni rólam ma este?`)},
  {id:'abszurd',name:'Nevessünk! · abszurd kérdések',adult:false,items:L(`Melyikünk élné túl tovább a zombiapokalipszist, és miért?
 Ha közös éttermünk lenne, mi volna a legrosszabb fogás neve?

@@ -21,7 +21,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## P2 – Tartalmi fejlesztés
 
-- [~] Teljes kérdésbank szerkesztői ellenőrzése. Automatikus tiltott téma-, hossz-, címke- és csomagon belüli hasonlóságteszt sikeres; manuális hangnemi ellenőrzés hátravan.
+- [~] Teljes kérdésbank szerkesztői ellenőrzése. Automatikus tiltott téma-, hossz-, címke-, csomagon belüli és csomagok közötti 90%-os hasonlóságteszt sikeres; három további közel azonos kártya átfogalmazva. A teljes manuális hangnemi ellenőrzés hátravan.
 - [x] Keresztcsomagos pontos ismétlések eltávolítása: 6 átfedés javítva, új globális tartalmi regressziós teszt hozzáadva.
 - [x] Új humoros és abszurd kérdéscsomagok: `Nevessünk!` (Közelebb hozzád) és `Lehetetlen döntések` (Flörtradar), 24+24 új, nem 18+-os elem; tartalmi teszt sikeres.
 - [~] Romantikus/érzelmi és explicit intenzitás szétválasztása: a „Közelebb hozzád” játék külön érzelmi mélység szűrőt kapott (1–3), míg az explicit tartalom továbbra is külön, 18+-os csomagválasztással és megerősítéssel érhető el. A többi játékra való kiterjesztés és teljes böngészős QA még szükséges.
@@ -39,7 +39,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 | Teszt | Eredmény | Megjegyzés |
 | --- | --- | --- |
-| `node --test paros/tests/content.test.cjs paros/tests/jackpot.test.cjs` | 11/11 sikeres | Tiltott témák, hossz, csomagismétlés, új humoros csomagok, címkék, jackpot |
+| `node --test paros/tests/content.test.cjs paros/tests/jackpot.test.cjs` | 12/12 sikeres | Tiltott témák, hossz, csomagismétlés és 90%-os hasonlóság, új humoros csomagok, címkék, jackpot |
 | `node paros/tests/run.cjs` | Blokkolva | Hiányzó Chromium futtatható állomány; a böngészőletöltés 403-as hibával meghiúsult. Kedvenc játékokra is bővített teszt |
 | `node paros/tests/jackpot-browser.cjs` | Nem futtatott | Ugyanaz a böngészőfeltétel |
 | `node paros/tests/a11y.cjs` | Nem futtatott | Chromium és `axe-core` telepítés szükséges |
