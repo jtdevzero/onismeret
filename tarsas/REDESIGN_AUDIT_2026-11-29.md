@@ -57,3 +57,13 @@
 5. A kvízkliens időzítője folyamatos, szerveridőhöz korrigált visszaszámlálást kapott; a szerveridő változása önmagában már nem indít teljes képernyő-újrarajzolást.
 
 Az új portálverzió `v40`. A külön Site backend- és klienskódjának éles közzététele külön, még ellenőrizendő művelet.
+
+## Harmadik fejlesztési kör — katalógus szűrői
+
+1. Játékosszám-szűrés a játékok min/max létszáma alapján.
+2. Időtartam szerinti szűrés.
+3. Nehézségi szint szerinti szűrés.
+4. 18+ játékok elrejtése családbarát nézetben (a játék szintjén; az opcionális pikáns paklik külön beállítások alatt maradnak).
+5. Keresés és szűrők kombinálása, találatszám és üres találati állapot visszajelzése.
+
+A szűréshez a kártyák strukturált `data-*` metaadatot kaptak; a katalógus `v41` offline verziója tartalmazza az új felületet. Automatizált szűrőteszt készült, valós eszközön még ellenőrizendő.

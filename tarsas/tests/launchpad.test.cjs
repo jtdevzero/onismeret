@@ -4,17 +4,19 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 
-function launchHarness() {
+function launchHarness(cards = []) {
   const listeners = {};
   const nodes = {
     'launch-room-code': {value:'', attrs:{}, setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},focus(){this.focused=true;}},
-    'launch-code-help': {textContent:''}
+    'launch-code-help': {textContent:''},
+    'launch-search-count': {textContent:''},
+    'launch-search-empty': {hidden:true}
   };
   const visited=[];
   const context={
     V:{home:()=>'<section class="portal-hero">Régi kiemelés</section><section id="jatekok"><div class="games"><button class="game">Szóbomba</button></div></section>'},
     A:{},esc:x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),
-    document:{getElementById:id=>nodes[id],addEventListener:(type,fn)=>{listeners[type]=fn;},querySelectorAll:()=>[]},
+    document:{getElementById:id=>nodes[id],addEventListener:(type,fn)=>{listeners[type]=fn;},querySelectorAll:()=>cards},
     location:{assign:url=>visited.push(url)},matchMedia:()=>({matches:true}),queueMicrotask
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../launcher.js'),'utf8'),context);
@@ -42,4 +44,24 @@ test('Szobakódos csatlakozás helyes kódot továbbít',()=>{
   context.A.launchJoin();
   assert.equal(visited.length,1);
   assert.match(visited[0],/\?room=ABC234$/);
+});
+test('A katalógusszűrők kombinálhatók és jelzik az üres eredményt',()=>{
+  const cards=[
+    {textContent:'Szóbomba',dataset:{min:'2',max:'24',time:'5',difficulty:'Könnyű',adult:'false'},hidden:false},
+    {textContent:'Activity 18+',dataset:{min:'2',max:'24',time:'20',difficulty:'Közepes',adult:'true'},hidden:false}
+  ];
+  const {context,listeners,nodes}=launchHarness(cards);
+  context.V.home();
+  listeners.change({target:{id:'launch-filter-time',value:'10'}});
+  assert.equal(cards[0].hidden,false);
+  assert.equal(cards[1].hidden,true);
+  assert.equal(nodes['launch-search-count'].textContent,'1 találat');
+  listeners.change({target:{id:'launch-filter-difficulty',value:'Összetettebb'}});
+  assert.equal(nodes['launch-search-empty'].hidden,false);
+  listeners.change({target:{id:'launch-filter-difficulty',value:'Könnyű'}});
+  assert.equal(nodes['launch-search-empty'].hidden,true);
+  listeners.change({target:{id:'launch-filter-players',value:'8'}});
+  assert.equal(cards[0].hidden,false);
+  listeners.change({target:{id:'launch-filter-audience',value:'family'}});
+  assert.equal(cards[1].hidden,true);
 });
