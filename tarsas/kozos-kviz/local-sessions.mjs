@@ -1,6 +1,6 @@
 import {BY_ID,CATEGORIES,categoryLabel} from './bank.mjs';
 import {QUESTIONS} from './questions.js';
-import {restore} from './local-logic.mjs?v=68';
+import {restore} from './local-logic.mjs?v=69';
 export const SESSION_KEY='tarsas.quiz.local.v1';
 const modes=['quiz','poll','picture'];
 const slot=selection=>SESSION_KEY+'.topic.'+encodeURIComponent(JSON.stringify(selection));
