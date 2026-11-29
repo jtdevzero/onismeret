@@ -459,3 +459,38 @@ body[data-view="home"] .portal-footer-note{color:#826c58;}
   body[data-view="home"] .game.cover-card .card-category{margin-top:165px;}
 }
 @media(prefers-reduced-motion:reduce){body[data-view="home"] .game.cover-card{transition:none;}}
+
+/* Social Club v58: a single warm, illustrated tabletop identity. */
+:root{--studio-bg:#f5ecdd;--studio-surface:#fffaf1;--studio-surface-2:#ebd9c2;--studio-ink:#35251e;--studio-muted:#725849;--studio-line:#b99779;--studio-gold:#e2a85c;--studio-mint:#396c5b;--studio-emerald:#245447;--studio-shadow:0 18px 40px #53331f22;}
+body{background:radial-gradient(circle at 8% 8%,#fae5ca,transparent 35%),radial-gradient(circle at 95% 60%,#e3d2b9,transparent 42%),#f5ecdd;color:#35251e;}
+.top{background:#fbf5e9ed;border-bottom:1px solid #c5a588;box-shadow:0 8px 25px #53331f14;backdrop-filter:blur(12px);}
+.top .brand,.top .brand-symbol{color:#4a3023;}.top .icon-btn,.top .back{background:#f0e1cb;border:1px solid #b68b6c;color:#493323;}
+.top .icon-btn:hover,.top .back:hover{background:#e7d0b1;border-color:#8f573e;}
+body[data-view="home"] .launchpad{background:linear-gradient(90deg,#3d241dec 0%,#43281fc9 35%,#43281f28 70%),url('images/club-hero-v2.webp') 62% center/cover no-repeat,#42271e;border:2px solid #cf9c69;box-shadow:0 9px 0 -3px #b58b65,0 25px 48px #4f301f45;}
+body[data-view="home"] .launchpad h2{color:#fff4e4;text-shadow:0 3px 22px #2b170ec4;}
+body[data-view="home"] .launchpad h2 em{color:#f4c780;}
+body[data-view="home"] .launch-eyebrow{background:#4e342cd9;border-color:#f2c78f88;color:#ffe8c4;}
+body[data-view="home"] .launch-main{background:#e9af66;color:#352318;border-color:#ffe0a7;box-shadow:0 7px 0 #9e633c,0 14px 27px #24140d55;}
+body[data-view="home"] .launch-online{background:#fff6e5;color:#3b2a21;}
+body[data-view="home"] .launch-join{background:#fff8edee;border:1px solid #d1a880;color:#3a291f;box-shadow:0 9px 0 -4px #c6986a;backdrop-filter:none;}
+body[data-view="home"] .launch-join h3,body[data-view="home"] .launch-join p{color:#38271f;text-shadow:none;}
+body[data-view="home"] .pair-spotlight{background:#6b2d30 url('images/club-pairs-v2.webp') 70% center/cover no-repeat;border-color:#cc8273;}
+body[data-view="home"] .pair-spotlight::before{background:linear-gradient(90deg,#6d2d31f2,#6d2d31c4 35%,#6d2d3121 75%);}
+body[data-view="home"] .pair-spotlight h2{color:#fff7ec;}
+body[data-view="home"] .pair-spotlight h2 em{color:#ffd5a7;}
+body[data-view="home"] .pair-spotlight-label{background:#562831dc;border-color:#ffd09c85;}
+body[data-view="home"] .game.cover-card::before,body[data-view="home"] .game-art{background-image:var(--cover-image);background-size:cover;background-position:center center;filter:none;}
+body[data-view="home"] .game.cover-card::after{background:linear-gradient(transparent,#fffaf0);opacity:.95;}
+body[data-view="home"] .game.cover-card:hover::before{transform:none;filter:brightness(1.07);}
+.studio-avatar-art{background-image:url('images/club-avatars-v2.webp');background-size:400% 300%;}
+.profile-face,.profile-choice{background:#f4e0c5;border:1px solid #c6a27f;}
+.profile-choice.chosen{outline:3px solid #a75839;outline-offset:1px;}
+.profile-panel .profile-card{background:#fff9ee;border-color:#c5a482;color:#3c2b23;}
+body[data-view="home"] .night-dock{position:relative;bottom:auto;margin:0;}
+@media(max-width:620px){
+  body[data-view="home"] .launchpad{background:#4a2b23;border-radius:25px;}
+  body[data-view="home"] .launchpad::before{background:linear-gradient(0deg,#4a2b23 0%,#4a2b2300 38%),url('images/club-hero-v2.webp') 67% 50%/cover no-repeat;}
+  body[data-view="home"] .pair-spotlight{background:#71383b;}
+  body[data-view="home"] .pair-spotlight::before{background:linear-gradient(0deg,#71383b 0%,#71383b00 35%),url('images/club-pairs-v2.webp') 66% 50%/cover no-repeat;}
+  body[data-view="home"] .game.cover-card{min-height:315px;}
+}

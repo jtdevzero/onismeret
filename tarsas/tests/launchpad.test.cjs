@@ -52,7 +52,8 @@ test('A borítók külön négyzetes képekből jönnek és nem feszített atlas
   const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
   const code=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
   assert.match(css,/background-image:var\(--cover-image\);background-size:cover/);
-  assert.match(code,/images\/covers\/cover-/);
+  assert.match(code,/images\/club-covers\/cover-/);
+  for(let i=0;i<18;i++) assert.ok(fs.existsSync(path.join(__dirname,'../images/club-covers',`cover-${String(i).padStart(2,'0')}.svg`)));
 });
 test('A különálló játékok katalóguslinkjeit nem fogja el a régi beágyazó navigáció',()=>{
   const code=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
@@ -118,6 +119,21 @@ test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabálly
   assert.match(sw,/images\/studio-avatars\.webp/);
   assert.match(style,/friends-night-hero\.webp/);
   assert.match(sw,/images\/friends-night-hero\.webp/);
+});
+test('Social Club v58: új hero, Páros est és 12 karakter minden releváns felületen',()=>{
+  const style=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  const quiz=fs.readFileSync(path.join(__dirname,'../kozos-kviz/app.js'),'utf8');
+  const quizStyle=fs.readFileSync(path.join(__dirname,'../kozos-kviz/style.css'),'utf8');
+  const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+  for(const image of ['club-hero-v2.webp','club-pairs-v2.webp','club-avatars-v2.webp']){
+    assert.ok(fs.existsSync(path.join(__dirname,'../images',image)));
+    assert.match(style,new RegExp(image.replace('.','\\.')));
+    assert.match(sw,new RegExp(image.replace('.','\\.')));
+  }
+  assert.match(quizStyle,/club-avatars-v2\.webp/);
+  assert.match(quiz,/ATLAS_ORDER/);
+  assert.match(quiz,/winner-names/);
+  assert.match(sw,/length:18/);
 });
 test('Szobakódos csatlakozás érvénytelen kód esetén nem navigál',()=>{
   const {context,nodes,visited}=launchHarness();

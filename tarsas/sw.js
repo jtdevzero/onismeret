@@ -1,13 +1,14 @@
 /* Verziózott, teljes offline csomag. Az új változat megvárja a régi játéklapok bezárását. */
-const CACHE = 'tarsas-v55';
+const CACHE = 'tarsas-v58';
 const HP = ['index.html', 'app.js', 'style.css', 'questions.js', 'images/castle-night-photo.webp', ...['owl', 'diary', 'map', 'goblet', 'quill', 'potion', 'locket', 'hallows'].map(name => 'images/' + name + '.webp')].map(file => 'harry-potter/' + file);
-const SHELL = [...HP, './', 'index.html', 'style.css?v=55', 'data.js?v=55', 'app.js?v=55',
-  'games-party.js?v=55', 'games-social.js?v=55', 'games-bluff.js?v=55', 'games-quiz.js?v=55', 'enhancements.js?v=55', 'games-dreams.js?v=55', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/friends-night-hero.webp', 'images/pair-night.webp', ...Array.from({length:16},(_,i)=>'images/covers/cover-'+String(i).padStart(2,'0')+'.webp'), 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
-  'atkozott/', 'atkozott/index.html', 'premium.css?v=55', 'nightfall.css?v=55', 'launcher.css?v=55', 'launcher.js?v=55', 'profiles.css?v=55', 'profiles.js?v=55', 'studio.css?v=55', 'gameplay.css?v=55', 'updates.js?v=55', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const SHELL = [...HP, './', 'index.html', 'style.css?v=58', 'data.js?v=58', 'app.js?v=58',
+  'games-party.js?v=58', 'games-social.js?v=58', 'games-bluff.js?v=58', 'games-quiz.js?v=58', 'enhancements.js?v=58', 'games-dreams.js?v=58', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/friends-night-hero.webp', 'images/pair-night.webp', ...Array.from({length:16},(_,i)=>'images/covers/cover-'+String(i).padStart(2,'0')+'.webp'), 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
+  'atkozott/', 'atkozott/index.html', 'premium.css?v=58', 'nightfall.css?v=58', 'launcher.css?v=58', 'launcher.js?v=58', 'profiles.css?v=58', 'profiles.js?v=58', 'studio.css?v=58', 'gameplay.css?v=58', 'updates.js?v=58', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'homlok/', 'homlok/index.html', 'homlok/styles.css?v=7', 'homlok/app.js?v=4', 'homlok/data.js?v=4',
   'homlok/party-history.js?v=4', 'homlok/round-recorder.js?v=4', 'homlok/game-core.js', 'homlok/favicon.svg',
   'homlok/manifest.webmanifest?v=4', 'homlok/service-worker.js',
   'kozos-kviz/', 'kozos-kviz/index.html', 'kozos-kviz/app.js', 'kozos-kviz/style.css',
+  'images/club-hero-v2.webp', 'images/club-pairs-v2.webp', 'images/club-avatars-v2.webp', ...Array.from({length:18},(_,i)=>'images/club-covers/cover-'+String(i).padStart(2,'0')+'.svg'),
   'activity18/', 'activity18/index.html', 'activity18/styles.css', 'activity18/app.js', 'activity18/game.js',
   'activity18/prompts.js', 'activity18/prompt-metadata.js', 'activity18/difficulty.js', 'activity18/custom-pack.js',
   'activity18/offline.js', 'activity18/sw.js', 'activity18/favicon.svg', 'activity18/manifest.webmanifest', 'activity18/icon.svg'];
