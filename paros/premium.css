@@ -82,3 +82,32 @@ select option{background:#251d22;color:var(--text)}
   .pair-hero-visual{max-height:142px}
   .pair-hero-visual img{height:142px}
 }
+
+/* Páros Est 3.0 · warm cinema palette, one type system, vivid imagery. */
+:root{--bg:#25120f;--panel:#47261f;--line:#a66b51;--text:#fff5e6;--muted:#eac9b6;--accent:#ffc48b;--rose:#ff9b83;--premium-focus:#fff0a5}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 8% 0%,#b7543540,transparent 52%),radial-gradient(ellipse at 90% 35%,#8d402b40,transparent 58%),var(--bg);color:var(--text)}
+h1,h2,h3,.question,.game .title,.evening-planner summary{font-family:Georgia,"Times New Roman",serif}
+.top{background:#321914f5;border-bottom:1px solid #e8a97766}
+.brand,.settings-link{color:var(--text)}
+.settings-link{border-color:#d89a73aa}
+.hero:not(.jackpot-intro){background:linear-gradient(128deg,#8d3e2e,#4a201b 72%,#3d1d19);border:1px solid #d18a5e88;box-shadow:0 22px 55px #17080666}
+.hero.pair-hero{border-radius:24px}
+.pair-hero .eyebrow,.pair-hero-meta,.pair-library-heading>.muted{color:#ffddbc}
+.pair-hero-visual{border-color:#ffd6a577;border-radius:16px}
+.pair-hero-visual img{filter:none;object-position:center 45%;transform:none}
+.pair-hero-visual figcaption{color:#fff9ef;text-shadow:0 2px 8px #210e0bcc}
+.panel,.card,.game,.game:nth-child(2n){background:linear-gradient(155deg,#65382c,#43231e 78%);border-color:#dc926a66}
+.game:hover,.game:focus-visible{background:#78402e;border-color:#ffc48b}
+.game .desc,.game .meta,.counter,.small.muted{color:#f0c9b6}
+.game .symbol{color:#ffd19e;border-color:#f3b88199}
+.game .tag{color:#fff1dd;border-color:#ecb18a99;background:#8d483855}
+.btn:not(.primary):not(.selected){background:#5b3028;color:#fff5e6;border-color:#b97a5e}
+.btn.primary{background:#ffc48b;color:#3a1a13;border-color:#ffc48b;font-weight:750}
+.btn.selected,.choices button.selected{background:#ffd7a8;color:#3a1a13;border-color:#ffd7a8}
+.pair-filters>.btn:not(.selected){background:#45251f}
+.evening-planner{background:linear-gradient(130deg,#a6533b,#5e2c22);border:1px solid #ffc48b99;box-shadow:0 16px 45px #16080555}
+.handoff-screen{background:radial-gradient(circle at 50% 0%,#ad644055,transparent 65%),linear-gradient(160deg,#853f2d,#46221d)}
+input:not([type=checkbox]),select,textarea{background:#2f1815;border-color:#c28e6b;color:#fff5e6}
+select option{background:#2f1815}
+footer,.privacy-note{color:#e9bfa9;border-color:#ad6c5066}
+@media(max-width:620px){.hero.pair-hero{border-radius:18px}.pair-hero-visual{height:270px}}
