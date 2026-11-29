@@ -33,11 +33,16 @@ GitHub Pages-en, amíg az API cím nincs beállítva.
 - A helyes válasz csak a felfedett körben kerül a válaszba.
 - A CORS a Társasest GitHub Pages eredetére korlátozott.
 - Az eltárolt sessionnel frissítés után visszacsatlakozhat a játékos.
+- A 24 óránál régebbi szobák lejárnak; a kliens a lejárt sessionből visszatér a belépőképernyőre.
+- A lejárt kérdésnél a válaszgombok azonnal letiltódnak, a szerver is elutasítja az elkésett választ.
+- A holtversenyek azonos helyezést és közös győzelmi visszajelzést kapnak.
 - A jelenlegi állapotfrissítés lekérdezéses (1,8 másodperc), nem WebSocket.
 
 ## Korlátok
 
 A 100 forduló **100 kérdésből kombinált 8-kérdéses összeállítás**, nem
 100 független kérdésbank. A szolgáltatás nyilvános használata előtt
-szükséges a végponti terheléskorlátozás, adatmegőrzési/lejárati szabály,
+szükséges a végponti terheléskorlátozás és az adatbázisbeli takarítási szabály,
 az adatbázis tényleges telepítésének ellenőrzése és valós telefonos QA.
+Az időkorlát jelenleg az elérhetőséget szabályozza; a lejárt szobák fizikai
+adatbázis-takarítása külön, későbbi feladat.
