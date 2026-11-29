@@ -1,5 +1,6 @@
 import {QUESTIONS} from './questions.js';
-import {BY_ID,filterBank} from './bank.mjs';
+import {BY_ID,filterBank} from './bank.mjs?v=70';
+import {questionKey} from './question-copy.mjs?v=70';
 export const questionFor=game=>game.version===1?QUESTIONS[game.order[game.turn]]:asLegacy(BY_ID.get(game.order[game.turn]));
 const asLegacy=q=>q&&({q:q.text,a:q.answers,correct:q.correct,category:q.category,image:q.image,source:q.source});
 export const DURATION=25000;
@@ -9,7 +10,8 @@ export function createGame(names, random=Math.random, options={}){
  const picture=options.kind==='picture';
  const rounds=picture?Math.min(8,Math.floor(8/players.length)):8;
  if(rounds<1)throw Error('A képes körhöz legfeljebb 8 játékost adj meg.');
- const selected=filterBank(options);
+ const seenQuestions=new Set();
+ const selected=filterBank(options).filter(q=>{if(options.kind==='poll')return true;const key=questionKey(q);if(seenQuestions.has(key))return false;seenQuestions.add(key);return true;});
  if(selected.length<8)throw Error('Ehhez a szűréshez nincs legalább 8 kérdés. Válassz tágabb kategóriát.');
  if(options.kind==='poll'&&!options.adult)throw Error('A szavazókártyákhoz minden résztvevő 18+ beleegyezése szükséges.');
  const order=selected.map(q=>q.id);
