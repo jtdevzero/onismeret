@@ -3,6 +3,34 @@
   'use strict';
   const quizUrl = 'https://tarsasest-kozos-kviz.turcsi.chatgpt.site/';
   const originalHome = V.home;
+  let searchTerm = '';
+  const filters = {players:0,time:0,difficulty:'all',audience:'all'};
+  const selected = (value, current) => value === current ? ' selected' : '';
+  const searchMarkup = () => `<div class="launch-search"><label for="launch-game-search">Játék keresése</label><input id="launch-game-search" type="search" placeholder="Pl. blöff, szavak, Activity…" value="${esc(searchTerm)}" autocomplete="off">
+    <div class="launch-search-filters">
+      <label for="launch-filter-players">Játékosok</label><select id="launch-filter-players"><option value="0">Bármennyi</option>${[2,3,4,5,6,8,10].map(n=>`<option value="${n}"${selected(n,filters.players)}>${n} fő</option>`).join('')}</select>
+      <label for="launch-filter-time">Időtartam</label><select id="launch-filter-time"><option value="0">Bármennyi</option>${[5,10,20,30].map(n=>`<option value="${n}"${selected(n,filters.time)}>Max. ${n} perc</option>`).join('')}</select>
+      <label for="launch-filter-difficulty">Nehézség</label><select id="launch-filter-difficulty"><option value="all">Mindegy</option><option value="Könnyű"${selected('Könnyű',filters.difficulty)}>Könnyű</option><option value="Közepes"${selected('Közepes',filters.difficulty)}>Közepes</option><option value="Összetettebb"${selected('Összetettebb',filters.difficulty)}>Összetettebb</option></select>
+      <label for="launch-filter-audience">Tartalom</label><select id="launch-filter-audience"><option value="all">Minden játék</option><option value="family"${selected('family',filters.audience)}>18+ nélkül</option></select>
+    </div><span id="launch-search-count" role="status" aria-live="polite"></span><p class="launch-empty" id="launch-search-empty" hidden>Nincs ilyen játék ezekkel a feltételekkel. Próbálj másik szűrőt!</p></div>`;
+  const applySearch = () => {
+    const cards = [...document.querySelectorAll('#jatekok .games > .game')];
+    if (!cards.length) return;
+    let visible = 0;
+    for (const card of cards) {
+      const found = card.textContent.toLocaleLowerCase('hu').includes(searchTerm.toLocaleLowerCase('hu'))
+        && (!filters.players || (+card.dataset.min <= filters.players && +card.dataset.max >= filters.players))
+        && (!filters.time || +card.dataset.time <= filters.time)
+        && (filters.difficulty === 'all' || card.dataset.difficulty === filters.difficulty)
+        && (filters.audience !== 'family' || card.dataset.adult !== 'true');
+      card.hidden = !found;
+      if (found) visible++;
+    }
+    const count = document.getElementById('launch-search-count');
+    if (count) count.textContent = `${visible} találat`;
+    const empty = document.getElementById('launch-search-empty');
+    if (empty) empty.hidden = visible !== 0;
+  };
   V.home = () => `<section class="launchpad" aria-labelledby="launch-title">
     <div class="launchpad-copy">
       <span class="launch-eyebrow">TÁRSASEST · JÁTÉKKONZOL</span>
@@ -11,6 +39,7 @@
       <div class="launch-actions">
         <button class="launch-button launch-main" data-a="launchBrowse">Játék indítása</button>
         <a class="launch-button launch-online" href="${quizUrl}">Élő kvízaréna</a>
+        <button class="launch-button launch-discover" data-a="nav" data-v="recommend">Segíts választani <span aria-hidden="true">↗</span></button>
       </div>
     </div>
     <div class="launch-join"><span class="launch-icon" aria-hidden="true">✦</span><h3>Van már szobakódod?</h3>
@@ -19,7 +48,10 @@
       <div class="launch-code-row"><input id="launch-room-code" maxlength="6" minlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC234" aria-describedby="launch-code-help"><button data-a="launchJoin" aria-label="Csatlakozás a megadott szobakóddal">Belépés</button></div>
       <span id="launch-code-help" class="launch-code-help" role="status">A kódot a házigazdától kapod meg.</span>
     </div>
-  </section>` + originalHome();
+  </section>` + originalHome()
+    .replace(/<section class="portal-hero"[\s\S]*?<\/section>/, '')
+    .replace(/<section class="hub-entry" aria-labelledby="live-quiz-title">[\s\S]*?<\/section>/g, '')
+    .replace(/(<div class="games">)/, searchMarkup() + '$1');
 
   A.launchBrowse = () => {
     const library = document.getElementById('jatekok');
@@ -41,9 +73,25 @@
     return false;
   };
   document.addEventListener('input', event => {
+    if (event.target.id === 'launch-game-search') {
+      searchTerm = event.target.value.trim().slice(0, 80);
+      applySearch();
+      return;
+    }
     if (event.target.id !== 'launch-room-code') return;
     event.target.value = event.target.value.toUpperCase().replace(/[^A-Z2-9]/g, '').slice(0, 6);
     event.target.removeAttribute('aria-invalid');
+  });
+  document.addEventListener('change', event => {
+    const map = {'launch-filter-players':'players','launch-filter-time':'time','launch-filter-difficulty':'difficulty','launch-filter-audience':'audience'};
+    const field = map[event.target.id];
+    if (!field) return;
+    filters[field] = field === 'players' || field === 'time' ? Number(event.target.value) : event.target.value;
+    applySearch();
+  });
+  // The original catalog re-renders when changing category filters.
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-a="portalFilter"]')) queueMicrotask(applySearch);
   });
   document.addEventListener('keydown', event => {
     if (event.target.id !== 'launch-room-code' || event.key !== 'Enter') return;

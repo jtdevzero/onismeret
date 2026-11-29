@@ -8,6 +8,15 @@ const SKEY = 'tarsas.v1', RKEY = 'tarsas.run.v1';
 const S = Object.assign({ players: [], settings: { spicy: false, sound: true, vibrate: true, tts: true, revealRole: true } }, read(localStorage, SKEY));
 S.settings = Object.assign({ spicy: false, sound: true, vibrate: true, tts: true, revealRole: true }, S.settings);
 const R = Object.assign({ view: 'home', back: 'home', games: {}, results: [] }, read(sessionStorage, RKEY));
+// Merge legacy session results with the durable, non-sensitive score history.
+// Existing sessions win on matching IDs so an in-progress score update survives.
+const HISTORY_KEY = 'tarsas.results.v1';
+const savedResults = read(localStorage, HISTORY_KEY);
+const resultMap = new Map();
+for (const result of [...(Array.isArray(savedResults) ? savedResults : []), ...(Array.isArray(R.results) ? R.results : [])]) {
+  if (result && typeof result.id === 'string' && result.id.length <= 100 && typeof result.game === 'string' && Array.isArray(result.entries) && Number.isFinite(Number(result.at))) resultMap.set(result.id, result);
+}
+R.results = [...resultMap.values()].sort((a,b)=>a.at-b.at).slice(-100);
 const TICKERS = {}, PRIVACY = [];
 let privacyCovered = false;
 function recordResult(game, entries) {
@@ -27,6 +36,7 @@ function updateResult(s, game, entries) {
 function read(store, key) { try { return JSON.parse(store.getItem(key)) || {}; } catch (e) { return {}; } }
 function save() {
   try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {}
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(R.results)); } catch (e) {}
   try { sessionStorage.setItem(RKEY, JSON.stringify(R)); } catch (e) {}
 }
 

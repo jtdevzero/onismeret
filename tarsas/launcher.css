@@ -19,6 +19,16 @@
 .launch-code-row input[aria-invalid="true"] {outline:2px solid #ffa1a1;}
 .launch-code-help {display:block;min-height:2.5em;font-size:13px;color:#c6d6dc;margin-top:10px;line-height:1.4;}
 .launchpad :is(button,a,input):focus-visible {outline:3px solid var(--launch-focus);outline-offset:3px;}
+.launch-search {display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:0 0 18px;}
+.launch-search label {font-size:15px;font-weight:750;color:#e8eff6;}
+.launch-search input {min-height:48px;flex:1;min-width:170px;max-width:390px;border-radius:12px;padding:10px 14px;font-size:16px!important;}
+.launch-search span {font-size:14px;color:#c5d1de;}
+.launch-search-filters {display:flex;flex-basis:100%;align-items:center;gap:10px;flex-wrap:wrap;}
+.launch-search-filters label {font-size:14px;}
+.launch-search-filters select {min-height:44px;border-radius:12px;font-size:14px;max-width:190px;}
+.launch-empty {width:100%;color:#e5d6b9;font-size:15px;margin:0;}
+.launch-empty[hidden] {display:none;}
+#jatekok .game[hidden] {display:none!important;}
 @media(max-width:760px) {.launchpad {grid-template-columns:1fr;gap:20px;padding:24px 20px;border-radius:22px;}.launchpad h2 {font-size:clamp(38px,10vw,55px);}.launch-actions {margin-top:22px;}.launch-button {flex:1;min-width:145px;}.launch-join {padding:20px;}}
 @media(max-width:360px) {.launch-actions {flex-direction:column;}.launch-code-row button {padding:0 10px;}}
 @media(prefers-reduced-motion:reduce) {.launchpad * {animation:none!important;transition:none!important;}}

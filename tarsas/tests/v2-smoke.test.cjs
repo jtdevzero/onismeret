@@ -93,7 +93,9 @@ test('After Dark közös arculat és játékközpont mind a négy külön játé
   for (const game of ['activity18','homlok','potter','atkozott']) {
     assert.match(enhancements, new RegExp(game + ':\\s*\\{'));
   }
-  assert.match(portal, /nightfall\.css\?v=37/);
+  const version = portal.match(/style\.css\?v=(\d+)/)?.[1];
+  assert.ok(version, 'a portál CSS-verziója szerepel a HTML-ben');
+  assert.ok(portal.includes(`nightfall.css?v=${version}`), 'az After Dark stílus a portállal azonos verziót használ');
   assert.match(enhancements, /V\.hub\s*=\s*\(\)\s*=>/);
   assert.match(family, /prefers-reduced-motion/);
   for (const file of ['activity18/index.html','homlok/index.html','harry-potter/index.html']) {

@@ -1,0 +1,84 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+function launchHarness(cards = [], inheritedHome = '<section class="portal-hero">Régi kiemelés</section><section id="jatekok"><div class="games"><button class="game">Szóbomba</button></div></section>') {
+  const listeners = {};
+  const nodes = {
+    'launch-room-code': {value:'', attrs:{}, setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},focus(){this.focused=true;}},
+    'launch-code-help': {textContent:''},
+    'launch-search-count': {textContent:''},
+    'launch-search-empty': {hidden:true}
+  };
+  const visited=[];
+  const context={
+    V:{home:()=>inheritedHome},
+    A:{},esc:x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),
+    document:{getElementById:id=>nodes[id],addEventListener:(type,fn)=>{listeners[type]=fn;},querySelectorAll:()=>cards},
+    location:{assign:url=>visited.push(url)},matchMedia:()=>({matches:true}),queueMicrotask
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../launcher.js'),'utf8'),context);
+  return {context,nodes,listeners,visited};
+}
+
+test('Prémium indító nem duplázza a régi hero blokkot, és megőrzi a katalógust',()=>{
+  const {context}=launchHarness();
+  const html=context.V.home();
+  assert.match(html,/Játék indítása/);
+  assert.match(html,/launch-game-search/);
+  assert.match(html,/Szóbomba/);
+  assert.doesNotMatch(html,/Régi kiemelés/);
+  assert.match(html,/Segíts választani/);
+});
+test('A korábbi kvízreklám nem ismétlődik a nyitóképernyőn',()=>{
+  const {context}=launchHarness([], '<section class="hub-entry" aria-labelledby="live-quiz-title"><div>Kvízreklám</div></section><section class="hub-entry" aria-labelledby="hub-entry-title">Játékklub</section><div class="games"></div>');
+  const html=context.V.home();
+  assert.doesNotMatch(html,/Kvízreklám/);
+  assert.match(html,/Játékklub/);
+});
+test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabállyal',()=>{
+  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+  const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+  const style=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  const version=html.match(/studio\.css\?v=(\d+)/)?.[1];
+  assert.ok(version);
+  assert.match(sw,new RegExp(`studio\\.css\\?v=${version}`));
+  assert.match(style,/prefers-reduced-motion/);
+  assert.match(style,/--studio-emerald/);
+});
+test('Szobakódos csatlakozás érvénytelen kód esetén nem navigál',()=>{
+  const {context,nodes,visited}=launchHarness();
+  nodes['launch-room-code'].value='BAD';
+  context.A.launchJoin();
+  assert.equal(visited.length,0);
+  assert.equal(nodes['launch-room-code'].attrs['aria-invalid'],'true');
+});
+test('Szobakódos csatlakozás helyes kódot továbbít',()=>{
+  const {context,nodes,visited}=launchHarness();
+  nodes['launch-room-code'].value='abc234';
+  context.A.launchJoin();
+  assert.equal(visited.length,1);
+  assert.match(visited[0],/\?room=ABC234$/);
+});
+test('A katalógusszűrők kombinálhatók és jelzik az üres eredményt',()=>{
+  const cards=[
+    {textContent:'Szóbomba',dataset:{min:'2',max:'24',time:'5',difficulty:'Könnyű',adult:'false'},hidden:false},
+    {textContent:'Activity 18+',dataset:{min:'2',max:'24',time:'20',difficulty:'Közepes',adult:'true'},hidden:false}
+  ];
+  const {context,listeners,nodes}=launchHarness(cards);
+  context.V.home();
+  listeners.change({target:{id:'launch-filter-time',value:'10'}});
+  assert.equal(cards[0].hidden,false);
+  assert.equal(cards[1].hidden,true);
+  assert.equal(nodes['launch-search-count'].textContent,'1 találat');
+  listeners.change({target:{id:'launch-filter-difficulty',value:'Összetettebb'}});
+  assert.equal(nodes['launch-search-empty'].hidden,false);
+  listeners.change({target:{id:'launch-filter-difficulty',value:'Könnyű'}});
+  assert.equal(nodes['launch-search-empty'].hidden,true);
+  listeners.change({target:{id:'launch-filter-players',value:'8'}});
+  assert.equal(cards[0].hidden,false);
+  listeners.change({target:{id:'launch-filter-audience',value:'family'}});
+  assert.equal(cards[1].hidden,true);
+});

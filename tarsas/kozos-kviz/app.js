@@ -4,7 +4,7 @@ const API = new URL('/api/', ORIGIN);
 const STORAGE = 'tarsas-multiquiz-session-v1';
 const AVATARS = ['🦊','🐻','🐼','🐸','🐰','🦄','🐉','🧙','🧚','🦁','🐙','🐧'];
 const TOPICS = ['⚡ Vegyes villámkvíz','🦊 Állatvilág','🌍 Világjáró','🔬 Tudomány','🏆 Sport','🍕 Gasztro','🐉 Mesés világ','🧩 Logika','🎉 Családi kör','👑 Bajnokok próbája'];
-let session = null, state = null, timer = null, selected = null, busy = false, error = '';
+let session = null, state = null, timer = null, selected = null, busy = false, error = '', serverClockOffset = 0;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save = () => session ? localStorage.setItem(STORAGE, JSON.stringify(session)) : localStorage.removeItem(STORAGE);
 const urlCode = new URL(location.href).searchParams.get('room');
@@ -54,17 +54,17 @@ function game() {
   view(`${head}<div class="two-columns"><section class="panel wide">${content}</section><aside class="panel"><h3>Élő ranglista</h3>${leaderboard()}</aside></div>`);
   countdown();
 }
-function countdown() { const target=document.getElementById('countdown'); if(!target||!state)return;const ms=state.deadline-state.serverTime;target.textContent=state.status==='reveal'?'Kör lezárva':`${Math.max(0,Math.ceil(ms/1000))} mp`; }
+function countdown() { const target=document.getElementById('countdown'); if(!target||!state)return;const ms=state.deadline-(Date.now()+serverClockOffset);target.textContent=state.status==='reveal'?'Kör lezárva':`${Math.max(0,Math.ceil(ms/1000))} mp`; }
 function render() { session ? game() : home(); }
 async function poll() {
   if (!session || busy) return;
-  try { const next = await request(`rooms/${session.code}`); const changed=JSON.stringify(next)!==JSON.stringify(state); state=next;if(changed)render(); setError(''); }
+  try { const next = await request(`rooms/${session.code}`); serverClockOffset = next.serverTime - Date.now(); const changed=JSON.stringify({...next,serverTime:0})!==JSON.stringify({...state,serverTime:0}); state=next;if(changed)render();else countdown(); setError(''); }
   catch(err){setError(err.name==='AbortError'?'A szerver nem válaszol. Újrapróbálkozunk.':err.message);}
 }
 async function mutate(action, payload) {
   if (!session || busy) return;
   busy=true; setError('');
-  try { state = await request(`rooms/${session.code}/${action}`,'POST',payload); if(action==='next') selected=null; render(); }
+  try { state = await request(`rooms/${session.code}/${action}`,'POST',payload); serverClockOffset = state.serverTime - Date.now(); if(action==='next') selected=null; render(); }
   catch(err){ setError(err.message); }
   finally { busy=false; }
 }
@@ -81,9 +81,10 @@ APP.addEventListener('click', async event => {
 APP.addEventListener('submit',async event=>{
   const form=event.target;if(!['join','create'].includes(form.id))return;event.preventDefault();if(busy)return;
   busy=true;const submit=form.querySelector('button[type=submit],button:not([type])');if(submit)submit.disabled=true;setError('');
-  try{const data=new FormData(form);const creating=form.id==='create';const result=await request(creating?'rooms':'join','POST',{name:data.get('name'),avatar:data.get('avatar'),...(creating?{mode:form.dataset.mode,pack:Number(data.get('pack'))}:{code:String(data.get('code')).toUpperCase()})});session=result;save();history.replaceState(null,'',`?room=${result.code}`);state=await request(`rooms/${result.code}`);selected=null;render();}
+  try{const data=new FormData(form);const creating=form.id==='create';const result=await request(creating?'rooms':'join','POST',{name:data.get('name'),avatar:data.get('avatar'),...(creating?{mode:form.dataset.mode,pack:Number(data.get('pack'))}:{code:String(data.get('code')).toUpperCase()})});session=result;save();history.replaceState(null,'',`?room=${result.code}`);state=await request(`rooms/${result.code}`);serverClockOffset=state.serverTime-Date.now();selected=null;render();}
   catch(err){setError(err.message);}
   finally{busy=false;if(submit)submit.disabled=false;}
 });
 if(session)poll();else home();
 timer=setInterval(()=>{if(session)poll();},1800);
+setInterval(countdown,250);
