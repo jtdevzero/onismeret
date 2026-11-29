@@ -338,3 +338,24 @@ test('snowboard beállítás: szélesség a magassággal nő, stílusonként má
   assert.ok(Object.values(STYLES).every(s => s.front >= s.back));
   assert.deepEqual([fmtAngle(15), fmtAngle(-6), fmtAngle(0)], ['+15°', '−6°', '0°']);
 });
+
+test('előtte–utána: első és utolsó mérés tesztenként, kevesebb javítandó pont = javult', async () => {
+  const { testProgress } = await import('../js/core/progress.js');
+  const r = (fix, extra = {}) => ({ ok: true, checks: [{ id: 'depth', band: 'ok' }, { id: 'knees_out', band: fix ? 'fix' : 'ok' }], ...extra });
+  const items = [
+    { kind: 'exercise', exercise: 'deep_squat', date: 1000, result: r(true) },
+    { kind: 'exercise', exercise: 'deep_squat', date: 3000, result: r(false) },
+    { kind: 'exercise', exercise: 'deep_squat', date: 2000, result: { ok: false, checks: [] } },
+    { kind: 'exercise', exercise: 'wall_sit', date: 1000, result: { ok: true, checks: [], holdSeconds: 30 } },
+    { kind: 'exercise', exercise: 'wall_sit', date: 2000, result: { ok: true, checks: [], holdSeconds: 45 } },
+    { kind: 'exercise', exercise: 'sl_stand', date: 1000, result: { ok: true, checks: [] } },
+  ];
+  const tp = testProgress(items, ['deep_squat', 'wall_sit', 'sl_stand']);
+  assert.equal(tp.length, 2, 'egy mérésnél nincs összevetés');
+  assert.deepEqual(tp[0].changed, [{ id: 'knees_out', from: 'fix', to: 'ok' }]);
+  assert.equal(tp[0].trend, 'better');
+  assert.equal(tp[0].count, 2, 'a sikertelen mérés nem számít');
+  assert.equal(tp[1].trend, 'better', 'hosszabb tartás döntetlennél javulás');
+  const worse = testProgress([{ kind: 'exercise', exercise: 'squat', date: 1, result: r(false) }, { kind: 'exercise', exercise: 'squat', date: 2, result: r(true) }], ['squat']);
+  assert.equal(worse[0].trend, 'worse');
+});

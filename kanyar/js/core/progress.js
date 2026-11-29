@@ -86,3 +86,26 @@ export function cleanDay(o, lists) {
     note: typeof o.note === 'string' ? o.note.trim().slice(0, 300) : '',
   };
 }
+
+/* Előtte–utána: tesztenként az első és a legutóbbi sikeres mérés összevetése.
+   Elsődleges a javítandó pontok száma; döntetlennél a tartásidő (+10%) és a bal–jobb különbség (−5 pont) dönt.
+   → [{ test, first: { date, fixes }, last: { date, fixes }, changed: [{ id, from, to }], trend: 'better'|'worse'|'same', count }] */
+export function testProgress(items, tests) {
+  const out = [];
+  for (const id of tests) {
+    const runs = items.filter(i => i.kind === 'exercise' && i.exercise === id && i.result && i.result.ok).sort((a, b) => a.date - b.date);
+    if (runs.length < 2) continue;
+    const A = runs[0].result, B = runs[runs.length - 1].result;
+    const fixes = r => r.checks.filter(c => c.band === 'fix').length;
+    const fa = fixes(A), fb = fixes(B);
+    const changed = B.checks.map(c => { const p = A.checks.find(x => x.id === c.id); return p && p.band !== c.band ? { id: c.id, from: p.band, to: c.band } : null; }).filter(Boolean);
+    let trend = fb < fa ? 'better' : fb > fa ? 'worse' : 'same';
+    if (trend === 'same') {
+      const ha = A.holdSeconds || 0, hb = B.holdSeconds || 0;
+      if (ha > 0 && hb >= ha * 1.1) trend = 'better'; else if (ha > 0 && hb <= ha * 0.9) trend = 'worse';
+      else if (A.asymmetry != null && B.asymmetry != null && Math.abs(A.asymmetry - B.asymmetry) >= 5) trend = B.asymmetry < A.asymmetry ? 'better' : 'worse';
+    }
+    out.push({ test: id, first: { date: runs[0].date, fixes: fa }, last: { date: runs[runs.length - 1].date, fixes: fb }, changed, trend, count: runs.length });
+  }
+  return out;
+}

@@ -423,6 +423,18 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     await shot('stance');
   });
 
+  await step('előtte–utána: az újramért teszt javulása látszik a felkészülés oldalon', async () => {
+    await page.evaluate(async () => {
+      const st = await import('./js/ui/store.js');
+      await st.itemPut({ id: 'retest-1', kind: 'exercise', date: Date.now() + 1000, exercise: 'deep_squat', isTest: true, live: true,
+        result: { ok: true, reps: 6, holdSeconds: null, checks: [{ id: 'depth', band: 'ok', value: 95, unit: 'deg' }, { id: 'knees_out', band: 'ok', value: 0.9, unit: 'ratio' }, { id: 'tempo', band: 'ok', value: 3, unit: 's' }], confidence: 0.9 } });
+    });
+    await go(page, '#/prep');
+    const t = await text();
+    assert.match(t, /Előtte–utána[\s\S]*Mély guggolás \(teszt\)[\s\S]*Térdek kifelé: javítandó → rendben[\s\S]*Javult/);
+    await shot('before-after');
+  });
+
   await step('mentés fájlba: a belépőkód nem kerül bele', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);
