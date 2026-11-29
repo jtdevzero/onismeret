@@ -376,19 +376,29 @@ const progress = s =>
   `${s.short ? `<p class="muted small">A határaitok miatt ez a kör ${s.deck.length} kártyás.</p>` : ''}<div class="counter">${esc(s.packName)} · ${s.pos + 1} / ${s.deck.length}${s.opts.score ? ` · ${esc(s.names[0])} ${s.points[0]} – ${s.points[1]} ${esc(s.names[1])}` : ''}</div><progress max="${s.deck.length}" value="${s.pos + 1}" aria-label="Haladás"></progress>`;
 const pass = () =>
   `<div class="actions">${btn('pass', 'Passzolok')}${btn('stop', 'Kör lezárása')}</div><p class="muted small">Passzolni bármikor lehet, indoklás nélkül. Egy válasz sem ígéret vagy kötelezettség.</p>`;
-const MOODS = { talk: 'Beszélgetős', play: 'Játékos', spicy: 'Pajzán' };
+const MOODS = { talk: 'Beszélgetős', laugh: 'Nevetős', romance: 'Romantikus', play: 'Játékos', spicy: 'Pajzán' };
 const PLAN = [
   [10, 'talk', 1, 'closer', 'base', 6],
   [20, 'talk', 1, 'memories', 'base', 12],
   [30, 'talk', 2, 'future', 'base', 12],
   [30, 'talk', 2, 'honest', 'intimacy', 12],
   [60, 'talk', 3, 'honest', 'frank', 24],
+  [10, 'laugh', 1, 'closer', 'abszurd', 6],
+  [20, 'laugh', 1, 'radar', 'dilemmas', 8],
+  [30, 'laugh', 1, 'truth', 'base', 12],
+  [60, 'laugh', 2, 'closer', 'abszurd', 24],
+  [10, 'romance', 1, 'closer', 'base', 6],
+  [20, 'romance', 1, 'memories', 'base', 12],
+  [30, 'romance', 2, 'future', 'base', 12],
+  [60, 'romance', 2, 'closer', 'base', 24],
   [10, 'play', 1, 'quiz', 'base', 4],
   [20, 'play', 1, 'radar', 'base', 8],
   [30, 'play', 2, 'radar', 'chemistry', 8],
   [30, 'play', 2, 'truth', 'spark', 12],
   [30, 'play', 3, 'radar', 'fire', 8],
   [60, 'play', 3, 'truth', 'naughty', 24],
+  [10, 'spicy', 1, 'truth', 'base', 6],
+  [20, 'spicy', 1, 'radar', 'base', 8],
   [10, 'spicy', 2, 'match', 'desires', 4],
   [10, 'spicy', 3, 'spin', 'base', 6],
   [30, 'spicy', 3, 'match', 'wishlist', 8],
