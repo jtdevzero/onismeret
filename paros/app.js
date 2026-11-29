@@ -48,8 +48,7 @@ const GAMES = {
     desc: 'Nyugodt beszélgetés a közelségről, vágyakról, határokról és figyelemről.',
     type: 'talk',
     time: '15–25 perc',
-    adult: true,
-    defaultPack: 'taboo'
+    adult: true
   },
   quiz: {
     name: 'Mennyire ismersz?',

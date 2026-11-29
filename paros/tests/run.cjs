@@ -19,6 +19,8 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  if(width===320){const metrics=await page.evaluate(()=>({pageHeight:document.documentElement.scrollHeight,cardHeight:Math.ceil(document.querySelector('.game').getBoundingClientRect().height)}));ok(metrics.pageHeight<=4200&&metrics.cardHeight<=160,`320px: compact game cards keep home short (page ${metrics.pageHeight}px, card ${metrics.cardHeight}px)`);}
  ok(await page.evaluate(()=>{updateReady=true;render();const shown=!!document.querySelector('.update-banner');updateReady=false;render();return shown;}),`${width}px: an update banner can be shown on the home page`);
  for(const mode of ['closer','radar','truth','match','honest','quiz','memories','future','bucket','spin','scene','dice','wish','jackpot']){await page.evaluate(m=>go(m),mode);ok(await page.locator('h1').innerText()!==''&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${mode} setup and layout`);}
+ await page.evaluate(()=>{filter='all';delete packChoice.honest;go('honest');});
+ ok(await page.locator('#pack-select').inputValue()==='base','intimacy conversation starts with its gentle base pack by default');
  await page.evaluate(()=>{go('closer');A.gameFav('closer');go('home');});
  ok(await page.locator('.favorite-games a[href="#closer"]').count()===1,`${width}px: favorite game appears as quick launch`);
  ok(await page.evaluate(()=>localStorage.getItem('paros.favorite-games.v1')===null),'favorite games remain session-only by default');

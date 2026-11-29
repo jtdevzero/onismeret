@@ -17,7 +17,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 - [~] Kezdőlap és játékkatalógus áttervezése. A meglévő kártyák új színt és állapotokat kaptak; teljes információarchitektúra-áttervezés hátravan.
 - [~] Hangulatalapú intelligens játékajánló. A korábbi működő 3 paraméteres ajánló látható, nyitott, hangsúlyos felületet kapott; bővebb hangulatok és determinisztikus ajánlási tesztek hátravan.
 - [ ] Egységes játékkártyák, animációk és átadási képernyők.
-- [ ] Csomagválasztás és beállítások egyszerűsítése.
+- [~] Csomagválasztás és beállítások egyszerűsítése. A „Szexről őszintén” alapból a nyugodt alapcsomaggal indul; a nyers 18+ csomag kifejezett kiválasztást igényel. Az egyéb játékonkénti beállítások további UX-egyszerűsítése még hátravan.
 
 ## P2 – Tartalmi fejlesztés
 
