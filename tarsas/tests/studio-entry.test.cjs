@@ -28,3 +28,15 @@ test('A friss belépő kikerüli a régi worker hatókörét és nem töröl men
   assert.doesNotMatch(clean,/serviceWorker\.register|caches\.delete|localStorage\.clear/);
   assert.match(clean,/initTarsas\(\)/);
 });
+test('A katalógus mind a négy független játékot saját útvonalra linkeli',()=>{
+  const source=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
+  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/'])
+    assert.ok(source.includes(`url:'${route}'`), `${route} hiányzik`);
+  assert.match(source,/standaloneCatalog\.filter\(standaloneVisible\)/);
+  assert.match(source,/href="\$\{item\.url\}"/);
+});
+test('A mobilkatalógus nagyobb feliratokat és egységes kártyafókuszt biztosít',()=>{
+  const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  assert.match(css,/\.game\.standalone-game:focus-visible/);
+  assert.match(css,/\.game\.cover-card \.card-category\{font-size:12px/);
+});
