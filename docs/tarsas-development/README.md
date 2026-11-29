@@ -51,6 +51,8 @@ Jóváhagyás: 2026-11-29. Cél: a meglévő `tarsas/` portál és a külön fut
 | T-028 | P1 | T-006 | Titkos szavazat csak lezárás után felfedve | Jóváhagyva |
 | T-029 | P2 | T-017, T-021 | Több játékon átívelő ellenőrizhető bajnoki pontozás | Jóváhagyva |
 | T-030 | P2 | T-013, T-023 | Létszám/idő/hangulat szerinti értelmes ajánlás | Jóváhagyva |
+| T-031 | P1 | T-013 | „5 másodperced van!”: 2–16 játékos, öt kör/fő, 5 mp, titkosítatlan helyi pontozás, reset és regresszió | Tesztelés alatt |
+| T-032 | P1 | T-013, T-027 | „Mini Arcade”: reakció, 10 célpontos ügyesség, 5 szintű memória, közös eredmény | Tesztelés alatt |
 
 ## Változási és tesztnapló
 
@@ -65,6 +67,15 @@ Jóváhagyás: 2026-11-29. Cél: a meglévő `tarsas/` portál és a külön fut
 - **T-001 (újabb ellenőrzés):** `tarsas/tools/audit-local-links.mjs` ellenőrzi az összes Társasest HTML-dokumentum statikus helyi `href`/`src` útvonalát; 6 HTML, 48 helyi hivatkozás, 0 hiányzó cél. Az egyetlen külső/speciális hivatkozás, valamint a JavaScriptből generált dinamikus URL-ek külön HTTP/böngészős ellenőrzést igényelnek. Az ellenőrző script bekerült a CI-be.
 - **T-006 (részfeladat):** új negatív teszt igazolja, hogy idegen játékostoken és hamis host-token nem vezérelheti a játékot; az ismételt vagy rossz állapotú körműveletek elutasításra kerülnek. Backend regresszió: 15/15 sikeres.
 - **T-010 (folyamat):** A hitelesített GitHub-kapcsolaton `feat/tarsas-3-p0-20261129` ág és #110 draft PR létrejött. A PR nem éles deploy, az Actions ellenőrzések és a teljes release gate külön ellenőrzendők.
+
+### 2026-11-29 — új játékok fejlesztési köre
+
+- **Jóváhagyott bővítés:** T-031 és T-032. Átfedésvizsgálat: a Szóbomba betűalapú szókitalálós játék, míg a „5 másodperced van!” három szabadválaszt öt másodperc alatt igényel. A meglévő beépített játékok között nincs hárommódos önálló ügyességi bajnokság.
+- **T-031:** `tarsas/quickfive/` tartalmaz 60 különböző feladványt, 2–16 fős névlistát, öt fordulót játékosonként, öt másodperces visszaszámlálást, társasági pontelfogadást és végeredményt.
+- **T-032:** `tarsas/arcade/` három minijátékot tartalmaz: reflex (korai rajt 0 pont), tíz célpont koppintása, fokozatos színsorrend-visszajátszás. A bajnokság összesítve pontoz, és jelzi a holtversenyt.
+- **Módosított fájlok:** `tarsas/enhancements.js`, `tarsas/index.html`, `tarsas/sw.js`, `tests/tarsas.test.cjs`, `package.json`; új játékmodulok, közös CSS és `tarsas/tests/new-games.test.mjs`.
+- **Ellenőrzés:** a portálregresszió, 5 új logikai és integrációs ellenőrzés, 69 Activity-teszt, HTML-linkaudit és build helyben sikeres. A régi 14 beépített játék maradt, a katalógus 20 kártyát ad.
+- **Nyitott:** valós mobilos/asztali vizuális és érintéses próba, háttérbe kerülés és képernyőzár teszt, GitHub CI és publikáció. A két új játék offline előtöltési listán szerepel, de a valós offline telepítést még ellenőrizni kell.
 - **Nyitott:** fizikai többtelefonos próba, éles backend URL, linkleltár teljessége, rate limit, production terhelés, teljes projektregresszió és publish.
 
 ## Kiadás feltételei

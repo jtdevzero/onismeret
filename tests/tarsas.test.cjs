@@ -80,8 +80,8 @@ test('all fourteen games load through the production index and every setup rende
 test('All independent games are catalog links without entering the fourteen internal games', () => {
   const app=createApp();
   const home=app.html();
-  assert.equal((home.match(/class="game(?:\s|\")/g)||[]).length,18);
-  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/'])
+  assert.equal((home.match(/class="game(?:\s|\")/g)||[]).length,20);
+  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/','quickfive/','arcade/'])
     assert.ok(home.includes(`href="${route}"`),`Missing catalog card: ${route}`);
   assert.equal(app.run('Object.keys(GAMES).length'),14);
   app.run("go('recommend');");
