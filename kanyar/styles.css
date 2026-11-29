@@ -185,6 +185,16 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); border-radius
 .live-count { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .live-label { font-size: .9rem; font-weight: 600; }
 
+/* ---- videó-összevetés ---- */
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.vs-item { margin: 0; }
+.vs-item figcaption { margin-top: 4px; font-size: .8rem; font-weight: 650; color: var(--muted); text-align: center; }
+.vs-stage { position: relative; background: #0b1622; border-radius: var(--radius-s); overflow: hidden; line-height: 0; max-height: 60vh; }
+.vs-video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.vs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.vs-canvas.drawing { cursor: crosshair; outline: 2px solid #ffd23f; outline-offset: -2px; }
+.vs-slider { width: 100%; margin: 10px 0; accent-color: var(--accent); }
+
 /* ---- biztonság ---- */
 .rules { padding-left: 1.4em; margin: 0 0 10px; }
 .rules li { margin-bottom: 10px; }

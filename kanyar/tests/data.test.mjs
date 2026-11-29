@@ -359,3 +359,22 @@ test('előtte–utána: első és utolsó mérés tesztenként, kevesebb javíta
   const worse = testProgress([{ kind: 'exercise', exercise: 'squat', date: 1, result: r(false) }, { kind: 'exercise', exercise: 'squat', date: 2, result: r(true) }], ['squat']);
   assert.equal(worse[0].trend, 'worse');
 });
+
+test('videó-összevetés: kanyarkezdetre igazított közös óra, vonal dőlésszöge', async () => {
+  const { syncPlan, firstTurnStart, lineAngle } = await import('../js/core/compare.js');
+  assert.equal(firstTurnStart({ turns: [{ t0: 2.5 }, { t0: 4 }] }), 2.5);
+  assert.equal(firstTurnStart({ turns: [] }), 0);
+  const p = syncPlan([10, 8], [3, 1]);
+  assert.equal(p.M, 3);
+  assert.equal(p.clipTime(0, 3), 3, 't = M-nél az első a kanyar elején');
+  assert.equal(p.clipTime(1, 3), 1, 't = M-nél a második is a kanyar elején');
+  assert.equal(p.clipTime(1, 0), 0, 'a negatív saját idő nullára vágva');
+  assert.equal(p.total, 10, 'a hosszabbik végéig tart');
+  assert.equal(p.clipTime(1, 100), 8, 'a vége után az utolsó képkockán áll');
+  const flat = syncPlan([5, 7], [0, 0]);
+  assert.equal(flat.total, 7);
+  assert.equal(lineAngle({ x: 0, y: 0 }, { x: 0, y: 10 }), 0);
+  assert.equal(lineAngle({ x: 0, y: 0 }, { x: 10, y: 0 }), 90);
+  assert.equal(lineAngle({ x: 0, y: 10 }, { x: 10, y: 0 }), 45);
+  assert.equal(lineAngle({ x: 1, y: 1 }, { x: 1, y: 1 }), null);
+});

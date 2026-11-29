@@ -435,6 +435,38 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     await shot('before-after');
   });
 
+  await step('videó-összevetés: két lesiklás egymás mellett, léptetés, lejátszás, vonal rajzolása', async () => {
+    const ids = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).filter(i => i.kind === 'snow').map(i => i.id); });
+    assert.ok(ids.length >= 2, 'legalább két elemzés kell');
+    await go(page, '#/a/' + ids[0]);
+    await page.getByRole('link', { name: 'Összevetés', exact: true }).click();
+    await page.waitForFunction(() => (document.documentElement.dataset.view || '').startsWith('#/vs/'));
+    assert.match(await text(), /Melyik lesiklással vessük össze/);
+    await page.locator('a[href^="#/vs/"][href*="~"]').first().click();
+    await page.waitForFunction(() => /~/.test(document.documentElement.dataset.view || ''));
+    assert.equal(await page.locator('.vs-canvas').count(), 2);
+    const timeText = () => page.locator('.vs-slider').inputValue();
+    const t0 = Number(await timeText());
+    await page.getByRole('button', { name: 'Képkocka ▶' }).click();
+    assert.ok(Number(await timeText()) > t0, 'a léptetés előre visz');
+    await page.getByRole('button', { name: 'Lejátszás' }).click();
+    await page.waitForTimeout(400);
+    await page.getByRole('button', { name: 'Szünet' }).click();
+    assert.ok(Number(await timeText()) > t0 + 0.05, 'a lejátszás halad');
+    await page.getByRole('button', { name: 'Vonal rajzolása' }).click();
+    const box = await page.locator('.vs-canvas').first().boundingBox();
+    await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.2);
+    await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.8);
+    const yellow = await page.locator('.vs-canvas').first().evaluate(c => {
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 230 && d[i + 1] > 190 && d[i + 2] < 100) n++;
+      return n;
+    });
+    assert.ok(yellow > 50, 'a rajzolt vonal látszik: ' + yellow);
+    await shot('compare');
+    await page.getByRole('button', { name: 'Rajz törlése' }).click();
+  });
+
   await step('mentés fájlba: a belépőkód nem kerül bele', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);
@@ -448,7 +480,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const snowId = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).find(i => i.kind === 'snow').id; });
     const found = [];
-    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/settings', '#/start']) {
+    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/settings', '#/start']) {
       await go(page, hash);
       await page.evaluate(src => { if (!window.axe) (0, eval)(src); }, axe).catch(() => {});
       if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe }).catch(() => {});
