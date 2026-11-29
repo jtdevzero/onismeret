@@ -195,3 +195,13 @@ A #110 ág meglévő `docs/tarsas-development/README.md` a teljes backlog; ez az
 - Backend: változatlanul külön, nem igazoltan telepített online szobaszerver. A helyi mód ezt nem helyettesíti többtelefonos használatban.
 - Publikáció: felhasználó kifejezetten engedélyezte; kötelező CI és Pages utóellenőrzés előtt nem jelölhető késznek. #110 draft továbbra is külön, sikertelen CI-vel; nem publikáljuk ellenőrizetlenül az új arcade játékokat.
 - Végső visszaellenőrzés: 150 portál-böngészős állítás sikeres. A helyi kezdőlapon talált 4,18:1 gombkontraszt sötétebb korallra javítva; axe és teljes helyi böngészőteszt ismét sikeres. Helyi kvíz logikai és backendtesztek sikeresek.
+
+### V62 kiadási visszaellenőrzés — publikált és élesben ellenőrzött
+
+- #111 normál squash merge, kiadási commit: `dfba2491fde2353b0403b116736cbbeb31931b7a`. GitHub nem blokkolta a normál beolvasztást; admin bypass vagy védelemváltoztatás nem történt. A teljes monorepó CI-je a beolvasztáskor még futott, ezért annak teljes sikerét nem állítjuk.
+- Pages deployment: `8146536053`, kiadási SHA egyezik. `pages-build-deployment` futás `46273469741`: sikeres. A `Társasest QA és éles ellenőrzés` futás `46273469869`: `verify` és `live-check` egyaránt sikeres. Statikus játékregresszió a mainen sikeres.
+- Éles `tarsas/` HTML: `studio.css?v=62`; service worker forrás: `tarsas-v62`. Kezdőlap és külön katalógus 390 px-es Chromium-emulációban ellenőrizve, 18 játékkártyával.
+- Éles helyi kvíz: `https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/helyi.html`. Indítás két játékossal, helyes válasz +100 pont, reload után változatlan eredmény, következő játékos; a tényleges éles PWA shell letöltése után offline folytatás sikeres. Böngészős JS-hiba nem volt.
+- `paros/`, `tarsas/homlok/`, `tarsas/activity18/`, `tarsas/atkozott/`, `tarsas/harry-potter/`: éles HTTP 200. Ez útvonalellenőrzés, nem új fizikai eszközös játékteszt.
+- **Státusz:** AUD-02, AUD-06 és LOCAL-01 frontend: Publikált / Élesben ellenőrzött a fenti keretek között. AUD-01 Worker-változás csak a repóban publikált forrás, Cloudflare-re továbbra sincs telepítve. AUD-04 továbbra is Blokkolt. #110 draft új játékai nem részei ennek a kiadásnak.
+- A „teljes távoli CI sikeres” és „fizikai többtelefonos teszt sikeres” állítások továbbra sem igazoltak. A helyi mód nem használ többtelefonos szobaszervert.
