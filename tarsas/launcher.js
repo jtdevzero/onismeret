@@ -18,9 +18,10 @@
   const applySearch = () => {
     const cards = [...document.querySelectorAll('#jatekok .games > .game')];
     if (!cards.length) return;
+    const query = normalized(searchTerm);
     let visible = 0;
     for (const card of cards) {
-      const found = normalized(card.textContent).includes(normalized(searchTerm))
+      const found = normalized(card.textContent).includes(query)
         && (!filters.players || (+card.dataset.min <= filters.players && +card.dataset.max >= filters.players))
         && (!filters.time || +card.dataset.time <= filters.time)
         && (filters.difficulty === 'all' || card.dataset.difficulty === filters.difficulty)
@@ -72,7 +73,7 @@
 
   A.launchBrowse = () => {
     const library = document.getElementById('jatekok');
-    if (library) library.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (library) library.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     return false;
   };
   A.launchJoin = () => {

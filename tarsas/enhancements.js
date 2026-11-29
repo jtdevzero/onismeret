@@ -209,16 +209,9 @@
     const roster = S.players.length ? `${S.players.length} játékos: ${esc(S.players.join(', '))}` : 'Még nincs közös játékosnévsor';
     return `<section class="hub-shell"><header class="hub-bar"><div><span class="hub-overline">TÁRSASEST · JÁTÉKKÖZPONT</span><h2>${esc(game.title)}</h2></div><div class="hub-bar-actions"><a href="${game.path}" target="_blank" rel="noopener" class="hub-external">Külön ablakban</a><button class="btn primary" data-a="hubBack">Játékválasztó</button></div></header><details class="hub-session"><summary>★ Közös társaság és pontállás <span>${S.players.length} játékos</span></summary><div class="hub-session-content"><div><p>${roster}</p><button class="btn ghost" data-a="nav" data-v="players">Játékosok szerkesztése</button>${S.players.length ? `<form data-a="hubScore" class="hub-score-form"><label>Játékos <select name="player">${S.players.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></label><label>Pontváltozás <input type="number" name="points" min="-50" max="100" value="1" required></label><button class="btn primary">Pont rögzítése</button></form>` : ''}</div><div><strong>Az este közös pontállása</strong><p class="hub-score-help">A belső játékok eredményei automatikusak; a külön modulok pontjai itt kézzel rögzíthetők.</p><div id="hub-score-list">${hubScores() || '<p>Még nincs eredmény.</p>'}</div></div></div></details><iframe class="hub-frame" src="${game.path}" title="${esc(game.title)} játék" allow="fullscreen; camera; microphone; screen-wake-lock" allowfullscreen loading="eager"></iframe></section>`;
   };
-  // A régi különálló hivatkozások is az egységes játékközpontot nyitják.
-  const hubPaths = { 'activity18/':'activity18', './activity18/':'activity18', 'homlok/':'homlok', 'harry-potter/':'potter', 'atkozott/':'atkozott' };
-  document.addEventListener('click', event => {
-    const link = event.target.closest?.('a[href]');
-    if (!link || link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const key = hubPaths[link.getAttribute('href')];
-    if (!key || R.view !== 'home') return;
-    event.preventDefault();
-    A.hubOpen(key);
-  });
+  // A katalógusban található önálló játéklinkek valódi navigációk maradnak.
+  // A külön játékmotor saját mentését, URL-jét és visszalépését használjuk;
+  // a korábbi hub továbbra is elérhető a saját hubOpen gombjairól.
 
   const moods = { any: 'Bármi jöhet', laza: 'Laza, beszélgetős', pörgős: 'Pörgős', blöff: 'Blöff és taktika', szavak: 'Szavak és ötletek', közös: 'Közösen, verseny nélkül' };
   const moodMatch = (m, mood) => {

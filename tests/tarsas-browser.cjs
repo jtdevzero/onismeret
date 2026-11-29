@@ -29,12 +29,12 @@ function check(condition,message){assert(condition,message);assertions++;console
       page.on('dialog',dialog=>dialog.accept());
       await page.goto(origin+'/tarsas/');
       await page.waitForFunction(()=>typeof GAMES!=='undefined'&&Object.keys(GAMES).length===14);
-      check(await page.locator('.game').count()===15,width+'px: fourteen internal games and the Activity card render');
+      check(await page.locator('.game').count()===18,width+'px: fourteen internal and four standalone games render');
       await page.locator('[data-a="portalFilter"][data-v="quick"]').click();
       check(await page.locator('.game.cover-card').count()>0,width+'px: fast category contains games');
-      check(await page.locator('.standalone-game').count()===0,width+'px: fast category hides standalone Activity');
+      check(await page.locator('.standalone-game').count()===1,width+'px: fast category includes Homlokra! but hides Activity');
       await page.locator('[data-a="portalFilter"][data-v="all"]').click();
-      check(await page.locator('.game').count()===15,width+'px: all category restores every game');
+      check(await page.locator('.game').count()===18,width+'px: all category restores every game');
       await page.evaluate(()=>{S.players=['Anna','Béla','Csilla','Dani','Eszter','Feri'];S.settings.sound=false;S.settings.tts=false;save();render();});
       await page.locator('.standalone-game').click();
       await page.waitForURL('**/tarsas/activity18/');
@@ -109,7 +109,7 @@ function check(condition,message){assert(condition,message);assertions++;console
         await page.reload();
         check(await page.evaluate(()=>Object.keys(GAMES).length)===14,'offline reload loads all fourteen games');
         await page.evaluate(()=>go('home'));
-        check(await page.locator('.game').count()===15,'offline home includes the Activity link and internal games');
+      check(await page.locator('.game').count()===18,'offline home includes all standalone links and internal games');
         await page.evaluate(()=>{go('dreams');A.dreamStart();A.dreamOpen();save();render();});
         check(await page.locator('.dream-art').count()===4,'offline Álomképek hand shows four illustrated cards');
         const atlas=await page.evaluate(async()=>{const r=await fetch('images/dreams-atlas.webp');return r.ok&&(await r.blob()).size>1000;});
@@ -158,7 +158,7 @@ function check(condition,message){assert(condition,message);assertions++;console
     await offlinePage.locator('.parent-navigation a').click();
     await offlinePage.waitForURL('**/tarsas/');
     await offlinePage.waitForFunction(()=>typeof GAMES!=='undefined');
-    check(await offlinePage.locator('.game').count()===15,'offline Activity return link opens the intact portal');
+    check(await offlinePage.locator('.game').count()===18,'offline Activity return link opens the intact portal');
     await offlinePage.locator('a[href="homlok/"]').click();
     await offlinePage.waitForURL('**/tarsas/homlok/');
     await offlinePage.locator('#home-screen').waitFor();
@@ -166,7 +166,7 @@ function check(condition,message){assert(condition,message);assertions++;console
     await offlinePage.goBack();
     await offlinePage.waitForURL('**/tarsas/');
     await offlinePage.waitForFunction(()=>typeof GAMES!=='undefined');
-    check(await offlinePage.locator('.game').count()===15,'offline browser Back from Homlok preserves Activity and the internal games');
+    check(await offlinePage.locator('.game').count()===18,'offline browser Back from Homlok preserves standalone and internal games');
     check(offlineErrors.length===0,'offline integration has no JavaScript errors ('+offlineErrors.join('; ')+')');
     await offlineContext.close();
     console.log('\n'+assertions+' Társasest browser assertions passed.');

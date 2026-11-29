@@ -77,6 +77,6 @@ jobs:
             test -s /tmp/page.html
           done
           curl --fail --location --silent --show-error "$BASE/tarsas/" -o /tmp/tarsas-live.html
-          grep -q 'studio.css?v=52' /tmp/tarsas-live.html
+          grep -q 'studio.css?v=53' /tmp/tarsas-live.html
           curl --fail --location --silent --show-error "$BASE/tarsas-studio/" -o /tmp/studio-live.html
-          grep -q 'recovery.js?v=52' /tmp/studio-live.html
+          grep -q 'recovery.js?v=53' /tmp/studio-live.html

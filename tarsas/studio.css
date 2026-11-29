@@ -256,3 +256,9 @@ body{background:radial-gradient(circle at 4% 8%,#164b45 0,transparent 34%),radia
   .game.cover-card{min-height:315px;}
 }
 @media(prefers-reduced-motion:reduce){.pair-spotlight-cta{transition:none;}.pair-spotlight-cta:hover{transform:none;}}
+
+/* Native hidden must win over authored card display:grid, including on narrow screens. */
+#jatekok .games > .game[hidden]{display:none!important;}
+/* Allow keyboard focus to remain visible while the catalog is scrolled beneath the header. */
+#jatekok .game:focus-visible{scroll-margin-block:96px 32px;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}main{animation:none;}}

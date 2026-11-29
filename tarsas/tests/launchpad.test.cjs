@@ -52,6 +52,27 @@ test('A borítók külön négyzetes képekből jönnek és nem feszített atlas
   assert.match(css,/background-image:var\(--cover-image\);background-size:cover/);
   assert.match(code,/images\/covers\/cover-/);
 });
+test('A különálló játékok katalóguslinkjeit nem fogja el a régi beágyazó navigáció',()=>{
+  const code=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
+  assert.match(code,/href="\$\{item\.url\}"/);
+  assert.doesNotMatch(code,/hubPaths\[link\.getAttribute\('href'\)\]/);
+  for (const route of ['activity18/','homlok/','harry-potter/','atkozott/']) assert.ok(code.includes(`url:'${route}'`));
+});
+test('A katalógus keresésben elrejtett kártyák ténylegesen kikerülnek az elrendezésből',()=>{
+  const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  assert.match(css,/#jatekok \.games > \.game\[hidden\]\s*\{display:none!important/);
+});
+test('A csökkentett mozgás a belépő animációjára és az ugró navigációra is érvényes',()=>{
+  const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  const code=fs.readFileSync(path.join(__dirname,'../launcher.js'),'utf8');
+  assert.match(css,/prefers-reduced-motion:reduce\)\{html\{scroll-behavior:auto;\}main\{animation:none;\}/);
+  assert.match(code,/window\.matchMedia\?\./);
+});
+test('A mobilos játékborítókat nem méretezzük atlaszszélességre',()=>{
+  const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
+  assert.match(css,/background-image:var\(--cover-image\);background-size:cover/);
+  assert.match(css,/@media\(max-width:620px\)[\s\S]*?\.game\.cover-card::before,\.game-art\{height:166px/);
+});
 test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabállyal',()=>{
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
   const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
