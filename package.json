@@ -11,7 +11,7 @@
     "test:tarsas:browser": "node tests/tarsas-browser.cjs",
     "test:paros": "node --test paros/tests/content.test.cjs paros/tests/jackpot.test.cjs && node paros/tests/run.cjs && node paros/tests/jackpot-browser.cjs && node paros/tests/a11y.cjs",
     "test:hp": "node --test tarsas/harry-potter/tests/*.test.cjs",
-    "test:content:hu": "node tools/audit-hu-content.mjs && node --test tarsas/kozos-kviz/bank.test.mjs tarsas/kozos-kviz/content-review.test.mjs"
+    "test:content:hu": "node tools/audit-hu-content.mjs && node --test tarsas/kozos-kviz/bank.test.mjs tarsas/kozos-kviz/content-review.test.mjs tarsas/kozos-kviz/arithmetic-review.test.mjs"
   },
   "devDependencies": {
     "axe-core": "4.10.2",

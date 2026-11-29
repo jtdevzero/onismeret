@@ -1,6 +1,6 @@
 # Páros Est és Társasest – magyar tartalmi audit
 
-Állapot: **részleges, nem lezárt audit**, 2026-11-29. Kiinduló commit: `addcbb5`. Fejlesztői ág: `content/hungarian-tone-audit`. A teljes feladat befejezési feltételei még nem teljesültek.
+Állapot: **folyamatban lévő audit, második javításcsomag**, 2026-11-29. Kiinduló commit: `addcbb5`. Fejlesztői ág: `content/hungarian-tone-audit`. A teljes feladat befejezési feltételei még nem teljesültek.
 
 ## Hatókör és bizonyíték
 
@@ -18,10 +18,10 @@ A `tarsas/kozos-kviz/questions.js` külön, 100 kérdéses forrás: **nem az 500
 | Négy nem üres, egymástól különböző válasz, típus, kategória, nehézség | 5000 | megfelelt |
 | Tudáskérdések válaszindexe | 4186 | érvényes; ez nem bizonyítja a választ |
 | Szavazások helyes válaszának hiánya | 814 | megfelelt |
-| Célzott szerkesztői javítás | 43 | javítva, eredeti és új szöveg rögzítve |
-| Kedvezményszámítás újraszámolása | 13 | a kijelölt válasz az ár tizede |
+| Célzott szerkesztői javítás | 344 | javítva, eredeti és új szöveg rögzítve |
+| Kedvezményszámítás újraszámolása | 50 | a kijelölt válasz az ár tizede |
 | Teljes külső forrásos tényellenőrzés | 0 | nyitott |
-| Páros Est célzott alkalmazásszöveg | 2 | javítva, működéssel összevetve |
+| Páros Est célzott alkalmazásszöveg | 4 | javítva, működéssel összevetve |
 
 ## Javítások
 
@@ -36,7 +36,7 @@ Nincs megváltoztatott eseménykezelő, adatkulcs, pontozás vagy játékszabál
 
 ## Ismétlődési leltár
 
-A hat megadott sablon egyenként 44, összesen **264** kérdést érint. Az érintett azonosítók a gépi leltárban szerepelnek. **Átdolgozásuk még nem történt meg.**
+A hat megadott sablon egyenként 44, összesen **264** kérdést érint. Az érintett azonosítók a gépi leltárban szerepelnek. **Mind a 264 tétel új, egyedileg szerkesztett kérdést és saját válaszkészletet kapott.** A javításjegyzék `264-template-replacements` munkacsomagja őrzi a régi és új változatokat. A hat régi sablonból nulla találat maradt.
 
 288 válaszkészlet több kérdésben is megjelenik. Ezek jelöltek: számtani vagy azonos témájú kérdésnél ez indokolt is lehet. Szemantikai duplikációvizsgálat még szükséges.
 
@@ -54,7 +54,7 @@ Az első böngészős próbák környezeti hibái: localhost `EPERM`, illetve hi
 
 ## Nyitott munkacsomagok és korlátok
 
-- **P1:** 264 sablonos kérdés egyedi átdolgozása; további sabloncsaládok szerkesztői vizsgálata.
+- A megadott 264 tétel átdolgozása lezárva; további sabloncsaládok szerkesztői vizsgálata nyitott.
 - **P0 ellenőrzési kockázat, nem igazolt hiba:** a 4186 tudáskérdés helyes válaszának, kizárólagosságának és tényszerűségének egyenkénti ellenőrzése. Bizonytalan, időfüggő tételek forrásolása.
 - Minden leltározott játék teljes szöveges átolvasása és szabályainak működéssel való összevetése.
 - Teljesbank-szemantikai ismétlésvizsgálat és a játékok közötti átfedések vizsgálata.
@@ -83,3 +83,18 @@ A helyi kvíz böngészős tesztje (`local-browser.cjs`) sikeres: hét képerny�
 A kiinduló commit bankjával végzett összevetés szerint pontosan 43 rekord változott, kizárólag `text` és `answers` mezőkben. Minden azonosító, helyesválasz-index, besorolás és rekordsorrend változatlan. A `main` helyi mutatója továbbra is `addcbb536f3eb240f2265898162de497f86b027f`.
 
 A teljes repóteszt (`npm test`) újrafuttatása is sikeres: **547 rendben, 0 hiba**. A kezdeti hiányzó Chromium miatti hiba feloldva. `git diff --check`: sikeres.
+
+
+## Második javításcsomag
+
+Az első csomag számai és teszteredményei fent történeti adatok. Aktuális összesítés: **344 bankjavítás** (30 korábbi szavazás, 264 újraírt szavazás, 50 kedvezményes kérdés), valamint **4 célzott Páros Est-szövegjavítás**. Az eredeti 13 kedvezményes szerkezet mellett további 37 hibás változatot javítottunk (20%, 30% stb.).
+
+A 264 új szavazás válaszkészlete egyenként különböző. A könnyed házibulis és hétköznapi témák megmaradtak; a kártyák a választás módjától a közös emlékeken át az abszurd helyzetekig változnak. Minden rekord eredeti azonosítója és besorolása megmaradt. A tematikus hasonlóságot nem tekintjük automatikusan hibának.
+
+**P0, Igazság vagy kihívás:** „Teljesítés és passzolás után sincs pont vagy büntetés.” → „Alapból nincs pontozás. Ha bekapcsoljátok, az igazság 1, a kihívás 2 pontot ér; a passz 0 pont, büntetés nélkül.” A `score` beállítás, a pontfrissítés és az eredménynézet alapján a korábbi szabályszöveg félrevezető volt.
+
+**P0, Titkos kívánság rövid leírása:** „Csak akkor derül ki, ha ugyanarra vágytok.” → „Akkor látjátok egymásét, ha ugyanazt a témát választjátok.” Az `A.wishSave` kategóriaegyezést vizsgál, a szabad szöveges kívánságok azonosságát nem.
+
+Az új `arithmetic-review.mjs` 698 felismert számtani kérdést újraszámol, és ellenőrzi, hogy pontosan egy opció egyenlő-e az eredménnyel. Eredmény: mind megfelelt. Ez 698 matematikailag ellenőrzött kérdés; nem 4186 forrásolt tényellenőrzés. A fel nem ismert kérdéseket nem találgatja.
+
+Második csomag tesztjei: `npm run test:content:hu`, Páros Est teljes regresszió és akadálymentesség, Társasest regresszió, Közös kvíz összes `.test.mjs` fájlja és build: sikeres. A teljes kézi audit és a maradék tényellenőrzés továbbra is nyitott.

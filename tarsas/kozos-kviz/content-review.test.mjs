@@ -5,7 +5,11 @@ import {BANK} from './bank/questions.mjs';
 import {applyCorrections} from '../tools/apply-quiz-corrections.mjs';
 const edits=JSON.parse(readFileSync(new URL('../../docs/content-audit/quiz-corrections.json',import.meta.url),'utf8'));
 test('a szerkesztői javítások újraimportálhatók, és megőrzik a rekordok jelentését',()=>{
- assert.equal(edits.length,43);
+ assert.equal(edits.length,344);
+ const replacements=edits.filter(e=>e.batch==='264-template-replacements');
+ assert.equal(replacements.length,264);
+ assert.equal(new Set(replacements.map(e=>e.after.answers.map(a=>a.toLocaleLowerCase('hu')).sort().join('|'))).size,264);
+ for(const prefix of ['Mi lenne a legjobb első reakció','Melyik szerepet választanád','Mivel mentenéd meg a helyzetet','Mi lenne a legviccesebb másnapi sztori','Melyik díjat adnád ki','Hogyan zárnád le az estét'])assert.ok(!BANK.some(q=>q.text.startsWith(prefix+', ha ')));
  const original=BANK.map(q=>{const e=edits.find(e=>e.id===q.id);return e?{...q,...e.before}:q;});
  assert.deepEqual(applyCorrections(original),BANK);
  assert.deepEqual(applyCorrections(BANK),BANK);
@@ -13,8 +17,9 @@ test('a szerkesztői javítások újraimportálhatók, és megőrzik a rekordok 
  for(const q of BANK){
   assert.ok(!/partijátékos megoldás|10%-os akciós/.test(q.text));
   if(edits.some(e=>e.id===q.id)&&q.kind==='quiz'){
+   const rate=Number(q.text.match(/(\d+)%/)[1]);
    const price=Number(q.text.match(/Egy (\d+) Ft-os/)[1]);
-   assert.equal(Number(q.answers[q.correct]),price/10);
+   assert.equal(Number(q.answers[q.correct]),price*rate/100);
   }
  }
 });
