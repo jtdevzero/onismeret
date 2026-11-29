@@ -1,21 +1,19 @@
 /* Verziózott, teljes offline csomag. Az új változat megvárja a régi játéklapok bezárását. */
-const CACHE = 'tarsas-v59';
+const CACHE = 'tarsas-v63';
 const HP = ['index.html', 'app.js', 'style.css', 'questions.js', 'images/castle-night-photo.webp', ...['owl', 'diary', 'map', 'goblet', 'quill', 'potion', 'locket', 'hallows'].map(name => 'images/' + name + '.webp')].map(file => 'harry-potter/' + file);
-const SHELL = [...HP, './', 'index.html', 'style.css?v=59', 'data.js?v=59', 'app.js?v=59',
-  'games-party.js?v=59', 'games-social.js?v=59', 'games-bluff.js?v=59', 'games-quiz.js?v=59', 'enhancements.js?v=59', 'games-dreams.js?v=59', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/friends-night-hero.webp', 'images/pair-night.webp', ...Array.from({length:16},(_,i)=>'images/covers/cover-'+String(i).padStart(2,'0')+'.webp'), 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
-  'atkozott/', 'atkozott/index.html', 'premium.css?v=59', 'nightfall.css?v=59', 'launcher.css?v=59', 'launcher.js?v=59', 'profiles.css?v=59', 'profiles.js?v=59', 'studio.css?v=59', 'gameplay.css?v=59', 'updates.js?v=59', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const SHELL = ['quickfive/', 'quickfive/index.html', 'quickfive/app.mjs', 'quickfive/logic.mjs', 'arcade/', 'arcade/index.html', 'arcade/app.mjs', 'arcade/logic.mjs', 'arcade-shared.css', ...HP, './', 'index.html', 'style.css?v=63', 'data.js?v=63', 'app.js?v=63',
+  'games-party.js?v=63', 'games-social.js?v=63', 'games-bluff.js?v=63', 'games-quiz.js?v=63', 'enhancements.js?v=63', 'games-dreams.js?v=63', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/friends-night-hero.webp', 'images/pair-night.webp', ...Array.from({length:16},(_,i)=>'images/covers/cover-'+String(i).padStart(2,'0')+'.webp'), 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
+  'atkozott/', 'atkozott/index.html', 'premium.css?v=63', 'nightfall.css?v=63', 'launcher.css?v=63', 'launcher.js?v=63', 'profiles.css?v=63', 'profiles.js?v=63', 'studio.css?v=63', 'gameplay.css?v=63', 'updates.js?v=63', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'homlok/', 'homlok/index.html', 'homlok/styles.css?v=7', 'homlok/app.js?v=4', 'homlok/data.js?v=4',
   'homlok/party-history.js?v=4', 'homlok/round-recorder.js?v=4', 'homlok/game-core.js', 'homlok/favicon.svg',
   'homlok/manifest.webmanifest?v=4', 'homlok/service-worker.js',
-  'kozos-kviz/', 'kozos-kviz/index.html', 'kozos-kviz/app.js', 'kozos-kviz/style.css',
-  'quickfive/', 'quickfive/index.html', 'quickfive/app.mjs', 'quickfive/logic.mjs',
-  'arcade/', 'arcade/index.html', 'arcade/app.mjs', 'arcade/logic.mjs', 'arcade-shared.css',
+  'kozos-kviz/helyi.html', 'kozos-kviz/local-app.mjs', 'kozos-kviz/local-logic.mjs', 'kozos-kviz/questions.js', 'kozos-kviz/', 'kozos-kviz/index.html', 'kozos-kviz/app.js', 'kozos-kviz/style.css',
   'images/club-hero-v2.webp', 'images/club-pairs-v2.webp', 'images/club-avatars-v2.webp', ...Array.from({length:20},(_,i)=>'images/club-covers/cover-'+String(i).padStart(2,'0')+'.svg'),
   'activity18/', 'activity18/index.html', 'activity18/styles.css', 'activity18/app.js', 'activity18/game.js',
   'activity18/prompts.js', 'activity18/prompt-metadata.js', 'activity18/difficulty.js', 'activity18/custom-pack.js',
   'activity18/offline.js', 'activity18/sw.js', 'activity18/favicon.svg', 'activity18/manifest.webmanifest', 'activity18/icon.svg'];
 const scope = new URL(self.registration.scope);
-const childRoots = ['activity18/', 'homlok/', 'harry-potter/', 'atkozott/', 'kozos-kviz/', 'quickfive/', 'arcade/'].map(path => new URL(path, scope));
+const childRoots = ['activity18/', 'homlok/', 'harry-potter/', 'atkozott/', 'kozos-kviz/'].map(path => new URL(path, scope));
 const indexURL = new URL('index.html', scope).href;
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

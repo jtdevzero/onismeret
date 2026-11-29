@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {PROMPTS,shuffledIndices,normalizePlayers,nextScore} from '../quickfive/logic.mjs';
+import {PROMPTS,shuffledIndices,normalizePlayers,nextScore,promptPool} from '../quickfive/logic.mjs';
 import {scoreReaction,scoreTargets,scoreMemory,generateSequence,rankResults} from '../arcade/logic.mjs';
 
 test('5 másodperces feladványok változatosak, nem ismétlődnek egy paklin belül',()=>{
@@ -38,3 +38,5 @@ test('Mindkét önálló játék ténylegesen linkelt és offline csomagban szer
   }
   assert.ok(sw.includes("'arcade-shared.css'"));
 });
+
+test('Nehézségválasztó: nem üres, külön kulturális és hétköznapi pakli',()=>{const easy=promptPool('easy'),hard=promptPool('hard');assert.ok(easy.length>20);assert.ok(hard.length>=8);assert.equal(easy.length+hard.length,PROMPTS.length);assert.ok(hard.every(i=>!easy.includes(i)));});

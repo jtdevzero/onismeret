@@ -67,6 +67,8 @@ for (const mode of ['stage','phones']) test(`${mode}: két telefon, élő pontoz
 test('100 tematikus kvízforduló, 100 különböző feladat, 8 ismétlés nélküli kérdés',async()=>{
   const {QUESTIONS,PACKS,questionsForPack}=await import('./questions.js');
   assert.equal(QUESTIONS.length,100);
+  const normalized = QUESTIONS.map(q => q.q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('hu').trim());
+  assert.equal(new Set(normalized).size, QUESTIONS.length, 'A kérdésbank ne ismételje ugyanazt a kérdést');
   assert.equal(PACKS.length,100);
   for(const p of PACKS){const ids=questionsForPack(p.id);assert.equal(ids.length,8);assert.equal(new Set(ids).size,8);}
   for(const q of QUESTIONS){assert.equal(q.a.length,4);assert.equal(new Set(q.a).size,4);assert.ok(q.correct>=0&&q.correct<4);}
@@ -223,4 +225,41 @@ test('Nyolc egyidejű játékos külön pontozódik és körváltásra konziszte
   const after=await call(database,path+'/next',{method:'POST',...h},1005000);
   assert.equal(after.round,1);
   assert.equal(after.players.filter(p=>p.score>0).length,3);
+});
+
+test('Késleltetett felfedés nem zárhatja le a következő kérdést', async () => {
+  const database = db();
+  const host = await call(database, 'rooms', {method:'POST',body:{mode:'phones',name:'Házigazda'}});
+  const path = 'rooms/' + host.code;
+  const auth = {token:host.token,hostToken:host.hostToken,method:'POST'};
+  await call(database,path+'/start',auth,1001000);
+  let intercepted = false;
+  const racingDb = {
+    ...database,
+    prepare(sql) {
+      const statement = database.prepare(sql);
+      return {bind(...values) {
+        const bound = statement.bind(...values);
+        if (!sql.startsWith("UPDATE rooms SET status='reveal'")) return bound;
+        return {...bound,run:async () => {
+          intercepted = true;
+          // Another host request revealed and advanced while this request
+          // was between its SELECT and UPDATE.
+          await database.prepare("UPDATE rooms SET round=1,status='question',round_started=? WHERE code=?")
+            .bind(1003000,host.code).run();
+          return bound.run();
+        }};
+      }};
+    }
+  };
+  const stale = await call(racingDb,path+'/reveal',auth,1002000);
+  assert.ok(intercepted);
+  assert.equal(stale.httpStatus,409);
+  const state = await call(database,path,{token:host.token},1004000);
+  assert.equal(state.round,1);
+  assert.equal(state.status,'question');
+  assert.equal(state.question.correct,undefined);
+  const reveal = await call(database,path+'/reveal',auth,1005000);
+  assert.equal(reveal.httpStatus,200);
+  assert.equal(reveal.status,'reveal');
 });

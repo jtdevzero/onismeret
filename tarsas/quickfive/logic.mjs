@@ -50,3 +50,8 @@ export function normalizePlayers(names) {
 export function nextScore(scores, player, accepted) {
   return scores.map((score,i)=>i===player?score+(accepted?1:0):score);
 }
+
+export function promptPool(difficulty='mixed') {
+ const hard=/szuperhőst|filmgonoszt|táncstílust|varázslót|regénycímet|zenekart|fővárost|énekest/;
+ return PROMPTS.map((text,i)=>({text,i})).filter(p=>difficulty==='mixed'||(difficulty==='hard'?hard.test(p.text):!hard.test(p.text))).map(p=>p.i);
+}

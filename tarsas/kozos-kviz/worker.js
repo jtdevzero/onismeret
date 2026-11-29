@@ -113,7 +113,14 @@ export async function handle(request, env, now = Date.now()) {
       } else {
         if (!host) return fail('Csak a házigazda vezérelheti a játékot.', 403);
         if (action === 'start' && room.status === 'lobby') await env.DB.prepare("UPDATE rooms SET status='question',round_started=? WHERE code=? AND status='lobby'").bind(now, roomCode).run();
-        else if (action === 'reveal' && room.status === 'question') await env.DB.prepare("UPDATE rooms SET status='reveal' WHERE code=? AND status='question'").bind(roomCode).run();
+        else if (action === 'reveal' && room.status === 'question') {
+          // A delayed reveal must never close a newer question that started
+          // while this request was waiting for the database.
+          const changed = await env.DB.prepare("UPDATE rooms SET status='reveal' WHERE code=? AND status='question' AND round=? AND round_started=?")
+            .bind(roomCode, room.round, room.round_started).run();
+          if (changed.meta?.changes === 0 || changed.changes === 0)
+            return fail('A kör közben megváltozott. Frissítsd a játékot!', 409);
+        }
         else if (action === 'next' && room.status === 'reveal') await env.DB.prepare("UPDATE rooms SET round=round+1,status=?,round_started=? WHERE code=? AND status='reveal' AND round=?").bind(room.round + 1 >= order.length ? 'finished' : 'question', now, roomCode, room.round).run();
         else return fail('Ez a művelet most nem végezhető el.', 409);
       }

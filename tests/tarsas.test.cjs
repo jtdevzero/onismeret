@@ -79,6 +79,7 @@ test('all fourteen games load through the production index and every setup rende
 
 test('All independent games are catalog links without entering the fourteen internal games', () => {
   const app=createApp();
+  app.run("go('library');");
   const home=app.html();
   assert.equal((home.match(/class="game(?:\s|\")/g)||[]).length,20);
   for(const route of ['activity18/','homlok/','harry-potter/','atkozott/','quickfive/','arcade/'])
@@ -111,6 +112,7 @@ test('legacy hub still opens saved sessions while home uses standalone links', (
     app.action('hubBack');
     assert.equal(app.run('R.view'), 'home');
   }
+  app.run("go('library');");
   assert.doesNotMatch(app.html(), /A teljes játékklub/);
   assert.match(app.html(), /href="activity18\/"/);
   assert.match(app.html(), /href="homlok\/"/);

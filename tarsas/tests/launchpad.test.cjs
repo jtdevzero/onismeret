@@ -14,7 +14,7 @@ function launchHarness(cards = [], inheritedHome = '<section id="jatekok"><div c
   };
   const visited=[];
   const context={
-    V:{home:()=>inheritedHome},URL,
+    V:{home:()=>'<section>Mai társaság</section>',library:()=>inheritedHome},URL,
     A:{},esc:x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),
     document:{baseURI:'https://jtdevzero.github.io/onismeret/tarsas/',getElementById:id=>nodes[id],addEventListener:(type,fn)=>{listeners[type]=fn;},querySelectorAll:()=>cards},
     location:{assign:url=>visited.push(url)},matchMedia:()=>({matches:true}),queueMicrotask
@@ -26,11 +26,12 @@ function launchHarness(cards = [], inheritedHome = '<section id="jatekok"><div c
 test('Prémium indító a katalógus előtt jelenik meg, régi hero nélkül',()=>{
   const {context}=launchHarness();
   const html=context.V.home();
-  assert.match(html,/Játékot választok/);
-  assert.match(html,/launch-game-search/);
-  assert.match(html,/Szóbomba/);
+  assert.match(html,/Játék indítása/);
+  assert.doesNotMatch(html,/launch-game-search/);
+  assert.match(context.V.library(),/launch-game-search/);
+  assert.match(context.V.library(),/Szóbomba/);
   assert.doesNotMatch(html,/Régi kiemelés/);
-  assert.match(html,/Nem tudunk dönteni/);
+  assert.match(html,/Játékok felfedezése/);
 });
 test('A régi, duplikált kvízreklámot a főoldal forrása már nem állítja elő',()=>{
   const code=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
@@ -43,10 +44,10 @@ test('A régi, duplikált kvízreklámot a főoldal forrása már nem állítja 
 test('A Páros est kiemelése a katalógus előtt van, nem ismétlődik a láblécben',()=>{
   const {context}=launchHarness([], '<p class="portal-footer-note">Lábléc</p><div class="games"></div>');
   const html=context.V.home();
-  assert.match(html,/pair-spotlight-title/);
+  assert.match(html,/club-pair/);
   assert.match(html,/href="\.\.\/paros\/"/);
   assert.doesNotMatch(html,/Régi páros blokk/);
-  assert.ok(html.indexOf('pair-spotlight')<html.indexOf('games'));
+  assert.equal((html.match(/club-pair/g)||[]).length,1);
 });
 test('A borítók külön négyzetes képekből jönnek és nem feszített atlaszból',()=>{
   const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
@@ -69,7 +70,7 @@ test('A csökkentett mozgás a belépő animációjára és az ugró navigáció
   const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
   const code=fs.readFileSync(path.join(__dirname,'../launcher.js'),'utf8');
   assert.match(css,/prefers-reduced-motion:reduce\)\{html\{scroll-behavior:auto;\}main\{animation:none;\}/);
-  assert.match(code,/window\.matchMedia\?\./);
+  assert.match(code,/go\('library', 'home'\)/);
 });
 test('A mobilos játékborítókat nem méretezzük atlaszszélességre',()=>{
   const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');

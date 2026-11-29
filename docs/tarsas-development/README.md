@@ -81,3 +81,14 @@ Jóváhagyás: 2026-11-29. Cél: a meglévő `tarsas/` portál és a külön fut
 ## Kiadás feltételei
 
 Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és versenyhelyzetek; nincs kritikus regresszió; mobil/tablet/TV UX ellenőrzés; publikus URL és Worker health működik; deploy sikeres; verzió és ismert korlát dokumentált.
+
+
+### V63 — a meglévő #110 stabilizálása
+
+- Main (`8c6a944`) összevezetve: a v62 helyi Kvízaréna, kompakt kezdőlap és külön katalógus megmaradt. A PR mainhez képest nem módosít Kanyar-fájlokat.
+- T-031: könnyű hétköznapi / nehezebb kulturális / vegyes feladványválasztás. 60 feladvány; a kiválasztott pakli kimerülése után ismétlődhetnek. Öt kör/fő, társasági pontelfogadás. Háttérbe kerüléskor a kör pontelbírálásra vált.
+- T-032: Arcade reakciójel után 5 mp válaszidő, célvadászat 30 mp, memóriaválasz 15 mp; a végtelenül nyitott körök megszűntek. Memóriamezők számot is kaptak, nem csak színt; normál gombokként billentyűzetről is kezelhetők. Háttérbe kerüléskor az aktuális próbálkozás lezárul.
+- Mindkét játék a húszkártyás katalógusban, saját SVG borítóval és a v63 offline shellben szerepel. Nincs új függőség.
+- Teszt: hét előírt viewport túlcsordulásvizsgálata, axe setup-ellenőrzés; mindkét játék teljes kétjátékos menete és holtversenye Chromiumban sikeres. Az 5 mp-es játék 10 lejáró köre, Arcade korai rajt, 10 célpont/fő és memóriatimeout ellenőrizve. Portálregresszió, Activity, backend és célzott tesztfájlok sikeresek; build sikeres.
+- Korlát: új játékok menet közben csak memóriában tárolnak; újratöltéskor új bajnokságot kell indítani. Ez nem változtatja vagy törli a régi játékok mentéseit. Fizikai eszközös és képernyőolvasós próba nem történt. A kosárra dobás nem része a jelen három minijátéknak.
+- Állapot: T-031/T-032 implementált és automatizáltan tesztelt, publikálás és éles visszaellenőrzés még következik.
