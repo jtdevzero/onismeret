@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="profiles.css?v=49">
 <link rel="stylesheet" href="studio.css?v=49">
 <link rel="stylesheet" href="gameplay.css?v=49">
+<link rel="stylesheet" href="../tarsas-studio/recovery.css?v=50">
 </head>
 <body>
 <header class="top">
@@ -27,6 +28,20 @@
 </header>
 <main id="app" tabindex="-1"><p class="muted center">Betöltés…</p></main>
 <p id="offlineStatus" class="muted small center" role="status">Friss online változat · a böngészőben tárolt játékállapot változatlan</p>
+<aside class="recovery" aria-labelledby="recoveryTitle">
+  <button class="recovery-toggle" id="recoveryToggle" type="button" aria-expanded="false" aria-controls="recoveryDetails">Régi dizájnt látsz a korábbi címen? <span aria-hidden="true">⌄</span></button>
+  <div id="recoveryDetails" hidden>
+    <h2 id="recoveryTitle">Frissítés és helyreállítás</h2>
+    <p>A Studio innen közvetlenül, a régi oldal gyorsítótárán kívül töltődik be. A játékosnevek és a mentett eredmények megmaradnak.</p>
+    <p id="recoveryStatus" role="status" aria-live="polite">A régi oldal állapotának ellenőrzése…</p>
+    <div class="recovery-actions">
+      <button id="recoveryCheck" type="button">Frissítés ellenőrzése</button>
+      <button id="recoveryReset" type="button">Régi offline változat leválasztása</button>
+      <a id="recoveryOriginal" href="../tarsas/">Korábbi cím megnyitása</a>
+    </div>
+    <p class="recovery-note">A leválasztás csak a régi oldal offline kezelését állítja le. A böngészőben tárolt játékeredményeket nem törli. Futó játék közben ne használd.</p>
+  </div>
+</aside>
 <script src="data.js?v=49"></script>
 <script src="app.js?v=49"></script>
 <script src="games-party.js?v=49"></script>
@@ -38,5 +53,6 @@
 <script src="launcher.js?v=49"></script>
 <script src="profiles.js?v=49"></script>
 <script>initTarsas();</script>
+<script src="../tarsas-studio/recovery.js?v=50"></script>
 </body>
 </html>

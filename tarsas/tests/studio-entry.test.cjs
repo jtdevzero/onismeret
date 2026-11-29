@@ -5,8 +5,23 @@ const path=require('node:path');
 const main=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const clean=fs.readFileSync(path.join(__dirname,'../../tarsas-studio/index.html'),'utf8');
 test('A friss belépő azonos játékmodulokat és CSS-verziót használ',()=>{
-  const tags=html=>[...html.matchAll(/(?:src|href)="([^\"]+\.(?:js|css)\?v=\d+)"/g)].map(x=>x[1]).filter(x=>!x.startsWith('updates.js'));
+  const tags=html=>[...html.matchAll(/(?:src|href)="([^\"]+\.(?:js|css)\?v=\d+)"/g)].map(x=>x[1]).filter(x=>!x.startsWith('updates.js')&&!x.startsWith('../tarsas-studio/'));
   assert.deepEqual(tags(clean),tags(main).filter(x=>!x.startsWith('updates.js')));
+});
+test('A javítófelület kézzel nyitható, szemantikusan bejelenti állapotát',()=>{
+  assert.match(clean,/id="recoveryToggle"[^>]+aria-expanded="false"/);
+  assert.match(clean,/id="recoveryDetails" hidden/);
+  assert.match(clean,/id="recoveryStatus" role="status" aria-live="polite"/);
+  assert.match(clean,/id="recoveryCheck"/);
+  assert.match(clean,/id="recoveryReset"/);
+});
+test('A javítómodul csak célzott worker regisztrációt kezel, megerősítéssel',()=>{
+  const source=fs.readFileSync(path.join(__dirname,'../../tarsas-studio/recovery.js'),'utf8');
+  assert.match(source,/getRegistration\(oldUrl\.href\)/);
+  assert.match(source,/window\.confirm\(/);
+  assert.match(source,/reg\.unregister\(\)/);
+  assert.doesNotMatch(source,/caches\.delete|localStorage\.|indexedDB\.|skipWaiting\(/);
+  assert.doesNotMatch(source,/serviceWorker\.register\(/);
 });
 test('A friss belépő kikerüli a régi worker hatókörét és nem töröl mentést',()=>{
   assert.match(clean,/<base href="\.\.\/tarsas\/">/);
