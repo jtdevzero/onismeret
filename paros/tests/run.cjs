@@ -15,6 +15,8 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(origin)&&!r.url().startsWith('data:'))external.push(r.url());});page.on('dialog',d=>d.accept());
  await page.goto(origin+'/paros/');await page.waitForSelector('.game');
  ok(await page.locator('.game').count()===14,`${width}px: fourteen separate pair games`);
+ ok(await page.evaluate(()=>{const planner=document.querySelector('#evening-planner'),catalog=document.querySelector('.pair-library-heading');return planner&&catalog&&!!(planner.compareDocumentPosition(catalog)&Node.DOCUMENT_POSITION_FOLLOWING);}),`${width}px: evening planner appears before the fourteen-game catalog`);
+ ok(await page.locator('#evening-1').inputValue()==='closer'&&await page.locator('#evening-2').inputValue()==='quiz'&&await page.locator('#evening-3').inputValue()==='',`${width}px: custom evening defaults to two distinct games`);
  ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${width}px: home fits viewport`);
  if(width===320){const metrics=await page.evaluate(()=>({pageHeight:document.documentElement.scrollHeight,cardHeight:Math.ceil(document.querySelector('.game').getBoundingClientRect().height)}));ok(metrics.pageHeight<=4200&&metrics.cardHeight<=160,`320px: compact game cards keep home short (page ${metrics.pageHeight}px, card ${metrics.cardHeight}px)`);}
  ok(await page.evaluate(()=>{updateReady=true;render();const shown=!!document.querySelector('.update-banner');updateReady=false;render();return shown;}),`${width}px: an update banner can be shown on the home page`);
@@ -53,7 +55,7 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.evaluate(()=>{run=null;adult=false;Object.keys(packChoice).forEach(k=>delete packChoice[k]);Object.keys(roundChoice).forEach(k=>delete roundChoice[k]);go('home');});
  await page.evaluate(()=>go('home'));const heroH=await page.locator('.hero-actions .btn.primary').evaluate(e=>e.getBoundingClientRect().height);ok(heroH>=44&&heroH<=(width<=360?84:60),`${width}px: hero button has a normal height (${heroH})`);
  const entry=await page.locator('.adult-entry').boundingBox();ok(entry.height>=44&&entry.width>=44,`${width}px: 18+ entry is a real touch target`);
- await page.getByRole('button',{name:'18+ játékok és mocskos csomagok',exact:true}).click();ok(await page.locator('.game').count()===9,'adult filter includes adult packs without locking their base game');
+ await page.getByRole('button',{name:'18+ · Merészebb játékok',exact:true}).click();ok(await page.locator('.game').count()===9,'adult filter includes adult packs without locking their base game');
  ok(await page.locator('.adult-banner').isVisible()&&(await page.locator('.game[href="#truth"]').innerText()).includes('Mocskos'),'adult filter names the spicy packs');
  await page.locator('.game[href="#truth"]').click();ok(await page.locator('#pack-select').inputValue()==='naughty','adult filter preselects the spicy pack');
  await page.evaluate(()=>{filter='all';Object.keys(packChoice).forEach(k=>delete packChoice[k]);go('truth');});ok(await page.locator('#pack-select').inputValue()==='base','other filters keep the base pack');

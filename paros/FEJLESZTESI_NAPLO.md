@@ -14,7 +14,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 ## P1 – Prémium megújulás
 
 - [~] Egységes design system és CSS-rendezés. Új közös, meleg editorial színréteg a `premium.css`-ben; a történetileg egymásra rakott `style.css` szabályok tisztítása és vizuális QA hátravan.
-- [~] Kezdőlap és játékkatalógus áttervezése. A meglévő kártyák új színt és állapotokat kaptak; teljes információarchitektúra-áttervezés hátravan.
+- [~] Kezdőlap és játékkatalógus áttervezése. A meleg, szerkesztőségi kártyák mellé az esti ajánló, kész játékívek, saját est és napi kérdés a 14 elemű katalógus elé került. Teljes információarchitektúra- és vizuális QA még hátravan.
 - [~] Hangulatalapú intelligens játékajánló. A korábbi működő 3 paraméteres ajánló látható, nyitott, hangsúlyos felületet kapott; bővebb hangulatok és determinisztikus ajánlási tesztek hátravan.
 - [ ] Egységes játékkártyák, animációk és átadási képernyők.
 - [~] Csomagválasztás és beállítások egyszerűsítése. A „Szexről őszintén” alapból a nyugodt alapcsomaggal indul; a nyers 18+ csomag kifejezett kiválasztást igényel. Az egyéb játékonkénti beállítások további UX-egyszerűsítése még hátravan.
@@ -30,7 +30,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 ## P3 – Extra élmény
 
 - [~] Játékmenet-végi közös összefoglaló: a többjátékos esték utolsó állomásán megjelenik a végigjátszott játékok listája és egy közös zárókérdés, személyes válaszok tárolása nélkül. Automatikus böngészős teszt hozzáadva, CI-verifikáció még kell.
-- [~] Saját est összeállítása: két vagy három játék kiválasztható sorrendben, egyetlen munkamenetre; a következő játék automatikus indítási útvonala a meglévő `arc` logikát használja. Böngészős regressziós teszt hozzáadva, eredménye ellenőrzendő.
+- [~] Saját est összeállítása: két vagy három játék kiválasztható sorrendben, egyetlen munkamenetre; a kezdőértékek két külön játék és opcionálisan üres harmadik állomás. A következő játék automatikus indítási útvonala a meglévő `arc` logikát használja. Böngészős regressziós teszt hozzáadva, eredménye ellenőrzendő.
 - [~] Kedvenc játékok és gyorsindítás: a játékbeállításból csillagozható játékok a kezdőlapon gyorsindítóként szerepelnek; alapból csak memóriában élnek, opcionális helyi tárolással. Böngészős regressziós teszt hozzáadva, eredménye még ellenőrizendő.
 - [~] Finom hang- és haptikus visszajelzések: beállításokban külön be-/kikapcsolható, alapból néma, rövid szintetizált hang és támogatott eszközön haptika; az engedély csak munkamenetre szól. Böngészős működési teszt és valódi eszközös UX-ellenőrzés még kell.
 - [x] Második telefonos mód külön megtervezése: `MASODIK_TELEFON_TERV.md` protokollal, adatvédelmi elvárásokkal és tesztforgatókönyvekkel. Megvalósítás még nincs; jelenleg egy telefonos és helyi, szerver nélküli modell.

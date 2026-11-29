@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='paros-v38';
-const SHELL=['./','index.html','style.css?v=26','data.js?v=14','app.js?v=30','images/together-photo.webp','premium.css?v=31','manifest.webmanifest','icon.svg','jackpot-core.js?v=1','jackpot-3d.js?v=1','vendor/three-r160.min.js'];
+const CACHE='paros-v39';
+const SHELL=['./','index.html','style.css?v=26','data.js?v=14','app.js?v=31','images/together-photo.webp','premium.css?v=31','manifest.webmanifest','icon.svg','jackpot-core.js?v=1','jackpot-3d.js?v=1','vendor/three-r160.min.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('paros-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
