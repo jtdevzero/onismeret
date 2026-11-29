@@ -27,10 +27,10 @@ export function restore(value){
  if(value.version===2&&value.kind==='poll'&&(new Set(value.order.filter((_,i)=>i%value.players.length===0)).size!==8||value.order.some((id,i)=>id!==value.order[Math.floor(i/value.players.length)*value.players.length])))return null;
  return value;
 }
-export function begin(game,now=Date.now()){if(game.phase!=='ready')return false;game.phase='question';game.deadline=now+DURATION;game.choice=null;return true;}
+export function begin(game,now=Date.now()){if(game.phase!=='ready')return false;game.phase='question';game.deadline=game.kind==='poll'?0:now+DURATION;game.choice=null;return true;}
 export function answer(game,choice,now=Date.now()){
  if(game.phase!=='question'||!(choice===null||Number.isInteger(choice)&&choice>=0&&choice<4))return false;
- game.choice=now<game.deadline?choice:null;
+ game.choice=game.kind==='poll'||now<game.deadline?choice:null;
  if(game.version===2)game.votes[game.turn]=game.choice;
  if(game.kind!=='poll'&&game.choice===questionFor(game).correct)game.scores[game.turn%game.players.length]+=100;
  game.phase='reveal';return true;
