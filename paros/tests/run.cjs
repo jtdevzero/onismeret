@@ -15,11 +15,23 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(origin)&&!r.url().startsWith('data:'))external.push(r.url());});page.on('dialog',d=>d.accept());
  await page.goto(origin+'/paros/');await page.waitForSelector('.game');
  ok(await page.locator('.game').count()===14,`${width}px: fourteen separate pair games`);
+ ok(await page.evaluate(()=>{const planner=document.querySelector('#evening-planner'),catalog=document.querySelector('.pair-library-heading');return planner&&catalog&&!!(planner.compareDocumentPosition(catalog)&Node.DOCUMENT_POSITION_FOLLOWING);}),`${width}px: evening planner appears before the fourteen-game catalog`);
+ ok(await page.locator('#evening-1').inputValue()==='closer'&&await page.locator('#evening-2').inputValue()==='quiz'&&await page.locator('#evening-3').inputValue()==='',`${width}px: custom evening defaults to two distinct games`);
  ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${width}px: home fits viewport`);
- if(width===320)ok(await page.evaluate(()=>document.documentElement.scrollHeight<=4200&&document.querySelector('.game').getBoundingClientRect().height<=160),'320px: compact game cards keep the home page short');
+ if(width===320){const metrics=await page.evaluate(()=>({pageHeight:document.documentElement.scrollHeight,cardHeight:Math.ceil(document.querySelector('.game').getBoundingClientRect().height)}));ok(metrics.pageHeight<=4200&&metrics.cardHeight<=160,`320px: compact game cards keep home short (page ${metrics.pageHeight}px, card ${metrics.cardHeight}px)`);}
  ok(await page.evaluate(()=>{updateReady=true;render();const shown=!!document.querySelector('.update-banner');updateReady=false;render();return shown;}),`${width}px: an update banner can be shown on the home page`);
  for(const mode of ['closer','radar','truth','match','honest','quiz','memories','future','bucket','spin','scene','dice','wish','jackpot']){await page.evaluate(m=>go(m),mode);ok(await page.locator('h1').innerText()!==''&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${mode} setup and layout`);}
- ok(await page.evaluate(()=>cardCount()===1424),'all 1424 base and extra cards counted once');
+ await page.evaluate(()=>{filter='all';delete packChoice.honest;go('honest');});
+ ok(await page.locator('#pack-select').inputValue()==='base','intimacy conversation starts with its gentle base pack by default');
+ await page.evaluate(()=>{go('closer');A.gameFav('closer');go('home');});
+ ok(await page.locator('.favorite-games a[href="#closer"]').count()===1,`${width}px: favorite game appears as quick launch`);
+ ok(await page.evaluate(()=>localStorage.getItem('paros.favorite-games.v1')===null),'favorite games remain session-only by default');
+ await page.evaluate(()=>{go('closer');favoriteGames.remember=true;saveFavoriteGames();});
+ ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('paros.favorite-games.v1')).keys.includes('closer')),'favorite games persist only after explicit opt-in');
+ await page.evaluate(()=>{favoriteGames.remember=false;saveFavoriteGames();A.gameFav('closer');go('home');});
+ ok(await page.evaluate(()=>localStorage.getItem('paros.favorite-games.v1')===null),'favorite-game opt-out removes stored data');
+ ok(await page.evaluate(()=>{go('settings');const off=!feedbackEnabled;A.feedbackToggle();const on=feedbackEnabled;A.feedbackToggle();return off&&on&&!feedbackEnabled;}),'audio and haptic feedback are opt-in and session-only');
+ ok(await page.evaluate(()=>cardCount()===1472),'all 1472 base and extra cards counted once');
  ok(await page.evaluate(()=>Object.keys(GAMES).every(k=>packsFor(k).every(p=>[...(p.items||[]),...(p.truth||[]),...(p.dare||[])].every(c=>typeof c.t==='string'&&c.t&&[1,2,3].includes(c.lvl)&&c.tags.every(t=>TAGS.has(t))&&(!c.opts||c.opts.length===2))))),'every card normalises with text, level and known tags');
  ok(await page.evaluate(()=>window.PAIR_LINES('Csókold meg tíz másodpercig. ~10 #erintes !3\nSima sor').every((c,i)=>i?c==='Sima sor':c.t==='Csókold meg tíz másodpercig.'&&c.sec===10&&c.lvl===3&&c.tags[0]==='erintes')),'card line markers parse and strip correctly');
  ok(await page.evaluate(()=>{const cards=Object.keys(GAMES).filter(k=>k!=='scene').flatMap(k=>packsFor(k)).filter(p=>p.lvl===3).flatMap(p=>[...(p.items||[]),...(p.truth||[]),...(p.dare||[])]);const txt=c=>[c.t,...(c.opts||[])].join(' ');
@@ -43,7 +55,7 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.evaluate(()=>{run=null;adult=false;Object.keys(packChoice).forEach(k=>delete packChoice[k]);Object.keys(roundChoice).forEach(k=>delete roundChoice[k]);go('home');});
  await page.evaluate(()=>go('home'));const heroH=await page.locator('.hero-actions .btn.primary').evaluate(e=>e.getBoundingClientRect().height);ok(heroH>=44&&heroH<=(width<=360?84:60),`${width}px: hero button has a normal height (${heroH})`);
  const entry=await page.locator('.adult-entry').boundingBox();ok(entry.height>=44&&entry.width>=44,`${width}px: 18+ entry is a real touch target`);
- await page.getByRole('button',{name:'18+ játékok és mocskos csomagok',exact:true}).click();ok(await page.locator('.game').count()===9,'adult filter includes adult packs without locking their base game');
+ await page.getByRole('button',{name:'18+ · Merészebb játékok',exact:true}).click();ok(await page.locator('.game').count()===9,'adult filter includes adult packs without locking their base game');
  ok(await page.locator('.adult-banner').isVisible()&&(await page.locator('.game[href="#truth"]').innerText()).includes('Mocskos'),'adult filter names the spicy packs');
  await page.locator('.game[href="#truth"]').click();ok(await page.locator('#pack-select').inputValue()==='naughty','adult filter preselects the spicy pack');
  await page.evaluate(()=>{filter='all';Object.keys(packChoice).forEach(k=>delete packChoice[k]);go('truth');});ok(await page.locator('#pack-select').inputValue()==='base','other filters keep the base pack');
@@ -58,7 +70,8 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.goto(origin+'/paros/#__proto__');ok(await page.locator('.game').count()===14,'invalid prototype hash safely falls back to home');
  await page.evaluate(()=>{adult=false;start('match',false);});ok(await page.evaluate(()=>run===null),'18+ cannot start without confirmation');
  await page.evaluate(()=>go('match'));await page.locator('form[data-a="start"] input[type="checkbox"]').check();await page.locator('form[data-a="start"] button').click();
- ok(await page.locator('.privacy').count()===1,'private handoff covers first answers');
+ ok(await page.locator('.handoff-screen').count()===1&&await page.locator('.handoff-screen [data-a="open"]').count()===1,'private handoff covers first answers and requires an explicit reveal');
+ ok(!await page.locator('.choices').count()&&await page.locator('.handoff-screen').getAttribute('aria-label')==='Telefon átadása','no private answer controls appear before handoff confirmation');
  // Player1 yes,no,maybe,pass; player2 yes,yes,yes,yes: only item0 and4 can be shown.
  const one=[0,1,2,-1,0,1,2,-1],two=Array(8).fill(0);
  for(const answers of [one,two]){await page.locator('[data-a="open"]').click();for(const n of answers){await page.locator(`[data-a="select"][data-v="${n}"]`).click();await page.locator('[data-a="confirm"]').click();}}
@@ -80,6 +93,7 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.evaluate(()=>{A.clear();start('truth',true);});await page.locator('[data-a="draw"][data-v="truth"]').click();ok(await page.evaluate(()=>typeof run.prompt?.t==='string'),'truth draws a question');await page.locator('[data-a="pass"]').click();await page.locator('[data-a="draw"][data-v="dare"]').click();ok(await page.evaluate(()=>run.kind==='dare'&&run.pos===1&&run.skipped===1),'pass switches player without penalty');await page.locator('[data-a="stop"]').click();
  await page.evaluate(()=>{A.clear();start('truth',true,24,'naughty');render();});
  ok(await page.locator('[data-a="openLimits"]').count()===1,'spicy rounds start with a private limits step');
+ ok(await page.locator('.handoff-screen').count()===1&&!await page.locator('[data-a="limit"]').count(),'adult limits remain hidden until private handoff is confirmed');
  for(const pick of [['anal'],['foto','fajdalom']]){await page.locator('[data-a="openLimits"]').click();for(const id of pick)await page.locator(`[data-a="limit"][data-v="${id}"]`).click();await page.locator('[data-a="limitsDone"]').click();}
  ok(await page.evaluate(()=>run.phase==='talk'&&[...run.truth,...run.dare].length>0&&[...run.truth,...run.dare].every(c=>!c.tags.some(t=>['anal','foto','fajdalom'].includes(t)))),'excluded categories never reach the deck');
  ok(await page.evaluate(()=>run.excluded===null&&run.draft===null),'per-player limits are discarded once the deck is built');
@@ -129,9 +143,16 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  ok(await page.evaluate(()=>{seen.clear();const draws=()=>{A.clear();start('truth',true,24,'naughty');A.openLimits();A.limitsDone();A.openLimits();A.limitsDone();const t=[];for(let i=0;i<24;i++){A.draw(i%2?'dare':'truth');t.push(run.prompt.t);A.next();}return t;};const a=draws(),b=draws();A.clear();return b.every(t=>!a.includes(t));}),'spicy truth or dare does not repeat cards between rounds');
  ok(await page.evaluate(()=>{const p=Array.from({length:50},()=>planPick(30,'spicy',3));return p.every(x=>x&&x[2]<=3&&x[0]<=30&&x[1]==='spicy')&&new Set(p.map(x=>x.join())).size>1;}),'the evening wizard varies its pick among the best matches');
  ok(await page.evaluate(()=>planPick(10,'talk',1)[3]==='closer'&&planPick(60,'play',1)[2]===1),'the wizard never goes bolder than asked');
- await page.evaluate(()=>{A.clear();go('home');});await page.locator('.fold summary').first().click();await page.selectOption('#plan-mood','talk');await page.selectOption('#plan-lvl','1');await page.selectOption('#plan-min','10');await page.locator('form[data-a="plan"] button').click();
- ok(await page.evaluate(()=>view==='closer'),'the wizard opens the suggested game setup');
+ ok(await page.evaluate(()=>[20,40,60].every(min=>Object.keys(MOODS).every(mood=>[1,2,3].every(lvl=>{const p=planPick(min,mood,lvl);return p&&p[0]<=min&&p[2]<=lvl&&!!packFor(p[3],p[4])&&lengths(p[3]).includes(p[5]);})))),'every mood, length and intensity combination has a valid eligible recommendation');
+ ok(await page.evaluate(()=>['laugh','romance'].every(mood=>[1,2,3].every(lvl=>{const p=planPick(20,mood,lvl);return p&&!packFor(p[3],p[4]).adult;}))),'humorous and romantic plans stay non-adult regardless of intensity');
+ await page.evaluate(()=>{A.clear();go('home');});if(!await page.locator('#evening-planner').evaluate(el=>el.open))await page.locator('#evening-planner summary').click();await page.selectOption('#plan-mood','talk');await page.selectOption('#plan-lvl','1');await page.selectOption('#plan-min','20');await page.locator('form[data-a="plan"] button').click();
+ ok(await page.evaluate(()=>['closer','memories'].includes(view)),'the 20-minute wizard opens an eligible, gentle game setup');
  ok(await page.evaluate(()=>{const a=daily(),b=daily();return a===b&&typeof a==='string'&&a.length>5;}),'the daily question is stable for the day');
+ ok(await page.evaluate(()=>['quick20','together40','deeper60'].every(id=>ARCS[id].steps.every(([key,pack,len])=>!!packFor(key,pack)&&lengths(key).includes(len)))),'20/40/60-minute evening presets use valid packs and round lengths');
+ ok(await page.evaluate(()=>{A.clear();A.customArc({elements:{game1:{value:'closer'},game2:{value:'quiz'},game3:{value:''}}});return arc?.id==='custom'&&ARCS.custom.steps.length===2&&run?.key==='closer';}),'custom evening builder starts two selected games in order');
+ ok(await page.evaluate(()=>{A.clear();adult=false;A.arc('together40');const first=run?.key==='closer'&&run?.packId==='abszurd';run.phase='result';A.arcNext();return first&&run?.key==='radar'&&run?.packId==='dilemmas';}),'40-minute preset safely advances to the next game');
+ ok(await page.evaluate(()=>{A.clear();A.arc('quick20');run.phase='result';A.arcNext();run.phase='result';const html=arcCompletion(run);return arc.completed.length===1&&html.includes('végigjátszva')&&html.includes('Mennyire ismersz?')&&!html.includes('Titkos válaszok:');}),'multi-game finale summarizes completed games without raw answers');
+ ok(await page.evaluate(()=>{A.clear();start('closer',false,12,'base',{depth:1});return run?.deck.length===12&&run.deck.every(c=>c.lvl===1);}), 'emotional depth filters conversation cards independently of adult packs');
  ok(await page.evaluate(()=>{A.clear();adult=true;A.arc('wild');for(const p of [0,1]){A.openLimits();A.limit('anal');A.limitsDone();}const first=run.key;run.phase='result';A.arcNext();return first==='radar'&&run.key==='truth'&&run.phase==='talk'&&run.truth.every(c=>!c.tags.includes('anal'));}),'an evening arc asks limits once and carries them to the next step');
  ok(await page.evaluate(()=>{A.clear();return arc===null;}),'clearing a round ends the evening arc and its limits');
  await page.evaluate(()=>{A.clear();start('bucket',false,4);for(const p of [0,1]){A.open();for(let i=0;i<4;i++){A.select(i<2?'0':'1');A.confirm();}}render();});
@@ -144,6 +165,18 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.evaluate(()=>{A.clear();start('scene',true,1);A.openLimits();A.limitsDone();A.openLimits();A.limitsDone();render();});
  ok(await page.locator('.scene-detail li').count()===4&&(await page.locator('.scene-detail').innerText()).includes('Kezdőmondat'),'a roleplay scene shows roles, place, opener and twist');
  ok(await page.evaluate(()=>{A.clear();start('scene',true,1);A.openLimits();A.limit('szerep');A.limitsDone();A.openLimits();A.limitsDone();return run.phase==='empty';}),'excluding roleplay leaves no scene to play');
+ ok(await page.evaluate(()=>{
+   for(const key of ['closer','honest','memories','future','spin','dice','scene']){
+     A.clear();start(key,GAMES[key].adult,lengths(key)[0]);
+     if(!run)return false;
+     while(run.phase==='limits-cover'){A.openLimits();A.limitsDone();}
+     if(run.phase!=='talk')return false;
+     const total=run.deck.length;
+     for(let i=0;i<total;i++)A.next();
+     if(run.phase!=='result')return false;
+   }
+   return true;
+ }),'all seven direct conversation, spinner, dice and scene modes reach a completed result');
  await page.evaluate(()=>{A.clear();});
  ok(await page.evaluate(()=>{A.clear();start('closer',false,6);render();A.follow();render();const f=run.follow;return typeof f==='string'&&FOLLOW[run.deck[0].lvl].includes(f)&&!!document.querySelector('.follow');}),'a follow-up question can be asked on a conversation card');
  ok(await page.evaluate(()=>{A.follow();const a=run.follow;A.next();return a&&run.follow===null;}),'follow-ups reset on the next card');
@@ -163,11 +196,11 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  ok(await page.evaluate(()=>{A.clear();adult=false;start('honest',false,24,'taboo');if(run)return false;start('honest',true,24,'taboo');for(const p of [0,1]){A.openLimits();if(!p)A.limit('harmadik');A.limitsDone();}return run.deck.length===24&&run.deck.every(c=>!c.tags.includes('harmadik'));}),'the taboo pack needs 18+ and respects the limits list');
  await page.evaluate(()=>{A.clear();});
  await page.evaluate(()=>{A.clear();Object.keys(packChoice).forEach(k=>delete packChoice[k]);filter='all';go('honest');});
- ok(await page.locator('#pack-select').inputValue()==='taboo','Szexről őszintén opens with the newest Tabuk nélkül pack');
- await page.evaluate(()=>{filter='adult';go('honest');});ok(await page.locator('#pack-select').inputValue()==='taboo','the 18+ filter also opens Tabuk nélkül');
+ ok(await page.locator('#pack-select').inputValue()==='base','Szexről őszintén opens with the gentle base pack');
+ await page.evaluate(()=>{filter='adult';go('honest');});ok(await page.locator('#pack-select').inputValue()==='frank','the 18+ filter explicitly prefers a mature pack');
  await page.evaluate(()=>{filter='all';go('home');});
  // Background and return with a private response selected.
- await page.evaluate(()=>{A.clear();start('match',true);A.open();A.select('1');render();conceal();});ok(await page.locator('#app').innerText().then(t=>t.includes('A kör elrejtve')),'background veil hides an opened answer');
+ await page.evaluate(()=>{A.clear();start('match',true);A.open();A.select('1');render();conceal();});ok(await page.evaluate(()=>masked)&&await page.locator('.handoff-screen [data-a="unmask"]').count()===1&&!await page.locator('.choices').count(),'background veil hides an opened answer and its controls');
  await page.locator('[data-a="unmask"]').click();ok(await page.evaluate(()=>!masked&&run.phase==='cover'&&run.selected===null),'veil drops the pending choice and returns to the handoff screen');
  await page.locator('[data-a="open"]').click();ok(await page.evaluate(()=>run.phase==='answer'&&run.pos===0),'owner resumes the same private question');
  await page.evaluate(()=>{A.clear();start('quiz',false,4);A.open();A.select('0');A.confirm();A.select('1');conceal();masked=false;A.open();});ok(await page.evaluate(()=>run.phase==='guess'&&run.pos===0),'veil keeps a quiz player in the guess phase');
@@ -184,7 +217,7 @@ let count=0;function ok(value,message){assert(value,message);count++;console.log
  await page.evaluate(()=>go('home'));await page.locator('.game[href="#radar"]').click();await page.goBack();ok(await page.evaluate(()=>view==='home'),'browser Back navigates the standalone page');
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await page.waitForFunction(()=>navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.evaluate(()=>go('home'));ok(await page.locator('.game').count()===14,'all fourteen games available after offline reload');
  await page.evaluate(()=>start('radar',false));await page.locator('[data-a="open"]').click();ok(await page.locator('[data-a="select"]').count()===3,'offline play includes choices and pass');
- await page.evaluate(()=>{run=null;adult=false;start('radar',false,4,'chemistry');});ok(await page.evaluate(()=>run===null),'offline adult pack still requires confirmation');await page.evaluate(()=>{start('radar',true,4,'chemistry');A.open();render();});ok(await page.locator('[data-a="select"]').count()===3&&await page.evaluate(()=>run.packId==='chemistry'&&cardCount()===1424),'all new pack data remains playable offline');
+ await page.evaluate(()=>{run=null;adult=false;start('radar',false,4,'chemistry');});ok(await page.evaluate(()=>run===null),'offline adult pack still requires confirmation');await page.evaluate(()=>{start('radar',true,4,'chemistry');A.open();render();});ok(await page.locator('[data-a="select"]').count()===3&&await page.evaluate(()=>run.packId==='chemistry'&&cardCount()===1472),'all new pack data remains playable offline');
  if(width===320){await page.evaluate(()=>{run=null;go('home');});await page.screenshot({path:'/tmp/paros-home.png',fullPage:true});}
  ok(errors.length===0,`${width}px: no JavaScript errors: ${errors.join(';')}`);ok(external.length===0,`${width}px: no external requests or answer transmission`);
  await context.close();}

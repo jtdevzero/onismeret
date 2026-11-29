@@ -24,10 +24,38 @@ test('nincs pontos vagy majdnem-ismétlés egy csomagon belül',()=>{
  for(const p of packs){const t=p.cards.map(text);
   for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++)assert.ok(sim(t[i],t[j])<.85,`${p.id}: „${t[i]}” ~ „${t[j]}”`);}
 });
+test('nincs pontosan ismétlődő kérdés különböző csomagok között',()=>{
+ const seen=new Map();
+ for(const p of packs.filter(p=>p.id!=='szerepjatek'&&p.id!=='jackpot'))for(const c of p.cards){
+  const t=text(c).toLocaleLowerCase('hu').replace(/[^\p{L}\p{N}]/gu,'');
+  assert.ok(!seen.has(t),`${p.id}: „${text(c)}” már szerepel itt: ${seen.get(t)}`);
+  seen.set(t,p.id);
+ }
+});
+test('nincs 90% feletti szöveghasonlóság különböző kérdéscsomagok között',()=>{
+ const cards=packs.filter(p=>!['szerepjatek','jackpot'].includes(p.id))
+  .flatMap(p=>p.cards.map(c=>({pack:p.id,t:text(c),grams:tri(text(c))})));
+ for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){
+  const a=cards[i],b=cards[j];
+  if(a.pack===b.pack)continue;
+  let common=0;
+  for(const gram of a.grams)if(b.grams.has(gram))common++;
+  assert.ok(2*common/(a.grams.size+b.grams.size)<.9,`${a.pack} / ${b.pack}: „${a.t}” ~ „${b.t}”`);
+ }
+});
 test('minden csomag elég nagy a leghosszabb körhöz',()=>{
  for(const p of packs)assert.ok(p.cards.length>=12,`${p.id}: ${p.cards.length}`);
 });
 test('a jelölők ismert címkéket használnak',()=>{
  const tags=new Set(['anal','oral','testnedv','fajdalom','kotozes','foto','szerep','jatekszer','harmadik','mult','erintes','meztelen','pozicio']);
  for(const p of packs)for(const c of p.cards){const t=Array.isArray(c)?c[3]?.tags||[]:c.tags||[];for(const x of t)assert.ok(tags.has(x),`${p.id}: ismeretlen címke ${x}`);}
+});
+test('az új humoros csomagok 18+ nélkül elérhetőek és 24 külön elemet tartalmaznak',()=>{
+ const funny=P.closer.find(p=>p.id==='abszurd');
+ const dilemmas=P.radar.find(p=>p.id==='dilemmas');
+ for(const p of [funny,dilemmas]){
+  assert.ok(p&&!p.adult,`${p?.id||'hiányzó csomag'}: 18+ nélkül elérhető`);
+  assert.equal(p.items.length,24,`${p.id}: pontosan 24 elem`);
+ }
+ assert.ok(dilemmas.items.every(c=>Array.isArray(c)&&c.length>=3&&c[1]&&c[2]));
 });
