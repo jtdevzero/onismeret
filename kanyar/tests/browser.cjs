@@ -371,7 +371,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   await step('pályanap: vezetett bemelegítés, napló mentése és szerkesztése, a nap elemzései', async () => {
     await page.evaluate(async () => { const w = await import('./js/ui/widgets.js'); w.setRunner({ tick: 2 }); });
     await go(page, '#/');
-    await page.locator('a.tile[href="#/slope"]').click();
+    await page.locator('.page.home a[href="#/slope"]').click();
     await shown(page, '#/slope');
     let t = await text();
     assert.match(t, /Bemelegítés sícipőben/);
@@ -398,7 +398,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
 
   await step('biztonság: szabályok, kvíz azonnali visszajelzéssel; snowboard beállítás-segéd', async () => {
     await go(page, '#/');
-    await page.locator('a.tile[href="#/safety"]').click();
+    await page.locator('.page.home a[href="#/safety"]').click();
     await shown(page, '#/safety');
     let t = await text();
     assert.match(t, /A pálya szabályai[\s\S]*Az elöl haladónak elsőbbsége van/);
@@ -516,6 +516,27 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     assert.match(await text(), /\d+ \/ 2 edzés/, 'a heti cél megmarad');
   });
 
+  await step('felszerelés és öltözet: időjárás szerinti javaslat, léchossz, megmaradó csomagolási lista', async () => {
+    await go(page, '#/');
+    await page.locator('.page.home a[href="#/gear"]').click();
+    await shown(page, '#/gear');
+    let t = await text();
+    assert.match(t, /Rétegek[\s\S]*Alsó réteg[\s\S]*Pamutot ne vegyél/i);
+    assert.match(t, /Vízállóság: 10 000 mm vagy több/);
+    await page.getByText('Napos', { exact: true }).click();
+    await page.getByText('S3 kategória').waitFor();
+    await page.getByLabel('Testmagasság (cm, a léc- vagy deszkahosszhoz)').fill('180');
+    await page.getByLabel('Testmagasság (cm, a léc- vagy deszkahosszhoz)').press('Tab');
+    await page.getByText(/Léchossz: \d+–\d+ cm/).waitFor();
+    await page.getByText('Bukósisak', { exact: true }).click();
+    await page.getByText(/1 \/ \d+ becsomagolva/).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'nincs vízszintes görgetés');
+    await shot('gear');
+    await go(page, '#/gear');
+    assert.match(await text(), /S3 kategória/, 'a választott időjárás megmarad');
+    assert.match(await text(), /1 \/ \d+ becsomagolva/, 'a csomagolási lista megmarad');
+  });
+
   await step('kalibrációs csomag: az összes havas mérés egy fájlban, kép nélkül', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mérési adatok mind egy fájlban' }).click()]);
@@ -552,7 +573,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const [snowId, snowId2] = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).filter(i => i.kind === 'snow').map(i => i.id); });
     const found = [];
-    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/vs/' + snowId + '~' + snowId2, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/badges', '#/settings', '#/start']) {
+    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/vs/' + snowId + '~' + snowId2, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/badges', '#/gear', '#/settings', '#/start']) {
       await go(page, hash);
       await page.evaluate(src => { if (!window.axe) (0, eval)(src); }, axe).catch(() => {});
       if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe }).catch(() => {});

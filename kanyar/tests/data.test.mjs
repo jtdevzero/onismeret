@@ -486,3 +486,28 @@ test('visszatöltés: a mentés mezőnként ellenőrizve, a hibás rész kimarad
   assert.equal(badProg.program, null, 'ismeretlen gyakorlatú program kimarad');
   assert.equal(sanitizeBackup({ ...good, settings: { sport: 'golf', level: 2 } }, ctx).settings, null);
 });
+
+test('felszerelésajánló: rétegek, kabát, lencse és hossz az időjárás, a sportág és a szint szerint', async () => {
+  const { gearAdvice, packingList } = await import('../js/core/gear.js');
+  assert.equal(gearAdvice({ sport: 'ski', temp: 'x', weather: 'sunny' }).error, 'input');
+  const sunny = gearAdvice({ sport: 'ski', level: 3, temp: 'mild', weather: 'sunny', height: 180 });
+  assert.equal(sunny.lens.cat, 'S3');
+  assert.equal(gearAdvice({ sport: 'ski', level: 3, temp: 'mild', weather: 'mixed' }).lens.cat, 'S2');
+  assert.equal(gearAdvice({ sport: 'ski', level: 3, temp: 'mild', weather: 'snow' }).lens.cat, 'S1');
+  assert.deepEqual([sunny.hardware.length.min, sunny.hardware.length.max], [165, 175], 'középhaladó: magasság −15…−5 cm');
+  assert.equal(gearAdvice({ sport: 'ski', level: 1, temp: 'mild', weather: 'sunny', height: 180 }).hardware.length.max, 170, 'kezdőnek rövidebb');
+  assert.equal(gearAdvice({ sport: 'ski', level: 1, temp: 'mild', weather: 'sunny' }).hardware.length, null, 'magasság nélkül nincs hossz');
+  const wet = gearAdvice({ sport: 'ski', level: 2, temp: 'mild', weather: 'wet' });
+  assert.match(wet.jacket.find(j => j.id === 'waterproof').value, /15–20 000/);
+  assert.match(wet.layers.find(l => l.id === 'shell').pick, /Vízálló héjkabát/);
+  assert.match(gearAdvice({ sport: 'ski', level: 2, temp: 'arctic', weather: 'sunny' }).hands, /Ujjatlan/);
+  assert.match(gearAdvice({ sport: 'ski', level: 2, temp: 'cold', weather: 'sunny', runsCold: true }).hands, /Ujjatlan/, 'aki hamar fázik, melegebbet kap');
+  const sb = gearAdvice({ sport: 'snowboard', level: 1, temp: 'cold', weather: 'mixed', height: 175 });
+  assert.ok(sb.protection.some(x => x.id === 'wrist' && /erősen ajánlott/.test(x.text)));
+  assert.ok(sb.jacket.some(j => j.id === 'length'), 'snowboardon hosszabb kabát');
+  assert.deepEqual([sb.hardware.length.min, sb.hardware.length.max], [155, 163]);
+  assert.ok(!gearAdvice({ sport: 'ski', level: 2, temp: 'cold', weather: 'mixed' }).protection.some(x => x.id === 'wrist'));
+  assert.ok(packingList('snowboard').includes('Csuklóvédő') && packingList('ski').includes('Léc, bot és sícipő'));
+  const all = JSON.stringify([sunny, wet, sb]);
+  assert.ok(!/undefined|NaN/.test(all));
+});

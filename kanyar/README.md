@@ -13,6 +13,7 @@ Telefonra telepíthető webapp két részből:
 - **Mentés és visszatöltés:** a Beállításokban a mentésfájl vissza is tölthető (például telefoncserénél). A beolvasott adat mezőnként ellenőrizve kerül be, a hibás bejegyzés kimarad, az AI-szerver beállítása nem változik; a videók nincsenek a mentésben.
 - **Kalibrációs csomag:** a Beállításokban egy gombbal az összes havas mérés (testpontok és mutatók) egy fájlba menthető, videó, kép és beállítás nélkül, a határértékek valódi felvételekhez igazításához.
 - **Célok és jelvények:** heti edzéscél és 13 jelvény a naplóból számolva.
+- **Felszerelés és öltözet:** hőmérséklet, időjárás és „hamar fázom” alapján rétegek, mire figyelj a kabátnál és a nadrágnál (vízoszlop, lélegzés, varratok, hófogó, kapucni, szellőzők), síszemüveg-lencse (S1–S3), kesztyű, védőfelszerelés, léc- vagy deszkahossz és cipőtanácsok, valamint kipipálható csomagolási lista. Ökölszabályok, márkát nem ajánl.
 - **Havas elemzés:** a csúszásról készült 10–30 másodperces videóból testtartás-mérés, kanyarfelismerés, mutatók, és visszajelzés: mi megy jól, mi a fő hiba, melyik gyakorlat javítja.
 
 A videó a készüléken marad. A pózbecslés (MediaPipe Pose Landmarker) a böngészőben fut, a `vendor/` mappából.
@@ -86,3 +87,6 @@ Az `ALLOWED_ORIGINS` a `wrangler.toml`-ban azt az eredetet sorolja fel, ahonnan 
 1. Kipróbálás 20 valódi csúszós és 10 otthoni videón: stabil-e a csontváz, stimmel-e a kanyarszám.
 2. A sávhatárok kalibrálása ezek alapján, oktatóval.
 3. A tananyag, a hibakatalógus, a gyakorlatok és a videók lektorálása.
+
+## Képek
+A kezdőlap és a szekciók fotói (`img/*.webp`) erre az appra AI-val generált, saját képek: nem valódi személyt, márkát vagy logót ábrázolnak. WebP-ben, összesen nagyjából 270 KB, és a service worker előtárolja őket (offline is látszanak).

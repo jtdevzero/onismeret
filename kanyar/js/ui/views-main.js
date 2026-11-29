@@ -29,8 +29,11 @@ export async function startView() {
     await saveSettings({ sport: f.sport, level: Number(f.level), stance: f.sport === 'snowboard' ? f.stance : null, health: { pain: f.pain }, accepted: Date.now() });
     location.hash = '#/';
   } }, 'Kezdjük');
-  return h('div', { class: 'page' },
-    h('header', { class: 'hero' }, h('h1', null, 'Kanyar'), h('p', { class: 'hero-lead' }, 'Sí- és snowboard-edző a zsebedben: felkészít a szezonra, és a videódból megmondja, min javíts.')),
+  return h('div', { class: 'page home start' },
+    h('header', { class: 'home-hero sport-snowboard' },
+      h('div', { class: 'snowfall', 'aria-hidden': 'true' }),
+      h('p', { class: 'home-kicker' }, 'Sí · Snowboard'), h('h1', null, 'Kanyar'),
+      h('p', { class: 'home-tag' }, 'Sí- és snowboard-edző a zsebedben: felkészít a szezonra, és a videódból megmondja, min javíts.')),
     card(h('h2', null, 'Mit űzöl?'), choice('sport', [['ski', 'Sí'], ['snowboard', 'Snowboard']], f.sport, v => { f.sport = v; f.level = 1; draw(); }), stance),
     card(h('h2', null, 'Melyik írja le legjobban a tudásod?'), levels),
     card(h('h2', null, 'Egészség'),
@@ -46,26 +49,43 @@ export async function startView() {
 export async function homeView() {
   const s = S.settings, items = await itemsAll(), profile = await getProfile(), prog = await kvGet('program', null);
   const lastSnow = items.find(i => i.kind === 'snow');
-  const progDone = prog ? Object.keys(prog.done || {}).length : 0;
+  const progDone = prog ? Object.keys(prog.done || {}).length : 0, runs = items.filter(i => i.kind === 'snow').length;
   let next;
   if (!profile.done) next = ['Kezdd a mozgásfelméréssel', 'Nyolc rövid teszt a kamerával, nagyjából 10 perc. Ebből készül a személyre szabott programod.', '#/prep', 'Felmérés indítása'];
   else if (!prog) next = ['Készítsd el a programod', `A felmérésből ${profile.done} teszt megvan. Mehet a 6 hetes program.`, '#/prep', 'Program készítése'];
   else if (!lastSnow) next = ['Folytasd az edzést', `${progDone} / 18 edzés kész. A hegyen töltsd fel az első videód.`, '#/program', 'Program megnyitása'];
   else next = ['Mai terv a hegyen', lastSnow.coach.main_issue.what + (lastSnow.coach.cue ? ' ' + lastSnow.coach.cue : ''), '#/day', 'Terv megnyitása'];
-  const tile = (href, icon, title, sub) => h('a', { class: 'tile', href }, h('span', { class: 'tile-ic' }, h('span', { class: 'ic ic-' + icon, 'aria-hidden': 'true' })), h('strong', null, title), h('span', null, sub));
-  return h('div', { class: 'page' },
-    h('header', { class: 'hero' },
+  const sport = s.sport === 'snowboard' ? 'snowboard' : 'ski';
+  /* fotós kártya a vízszintes sorban: a kép díszítés (CSS-háttér), a szöveg a kép alján */
+  const feature = (href, photo, title, sub) => h('a', { class: 'feat tile tile-' + photo, href }, h('strong', null, title), h('span', null, sub));
+  const tool = (href, icon, title, sub) => h('a', { class: 'tool', href },
+    h('span', { class: 'tool-ic' }, h('span', { class: 'ic ic-' + icon, 'aria-hidden': 'true' })),
+    h('span', { class: 'tool-txt' }, h('strong', null, title), h('span', null, sub)), h('span', { class: 'tool-go', 'aria-hidden': 'true' }, '›'));
+  const stat = (n, of, label) => h('div', { class: 'stat' }, h('span', { class: 'stat-n' }, String(n), of != null ? h('small', null, ' / ' + of) : null), h('span', { class: 'stat-l' }, label));
+  return h('div', { class: 'page home' },
+    h('header', { class: 'home-hero sport-' + sport },
+      h('div', { class: 'snowfall', 'aria-hidden': 'true' }),
+      h('p', { class: 'home-kicker' }, `${sportName(s.sport)} · ${s.level}. szint: ${levelName(s.sport, s.level)}`),
       h('h1', null, 'Kanyar'),
-      h('p', { class: 'hero-sub' }, `${sportName(s.sport)} · ${s.level}. szint: ${levelName(s.sport, s.level)}`),
-      h('div', { class: 'hero-next' },
-        h('h2', null, next[0]), h('p', null, next[1]), link(next[2], next[3], 'btn light'))),
-    h('div', { class: 'grid' },
-      tile('#/prep', 'train', 'Felkészülés', `Felmérés ${profile.done}/${profile.total}` + (prog ? ` · edzés ${progDone}/18` : '')),
-      tile('#/snow', 'video', 'Havas elemzés', 'Videóból visszajelzés'),
-      tile('#/learn', 'book', 'Tananyag', 'Leckék és gyakorlatok'),
-      tile('#/log', 'log', 'Napló', items.length + ' bejegyzés'),
-      tile('#/slope', 'mountain', 'Pályanap', 'Bemelegítés és napló'),
-      tile('#/safety', 'shield', 'Biztonság', 'Szabályok és kvíz')),
+      h('p', { class: 'home-tag' }, 'Edző a zsebedben, a szezon előtt és a pályán.')),
+    h('section', { class: 'focus', 'aria-labelledby': 'focus-h' },
+      h('p', { class: 'focus-k' }, 'Mai fókusz'),
+      h('h2', { id: 'focus-h' }, next[0]), h('p', null, next[1]), link(next[2], next[3], 'btn hot wide')),
+    h('div', { class: 'stats', role: 'group', 'aria-label': 'Haladás' },
+      stat(profile.done, profile.total, 'felmérő teszt'), stat(progDone, prog ? 18 : null, 'edzés'), stat(runs, null, 'havas elemzés')),
+    h('h2', { class: 'home-h' }, 'Fedezd fel'),
+    h('div', { class: 'feats' },
+      feature('#/prep', 'prep', 'Felkészülés', 'Felmérés és 6 hetes program'),
+      feature('#/snow', 'snow', 'Havas elemzés', 'Videóból visszajelzés'),
+      feature('#/slope', 'slope', 'Pályanap', 'Bemelegítés és napló'),
+      feature('#/gear', 'gear', 'Felszerelés', 'Öltözet és csomagolás'),
+      feature('#/learn', 'learn', 'Tananyag', 'Leckék és gyakorlatok')),
+    h('h2', { class: 'home-h' }, 'Eszközök'),
+    h('nav', { class: 'tools', 'aria-label': 'Eszközök' },
+      tool('#/log', 'log', 'Napló', items.length + ' bejegyzés, haladás'),
+      tool('#/badges', 'star', 'Célok és jelvények', 'Heti cél, 13 jelvény'),
+      tool('#/safety', 'shield', 'Biztonság', 'A pálya szabályai és kvíz'),
+      tool('#/report', 'book', 'Összefoglaló az oktatónak', 'Nyomtatható lap')),
     s.health && s.health.pain ? note('Fájdalmat vagy sérülést jeleztél: a program kíméletes, ugrások nélkül. A Beállításokban módosíthatod.', 'warn') : null);
 }
 
@@ -84,6 +104,7 @@ export async function learnView() {
       h('ul', { class: 'rows' }, lessonsFor(sport, 'drill').map(l => h('li', null, link('#/l/' + l.id, l.title))))),
     card(h('h2', null, 'Útmutatók'), h('ul', { class: 'rows' }, D.lessons.lessons.filter(l => l.kind === 'guide').map(l => h('li', null, link('#/l/' + l.id, l.title))),
       h('li', null, link('#/safety', 'Biztonság: a pálya szabályai és kvíz')),
+      h('li', null, link('#/gear', 'Felszerelés és öltözet: rétegek, kabát, szemüveg, csomagolás')),
       sport === 'snowboard' ? h('li', null, link('#/stance', 'Snowboard beállítás: állásszélesség és kötésszög')) : null)),
     D.lessons.reviewed ? null : note('A tananyagot képesített oktató még nem lektorálta.', 'small'));
 }

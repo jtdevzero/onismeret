@@ -88,6 +88,7 @@ def main():
 
     shell = ['index.html', 'styles.css', 'manifest.webmanifest']
     shell += rel((HERE / 'icons').glob('*.*'))
+    shell += rel((HERE / 'img').glob('*.webp'))
     shell += rel((HERE / 'js').rglob('*.js'))
     shell += rel((HERE / 'data').glob('*.json'))
     vendor = [p for p in sorted((HERE / 'vendor').rglob('*')) if p.is_file() and p.suffix != '.md']
