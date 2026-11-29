@@ -1,7 +1,7 @@
 /* Társasest launch surface: preserves the existing games and their state. */
 (() => {
   'use strict';
-  const quizUrl = 'https://tarsasest-kozos-kviz.turcsi.chatgpt.site/';
+  const quizUrl = 'kozos-kviz/';
   const originalHome = V.home;
   let searchTerm = '';
   const filters = {players:0,time:0,difficulty:'all',audience:'all'};
@@ -84,7 +84,7 @@
       input.focus();
       return false;
     }
-    location.assign(quizUrl + '?room=' + encodeURIComponent(room));
+    location.assign(new URL(quizUrl + '?room=' + encodeURIComponent(room), document.baseURI).href);
     return false;
   };
   document.addEventListener('input', event => {

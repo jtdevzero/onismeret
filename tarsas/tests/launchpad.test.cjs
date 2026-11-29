@@ -14,9 +14,9 @@ function launchHarness(cards = [], inheritedHome = '<section id="jatekok"><div c
   };
   const visited=[];
   const context={
-    V:{home:()=>inheritedHome},
+    V:{home:()=>inheritedHome},URL,
     A:{},esc:x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),
-    document:{getElementById:id=>nodes[id],addEventListener:(type,fn)=>{listeners[type]=fn;},querySelectorAll:()=>cards},
+    document:{baseURI:'https://jtdevzero.github.io/onismeret/tarsas/',getElementById:id=>nodes[id],addEventListener:(type,fn)=>{listeners[type]=fn;},querySelectorAll:()=>cards},
     location:{assign:url=>visited.push(url)},matchMedia:()=>({matches:true}),queueMicrotask
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../launcher.js'),'utf8'),context);
@@ -84,13 +84,21 @@ test('A főoldal nem manipulálja regexszel a régi hero és páros ajánló HTM
   assert.doesNotMatch(enhancements,/<div class="portal-bottom">/);
   assert.match(enhancements,/class="club-tools"/);
 });
-test('After Hours arculat: erős színhierarchia és mobilra igazított kártyarács',()=>{
+test('Sunday Social Club arculat: meleg bézs-barna színek és mobilos kártyarács',()=>{
   const css=fs.readFileSync(path.join(__dirname,'../studio.css'),'utf8');
-  assert.match(css,/--club-electric:#e0ff76/);
-  assert.match(css,/--club-coral:#ff797e/);
+  assert.match(css,/--club-paper:#f2e6d6/);
+  assert.match(css,/--club-walnut:#35251f/);
   assert.match(css,/body\[data-view="home"\] \.launchpad h2/);
   assert.match(css,/\.games\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css,/max-width:350px/);
+});
+test('A statikus saját kvízoldal jelzi a hiányzó szervert és nem ígér működő szobát',()=>{
+  const app=fs.readFileSync(path.join(__dirname,'../kozos-kviz/app.js'),'utf8');
+  const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+  assert.match(app,/location\.hostname\.endsWith\('\.github\.io'\)/);
+  assert.match(app,/szobaszerver ezen a címen még nincs beállítva/);
+  assert.match(app,/ROOM_SERVER_READY\?'':'disabled'/);
+  assert.match(sw,/'kozos-kviz\/index\.html'/);
 });
 test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabállyal',()=>{
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
@@ -124,6 +132,20 @@ test('Szobakódos csatlakozás helyes kódot továbbít',()=>{
   context.A.launchJoin();
   assert.equal(visited.length,1);
   assert.match(visited[0],/\?room=ABC234$/);
+  assert.match(visited[0],/^https:\/\/jtdevzero\.github\.io\/onismeret\/tarsas\/kozos-kviz\//);
+});
+test('Az Élő kvíz saját Társasest útvonalra vezet, nem ChatGPT-bejelentkezésre',()=>{
+  const code=fs.readFileSync(path.join(__dirname,'../launcher.js'),'utf8');
+  assert.match(code,/const quizUrl = 'kozos-kviz\/'/);
+  assert.doesNotMatch(code,/chatgpt\.site/);
+});
+test('Minden kiemelt játéklink tényleges helyi céloldalra mutat',()=>{
+  const repo=path.join(__dirname,'../..');
+  for(const route of ['paros/','tarsas/kozos-kviz/','tarsas/activity18/','tarsas/homlok/','tarsas/harry-potter/','tarsas/atkozott/']) {
+    assert.ok(fs.existsSync(path.join(repo,route,'index.html')),`${route} hiányzó céloldal`);
+  }
+  const code=fs.readFileSync(path.join(__dirname,'../enhancements.js'),'utf8');
+  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/']) assert.ok(code.includes(`url:'${route}'`));
 });
 test('Szobakódmező kizárja a félreolvasható 0, 1, I és O karaktereket',()=>{
   const {listeners,nodes}=launchHarness();

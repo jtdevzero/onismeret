@@ -1,6 +1,11 @@
 const APP = document.getElementById('app');
-const ORIGIN = document.querySelector('meta[name="quiz-api-origin"]')?.content || location.origin;
+const configuredOrigin = document.querySelector('meta[name="quiz-api-origin"]')?.content;
+const ORIGIN = configuredOrigin || location.origin;
 const API = new URL('/api/', ORIGIN);
+// GitHub Pages is static hosting. The D1-backed room API requires a separate
+// deployment; never present a sign-in-gated external Site as a working backend.
+const ROOM_SERVER_READY = !!configuredOrigin || !location.hostname.endsWith('.github.io');
+const serverNotice = ROOM_SERVER_READY ? '' : '<p class="server-warning" role="status">A többtelefonos kvíz saját felülete elérhető, de a szobaszerver ezen a címen még nincs beállítva. Szobát létrehozni és csatlakozni csak a backend telepítése után lehet.</p>';
 const STORAGE = 'tarsas-multiquiz-session-v1';
 const AVATARS = ['🦊','🐻','🐼','🐸','🐰','🦄','🐉','🧙','🧚','🦁','🐙','🐧'];
 const TOPICS = ['⚡ Vegyes villámkvíz','🦊 Állatvilág','🌍 Világjáró','🔬 Tudomány','🏆 Sport','🍕 Gasztro','🐉 Mesés világ','🧩 Logika','🎉 Családi kör','👑 Bajnokok próbája'];
@@ -12,6 +17,7 @@ try { session = JSON.parse(localStorage.getItem(STORAGE)); } catch { session = n
 if (urlCode && session?.code !== urlCode.toUpperCase()) session = null;
 function setError(message) { error = message; const node = document.getElementById('error'); if (node) node.textContent = message; }
 async function request(path, method = 'GET', payload = null) {
+  if (!ROOM_SERVER_READY) throw new Error('A Társasest kvízszobák szervere még nincs telepítve erre a címre.');
   const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 9000);
   try {
     const response = await fetch(new URL(path.replace(/^\//, ''), API), { method, signal: controller.signal, headers: { ...(method === 'POST' ? { 'content-type': 'application/json' } : {}), ...(session?.token ? { authorization: `Bearer ${session.token}` } : {}), ...(session?.hostToken ? { 'x-host-token': session.hostToken } : {}) }, ...(method === 'POST' ? { body: JSON.stringify(payload || {}) } : {}), cache:'no-store' });
@@ -31,10 +37,10 @@ const view = html => {
 };
 const leaderboard = () => `<table class="scoreboard" aria-label="Közös ranglista"><tbody>${state.players.map((p,i) => `<tr class="${p.isYou?'mine':''}"><td>${i+1}. ${esc(p.avatar)} ${esc(p.name)} ${p.isYou?'★':''}</td><td>${p.score} pont</td></tr>`).join('')}</tbody></table>`;
 function home() {
-  view(`<section class="hero"><p class="eyebrow">EGY ESTE. SOK TELEFON. KÖZÖS GYŐZELEM.</p><h1>Válasszatok kvízmódot.</h1><p class="lead">Hozz létre egy szobát, oszd meg a kódot, és versenyezzetek élőben. Minden válasz számít.</p></section><div class="grid"><button class="card mode" data-action="mode" data-mode="stage"><span class="art">📺</span><strong>Közös képernyő</strong><span>A kérdéseket a házigazda mutatja TV-n vagy projektoron, mindenki a telefonján válaszol.</span></button><button class="card mode" data-action="mode" data-mode="phones"><span class="art">📱</span><strong>Mindenki telefonon</strong><span>A kérdés és a válaszok minden játékos saját képernyőjén megjelennek.</span></button></div><section class="panel" style="margin-top:22px"><h3>Van már szobakódod?</h3><form id="join"><label for="joinname">Játékosnév</label><input id="joinname" name="name" maxlength="24" required autocomplete="nickname" placeholder="Például: Anna"><label for="joincode">Szobakód</label><input id="joincode" name="code" maxlength="6" required autocapitalize="characters" value="${esc(urlCode?.toUpperCase().slice(0,6) || '')}" placeholder="ABC234"><button class="btn primary block">Csatlakozás</button></form><p id="error" class="error" role="alert"></p></section>`);
+  view(`<section class="hero"><p class="eyebrow">EGY ESTE. SOK TELEFON. KÖZÖS GYŐZELEM.</p><h1>Válasszatok kvízmódot.</h1><p class="lead">Hozz létre egy szobát, oszd meg a kódot, és versenyezzetek élőben. Minden válasz számít.</p></section>${serverNotice}<div class="grid"><button class="card mode" data-action="mode" data-mode="stage"><span class="art">📺</span><strong>Közös képernyő</strong><span>A kérdéseket a házigazda mutatja TV-n vagy projektoron, mindenki a telefonján válaszol.</span></button><button class="card mode" data-action="mode" data-mode="phones"><span class="art">📱</span><strong>Mindenki telefonon</strong><span>A kérdés és a válaszok minden játékos saját képernyőjén megjelennek.</span></button></div><section class="panel" style="margin-top:22px"><h3>Van már szobakódod?</h3><form id="join"><label for="joinname">Játékosnév</label><input id="joinname" name="name" maxlength="24" required autocomplete="nickname" placeholder="Például: Anna"><label for="joincode">Szobakód</label><input id="joincode" name="code" maxlength="6" required autocapitalize="characters" value="${esc(urlCode?.toUpperCase().slice(0,6) || '')}" placeholder="ABC234"><button class="btn primary block" ${ROOM_SERVER_READY?'':'disabled'}>Csatlakozás</button></form><p id="error" class="error" role="alert"></p></section>`);
 }
 function setup(mode) {
-  view(`<section class="panel"><button class="back" data-action="home">← Vissza</button><p class="eyebrow">${mode==='stage'?'KÖZÖS KÉPERNYŐ':'MINDENKI TELEFONON'}</p><h2>Induljon a játék!</h2><p>Te leszel a házigazda. A szobakóddal legfeljebb 24-en csatlakozhattok.</p><form id="create" data-mode="${mode}"><label for="hostname">A neved</label><input id="hostname" name="name" maxlength="24" required autocomplete="nickname" placeholder="Például: Dani"><button class="btn primary block">Szoba létrehozása</button></form><p id="error" class="error" role="alert"></p></section>`);
+  view(`<section class="panel"><button class="back" data-action="home">← Vissza</button><p class="eyebrow">${mode==='stage'?'KÖZÖS KÉPERNYŐ':'MINDENKI TELEFONON'}</p><h2>Induljon a játék!</h2><p>Te leszel a házigazda. A szobakóddal legfeljebb 24-en csatlakozhattok.</p>${serverNotice}<form id="create" data-mode="${mode}"><label for="hostname">A neved</label><input id="hostname" name="name" maxlength="24" required autocomplete="nickname" placeholder="Például: Dani"><button class="btn primary block" ${ROOM_SERVER_READY?'':'disabled'}>Szoba létrehozása</button></form><p id="error" class="error" role="alert"></p></section>`);
 }
 function game() {
   if (!state) return;
