@@ -67,3 +67,13 @@ Az új portálverzió `v40`. A külön Site backend- és klienskódjának éles 
 5. Keresés és szűrők kombinálása, találatszám és üres találati állapot visszajelzése.
 
 A szűréshez a kártyák strukturált `data-*` metaadatot kaptak; a katalógus `v41` offline verziója tartalmazza az új felületet. Automatizált szűrőteszt készült, valós eszközön még ellenőrizendő.
+
+## Negyedik kör — helyi játékosprofilok, v42
+
+1. A korábbi játékosnévsor változtatás nélkül megmarad.
+2. A 12 kért avatar-karakterből választható, egyelőre emoji-alapú helyi profil-azonosító készül.
+3. A választás névhez kötött beállításként kerül a meglévő `tarsas.v1` tárolóba.
+4. Aktív játékos jelölhető ki a különálló játékok által is használt `tarsas.shared.activePlayer.v1` kulcson.
+5. Az elérhető helyi eredményekből profilonként játék-, elsőhely- és pontszámösszesítés látszik; automatizált regressziós tesztek védik az adatkapcsolatot.
+
+**Korlát:** az emoji-avatarok csak funkcionális első körös elemek, nem minősülnek kész, saját prémium 3D/2.5D illusztrációnak. Az eredmények jelenleg a meglévő session-adatforrást tükrözik, nem teljes, eszközök között szinkronizált profilok.
