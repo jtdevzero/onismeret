@@ -79,7 +79,7 @@ test('Ultimate 3.0: vezérlőpanel és véletlen játék navigációja', () => {
   assert.match(enhancement, /A\.portalSurprise\s*=\s*\(\)\s*=>/);
   assert.match(enhancement, /const nightOverview\s*=\s*\(\)\s*=>/);
   assert.match(enhancement, /class="night-stats"/);
-  assert.match(enhancement, /class="night-dock"/);
+  assert.match(read('launcher.js'), /class="club-navigation"/);
   assert.match(enhancement, /go\(choices\[Math\.floor\(Math\.random\(\) \* choices\.length\)\], 'home'\)/);
   const premium = read('premium.css');
   assert.match(premium, /ULTIMATE 3\.0/);

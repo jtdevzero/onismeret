@@ -3,6 +3,7 @@
   'use strict';
   const quizUrl = 'kozos-kviz/';
   const originalHome = V.home;
+  const originalLibrary = V.library || V.home;
   let searchTerm = '';
   const filters = {players:0,time:0,difficulty:'all',audience:'all'};
   const scheduleSearch = () => typeof queueMicrotask === 'function' ? queueMicrotask(applySearch) : Promise.resolve().then(applySearch);
@@ -36,24 +37,26 @@
   };
   V.home = () => { scheduleSearch(); return `<section class="launchpad" aria-labelledby="launch-title">
     <div class="launchpad-copy">
-      <span class="launch-eyebrow"><span aria-hidden="true">✳</span> TÁRSASEST · A TI JÁTÉKÉJSZAKÁTOK</span>
+      <span class="launch-eyebrow"><span aria-hidden="true">✳</span> TÁRSASEST · A TI KLUBOTOK</span>
       <h2 id="launch-title">Ma este<br><em>mindenki játszik.</em></h2>
-      <p>Jön a nevetés, a nagy blöff és a „na jó, még egy kör”. Válasszatok játékot, a többi már a társaságon múlik.</p>
+      <p>Barátok, egy jó játék, még egy kör. Ennyi kell ma estére.</p>
       <div class="launch-actions">
-        <button class="launch-button launch-main" data-a="launchBrowse">✦ Játékot választok</button>
-        <a class="launch-button launch-online" href="${quizUrl}">⚡ Élő kvíz</a>
-        <button class="launch-button launch-discover" data-a="nav" data-v="recommend">Nem tudunk dönteni ↗</button>
+        <button class="launch-button launch-main" data-a="launchBrowse">✦ Játék indítása</button>
+        <button class="launch-button launch-online" data-a="launchCode">Csatlakozás kóddal</button>
+        <button class="launch-button launch-discover" data-a="launchBrowse">Játékok felfedezése ↗</button>
       </div>
       <p class="launch-postscript"><span aria-hidden="true">★</span> Telefonokat elő. Barátokat ide. Kezdődhet!</p>
     </div>
-    <div class="launch-join"><span class="launch-icon" aria-hidden="true">✦</span><h3>Van titkos kódod?</h3>
+    <div class="launch-join" id="csatlakozas"><span class="launch-icon" aria-hidden="true">✦</span><h3>Van titkos kódod?</h3>
       <p>Lépj be a többiek kvízszobájába!</p>
-      <label for="launch-room-code">Hatjegyű szobakód</label>
+      <label for="launch-room-code">Hatkarakteres szobakód</label>
       <div class="launch-code-row"><input id="launch-room-code" maxlength="6" minlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC234" aria-describedby="launch-code-help"><button data-a="launchJoin" aria-label="Csatlakozás a megadott szobakóddal">Belépés</button></div>
       <span id="launch-code-help" class="launch-code-help" role="status">A kódot a házigazdától kapod meg.</span>
     </div>
-  </section><section class="pair-spotlight" aria-labelledby="pair-spotlight-title"><div class="pair-spotlight-copy"><span class="pair-spotlight-label">♥ KÜLÖN KETTŐTÖKNEK</span><h2 id="pair-spotlight-title">Ketten vagytok?<br><em>Induljon a Páros est!</em></h2><p>Kérdések, titkos válaszok és az a bizonyos „ezt még nem is mesélted!” pillanat.</p><a class="pair-spotlight-cta" href="../paros/">Páros est indítása <span aria-hidden="true">↗</span></a></div></section>` + originalHome()
-    .replace(/(<div class="games">)/, searchMarkup() + '$1'); };
+  </section>` + originalHome() + `<div class="club-highlights"><a class="club-feature club-pair" href="../paros/"><span>♥ KÜLÖN KETTŐTÖKNEK</span><h2>Páros est</h2><p>Egy jó kérdés. Egy új közös sztori.</p><strong>Indulhat a randi ↗</strong></a><a class="club-feature club-quiz" href="${quizUrl}"><span>✦ TELEFONOKAT ELŐ</span><h2>Kvízaréna</h2><p>Közös képernyőn vagy mindenki a saját telefonján.</p><strong>Irány az aréna ↗</strong></a></div>`; };
+  V.library = () => { scheduleSearch(); return originalLibrary().replace(/(<div class="games">)/, searchMarkup() + '$1'); };
+  V.clubNav = view => `<nav class="club-navigation" aria-label="Fő navigáció">${[['home','⌂','Kezdőlap'],['library','▦','Játékok'],['quiz','✦','Kvízaréna'],['players','♧','Játékosok'],['settings','⚙','Beállítások']].map(([key,icon,label])=>key==='quiz'?`<a href="${quizUrl}"><span aria-hidden="true">${icon}</span>${label}</a>`:`<button data-a="nav" data-v="${key}" ${view===key?'aria-current="page"':''}><span aria-hidden="true">${icon}</span>${label}</button>`).join('')}</nav>`;
+
 
   A.launchReset = () => {
     searchTerm = '';
@@ -68,11 +71,8 @@
     return false;
   };
 
-  A.launchBrowse = () => {
-    const library = document.getElementById('jatekok');
-    if (library) library.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    return false;
-  };
+  A.launchBrowse = () => { go('library', 'home'); return false; };
+  A.launchCode = () => { document.getElementById('launch-room-code')?.focus(); return false; };
   A.launchJoin = () => {
     const input = document.getElementById('launch-room-code');
     if (!input) return false;

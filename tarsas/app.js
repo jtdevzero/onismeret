@@ -195,7 +195,7 @@ function render() {
     $app.innerHTML = '<div class="bigcard"><div class="huge">🔒</div><h2>A játék elrejtve</h2><p class="muted">A megfelelő játékosnál van a telefon?</p></div><button class="btn primary big" data-a="privacyResume">Folytatás</button>';
     after = null; return;
   }
-  $app.innerHTML = fn();
+  $app.innerHTML = (V.clubNav && ['home','library','players','settings'].includes(v) ? V.clubNav(v) : '') + fn();
   if (after) { const f = after; after = null; f(); }
   tick();
 }
