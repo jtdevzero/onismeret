@@ -1,0 +1,49 @@
+# Társasest — első fejlesztési kör és audit (2026-11-29)
+
+## Ellenőrzött állapot
+
+- A portál GitHub Pages alatt statikus alkalmazás, játékállapotot `localStorage`/`sessionStorage` kezel; a különálló élő kvíz saját Site és szerveroldali D1 adatbázist használ.
+- A portálon 14 belső játék mellett különálló játékok is elérhetők. A navigációt több egymásra épülő `V.home` dekorátor generálja az `enhancements.js` fájlban.
+- A kvízben két mód (`stage`, `phones`), hatkarakteres szobakód, szerveroldali jogosultság, kérdéssorrend és pontozás működik a vizsgált forrás szerint.
+- A kvíz jelenlegi adatbázisa **100 kérdést** és **100 variált, 8 kérdéses fordulót** tartalmaz. Ez nem 100 független, egyedi kérdésbankkal rendelkező kvíz.
+- A kvízkliens 1,8 másodperces HTTP-lekérdezéssel frissít; valódi push / WebSocket szinkron jelenleg nincs.
+
+## Prioritási mátrix
+
+| Prioritás | Megfigyelés | Állapot / következő lépés |
+| --- | --- | --- |
+| P0 | Teljes körű éles, többeszközös szobateszt nincs igazolva; a regressziós teszt nem helyettesíti a produkciós tesztet | Nyitott: 2/5/8 eszköz, reconnect, versenyhelyzetek, terhelés |
+| P0 | A szerveroldali JOIN ellenőrzésében számlálás és beszúrás külön lépés volt; egyidejű belépéseknél a 24 fős korlát versenyhelyzetet kaphatott | Javítva: íráskori atomikus ellenőrzés; terheléspróba még szükséges |
+| P1 | A kezdőképernyő elsődleges CTA-ja a játékkatalógus böngészése volt; a kvíz belépése mélyen található | Javítva: külön launchpad, közvetlen élő mód és kódos belépés |
+| P1 | Hosszú kezdőlap, többször egymásra épített portálmodulok | Nyitott: információarchitektúra egyszerűsítés, modulok konszolidálása |
+| P1 | Külső kvíz és statikus portál külön kontextusban fut, nincs közös hitelesített játékosprofil | Nyitott: közös profil és biztonságos session szerződés |
+| P1 | Élő ranglista frissítésének késleltetését polling befolyásolja | Nyitott: push vagy SSE megoldás mérés alapján |
+| P2 | A 100 forduló elnevezése összetéveszthető 100 önálló kvízzel | Auditálva, a termékfelületen pontosabb megjelölés szükséges |
+| P2 | Emoji-avatarok nem teljesítik a 2.5D karakterrendszer vizuális célját | Nyitott: saját, optimalizált avatarok és fallback |
+| P2 | Sok meglévő CSS réteg és nem egységes design token | Nyitott: fokozatos token-konszolidáció |
+| P3 | Motion, átmenetek, kategóriaborítók további finomítása | Nyitott, teljesítménymérés után |
+
+## Megvalósítva
+
+- `launcher.js`: a főoldal elejére csatolt gyorsindító, kvízaréna-link és szobakódos csatlakozás; a korábbi `V.home` és játékállapot változatlan.
+- `launcher.css`: új reszponzív, billentyűzettel használható prémium belépőfelület, 320 px-ig kezelt elrendezés, reduced-motion szabály.
+- `index.html`, `sw.js`: egységes `v39` asset-verzió, friss cache-shell, az új fájlok offline előtöltése. Az élő kvíz maga internetet igényel.
+- `kozos-kviz/worker.js`: a 24 fős korlát és névütközés ellenőrzése az adatbázisba történő beszúrás feltételében is megtörténik.
+
+## Ellenőrzés
+
+- `node --check tarsas/launcher.js`: sikeres.
+- `node --test tarsas/kozos-kviz/test.mjs`: 5/5 sikeres, beleértve a szobakorlátot ellenőrző tesztet.
+- `npm run test:tarsas`: 28 portálregressziós + 69 Activity-teszt sikeres.
+- `npm run build`: sikeres.
+- Valós iPhone, Android, TV és többeszközös éles próbát **nem** végeztünk; LCP/INP/CLS mérés **nincs**.
+
+## Következő kiadás feltételei
+
+1. Valós mobil- és TV-képernyőteszt, vizuális QA.
+2. Backend JOIN versenyhelyzet megszüntetése; negatív jogosultsági tesztek kibővítése.
+3. Kvíz és portál közös navigációjának, avatarainak és tipográfiájának összehangolása.
+4. Kérdések szerkesztői ellenőrzése; 100 önálló kvíz csak külön tartalmi munkával állítható.
+5. Publikálási engedély és éles deploy utáni ellenőrzés.
+
+**Kiadási státusz:** helyben megvalósított és automatizált tesztekkel ellenőrzött első lépés, **nem publikált** teljes redesign.
