@@ -22,7 +22,7 @@ function stage(it, blob, label) {
     url = URL.createObjectURL(blob);
     video = h('video', { src: url, playsInline: true, muted: true, preload: 'auto', class: 'vs-video' });
     video.addEventListener('loadeddata', () => { videoOk = true; });
-    video.addEventListener('error', () => { videoOk = false; video.hidden = true; });
+    video.addEventListener('error', () => { videoOk = false; video.hidden = true; box.dispatchEvent(new CustomEvent('novideo', { bubbles: true })); });
     box.append(video);
   }
   box.append(canvas);
@@ -157,7 +157,9 @@ export async function compareView(arg, onCleanup) {
   onCleanup(() => { playing = false; cancelAnimationFrame(raf); stages.forEach(s => s.destroy()); });
   replan();
   requestAnimationFrame(() => render(true));
-  const noVideo = stages.some(s => !s.it.hasVideo);
+  const fallback = note('Ahol a videó nincs meg ezen a telefonon, vagy nem játszható le, ott a mért testpontokból rajzolt csontváz fut.', 'small');
+  fallback.hidden = !stages.some(s => !s.it.hasVideo);
+  stages.forEach(s => s.el.addEventListener('novideo', () => { fallback.hidden = false; }));
   return page('Összevetés',
     h('p', { class: 'muted' }, `${sportName(L.sport)} · ${fmtDate(L.date)} és ${fmtDate(R.date)}`),
     h('div', { class: 'vs-grid' }, sl.el, sr.el),
@@ -166,6 +168,6 @@ export async function compareView(arg, onCleanup) {
       slider, speeds,
       h('label', { class: 'check' }, alignBox, h('span', null, 'Igazítás az első kanyar kezdetére')),
       h('div', { class: 'row' }, drawBtn, btn('Rajz törlése', () => { stages.forEach(s => s.clear()); render(false); }, 'small')), hint),
-    noVideo ? note('Ahol a videó nincs meg ezen a telefonon, ott a mért testpontokból rajzolt csontváz fut.', 'small') : null,
+    fallback,
     h('div', { class: 'row' }, link('#/a/' + A.id, '← Vissza az elemzéshez', 'btn'), link('#/vs/' + A.id, 'Másik lesiklás választása', 'btn')));
 }

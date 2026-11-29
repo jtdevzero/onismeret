@@ -463,6 +463,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
       return n;
     });
     assert.ok(yellow > 50, 'a rajzolt vonal látszik: ' + yellow);
+    await page.getByText(/rajzolt csontváz fut/).waitFor();
     await shot('compare');
     await page.getByRole('button', { name: 'Rajz törlése' }).click();
   });
@@ -518,9 +519,9 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
 
   await step('akadálymentesség (axe, WCAG 2 A/AA): a fő képernyőkön nincs hiba', async () => {
     const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-    const snowId = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).find(i => i.kind === 'snow').id; });
+    const [snowId, snowId2] = await page.evaluate(async () => { const st = await import('./js/ui/store.js'); return (await st.itemsAll()).filter(i => i.kind === 'snow').map(i => i.id); });
     const found = [];
-    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/badges', '#/settings', '#/start']) {
+    for (const hash of ['#/', '#/prep', '#/program', '#/session/2-0', '#/ex/squat', '#/snow', '#/a/' + snowId, '#/vs/' + snowId, '#/vs/' + snowId + '~' + snowId2, '#/day', '#/slope', '#/safety', '#/stance', '#/learn', '#/l/ski_1_stance', '#/log', '#/report', '#/badges', '#/settings', '#/start']) {
       await go(page, hash);
       await page.evaluate(src => { if (!window.axe) (0, eval)(src); }, axe).catch(() => {});
       if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe }).catch(() => {});
