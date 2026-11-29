@@ -111,3 +111,18 @@ A szűréshez a kártyák strukturált `data-*` metaadatot kaptak; a katalógus 
 10. Mobilos játékkártyák nagyobb leírás- és metaadat-betűmérettel.
 
 **Publikációs korlát:** a GitHub `main` ágba olvasztás nem azonos a GitHub Pages sikeres deployjával. A CI és az éles mobilos megjelenés külön ellenőrzendő.
+
+## Tizedik kör — Studio Arena v49, tíz belső játékfelület-fejlesztés
+
+1. Külön, képernyőmérethez igazított játékelrendezés mobilon és tableten.
+2. Erősebb címsor- és információhierarchia a játékbeállító paneleken.
+3. Egységes, tapintható visszajelzésű elsődleges, másodlagos és inaktív gombok.
+4. Legalább 44 px-es interaktív chipcélok és keskeny kijelzőn tördelődő gombsorok.
+5. Szín mellett pipával is jelzett kijelölt chipállapot.
+6. Olvashatóbb, szélességhez alkalmazkodó feladvány- és titok-kártyák.
+7. Nagyméretű, stabil számjegyszélességű időzítő projektorhoz és TV-hez.
+8. Erősebb fókusz és olvashatóbb Kódnevek-kártyák 320 px-től.
+9. Egységes pont-, kör- és eredménymegjelenítő stílus.
+10. Látható billentyűzetfókusz, reduced-motion és megnövelt kontraszt támogatása.
+
+Az új `gameplay.css` kizárólag a nem kezdőlap típusú nézetekben érvényesül. A játéklogika, kérdések és a mentési formátum nem változott. A célzott tesztek stílus- és csomagolási invariánsokat ellenőriznek; valós iPhone/Android/TV vizuális QA külön feladat.
