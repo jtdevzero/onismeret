@@ -499,8 +499,10 @@ function homeExtras() {
  <details class="panel fold"><summary>Kész esték · 20 / 40 / 60 perc</summary><p class="muted small">Több játék követi egymást, a választott időtartam csak tájékoztató becslés. A határlistát a felnőtt játékíveknél elég egyszer kitölteni; a végén törlődik.</p><div class="actions">${Object.entries(
    ARCS
  )
+   .filter(([id]) => id !== 'custom')
    .map(([id, a]) => btn('arc', `${a.name} · ${a.steps.length} állomás`, id))
    .join('')}</div></details>
+ <details class="panel fold"><summary>Saját est összeállítása</summary><p class="muted small">Válasszatok két vagy három játékot sorrendben. A választás csak erre az alkalomra él; minden játék indítása előtt módosíthatjátok a közös döntéseteket.</p><form class="wizard" data-a="customArc"><div class="custom-evening-grid">${[1,2,3].map((n,i)=>`<label for="evening-${n}">${n}. játék<select id="evening-${n}" name="game${n}">${i===2?'<option value="">Nem kérek harmadikat</option>':''}${Object.entries(GAMES).filter(([key])=>key!=='jackpot').map(([key,g])=>`<option value="${key}" ${[i===0?'closer':i===1?'quiz':'memories'].includes(key)?'selected':''}>${esc(g.name)}${g.adult?' · 18+':''}</option>`).join('')}</select></label>`).join('')}</div><button class="btn primary">Saját est indítása</button></form></details>
  ${visible.length ? `<section class="panel"><h2>Közös listánk</h2><ul class="custom-list">${visible.map(([x, i]) => `<li><span${x.done ? ' class="muted"' : ''}>${x.done ? '✓ ' : ''}${esc(x.t)}</span><span class="actions">${btn('togetherDone', x.done ? 'Mégsem' : 'Megvolt', String(i))}${btn('togetherDel', 'Törlés', String(i))}</span></li>`).join('')}</ul></section>` : ''}`;
 }
 function home() {
@@ -1160,8 +1162,21 @@ A.plan = f => {
 };
 A.arc = id => {
   if (!Object.hasOwn(ARCS, id)) return;
+  if (run && run.phase !== 'result' && !confirm('Új est indításakor a megkezdett kör válaszai végleg törlődnek. Mehet?')) return;
   arc = { id, step: 0, excluded: null };
   startStep();
+};
+A.customArc = f => {
+  const selected = [f.elements.game1?.value, f.elements.game2?.value, f.elements.game3?.value].filter(Boolean);
+  if (selected.length < 2 || selected.some(key => !Object.hasOwn(GAMES, key) || key === 'jackpot')) {
+    notice = 'Válasszatok legalább két érvényes játékot.';
+    return;
+  }
+  ARCS.custom = {
+    name: 'Saját estétek',
+    steps: selected.map(key => [key, 'base', lengths(key)[0]])
+  };
+  A.arc('custom');
 };
 A.arcNext = () => {
   const i = arcStep();

@@ -37,6 +37,13 @@ body{background:radial-gradient(ellipse at 80% 0%,#5a35404d,transparent 50%),var
 .favorite-toggle .check{font-size:14px;color:var(--muted)}
 .favorite-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .favorite-games h2{margin:8px 0 18px}
+.hero.pair-hero{padding:clamp(18px,3.8vw,36px);gap:clamp(16px,3vw,36px)}
+.pair-hero-copy{min-width:0}
+.pair-hero h1{overflow-wrap:normal;text-wrap:balance}
+input:not([type=checkbox]),select,textarea{background:#251d22;border-color:#95777b;color:var(--text)}
+select option{background:#251d22;color:var(--text)}
+.custom-evening-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+@media(max-width:620px){.hero.pair-hero{padding:20px}.pair-hero h1{font-size:clamp(36px,10.5vw,47px)}.custom-evening-grid{grid-template-columns:1fr}}
 /* Narrow phones: the catalog stays scannable even when a game has many packs. */
 @media(max-width:360px){
   .games{gap:8px}

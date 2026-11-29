@@ -30,7 +30,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 ## P3 – Extra élmény
 
 - [ ] Játékmenet-végi közös összefoglaló.
-- [ ] Saját est összeállítása.
+- [~] Saját est összeállítása: két vagy három játék kiválasztható sorrendben, egyetlen munkamenetre; a következő játék automatikus indítási útvonala a meglévő `arc` logikát használja. Böngészős regressziós teszt hozzáadva, eredménye ellenőrzendő.
 - [~] Kedvenc játékok és gyorsindítás: a játékbeállításból csillagozható játékok a kezdőlapon gyorsindítóként szerepelnek; alapból csak memóriában élnek, opcionális helyi tárolással. Böngészős regressziós teszt hozzáadva, eredménye még ellenőrizendő.
 - [ ] Finom hang- és haptikus visszajelzések.
 - [x] Második telefonos mód külön megtervezése: `MASODIK_TELEFON_TERV.md` protokollal, adatvédelmi elvárásokkal és tesztforgatókönyvekkel. Megvalósítás még nincs; jelenleg egy telefonos és helyi, szerver nélküli modell.
@@ -46,7 +46,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## Következő ellenőrzési kapu
 
-1. Teljes Playwright + axe teszt működő böngészős CI-n.
+1. Teljes Playwright + axe teszt működő böngészős CI-n. A `d71d2e3` commitnál a teljes tesztcsomag sikeres volt; az utána hozzáadott funkciók és új tesztek újbóli zöld futtatást igényelnek.
 2. 360/390/430/768/1024/1440 px vizuális ellenőrzés, fókusz- és kontrasztvizsgálat.
 3. 14 játék végigjátszása, 18+ határlisták és titkos válaszadás kézi ellenőrzése.
 4. Csak sikeres QA és kifejezett jóváhagyás után merge a `main` ágba.
