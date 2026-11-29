@@ -69,6 +69,15 @@ test('Szobakódos csatlakozás helyes kódot továbbít',()=>{
   assert.equal(visited.length,1);
   assert.match(visited[0],/\?room=ABC234$/);
 });
+test('Szobakódmező kizárja a félreolvasható 0, 1, I és O karaktereket',()=>{
+  const {listeners,nodes}=launchHarness();
+  const input=nodes['launch-room-code'];
+  input.id='launch-room-code';
+  input.value='a0bi1o23';
+  listeners.input({target:input});
+  assert.equal(input.value,'AB23');
+  assert.match(nodes['launch-code-help'].textContent,/házigazdától/);
+});
 test('A katalógusszűrők kombinálhatók és jelzik az üres eredményt',()=>{
   const cards=[
     {textContent:'Szóbomba',dataset:{min:'2',max:'24',time:'5',difficulty:'Könnyű',adult:'false'},hidden:false},
@@ -88,4 +97,16 @@ test('A katalógusszűrők kombinálhatók és jelzik az üres eredményt',()=>{
   assert.equal(cards[0].hidden,false);
   listeners.change({target:{id:'launch-filter-audience',value:'family'}});
   assert.equal(cards[1].hidden,true);
+});
+test('A kereső ékezet nélkül is megtalálja a játékokat, és visszaállítható',()=>{
+  const cards=[{textContent:'Álomképek',dataset:{min:'3',max:'6',time:'20',difficulty:'Közepes',adult:'false'},hidden:false}];
+  const {context,listeners,nodes}=launchHarness(cards);
+  context.V.home();
+  listeners.input({target:{id:'launch-game-search',value:'alomkepek'}});
+  assert.equal(cards[0].hidden,false);
+  listeners.change({target:{id:'launch-filter-time',value:'5'}});
+  assert.equal(cards[0].hidden,true);
+  context.A.launchReset();
+  assert.equal(cards[0].hidden,false);
+  assert.equal(nodes['launch-search-count'].textContent,'1 találat');
 });

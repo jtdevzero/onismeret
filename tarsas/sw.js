@@ -1,9 +1,9 @@
 /* Verziózott, teljes offline csomag. Az új változat megvárja a régi játéklapok bezárását. */
-const CACHE = 'tarsas-v47';
+const CACHE = 'tarsas-v48';
 const HP = ['index.html', 'app.js', 'style.css', 'questions.js', 'images/castle-night-photo.webp', ...['owl', 'diary', 'map', 'goblet', 'quill', 'potion', 'locket', 'hallows'].map(name => 'images/' + name + '.webp')].map(file => 'harry-potter/' + file);
-const SHELL = [...HP, './', 'index.html', 'style.css?v=47', 'data.js?v=47', 'app.js?v=47',
-  'games-party.js?v=47', 'games-social.js?v=47', 'games-bluff.js?v=47', 'games-quiz.js?v=47', 'enhancements.js?v=47', 'games-dreams.js?v=47', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
-  'atkozott/', 'atkozott/index.html', 'premium.css?v=47', 'nightfall.css?v=47', 'launcher.css?v=47', 'launcher.js?v=47', 'profiles.css?v=47', 'profiles.js?v=47', 'studio.css?v=47', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const SHELL = [...HP, './', 'index.html', 'style.css?v=48', 'data.js?v=48', 'app.js?v=48',
+  'games-party.js?v=48', 'games-social.js?v=48', 'games-bluff.js?v=48', 'games-quiz.js?v=48', 'enhancements.js?v=48', 'games-dreams.js?v=48', 'images/dreams-atlas.webp', 'images/studio-hero.webp', 'images/studio-covers.webp', 'images/studio-avatars.webp', 'images/together-photo.webp', 'images/game-covers.webp',
+  'atkozott/', 'atkozott/index.html', 'premium.css?v=48', 'nightfall.css?v=48', 'launcher.css?v=48', 'launcher.js?v=48', 'profiles.css?v=48', 'profiles.js?v=48', 'studio.css?v=48', 'updates.js?v=48', 'family-theme.css?v=1', 'shared-session.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'homlok/', 'homlok/index.html', 'homlok/styles.css?v=7', 'homlok/app.js?v=4', 'homlok/data.js?v=4',
   'homlok/party-history.js?v=4', 'homlok/round-recorder.js?v=4', 'homlok/game-core.js', 'homlok/favicon.svg',
   'homlok/manifest.webmanifest?v=4', 'homlok/service-worker.js',
@@ -27,6 +27,9 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('tarsas-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('message', e => {
+  if (e.data?.type === 'TARSAS_ACTIVATE_UPDATE') self.skipWaiting();
 });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);

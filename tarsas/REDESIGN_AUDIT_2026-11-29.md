@@ -87,3 +87,27 @@ A szűréshez a kártyák strukturált `data-*` metaadatot kaptak; a katalógus 
 - Eredménynapló JSON-export és kifejezett megerősítést kérő törlési lehetőség.
 
 **Korlát:** a Studio egy egységes vizuális réteg a jelenlegi CSS-architektúra felett, nem az összes különálló játék teljes képernyőszintű újratervezése. Eszközön végzett vizuális ellenőrzés és teljes WCAG-audit még szükséges.
+
+## Hatodik–nyolcadik kör — Studio v44–v47
+
+- A mobilos katalógus keskeny kijelzőn egyoszlopos kártyákat használ; a szobakódmező és a CTA-k új elrendezést kaptak.
+- Saját generált `studio-hero.webp` látványvilág váltja a stockfotó-alapú hero bemutatót (63 KB).
+- Tizenhat különböző játéktémához `studio-covers.webp` (281 KB) borítóatlasz készült; a régi ismétlődő képeket lecseréltük.
+- Tizenkét saját karakterből álló, átlátszó hátterű `studio-avatars.webp` (329 KB) atlasz került a profil-, esti ranglista- és játékközpont-felületekre.
+- A mobilos navigáció már nem fedi le fix elemként a katalógust.
+- Tesztek: portál-, Activity-, profil-, játékindító-regresszió és build sikeres. A különálló kvíz Site éles backendjének teljes szinkronizációja továbbra sem igazolt.
+
+## Kilencedik kör — v48, tíz célzott javítás
+
+1. Új PWA-verzió megjelenésekor érthető frissítési értesítés.
+2. A várakozó service worker csak kifejezett kattintás után aktiválódik.
+3. Az oldal csak a felhasználó által indított worker-váltás után tölt újra.
+4. Online/offline állapot egyértelmű visszajelzése.
+5. Frissítésellenőrzés az alkalmazás újbóli előtérbe kerülésekor.
+6. Ékezetfüggetlen magyar játéknévkeresés.
+7. A szűrők egyetlen művelettel visszaállíthatók.
+8. A szobakódmező már gépeléskor kizárja a félreolvasható karaktereket, és státuszt ad.
+9. Üres társaságnál kompakt kezdő állapot váltja a túlméretezett, nullaadatokat mutató panelt.
+10. Mobilos játékkártyák nagyobb leírás- és metaadat-betűmérettel.
+
+**Publikációs korlát:** a GitHub `main` ágba olvasztás nem azonos a GitHub Pages sikeres deployjával. A CI és az éles mobilos megjelenés külön ellenőrzendő.
