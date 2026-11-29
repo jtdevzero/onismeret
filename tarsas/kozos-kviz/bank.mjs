@@ -1,12 +1,12 @@
 import {BANK} from './bank/questions.mjs';
 export {BANK};
-export function categoryLabel(value){
- const labels={'altalanos':'Általános műveltség','filmek':'Filmek','sorozatok':'Sorozatok','zenek':'Zene','logo':'Márkák és logók','erettsegi-angol':'Angol','erettsegi-biologia':'Biológia','erettsegi-fizika':'Fizika','erettsegi-foldrajz':'Földrajz','erettsegi-informatika':'Informatika','erettsegi-irodalom':'Magyar irodalom','erettsegi-kemia':'Kémia','erettsegi-matematika':'Matematika','erettsegi-tortenelem':'Történelem','retro-pop':'Retró és popkultúra','furcsa-tenyek':'Furcsa tények','party-szavazas':'Parti szavazás','agycsavaro-beugratos':'Beugratós kérdések','agycsavaro-figyelem':'Figyelemteszt','agycsavaro-logika':'Logikai csavarok','agycsavaro-matek':'Matekfeladványok','agycsavaro-vicces':'Vicces találósok','szamsorok':'Számsorok','matekcsavarok':'Matekos csavarok','idogep':'Időcsavarok','logikai-turbo':'Logikai turbó','pop-0':'Popénekesek','pop-1':'Zenekarok','pop-2':'Filmszereplők','pop-3':'Sorozatszereplők','pop-4':'Filmrendezők','pop-5':'Rajzfilmek és tévéműsorok','pop-6':'Videójátékok','pop-7':'Retró technológia','pop-8':'Magyar tévéműsorok','pop-9':'Alkotók és karakterek'};
- return labels[value]||value;
-}
+const labels={'altalanos':'Általános műveltség','filmek':'Filmek','sorozatok':'Sorozatok','zenek':'Zene','logo':'Márkák és logók','erettsegi-angol':'Angol','erettsegi-biologia':'Biológia','erettsegi-fizika':'Fizika','erettsegi-foldrajz':'Földrajz','erettsegi-informatika':'Informatika','erettsegi-irodalom':'Magyar irodalom','erettsegi-kemia':'Kémia','erettsegi-matematika':'Matematika','erettsegi-tortenelem':'Történelem','retro-pop':'Retró és popkultúra','furcsa-tenyek':'Furcsa tények','party-szavazas':'Parti szavazás','agycsavaro-beugratos':'Beugratós kérdések','agycsavaro-figyelem':'Figyelemteszt','agycsavaro-logika':'Logikai csavarok','agycsavaro-matek':'Matekfeladványok','agycsavaro-vicces':'Vicces találósok','szamsorok':'Számsorok','matekcsavarok':'Matekos csavarok','idogep':'Időcsavarok','logikai-turbo':'Logikai turbó','pop-0':'Popénekesek','pop-1':'Zenekarok','pop-2':'Filmszereplők','pop-3':'Sorozatszereplők','pop-4':'Filmrendezők','pop-5':'Rajzfilmek és tévéműsorok','pop-6':'Videójátékok','pop-7':'Retró technológia','pop-8':'Magyar tévéműsorok','pop-9':'Alkotók és karakterek'};
+export function categoryLabel(value){return labels[value]||value;}
+const normalized=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('hu');
+const searchable=BANK.map(q=>({record:q,text:normalized(q.text),category:categoryLabel(q.category)}));
 export function filterBank({category='',difficulty='',kind='quiz',adult=false,search=''}={}){
- const normalized=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('hu');
- return BANK.filter(q=>q.kind===kind&&(!category||categoryLabel(q.category)===categoryLabel(category))&&(!difficulty||q.difficulty===Number(difficulty))&&(q.audience!=='adult'||adult)&&(!search||normalized(q.text).includes(normalized(search))));
+ const query=normalized(search),label=categoryLabel(category),level=Number(difficulty);
+ return searchable.filter(({record:q,text,category:c})=>q.kind===kind&&(!category||c===label)&&(!difficulty||q.difficulty===level)&&(q.audience!=='adult'||adult)&&(!query||text.includes(query))).map(x=>x.record);
 }
 export const BY_ID=new Map(BANK.map(q=>[q.id,q]));
 export const CATEGORIES=[...new Set(BANK.map(q=>categoryLabel(q.category)))].sort((a,b)=>a.localeCompare(b,'hu'));
