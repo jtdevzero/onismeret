@@ -26,11 +26,11 @@ function launchHarness(cards = [], inheritedHome = '<section class="portal-hero"
 test('Prémium indító nem duplázza a régi hero blokkot, és megőrzi a katalógust',()=>{
   const {context}=launchHarness();
   const html=context.V.home();
-  assert.match(html,/Játék indítása/);
+  assert.match(html,/Játékot választok/);
   assert.match(html,/launch-game-search/);
   assert.match(html,/Szóbomba/);
   assert.doesNotMatch(html,/Régi kiemelés/);
-  assert.match(html,/Segíts választani/);
+  assert.match(html,/Nem tudunk dönteni/);
 });
 test('A korábbi kvízreklám nem ismétlődik a nyitóképernyőn',()=>{
   const {context}=launchHarness([], '<section class="hub-entry" aria-labelledby="live-quiz-title"><div>Kvízreklám</div></section><section class="hub-entry" aria-labelledby="hub-entry-title">Játékklub</section><div class="games"></div>');
@@ -54,6 +54,8 @@ test('A Studio arculat és cache-verzió azonos, saját reduced-motion szabálly
   assert.match(style,/studio-avatars\.webp/);
   assert.match(sw,/images\/studio-covers\.webp/);
   assert.match(sw,/images\/studio-avatars\.webp/);
+  assert.match(style,/friends-night-hero\.webp/);
+  assert.match(sw,/images\/friends-night-hero\.webp/);
 });
 test('Szobakódos csatlakozás érvénytelen kód esetén nem navigál',()=>{
   const {context,nodes,visited}=launchHarness();
