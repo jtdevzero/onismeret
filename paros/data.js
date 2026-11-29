@@ -771,8 +771,58 @@ Mi az a kis dolog, amitől jó lesz egy napod?
 Mit csinálnál, ha egy évig nem kellene dolgoznod?
 Milyen kérdést szeretsz, ha feltesznek neked?
 Mi volt az első benyomásod ma rólam?
-Mit szeretnél még megtudni rólam ma este?`)}
+Mit szeretnél még megtudni rólam ma este?`)},
+ {id:'abszurd',name:'Nevessünk! · abszurd kérdések',adult:false,items:L(`Melyikünk élné túl tovább a zombiapokalipszist, és miért?
+Ha közös éttermünk lenne, mi volna a legrosszabb fogás neve?
+Milyen teljesen haszontalan szupererőt adnál nekem?
+Melyikünk lenne ügyetlenebb titkosügynök?
+Mi lenne a kapcsolatunk legnevetségesebb reklámszlogenje?
+Ha egy napig testet cserélnénk, mit tennél először?
+Melyik háztartási tárgy írná meg rólunk a legviccesebb könyvet?
+Milyen abszurd nevű zenekart alapítanánk?
+Melyikünk tudna meggyőzőbben úgy tenni, mintha híres lenne?
+Ha csak rajzfilmhangon beszélhetnénk, ki bírná tovább?
+Milyen furcsa ünnepet vezetnél be kettőnknek?
+Melyikünknek lenne nagyobb esélye egy főzőműsorban leégetni a konyhát?
+Ha lenne saját kabalánk, milyen állat volna és mit viselne?
+Melyik közös bakinkból lehetne vígjáték?
+Mi lenne a titkos jelszavunk, ha kémek lennénk?
+Ha az életünk videojáték lenne, mi volna a legnehezebb pálya?
+Melyikünk találna ki hihetőbb kifogást egy elkésett randira?
+Ha egy híres festményre kerülnénk, mit csinálnánk rajta?
+Milyen képtelen szabályt hoznál a közös lakásunkban?
+Ha idegen bolygóra költöznénk, mit vinnél magaddal elsőként?
+Melyikünk veszítene el gyorsabban egy láthatatlan kutyát?
+Milyen vicces címet adnál a mai esténknek?
+Ha közös podcastünk lenne, miről vitatkoznánk a legtöbbet?
+Milyen lehetetlen rekordot próbálnánk együtt megdönteni?`)}
  ];
+ P.radar.push({id:'dilemmas',name:'Lehetetlen döntések · vicces',adult:false,items:[
+ ['Egy napra inkább…','Beszélő macskák','Táncoló bútorok'],
+ ['Közös nyaralásra inkább…','Holdbázis','Víz alatti hotel'],
+ ['Egy hétig a hangunk inkább…','Csak suttogás','Csak énekelve beszélés'],
+ ['Közös vacsorán inkább…','Minden étel kék','Minden étel csillog'],
+ ['Inkább kapnánk…','Időgépet egy órára','Teleportot egy napra'],
+ ['Jelmezes randira inkább…','Óriásjelmez','Fordított ruhák'],
+ ['Közös háziállatunk inkább…','Miniatűr sárkány','Beszélő pingvin'],
+ ['Inkább vállalnánk…','Reggeli karaoke','Esti pantomim'],
+ ['Egy varázslat mellékhatása…','Minden mondat rímel','Minden lépés csipog'],
+ ['Filmünk címe inkább…','Két balkezes hős','A nagy zoknirejtély'],
+ ['Közös szuperképességünk…','Tárgyak lebegtetése','Gondolatban pizzarendelés'],
+ ['Inkább cserélnénk…','Hangot egy napra','Frizurát egy hónapra'],
+ ['Egy randin az időjárás…','Konfettieső','Szivárványköd'],
+ ['Közös társasunkban…','Mindig mi nyerünk','Mindig új szabály van'],
+ ['Inkább tudnánk…','Beszélni a növényekkel','Érteni az állatok vicceit'],
+ ['Közlekedéshez egy hétig inkább…','Csak görkorcsolya','Csak ugrálócipő'],
+ ['Titkos lakásajtónk mögött…','Mini mozi','Óriás trambulin'],
+ ['Közös autónk inkább…','Léghajó','Tengeralattjáró'],
+ ['Egy nagy fellépésen…','Bűvészek lennénk','Bohócpáros lennénk'],
+ ['Inkább ennénk…','Mindennap palacsintát','Mindennap pizzát'],
+ ['Egy mesevilágban inkább…','Sárkányt szelídítünk','Felhőket festünk'],
+ ['Közös titkos bázisunk…','Fa tetején','Barlang mélyén'],
+ ['Inkább viselnénk…','Világító cipőt','Beszélő kalapot'],
+ ['Egész nap inkább…','Kérdésekben beszélünk','Csak három szót mondunk']
+ ]});
 })();
 
 /* Mocskos csomagok második bővítése: csomagonként +24, a meglévő határokon belül. */

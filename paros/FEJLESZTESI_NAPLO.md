@@ -6,7 +6,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 ## P0 – Alapvető minőség
 
-- [~] Teljes mobilos és asztali böngészős regressziós teszt. A meglévő Playwright-csomag 320/880 px nézeteket és játékfolyamatokat céloz, de ezen a futtatókörnyezeten a `/usr/bin/chromium` hiányzó belső binárisa miatt nem indul. CI-n vagy telepített Chromium mellett újrafuttatandó.
+- [~] Teljes mobilos és asztali böngészős regressziós teszt. A meglévő Playwright-csomag 320/880 px nézeteket és játékfolyamatokat céloz, de ezen a futtatókörnyezeten a `/usr/bin/chromium` hiányzó belső binárisa miatt nem indul. Új `.github/workflows/paros-regression.yml` telepíti a böngészőt és a teljes tesztcsomagot futtatja a fejlesztői ágon; eredményét ellenőrizni kell.
 - [~] Titkos válaszadás és adatvédelmi folyamatok ellenőrzése. Kódszintű kontroll: memóriában tartott válaszok, képernyőtakarás, összevetés utáni törlés; böngészőben még ellenőrizendő.
 - [~] 14 játék indításának és befejezésének végigtesztelése. A tesztforgatókönyvek a repositoryban léteznek, de itt még nem futottak sikerrel.
 - [~] Felnőtt tartalmak és határszűrés felülvizsgálata. A tiltott mintákra, jelölőkre és a jackpot szűrésére vonatkozó automatizált tesztek sikeresek; a szövegek teljes manuális szerkesztői felülvizsgálata hátravan.
@@ -23,7 +23,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 - [~] Teljes kérdésbank szerkesztői ellenőrzése. Automatikus tiltott téma-, hossz-, címke- és csomagon belüli hasonlóságteszt sikeres; manuális hangnemi ellenőrzés hátravan.
 - [x] Keresztcsomagos pontos ismétlések eltávolítása: 6 átfedés javítva, új globális tartalmi regressziós teszt hozzáadva.
-- [ ] Új humoros és abszurd kérdéscsomagok.
+- [x] Új humoros és abszurd kérdéscsomagok: `Nevessünk!` (Közelebb hozzád) és `Lehetetlen döntések` (Flörtradar), 24+24 új, nem 18+-os elem; tartalmi teszt sikeres.
 - [ ] Romantikus és explicit intenzitás külön szabályozása.
 - [ ] Tematikus 20/40/60 perces esték (a korábbi rövid/30/60 perces ajánló és előre összeállított játékívek megtartásával).
 
@@ -39,7 +39,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 
 | Teszt | Eredmény | Megjegyzés |
 | --- | --- | --- |
-| `node --test paros/tests/content.test.cjs paros/tests/jackpot.test.cjs` | 10/10 sikeres | Tiltott témák, hossz, csomagismétlés, címkék, jackpot |
+| `node --test paros/tests/content.test.cjs paros/tests/jackpot.test.cjs` | 11/11 sikeres | Tiltott témák, hossz, csomagismétlés, új humoros csomagok, címkék, jackpot |
 | `node paros/tests/run.cjs` | Blokkolva | Hiányzó Chromium futtatható állomány |
 | `node paros/tests/jackpot-browser.cjs` | Nem futtatott | Ugyanaz a böngészőfeltétel |
 | `node paros/tests/a11y.cjs` | Nem futtatott | Chromium és `axe-core` telepítés szükséges |

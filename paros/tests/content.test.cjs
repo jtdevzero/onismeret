@@ -39,3 +39,12 @@ test('a jelölők ismert címkéket használnak',()=>{
  const tags=new Set(['anal','oral','testnedv','fajdalom','kotozes','foto','szerep','jatekszer','harmadik','mult','erintes','meztelen','pozicio']);
  for(const p of packs)for(const c of p.cards){const t=Array.isArray(c)?c[3]?.tags||[]:c.tags||[];for(const x of t)assert.ok(tags.has(x),`${p.id}: ismeretlen címke ${x}`);}
 });
+test('az új humoros csomagok 18+ nélkül elérhetőek és 24 külön elemet tartalmaznak',()=>{
+ const funny=P.closer.find(p=>p.id==='abszurd');
+ const dilemmas=P.radar.find(p=>p.id==='dilemmas');
+ for(const p of [funny,dilemmas]){
+  assert.ok(p&&!p.adult,`${p?.id||'hiányzó csomag'}: 18+ nélkül elérhető`);
+  assert.equal(p.items.length,24,`${p.id}: pontosan 24 elem`);
+ }
+ assert.ok(dilemmas.items.every(c=>Array.isArray(c)&&c.length>=3&&c[1]&&c[2]));
+});

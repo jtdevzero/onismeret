@@ -40,7 +40,7 @@ Tesztek: `npm run test:paros` = tartalom-ellenőrző (`tests/content.test.cjs`),
 
 ## Vágyjackpot
 
-14 játék, összesen 1424 beépített kérdés, feladat és ötlet. Az új `#jackpot` játékban két felnőtt egy telefonon, felváltva dob három 3D szimbólumkockával. Hat kategória, kategóriánként hat flörtös vagy érzéki feladat; 6/12/24 dobásos kör, alapból 12.
+14 játék, összesen 1472 beépített kérdés, feladat és ötlet (beleértve a 24 elemű „Nevessünk!” és a 24 elemű „Lehetetlen döntések” csomagot). Az új `#jackpot` játékban két felnőtt egy telefonon, felváltva dob három 3D szimbólumkockával. Hat kategória, kategóriánként hat flörtös vagy érzéki feladat; 6/12/24 dobásos kör, alapból 12.
 
 Minden kocka egymástól függetlenül, hat jelből egyenlő eséllyel dob. Különböző jelek: egy feladat a kidobott kategóriák egyikéből. Két egyező: két eltérő feladat közötti választás az egyező kategóriából. Három egyező: a játék előtt megadott jackpot (1/36 esély). Nincs pénztét, zseton vagy passzolási büntetés.
 
