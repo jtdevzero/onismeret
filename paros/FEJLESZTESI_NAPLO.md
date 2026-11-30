@@ -56,3 +56,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 ## 2026-11-30 — új alap tervezésének hiteles leltára
 
 A Társasesttel közös tervezés 1. fázisa elkészült: [leltár, megtartási térkép és R1-prioritások](../docs/tarsas-development/phase-1/README.md). A friss futó katalógus 14 páros játékot, a számláló 1472 kártyát/feladatot és ezen felül 12 szerepjáték-jelenetet igazol. Ebben az auditban a teljes `npm run test:paros` sikeres: 334 funkcionális, 72 jackpot-böngészős és 60 accessibility ellenőrzés, a tartalmi/szabálytesztekkel együtt. A korábbi, helyi böngészőhiányról szóló bejegyzések történetiek. Fizikai készülékes és teljes szerkesztői átvétel továbbra sincs késznek jelölve. Az alkalmazás és a személyes válaszok megőrzési szabálya nem változott.
+
+## 2026-11-30 — a 2. tervezési fázis elkészült
+
+A [közös termékterv](../docs/tarsas-development/phase-2/README.md) rögzíti a páros navigációt, beszélgetős és titkos válaszadó utakat, privát határlista-képernyőt, takarást és az eredmény játék-/csomagfüggő megengedését. A Közelebb hozzád és Flörtradar alap az R1 két páros mintája; a többi játék elérhető marad saját adapterrel. A személyes válasz memóriás, a jelölések/közös lista/saját lap csak külön opt-in alapján tartós. A specifikáció nem új megvalósítás vagy kéttelefonos Páros mód; a vizuális kidolgozás a következő fázis.
