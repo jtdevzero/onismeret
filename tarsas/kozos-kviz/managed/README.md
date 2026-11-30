@@ -10,7 +10,7 @@ A fő forrás az `onismeret` repó `tarsas/kozos-kviz/` könyvtára. Ugyanaz a W
 - Az új szobák verziózott, stabil kérdés-ID-ket tárolnak. A szerver sorsol és pontoz; a kliens nem küldhet helyes megoldást/pontszámot.
 - Nincs adattörlés vagy régi migráció átírása. A `0002_api_limits.sql` új, önálló kérésszámláló táblát hoz létre. A 24 órás szobalejárat megmarad; lejárt szobák fizikai törlése külön feladat.
 - Játékos- és házigazdatoken kizárólag a helyes szerepkör műveleteit engedi. Minden játékos külön megerősíti a 18+ szobába lépést.
-- A Site eddig csak a tulajdonos számára engedélyezett. A privát telepítés nem teszi barátok számára elérhetővé. A közönség bővítése külön jóváhagyást igényel.
+- 2026-11-30: a felhasználó külön jóváhagyta a nyilvános megnyitást és a Pages-bekötést. A meglévő Site közönsége `public`; a szobaműveletekhez továbbra is külön játékos- és házigazdatoken szükséges.
 
 ## Ellenőrizhető kiadás
 
@@ -20,7 +20,7 @@ A fő forrás az `onismeret` repó `tarsas/kozos-kviz/` könyvtára. Ugyanaz a W
 4. A Sites-checkoutban: `npm run build`, `npm test`, `node --check dist/server/index.js`. Nincs új buildfüggőség. A helyi, függőségmentes bundler a Worker és a statikus állományok zárt halmazát csomagolja.
 5. Commit és push a meglévő Sites-forrásba. Az ideiglenes forrástoken kizárólag memóriában, rejtett stdin-en kerüljön a push-segédhez; sem fájlba, sem argumentumba, sem naplóba ne kerüljön.
 6. A pusholt commitból épített csomaghoz futtasd a fő repóban: `node tarsas/kozos-kviz/managed/package.mjs /abszolut/sites-checkout /tmp/quiz-release.tar`. Az archívum gyökerében `.openai/hosting.json`, `dist/server/index.js` és `drizzle/` szerepel; a `server/index.js` gyökérre lapított útvonalat a szolgáltatás nem fogadja el. A `save_site_version` pontosan a pusholt SHA-t és a buildarchívumot kapja.
-7. A tulajdonos számára privát Site-nál `deploy_private_site_version`; a közönséget ne változtasd meg. Csak sikeres státusz után állíts publikálást.
+7. Friss `get_site` alapján válassz telepítési műveletet: a jelenlegi nyilvános Site-hoz `deploy_site_version`, tulajdonosi privát Site-hoz `deploy_private_site_version`. A telepítéshez önmagában ne változtass közönséget. Csak sikeres státusz után állíts publikálást.
 8. Éles ellenőrzés: `/api/health`, `/api/catalog`, host+vendég, válasz/felfedés/következő/ranglista, jogosulatlan műveletek. A privát szolgáltatási hozzáférés titka kizárólag a pontos Site originnek küldhető, átirányítás követése nélkül; nem kerülhet a böngészőbe vagy a Pages HTML-be.
 9. A nyilvános Pages `quiz-api-origin` konfigurációját csak barátok számára ténylegesen elérhető és tesztelt API-ra állítsd. Titkos platform-hozzáféréssel ne kerüld meg a látogatók hozzáférési korlátját.
 
