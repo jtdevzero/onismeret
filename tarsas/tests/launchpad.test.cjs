@@ -94,9 +94,11 @@ test('Sunday Social Club arculat: meleg bézs-barna színek és mobilos kártyar
   assert.match(css,/\.games\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css,/max-width:350px/);
 });
-test('A statikus saját kvízoldal jelzi a hiányzó szervert és nem ígér működő szobát',()=>{
+test('A kvíz a tényleges nyilvános szervert használja, hiányzó konfigurációnál megmarad a tiltás',()=>{
   const app=fs.readFileSync(path.join(__dirname,'../kozos-kviz/app.js'),'utf8');
   const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+  const html=fs.readFileSync(path.join(__dirname,'../kozos-kviz/index.html'),'utf8');
+  assert.match(html,/<meta name="quiz-api-origin" content="https:\/\/tarsasest-kozos-kviz\.turcsi\.chatgpt\.site">/);
   assert.match(app,/location\.hostname\.endsWith\('\.github\.io'\)/);
   assert.match(app,/szobaszerver ezen a címen még nincs beállítva/);
   assert.match(app,/ROOM_SERVER_READY\?'':'disabled'/);

@@ -3,7 +3,9 @@
 A webes felület a GitHub Pages-en marad. A szobák, válaszok és pontszámok
 Cloudflare Worker + D1 alatt futnak, nem böngészős `localStorage`-ban.
 
-## Egyszeri üzembe helyezés
+A működő, nyilvánosan megnyitott backend a meglévő Sites-projekt: `https://tarsasest-kozos-kviz.turcsi.chatgpt.site`. A fő felület `quiz-api-origin` beállítása ezt használja. Saját Cloudflare-fiók nem szükséges; az alábbi sajátfiókos telepítés alternatíva. Részletek: [kezelt backend](managed/README.md).
+
+## Alternatív üzembe helyezés saját Cloudflare-fiókkal
 
 1. A GitHub repó Actions titkai között legyen `CLOUDFLARE_API_TOKEN`
    (Workers és D1 hozzáféréssel) és `CLOUDFLARE_ACCOUNT_ID`.
