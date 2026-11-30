@@ -288,6 +288,36 @@ test('Kamulexikon enforces private unique answers, blocks own votes and scores c
   app.action('bluffFinish');assert.equal(app.run(`R.results.filter(x=>x.game==='bluff').length`),1);
 });
 
+test('Kamulexikon: exact knowledge earns two points without entering the private vote', () => {
+  const app=createApp();app.run(`S.players=['Anna','Béla','Csilla'];S.settings.sound=false;go('bluff');`);
+  assert(app.html().includes('szavazás nélkül kapsz 2 pontot'));
+  app.action('bluffStart');app.run('R.games.bluff.deck[0]=0;');
+  const entries=['A növény fás szárát töri meg, hogy a rostokat meg lehessen tisztítani.','Egy régi falusi hangszer.','Egy téli ruhadarab.'];
+  for(const answer of entries){app.action('bluffOpen');app.submit('bluffSubmit',{answer});}
+  assert.deepEqual(app.json('R.games.bluff.knowers'),[0]);
+  assert.deepEqual(app.json('R.games.bluff.voteOrder'),[1,2]);
+  for(let i=0;i<2;i++){app.action('bluffOpen');const truth=app.run('R.games.bluff.options.findIndex(o=>o.correct)');app.action('bluffVote',String(truth));app.action('bluffConfirmVote');}
+  assert.equal(app.run('R.games.bluff.phase'),'result');
+  assert.deepEqual(app.json('R.games.bluff.scores'),[2,2,2]);
+});
+
+test('manual and timed party endings share an accurate round result label', () => {
+  for(const timed of [false,true]){
+    const app=createApp();seedPlayers(app);app.run(`go('taboo');`);app.action('partyStart','taboo');app.action('partyBegin','taboo');
+    if(timed){app.advance(61000);app.run('TICKERS.taboo(R.games.taboo);render();');}
+    else {app.action('partyPause','taboo');app.action('partyEndTurn','taboo');}
+    assert.equal(app.run('R.games.taboo.phase'),'result');assert(app.html().includes('Kör vége'));assert(!app.html().includes('Lejárt az idő!'));
+  }
+});
+
+test('estimate numeric limit accepts its sixteen-digit boundary and rejects larger magnitudes', () => {
+  const app=createApp();app.run(`S.players=['Anna','Béla'];go('estimate');`);app.action('estimateStart');app.action('estimateShow');
+  app.submit('estimateAnswer',{answer:'1000000000000001'});assert.equal(app.run('R.games.estimate.player'),0);
+  assert(app.html().includes('1 000 000 000 000 000'));assert(!app.html().includes('15 számjegy'));
+  app.submit('estimateAnswer',{answer:'1000000000000000'});assert.equal(app.run('R.games.estimate.player'),1);
+  app.action('estimateShow');app.submit('estimateAnswer',{answer:'-1000000000000000'});assert.equal(app.run('R.games.estimate.phase'),'reveal');
+});
+
 test('custom question packs persist, escape content, and remove safely from running decks', () => {
   const app=createApp();seedPlayers(app);app.run(`go('packs');`);
   app.context.packForm={elements:{name:{value:'Saját teszt'},game:{value:'never'},items:{value:'<img src=x> Egyedi kérdés.\nMásik kérdés.'},spicy:{checked:false}}};

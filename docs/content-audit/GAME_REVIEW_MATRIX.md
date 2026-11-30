@@ -24,13 +24,13 @@ A felsorolás a kód katalógusai és a különálló belépőoldalak alapján k
 | Társasest | Szóbomba | `tarsas/app.js, data.js` | Leltározva; a teljes kézi audit még nyitott |
 | Társasest | Vérfarkas / Maffia | `tarsas/app.js, data.js` | Leltározva; a teljes kézi audit még nyitott |
 | Társasest | Kódnevek | `tarsas/app.js, data.js` | Leltározva; a teljes kézi audit még nyitott |
-| Társasest | Kerülőút | `tarsas/games-party.js` | Leltározva; a teljes kézi audit még nyitott |
-| Társasest | Mutasd! | `tarsas/games-party.js` | Leltározva; a teljes kézi audit még nyitott |
-| Társasest | Közös hullám | `tarsas/games-social.js` | Leltározva; a teljes kézi audit még nyitott |
-| Társasest | Sztorilánc | `tarsas/games-social.js` | Leltározva; a teljes kézi audit még nyitott |
-| Társasest | Skála | `tarsas/games-quiz.js` | Leltározva; a teljes kézi audit még nyitott |
-| Társasest | Becsüld meg! | `tarsas/games-quiz.js` | Leltározva; a teljes kézi audit még nyitott |
-| Társasest | Kamulexikon | `tarsas/games-bluff.js` | Leltározva; a teljes kézi audit még nyitott |
+| Társasest | Kerülőút | `tarsas/games-party.js` | Katalógus, teljes játékmodul, szabályok, állapotok, gyorstalpaló és próbakör szövege összevetve; kapcsolódó regresszió sikeres. A beágyazott tényadatok külső igazolása külön feladat |
+| Társasest | Mutasd! | `tarsas/games-party.js` | Katalógus, teljes játékmodul, szabályok, állapotok, gyorstalpaló és próbakör szövege összevetve; kapcsolódó regresszió sikeres. A beágyazott tényadatok külső igazolása külön feladat |
+| Társasest | Közös hullám | `tarsas/games-social.js` | Katalógus, teljes játékmodul, szabályok, állapotok, gyorstalpaló és próbakör szövege összevetve; kapcsolódó regresszió sikeres. A beágyazott tényadatok külső igazolása külön feladat |
+| Társasest | Sztorilánc | `tarsas/games-social.js` | Katalógus, teljes játékmodul, szabályok, állapotok, gyorstalpaló és próbakör szövege összevetve; kapcsolódó regresszió sikeres. A beágyazott tényadatok külső igazolása külön feladat |
+| Társasest | Skála | `tarsas/games-quiz.js` | Katalógus, teljes játékmodul, szabályok, állapotok, gyorstalpaló és próbakör szövege összevetve; kapcsolódó regresszió sikeres. A beágyazott tényadatok külső igazolása külön feladat |
+| Társasest | Becsüld meg! | `tarsas/games-quiz.js` | Katalógus, teljes játékmodul, szabályok, állapotok, gyorstalpaló és próbakör szövege összevetve; kapcsolódó regresszió sikeres. A beágyazott tényadatok külső igazolása külön feladat |
+| Társasest | Kamulexikon | `tarsas/games-bluff.js` | Katalógus, teljes játékmodul, szabályok, állapotok, gyorstalpaló és próbakör szövege összevetve; kapcsolódó regresszió sikeres. A beágyazott tényadatok külső igazolása külön feladat |
 | Társasest | Álomképek | `tarsas/games-dreams.js` | Leltározva; a teljes kézi audit még nyitott |
 | Társasest | Homlok! | `tarsas/homlok/` | Leltározva; a teljes kézi audit még nyitott |
 | Társasest | Éjfél után – Activity18 | `tarsas/activity18/` | 840 feladvány és statikus szabályszöveg átolvasva; a teljes dinamikus UX-audit nyitott |

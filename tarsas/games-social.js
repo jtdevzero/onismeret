@@ -42,7 +42,7 @@
   ];
 
   Object.assign(GAMES, {
-    wave: { name: 'Közös hullám', emo: '〰️', c: '#59dfb3', desc: 'Két külön szóból induljatok, amíg ugyanazt nem mondjátok.', min: 2, max: 24, time: '5–10 perc', difficulty: 'Könnyű', tags: ['kooperatív', 'nyugodt', 'szavak'] },
+    wave: { name: 'Közös hullám', emo: '〰️', c: '#59dfb3', desc: 'Két külön szóval kezdtek. Sikerül ugyanarra gondolnotok?', min: 2, max: 24, time: '5–10 perc', difficulty: 'Könnyű', tags: ['kooperatív', 'nyugodt', 'szavak'] },
     story: { name: 'Sztorilánc', emo: '📜', c: '#ffb17e', desc: 'Csak az előző mondatot látod. Mi sül ki a közös történetből?', min: 3, max: 24, time: '10–20 perc', difficulty: 'Könnyű', tags: ['kreatív', 'nyugodt', 'kooperatív'] }
   });
 
@@ -63,7 +63,7 @@
     return `${crewLine(2)}
       <div class="panel"><h2>Találkozzon a gondolatotok!</h2>
         <p class="muted">Ketten játszotok, a többiek szurkolhatnak. Először titokban megnéztek egy-egy különböző szót. Háromra mondjatok egyszerre egy hozzá kapcsolódó új szót.</p>
-        <p class="muted">Ha eltérnek, a következő körben már a két kimondott szóból induljatok. A cél, hogy egyszerre ugyanazt mondjátok. Ne beszéljétek meg előre!</p>
+        <p class="muted">Ha eltérnek, a következő körben már a két kimondott szóból induljatok. A cél, hogy egyszerre ugyanazt mondjátok. Ne beszéljétek meg előre! Ha elsőre sikerül, mindketten 10 pontot kaptok. Minden további kör eggyel kevesebbet ér, de legalább 1 pont mindig jár.</p>
         ${[0, 1].map(i => `<h3>${i + 1}. játékos</h3><div class="chips">${S.players.map((n, index) => `<button class="chip ${pair[i] === n ? 'on' : ''}" data-a="wavePlayer" data-v="${i}:${index}" ${pair[1 - i] === n ? 'disabled' : ''}>${esc(n)}</button>`).join('')}</div>`).join('')}
       </div>
       <button class="btn primary big" data-a="waveStart" ${pair.length < 2 ? 'disabled' : ''}>Titkos kezdőszavak</button>`;
@@ -126,7 +126,7 @@
   A.waveSetup = () => { const s = pairState(); if (s.phase !== 'setup' && s.phase !== 'end' && !confirm('Új párost választasz? A mostani menet véget ér.')) return false; s.phase = 'setup'; s.deal = null; };
 
   function storyHelp() {
-    return `<div class="panel"><h2>Egy mondat, aztán tovább!</h2><p class="muted">A telefon mindig csak az előző mondatot mutatja. Írj hozzá egy új mondatot, majd elrejtve add tovább. Ne meséld el a többieknek, mit olvastál!</p><p class="muted small">A végén együtt olvassátok el vagy hallgassátok meg az egész történetet. Nincs rossz válasz és nincs verseny.</p></div>`;
+    return `<div class="panel"><h2>Egy mondat, aztán tovább!</h2><p class="muted">A telefon mindig csak az előző mondatot mutatja. Írj hozzá egy új mondatot, majd elrejtve add tovább. Ne meséld el a többieknek, mit olvastál!</p><p class="muted small">A végén együtt olvassátok el vagy hallgassátok meg az egész történetet. Nincs rossz válasz és nincs verseny. Az este összesítésében mindenki körönként 1 pontot kap.</p></div>`;
   }
   function storySetup(s) {
     return `${crewLine(3)}${storyHelp()}
@@ -188,7 +188,7 @@
   };
   A.storyRead = () => { const s = storyState(); if (s.phase === 'end') speak(s.sentences.map(item => item.text).join(' ')); return false; };
   A.storyStop = () => { stopReading(); return false; };
-  A.storySetup = () => { const s = storyState(); if (s.phase === 'write' && !confirm('Befejezed ezt a történetet? Új játékot a kezdőképernyőről indíthatsz.')) return false; stopReading(); s.phase = 'setup'; s.shown = false; };
+  A.storySetup = () => { const s = storyState(); if (s.phase === 'write' && !confirm('Megszakítod a történetet? Új történet indításakor az eddigi mondatok elvesznek.')) return false; stopReading(); s.phase = 'setup'; s.shown = false; };
 
   // A piszkozat a frissítésen és a titkos nézet automatikus takarásán is túlél.
   document.addEventListener('input', event => {

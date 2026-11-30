@@ -192,10 +192,10 @@
   function view(key) {
     const s = state(key), d = defs[key];
     if (s.phase === 'setup') return `${crewLine(4)}
-      <div class="panel"><h3>Hogyan játsszuk?</h3><p class="muted small">${key === 'taboo'
+      <div class="panel"><h3>Hogyan játsszunk?</h3><p class="muted small">${key === 'taboo'
         ? 'Két csapat felváltva magyaráz. A feladványt és a tiltott szavakat csak a magyarázó és az ellenfél ellenőre nézze. Ne mondd ki a feladványt, részeit vagy a tiltott szavak ragozott alakját!'
         : 'Két csapat felváltva mutogat. A feladványt csak a mutogató nézze. Beszélni, hangot adni és betűket a levegőbe írni nem ér; a csapattársak hangosan tippelnek.'}</p>
-      <p class="muted small">Jó megfejtés: +1 pont. Passzolni szabad, levonás nélkül.${key === 'taboo' ? ' Tiltott szó használata: −1 pont.' : ''} A magyarázók csapaton belül váltják egymást. A legtöbb pont nyer.</p>
+      <p class="muted small">Jó megfejtés: +1 pont. Passzolni szabad, levonás nélkül.${key === 'taboo' ? ' Tiltott szó használata: −1 pont.' : ''} A feladványt előadó játékosok csapaton belül váltják egymást. A legtöbb pont nyer.</p>
       <h3>Csomag</h3><div class="chips">${Object.entries(d.cats).map(([cat, name]) => `<button class="chip ${s.cat === cat ? 'on' : ''}" data-a="partyOption" data-v="${key}|cat|${cat}">${name}</button>`).join('')}</div>
       <h3>Egy kör ideje</h3><div class="chips">${[30,60,90].map(n => `<button class="chip ${s.seconds === n ? 'on' : ''}" data-a="partyOption" data-v="${key}|seconds|${n}">${n} mp</button>`).join('')}</div>
       <div class="setting-label"><span>Körök csapatonként</span>${stepper('partyRounds', s.rounds, 1, 5).replace(/data-v="(-?1)"/g, `data-v="${key}|$1"`)}</div>
@@ -217,7 +217,7 @@
       <button class="btn primary big" data-a="partyBegin" data-v="${key}">Készen állok, indulhat!</button>${scoreboard(s)}
       <button class="btn ghost" data-a="partyFinish" data-v="${key}">Játék befejezése</button>`;
     if (s.phase === 'result') return `${header}
-      <div class="bigcard"><div class="kicker">Lejárt az idő!</div><div class="huge">${s.turnPoints > 0 ? '+' : ''}${s.turnPoints}</div>
+      <div class="bigcard"><div class="kicker">Kör vége</div><div class="huge">${s.turnPoints > 0 ? '+' : ''}${s.turnPoints}</div>
       <div class="sub">${s.correct} megfejtés · ${s.passed} passz${key === 'taboo' ? ` · ${s.penalties} tiltott szó` : ''}</div></div>${scoreboard(s)}
       <button class="btn primary big" data-a="partyNext" data-v="${key}">${s.practice || s.turn + 1 >= s.rounds * 2 ? 'Végeredmény' : 'Következő csapat'}</button>
       <button class="btn ghost" data-a="partyFinish" data-v="${key}">Játék befejezése</button>`;

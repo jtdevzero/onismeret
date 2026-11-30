@@ -148,3 +148,16 @@ A 12 javítás teljes eredeti és új szövege a `quiz-corrections.json` `school
 A bank továbbra is 5000 rekord. A nyitott válaszellenőrzések száma 3047; a további 814 szavazásnál nincs objektív helyes válasz. A Társasest offline csomagjának új verziója v72.
 
 E csomag ellenőrzései sikeresek: build; `test:content:hu`; mind a nyolc kvíztesztfájl; `test:tarsas` és Activity18; 150 portál-böngészős ellenőrzés; bankböngésző, helyi kvíz és offline folytatás; két témájú jelölésteszt; 12 hosszú kártya két mobilméreten. Külön összehasonlítás az `addcbb5` bankkal: az 5000 rekord minden szövegen és válaszlehetőségen kívüli mezője, valamint a rekordok sorrendje változatlan. A 603 eltérés megfelel a javítási jegyzéknek.
+
+
+## Hét belső játék szabály- és UX-auditja – 2026-11-30
+
+Teljes modulátolvasás: `games-party.js` (Kerülőút, Mutasd!), `games-social.js` (Közös hullám, Sztorilánc), `games-quiz.js` (Skála, Becsüld meg!), `games-bluff.js` (Kamulexikon). Az `enhancements.js` megfelelő katalógus-, gyorstalpaló- és példakörszövegeit, valamint az `app.js` közös titkos lapátadását is összevetettük. Ez 855 sornyi játékmodul, összesen hét játék. A modulokban lévő 72 körülírandó kártya, 72 mutogatós helyzet, 32 szópár, 26 történetkezdés, 28 skálavégpontpár, 28 becslőfeladvány és 24 szótári kérdés szövege is szerepelt az átolvasásban. A beágyazott 52 tényfeladvány forráslinkjeinek megléte nem új külső bizonyítás.
+
+A kezdés, beállítások, telefonátadás, titkos nézet, beküldés, megjelenítés, pontozás, körváltás, korai lezárás, végeredmény és újrakezdés szövegeit az adott modulban elérhető állapotokhoz igazítottuk. A közös portál összes egyéb nézete továbbra is a nyitott UX-audit része.
+
+15 új szövegjavítás szerepel a `ui-corrections.json` jegyzékben. Két P0: a Kerülőút gyorstalpalója kizárta az ellenőrt, a köreredmény pedig kézi lezáráskor is időlejáratot állított. P1: a Kamulexikon automatikus helyesválasz-ágának szabálya; a Közös hullám előre nem közölt pontozása; a megszakított Sztorilánc következménye; a számjegyszámot állító becslőhiba. P2/P3: hiányos ponttábla, magyartalan gomb és eredményfelirat, a közös mutogatós szabály szóhasználata. Nem változott eseménykezelő, pontszámítás vagy állapottárolás.
+
+Három új érdemi regresszió a meglévő tesztkeretben: a pontos jelentés automatikus 2 pontja és kimaradása a titkos szavazásból; az időzített és a kézi körlezárás azonos, valós eredményfelirata; a ±10¹⁵ határérték és a túl nagy becslés elutasítása. Mindhárom sikeres, a Társasest-regresszió 31/0. Az offline csomag következő verziója v73.
+
+A hétjátékos UX-csomag záró ellenőrzése: build és teljesbank-leltár sikeres; 31 Társasest-regresszió, Activity18 és nyolc kvíztesztfájl sikeres; a 150 portál-böngészős állítás és a két különálló játék teljes kétjátékos, hét nézetméretes tesztje is sikeres. A leltár négy modulfájlnál külön rögzíti a teljes forrásátolvasást.

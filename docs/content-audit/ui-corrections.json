@@ -320,5 +320,110 @@
     "after": "Legalább két különböző játékos kell.",
     "priority": "P2",
     "reason": "A gomb a meglévő eseménykezelő tényleges következő lépését nevezi meg, illetve barátibb hibaüzenet."
+  },
+  {
+    "file": "tarsas/games-bluff.js",
+    "before": "Ezután mindenki titokban szavaz.",
+    "after": "Ezután titokban szavaztok az igazira.",
+    "priority": "P1",
+    "reason": "A szó szerinti helyes jelentést megadó játékos automatikus pontot kap, és nem szavaz; nem helyes mindenkit ígérni."
+  },
+  {
+    "file": "tarsas/games-bluff.js",
+    "before": "Ha ismered a szót, írd le a jelentését; az egyenértékű választ a leleplezésnél közösen elfogadhatjátok.",
+    "after": "Ha szó szerint eltalálod a jelentést, szavazás nélkül kapsz 2 pontot. Ha más szavakkal írod le jól, a leleplezésnél közösen elfogadhatjátok.",
+    "priority": "P1",
+    "reason": "A prepareVotes és scoreRound automatikus, illetve közösen elfogadott helyesválasz-ágának pontos leírása."
+  },
+  {
+    "file": "tarsas/enhancements.js",
+    "before": "A soron lévő magyarázó egyedül nézi a feladványt és a tiltott szavakat.",
+    "after": "A feladványt és a tiltott szavakat a magyarázó és az ellenfél ellenőre nézze; a tippelők ne lássák.",
+    "priority": "P0",
+    "reason": "A gyorstalpaló kizárta az ellenőrt, szemben a játék saját szabályával; a két súgó most egyezik."
+  },
+  {
+    "file": "tarsas/enhancements.js",
+    "before": "A válaszok összekeverednek. Mindenki a szerinte igazra szavaz, a sajátjára nem lehet.",
+    "after": "A válaszok összekeverednek. A szerinted igazra szavazz, a sajátodra nem lehet. Ha szó szerint eltaláltad a jelentést, szavazás nélkül kapsz 2 pontot.",
+    "priority": "P1",
+    "reason": "A gyorstalpaló is jelzi a helyes jelentést megadó játékos eltérő menetét."
+  },
+  {
+    "file": "tarsas/games-party.js",
+    "before": "<div class=\"kicker\">Lejárt az idő!</div>",
+    "after": "<div class=\"kicker\">Kör vége</div>",
+    "priority": "P0",
+    "reason": "Az eredménynézet a kézzel lezárt körre is megjelenik; nem állíthat időtúllépést."
+  },
+  {
+    "file": "tarsas/games-party.js",
+    "before": "A magyarázók csapaton belül váltják egymást.",
+    "after": "A feladványt előadó játékosok csapaton belül váltják egymást.",
+    "priority": "P2",
+    "reason": "A közös szabály a beszéd nélküli Mutasd! játékra is vonatkozik."
+  },
+  {
+    "file": "tarsas/games-party.js",
+    "before": "Hogyan játsszuk?",
+    "after": "Hogyan játsszunk?",
+    "priority": "P2",
+    "reason": "Tárgy nélküli, természetes magyar kérdésalak."
+  },
+  {
+    "file": "tarsas/games-quiz.js",
+    "before": "Érvényes számot írj, például 1500 vagy 25,4. Legfeljebb 15 számjegyű értéket adj meg.",
+    "after": "Írj egy számot, például 1500 vagy 25,4. A szám legfeljebb 1 000 000 000 000 000 lehet, mínuszban is.",
+    "priority": "P1",
+    "reason": "A kód abszolútérték-határa 10¹⁵, nem számjegyszámot ellenőriz; 16 számjegyű határértéket is elfogad."
+  },
+  {
+    "file": "tarsas/games-quiz.js",
+    "before": "21–30: 1. A pontot a példát adó kapja.",
+    "after": "21–30: 1; 31-től: 0. A pontot a példát adó kapja.",
+    "priority": "P2",
+    "reason": "A ponttábla korábban nem mondta ki a nulla pontos tartományt."
+  },
+  {
+    "file": "tarsas/games-quiz.js",
+    "before": "${s.gain} pont ${esc(who)} játékosnak",
+    "after": "${s.gain} pont · ${esc(who)}",
+    "priority": "P2",
+    "reason": "A névhez utólag fűzött játékosnak helyett rövid, felolvasható eredményfelirat."
+  },
+  {
+    "file": "tarsas/games-quiz.js",
+    "before": "'Következő példát adó'",
+    "after": "'Következő játékos'",
+    "priority": "P3",
+    "reason": "Természetesebb, rövid műveletfelirat az új példát adó körének indításához."
+  },
+  {
+    "file": "tarsas/games-social.js",
+    "before": "Két külön szóból induljatok, amíg ugyanazt nem mondjátok.",
+    "after": "Két külön szóval kezdtek. Sikerül ugyanarra gondolnotok?",
+    "priority": "P2",
+    "reason": "A csonka cselekvést tartalmazó katalógusleírás helyett közvetlen kérdés."
+  },
+  {
+    "file": "tarsas/games-social.js",
+    "before": "A cél, hogy egyszerre ugyanazt mondjátok. Ne beszéljétek meg előre!",
+    "after": "A cél, hogy egyszerre ugyanazt mondjátok. Ne beszéljétek meg előre! Ha elsőre sikerül, mindketten 10 pontot kaptok. Minden további kör eggyel kevesebbet ér, de legalább 1 pont mindig jár.",
+    "priority": "P1",
+    "reason": "A Közös hullám mentett pontozása eddig csak az eredményben derült ki; a szabály most előre jelzi."
+  },
+  {
+    "file": "tarsas/games-social.js",
+    "before": "Nincs rossz válasz és nincs verseny.",
+    "after": "Nincs rossz válasz és nincs verseny. Az este összesítésében mindenki körönként 1 pontot kap.",
+    "priority": "P2",
+    "reason": "A Sztorilánc minden résztvevőnek azonos részvételi pontot rögzít; ezt is megmagyarázza a szabály."
+  },
+  {
+    "file": "tarsas/games-social.js",
+    "before": "Befejezed ezt a történetet? Új játékot a kezdőképernyőről indíthatsz.",
+    "after": "Megszakítod a történetet? Új történet indításakor az eddigi mondatok elvesznek.",
+    "priority": "P1",
+    "reason": "A beállításra visszalépés nem mutatja meg a befejezetlen történetet; a megszakítás következményét mondjuk ki."
   }
 ]

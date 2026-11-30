@@ -2726,13 +2726,13 @@
     },
     {
       "path": "tarsas/enhancements.js",
-      "bytes": 50950,
+      "bytes": 51050,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
       "path": "tarsas/games-bluff.js",
-      "bytes": 14035,
-      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+      "bytes": 14078,
+      "review": "teljes játékmodul átolvasva; állapotszövegek, szabályok és pontozás összevetve; a beágyazott ténykérdések külső igazolása külön nyilvántartandó"
     },
     {
       "path": "tarsas/games-dreams.js",
@@ -2741,18 +2741,18 @@
     },
     {
       "path": "tarsas/games-party.js",
-      "bytes": 20440,
-      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+      "bytes": 20455,
+      "review": "teljes játékmodul átolvasva; állapotszövegek, szabályok és pontozás összevetve; a beágyazott ténykérdések külső igazolása külön nyilvántartandó"
     },
     {
       "path": "tarsas/games-quiz.js",
-      "bytes": 19873,
-      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+      "bytes": 19882,
+      "review": "teljes játékmodul átolvasva; állapotszövegek, szabályok és pontozás összevetve; a beágyazott ténykérdések külső igazolása külön nyilvántartandó"
     },
     {
       "path": "tarsas/games-social.js",
-      "bytes": 16125,
-      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+      "bytes": 16320,
+      "review": "teljes játékmodul átolvasva; állapotszövegek, szabályok és pontozás összevetve; a beágyazott ténykérdések külső igazolása külön nyilvántartandó"
     },
     {
       "path": "tarsas/harry-potter/app.js",
