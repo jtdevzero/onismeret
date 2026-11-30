@@ -46,3 +46,7 @@ szükséges a végponti terheléskorlátozás és az adatbázisbeli takarítási
 az adatbázis tényleges telepítésének ellenőrzése és valós telefonos QA.
 Az időkorlát jelenleg az elérhetőséget szabályozza; a lejárt szobák fizikai
 adatbázis-takarítása külön, későbbi feladat.
+
+## Meglévő Sites-szobaszerver
+
+A külön kvíz 5000 rekordos bankjához, a régi 368 összeállítás megőrzéséhez és a saját Cloudflare-fiók nélküli telepítéshez lásd a [kezelt backend kiadási leírását](managed/README.md). A fenti 100-kérdéses korlát az eredeti Worker alapcsomagját írja le; az új bankos szobák a teljes normalizált bankot használják. A nyilvános Pages-integráció készültségét külön kell igazolni.

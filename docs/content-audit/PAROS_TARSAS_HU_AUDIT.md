@@ -1,6 +1,6 @@
 # Páros Est és Társasest – magyar tartalmi audit
 
-Állapot: **folyamatban; nem teljes körűen lezárt audit**, 2026-11-30. Fejlesztői ág: `content/hungarian-tone-audit`. Első kiindulópont: `addcbb5`; az időközben érkezett `462e9ff` main-változások az auditágba integrálva. A main ágra nem írtunk, PR-merge és publikálás nem történt.
+Állapot: **folyamatban; nem teljes körűen lezárt audit**, 2026-11-30. Fejlesztői ág: `content/hungarian-tone-audit`. Első kiindulópont: `addcbb5`; az időközben érkezett `462e9ff`, majd `44df5cd` main-változások az auditágba integrálva. A main ágra nem írtunk, PR-merge és publikálás nem történt.
 
 ## Aktuális ellenőrzési kör
 
@@ -109,7 +109,7 @@ A számtani családok tematikus ismétlődését nem számoljuk automatikusan ta
 - `node tarsas/tests/new-games-browser.cjs`: sikeres; quickfive és arcade, hét nézetméret, axe, kétjátékos végigjátszás, időkorlát és holtverseny.
 - Homlok négy egységtesztfájlja korábban sikeres. Harry Potter: két sikeres teszt, az online backendteszt hiányzó `HP_BACKEND_ROOT` miatt kihagyott; nem számít sikeres ellenőrzésnek.
 
-Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v47, Társasest v74, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
+Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v47, Társasest v75, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
 
 Környezeti hibák: kezdetben hiányzó Chromium, tiltott localhost, illetve el nem indított 8765-ös statikus szerver. Ezek feloldása után az érintett teszteket újrafuttattuk. Új függőség nincs.
 
@@ -197,3 +197,16 @@ Az új böngészős állítások a két határválasztási állapotot, az üres 
 További két P1-javítás: a rövid és az üres paklit többé nem tulajdonítjuk biztosan a személyes határoknak. A korábban letiltott lapok és az adott típushoz nem illő saját kártyák is szűkíthetik a paklit. Két új állapotteszt valós pakliépítéssel reprodukálja ezeket az eseteket.
 
 A Páros Est-csomag záró eredménye: build és szintaktikai ellenőrzés sikeres; a tartalmi és jackpot-egységtesztfájlok sikeresek; 360 alkalmazásfolyamat-ellenőrzés, 74 jackpot-böngészős és 60 akadálymentességi ellenőrzés sikeres. A két legutolsó pakliüzenet-javítás után a teljes alkalmazásfolyamat-teszt újrafutott, 360/0 eredménnyel; a változatlan jackpot- és akadálymentességi kört nem ismételtük szükségtelenül. Az offline újratöltés mind a 14 játékot és az új csomagokat is betölti, külső kérés és válaszküldés nélkül.
+
+
+## Új main integrálása – v71 online kvíz
+
+A munka közben a main `44df5cd` commitig lépett előre (a v71 online szobák és a kiadási dokumentáció). Az auditágba integráltuk; a main ágra nem írtunk. Az új Worker, SQLite-alapú tesztek, szerveroldali bankadapter, régi csomagok és mobilképernyő a mainből származnak, nem a tartalmi audit új architekturális fejlesztései.
+
+Három ütközést oldottunk fel: portálbelépő, service worker és a kérdéstisztítást ellenőrző böngészős fixture. A portál v75-ös auditcache-t és összehangolt belépőhivatkozásokat használ; a v71-es kvízerőforrások és az új `room-screen.css` megmaradtak. A fixture a még létező polipos kártyát használja, v71-es importokkal. A régi Saturnus-wrapper már korábban forrásolt új kérdésre cserélődött; nem hoztuk vissza tesztadat kedvéért.
+
+A main új szerveroldali katalógustesztjének 4106-os elemszámát 4186-ra frissítettük: a 80 korábbi másodpéldány helyén az auditban önálló kérdések vannak. A teszt továbbra is pontos elemszámot követel meg, nem lett lazább. A korábbi 368 összeállítás, a képes kérdések, a tokenjogosultságok, a kérésszámkorlát, a 18+ beleegyezés és a névtelen szavazás ellenőrzése változatlan.
+
+Az újonnan érkezett online nézetek teljes nyelvi auditja a nyitott UX-kör része. A helyi, memóriabeli tesztadatbázis használata nem módosítja a külső Sites- vagy Cloudflare-szolgáltatást; telepítés és migrációfuttatás nem történt külső környezetben.
+
+Integrálás utáni eredmény: build, `test:tarsas` és mind a kilenc kvíztesztfájl sikeres. Az új online host/vendég-böngészőteszt is sikeres, 16 nézetméret/téma-kombinációval, helyi SQLite-adatbázissal; fizikai telefonos mérés nem történt. A 150 portál-böngészős ellenőrzés, a bankböngésző, a helyi kvíz és offline folytatás, a két témájú kérdéstisztítás és a hosszú mobilkártyák ellenőrzése is újrafutott és sikeres. A forrásleltár immár 102 fájlt tartalmaz; az új mainből érkezett, még nem teljesen lektorált források nyitott státuszúak. Az eredeti bankhoz képest továbbra is pontosan 612 szöveges eltérés van, minden más mező és a sorrend változatlan. A már nem érintett 547/0 gyökérteszt és a Páros Est eredménye a közvetlenül az integrálás előtti ellenőrzés eredménye.

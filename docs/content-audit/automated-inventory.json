@@ -2831,7 +2831,7 @@
     },
     {
       "path": "tarsas/kozos-kviz/app.js",
-      "bytes": 18147,
+      "bytes": 23596,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -2901,7 +2901,7 @@
     },
     {
       "path": "tarsas/kozos-kviz/index.html",
-      "bytes": 1214,
+      "bytes": 1313,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -2937,6 +2937,46 @@
     {
       "path": "tarsas/kozos-kviz/local.test.mjs",
       "bytes": 2604,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/bundle-check.mjs",
+      "bytes": 3206,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/bundle.mjs",
+      "bytes": 3017,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/catalog.mjs",
+      "bytes": 335,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/legacy-packs.json",
+      "bytes": 40655,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/package.mjs",
+      "bytes": 794,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/stage.mjs",
+      "bytes": 2897,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed-browser.mjs",
+      "bytes": 6743,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed.test.mjs",
+      "bytes": 7189,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -2980,6 +3020,11 @@
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
+      "path": "tarsas/kozos-kviz/room-bank.mjs",
+      "bytes": 1965,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
       "path": "tarsas/kozos-kviz/screen-topics-browser.cjs",
       "bytes": 5315,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
@@ -2991,7 +3036,7 @@
     },
     {
       "path": "tarsas/kozos-kviz/worker.js",
-      "bytes": 12126,
+      "bytes": 15833,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -3036,7 +3081,7 @@
     },
     {
       "path": "tarsas/sw.js",
-      "bytes": 5816,
+      "bytes": 5850,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {

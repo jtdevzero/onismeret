@@ -1,0 +1,35 @@
+body.room-quiz:is([data-phase=question],[data-phase=reveal]){min-height:0}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .shell{height:var(--room-height,100dvh);padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;max-width:1200px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) :is(.top,.arena-nav,footer,.round-progress){display:none}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) #app{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) #app>.headrow{flex:none;margin:0;gap:6px;flex-wrap:nowrap;padding-inline:4px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) #app>.headrow p{font-size:10px;letter-spacing:.04em;margin:0}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) #app>.headrow strong{font-size:14px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) #app>.headrow .btn-row{flex-wrap:nowrap;gap:5px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) #app>.headrow>div:first-child{min-width:0}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .two-columns>section.panel{min-width:0;width:100%}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) [data-action=copy]{display:none}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) #app>.headrow .btn{min-height:44px;padding:7px 10px;font-size:13px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .two-columns{display:flex;flex:1;min-height:0;align-items:stretch}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .two-columns>aside{display:none}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .two-columns>section.panel{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px;margin:0;padding:12px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .question{font-size:var(--room-question-size,26px);line-height:1.2;margin:0}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .question-meta{margin:0;flex:none;gap:8px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .question-meta p{margin:0;font-size:12px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .timer{width:44px;height:44px;font-size:22px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .answers{flex:1;min-height:100px;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .option{height:100%;min-height:44px;font-size:var(--room-answer-size,18px);line-height:1.25;padding:38px 10px 10px;gap:0;justify-content:center;flex-direction:column;align-items:flex-start}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .headrow:not(#app>.headrow){margin:0!important;font-size:12px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .two-columns .btn{margin:0;min-height:44px;padding:8px 12px;font-size:14px;flex:none}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .state{margin:0;padding:10px;font-size:15px;line-height:1.3}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .stage-hint{flex:1;display:grid;place-items:center;padding:8px;font-size:18px}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .picture-question{height:22vh;min-height:45px;margin:0 auto;width:100%}
+body.room-quiz:is([data-phase=question],[data-phase=reveal]) .picture-question img{height:100%;max-width:100%;object-fit:contain}
+.room-scores summary{min-height:44px;display:flex;align-items:center;padding:7px 10px;font-size:13px;border:1px solid var(--club-line);border-radius:12px;cursor:pointer}
+.room-scores[open]{position:fixed;z-index:20;inset:12px 12px auto;background:var(--club-surface);border:2px solid var(--club-line);padding:14px;border-radius:18px;max-height:80dvh;overflow:auto}
+.room-scores[open] summary{font-weight:800}.room-scores table{margin-top:12px}
+body.room-quiz[data-phase=reveal] .state h3{font-size:17px;margin:0 0 6px;letter-spacing:normal}
+body.room-quiz[data-phase=reveal] .state ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:6px 0}
+body.room-quiz[data-phase=reveal] .state li{font-size:14px;line-height:1.25;padding:6px;background:var(--club-raised);border-radius:8px;overflow-wrap:anywhere}
+body.room-quiz[data-phase=reveal] .state p{font-size:13px;margin:0}
+body.room-quiz[data-phase=reveal] .stage-hint{display:none}

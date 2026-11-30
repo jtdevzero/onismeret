@@ -28,3 +28,10 @@ CREATE TABLE IF NOT EXISTS answers (
   round_started INTEGER NOT NULL,
   PRIMARY KEY(room_code,player_id,round)
 );
+
+CREATE TABLE IF NOT EXISTS quiz_api_limits (
+  bucket TEXT PRIMARY KEY,
+  hits INTEGER NOT NULL DEFAULT 0,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS quiz_api_limits_expiry ON quiz_api_limits(expires_at);

@@ -6,3 +6,6 @@ parliamo/tests/artifacts/
 .env.*
 *.pem
 *.key
+
+# Local deployment packages and managed Site source checkouts are not application data.
+*.site-release.tar
