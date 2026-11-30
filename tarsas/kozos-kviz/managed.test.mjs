@@ -37,7 +37,7 @@ test('18+ beleegyezés minden játékosnál; időkorlát nélküli névtelen sza
  const after=await call(c,r+'/reveal',h,{round:0},2000001);assert.deepEqual(after.votes,[0,1,0,0]);assert.equal(after.passCount,1);assert.equal(after.question.correct,undefined);assert.ok(after.players.every(p=>p.score===0));
 });
 test('Képes bank, 368 régi csomag és régi numerikus kérdéssorrend megmarad',async()=>{
- const c=setup(),catalog=await call(c,'catalog');assert.equal(catalog.distinctQuiz,4106);assert.equal(catalog.legacyPacks.length,368);assert.equal(catalog.pictures,8);assert.equal(catalog.questions,undefined);
+ const c=setup(),catalog=await call(c,'catalog');assert.equal(catalog.distinctQuiz,4186);assert.equal(catalog.legacyPacks.length,368);assert.equal(catalog.pictures,8);assert.equal(catalog.questions,undefined);
  const h=await call(c,'rooms',{}, {mode:'phones',name:'Kép',source:'bank',kind:'picture'});const s=await call(c,'rooms/'+h.code+'/start',h,{});assert.match(s.question.image,/images\/person-/);assert.equal(s.question.correct,undefined);
  const old=await call(c,'rooms',{}, {mode:'stage',name:'Régi',pack:110});assert.ok(Array.isArray(JSON.parse(c.sql.prepare('SELECT question_order FROM rooms WHERE code=?').get(old.code).question_order)));const live=await call(c,'rooms/'+old.code+'/start',old,{});assert.ok(live.question.text);assert.equal(live.total,8);
 });

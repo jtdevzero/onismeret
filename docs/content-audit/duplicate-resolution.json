@@ -1,0 +1,607 @@
+[
+  {
+    "originalQuestionKey": "melyik szerv termeli az inzulint",
+    "retainedId": "q-1f65026bce08462a67ae",
+    "replacedIds": [
+      "q-12859fe63d45c8ed4923",
+      "q-a912cae0729a80713a65"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "hány oldala van egy dodekaédernek",
+    "retainedId": "q-b59f67cf2c1e431160fd",
+    "replacedIds": [
+      "q-100ab247cb87166c4125",
+      "q-31e9b2a8f5da74d35fec"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik városban született mozart",
+    "retainedId": "q-2d6bd3bd8e08e28f8def",
+    "replacedIds": [
+      "q-16cdbedb69db5788f429",
+      "q-348d5c69ba8b6f6a7bcf"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik ország pénzneme a jen",
+    "retainedId": "q-547fd7be7c5f572e9e28",
+    "replacedIds": [
+      "q-15c26d0f82379bc789e8",
+      "q-d392bbcb210d7aedfd40"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik évben indult a youtube",
+    "retainedId": "q-21ce8cf10ea8704abe63",
+    "replacedIds": [
+      "q-ca99470e90ddae295e46",
+      "q-65fc715ec107cdd073e5"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "hány szíve van a polipnak",
+    "retainedId": "q-b6ccd54f0c06d0d8c31a",
+    "replacedIds": [
+      "q-ed0e57ed14a73071dd24"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik emlős képes aktívan repülni",
+    "retainedId": "q-4223d37b47bc158c008c",
+    "replacedIds": [
+      "q-4a04e86bc6f59eb8db03"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik madár tud hátrafelé is repülni",
+    "retainedId": "q-3624c0dc3358d7b1f313",
+    "replacedIds": [
+      "q-0bca33c5319cfe6e1e0d"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik állat ürüléke lehet kocka alakú",
+    "retainedId": "q-b75e3f98964e7bb3e671",
+    "replacedIds": [
+      "q-9fd57707830df93dc03c"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik állatnak van kék réztartalmú vére",
+    "retainedId": "q-316aa886cf3e12ac6834",
+    "replacedIds": [
+      "q-dbe0e4955afb69acd801"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik gyümölcs botanikailag bogyó",
+    "retainedId": "q-c6112ba6b59e1b7bd61b",
+    "replacedIds": [
+      "q-8fb0981ca6f22d9dce45"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik növény tartozik a hüvelyesek közé",
+    "retainedId": "q-0647c160c38cff04cef9",
+    "replacedIds": [
+      "q-bbc978c1ea612f51be41"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik gyümölcs tartalmaz természetes kálium 40 et",
+    "retainedId": "q-75c72c7ccad09ff53e3a",
+    "replacedIds": [
+      "q-95a862ddeb97abce298c"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik zöldségféle botanikailag termés",
+    "retainedId": "q-d3072721f9a6cca96a20",
+    "replacedIds": [
+      "q-7bc09e302f49322cfd71"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik fűszer készül egy virág bibéjéből",
+    "retainedId": "q-20475e627216b9679a3c",
+    "replacedIds": [
+      "q-56b34a41543154323a3f"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik bolygón tart tovább egy tengely körüli fordulat mint egy nap körüli keringés",
+    "retainedId": "q-d6c20d2bf6558ba27905",
+    "replacedIds": [
+      "q-2b2c84ded1c6f50bdfe4"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik bolygó átlagos sűrűsége kisebb a vízénél",
+    "retainedId": "q-6f65e604cf09780f48bf",
+    "replacedIds": [
+      "q-e95968942af97405ad03"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik bolygó forog szinte az oldalára dőlve",
+    "retainedId": "q-bcc9ed0a9ec69e38254d",
+    "replacedIds": [
+      "q-2985a2a58f9de43298e4"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "mi a nap leggyakoribb eleme",
+    "retainedId": "q-2b7a8397c640c519ffa9",
+    "replacedIds": [
+      "q-6db3294694827d44d23d"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik égitest fényének kell kb 8 perc a földig",
+    "retainedId": "q-bddb67a6d1992d63a940",
+    "replacedIds": [
+      "q-597422fd31cef4c71a35"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik ásvány a 10 es a mohs skálán",
+    "retainedId": "q-ec126d21550e9f7cc32b",
+    "replacedIds": [
+      "q-892346f6bdce4eaca201"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik fém folyékony normál szobahőmérsékleten",
+    "retainedId": "q-734eb6a557da31d6bdec",
+    "replacedIds": [
+      "q-9756022bc3ae98115642"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik gázból van a legtöbb a levegőben",
+    "retainedId": "q-20987a96bd455ecc8c94",
+    "replacedIds": [
+      "q-24b43144667821b159ee"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik elem vegyjele au",
+    "retainedId": "q-2c9696d8f1878a0fd0a7",
+    "replacedIds": [
+      "q-3d60bb7d5b47c2cca0e2"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik elem vegyjele w",
+    "retainedId": "q-817cfa99654ffa98cbd4",
+    "replacedIds": [
+      "q-88c579994296aa3ad60c"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "mi az emberi test legkeményebb anyaga",
+    "retainedId": "q-9bdf4a8be2742dd6dcc7",
+    "replacedIds": [
+      "q-4cfcd9556df4ecd5ea80"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "hány nyakcsigolyája van általában a zsiráfnak",
+    "retainedId": "q-8d94564580cedd7539e9",
+    "replacedIds": [
+      "q-40ff2f681cf2b12628ce"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik testrészünk a legnagyobb szervünk",
+    "retainedId": "q-3a793f26a0a65d58bbf3",
+    "replacedIds": [
+      "q-7c609399aae2c0660ded"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik csont a legkisebb az emberi testben",
+    "retainedId": "q-cfbafe2985c9e554b429",
+    "replacedIds": [
+      "q-6e81a37ebc00c78ed972"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "hány fokos egy derékszög",
+    "retainedId": "q-c2ee525095215e01372b",
+    "replacedIds": [
+      "q-a218bc475df7f6e06413"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik az egyetlen páros prímszám",
+    "retainedId": "q-f7e5a79438a2c2fea203",
+    "replacedIds": [
+      "q-4557f5362b62a219fde1"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "hány elemű egy bájt",
+    "retainedId": "q-a3e01450e143817adbe9",
+    "replacedIds": [
+      "q-9525fdad321a180052eb"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "mennyi a 2 tizedik hatványa",
+    "retainedId": "q-5ca14705dbb3417f3f55",
+    "replacedIds": [
+      "q-96541c6c5f65db2eefea"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik országban készült az origami",
+    "retainedId": "q-344e8b9a66f8cb1a44c4",
+    "replacedIds": [
+      "q-ac8340543e7059759dff"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik országban találták fel a papírt az ókorban",
+    "retainedId": "q-a91d67321fddaf36a2ea",
+    "replacedIds": [
+      "q-cc5a90bd377e45b8ec0d"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik ország nemzeti állata az egyszarvú",
+    "retainedId": "q-7a13d92c6e72be82a52d",
+    "replacedIds": [
+      "q-2382d787d5c9112fb000"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik országban van az ókori petra romvárosa",
+    "retainedId": "q-5136aec29401a9133dcb",
+    "replacedIds": [
+      "q-72bc1922c2c724613c97"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik országban található angkorvat",
+    "retainedId": "q-5aa10aec081837c713f8",
+    "replacedIds": [
+      "q-3f541b6b4ae7c99f9213"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik városban található a colosseum",
+    "retainedId": "q-a58bfcb06131809622f6",
+    "replacedIds": [
+      "q-150e0437f0c255c98d19"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik városban látható a sagrada família",
+    "retainedId": "q-eb04131f5879e68693eb",
+    "replacedIds": [
+      "q-33d47036853b1e32c0cd"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik városban áll az eiffel torony",
+    "retainedId": "q-c0e8987cf11de1d25354",
+    "replacedIds": [
+      "q-d9d8987ab7c91107f846"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik városban található a szabadság szobor",
+    "retainedId": "q-c110476776251c9c431a",
+    "replacedIds": [
+      "q-a7509dba275288b47e9c"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik városban áll a burdzs kalifa",
+    "retainedId": "q-35d9462d5c8502b93bf9",
+    "replacedIds": [
+      "q-01215d1ba0f30f7526ee"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik sportban használják a tollaslabdát",
+    "retainedId": "q-5753585cf6e767574bb2",
+    "replacedIds": [
+      "q-e43dc4e320ebd04402d1"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "hány bábuja van egy játékosnak a sakk kezdőállásában",
+    "retainedId": "q-ab540012f0b5d0aa43e9",
+    "replacedIds": [
+      "q-73ede63a0c0047d5ca10"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "hány lyukú a szabványos teljes golfkör",
+    "retainedId": "q-61d286569250d1d17012",
+    "replacedIds": [
+      "q-bdfa170a35ebe74d5d05"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik sportághoz kötődik wimbledon",
+    "retainedId": "q-1551a0b0baa98a9344d7",
+    "replacedIds": [
+      "q-23a98e59a78b98ffd54a"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik sportban használják a strike kifejezést a bábuk ledöntésére",
+    "retainedId": "q-8ce287ad038b8a74b07f",
+    "replacedIds": [
+      "q-1cc5615753e0459ac5bd"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik évben lépett ember először a holdra",
+    "retainedId": "q-1aa9f012d238e1390f2e",
+    "replacedIds": [
+      "q-5c4ca552189479bb584a"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik évben jelent meg az első iphone",
+    "retainedId": "q-78be8278f00ad9ad1499",
+    "replacedIds": [
+      "q-1d4771a5e47e30743f9c"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik évben jelent meg a tetris",
+    "retainedId": "q-c539a0726c04e44cb11f",
+    "replacedIds": [
+      "q-2e92a28f0fbe43b413c2"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik cég kezdte pályáját hanafuda játékkártyákkal",
+    "retainedId": "q-ee5c016881c3ed3b2c86",
+    "replacedIds": [
+      "q-665a586d189ced1f069e"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik hangszerhez kapcsolódik a fender stratocaster",
+    "retainedId": "q-1eed9a10fd3253e8c402",
+    "replacedIds": [
+      "q-f0d93e1d4e3b9097c1bb"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik együttes borítóján látható prizma a dark side of the moon albumon",
+    "retainedId": "q-a6e6a5e707adc074470c",
+    "replacedIds": [
+      "q-32f603fb51e0c02db3a8"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik zenei utasítás jelent halk előadást",
+    "retainedId": "q-8fed33b4d9d2b50616ec",
+    "replacedIds": [
+      "q-404b2a43edecf627b6ba"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik hangszernek van általában 88 billentyűje",
+    "retainedId": "q-a964be890863b349020c",
+    "replacedIds": [
+      "q-4cdc98cc384cbd04142c"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "hány szíve van a földigilisztának a köznyelvben szívként emlegetett aortaívekből",
+    "retainedId": "q-0c346abd6298712291f1",
+    "replacedIds": [
+      "q-cf6c99af0560044883ee"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik rovar képes tánccal jelezni a táplálék helyét",
+    "retainedId": "q-1ceb3f43380fe3e5a420",
+    "replacedIds": [
+      "q-f18dc238b77def676cd8"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik állat színe függhet a táplálék karotinoidjaitól",
+    "retainedId": "q-bde70cf5e17bc257da86",
+    "replacedIds": [
+      "q-f9cb54c2bee896b510f0"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik állatnak fekete a bőre a fehér szőr alatt",
+    "retainedId": "q-7fe4badacadbb3928b76",
+    "replacedIds": [
+      "q-ced79642b149ba1505d3"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik állat vázának nagy része porc",
+    "retainedId": "q-d40e7ba543b96f564c57",
+    "replacedIds": [
+      "q-f684643129904c8c8096"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik kontinenst nem lakják őshonos szárazföldi hangyák",
+    "retainedId": "q-22deebb26f452a19f4b8",
+    "replacedIds": [
+      "q-7480b2663ffdcb95bc5e"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik a föld legnagyobb sivataga a jégsivatagokat is beleszámítva",
+    "retainedId": "q-eadfb83bb8460d36b56b",
+    "replacedIds": [
+      "q-790576320ce4f1176775"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik a legnagyobb óceán",
+    "retainedId": "q-bad8e645d8db25d6dd54",
+    "replacedIds": [
+      "q-91ef183d4ec411740a41"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik a világ legnagyobb szigete ausztráliát kontinensnek számítva",
+    "retainedId": "q-2448628b0a041860538c",
+    "replacedIds": [
+      "q-b50a6992b4612b9e18dc"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik kontinensen található az atacama sivatag",
+    "retainedId": "q-4fea4ecb384fd99b0968",
+    "replacedIds": [
+      "q-0f844a8230f7c93594a9"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik filmben szerepel a delorean időgép",
+    "retainedId": "q-2c9a24563819a6659c08",
+    "replacedIds": [
+      "q-e77a06691fdc0b8fd5e2"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik filmben van a beszélő wilson röplabda",
+    "retainedId": "q-2ed695d6351bfb1a6956",
+    "replacedIds": [
+      "q-19f29e507f8109489576"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik filmben jelenik meg a piros pirula vagy kék pirula döntés",
+    "retainedId": "q-da76f5daabeb115057e4",
+    "replacedIds": [
+      "q-91f290af6b41a6b51b30"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik film főszereplője egy szakácsnak készülő patkány",
+    "retainedId": "q-8370862796a4faf068f4",
+    "replacedIds": [
+      "q-2777af91283621196d8b"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik filmben egy robot a földön szemetet tömörít",
+    "retainedId": "q-78f73b32fcee84993534",
+    "replacedIds": [
+      "q-f7fcdc8eabec6cbe0bb1"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik ország zászlaján van juharlevél",
+    "retainedId": "q-dd68466150e8ba6576fc",
+    "replacedIds": [
+      "q-ab622217197819fdc3fc"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik ország konyhájához kötődik a kimcsi",
+    "retainedId": "q-bdd1914ed6c4f269e91a",
+    "replacedIds": [
+      "q-3e84cbe65f90c0223857"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik ország konyhájához kötődik a paella",
+    "retainedId": "q-501d0a4337652fb3c318",
+    "replacedIds": [
+      "q-d0a55cd0acda3917d133"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  },
+  {
+    "originalQuestionKey": "melyik ország konyhájához kötődik a pho",
+    "retainedId": "q-a4867798939dea920800",
+    "replacedIds": [
+      "q-28e8aef4ef684a7433b5"
+    ],
+    "status": "replaced-with-sourced-new-questions"
+  }
+]

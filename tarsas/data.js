@@ -259,7 +259,7 @@ window.TARSAS_DATA = (function () {
   ].map(([name, roles]) => ({ name, roles: roles.split(', ') }));
 
   const never = {
-    light: { name: 'Light', items: L(`
+    light: { name: 'Könnyed', items: L(`
       aludtam el moziban.
       énekeltem karaokén.
       sütöttem kenyeret.
@@ -312,7 +312,7 @@ window.TARSAS_DATA = (function () {
       stoppoltam.
       voltam másik kontinensen.
       utaztam egyedül külföldre.
-      vesztették el a bőröndömet.
+      maradtam bőrönd nélkül, mert a légitársaság elkeverte.
       aludtam autóban egy utazás alatt.
       ettem olyat külföldön, amit nem tudtam megnevezni.
       fürödtem éjjel a tengerben.
@@ -335,7 +335,7 @@ window.TARSAS_DATA = (function () {
       adtam tovább kapott ajándékot.
       googliztam magamat.
       mondtam valakinek, hogy „te is”, amikor a pincér azt mondta: jó étvágyat.
-      hazudtam beteget, hogy ne kelljen elmennem valahova.
+      játszottam beteget, hogy ne kelljen elmennem valahova.
       hallgattam ki mások veszekedését a falon át.
       ettem meg valaki más kajáját a közös hűtőből.
       kaptam rajta magamat, hogy a tükörben gyakorlok egy vitát.
@@ -345,7 +345,7 @@ window.TARSAS_DATA = (function () {
       csókolóztam valakivel ebben a szobában.
       küldtem pikáns fotót.
       feküdtem le valakivel az első randin.
-      volt egyéjszakás kalandom.
+      mentem bele egyéjszakás kalandba.
       csókoltam meg egy barátom exét.
       szakítottam üzenetben.
       hazudtam arról, hány partnerem volt.
@@ -439,10 +439,10 @@ window.TARSAS_DATA = (function () {
       tartja a legtöbb partner rekordját a társaságban?
       kezdeményez először?
       felejti el a randija nevét?
-      buknak le a szomszédok miatt, mert túl hangosak?
+      bukik le, mert a szomszédok is hallják?
       ír erotikus regényt?
       flörtöl a pincérrel a párja előtt?
-      csinál strip táncot egy buliban?
+      ad elő vetkőzős táncot egy buliban?
       költ el egy vagyont egy első randira?
       lép le valakivel ebből a buliból?
       vallja be ma este, kibe szerelmes?`) }

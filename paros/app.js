@@ -108,7 +108,7 @@ const GAMES = {
   wish: {
     name: 'Titkos kívánság',
     symbol: '✧',
-    desc: 'Mindketten titokban leírtok egy kívánságot. Csak akkor derül ki, ha ugyanarra vágytok.',
+    desc: 'Mindketten titokban leírtok egy kívánságot. Akkor látjátok egymásét, ha ugyanazt a témát választjátok.',
     type: 'wish',
     time: '5 perc',
     adult: true
@@ -373,7 +373,7 @@ const btn = (action, label, value = '', primary = false) =>
   `<button class="btn${primary ? ' primary' : ''}" data-a="${action}" data-v="${value}">${label}</button>`;
 const back = () => '<a class="back small" href="#home">← A játékokhoz</a>';
 const progress = s =>
-  `${s.short ? `<p class="muted small">A határaitok miatt ez a kör ${s.deck.length} kártyás.</p>` : ''}<div class="counter">${esc(s.packName)} · ${s.pos + 1} / ${s.deck.length}${s.opts.score ? ` · ${esc(s.names[0])} ${s.points[0]} – ${s.points[1]} ${esc(s.names[1])}` : ''}</div><progress max="${s.deck.length}" value="${s.pos + 1}" aria-label="Haladás"></progress>`;
+  `${s.short ? `<p class="muted small">A mostani szűrőkkel ez a kör ${s.deck.length} kártyás.</p>` : ''}<div class="counter">${esc(s.packName)} · ${s.pos + 1} / ${s.deck.length}${s.opts.score ? ` · ${esc(s.names[0])} ${s.points[0]} – ${s.points[1]} ${esc(s.names[1])}` : ''}</div><progress max="${s.deck.length}" value="${s.pos + 1}" aria-label="Haladás"></progress>`;
 const pass = () =>
   `<div class="actions">${btn('pass', 'Passzolok')}${btn('stop', 'Kör lezárása')}</div><p class="muted small">Passzolni bármikor lehet, indoklás nélkül. Egy válasz sem ígéret vagy kötelezettség.</p>`;
 const MOODS = { talk: 'Beszélgetős', laugh: 'Nevetős', romance: 'Romantikus', play: 'Játékos', spicy: 'Pajzán' };
@@ -558,7 +558,7 @@ function setup(key) {
     spicy = filter === 'adult' ? packsFor(key).find(p => SPICY.has(p.id)) : null,
     pack = packFor(key, packChoice[key] || g.defaultPack || spicy?.id || 'base'),
     size = roundChoice[key] || defaultLength(key);
-  return `${back()}<div class="hero"><span class="eyebrow">${g.time} · Ketten</span><h1>${g.name}</h1><p>${g.desc}</p></div><section class="panel"><h2>Így játsszatok</h2><p>${g.type === 'talk' ? 'Felváltva kaptok egy kérdést. Hallgassátok meg egymást, időkorlát és pontozás nélkül. A kör bármikor lezárható.' : g.type === 'truth' ? 'Felváltva választotok igazságot vagy kihívást. A megjelenő ötletet közösen mérlegeljétek; érintés csak külön, kölcsönös beleegyezéssel történjen. Teljesítés és passzolás után sincs pont vagy büntetés.' : g.type === 'quiz' ? 'Mindketten titokban megadjátok a saját válaszotokat, és megtippelitek a másikét is. A második játékos csak az összes saját válasza és tippje után láthatja az eredményt. Minden helyes tipp 1 pont.' : g.type === 'match' ? 'Mindketten külön válaszoltok a kiválasztott ötletekre: igen, nem vagy talán. A passz is külön lehetőség. Kizárólag a két igenből születő egyezések látszanak; a többi egyéni válasz soha. Az egyezés beszélgetési lehetőség, nem vállalás.' : pack.adult ? 'Mindketten titokban választotok a kérdéseknél. A végén csak azok a kérdések látszanak, ahol ugyanazt választottátok; a többi egyéni válasz soha. A passz kimarad.' : 'Mindketten titokban választotok a kérdéseknél. A végén a válaszaitok együtt jelennek meg; eltérni is teljesen rendben van. A passz kimarad az összehasonlításból.'}</p><p class="muted small">A telefon átadásakor takarjuk a válaszokat. Újratöltéskor a kör és a válaszok törlődnek. Kényes beszélgetéshez nyugodt, közösen választott pillanatot keressetek.</p></section><form class="panel" data-a="start" data-v="${key}">${
+  return `${back()}<div class="hero"><span class="eyebrow">${g.time} · Ketten</span><h1>${g.name}</h1><p>${g.desc}</p></div><section class="panel"><h2>Így játsszatok</h2><p>${g.spin ? 'A pörgetés egy mozdulatot, egy testrészt és egy időtartamot ad. Felváltva kerültök sorra. Az időzítőt ti indítjátok. Minden ötlethez közös igen kell; passzolni szabad, pontozás nincs.' : g.dice ? 'A dobás pózt, helyszínt és időtartamot ad. Felváltva kerültök sorra. Az időzítőt ti indítjátok. Minden ötlethez közös igen kell; passzolni szabad, pontozás nincs.' : key === 'scene' ? 'Kaptok két szerepet, egy helyszínt és egy kezdőmondatot. Osszátok ki a szerepeket, és vigyétek tovább a jelenetet. A kártyán szereplő csavart félidőben hozzátok be. Az időzítőt ti indítjátok. Bármelyik jelenet passzolható, pontozás nincs.' : g.type === 'talk' ? 'Felváltva kaptok egy kérdést. Hallgassátok meg egymást, időkorlát és pontozás nélkül. A kör bármikor lezárható.' : g.type === 'truth' ? 'Felváltva választotok igazságot vagy kihívást. Beszéljétek meg, hogy mindkettőtöknek van-e kedve hozzá. Érintéshez is mindig közös igen kell. Alapból nincs pontozás. Ha bekapcsoljátok, az igazság 1, a kihívás 2 pontot ér; a passz 0 pont, büntetés nélkül.' : g.type === 'quiz' ? 'Mindketten titokban megadjátok a saját válaszotokat, és megtippelitek a másikét is. A második játékos csak az összes saját válasza és tippje után láthatja az eredményt. Minden helyes tipp 1 pont.' : g.type === 'wish' ? 'Mindketten titokban választotok egy témát, és leírjátok a kívánságotokat. Azonos témánál mindkét kívánság megjelenik. Eltérő témánál egyiket sem mutatjuk meg, és töröljük őket. Az egyezés nem közös vállalás.' : g.type === 'match' ? 'Mindketten külön válaszoltok a kiválasztott ötletekre: igen, nem vagy talán. A passz is külön lehetőség. Kizárólag a két igenből születő egyezések látszanak; a többi egyéni válasz soha. Az egyezés beszélgetési lehetőség, nem vállalás.' : pack.adult ? 'Mindketten titokban választotok a kérdéseknél. A végén csak azok a kérdések látszanak, ahol ugyanazt választottátok; a többi egyéni válasz soha. A passz kimarad.' : 'Mindketten titokban választotok a kérdéseknél. A végén a válaszaitok együtt jelennek meg; eltérni is teljesen rendben van. A passz kimarad az összehasonlításból.'}</p><p class="muted small">A telefon átadásakor takarjuk a válaszokat. Újratöltéskor a kör és a válaszok törlődnek. Kényes beszélgetéshez nyugodt, közösen választott pillanatot keressetek.</p></section><form class="panel" data-a="start" data-v="${key}">${
     packsFor(key).length > 1
       ? `<label for="pack-select">Kérdéscsomag<select id="pack-select" name="pack" data-pack-game="${key}">${packsFor(
           key
@@ -571,7 +571,7 @@ function setup(key) {
   }<label for="round-length">Körhossz<select id="round-length" name="rounds">${lengths(key)
     .map(
       n =>
-        `<option value="${n}" ${n === size ? 'selected' : ''}>${n} ${g.type === 'truth' ? 'kártya' : g.type === 'talk' ? 'kérdés' : 'kérdés fejenként'}${n === lengths(key)[0] ? ' · rövid' : n === defaultLength(key) ? ' · normál' : ' · hosszú'}</option>`
+        `<option value="${n}" ${n === size ? 'selected' : ''}>${n} ${g.spin ? 'pörgetés' : g.dice ? 'dobás' : key === 'scene' ? 'jelenet' : g.type === 'wish' ? 'kívánság fejenként' : g.type === 'truth' ? 'kártya' : g.type === 'talk' ? 'kérdés' : 'kérdés fejenként'}${n === lengths(key)[0] ? ' · rövid' : n === defaultLength(key) ? ' · normál' : ' · hosszú'}</option>`
     )
     .join(
       ''
@@ -778,7 +778,7 @@ function limitsFor(key) {
 }
 function limits(s) {
   const limits = limitsFor(s.key);
-  return `<div class="counter">${esc(s.names[s.limitPlayer])} · Határaid</div><div class="panel"><h2>Mi az, ami most nem fér bele?</h2><p class="muted">Ezek a kártyák nem kerülnek a pakliba. Senki nem látja, ki mit jelölt; legfeljebb annyi derül ki, ha rövidebb lett a kör.</p></div><div class="choices">${limits.map(([id, label]) => `<button class="btn${s.draft.has(id) ? ' selected' : ''}" aria-pressed="${s.draft.has(id)}" data-a="limit" data-v="${id}">${esc(label)}</button>`).join('')}</div>${btn('limitsDone', s.draft.size ? 'Kész, jöhet a másik' : 'Mindent vállalok', '', true)}`;
+  return `<div class="counter">${esc(s.names[s.limitPlayer])} · Határaid</div><div class="panel"><h2>Mi az, ami most nem fér bele?</h2><p class="muted">Ezek a kártyák nem kerülnek a pakliba. Egymás jelöléseit nem látjátok; legfeljebb annyi derül ki, ha rövidebb lett a kör.</p></div><div class="choices">${limits.map(([id, label]) => `<button class="btn${s.draft.has(id) ? ' selected' : ''}" aria-pressed="${s.draft.has(id)}" data-a="limit" data-v="${id}">${esc(label)}</button>`).join('')}</div>${btn('limitsDone', s.draft.size ? (s.limitPlayer === 0 ? 'Kész, jöhet a másik' : 'Kész, kezdhetjük') : 'Most nem zárok ki témát', '', true)}`;
 }
 const WISH_CATS = [
   'Romantikus este',
@@ -792,10 +792,10 @@ const WISH_CATS = [
   'Valami, amit még sosem csináltunk'
 ];
 function wishView(s) {
-  return `<div class="counter">${esc(s.names[s.player])} · Titkos kívánság</div><form class="panel" data-a="wishSave"><h2>Mire vágysz most?</h2><p class="muted small">Válassz egy témát, és írd le pár szóban. A kívánságod csak akkor derül ki, ha a másik ugyanazt a témát választja; különben senki nem látja.</p><label for="wish-cat">Téma<select id="wish-cat" name="cat">${WISH_CATS.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join('')}</select></label><label for="wish-text">A kívánságod<textarea id="wish-text" name="text" maxlength="140" rows="3" required></textarea></label><button class="btn primary">Titokban elmentem</button></form>`;
+  return `<div class="counter">${esc(s.names[s.player])} · Titkos kívánság</div><form class="panel" data-a="wishSave"><h2>Mire vágysz most?</h2><p class="muted small">Válassz egy témát, és írd le pár szóban. A kívánságod csak akkor derül ki, ha a másik ugyanazt a témát választja; különben az eredménynél rejtve marad.</p><label for="wish-cat">Téma<select id="wish-cat" name="cat">${WISH_CATS.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join('')}</select></label><label for="wish-text">A kívánságod<textarea id="wish-text" name="text" maxlength="140" rows="3" required></textarea></label><button class="btn primary">Titokban elmentem</button></form>`;
 }
 function cover(s) {
-  return `${s.short ? `<p class="muted small">A határaitok miatt ez a kör ${s.deck.length} kártyás.</p>` : ''}${handoffCard(GAMES[s.key].name + ' · Titkos válasz', s.names[s.player], 'A másik játékos forduljon el. A választ csak akkor mutatjuk, amikor biztonságosan nálad van a készülék.', 'open', 'Nálam van a telefon, mutasd')}`;
+  return `${s.short ? `<p class="muted small">A mostani szűrőkkel ez a kör ${s.deck.length} kártyás.</p>` : ''}${handoffCard(GAMES[s.key].name + ' · Titkos válasz', s.names[s.player], 'A másik játékos forduljon el. Csak te nézd a következő kérdést vagy feladatot!', 'open', 'Nálam van a telefon, mutasd')}`;
 }
 function play() {
   const html = playView(),
@@ -817,14 +817,14 @@ function playView() {
   if (s.phase === 'wish') return wishView(s);
   if (s.phase === 'limits') return limits(s);
   if (s.phase === 'empty')
-    return `<div class="panel"><h2>Ebben a csomagban most nem maradt kártya</h2><p>A határaitok mindent kizártak. Válasszatok másik csomagot, vagy kezdjétek újra.</p></div>${btn('clear', 'Vissza a játékokhoz', '', true)}`;
+    return `<div class="panel"><h2>Ebben a csomagban most nem maradt kártya</h2><p>A mostani szűrőkkel nem maradt feladvány. Válasszatok másik csomagot, vagy módosítsátok a beállításokat.</p></div>${btn('clear', 'Vissza a játékokhoz', '', true)}`;
   if (s.phase === 'halt')
     return `<div class="card"><h2>Megálltunk.</h2><p>Semmit nem kell megmagyarázni. Igyatok egy pohár vizet, öleljétek meg egymást, ha jólesik.</p></div>${btn('haltResume', 'Folytatjuk')}${btn('haltGentle', 'Szelídebb csomaggal tovább', '', true)}${btn('haltEnd', 'Vége a körnek')}`;
   if (s.phase === 'cover') return cover(s);
   if (s.key === 'jackpot' && s.phase === 'talk') return jackpotPlay(s);
   if (s.phase === 'talk') {
     const q = s.type === 'truth' ? s.prompt : s.deck[s.pos];
-    return `<div class="counter">${esc(GAMES[s.key].name)} · ${esc(s.names[s.pos % 2])} köre</div>${progress(s)}<div class="card"><span class="eyebrow">${s.type === 'truth' ? (s.kind === 'truth' ? 'Igazság' : s.kind === 'dare' ? 'Kihívás' : 'Te választasz') : GAMES[s.key].spin ? 'Pörgetés' : GAMES[s.key].dice ? 'Dobás' : 'Beszélgetőkártya'}</span><div class="question">${q ? esc(q.t) : 'Igazságot mondasz vagy kihívást választasz?'}</div>${photoNote(q)}</div>${q?.detail ? `<ul class="scene-detail">${q.detail.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${s.follow ? `<p class="follow">↳ ${esc(s.follow)}</p>` : ''}${timerView(q)}${q ? cardTools(s, q) : ''}${s.type === 'truth' && !q ? `<div class="actions">${btn('draw', 'Igazság', 'truth', true)}${btn('draw', 'Kihívás', 'dare')}</div>` : btn('next', s.type === 'truth' ? 'Kész, következő kör' : GAMES[s.key].spin ? 'Kész, jöhet a következő pörgetés' : GAMES[s.key].dice ? 'Kész, dobunk újra' : 'Beszélgettünk, jöhet a következő', '', true)}${pass()}`;
+    return `<div class="counter">${esc(GAMES[s.key].name)} · ${esc(s.names[s.pos % 2])} köre</div>${progress(s)}<div class="card"><span class="eyebrow">${s.type === 'truth' ? (s.kind === 'truth' ? 'Igazság' : s.kind === 'dare' ? 'Kihívás' : 'Te választasz') : GAMES[s.key].spin ? 'Pörgetés' : GAMES[s.key].dice ? 'Dobás' : s.key === 'scene' ? 'Jelenet' : 'Beszélgetőkártya'}</span><div class="question">${q ? esc(q.t) : 'Igazságot mondasz vagy kihívást választasz?'}</div>${photoNote(q)}</div>${q?.detail ? `<ul class="scene-detail">${q.detail.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${s.follow ? `<p class="follow">↳ ${esc(s.follow)}</p>` : ''}${timerView(q)}${q ? cardTools(s, q) : ''}${s.type === 'truth' && !q ? `<div class="actions">${btn('draw', 'Igazság', 'truth', true)}${btn('draw', 'Kihívás', 'dare')}</div>` : btn('next', s.pos + 1 >= s.deck.length ? 'Kész, végeredmény' : s.type === 'truth' ? 'Kész, következő kör' : GAMES[s.key].spin ? 'Kész, jöhet a következő pörgetés' : GAMES[s.key].dice ? 'Kész, dobunk újra' : s.key === 'scene' ? 'Kész, jöhet a következő jelenet' : 'Beszélgettünk, jöhet a következő', '', true)}${pass()}`;
   }
   const q = s.deck[s.pos],
     isQuiz = s.type === 'quiz';
@@ -882,8 +882,8 @@ function resolve(s) {
 function result(s) {
   if (s.type === 'wish')
     return s.wishCat
-      ? `<div class="hero"><span class="eyebrow">Titkos kívánság · ${esc(s.wishCat)}</span><h1>Ugyanarra vágytok.</h1><p>Mindketten ezt a témát választottátok. Egy közös vágy nem ígéret: beszéljétek meg, most is jólesne-e.</p></div><div class="panel">${s.rows.map((r, i) => `<div class="match-item"><h3>${esc(s.names[i])}</h3><p>${esc(r.text)}</p></div>`).join('')}</div>${btn('restart', 'Új kör', '', true)}${btn('clear', 'Törlés és vissza')}`
-      : `<div class="hero"><span class="eyebrow">Titkos kívánság</span><h1>Most másra vágytok.</h1><p>A kívánságaitokat nem mutatjuk meg, és már nincsenek is meg. Semmit sem kell megmagyarázni.</p></div>${btn('restart', 'Új kör', '', true)}${btn('clear', 'Vissza')}`;
+      ? `<div class="hero"><span class="eyebrow">Titkos kívánság · ${esc(s.wishCat)}</span><h1>Közös témát választottatok.</h1><p>Ez még nem közös vállalás: beszéljétek meg, melyik ötlethez van most mindkettőtöknek kedve.</p></div><div class="panel">${s.rows.map((r, i) => `<div class="match-item"><h3>${esc(s.names[i])}</h3><p>${esc(r.text)}</p></div>`).join('')}</div>${btn('restart', 'Új kör', '', true)}${btn('clear', 'Törlés és vissza')}`
+      : `<div class="hero"><span class="eyebrow">Titkos kívánság</span><h1>Most más témát választottatok.</h1><p>A kívánságaitokat nem mutatjuk meg, és már nincsenek is meg. Semmit sem kell megmagyarázni.</p></div>${btn('restart', 'Új kör', '', true)}${btn('clear', 'Vissza')}`;
   if (s.type === 'talk' || s.type === 'truth')
     return `<div class="hero"><span class="eyebrow">Egy közös pillanat</span><h1>Ennyi is számít.</h1><p>${s.count} kártyánál időztetek el, ${s.skipped} kártyát passzoltatok.${s.opts.score ? ` Pontok: ${esc(s.names[0])} ${s.points[0]}, ${esc(s.names[1])} ${s.points[1]}.` : ''} Köszönjétek meg egymásnak, amit megosztottatok.</p></div>${arcNext()}${btn('restart', 'Új kör', '', !arcStep())}${btn('clear', 'Kör törlése és vissza')}`;
   const matches = s.rows.filter(x => x.same).length;
@@ -911,7 +911,7 @@ const FOLLOW = {
 };
 const photoNote = c =>
   c?.tags?.includes('foto')
-    ? '<p class="muted small">A kép vagy a videó a telefonon és a felhőben is megmarad. Csak akkor készítsétek el, ha ezt mindketten vállaljátok.</p>'
+    ? '<p class="muted small">A kép vagy a videó megmaradhat a telefonon, és bekapcsolt szinkronnál a felhőbe is kerülhet. Csak akkor készítsétek el, ha ezt mindketten szeretnétek.</p>'
     : '';
 const hasHuVoice = () => {
   try {
@@ -1049,7 +1049,7 @@ function jackpotPlay(s) {
   const j = s.jp, r = j.result, J = window.PAIR_JACKPOT;
   if (j.blocked) return `<section class="panel"><h2>Módosítsátok a játékbeállításokat</h2><p>A közös határok miatt egy kategória kiürült, vagy a jackpot kimaradt. A dobás előtt válasszatok másik jutalmat, illetve feladatokat.</p>${btn('jackpotEdit','Vissza a beállításokhoz','',true)}</section>`;
   const labels = r ? r.faces.map(i=>J.categories[i].name).join(' · ') : 'Várnak a kockák';
-  return `<section class="jackpot-machine${r?.kind==='jackpot'&&!j.rolling?' is-jackpot':''}" aria-label="Vágyjackpot"><div class="jackpot-topline"><span class="eyebrow">Vágyjackpot</span><span>${s.pos+1} / ${s.length}</span></div><h2>${esc(s.names[s.pos%2])} köre</h2><div class="jackpot-stage" aria-hidden="true"><div class="jackpot-symbols">${(r?r.faces:[0,2,5]).map(i=>`<span>${J.categories[i].symbol}</span>`).join('')}</div><div class="jackpot-canvas"></div></div><p class="jackpot-labels">${j.rolling?'Pörög a szerencse…':esc(labels)}</p><div class="jackpot-outcome" role="status" aria-live="polite">${j.rolling?'<h3>Mindjárt megállnak a kockák</h3>':r?`<span class="eyebrow">${r.kind==='jackpot'?'Jackpot · A közös főnyeremény':r.kind==='pair'?'Dupla jel · Te választasz':'A dobás ajándéka'}</span>${r.chosen!==null?`<p class="question">${esc(r.tasks[r.chosen])}</p>`:`<h3>Melyikhez van kedvetek?</h3><div class="jackpot-choices">${r.tasks.map((t,i)=>btn('jackpotChoose',esc(t),String(i))).join('')}</div>`}`:'<h3>Egy dobásnyi kíváncsiság</h3><p>Minden jel egy közös lehetőség.</p>'}</div>${!r?btn('jackpotRoll','Dobjunk!','',true):j.rolling?'<button class="btn primary" disabled>Dobás folyamatban…</button>':`<div class="actions">${r.chosen!==null?btn('jackpotNext','Kész, következő játékos','',true):''}${btn('jackpotPass','Passz, következő játékos')}</div>`}<p class="small muted">A nyeremény is csak lehetőség. Bármikor mondhattok nemet.</p></section>${btn('jackpotEnd','Lezárjuk az estét')}`;
+  return `<section class="jackpot-machine${r?.kind==='jackpot'&&!j.rolling?' is-jackpot':''}" aria-label="Vágyjackpot"><div class="jackpot-topline"><span class="eyebrow">Vágyjackpot</span><span>${s.pos+1} / ${s.length}</span></div><h2>${esc(s.names[s.pos%2])} köre</h2><div class="jackpot-stage" aria-hidden="true"><div class="jackpot-symbols">${(r?r.faces:[0,2,5]).map(i=>`<span>${J.categories[i].symbol}</span>`).join('')}</div><div class="jackpot-canvas"></div></div><p class="jackpot-labels">${j.rolling?'Pörög a szerencse…':esc(labels)}</p><div class="jackpot-outcome" role="status" aria-live="polite">${j.rolling?'<h3>Mindjárt megállnak a kockák</h3>':r?`<span class="eyebrow">${r.kind==='jackpot'?'Jackpot · A közös főnyeremény':r.kind==='pair'?'Dupla jel · Te választasz':'A dobás ajándéka'}</span>${r.chosen!==null?`<p class="question">${esc(r.tasks[r.chosen])}</p>`:`<h3>Melyikhez van kedvetek?</h3><div class="jackpot-choices">${r.tasks.map((t,i)=>btn('jackpotChoose',esc(t),String(i))).join('')}</div>`}`:'<h3>Egy dobásnyi kíváncsiság</h3><p>Minden jel egy közös lehetőség.</p>'}</div>${!r?btn('jackpotRoll','Dobjunk!','',true):j.rolling?'<button class="btn primary" disabled>Dobás folyamatban…</button>':`<div class="actions">${r.chosen!==null?btn('jackpotNext',s.pos + 1 >= s.length ? 'Kész, végeredmény' : 'Kész, következő játékos','',true):''}${btn('jackpotPass',s.pos + 1 >= s.length ? 'Passz, végeredmény' : 'Passz, következő játékos')}</div>`}<p class="small muted">A nyeremény is csak lehetőség. Bármikor mondhattok nemet.</p></section>${btn('jackpotEnd','Lezárjuk az estét')}`;
 }
 function jackpotResult(s) {
   return `<section class="hero"><span class="eyebrow">Vágyjackpot · Közös este</span><h1>Az együtt töltött idő a nyeremény.</h1><p>${s.jp.rolls} dobás · ${s.count} elfogadott feladat · ${s.skipped} passz · ${s.jp.jackpots} jackpot</p><p class="muted">A feladatokat és a saját szövegeket a kör törlésével elengedjük.</p></section>${btn('restart','Új kör ugyanezekkel a beállításokkal','',true)}${btn('clear','Kör törlése és vissza')}`;

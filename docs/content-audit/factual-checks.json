@@ -1,0 +1,1045 @@
+[
+  {
+    "id": "q-f7ad2b5f729a4aa10a7b",
+    "source": "https://www.eeaa.gov.eg/Uploads/Reports/Files/20221117102829176.pdf",
+    "sourceScope": "Country Profile, 1.1: Egyiptom két kontinensen fekszik, területének nagyobb része Afrikában",
+    "checkedOn": "2026-11-29",
+    "answer": "Afrika",
+    "question": "Melyik kontinensen fekszik Egyiptom területének nagyobb része?"
+  },
+  {
+    "id": "q-98ff7694f7e367dc8c55",
+    "source": "https://www.worldaquatics.com/athletes/1001621/michael-phhelps/medals",
+    "sourceScope": "2004–2016",
+    "checkedOn": "2026-11-29",
+    "answer": "Michael Phelps",
+    "question": "Melyik úszó nyert 23 olimpiai aranyérmet 2004 és 2016 között?"
+  },
+  {
+    "id": "q-93fada9252c5d74916f9",
+    "source": "https://awardsdatabase.oscars.org/Help/Statistics?file=Gen-NomsFacts.pdf",
+    "sourceScope": "2016, 88. díjátadó után",
+    "checkedOn": "2026-11-29",
+    "answer": "Walt Disney",
+    "question": "Ki vezette az Oscar-díjas személyek örökranglistáját az Akadémia 2016-os összesítésében?"
+  },
+  {
+    "id": "q-7cde2e8e9ca5cb39f190",
+    "source": "https://www.oscars.org/sites/oscars/files/90th-oscars_sidebars.pdf",
+    "sourceScope": "2018, 90. díjátadó jelölései",
+    "checkedOn": "2026-11-29",
+    "answer": "Meryl Streep",
+    "question": "Melyik színésznő kapta meg a 21. Oscar-jelölését 2018-ban?"
+  },
+  {
+    "id": "q-4832933eb9398cd37676",
+    "source": "https://www.unfpa.org/sites/default/files/2023-05/Population%20Dynamics%20%26%20Data%20Evaluation%20Volume%203.pdf",
+    "sourceScope": "2023",
+    "checkedOn": "2026-11-29",
+    "answer": "Nigéria",
+    "question": "Melyik volt Afrika legnépesebb országa 2023-ban?"
+  },
+  {
+    "id": "q-ed0e57ed14a73071dd24",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "Egy teljes nappal-éjszaka ciklus 176 földi nap.",
+    "checkedOn": "2026-11-30",
+    "answer": "176",
+    "question": "Hány földi nap telik el két egymást követő napkelte között a Merkúron, átlagosan?"
+  },
+  {
+    "id": "q-4a04e86bc6f59eb8db03",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "A felszíni lépcsők a hűlő belső rész összehúzódásával emelkedtek ki.",
+    "checkedOn": "2026-11-30",
+    "answer": "A belseje hűlés közben összehúzódott",
+    "question": "Mitől keletkeztek a Merkúr hosszú felszíni sziklafalai?"
+  },
+  {
+    "id": "q-0bca33c5319cfe6e1e0d",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "A kráterek névadói elhunyt alkotók, például írók és zenészek.",
+    "checkedOn": "2026-11-30",
+    "answer": "Elhunyt művészekről, írókról és zenészekről",
+    "question": "Kikről nevezik el a Merkúr krátereit?"
+  },
+  {
+    "id": "q-9fd57707830df93dc03c",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "A becsapódás finomra tört kőzete messzire szóródik, és jobban veri vissza a fényt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Becsapódáskor kidobott, összezúzott kőzetből",
+    "question": "Miből áll a Merkúr krátereitől szétfutó világos sugársávok anyaga?"
+  },
+  {
+    "id": "q-dbe0e4955afb69acd801",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "A Merkúrnak sűrű légkör helyett ritka exoszférája van.",
+    "checkedOn": "2026-11-30",
+    "answer": "Exoszférának",
+    "question": "Minek nevezik a Merkúr rendkívül ritka, külső gázburkát?"
+  },
+  {
+    "id": "q-8fb0981ca6f22d9dce45",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A 2002 VE jelölést egy illusztrátor Zoozve alakban olvasta vissza; a név 2024-ben hivatalos lett.",
+    "checkedOn": "2026-11-30",
+    "answer": "Egy félreolvasott kézírásos jelölésből",
+    "question": "Honnan ered a Vénusz kísérőjének számító Zoozve kisbolygó furcsa neve?"
+  },
+  {
+    "id": "q-bbc978c1ea612f51be41",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A kvázihold a Nap körül kering, miközben a bolygó közelében marad.",
+    "checkedOn": "2026-11-30",
+    "answer": "A Nap körül kering, miközben a Vénusz közelében marad",
+    "question": "Milyen pályán mozog a Zoozve, amelyet a Vénusz kváziholdjának neveznek?"
+  },
+  {
+    "id": "q-95a862ddeb97abce298c",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A Vénusz retrográd forgása miatt a Nap nyugaton kel, keleten nyugszik.",
+    "checkedOn": "2026-11-30",
+    "answer": "A Vénusz a Földdel ellentétes irányban forog",
+    "question": "Miért nyugaton kelne fel a Nap a Vénusz felszínéről nézve?"
+  },
+  {
+    "id": "q-7bc09e302f49322cfd71",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A Galilei által megfigyelt vénuszfázisok a heliocentrikus modell fontos bizonyítékai voltak.",
+    "checkedOn": "2026-11-30",
+    "answer": "A Holdéhoz hasonló fázisai",
+    "question": "A Vénusz melyik megfigyelése segített igazolni a napközéppontú világképet?"
+  },
+  {
+    "id": "q-56b34a41543154323a3f",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A NASA közel 93-szoros felszíni nyomást ad meg.",
+    "checkedOn": "2026-11-30",
+    "answer": "93-szorosa",
+    "question": "Nagyjából hányszorosa a Vénusz felszíni légnyomása a földi tengerszinti légnyomásnak?"
+  },
+  {
+    "id": "q-2b2c84ded1c6f50bdfe4",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "A Phobos és a Deimos tömege nem elég nagy a gömb alak kialakításához.",
+    "checkedOn": "2026-11-30",
+    "answer": "Túl kicsi a tömegük, hogy a gravitáció gömbbé formálja őket",
+    "question": "Miért nem gömbölyű a Mars két kis holdja?"
+  },
+  {
+    "id": "q-e95968942af97405ad03",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "A Phobos pályája fokozatosan közelebb kerül a Marshoz.",
+    "checkedOn": "2026-11-30",
+    "answer": "Phobos",
+    "question": "Melyik marsi hold közeledik lassan az anyabolygójához?"
+  },
+  {
+    "id": "q-2985a2a58f9de43298e4",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "A Deimos laza felszíni törmeléke sok krátert feltölt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Laza felszíni anyag tölti ki sok kráterét",
+    "question": "Miért tűnik simábbnak a Deimos felszíne a Phobosénál?"
+  },
+  {
+    "id": "q-6db3294694827d44d23d",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "Az elliptikus pálya miatt a marsi évszakok hossza eltér.",
+    "checkedOn": "2026-11-30",
+    "answer": "A bolygó erősen elliptikus pályán kering",
+    "question": "Miért nem egyforma hosszúak az évszakok a Marson?"
+  },
+  {
+    "id": "q-597422fd31cef4c71a35",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "A marsi nap elterjedt neve sol, a solar day rövidüléséből.",
+    "checkedOn": "2026-11-30",
+    "answer": "Sol",
+    "question": "Hogyan nevezik a marsi nappalt az űrkutatásban?"
+  },
+  {
+    "id": "q-892346f6bdce4eaca201",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "Nagy nyomáson a folyékony hidrogén elektromosan vezető, fémes állapotba kerülhet.",
+    "checkedOn": "2026-11-30",
+    "answer": "Hidrogén",
+    "question": "Melyik anyag válhat elektromosan vezető, fémszerű folyadékká a Jupiter belsejében?"
+  },
+  {
+    "id": "q-9756022bc3ae98115642",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "A Jupiter gyűrűit a Voyager 1 fedezte fel 1979-ben.",
+    "checkedOn": "2026-11-30",
+    "answer": "Voyager–1",
+    "question": "Melyik szonda fedezte fel a Jupiter halvány gyűrűit 1979-ben?"
+  },
+  {
+    "id": "q-24b43144667821b159ee",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "A Juno adatai nagy, részben oldott magra utalnak, éles külső határ nélkül.",
+    "checkedOn": "2026-11-30",
+    "answer": "A mag és környezete között nincs éles anyaghatár",
+    "question": "Mire utal a Jupiter magjára használt „elmosódott mag” kifejezés?"
+  },
+  {
+    "id": "q-3d60bb7d5b47c2cca0e2",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "A világos felhősávok a zónák, a sötétebbek az övek.",
+    "checkedOn": "2026-11-30",
+    "answer": "A világosabb sávokat",
+    "question": "Mit neveznek zónáknak a Jupiter felhőzetében?"
+  },
+  {
+    "id": "q-88c579994296aa3ad60c",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "A Galileo adatai szerint meteoroidbecsapódások kis holdakról felvert pora táplálhatja a gyűrűket.",
+    "checkedOn": "2026-11-30",
+    "answer": "Becsapódó meteoroidok port vernek fel",
+    "question": "Mi juttathatja a Jupiter apró holdjainak porát a bolygó gyűrűibe?"
+  },
+  {
+    "id": "q-4cfcd9556df4ecd5ea80",
+    "source": "https://animals.sandiegozoo.org/animals/platypus",
+    "sourceScope": "A csőr elektromos érzékelői segítik a víz alatti táplálékkeresést.",
+    "checkedOn": "2026-11-30",
+    "answer": "A zsákmány izmai keltette gyenge elektromos jelek",
+    "question": "Milyen jelek segítik a kacsacsőrű emlőst a víz alatti zsákmánykeresésben?"
+  },
+  {
+    "id": "q-40ff2f681cf2b12628ce",
+    "source": "https://animals.sandiegozoo.org/animals/platypus",
+    "sourceScope": "A nőstény hasán lévő bőrterületek választják ki a tejet.",
+    "checkedOn": "2026-11-30",
+    "answer": "A has bőrének tejtermelő foltjairól",
+    "question": "Hogyan jutnak tejhez a kacsacsőrű emlős kicsinyei, ha az anyának nincs emlőbimbója?"
+  },
+  {
+    "id": "q-7c609399aae2c0660ded",
+    "source": "https://animals.sandiegozoo.org/animals/platypus",
+    "sourceScope": "A hím hátsó bokájának sarkantyúja méregmirigyhez csatlakozik.",
+    "checkedOn": "2026-11-30",
+    "answer": "A hátsó lábán",
+    "question": "Hol található a hím kacsacsőrű emlős méreggel kapcsolatos sarkantyúja?"
+  },
+  {
+    "id": "q-6e81a37ebc00c78ed972",
+    "source": "https://australian.museum/learn/animals/mammals/platypus/",
+    "sourceScope": "Víz alatt táplálkozva lezárja szemét, fülét és orrnyílásait.",
+    "checkedOn": "2026-11-30",
+    "answer": "Becsukja őket",
+    "question": "Mit tesz a kacsacsőrű emlős a szemével, fülével és orrnyílásaival víz alatti táplálékkereséskor?"
+  },
+  {
+    "id": "q-a218bc475df7f6e06413",
+    "source": "https://nationalzoo.si.edu/animals/giant-panda",
+    "sourceScope": "Az álhüvelykujj egy megnyúlt és megnagyobbodott csuklócsont.",
+    "checkedOn": "2026-11-30",
+    "answer": "Egy megnagyobbodott csuklócsontból",
+    "question": "Miből alakult ki az óriáspanda bambuszfogásra használt „álhüvelykujja”?"
+  },
+  {
+    "id": "q-4557f5362b62a219fde1",
+    "source": "https://nationalzoo.si.edu/animals/giant-panda",
+    "sourceScope": "Emésztőrendszere közelebb áll a ragadozókéhoz, mint a növényevőkéhez.",
+    "checkedOn": "2026-11-30",
+    "answer": "A ragadozó emlősökére",
+    "question": "Melyik állatcsoportéra hasonlít inkább az óriáspanda emésztőrendszere a bambuszevés ellenére?"
+  },
+  {
+    "id": "q-9525fdad321a180052eb",
+    "source": "https://nationalzoo.si.edu/animals/giant-panda",
+    "sourceScope": "A pandák mirigyváladékot dörzsölnek tereptárgyakra; kommunikációjuk fontos része a szagjelzés.",
+    "checkedOn": "2026-11-30",
+    "answer": "Szagjelekkel a fákon és sziklákon",
+    "question": "Mivel jelölik meg gyakran a területüket az óriáspandák?"
+  },
+  {
+    "id": "q-96541c6c5f65db2eefea",
+    "source": "https://nationalzoo.si.edu/animals/giant-panda",
+    "sourceScope": "Az újszülött rózsaszín, szőrtelen és vak.",
+    "checkedOn": "2026-11-30",
+    "answer": "Rózsaszín, szőrtelen és vak",
+    "question": "Milyen az újszülött óriáspanda külseje?"
+  },
+  {
+    "id": "q-ac8340543e7059759dff",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "Az ormány az orr és a felső ajak együttese.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az orrból és a felső ajakból",
+    "question": "Melyik két testrész szerepét tölti be az elefánt ormánya?"
+  },
+  {
+    "id": "q-cc5a90bd377e45b8ec0d",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "Az ormányban sem csont, sem porc nincs.",
+    "checkedOn": "2026-11-30",
+    "answer": "Nincs benne csont vagy porc",
+    "question": "Mi igaz az elefánt ormányának belső vázára?"
+  },
+  {
+    "id": "q-2382d787d5c9112fb000",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "A felszívott vizet az ormányából a szájába önti.",
+    "checkedOn": "2026-11-30",
+    "answer": "A vizet a szájába önti",
+    "question": "Hogyan iszik az elefánt az ormányával felszívott vízből?"
+  },
+  {
+    "id": "q-72bc1922c2c724613c97",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "Az agyarak módosult metszőfogak.",
+    "checkedOn": "2026-11-30",
+    "answer": "Metszőfogakból",
+    "question": "Milyen fogakból alakultak ki az elefánt agyarai?"
+  },
+  {
+    "id": "q-3f541b6b4ae7c99f9213",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "A fülek vérerei és a legyezés elősegítik a hőleadást.",
+    "checkedOn": "2026-11-30",
+    "answer": "A test hűtésében",
+    "question": "Miben segít az elefántnak a nagy, erekkel átszőtt fülek legyezése?"
+  },
+  {
+    "id": "q-150e0437f0c255c98d19",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "Az új őrlők hátulról előretolják az elkopott fogakat.",
+    "checkedOn": "2026-11-30",
+    "answer": "Hátulról előrefelé tolódva",
+    "question": "Hogyan érkeznek az új őrlőfogak az elefánt állkapcsában?"
+  },
+  {
+    "id": "q-33d47036853b1e32c0cd",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A pigmenttartalmú kromatofórák fontos szerepet kapnak a színváltozásban.",
+    "checkedOn": "2026-11-30",
+    "answer": "A bőr pigmenttartalmú kromatofórái",
+    "question": "Mi segíti a polipokat és tintahalakat a gyors színváltoztatásban?"
+  },
+  {
+    "id": "q-d9d8987ab7c91107f846",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A köpenyüregből a tölcséren kilökött víz ellenkező irányba hajtja az állatot.",
+    "checkedOn": "2026-11-30",
+    "answer": "Vizet présel ki a tölcsérén",
+    "question": "Milyen elven gyorsulhat fel hirtelen egy polip a vízben?"
+  },
+  {
+    "id": "q-a7509dba275288b47e9c",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A szépiák pupillája W formájú.",
+    "checkedOn": "2026-11-30",
+    "answer": "W alakú",
+    "question": "Milyen alakú a tintahalak közé tartozó szépia pupillája?"
+  },
+  {
+    "id": "q-01215d1ba0f30f7526ee",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A ma élő fejlábúak között a nautiluszok viselnek külső kamrás házat.",
+    "checkedOn": "2026-11-30",
+    "answer": "A nautilusz",
+    "question": "Melyik ma élő fejlábú őriz külső, kamrákra osztott házat?"
+  },
+  {
+    "id": "q-e43dc4e320ebd04402d1",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A kamrák gáz- és folyadéktartalma segíti a lebegőképesség szabályozását.",
+    "checkedOn": "2026-11-30",
+    "answer": "Gázzal és folyadékkal a háza kamráiban",
+    "question": "Mivel szabályozza a nautilusz a felhajtóerejét?"
+  },
+  {
+    "id": "q-73ede63a0c0047d5ca10",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A kalmároknak nyolc karjuk és két specializált hosszabb fogókarjuk van.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kettő",
+    "question": "Hány hosszabb fogókarja van a kalmárnak a nyolc rövidebb karja mellett?"
+  },
+  {
+    "id": "q-f83444e8c39e184fe239",
+    "source": "https://www.bme.hu/hirek/20121203/rubik-zsigmond_forgatas",
+    "sourceScope": "A BME intézményi beszámolója Rubik Ernőt a BME-n építészmérnökként végzett játékfeltalálóként nevezi meg.",
+    "checkedOn": "2026-11-30",
+    "answer": "Rubik Ernő",
+    "question": "Ki végzett építészmérnökként a Budapesti Műszaki Egyetemen a felsoroltak közül?"
+  },
+  {
+    "id": "q-783a3095518492d83c56",
+    "source": "https://dia.hu/dia-osiris/ady-endre/eletrajz",
+    "sourceScope": "Ady Endre Érmindszenten született; Nagykároly hibás születési hely volt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Ady Endre",
+    "question": "Melyik magyar költő született Érmindszenten?"
+  },
+  {
+    "id": "q-fc7f0fe84397f787334d",
+    "source": "https://mta.hu/mta_hirei/teljesitette-e-szechenyi-az-akademiai-felajanlasat-107808",
+    "sourceScope": "Az MTA alapítási felajánlását Széchenyi István tette; az eredeti tudós megnevezés nem illett rá.",
+    "checkedOn": "2026-11-30",
+    "answer": "Széchenyi István",
+    "question": "Ki ajánlotta fel birtokai egyévi jövedelmét 1825-ben a Magyar Tudós Társaság létrehozására?"
+  },
+  {
+    "id": "q-12859fe63d45c8ed4923",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "Petra vörös homokkőből álló tájban fekszik.",
+    "checkedOn": "2026-11-30",
+    "answer": "Homokkő",
+    "question": "Milyen kőzet adja Petra jellegzetes vöröses sziklatáját?"
+  },
+  {
+    "id": "q-a912cae0729a80713a65",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "A vízelvezető és tárolórendszer gyűjtötte és őrizte meg az időszakos esők vizét.",
+    "checkedOn": "2026-11-30",
+    "answer": "Csatornák, gátak és víztározók rendszerével",
+    "question": "Mi segített vízzel ellátni Petra lakóit a száraz vidéken?"
+  },
+  {
+    "id": "q-100ab247cb87166c4125",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "A Siq természetes, kanyargó sziklahasadék.",
+    "checkedOn": "2026-11-30",
+    "answer": "Természetes, kanyargó sziklahasadék",
+    "question": "Mi a Petra fő keleti bejáratához vezető Szik különlegessége?"
+  },
+  {
+    "id": "q-31e9b2a8f5da74d35fec",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "Petra a Vörös-tenger és a Holt-tenger közötti térségben helyezkedik el.",
+    "checkedOn": "2026-11-30",
+    "answer": "A Vörös-tenger és a Holt-tenger között",
+    "question": "Melyik két víz között feküdt Petra fontos karavánvárosa?"
+  },
+  {
+    "id": "q-16cdbedb69db5788f429",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "Petra a tömjén, selyem és fűszerek karavánkereskedelmének egyik központja volt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Arábiai tömjén, kínai selyem és indiai fűszerek",
+    "question": "Melyik kereskedelmi árucsoport haladt át az ókori Petrán?"
+  },
+  {
+    "id": "q-348d5c69ba8b6f6a7bcf",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "Angkor templomai mellett nagy vízgazdálkodási létesítmények maradtak fenn.",
+    "checkedOn": "2026-11-30",
+    "answer": "Víztározók, gátak és csatornák",
+    "question": "Milyen létesítmények egészítik ki Angkor templomait az ősi várostervezés részeként?"
+  },
+  {
+    "id": "q-15c26d0f82379bc789e8",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "A Bayon Angkor Thom területén áll.",
+    "checkedOn": "2026-11-30",
+    "answer": "Angkorthomban",
+    "question": "Hol található a gazdagon díszített Bajon-templom Angkor területén belül?"
+  },
+  {
+    "id": "q-d392bbcb210d7aedfd40",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "A park lakói mezőgazdaságból, különösen rizstermesztésből élnek.",
+    "checkedOn": "2026-11-30",
+    "answer": "Rizst",
+    "question": "Milyen növényt termesztenek hagyományosan Angkor régészeti parkjának falvaiban?"
+  },
+  {
+    "id": "q-ca99470e90ddae295e46",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "A park megközelítőleg 400 négyzetkilométeren terül el.",
+    "checkedOn": "2026-11-30",
+    "answer": "400 km²",
+    "question": "Körülbelül mekkora Angkor régészeti parkja az erdős részekkel együtt?"
+  },
+  {
+    "id": "q-65fc715ec107cdd073e5",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "A khmer építészet kezdeti fejlődésében az indiai szubkontinens fontos szerepet játszott.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az indiai szubkontinens építészete",
+    "question": "Melyik építészeti hagyomány hatott kezdetben Angkor templomaira?"
+  },
+  {
+    "id": "q-bdfa170a35ebe74d5d05",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "Machu Picchu 2430 méter tengerszint feletti magasságban áll.",
+    "checkedOn": "2026-11-30",
+    "answer": "2430 méteren",
+    "question": "Körülbelül milyen tengerszint feletti magasságban áll Machu Picchu?"
+  },
+  {
+    "id": "q-23a98e59a78b98ffd54a",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "A város a tizenötödik században épült.",
+    "checkedOn": "2026-11-30",
+    "answer": "A 15. században",
+    "question": "Melyik században épült Machu Picchu?"
+  },
+  {
+    "id": "q-1cc5615753e0459ac5bd",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "A helyszín a perui Andok és az Amazonas-medence találkozásánál található.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az Andok és az Amazonas-medence határvidékén",
+    "question": "Milyen táj találkozásánál fekszik Machu Picchu?"
+  },
+  {
+    "id": "q-5c4ca552189479bb584a",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "A város részei között elkülönült a mezőgazdasági és a lakófunkció.",
+    "checkedOn": "2026-11-30",
+    "answer": "A mezőgazdasági és a lakóterületeket",
+    "question": "Mit választottak külön Machu Picchu felső és alsó városrészében?"
+  },
+  {
+    "id": "q-1d4771a5e47e30743f9c",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "Kőteraszok és mezőgazdasági teraszok illeszkednek a meredek terephez.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kőből épített teraszok",
+    "question": "Milyen megoldás tagolja Machu Picchu meredek hegyoldalait?"
+  },
+  {
+    "id": "q-2e92a28f0fbe43b413c2",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "A moai szobrok az ősöket ábrázolták.",
+    "checkedOn": "2026-11-30",
+    "answer": "Ősöket",
+    "question": "Kiket jelenítettek meg a Húsvét-sziget hatalmas moai szobrai?"
+  },
+  {
+    "id": "q-665a586d189ced1f069e",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "Az ahu elnevezés szertartási platformokra utal.",
+    "checkedOn": "2026-11-30",
+    "answer": "Szertartási emelvények",
+    "question": "Mik az ahuk a Húsvét-szigeten?"
+  },
+  {
+    "id": "q-f0d93e1d4e3b9097c1bb",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "A szobrok többségét sárgásbarna vulkáni tufából faragták.",
+    "checkedOn": "2026-11-30",
+    "answer": "Vulkáni tufából",
+    "question": "Milyen kőzetből faragták a moai szobrok többségét?"
+  },
+  {
+    "id": "q-32f603fb51e0c02db3a8",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "A toki faragóeszközök anyaga kemény bazalt volt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kemény bazaltból",
+    "question": "Miből készült a moai szobrok faragásához használt toki csákány?"
+  },
+  {
+    "id": "q-404b2a43edecf627b6ba",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "Az Ahu Tongariki tizenöt szobrot hordoz.",
+    "checkedOn": "2026-11-30",
+    "answer": "15",
+    "question": "Hány moai áll az Ahu Tongariki szertartási emelvényén?"
+  },
+  {
+    "id": "q-4cdc98cc384cbd04142c",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A város 118 kis szigeten terül el.",
+    "checkedOn": "2026-11-30",
+    "answer": "118-ra",
+    "question": "Hány kis szigetre épült Velence az UNESCO leírása szerint?"
+  },
+  {
+    "id": "q-cf6c99af0560044883ee",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A leírás szerint Velence az ötödik században jött létre.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az 5. századra",
+    "question": "Melyik századra teszi az UNESCO Velence alapítását?"
+  },
+  {
+    "id": "q-f18dc238b77def676cd8",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A tizedik századra jelentős tengeri hatalom lett.",
+    "checkedOn": "2026-11-30",
+    "answer": "Jelentős tengeri hatalommá",
+    "question": "Milyen hatalommá vált Velence a 10. századra?"
+  },
+  {
+    "id": "q-f9cb54c2bee896b510f0",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A lagúna homokos szigetei menedéket adtak a támadások elől.",
+    "checkedOn": "2026-11-30",
+    "answer": "Portyázások elől kerestek menedéket",
+    "question": "Miért húzódtak a későbbi velenceiek egy része a lagúna szigeteire az 5. században?"
+  },
+  {
+    "id": "q-ced79642b149ba1505d3",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A szigetek közti vízfelületek csatornákká és kisebb vízi utakká váltak.",
+    "checkedOn": "2026-11-30",
+    "answer": "Csatornahálózat",
+    "question": "Mi maradt meg vízi útként az összekapcsolt velencei szigetek között?"
+  },
+  {
+    "id": "q-f684643129904c8c8096",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A mecsetek a hagyományos földépítészet kiemelkedő példái.",
+    "checkedOn": "2026-11-30",
+    "answer": "Földépítészeti megoldások",
+    "question": "Milyen anyaghasználat teszi különlegessé Timbuktu történelmi mecsetjeit?"
+  },
+  {
+    "id": "q-7480b2663ffdcb95bc5e",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A Sankore egyetem Timbuktu szellemi központi szerepéhez kapcsolódott.",
+    "checkedOn": "2026-11-30",
+    "answer": "Sankoré",
+    "question": "Melyik egyetem kapcsolódik Timbuktu történelmi tudományos életéhez?"
+  },
+  {
+    "id": "q-790576320ce4f1176775",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A kereskedelmi útvonalak mellett a kéziratkereskedelem is fontos volt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kéziratokkal",
+    "question": "Melyik kulturális áruféleséggel is kereskedtek Timbuktu piacain?"
+  },
+  {
+    "id": "q-91ef183d4ec411740a41",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A gazdasági és kulturális csúcspont a tizenötödik és tizenhatodik századra esett.",
+    "checkedOn": "2026-11-30",
+    "answer": "A 15–16. században",
+    "question": "Mikor élte Timbuktu gazdasági és kulturális virágkorát az UNESCO összefoglalója szerint?"
+  },
+  {
+    "id": "q-b50a6992b4612b9e18dc",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A műemlékeket az elsivatagosodás és a homok terjedése is fenyegeti.",
+    "checkedOn": "2026-11-30",
+    "answer": "Elsivatagosodás",
+    "question": "Melyik környezeti folyamat veszélyezteti Timbuktu földből készült műemlékeit?"
+  },
+  {
+    "id": "q-0f844a8230f7c93594a9",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Az együttes az újkőkori és bronzkori szertartások és temetkezések emléke.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az újkőkorról és a bronzkorról",
+    "question": "Milyen korszakok szertartásairól tanúskodik Stonehenge és Avebury együttese?"
+  },
+  {
+    "id": "q-e77a06691fdc0b8fd5e2",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Az UNESCO Avebury kőkörét nevezi a legnagyobb őskori kőkörnek.",
+    "checkedOn": "2026-11-30",
+    "answer": "Avebury",
+    "question": "Melyik helyszín őrzi a világ legnagyobb őskori kőkörét az UNESCO szerint?"
+  },
+  {
+    "id": "q-19f29e507f8109489576",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Stonehenge a wiltshire-i sarsent és a pembrokeshire-i bluestone kőzeteket egyaránt felhasználta.",
+    "checkedOn": "2026-11-30",
+    "answer": "Sarsen homokkövet és bluestone köveket",
+    "question": "Melyik kétféle követ használták Stonehenge építésénél?"
+  },
+  {
+    "id": "q-91f290af6b41a6b51b30",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Stonehenge környezete Nagy-Britannia különösen sűrű sírhalom-koncentrációját őrzi.",
+    "checkedOn": "2026-11-30",
+    "answer": "Sírhalmokból",
+    "question": "Milyen további őskori emlékekből különösen sok található Stonehenge környezetében?"
+  },
+  {
+    "id": "q-2777af91283621196d8b",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Az UNESCO a koncentrikus alaprajzot az együttes jelentős építészeti jellemzőjeként emeli ki.",
+    "checkedOn": "2026-11-30",
+    "answer": "Koncentrikus gyűrűk",
+    "question": "Milyen elrendezés jellemzi Stonehenge alaprajzát?"
+  },
+  {
+    "id": "q-f7fcdc8eabec6cbe0bb1",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "Az ökoszisztéma 1981-ben került a listára.",
+    "checkedOn": "2026-11-30",
+    "answer": "1981-ben",
+    "question": "Melyik évben került a Nagy-korallzátony a világörökségi listára?"
+  },
+  {
+    "id": "q-ab622217197819fdc3fc",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "A világörökségi terület mintegy 348 ezer négyzetkilométert fed le.",
+    "checkedOn": "2026-11-30",
+    "answer": "348 000 km²",
+    "question": "Körülbelül mekkora a Nagy-korallzátony világörökségi területe?"
+  },
+  {
+    "id": "q-3e84cbe65f90c0223857",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "A Raine-sziget a zöld tengeri teknős kiemelt szaporodóhelye.",
+    "checkedOn": "2026-11-30",
+    "answer": "A zöld tengeri teknősé",
+    "question": "Melyik állat fontos szaporodóhelye a Nagy-korallzátonyhoz tartozó Raine-sziget?"
+  },
+  {
+    "id": "q-d0a55cd0acda3917d133",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "Egyes kontinentális szigeteken nagy, áttelelő pillangócsoportok gyűlnek össze.",
+    "checkedOn": "2026-11-30",
+    "answer": "Pillangóké",
+    "question": "Milyen rovarok nagy telelő csoportjai fordulnak elő a Nagy-korallzátony egyes kontinentális szigetein?"
+  },
+  {
+    "id": "q-28e8aef4ef684a7433b5",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "A dugong a zátonyvidék jellegzetes, a leírásban kiemelt tengeri emlőse.",
+    "checkedOn": "2026-11-30",
+    "answer": "A dugongot",
+    "question": "Melyik tengeri emlőst említi a Nagy-korallzátony élővilágánál az UNESCO?"
+  },
+  {
+    "id": "q-75c72c7ccad09ff53e3a",
+    "source": "https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/radiation-and-food-safety",
+    "sourceScope": "Az eredeti kérdésnél több felsorolt gyümölcs is tartalmaz természetes radioaktív káliumot. Az új kérdés egyértelmű izotópismeretet kérdez.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kálium",
+    "question": "Melyik elem izotópja a banánban is előforduló radioaktív K–40?"
+  },
+  {
+    "id": "q-817cfa99654ffa98cbd4",
+    "source": "https://periodic-table.rsc.org/element/74/Tungsten",
+    "sourceScope": "A Wolframium és a Volfrám ugyanarra az elemre utalhatott; egyértelműen más elem váltja fel az álhibás választ.",
+    "checkedOn": "2026-11-30",
+    "answer": "Volfrám",
+    "question": "Furcsa, de igaz! Melyik elem vegyjele W?"
+  },
+  {
+    "id": "q-2ed695d6351bfb1a6956",
+    "source": "https://www.wilson.com/en-us/blogs/blog/the-true-story-of-wilson-the-volleyball",
+    "sourceScope": "A röplabda nem beszél a filmben; a főhős megszemélyesíti.",
+    "checkedOn": "2026-11-30",
+    "answer": "Számkivetett",
+    "question": "Melyik filmben lesz egy Wilsonnak nevezett röplabda a magányos főhős társa?"
+  },
+  {
+    "id": "q-2d191ca5537a6f31b8a5",
+    "source": "https://www.nist.gov/system/files/documents/pml/electromagnetics/magnetics/magnetic_units.pdf",
+    "sourceScope": "A gauss is mágnesesindukció-egység, de nem SI-egység; az SI-kitétel teszi kizárólagossá a teslát.",
+    "checkedOn": "2026-11-30",
+    "answer": "Tesla",
+    "question": "Mi a mágneses indukció SI-mértékegysége?"
+  },
+  {
+    "id": "q-0f36d4fe1759c46874f3",
+    "source": "https://pubs.usgs.gov/tm/09/a6.4/tm9a6.4.pdf",
+    "sourceScope": "A semleges víz pH-ja hőmérsékletfüggő. 25 °C-on 7,00.",
+    "checkedOn": "2026-11-30",
+    "answer": "7",
+    "question": "Mennyi a tiszta víz semleges pH-ja 25 °C-on?"
+  },
+  {
+    "id": "q-a52498a2af4d3b2d4f65",
+    "source": "https://goldbook.iupac.org/terms/view/O04362",
+    "sourceScope": "Az elektronleadásos definíciót kérdezzük; a klasszikus, oxigénfelvételes értelmezést az eredeti kérdés keverte vele.",
+    "checkedOn": "2026-11-30",
+    "answer": "Elektronleadás",
+    "question": "Mi az oxidáció az elektronátadásos meghatározás szerint?"
+  },
+  {
+    "id": "q-1126c0d1f6c4e34edce9",
+    "source": "https://www.osha.gov/enforcement/directives/cpl-02-02-007",
+    "sourceScope": "Nem minden homok főként szilícium-dioxid. A kvarchomokra szűkített kérdés egyértelmű.",
+    "checkedOn": "2026-11-30",
+    "answer": "Szilícium-dioxid",
+    "question": "Mi a kvarchomok fő összetevőjének kémiai neve?"
+  },
+  {
+    "id": "q-5dc9ac902f0b64803dc5",
+    "source": "https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf",
+    "sourceScope": "NIST SP 966, 1. oldal: Carbon, C.",
+    "checkedOn": "2026-11-30",
+    "answer": "C",
+    "question": "Mi a szén vegyjele?"
+  },
+  {
+    "id": "q-42afccb9a1367f3c16d0",
+    "source": "https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf",
+    "sourceScope": "NIST SP 966, 1. oldal: Sodium, Na.",
+    "checkedOn": "2026-11-30",
+    "answer": "Na",
+    "question": "Mi a nátrium vegyjele?"
+  },
+  {
+    "id": "q-1f464d1f3e300bfd183c",
+    "source": "https://doi.org/10.1515/pac-2015-0703",
+    "sourceScope": "IUPAC: a rendszám protonszám, a hidrogén rendszáma 1.",
+    "checkedOn": "2026-11-30",
+    "answer": "1",
+    "question": "Hány protonja van a hidrogénatomnak?"
+  },
+  {
+    "id": "q-d8c9b1411ba1ba1a38ab",
+    "source": "https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf",
+    "sourceScope": "NIST SP 966, 1. oldal: Oxygen, rendszám 8; vizuálisan is ellenőrizve, mert a PDF szövegkinyerése eltolja a szomszédos oszlopokat.",
+    "checkedOn": "2026-11-30",
+    "answer": "8",
+    "question": "Mi az oxigén rendszáma?"
+  },
+  {
+    "id": "q-921c1153fccaddb68774",
+    "source": "https://periodic-table.rsc.org/history/about",
+    "sourceScope": "RSC: Mengyelejev 1869-es rendszere és az ismeretlen elemek tulajdonságainak előrejelzése.",
+    "checkedOn": "2026-11-30",
+    "answer": "Dmitrij Mengyelejev",
+    "question": "Ki rendezte periódusos rendszerbe az elemeket 1869-ben, és jósolta meg több ismeretlen elem tulajdonságait?"
+  },
+  {
+    "id": "q-0d52f24739e0d2e2f51c",
+    "source": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+    "sourceScope": "A táblázat és a 18. csoport definíciója: He, Ne, Ar nemesgáz.",
+    "checkedOn": "2026-11-30",
+    "answer": "Nemesgázok",
+    "question": "Melyik elemcsoportba tartozik a hélium, a neon és az argon?"
+  },
+  {
+    "id": "q-77becc9fb61178b26cb1",
+    "source": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+    "sourceScope": "A táblázat és a 17. csoport definíciója: F, Cl, Br halogén.",
+    "checkedOn": "2026-11-30",
+    "answer": "Halogének",
+    "question": "Melyik elemcsoportba tartozik a fluor, a klór és a bróm?"
+  },
+  {
+    "id": "q-7cfd7b1c61dbd5632751",
+    "source": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+    "sourceScope": "Az 1. csoport, a hidrogén kivételével: Li, Na, K alkálifém.",
+    "checkedOn": "2026-11-30",
+    "answer": "Alkálifémek",
+    "question": "Melyik elemcsoportba tartozik a lítium, a nátrium és a kálium?"
+  },
+  {
+    "id": "q-a323fa983062a2a7c42b",
+    "source": "https://www.nist.gov/pml/owm/si-units-amount-substance",
+    "sourceScope": "Az Avogadro-állandó pontosan 6,02214076·10²³ mol⁻¹; a kínált 6·10²³ közelítés.",
+    "checkedOn": "2026-11-30",
+    "answer": "6·10²³ 1/mol",
+    "question": "Mekkora megközelítőleg az Avogadro-állandó?"
+  },
+  {
+    "id": "q-ad2c27fe464dec0d2a98",
+    "source": "https://pubs.usgs.gov/twri/twri9a6/twri9a64/twri9a_6.4_ver2.0.pdf",
+    "sourceScope": "25 °C-on a 7-nél kisebb pH savas; a kérdés vizes oldatra vonatkozik.",
+    "checkedOn": "2026-11-30",
+    "answer": "Savas",
+    "question": "Milyen kémhatású egy 25 °C-os vizes oldat, ha a pH-ja 3?"
+  },
+  {
+    "id": "q-c7e089faadff265afe61",
+    "source": "https://www.usgs.gov/water-science-school/science/ph-and-water?qt-science_center_objects=0%23qt-science_center_objects",
+    "sourceScope": "A 7-nél nagyobb pH lúgos, a kérdésben rögzített vizes, 25 °C-os viszonyok között.",
+    "checkedOn": "2026-11-30",
+    "answer": "Lúgos",
+    "question": "Milyen kémhatású egy 25 °C-os vizes oldat, ha a pH-ja 11?"
+  },
+  {
+    "id": "q-22e4921f1667dcab8367",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/Methane",
+    "sourceScope": "A metán molekulaképlete CH4.",
+    "checkedOn": "2026-11-30",
+    "answer": "CH₄",
+    "question": "Mi a metán képlete?"
+  },
+  {
+    "id": "q-9627b042c94bcdac6bd5",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/Sulfuric_Acid",
+    "sourceScope": "A kénsav képlete H2SO4.",
+    "checkedOn": "2026-11-30",
+    "answer": "H₂SO₄",
+    "question": "Mi a kénsav képlete?"
+  },
+  {
+    "id": "q-6a3e131ca5420c07b839",
+    "source": "https://www.cdc.gov/niosh/npg/npgd0332.html",
+    "sourceScope": "Hydrogen chloride / hydrochloric acid: HCl. A sósav a hidrogén-klorid vizes oldata.",
+    "checkedOn": "2026-11-30",
+    "answer": "HCl",
+    "question": "Melyik anyag vizes oldata a sósav?"
+  },
+  {
+    "id": "q-6965963d644ff493f0bc",
+    "source": "https://www.cdc.gov/Niosh/npg/npgd0565.html",
+    "sourceScope": "Sodium hydroxide: NaOH.",
+    "checkedOn": "2026-11-30",
+    "answer": "NaOH",
+    "question": "Mi a nátrium-hidroxid képlete?"
+  },
+  {
+    "id": "q-bf6730e05cf857e5748d",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/ozone",
+    "sourceScope": "Az ózon molekulaképlete O3.",
+    "checkedOn": "2026-11-30",
+    "answer": "O₃",
+    "question": "Mi az ózon képlete?"
+  },
+  {
+    "id": "q-84bdeffb79c422cc9c4c",
+    "source": "https://www.cdc.gov/niosh/npg/npgd0103.html",
+    "sourceScope": "Carbon dioxide: CO2.",
+    "checkedOn": "2026-11-30",
+    "answer": "CO₂",
+    "question": "Mi a szén-dioxid képlete?"
+  },
+  {
+    "id": "q-0e2ddf10fa48157b8b6a",
+    "source": "https://edu.rsc.org/experiments/preventing-rust/1763.article",
+    "sourceScope": "Az RSC szerkesztett kísérleti leírása hidratált vas(III)-oxidokat nevez meg; a keresőben olvasható kivonat elérhető, a közvetlen megnyitás 405 hibát adott.",
+    "checkedOn": "2026-11-30",
+    "answer": "Hidratált vas-oxidok",
+    "question": "Melyik anyagcsoport alkotja a rozsda nagy részét?"
+  },
+  {
+    "id": "q-a94d045c74bc089dcc09",
+    "source": "https://periodic-table.rsc.org/element/6/carbon",
+    "sourceScope": "Az Appearance rész a grafitot és gyémántot a szén tiszta módosulatai között sorolja fel.",
+    "checkedOn": "2026-11-30",
+    "answer": "Szén",
+    "question": "Melyik elem két ismert allotróp módosulata a gyémánt és a grafit?"
+  },
+  {
+    "id": "q-d75fe16d26b061b3e2b4",
+    "source": "https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis",
+    "sourceScope": "A vízbontás termékei hidrogén és oxigén.",
+    "checkedOn": "2026-11-30",
+    "answer": "Hidrogén és oxigén",
+    "question": "Milyen gázok keletkeznek a víz elektrolízisekor?"
+  },
+  {
+    "id": "q-7fc1fb5c2b911c243a2f",
+    "source": "https://www.cdc.gov/niosh/npg/npgd0262.html",
+    "sourceScope": "Ethyl alcohol szinonimái között Alcohol és Ethanol is szerepel; a többi kínált lehetőség más anyag.",
+    "checkedOn": "2026-11-30",
+    "answer": "Alkohol",
+    "question": "Mi az etanol köznapi neve?"
+  },
+  {
+    "id": "q-680d78077e09aa419294",
+    "source": "https://isotopes.gov/isotope-basics",
+    "sourceScope": "Azonos protonszám és eltérő neutronszám: izotópok.",
+    "checkedOn": "2026-11-30",
+    "answer": "Izotópok",
+    "question": "Mi a neve az azonos rendszámú, de eltérő neutronszámú atomoknak?"
+  },
+  {
+    "id": "q-f751e95aa4c3fc9ee80b",
+    "source": "https://goldbook.iupac.org/terms/view/C00876/plain",
+    "sourceScope": "Az IUPAC gyorsító anyagként definiálja a katalizátort; a keresőkivonat elérhető, a közvetlen megnyitás 403 hibát adott. A fel nem használódást a 2021-es terminológiai ajánlás is alátámasztja.",
+    "checkedOn": "2026-11-30",
+    "answer": "Katalizátor",
+    "supportingSources": [
+      "https://www.degruyterbrill.com/document/doi/10.1515/pac-2020-1211/html"
+    ],
+    "question": "Mi a neve annak az anyagnak, amely gyorsítja a kémiai reakciót, de maga nem fogy el?"
+  },
+  {
+    "id": "q-7742cc2409302744c9df",
+    "source": "https://pubs.rsc.org/en/journals/articlecollectionlanding?sercode=dt&themeid=cfcf7820-7794-4248-863a-d72fe5d0dd14",
+    "sourceScope": "Az RSC fluorozott ligandumokról szóló gyűjteménye szerint a fluor a legnagyobb elektronegativitású, 3,98 a Pauling-skálán.",
+    "checkedOn": "2026-11-30",
+    "answer": "Fluor",
+    "question": "Melyik elemnek a legnagyobb az elektronegativitása a Pauling-skálán?"
+  },
+  {
+    "id": "q-5eb96ca520ae61d13541",
+    "source": "https://www.nobelprize.org/prizes/themes/marie-and-pierre-curie-and-the-discovery-of-polonium-and-radium/",
+    "sourceScope": "Marie és Pierre Curie közös polónium- és rádiumfelfedezése.",
+    "checkedOn": "2026-11-30",
+    "answer": "Polónium és rádium",
+    "question": "Melyik két elemet fedezte fel Marie Curie férjével?"
+  },
+  {
+    "id": "q-f8fce6cc853b07cfda4d",
+    "source": "https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf",
+    "sourceScope": "NIST SP 966, 1. oldal: Nitrogen, N.",
+    "checkedOn": "2026-11-30",
+    "answer": "N",
+    "question": "Mi a nitrogén vegyjele?"
+  },
+  {
+    "id": "q-8c84fc52c60fa05e4e76",
+    "source": "https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf",
+    "sourceScope": "NIST SP 966, 1. oldal: Sulfur, S.",
+    "checkedOn": "2026-11-30",
+    "answer": "S",
+    "question": "Mi a kén vegyjele?"
+  },
+  {
+    "id": "q-9cd458e1a600fbdbfc36",
+    "source": "https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf",
+    "sourceScope": "NIST SP 966, 1. oldal: Phosphorus, P.",
+    "checkedOn": "2026-11-30",
+    "answer": "P",
+    "question": "Mi a foszfor vegyjele?"
+  },
+  {
+    "id": "q-6736c5cdf91eb93230ca",
+    "source": "https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf",
+    "sourceScope": "NIST SP 966, 1. oldal: Chlorine, Cl.",
+    "checkedOn": "2026-11-30",
+    "answer": "Cl",
+    "question": "Mi a klór vegyjele?"
+  },
+  {
+    "id": "q-6626c34860a17e220dbb",
+    "source": "https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf",
+    "sourceScope": "NIST SP 966, 1. oldal: Hydrogen, rendszám 1.",
+    "checkedOn": "2026-11-30",
+    "answer": "1",
+    "question": "Mi a hidrogén rendszáma?"
+  },
+  {
+    "id": "q-36649d2b07fae4888748",
+    "source": "https://www.ncbi.nlm.nih.gov/mesh/D017693",
+    "sourceScope": "NLM MeSH: a Baking Soda és Sodium Hydrogen Carbonate ugyanazon anyag nevei.",
+    "checkedOn": "2026-11-30",
+    "answer": "Nátrium-hidrogén-karbonát",
+    "question": "Mi a szódabikarbóna kémiai neve?"
+  },
+  {
+    "id": "q-b01d9eef3175e72c5997",
+    "source": "https://pubs.usgs.gov/fs/2008/3089/",
+    "sourceScope": "A mészkő fő összetevője kalcium-karbonát.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kalcium-karbonát",
+    "question": "Miből áll főként a mészkő?"
+  },
+  {
+    "id": "q-e3e908504adfafc5a249",
+    "source": "https://openstax.org/books/astronomy/pages/16-2-mass-energy-and-the-theory-of-relativity",
+    "sourceScope": "A hélium–4-ábra két protont és két neutront mutat.",
+    "checkedOn": "2026-11-30",
+    "question": "Milyen részecskékből áll a hélium–4 atommagja?",
+    "answer": "Protonokból és neutronokból"
+  },
+  {
+    "id": "q-c13ffaaa53301fe57a91",
+    "source": "https://orokseg.elte.hu/hu/hir/ekl-egyetemi-konyvtar/eotvos-inga",
+    "sourceScope": "ELTE: Eötvös Loránd ingájával gravitációs térbeli változásokat és a súlyos/tehetetlen tömeg azonosságát mérte.",
+    "checkedOn": "2026-11-30",
+    "question": "Melyik magyar fizikus végzett gravitációs méréseket a róla elnevezett torziós ingával?",
+    "answer": "Eötvös Loránd"
+  },
+  {
+    "id": "q-c077ad68b98e8141f095",
+    "source": "https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy",
+    "sourceScope": "Állandó gravitációs erő mellett a h magasságkülönbséghez tartozó helyzetienergia-változás mgh.",
+    "checkedOn": "2026-11-30",
+    "question": "Mennyivel nő egy m tömegű test helyzeti energiája, ha h-val emeljük, és g állandó?",
+    "answer": "m·g·h"
+  }
+]

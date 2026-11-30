@@ -631,7 +631,7 @@ window.addEventListener('deviceorientation', (event) => {
 
 renderDecks();
 updatePartyStatus();
-$('total-cards').textContent = `${getDeckCards('mix').length} FELADVÁNY · VÉGTELEN TIPP`;
+$('total-cards').textContent = `${getDeckCards('mix').length} FELADVÁNY · JÖHETNEK A TIPPEK`;
 syncSound();
 $('tilt-setting').checked = settings.tilt;
 $('record-setting').checked = false;

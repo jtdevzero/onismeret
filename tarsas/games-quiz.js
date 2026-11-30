@@ -90,7 +90,7 @@
   const axisLabels = axis => `<div class="score"><span>${esc(axis[0])}</span><span>${esc(axis[1])}</span></div>`;
   V.scale = () => {
     const s = scaleState();
-    if (s.phase === 'setup') return `${crewLine(3)}<div class="panel"><h2>Egy példa, egy közös tipp</h2><p>A soron következő játékos titokban kap egy pontot a skálán. Mond egy példát, ami szerinte oda illik; a többiek együtt megtippelik a pont helyét.</p><p class="muted small">Példa: „hétköznapi ↔ luxus”, 80-as pont → „magánrepülő”. A pontos számot és százalékot ne mondd ki. A skála mindig balról 0-tól jobbra 100-ig tart.</p><div class="setting-label"><span>Körök játékosonként</span>${stepper('scaleCycles', s.cycles, 1, 3)}</div><p class="muted small">0–5 eltérés: 4 pont; 6–10: 3; 11–20: 2; 21–30: 1. A pontot a példát adó kapja. Döntsetek közösen!</p></div><button class="btn primary big" data-a="scaleStart" ${S.players.length < 3 ? 'disabled' : ''}>Kezdjük</button>`;
+    if (s.phase === 'setup') return `${crewLine(3)}<div class="panel"><h2>Egy példa, egy közös tipp</h2><p>A soron következő játékos titokban kap egy pontot a skálán. Mond egy példát, ami szerinte oda illik; a többiek együtt megtippelik a pont helyét.</p><p class="muted small">Példa: „hétköznapi ↔ luxus”, 80-as pont → „magánrepülő”. A pontos számot és százalékot ne mondd ki. A skála mindig balról 0-tól jobbra 100-ig tart.</p><div class="setting-label"><span>Körök játékosonként</span>${stepper('scaleCycles', s.cycles, 1, 3)}</div><p class="muted small">0–5 eltérés: 4 pont; 6–10: 3; 11–20: 2; 21–30: 1; 31-től: 0. A pontot a példát adó kapja. Döntsetek közösen!</p></div><button class="btn primary big" data-a="scaleStart" ${S.players.length < 3 ? 'disabled' : ''}>Kezdjük</button>`;
     if (s.phase === 'end') return `<div class="bigcard"><div class="huge">🎚️</div><div class="say">Megtaláltátok a közös hangot!</div><div class="sub">${s.round + 1} lejátszott kör.</div></div>${scoreList(s)}<button class="btn primary big" data-a="scaleSetup">Új játék</button>`;
     const who = s.names[s.round % s.names.length], axis = AXES[s.axis];
     const count = `<div class="counter">${s.round + 1} / ${s.total} kör · Példát ad: ${esc(who)}</div>`;
@@ -99,7 +99,7 @@
     if (s.phase === 'guesscover') return count + handoff('A társaság', 'scaleGuessShow', 'A célpont már rejtve van. A példát adó játékos most ne segítsen!');
     if (s.phase === 'guess') return `${count}<div class="bigcard"><div class="kicker">A példa</div><div class="say">${esc(s.clue)}</div></div><form class="panel" data-a="scaleGuess">${axisLabels(axis)}<label for="scale-guess">Közös tippetek: <output id="scale-value">${s.guess}</output> / 100</label><input id="scale-guess" name="guess" type="range" min="0" max="100" step="1" value="${s.guess}"><p class="muted small">Beszéljétek meg, majd állítsátok a csúszkát a megfelelő helyre.</p><button class="btn primary big">Ez a tippünk, leleplezés!</button></form>`;
     const distance = Math.abs(s.target - s.guess);
-    return `${count}<div class="bigcard"><div class="kicker">${esc(s.clue)}</div><div class="say">${s.gain} pont ${esc(who)} játékosnak</div><div class="sub">Célpont: <b>${s.target}</b> · Tipp: <b>${s.guess}</b><br>Eltérés: ${distance}</div></div><div class="panel">${axisLabels(axis)}<label>Célpont <meter min="0" max="100" value="${s.target}" style="width:100%;height:24px"></meter></label><label>Tippetek <meter min="0" max="100" value="${s.guess}" style="width:100%;height:24px"></meter></label></div>${scoreList(s)}<button class="btn primary big" data-a="scaleNext">${s.round + 1 >= s.total ? 'Végeredmény' : 'Következő példát adó'}</button><button class="btn ghost" data-a="scaleEnd">Játék lezárása</button>`;
+    return `${count}<div class="bigcard"><div class="kicker">${esc(s.clue)}</div><div class="say">${s.gain} pont · ${esc(who)}</div><div class="sub">Célpont: <b>${s.target}</b> · Tipp: <b>${s.guess}</b><br>Eltérés: ${distance}</div></div><div class="panel">${axisLabels(axis)}<label>Célpont <meter min="0" max="100" value="${s.target}" style="width:100%;height:24px"></meter></label><label>Tippetek <meter min="0" max="100" value="${s.guess}" style="width:100%;height:24px"></meter></label></div>${scoreList(s)}<button class="btn primary big" data-a="scaleNext">${s.round + 1 >= s.total ? 'Végeredmény' : 'Következő játékos'}</button><button class="btn ghost" data-a="scaleEnd">Játék lezárása</button>`;
   };
   A.scaleCycles = d => { const s = scaleState(); s.cycles = clamp((s.cycles || 1) + +d, 1, 3); };
   A.scaleStart = () => {
@@ -159,7 +159,7 @@
   A.estimateAnswer = f => {
     const s = estimateState(); if (s.phase !== 'answer') return;
     const answer = parseNumber(inputValue(f, 'answer'));
-    if (answer === null) { s.error = 'Érvényes számot írj, például 1500 vagy 25,4. Legfeljebb 15 számjegyű értéket adj meg.'; return; }
+    if (answer === null) { s.error = 'Írj egy számot, például 1500 vagy 25,4. A szám legfeljebb 1 000 000 000 000 000 lehet, mínuszban is.'; return; }
     s.answers[s.player] = answer; s.error = ''; s.player++;
     if (s.player < s.names.length) { s.phase = 'cover'; return; }
     const q = QUESTIONS[s.deck[s.round]], distances = s.answers.map(n => Math.abs(n - q[1]));
