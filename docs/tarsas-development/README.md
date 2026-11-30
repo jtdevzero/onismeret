@@ -345,3 +345,7 @@ Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és 
 ## Új alap tervezése — 1. fázis lezárva (2026-11-30)
 
 A felhasználó kérésére elkészült a Társasest és Páros est közös, friss **[hiteles leltára és megtartási térképe](phase-1/README.md)**, valamint az első új kiadás javasolt prioritáslistája. A baseline a main `2d8c40e` commitja; nincs alkalmazás-újraírás vagy adatmódosítás ebben a fázisban. A géppel olvasható pillanatképek és az auditban futtatott tesztek mellékelve. Az időarányos pontozás miatt elavult fix 400-as vizuális teszt QA-01-ként nyitott; teljes CI-zöld állapotot nem állítunk. A következő fázis termékterv és képernyőtérkép.
+
+## Új alap tervezése — 2. fázis: termékterv (2026-11-30)
+
+Elkészült a **[2. fázis termékterve](phase-2/README.md)**: 33 logikai képernyő, öt fő felhasználói út, mind a 35 játék/célmechanika útvonal-lefedése, közös/egyedi játékszerződések, adatmegőrzési és privát eredménypolicy, véglegesített R1-terjedelem és 24 elfogadási forgatókönyv. Külön szükséges backend-képességként szerepel a tévés megjelenítő és versenyző hiteles szétválasztása, valamint az explicit szobalezárás. Ezek a tervben specifikált célok, nem már elkészült fejlesztések. QA-01 és MERGE-01 továbbra is nyitott. Az alkalmazás, a mentések és az éles szolgáltatások ebben a fázisban nem változtak. Következő: a 3. fázis konkrét látványtervei a dokumentált mobil/desktop/TV képernyőváltozatokra.
