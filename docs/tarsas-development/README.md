@@ -2,6 +2,8 @@
 
 Jóváhagyás: 2026-11-29. Cél: a meglévő `tarsas/` portál és a külön futó `tarsas/kozos-kviz/` működő, tesztelt, mobilra és nagy kijelzőre optimalizált fejlesztése. Ez a dokumentum a következő munkamenetek belépési pontja.
 
+**Aktuális újraalapozási állapot, 2026-11-30:** [1. fázis — hiteles leltár](phase-1/README.md), [2. fázis — termék- és adatszerződés](phase-2/README.md), [3. fázis — kattintható vizuális rendszer](phase-3/index.html). A részletes új vizuális QA és a következő fázis kapui: [phase-3/QA.md](phase-3/QA.md). A korábbi dátumozott bejegyzések és az induló feladattábla történeti állapotokat is tartalmaznak; az adott feladat legfrissebb igazolt bejegyzése az irányadó.
+
 ## Munkaszabályok
 
 - Állapotok: **Tervezett → Jóváhagyva → Folyamatban → Tesztelés alatt → Javítás alatt → Ellenőrizve → Publikálva**, illetve **Blokkolva**.
@@ -349,3 +351,7 @@ A felhasználó kérésére elkészült a Társasest és Páros est közös, fri
 ## Új alap tervezése — 2. fázis: termékterv (2026-11-30)
 
 Elkészült a **[2. fázis termékterve](phase-2/README.md)**: 33 logikai képernyő, öt fő felhasználói út, mind a 35 játék/célmechanika útvonal-lefedése, közös/egyedi játékszerződések, adatmegőrzési és privát eredménypolicy, véglegesített R1-terjedelem és 24 elfogadási forgatókönyv. Külön szükséges backend-képességként szerepel a tévés megjelenítő és versenyző hiteles szétválasztása, valamint az explicit szobalezárás. Ezek a tervben specifikált célok, nem már elkészült fejlesztések. QA-01 és MERGE-01 továbbra is nyitott. Az alkalmazás, a mentések és az éles szolgáltatások ebben a fázisban nem változtak. Következő: a 3. fázis konkrét látványtervei a dokumentált mobil/desktop/TV képernyőváltozatokra.
+
+## 2026-11-30 — a 3. fázis vizuális rendszere
+
+VIS-01–05: implementált és Chromium-emulációban tesztelt [kattintható galéria](phase-3/index.html), 37 képernyőváltozattal. Krém/lila klub és korall/bordó Páros, valóban eltérő világos/sötét felületek; mobil/desktop/TV; filmplakátos játékbemutatók; élénk A–D kvízválaszok; privát és hibaállapotok. 608 elrendezési eset, 148 axe vizsgálat, 40 végső fejléc/link ellenőrzés sikeres; build és 547 általános repóellenőrzés sikeres. A [QA](phase-3/QA.md) rögzíti a hatókört és az ismert korlátokat. Az éles játékok, API, kérdésbank, cache és felhasználói adatok ebben a ciklusban változatlanok. Következő: a 4. fázis közös kerete és mentésadapterei; a hibás régi SVG-borítók, QA-01, MERGE-01 és backend szerep/zárás kapui nyitottak.

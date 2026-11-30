@@ -1,0 +1,37 @@
+/* Tervezési tokenek. A futó alkalmazások még nem importálják. */
+:root {
+  color-scheme: light;
+  --canvas:#f5efe5; --surface:#fffaf2; --surface-alt:#eae2f6;
+  --ink:#2c213a; --muted:#64586d; --line:#b8a8c5;
+  --accent:#6335d3; --on-accent:#ffffff; --highlight:#f9cc49;
+  --on-highlight:#302137; --positive:#176841; --danger:#ad1744;
+  --red:#cc1648; --blue:#2355d9; --yellow:#ffda3d; --violet:#7039ce;
+  --focus:#1854ca; --shadow:0 12px 34px #38203c12;
+  --font-body:'Figtree',system-ui,sans-serif; --font-editorial:'Young Serif',Georgia,serif;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  --radius-small:12px; --radius-card:24px; --radius-pill:999px;
+  --motion-fast:140ms; --motion-normal:220ms;
+  --z-nav:10; --z-review:20;
+}
+[data-theme="dark"] {
+  color-scheme:dark;
+  --canvas:#20182e; --surface:#30243f; --surface-alt:#40314f;
+  --ink:#fff7ed; --muted:#d1c2dd; --line:#806b94;
+  --accent:#c7aaff; --on-accent:#281141; --highlight:#ffda64;
+  --on-highlight:#302137; --positive:#a2efbc; --danger:#ffa6bd;
+  --focus:#ffdf83; --shadow:0 12px 34px #10091e30;
+}
+[data-brand="pair"] {
+  --canvas:#fff0e7; --surface:#fff9f1; --surface-alt:#f6dfd8;
+  --ink:#452432; --muted:#79505e; --line:#c69a9d;
+  --accent:#a72d4a; --on-accent:#fff9f1; --highlight:#f9c29b;
+  --on-highlight:#452432;
+}
+[data-theme="dark"] [data-brand="pair"] {
+  --canvas:#301b2a; --surface:#422636; --surface-alt:#573244;
+  --ink:#fff2e8; --muted:#e5bfcc; --line:#aa7c91;
+  --accent:#ffb1ba; --on-accent:#492032; --highlight:#f5bf96;
+  --on-highlight:#452432;
+}
+@media(prefers-reduced-motion:reduce) { :root { --motion-fast:0ms; --motion-normal:0ms; } }

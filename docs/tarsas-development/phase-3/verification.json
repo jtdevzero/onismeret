@@ -1,0 +1,55 @@
+{
+  "scope": "Statikus látványterv, Chromium-emuláció. Nem játékfunkciós vagy fizikai készülékes QA.",
+  "layouts": 608,
+  "axe": 148,
+  "interactions": [
+    "Válasz→küldés→várakozás→felfedés; nincs új parti gomb kör közben",
+    "Kilépési modal: megnyitás, Esc, fókusz visszaadás",
+    "Privát nézet Esc után eltűnik a DOM-ból",
+    "18+ külön beleegyezés vizuális kapuja",
+    "Hibás szobakód jelzése és minta lobby",
+    "Billentyűzetes ugrólink, témaváltás",
+    "Név szerinti mintakeresés",
+    "Nem keletkezik helyi vagy session tároló",
+    "200% alapszöveg, páros kártya: nincs vízszintes vágás",
+    "prefers-reduced-motion: forgó animáció leáll"
+  ],
+  "screenshots": [
+    "home-light-390.png",
+    "phone-light-390.png",
+    "pair-home-light-390.png",
+    "cover-light-390.png",
+    "secret-light-390.png",
+    "components-light-390.png",
+    "home-light-1440.png",
+    "home-dark-390.png",
+    "phone-dark-390.png",
+    "pair-home-dark-390.png",
+    "cover-dark-390.png",
+    "secret-dark-390.png",
+    "components-dark-390.png",
+    "home-dark-1440.png",
+    "lobby-light-1920.png",
+    "tv-light-1920.png",
+    "picture-light-1920.png",
+    "tv-reveal-light-1920.png",
+    "lobby-dark-1920.png",
+    "tv-dark-1920.png",
+    "picture-dark-1920.png",
+    "tv-reveal-dark-1920.png"
+  ],
+  "errors": [],
+  "recordedAt": "2026-11-30T18:54:38.598198+00:00",
+  "sourceSha256": {
+    "index.html": "fb59cbef0e9e909b9053f50ada17336b6b28ee7317859542b103a8c6034c3a73",
+    "tokens.css": "321d721f9d200f4fcfbbcd6cb66aa4cab6eb82e5b706e67410014b33afa3a063",
+    "design.css": "0714995e490033bf6d45aac7d84e6accc0260347392cdca2f0fc3adb1639ce8e",
+    "design.js": "98fcdf6f2cf1b55393bc3005190ef41f87c604afbdf52b186facbf6d37e52520"
+  },
+  "supplementaryChecks": [
+    "40 fejléc/navigáció ellenőrzés a végső közvetlen linkek és négycélú Páros fejléc javítása után, 320/390/768/1440 px, 2 téma",
+    "Katalógus második kártyája Szóbomba címet nyit; nappali/esti tényleges háttérszín különbözik",
+    "npm test: 547 rendben, 0 hiba; npm run build: sikeres"
+  ],
+  "sourceNote": "A teljes mátrix után csak a fejléc közvetlen linkcéljai és a Páros asztali navigáció rövidült; ezt a kiegészítő 40 eset újraellenőrizte."
+}
