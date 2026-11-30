@@ -14427,5 +14427,221 @@
     },
     "reason": "Felolvasva is világos kérdés; a faktoriális jele nem helyettesíti a mondat kérdőjelét.",
     "batch": "school-science-precision"
+  },
+  {
+    "id": "q-921c1153fccaddb68774",
+    "priority": "P1",
+    "before": {
+      "text": "Ki alkotta meg a periódusos rendszert?",
+      "answers": [
+        "Robert Boyle",
+        "John Dalton",
+        "Dmitrij Mengyelejev",
+        "Antoine Lavoisier"
+      ]
+    },
+    "after": {
+      "text": "Ki rendezte periódusos rendszerbe az elemeket 1869-ben, és jósolta meg több ismeretlen elem tulajdonságait?",
+      "answers": [
+        "Robert Boyle",
+        "John Dalton",
+        "Dmitrij Mengyelejev",
+        "Antoine Lavoisier"
+      ]
+    },
+    "reason": "A modern rendszer több kutató munkája; az év és az előrejelzés Mengyelejev hozzájárulására szűkíti a kérdést.",
+    "batch": "chemistry-source-review"
+  },
+  {
+    "id": "q-7742cc2409302744c9df",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik elemnek a legnagyobb az elektronegativitása?",
+      "answers": [
+        "Fluor",
+        "Klór",
+        "Nitrogén",
+        "Oxigén"
+      ]
+    },
+    "after": {
+      "text": "Melyik elemnek a legnagyobb az elektronegativitása a Pauling-skálán?",
+      "answers": [
+        "Fluor",
+        "Klór",
+        "Nitrogén",
+        "Oxigén"
+      ]
+    },
+    "reason": "Az elektronegativitás skálafüggő; az általános állítás helyett a forrásban használt skálát nevezzük meg.",
+    "batch": "chemistry-source-review"
+  },
+  {
+    "id": "q-0e2ddf10fa48157b8b6a",
+    "priority": "P1",
+    "before": {
+      "text": "Milyen vegyület főként a rozsda?",
+      "answers": [
+        "Vas-oxid",
+        "Vas-klorid",
+        "Réz-oxid",
+        "Alumínium-oxid"
+      ]
+    },
+    "after": {
+      "text": "Melyik anyagcsoport alkotja a rozsda nagy részét?",
+      "answers": [
+        "Hidratált vas-oxidok",
+        "Vas-kloridok",
+        "Réz-oxidok",
+        "Alumínium-oxidok"
+      ]
+    },
+    "reason": "A rozsda nem egyetlen tiszta vegyület; hidratált vas-oxidokként pontos és nyelvileg is természetes a válasz.",
+    "batch": "chemistry-source-review"
+  },
+  {
+    "id": "q-ad2c27fe464dec0d2a98",
+    "priority": "P1",
+    "before": {
+      "text": "Milyen kémhatású az oldat, ha pH-ja 3?",
+      "answers": [
+        "Savas",
+        "Lúgos",
+        "Nem értelmezhető",
+        "Semleges"
+      ]
+    },
+    "after": {
+      "text": "Milyen kémhatású egy 25 °C-os vizes oldat, ha a pH-ja 3?",
+      "answers": [
+        "Savas",
+        "Lúgos",
+        "Nem értelmezhető",
+        "Semleges"
+      ]
+    },
+    "reason": "A pH alapján történő besorolás feltételeit kimondjuk.",
+    "batch": "chemistry-source-review"
+  },
+  {
+    "id": "q-c7e089faadff265afe61",
+    "priority": "P1",
+    "before": {
+      "text": "Milyen kémhatású az oldat, ha pH-ja 11?",
+      "answers": [
+        "Savas",
+        "Lúgos",
+        "Semleges",
+        "Erősen savas"
+      ]
+    },
+    "after": {
+      "text": "Milyen kémhatású egy 25 °C-os vizes oldat, ha a pH-ja 11?",
+      "answers": [
+        "Savas",
+        "Lúgos",
+        "Semleges",
+        "Erősen savas"
+      ]
+    },
+    "reason": "A pH alapján történő besorolás feltételeit kimondjuk.",
+    "batch": "chemistry-source-review"
+  },
+  {
+    "id": "q-6a3e131ca5420c07b839",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a sósav képlete?",
+      "answers": [
+        "HCl",
+        "HNO₃",
+        "H₂SO₄",
+        "NaCl"
+      ]
+    },
+    "after": {
+      "text": "Melyik anyag vizes oldata a sósav?",
+      "answers": [
+        "HCl",
+        "HNO₃",
+        "H₂SO₄",
+        "NaCl"
+      ]
+    },
+    "reason": "A sósav oldat, a HCl a benne oldott hidrogén-klorid képlete; az új kérdés pontosan erre kérdez rá.",
+    "batch": "chemistry-source-review"
+  },
+  {
+    "id": "q-e3e908504adfafc5a249",
+    "priority": "P1",
+    "before": {
+      "text": "Milyen részecskékből áll az atommag?",
+      "answers": [
+        "Elektronokból és neutronokból",
+        "Protonokból és neutronokból",
+        "Elektronokból és protonokból",
+        "Csak neutronokból"
+      ]
+    },
+    "after": {
+      "text": "Milyen részecskékből áll a hélium–4 atommagja?",
+      "answers": [
+        "Elektronokból és neutronokból",
+        "Protonokból és neutronokból",
+        "Elektronokból és protonokból",
+        "Csak neutronokból"
+      ]
+    },
+    "reason": "Az általános megfogalmazás nem kezelte a neutron nélküli hidrogén–1-et; a konkrét magra a két részecskefajta egyértelműen igaz.",
+    "batch": "physics-scope-precision"
+  },
+  {
+    "id": "q-c13ffaaa53301fe57a91",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik magyar fizikus nevéhez fűződik a torziós inga és a gravitációs mérések?",
+      "answers": [
+        "Gábor Dénes",
+        "Eötvös Loránd",
+        "Bay Zoltán",
+        "Jedlik Ányos"
+      ]
+    },
+    "after": {
+      "text": "Melyik magyar fizikus végzett gravitációs méréseket a róla elnevezett torziós ingával?",
+      "answers": [
+        "Gábor Dénes",
+        "Eötvös Loránd",
+        "Bay Zoltán",
+        "Jedlik Ányos"
+      ]
+    },
+    "reason": "A korábbi egyeztetési hiba megszűnik; nem tulajdonítjuk neki általában a torziós inga feltalálását.",
+    "batch": "physics-scope-precision"
+  },
+  {
+    "id": "q-c077ad68b98e8141f095",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a helyzeti energia képlete a Föld felszínén?",
+      "answers": [
+        "½·m·v²",
+        "m·g·h",
+        "F/s",
+        "m·a"
+      ]
+    },
+    "after": {
+      "text": "Mennyivel nő egy m tömegű test helyzeti energiája, ha h-val emeljük, és g állandó?",
+      "answers": [
+        "½·m·v²",
+        "m·g·h",
+        "F/s",
+        "m·a"
+      ]
+    },
+    "reason": "Az mgh az energianövekedés állandó g mellett; a felszínen vett abszolút energia referenciafüggő.",
+    "batch": "physics-scope-precision"
   }
 ]

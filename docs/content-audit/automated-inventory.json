@@ -2851,8 +2851,8 @@
     },
     {
       "path": "tarsas/kozos-kviz/bank/questions.mjs",
-      "bytes": 1360570,
-      "review": "5000 szerkezeti; 603 célzott szerkesztői; 1040 számítási ellenőrzés"
+      "bytes": 1360808,
+      "review": "5000 szerkezeti; 612 célzott szerkesztői; 1040 számítási ellenőrzés"
     },
     {
       "path": "tarsas/kozos-kviz/bank-browser.cjs",
@@ -2876,7 +2876,7 @@
     },
     {
       "path": "tarsas/kozos-kviz/content-review.test.mjs",
-      "bytes": 2072,
+      "bytes": 2431,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {

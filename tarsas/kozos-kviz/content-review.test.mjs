@@ -5,7 +5,7 @@ import {BANK} from './bank/questions.mjs';
 import {applyCorrections} from '../tools/apply-quiz-corrections.mjs';
 const edits=JSON.parse(readFileSync(new URL('../../docs/content-audit/quiz-corrections.json',import.meta.url),'utf8'));
 test('a szerkesztői javítások újraimportálhatók, és megőrzik a rekordok jelentését',()=>{
- assert.equal(edits.length,603);
+ assert.equal(edits.length,612);
  const replacements=edits.filter(e=>e.batch==='264-template-replacements');
  assert.equal(replacements.length,264);
  assert.equal(new Set(replacements.map(e=>e.after.answers.map(a=>a.toLocaleLowerCase('hu')).sort().join('|'))).size,264);
@@ -24,8 +24,11 @@ test('a szerkesztői javítások újraimportálhatók, és megőrzik a rekordok 
  }
 });
 
-test('a kilencvenöt külső forrással ellenőrzött válasz továbbra is a kijelölt opción szerepel',()=>{
+test('a külső forrással ellenőrzött válaszok továbbra is a kijelölt opción szerepelnek',()=>{
  const checked=JSON.parse(readFileSync(new URL('../../docs/content-audit/factual-checks.json',import.meta.url),'utf8'));
- assert.equal(checked.length,95);
- for(const entry of checked){const q=BANK.find(q=>q.id===entry.id);assert.ok(q,entry.id);assert.equal(q.answers[q.correct],entry.answer);assert.ok(entry.source.startsWith('https://'));}
+ assert.equal(checked.length,130);
+ assert.equal(new Set(checked.map(q=>q.id)).size,checked.length);
+ const ids=new Set(checked.map(q=>q.id));
+ const chemistry=BANK.filter(q=>q.category==='erettsegi-kemia');assert.equal(chemistry.length,35);assert.ok(chemistry.every(q=>ids.has(q.id)));
+ for(const entry of checked){const q=BANK.find(q=>q.id===entry.id);assert.ok(q,entry.id);assert.equal(q.text,entry.question,entry.id+': a forrásellenőrzés a rögzített kérdésszövegre vonatkozik');assert.equal(q.answers[q.correct],entry.answer);assert.ok(entry.source.startsWith('https://'));}
 });

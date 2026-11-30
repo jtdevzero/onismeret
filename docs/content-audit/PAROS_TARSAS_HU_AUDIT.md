@@ -9,11 +9,11 @@
 | Bank elemszáma és azonosítóinak egyedisége | 5000, megfelelt |
 | Négy nem üres, különböző opció; típus, kategória, index, nehézség | 5000, megfelelt |
 | Tudáskérdés / szavazás | 4186 / 814, változatlan |
-| Javított bankrekord | 603 |
+| Javított bankrekord | 612 |
 | Matematikailag újraszámolt válasz | 1040, mind megfelelt; pontosan egy helyes opció |
 | Matematikai definícióval vagy levezetéssel ellenőrzött szimbolikus válasz | 4 |
-| Külső forrással ellenőrzött ténykérdés | 95 |
-| További, forrásos tényellenőrzésre váró tudáskérdés | 3047 |
+| Külső forrással ellenőrzött ténykérdés | 130 |
+| További, forrásos tényellenőrzésre váró tudáskérdés | 3012 |
 | A megadott hat sablon előfordulása | 264 → 0 |
 | Írásjeleket és matematikai operátorokat megfelelően kezelő normalizált duplikáció | 0 csoport |
 | Jelentésbeli ismétlésre jelölt csoport | 75 → 0; az ismert csoportok 80 másodpéldánya lecserélve |
@@ -99,7 +99,7 @@ A számtani családok tematikus ismétlődését nem számoljuk automatikusan ta
 ## Tesztek és újrafuttatás
 
 - `node tarsas/tools/apply-quiz-corrections.mjs`: helyi javításokból bank előállítása; ismételten is azonos eredmény.
-- `npm run test:content:hu`: teljesbank-leltár, importálhatóság, 264 eltérő új válaszkészlet, régi sablonok hiánya, százalékok, 1040 számítás, 95 forrásolt válasz összhangja.
+- `npm run test:content:hu`: teljesbank-leltár, importálhatóság, 264 eltérő új válaszkészlet, régi sablonok hiánya, százalékok, 1040 számítás, 130 forrásolt válasz összhangja.
 - `npm run build`: sikeres; a gyökér generált oldalai nem változtak.
 - `npm test`: az újabb main alapra integrálva is **547 sikeres, 0 hiba**.
 - `npm run test:paros`: sikeres; alkalmazás-, 72 jackpot- és 60 akadálymentességi ellenőrzés.
@@ -109,13 +109,13 @@ A számtani családok tematikus ismétlődését nem számoljuk automatikusan ta
 - `node tarsas/tests/new-games-browser.cjs`: sikeres; quickfive és arcade, hét nézetméret, axe, kétjátékos végigjátszás, időkorlát és holtverseny.
 - Homlok négy egységtesztfájlja korábban sikeres. Harry Potter: két sikeres teszt, az online backendteszt hiányzó `HP_BACKEND_ROOT` miatt kihagyott; nem számít sikeres ellenőrzésnek.
 
-Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v46, Társasest v72, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
+Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v46, Társasest v74, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
 
 Környezeti hibák: kezdetben hiányzó Chromium, tiltott localhost, illetve el nem indított 8765-ös statikus szerver. Ezek feloldása után az érintett teszteket újrafuttattuk. Új függőség nincs.
 
 ## Nyitott munkák
 
-1. A 3047 fennmaradó tudáskérdés egyenkénti, bizonyítékkal ellátott tényellenőrzése. A napló minden érintett azonosítót jelöl; ezeket nem nevezzük ellenőrzött ténynek.
+1. A 3012 fennmaradó tudáskérdés egyenkénti, bizonyítékkal ellátott tényellenőrzése. A napló minden érintett azonosítót jelöl; ezeket nem nevezzük ellenőrzött ténynek.
 2. A megadott sablonokon és az immár lezárt 75 ismétléscsoporton túli szemantikai átfedések keresése.
 3. A teljes 5000-es bank fennmaradó részének teljes kézi nyelvi lektorálása, nehézség- és kategóriaértékelése.
 4. A játékmátrixban nyitott dinamikus UX-nézetek és szabályok egyenkénti ellenőrzése. A sikeres automatizált végigjátszás nem teljes nyelvi bizonyíték.
@@ -161,3 +161,24 @@ A kezdés, beállítások, telefonátadás, titkos nézet, beküldés, megjelen�
 Három új érdemi regresszió a meglévő tesztkeretben: a pontos jelentés automatikus 2 pontja és kimaradása a titkos szavazásból; az időzített és a kézi körlezárás azonos, valós eredményfelirata; a ±10¹⁵ határérték és a túl nagy becslés elutasítása. Mindhárom sikeres, a Társasest-regresszió 31/0. Az offline csomag következő verziója v73.
 
 A hétjátékos UX-csomag záró ellenőrzése: build és teljesbank-leltár sikeres; 31 Társasest-regresszió, Activity18 és nyolc kvíztesztfájl sikeres; a 150 portál-böngészős állítás és a két különálló játék teljes kétjátékos, hét nézetméretes tesztje is sikeres. A leltár négy modulfájlnál külön rögzíti a teljes forrásátolvasást.
+
+
+## Kémiaérettségi – forrásos ellenőrzési kör, 2026-11-30
+
+A kategória mind a 35 kérdését és 140 válaszlehetőségét külön összevetettük a forrásokkal. 32 új bejegyzés készült a `factual-checks.json` fájlban; a semleges pH, az elektronátadásos oxidáció és a kvarchomok már az előző csomagban forrást kapott. A teszt külön megköveteli mind a 35 kategóriaazonosító forrásbejegyzését, és a kijelölt opció tartalmát is összehasonlítja a dokumentált válasszal. A nyelvi és válaszellenőrzés a naplóban `school-chemistry-reviewed`, illetve `source-checked` státuszú.
+
+Felhasznált intézményi források: NIST periódusos táblázat és SI-állandó; IUPAC terminológia; RSC elemtörténet, szénmódosulatok, rozsda és Pauling-skála; NLM MeSH; CDC/NIOSH és PubChem anyagazonosítók; USGS pH és mészkő; Department of Energy vízbontás; NobelPrize.org Curie-életrajz. Az elemcsoportokhoz az OpenStax kiadói tankönyvének táblázatát és csoportmeghatározását is használtuk. Kész kérdést vagy tankönyvi megfogalmazást nem vettünk át.
+
+Korlátok: egyes IUPAC- és RSC-oldalak közvetlen megnyitása 403/405 hibát adott; az elérhető keresőkivonatot használtuk, és ezt a konkrét forrásbejegyzés megnevezi. A katalizátor fel nem használódását külön IUPAC-ajánlás is alátámasztja. A NIST PDF oszlopsorrendjének szövegkinyerése hibásan párosított oxigén- és fluorrendszámot; ezért az eredeti táblázatot képként is ellenőriztük. A bank helyes oxigénválaszát nem módosítottuk a hibás kivonat alapján.
+
+Hat P1-javítás: Mengyelejev 1869-es hozzájárulására szűkített kérdés; a Pauling-skála megnevezése; a rozsda anyagcsoportként és hidratált vas-oxidként leírva; két pH-kérdés vizes, 25 °C-os feltételekkel; a sósav mint hidrogén-klorid-oldat. Az eredeti szándék és helyesválasz-index megmaradt. Minden előtte/utána változat a `chemistry-source-review` csomagban szerepel.
+
+Aktuális összesítés: 612 javított rekord; 1040 újraszámolt és 4 levezetéssel ellenőrzött matematikai válasz; 130 külső forrással ellenőrzött ténykérdés; 3012 további válaszellenőrzés nyitott. Az offline portálcsomag v74. A teljes audit továbbra sincs lezárva.
+
+Szerkesztői megítélés a két teljesen átnézett érettségi-kategóriáról: a matematikában 19 könnyű és 26 közepes, a kémiában 23 könnyű és 12 közepes jelölés maradt meg. A feladványok rövid, felnőtt társasági kvízben felolvasható alapismereti kérdések; nem teljes érettségi vizsgafeladatsorok. Az elemjelek közös kérdésszerkezete indokolt tematikus hasonlóság, nem önmagában fölösleges ismétlés. A nehézség megítélése szerkesztői vélemény, tényleges játékosokkal végzett kalibráció nem történt.
+
+A forrásnapló mind a 130 tételnél a konkrét ellenőrzött kérdésszöveget is rögzíti. A teszt már nemcsak a helyes opciót, hanem ezt a kérdésszöveget is összeveti: egy későbbi átírás nem örökölheti észrevétlenül a régi kérdés forrásellenőrzött státuszát.
+
+A fizikai kérdések következő átolvasásakor három további P1 pontosítás is elkészült, saját forrásbejegyzéssel (`physics-scope-precision`): a neutron nélküli hidrogénkivételt elkerülő hélium–4-példa; az Eötvös-ingára szűkített és nyelvileg egyeztetett kérdés; az állandó g melletti mgh mint helyzetienergia-növekedés. Ez célzott ellenőrzés, a teljes fizikai kategória forrásauditja még nyitott.
+
+A kémiai és célzott fizikai csomag zárása: a build, a bank négy tartalmi ellenőrzése, mind a nyolc kvíztesztfájl, a 31 Társasest-regresszió és az Activity18 sikeres. A bankböngésző, a helyi kvíz offline folytatással, a 12 hosszú kártya mobilos megjelenítése és a 150 portál-böngészős állítás sikeres. A Páros Est két tartalmi/jackpot-tesztfájlja is sikeres. A teljes repóteszt az első, sandbox miatti Chromium-indítási hiba után a szükséges engedéllyel újrafuttatva **547/0**. A bank eredeti alaphoz hasonlított 612 eltérése kizárólag kérdés- és válaszszöveg; minden ID, index, kategória, korhatár, nehézség és sorrend változatlan.
