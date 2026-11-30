@@ -1,537 +1,6 @@
 {
-  "semanticCandidates": [
-    {
-      "text": "melyik szerv termeli az inzulint",
-      "ids": [
-        "q-1f65026bce08462a67ae",
-        "q-12859fe63d45c8ed4923",
-        "q-a912cae0729a80713a65"
-      ]
-    },
-    {
-      "text": "hány oldala van egy dodekaédernek",
-      "ids": [
-        "q-b59f67cf2c1e431160fd",
-        "q-100ab247cb87166c4125",
-        "q-31e9b2a8f5da74d35fec"
-      ]
-    },
-    {
-      "text": "melyik városban született mozart",
-      "ids": [
-        "q-2d6bd3bd8e08e28f8def",
-        "q-16cdbedb69db5788f429",
-        "q-348d5c69ba8b6f6a7bcf"
-      ]
-    },
-    {
-      "text": "melyik ország pénzneme a jen",
-      "ids": [
-        "q-547fd7be7c5f572e9e28",
-        "q-15c26d0f82379bc789e8",
-        "q-d392bbcb210d7aedfd40"
-      ]
-    },
-    {
-      "text": "melyik évben indult a youtube",
-      "ids": [
-        "q-21ce8cf10ea8704abe63",
-        "q-ca99470e90ddae295e46",
-        "q-65fc715ec107cdd073e5"
-      ]
-    },
-    {
-      "text": "hány szíve van a polipnak",
-      "ids": [
-        "q-b6ccd54f0c06d0d8c31a",
-        "q-ed0e57ed14a73071dd24"
-      ]
-    },
-    {
-      "text": "melyik emlős képes aktívan repülni",
-      "ids": [
-        "q-4223d37b47bc158c008c",
-        "q-4a04e86bc6f59eb8db03"
-      ]
-    },
-    {
-      "text": "melyik madár tud hátrafelé is repülni",
-      "ids": [
-        "q-3624c0dc3358d7b1f313",
-        "q-0bca33c5319cfe6e1e0d"
-      ]
-    },
-    {
-      "text": "melyik állat ürüléke lehet kocka alakú",
-      "ids": [
-        "q-b75e3f98964e7bb3e671",
-        "q-9fd57707830df93dc03c"
-      ]
-    },
-    {
-      "text": "melyik állatnak van kék réztartalmú vére",
-      "ids": [
-        "q-316aa886cf3e12ac6834",
-        "q-dbe0e4955afb69acd801"
-      ]
-    },
-    {
-      "text": "melyik gyümölcs botanikailag bogyó",
-      "ids": [
-        "q-c6112ba6b59e1b7bd61b",
-        "q-8fb0981ca6f22d9dce45"
-      ]
-    },
-    {
-      "text": "melyik növény tartozik a hüvelyesek közé",
-      "ids": [
-        "q-0647c160c38cff04cef9",
-        "q-bbc978c1ea612f51be41"
-      ]
-    },
-    {
-      "text": "melyik gyümölcs tartalmaz természetes kálium 40 et",
-      "ids": [
-        "q-75c72c7ccad09ff53e3a",
-        "q-95a862ddeb97abce298c"
-      ]
-    },
-    {
-      "text": "melyik zöldségféle botanikailag termés",
-      "ids": [
-        "q-d3072721f9a6cca96a20",
-        "q-7bc09e302f49322cfd71"
-      ]
-    },
-    {
-      "text": "melyik fűszer készül egy virág bibéjéből",
-      "ids": [
-        "q-20475e627216b9679a3c",
-        "q-56b34a41543154323a3f"
-      ]
-    },
-    {
-      "text": "melyik bolygón tart tovább egy tengely körüli fordulat mint egy nap körüli keringés",
-      "ids": [
-        "q-d6c20d2bf6558ba27905",
-        "q-2b2c84ded1c6f50bdfe4"
-      ]
-    },
-    {
-      "text": "melyik bolygó átlagos sűrűsége kisebb a vízénél",
-      "ids": [
-        "q-6f65e604cf09780f48bf",
-        "q-e95968942af97405ad03"
-      ]
-    },
-    {
-      "text": "melyik bolygó forog szinte az oldalára dőlve",
-      "ids": [
-        "q-bcc9ed0a9ec69e38254d",
-        "q-2985a2a58f9de43298e4"
-      ]
-    },
-    {
-      "text": "mi a nap leggyakoribb eleme",
-      "ids": [
-        "q-2b7a8397c640c519ffa9",
-        "q-6db3294694827d44d23d"
-      ]
-    },
-    {
-      "text": "melyik égitest fényének kell kb 8 perc a földig",
-      "ids": [
-        "q-bddb67a6d1992d63a940",
-        "q-597422fd31cef4c71a35"
-      ]
-    },
-    {
-      "text": "melyik ásvány a 10 es a mohs skálán",
-      "ids": [
-        "q-ec126d21550e9f7cc32b",
-        "q-892346f6bdce4eaca201"
-      ]
-    },
-    {
-      "text": "melyik fém folyékony normál szobahőmérsékleten",
-      "ids": [
-        "q-734eb6a557da31d6bdec",
-        "q-9756022bc3ae98115642"
-      ]
-    },
-    {
-      "text": "melyik gázból van a legtöbb a levegőben",
-      "ids": [
-        "q-20987a96bd455ecc8c94",
-        "q-24b43144667821b159ee"
-      ]
-    },
-    {
-      "text": "melyik elem vegyjele au",
-      "ids": [
-        "q-2c9696d8f1878a0fd0a7",
-        "q-3d60bb7d5b47c2cca0e2"
-      ]
-    },
-    {
-      "text": "melyik elem vegyjele w",
-      "ids": [
-        "q-817cfa99654ffa98cbd4",
-        "q-88c579994296aa3ad60c"
-      ]
-    },
-    {
-      "text": "mi az emberi test legkeményebb anyaga",
-      "ids": [
-        "q-9bdf4a8be2742dd6dcc7",
-        "q-4cfcd9556df4ecd5ea80"
-      ]
-    },
-    {
-      "text": "hány nyakcsigolyája van általában a zsiráfnak",
-      "ids": [
-        "q-8d94564580cedd7539e9",
-        "q-40ff2f681cf2b12628ce"
-      ]
-    },
-    {
-      "text": "melyik testrészünk a legnagyobb szervünk",
-      "ids": [
-        "q-3a793f26a0a65d58bbf3",
-        "q-7c609399aae2c0660ded"
-      ]
-    },
-    {
-      "text": "melyik csont a legkisebb az emberi testben",
-      "ids": [
-        "q-cfbafe2985c9e554b429",
-        "q-6e81a37ebc00c78ed972"
-      ]
-    },
-    {
-      "text": "hány fokos egy derékszög",
-      "ids": [
-        "q-c2ee525095215e01372b",
-        "q-a218bc475df7f6e06413"
-      ]
-    },
-    {
-      "text": "melyik az egyetlen páros prímszám",
-      "ids": [
-        "q-f7e5a79438a2c2fea203",
-        "q-4557f5362b62a219fde1"
-      ]
-    },
-    {
-      "text": "hány elemű egy bájt",
-      "ids": [
-        "q-a3e01450e143817adbe9",
-        "q-9525fdad321a180052eb"
-      ]
-    },
-    {
-      "text": "mennyi a 2 tizedik hatványa",
-      "ids": [
-        "q-5ca14705dbb3417f3f55",
-        "q-96541c6c5f65db2eefea"
-      ]
-    },
-    {
-      "text": "melyik országban készült az origami",
-      "ids": [
-        "q-344e8b9a66f8cb1a44c4",
-        "q-ac8340543e7059759dff"
-      ]
-    },
-    {
-      "text": "melyik országban találták fel a papírt az ókorban",
-      "ids": [
-        "q-a91d67321fddaf36a2ea",
-        "q-cc5a90bd377e45b8ec0d"
-      ]
-    },
-    {
-      "text": "melyik ország nemzeti állata az egyszarvú",
-      "ids": [
-        "q-7a13d92c6e72be82a52d",
-        "q-2382d787d5c9112fb000"
-      ]
-    },
-    {
-      "text": "melyik országban van az ókori petra romvárosa",
-      "ids": [
-        "q-5136aec29401a9133dcb",
-        "q-72bc1922c2c724613c97"
-      ]
-    },
-    {
-      "text": "melyik országban található angkorvat",
-      "ids": [
-        "q-5aa10aec081837c713f8",
-        "q-3f541b6b4ae7c99f9213"
-      ]
-    },
-    {
-      "text": "melyik városban található a colosseum",
-      "ids": [
-        "q-a58bfcb06131809622f6",
-        "q-150e0437f0c255c98d19"
-      ]
-    },
-    {
-      "text": "melyik városban látható a sagrada família",
-      "ids": [
-        "q-eb04131f5879e68693eb",
-        "q-33d47036853b1e32c0cd"
-      ]
-    },
-    {
-      "text": "melyik városban áll az eiffel torony",
-      "ids": [
-        "q-c0e8987cf11de1d25354",
-        "q-d9d8987ab7c91107f846"
-      ]
-    },
-    {
-      "text": "melyik városban található a szabadság szobor",
-      "ids": [
-        "q-c110476776251c9c431a",
-        "q-a7509dba275288b47e9c"
-      ]
-    },
-    {
-      "text": "melyik városban áll a burdzs kalifa",
-      "ids": [
-        "q-35d9462d5c8502b93bf9",
-        "q-01215d1ba0f30f7526ee"
-      ]
-    },
-    {
-      "text": "melyik sportban használják a tollaslabdát",
-      "ids": [
-        "q-5753585cf6e767574bb2",
-        "q-e43dc4e320ebd04402d1"
-      ]
-    },
-    {
-      "text": "hány bábuja van egy játékosnak a sakk kezdőállásában",
-      "ids": [
-        "q-ab540012f0b5d0aa43e9",
-        "q-73ede63a0c0047d5ca10"
-      ]
-    },
-    {
-      "text": "hány lyukú a szabványos teljes golfkör",
-      "ids": [
-        "q-61d286569250d1d17012",
-        "q-bdfa170a35ebe74d5d05"
-      ]
-    },
-    {
-      "text": "melyik sportághoz kötődik wimbledon",
-      "ids": [
-        "q-1551a0b0baa98a9344d7",
-        "q-23a98e59a78b98ffd54a"
-      ]
-    },
-    {
-      "text": "melyik sportban használják a strike kifejezést a bábuk ledöntésére",
-      "ids": [
-        "q-8ce287ad038b8a74b07f",
-        "q-1cc5615753e0459ac5bd"
-      ]
-    },
-    {
-      "text": "melyik évben lépett ember először a holdra",
-      "ids": [
-        "q-1aa9f012d238e1390f2e",
-        "q-5c4ca552189479bb584a"
-      ]
-    },
-    {
-      "text": "melyik évben jelent meg az első iphone",
-      "ids": [
-        "q-78be8278f00ad9ad1499",
-        "q-1d4771a5e47e30743f9c"
-      ]
-    },
-    {
-      "text": "melyik évben jelent meg a tetris",
-      "ids": [
-        "q-c539a0726c04e44cb11f",
-        "q-2e92a28f0fbe43b413c2"
-      ]
-    },
-    {
-      "text": "melyik cég kezdte pályáját hanafuda játékkártyákkal",
-      "ids": [
-        "q-ee5c016881c3ed3b2c86",
-        "q-665a586d189ced1f069e"
-      ]
-    },
-    {
-      "text": "melyik hangszerhez kapcsolódik a fender stratocaster",
-      "ids": [
-        "q-1eed9a10fd3253e8c402",
-        "q-f0d93e1d4e3b9097c1bb"
-      ]
-    },
-    {
-      "text": "melyik együttes borítóján látható prizma a dark side of the moon albumon",
-      "ids": [
-        "q-a6e6a5e707adc074470c",
-        "q-32f603fb51e0c02db3a8"
-      ]
-    },
-    {
-      "text": "melyik zenei utasítás jelent halk előadást",
-      "ids": [
-        "q-8fed33b4d9d2b50616ec",
-        "q-404b2a43edecf627b6ba"
-      ]
-    },
-    {
-      "text": "melyik hangszernek van általában 88 billentyűje",
-      "ids": [
-        "q-a964be890863b349020c",
-        "q-4cdc98cc384cbd04142c"
-      ]
-    },
-    {
-      "text": "hány szíve van a földigilisztának a köznyelvben szívként emlegetett aortaívekből",
-      "ids": [
-        "q-0c346abd6298712291f1",
-        "q-cf6c99af0560044883ee"
-      ]
-    },
-    {
-      "text": "melyik rovar képes tánccal jelezni a táplálék helyét",
-      "ids": [
-        "q-1ceb3f43380fe3e5a420",
-        "q-f18dc238b77def676cd8"
-      ]
-    },
-    {
-      "text": "melyik állat színe függhet a táplálék karotinoidjaitól",
-      "ids": [
-        "q-bde70cf5e17bc257da86",
-        "q-f9cb54c2bee896b510f0"
-      ]
-    },
-    {
-      "text": "melyik állatnak fekete a bőre a fehér szőr alatt",
-      "ids": [
-        "q-7fe4badacadbb3928b76",
-        "q-ced79642b149ba1505d3"
-      ]
-    },
-    {
-      "text": "melyik állat vázának nagy része porc",
-      "ids": [
-        "q-d40e7ba543b96f564c57",
-        "q-f684643129904c8c8096"
-      ]
-    },
-    {
-      "text": "melyik kontinenst nem lakják őshonos szárazföldi hangyák",
-      "ids": [
-        "q-22deebb26f452a19f4b8",
-        "q-7480b2663ffdcb95bc5e"
-      ]
-    },
-    {
-      "text": "melyik a föld legnagyobb sivataga a jégsivatagokat is beleszámítva",
-      "ids": [
-        "q-eadfb83bb8460d36b56b",
-        "q-790576320ce4f1176775"
-      ]
-    },
-    {
-      "text": "melyik a legnagyobb óceán",
-      "ids": [
-        "q-bad8e645d8db25d6dd54",
-        "q-91ef183d4ec411740a41"
-      ]
-    },
-    {
-      "text": "melyik a világ legnagyobb szigete ausztráliát kontinensnek számítva",
-      "ids": [
-        "q-2448628b0a041860538c",
-        "q-b50a6992b4612b9e18dc"
-      ]
-    },
-    {
-      "text": "melyik kontinensen található az atacama sivatag",
-      "ids": [
-        "q-4fea4ecb384fd99b0968",
-        "q-0f844a8230f7c93594a9"
-      ]
-    },
-    {
-      "text": "melyik filmben szerepel a delorean időgép",
-      "ids": [
-        "q-2c9a24563819a6659c08",
-        "q-e77a06691fdc0b8fd5e2"
-      ]
-    },
-    {
-      "text": "melyik filmben van a beszélő wilson röplabda",
-      "ids": [
-        "q-2ed695d6351bfb1a6956",
-        "q-19f29e507f8109489576"
-      ]
-    },
-    {
-      "text": "melyik filmben jelenik meg a piros pirula vagy kék pirula döntés",
-      "ids": [
-        "q-da76f5daabeb115057e4",
-        "q-91f290af6b41a6b51b30"
-      ]
-    },
-    {
-      "text": "melyik film főszereplője egy szakácsnak készülő patkány",
-      "ids": [
-        "q-8370862796a4faf068f4",
-        "q-2777af91283621196d8b"
-      ]
-    },
-    {
-      "text": "melyik filmben egy robot a földön szemetet tömörít",
-      "ids": [
-        "q-78f73b32fcee84993534",
-        "q-f7fcdc8eabec6cbe0bb1"
-      ]
-    },
-    {
-      "text": "melyik ország zászlaján van juharlevél",
-      "ids": [
-        "q-dd68466150e8ba6576fc",
-        "q-ab622217197819fdc3fc"
-      ]
-    },
-    {
-      "text": "melyik ország konyhájához kötődik a kimcsi",
-      "ids": [
-        "q-bdd1914ed6c4f269e91a",
-        "q-3e84cbe65f90c0223857"
-      ]
-    },
-    {
-      "text": "melyik ország konyhájához kötődik a paella",
-      "ids": [
-        "q-501d0a4337652fb3c318",
-        "q-d0a55cd0acda3917d133"
-      ]
-    },
-    {
-      "text": "melyik ország konyhájához kötődik a pho",
-      "ids": [
-        "q-a4867798939dea920800",
-        "q-28e8aef4ef684a7433b5"
-      ]
-    }
-  ],
-  "arithmeticChecked": 998,
+  "semanticCandidates": [],
+  "arithmeticChecked": 999,
   "scope": "Automatikus teljesbank-ellenőrzés; részleges szerkesztői audit",
   "records": 5000,
   "quiz": 4186,
@@ -715,8 +184,7 @@
       "text": "hasnyálmirigy|lép|máj|vese",
       "ids": [
         "q-1f65026bce08462a67ae",
-        "q-eb9a48bcc5d0859bdde8",
-        "q-12859fe63d45c8ed4923"
+        "q-eb9a48bcc5d0859bdde8"
       ]
     },
     {
@@ -993,8 +461,7 @@
       "ids": [
         "q-e28c40a0afcbc6c1849c",
         "q-547fd7be7c5f572e9e28",
-        "q-930fb39bd4c54af9a26d",
-        "q-15c26d0f82379bc789e8"
+        "q-930fb39bd4c54af9a26d"
       ]
     },
     {
@@ -3367,7 +2834,7 @@
     },
     {
       "path": "tarsas/kozos-kviz/arithmetic-review.mjs",
-      "bytes": 3125,
+      "bytes": 3239,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -3382,32 +2849,37 @@
     },
     {
       "path": "tarsas/kozos-kviz/bank/questions.mjs",
-      "bytes": 1360358,
-      "review": "5000 szerkezeti; 501 célzott szerkesztői; 998 számítási ellenőrzés"
+      "bytes": 1360472,
+      "review": "5000 szerkezeti; 591 célzott szerkesztői; 999 számítási ellenőrzés"
     },
     {
       "path": "tarsas/kozos-kviz/bank-browser.cjs",
-      "bytes": 2469,
+      "bytes": 2642,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
       "path": "tarsas/kozos-kviz/bank-browser.mjs",
-      "bytes": 2011,
+      "bytes": 2289,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
       "path": "tarsas/kozos-kviz/bank.mjs",
-      "bytes": 2218,
+      "bytes": 2346,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
       "path": "tarsas/kozos-kviz/bank.test.mjs",
-      "bytes": 1406,
+      "bytes": 1457,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
       "path": "tarsas/kozos-kviz/content-review.test.mjs",
-      "bytes": 2063,
+      "bytes": 2072,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/copy-badges-browser.cjs",
+      "bytes": 2602,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -3432,12 +2904,12 @@
     },
     {
       "path": "tarsas/kozos-kviz/kerdesek.html",
-      "bytes": 2054,
+      "bytes": 2059,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
       "path": "tarsas/kozos-kviz/local-app.mjs",
-      "bytes": 14064,
+      "bytes": 14069,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -3447,12 +2919,12 @@
     },
     {
       "path": "tarsas/kozos-kviz/local-logic.mjs",
-      "bytes": 4560,
+      "bytes": 4801,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
       "path": "tarsas/kozos-kviz/local-sessions.mjs",
-      "bytes": 2432,
+      "bytes": 2437,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -3476,8 +2948,23 @@
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
+      "path": "tarsas/kozos-kviz/question-copy.mjs",
+      "bytes": 686,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/question-copy.test.mjs",
+      "bytes": 2818,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
       "path": "tarsas/kozos-kviz/questions.js",
       "bytes": 6861,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/review-layout-browser.cjs",
+      "bytes": 2474,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -3537,7 +3024,7 @@
     },
     {
       "path": "tarsas/sw.js",
-      "bytes": 5718,
+      "bytes": 5816,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {

@@ -11979,5 +11979,2165 @@
     },
     "reason": "Időfüggő ranglista helyett forrással és lezárt időszakkal ellenőrzött kérdés. Forrás: https://www.unfpa.org/sites/default/files/2023-05/Population%20Dynamics%20%26%20Data%20Evaluation%20Volume%203.pdf",
     "batch": "dated-facts"
+  },
+  {
+    "id": "q-ed0e57ed14a73071dd24",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Hány szíve van a polipnak?”",
+      "answers": [
+        "A válasz: Öt",
+        "A válasz: Egy",
+        "A válasz: Három",
+        "A válasz: Kettő"
+      ]
+    },
+    "after": {
+      "text": "Hány földi nap telik el két egymást követő napkelte között a Merkúron, átlagosan?",
+      "answers": [
+        "24",
+        "365",
+        "176",
+        "7"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-4a04e86bc6f59eb8db03",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik emlős képes aktívan repülni?”",
+      "answers": [
+        "A válasz: Repülőmókus",
+        "A válasz: Lajhár",
+        "A válasz: Denevér",
+        "A válasz: Koala"
+      ]
+    },
+    "after": {
+      "text": "Mitől keletkeztek a Merkúr hosszú felszíni sziklafalai?",
+      "answers": [
+        "Folyók mosták ki a környezetüket",
+        "A szél vájta ki őket",
+        "A belseje hűlés közben összehúzódott",
+        "Vándorló jégtömbök tolták fel őket"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-0bca33c5319cfe6e1e0d",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik madár tud hátrafelé is repülni?”",
+      "answers": [
+        "A válasz: Sirály",
+        "A válasz: Pelikán",
+        "A válasz: Kolibri",
+        "A válasz: Varjú"
+      ]
+    },
+    "after": {
+      "text": "Kikről nevezik el a Merkúr krátereit?",
+      "answers": [
+        "Ókori istenekről",
+        "Korai űrhajósokról",
+        "Elhunyt művészekről, írókról és zenészekről",
+        "Történelmi hajókról"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-9fd57707830df93dc03c",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik állat ürüléke lehet kocka alakú?”",
+      "answers": [
+        "A válasz: Zebra",
+        "A válasz: Vombat",
+        "A válasz: Róka",
+        "A válasz: Panda"
+      ]
+    },
+    "after": {
+      "text": "Miből áll a Merkúr krátereitől szétfutó világos sugársávok anyaga?",
+      "answers": [
+        "Friss lávafolyásokból",
+        "Becsapódáskor kidobott, összezúzott kőzetből",
+        "Kifagyott légköri gázokból",
+        "Széllel összehordott porból"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-dbe0e4955afb69acd801",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik állatnak van kék, réztartalmú vére?”",
+      "answers": [
+        "A válasz: Zsiráf",
+        "A válasz: Polip",
+        "A válasz: Tigris",
+        "A válasz: Ló"
+      ]
+    },
+    "after": {
+      "text": "Minek nevezik a Merkúr rendkívül ritka, külső gázburkát?",
+      "answers": [
+        "Hidroszférának",
+        "Exoszférának",
+        "Bioszférának",
+        "Kromoszférának"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-8fb0981ca6f22d9dce45",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik gyümölcs botanikailag bogyó?”",
+      "answers": [
+        "A válasz: Eper",
+        "A válasz: Banán",
+        "A válasz: Szeder",
+        "A válasz: Málna"
+      ]
+    },
+    "after": {
+      "text": "Honnan ered a Vénusz kísérőjének számító Zoozve kisbolygó furcsa neve?",
+      "answers": [
+        "Egy ókori isten nevéből",
+        "Egy félreolvasott kézírásos jelölésből",
+        "A felfedező családi becenevéből",
+        "Egy csillagvizsgáló rövidítéséből"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-bbc978c1ea612f51be41",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik növény tartozik a hüvelyesek közé?”",
+      "answers": [
+        "A válasz: Mandula",
+        "A válasz: Dió",
+        "A válasz: Kókusz",
+        "A válasz: Földimogyoró"
+      ]
+    },
+    "after": {
+      "text": "Milyen pályán mozog a Zoozve, amelyet a Vénusz kváziholdjának neveznek?",
+      "answers": [
+        "A Vénuszhoz kötött, hagyományos holdpályán",
+        "A Föld körül, a Hold pályáján belül",
+        "A Jupiter körül, a gyűrűk között",
+        "A Nap körül kering, miközben a Vénusz közelében marad"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-95a862ddeb97abce298c",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik gyümölcs tartalmaz természetes kálium-40-et?”",
+      "answers": [
+        "A válasz: Ananász",
+        "A válasz: Alma",
+        "A válasz: Citrom",
+        "A válasz: Banán"
+      ]
+    },
+    "after": {
+      "text": "Miért nyugaton kelne fel a Nap a Vénusz felszínéről nézve?",
+      "answers": [
+        "A Vénusz keringési iránya ellentétes a Földével",
+        "A Vénusz egyáltalán nem forog",
+        "A Vénusz minden évben megfordítja a forgásirányát",
+        "A Vénusz a Földdel ellentétes irányban forog"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-7bc09e302f49322cfd71",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik zöldségféle botanikailag termés?”",
+      "answers": [
+        "A válasz: Zellerlevél",
+        "A válasz: Paradicsom",
+        "A válasz: Saláta",
+        "A válasz: Sárgarépa"
+      ]
+    },
+    "after": {
+      "text": "A Vénusz melyik megfigyelése segített igazolni a napközéppontú világképet?",
+      "answers": [
+        "A vastag felhőzete",
+        "A Holdéhoz hasonló fázisai",
+        "A Földéhez hasonló átmérője",
+        "A tengelyének kis dőlésszöge"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-56b34a41543154323a3f",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik fűszer készül egy virág bibéjéből?”",
+      "answers": [
+        "A válasz: Fahéj",
+        "A válasz: Bors",
+        "A válasz: Gyömbér",
+        "A válasz: Sáfrány"
+      ]
+    },
+    "after": {
+      "text": "Nagyjából hányszorosa a Vénusz felszíni légnyomása a földi tengerszinti légnyomásnak?",
+      "answers": [
+        "Kétszerese",
+        "Tizede",
+        "Ezredrésze",
+        "93-szorosa"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-2b2c84ded1c6f50bdfe4",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik bolygón tart tovább egy tengely körüli fordulat, mint egy Nap körüli keringés?”",
+      "answers": [
+        "A válasz: Mars",
+        "A válasz: Vénusz",
+        "A válasz: Jupiter",
+        "A válasz: Föld"
+      ]
+    },
+    "after": {
+      "text": "Miért nem gömbölyű a Mars két kis holdja?",
+      "answers": [
+        "Saját forgásuk folyamatosan megnyújtja őket",
+        "Túl kicsi a tömegük, hogy a gravitáció gömbbé formálja őket",
+        "A Nap hője rendszeresen megolvasztja őket",
+        "A Mars szelei folyamatosan átformálják őket"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-e95968942af97405ad03",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik bolygó átlagos sűrűsége kisebb a vízénél?”",
+      "answers": [
+        "A válasz: Szaturnusz",
+        "A válasz: Neptunusz",
+        "A válasz: Föld",
+        "A válasz: Merkúr"
+      ]
+    },
+    "after": {
+      "text": "Melyik marsi hold közeledik lassan az anyabolygójához?",
+      "answers": [
+        "Phobos",
+        "Deimos",
+        "Titan",
+        "Triton"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-2985a2a58f9de43298e4",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik bolygó forog szinte az oldalára dőlve?”",
+      "answers": [
+        "A válasz: Jupiter",
+        "A válasz: Uránusz",
+        "A válasz: Vénusz",
+        "A válasz: Mars"
+      ]
+    },
+    "after": {
+      "text": "Miért tűnik simábbnak a Deimos felszíne a Phobosénál?",
+      "answers": [
+        "Vastag jég borítja, amely elsimítja a krátereket",
+        "Laza felszíni anyag tölti ki sok kráterét",
+        "Sűrű légkörén át elmosódnak a részletek",
+        "A felszíne rendszeresen teljesen megolvad"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-6db3294694827d44d23d",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Mi a Nap leggyakoribb eleme?”",
+      "answers": [
+        "A válasz: Vas",
+        "A válasz: Oxigén",
+        "A válasz: Hidrogén",
+        "A válasz: Szén"
+      ]
+    },
+    "after": {
+      "text": "Miért nem egyforma hosszúak az évszakok a Marson?",
+      "answers": [
+        "A Mars holdjai egyenlőtlenül fűtik a felszínt",
+        "A Mars forgástengelye minden évben átfordul",
+        "A bolygó erősen elliptikus pályán kering",
+        "A sarki jég évente átrendezi a bolygó pályáját"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-597422fd31cef4c71a35",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik égitest fényének kell kb. 8 perc a Földig?”",
+      "answers": [
+        "A válasz: Hold",
+        "A válasz: Szaturnusz",
+        "A válasz: Mars",
+        "A válasz: Nap"
+      ]
+    },
+    "after": {
+      "text": "Hogyan nevezik a marsi nappalt az űrkutatásban?",
+      "answers": [
+        "Lux",
+        "Parsec",
+        "Kelvin",
+        "Sol"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-892346f6bdce4eaca201",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik ásvány a 10-es a Mohs-skálán?”",
+      "answers": [
+        "A válasz: Topáz",
+        "A válasz: Gyémánt",
+        "A válasz: Kvarc",
+        "A válasz: Talkum"
+      ]
+    },
+    "after": {
+      "text": "Melyik anyag válhat elektromosan vezető, fémszerű folyadékká a Jupiter belsejében?",
+      "answers": [
+        "Oxigén",
+        "Hidrogén",
+        "Szén-dioxid",
+        "Argon"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-9756022bc3ae98115642",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik fém folyékony normál szobahőmérsékleten?”",
+      "answers": [
+        "A válasz: Alumínium",
+        "A válasz: Réz",
+        "A válasz: Vas",
+        "A válasz: Higany"
+      ]
+    },
+    "after": {
+      "text": "Melyik szonda fedezte fel a Jupiter halvány gyűrűit 1979-ben?",
+      "answers": [
+        "Cassini",
+        "Magellán",
+        "Rosetta",
+        "Voyager–1"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-24b43144667821b159ee",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik gázból van a legtöbb a levegőben?”",
+      "answers": [
+        "A válasz: Oxigén",
+        "A válasz: Nitrogén",
+        "A válasz: Hélium",
+        "A válasz: Szén-dioxid"
+      ]
+    },
+    "after": {
+      "text": "Mire utal a Jupiter magjára használt „elmosódott mag” kifejezés?",
+      "answers": [
+        "A mag és a környezete azonos sűrűségű",
+        "A mag és környezete között nincs éles anyaghatár",
+        "A magnak nincs mérhető gravitációs hatása",
+        "A mag kizárólag ritka gázból áll"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-3d60bb7d5b47c2cca0e2",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik elem vegyjele Au?”",
+      "answers": [
+        "A válasz: Arany",
+        "A válasz: Ezüst",
+        "A válasz: Alumínium",
+        "A válasz: Argon"
+      ]
+    },
+    "after": {
+      "text": "Mit neveznek zónáknak a Jupiter felhőzetében?",
+      "answers": [
+        "A világosabb sávokat",
+        "A gyűrűk közötti sötét réseket",
+        "A felhőzet sötétebb sávjait",
+        "A Nagy Vörös Folt belső örvényeit"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-88c579994296aa3ad60c",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik elem vegyjele W?”",
+      "answers": [
+        "A válasz: Vas",
+        "A válasz: Volfrám",
+        "A válasz: Víz",
+        "A válasz: Wolframium"
+      ]
+    },
+    "after": {
+      "text": "Mi juttathatja a Jupiter apró holdjainak porát a bolygó gyűrűibe?",
+      "answers": [
+        "A sarki jégtakaróik folyamatosan elpárolognak",
+        "Becsapódó meteoroidok port vernek fel",
+        "Vulkánkitörések minden holdról port szórnak ki",
+        "A Jupiter légköre anyagot fúj át rájuk"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő körítéses másodpéldány helyett új, a NASA forrásával ellenőrzött érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-duplicate-replacements"
+  },
+  {
+    "id": "q-4cfcd9556df4ecd5ea80",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Mi az emberi test legkeményebb anyaga?”",
+      "answers": [
+        "A válasz: Köröm",
+        "A válasz: Combcsont",
+        "A válasz: Fogzománc",
+        "A válasz: Porc"
+      ]
+    },
+    "after": {
+      "text": "Milyen jelek segítik a kacsacsőrű emlőst a víz alatti zsákmánykeresésben?",
+      "answers": [
+        "A zsákmány testének látható fénye",
+        "A levegőben terjedő hanghullámok",
+        "A zsákmány izmai keltette gyenge elektromos jelek",
+        "A vízfelszín fölötti árnyékok"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-40ff2f681cf2b12628ce",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Hány nyakcsigolyája van általában a zsiráfnak?”",
+      "answers": [
+        "A válasz: Három",
+        "A válasz: Huszonegy",
+        "A válasz: Tizennégy",
+        "A válasz: Hét"
+      ]
+    },
+    "after": {
+      "text": "Hogyan jutnak tejhez a kacsacsőrű emlős kicsinyei, ha az anyának nincs emlőbimbója?",
+      "answers": [
+        "A csőrén lévő nyíláson át",
+        "Külön tejjel teli tojásokból",
+        "A farka végén lévő mirigyből",
+        "A has bőrének tejtermelő foltjairól"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-7c609399aae2c0660ded",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik testrészünk a legnagyobb szervünk?”",
+      "answers": [
+        "A válasz: Agy",
+        "A válasz: Máj",
+        "A válasz: Tüdő",
+        "A válasz: Bőr"
+      ]
+    },
+    "after": {
+      "text": "Hol található a hím kacsacsőrű emlős méreggel kapcsolatos sarkantyúja?",
+      "answers": [
+        "A csőre hegyén",
+        "A farka tövén",
+        "A mellső lába körmén",
+        "A hátsó lábán"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-6e81a37ebc00c78ed972",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik csont a legkisebb az emberi testben?”",
+      "answers": [
+        "A válasz: Sípcsont",
+        "A válasz: Kengyel",
+        "A válasz: Bordacsont",
+        "A válasz: Kulcscsont"
+      ]
+    },
+    "after": {
+      "text": "Mit tesz a kacsacsőrű emlős a szemével, fülével és orrnyílásaival víz alatti táplálékkereséskor?",
+      "answers": [
+        "Mindet nyitva tartja",
+        "Becsukja őket",
+        "Csak a szemét nyitja ki",
+        "Csak az orrnyílásait tartja nyitva"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-a218bc475df7f6e06413",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Hány fokos egy derékszög?”",
+      "answers": [
+        "A válasz: 90",
+        "A válasz: 180",
+        "A válasz: 45",
+        "A válasz: 60"
+      ]
+    },
+    "after": {
+      "text": "Miből alakult ki az óriáspanda bambuszfogásra használt „álhüvelykujja”?",
+      "answers": [
+        "Egy megnagyobbodott csuklócsontból",
+        "Egy hatodik valódi ujjból",
+        "Egy megnyúlt karomból",
+        "Egy elcsontosodott bőrredőből"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-4557f5362b62a219fde1",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik az egyetlen páros prímszám?”",
+      "answers": [
+        "A válasz: 8",
+        "A válasz: 6",
+        "A válasz: 4",
+        "A válasz: 2"
+      ]
+    },
+    "after": {
+      "text": "Melyik állatcsoportéra hasonlít inkább az óriáspanda emésztőrendszere a bambuszevés ellenére?",
+      "answers": [
+        "A kérődzőkére",
+        "A madarakéra",
+        "A hüllőkére",
+        "A ragadozó emlősökére"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-9525fdad321a180052eb",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Hány elemű egy bájt?”",
+      "answers": [
+        "A válasz: 4 bit",
+        "A válasz: 8 bit",
+        "A válasz: 32 bit",
+        "A válasz: 16 bit"
+      ]
+    },
+    "after": {
+      "text": "Mivel jelölik meg gyakran a területüket az óriáspandák?",
+      "answers": [
+        "Ágakból rakott kerítéssel",
+        "Szagjelekkel a fákon és sziklákon",
+        "Fákra felhalmozott bambusszal",
+        "Kizárólag hangos énekkel"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-96541c6c5f65db2eefea",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Mennyi a 2 tizedik hatványa?”",
+      "answers": [
+        "A válasz: 2048",
+        "A válasz: 1024",
+        "A válasz: 512",
+        "A válasz: 1000"
+      ]
+    },
+    "after": {
+      "text": "Milyen az újszülött óriáspanda külseje?",
+      "answers": [
+        "Sűrű fekete-fehér szőrű",
+        "Rózsaszín, szőrtelen és vak",
+        "Teljesen fehér és nyitott szemű",
+        "Barna szőrű és azonnal járni képes"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-ac8340543e7059759dff",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik országban készült az origami?”",
+      "answers": [
+        "A válasz: Norvégia",
+        "A válasz: Japán",
+        "A válasz: Peru",
+        "A válasz: Marokkó"
+      ]
+    },
+    "after": {
+      "text": "Melyik két testrész szerepét tölti be az elefánt ormánya?",
+      "answers": [
+        "Az orrból és az alsó állkapocsból",
+        "Az orrból és a felső ajakból",
+        "A nyelvből és az alsó ajakból",
+        "A felső ajakból és a nyelvből"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-cc5a90bd377e45b8ec0d",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik országban találták fel a papírt az ókorban?”",
+      "answers": [
+        "A válasz: Kanada",
+        "A válasz: Ausztrália",
+        "A válasz: Portugália",
+        "A válasz: Kína"
+      ]
+    },
+    "after": {
+      "text": "Mi igaz az elefánt ormányának belső vázára?",
+      "answers": [
+        "Egy hosszú csont tartja",
+        "Apró csigolyákból áll",
+        "Porcgyűrűk merevítik",
+        "Nincs benne csont vagy porc"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-2382d787d5c9112fb000",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik ország nemzeti állata az egyszarvú?”",
+      "answers": [
+        "A válasz: Izland",
+        "A válasz: Spanyolország",
+        "A válasz: Skócia",
+        "A válasz: Finnország"
+      ]
+    },
+    "after": {
+      "text": "Hogyan iszik az elefánt az ormányával felszívott vízből?",
+      "answers": [
+        "Az ormányán át közvetlenül a gyomrába szívja",
+        "Az ormányában szívja fel a szervezete",
+        "A vizet a szájába önti",
+        "A füle mögötti nyíláson engedi be"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-72bc1922c2c724613c97",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik országban van az ókori Petra romvárosa?”",
+      "answers": [
+        "A válasz: Olaszország",
+        "A válasz: Görögország",
+        "A válasz: Jordánia",
+        "A válasz: Egyiptom"
+      ]
+    },
+    "after": {
+      "text": "Milyen fogakból alakultak ki az elefánt agyarai?",
+      "answers": [
+        "Szemfogakból",
+        "Kisőrlőkből",
+        "Metszőfogakból",
+        "Nagyőrlőkből"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-3f541b6b4ae7c99f9213",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik országban található Angkorvat?”",
+      "answers": [
+        "A válasz: Kambodzsa",
+        "A válasz: Vietnam",
+        "A válasz: Mianmar",
+        "A válasz: Thaiföld"
+      ]
+    },
+    "after": {
+      "text": "Miben segít az elefántnak a nagy, erekkel átszőtt fülek legyezése?",
+      "answers": [
+        "A test hűtésében",
+        "A víz tárolásában",
+        "A levegőből történő táplálkozásban",
+        "Az agyarak növesztésében"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-150e0437f0c255c98d19",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik városban található a Colosseum?”",
+      "answers": [
+        "A válasz: Párizs",
+        "A válasz: Róma",
+        "A válasz: Athén",
+        "A válasz: Madrid"
+      ]
+    },
+    "after": {
+      "text": "Hogyan érkeznek az új őrlőfogak az elefánt állkapcsában?",
+      "answers": [
+        "Az összes régi fog egyszerre cserélődik",
+        "Hátulról előrefelé tolódva",
+        "Oldalról keresztben becsúszva",
+        "A régi fog tetején kinőve"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-33d47036853b1e32c0cd",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik városban látható a Sagrada Família?”",
+      "answers": [
+        "A válasz: Lisszabon",
+        "A válasz: Nápoly",
+        "A válasz: Milánó",
+        "A válasz: Barcelona"
+      ]
+    },
+    "after": {
+      "text": "Mi segíti a polipokat és tintahalakat a gyors színváltoztatásban?",
+      "answers": [
+        "A szőrük fénytörése",
+        "A vérük vörössé válása",
+        "A páncéljuk rendszeres cseréje",
+        "A bőr pigmenttartalmú kromatofórái"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-d9d8987ab7c91107f846",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik városban áll az Eiffel-torony?”",
+      "answers": [
+        "A válasz: Brüsszel",
+        "A válasz: Bécs",
+        "A válasz: Párizs",
+        "A válasz: Prága"
+      ]
+    },
+    "after": {
+      "text": "Milyen elven gyorsulhat fel hirtelen egy polip a vízben?",
+      "answers": [
+        "Levegőt fúj a karjaiból",
+        "A hátúszóját propellerként forgatja",
+        "Vizet présel ki a tölcsérén",
+        "A testét gázzal tölti fel"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-a7509dba275288b47e9c",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik városban található a Szabadság-szobor?”",
+      "answers": [
+        "A válasz: New York",
+        "A válasz: Chicago",
+        "A válasz: Boston",
+        "A válasz: Miami"
+      ]
+    },
+    "after": {
+      "text": "Milyen alakú a tintahalak közé tartozó szépia pupillája?",
+      "answers": [
+        "W alakú",
+        "Szabályos négyzet",
+        "Ötágú csillag",
+        "Teljes háromszög"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-01215d1ba0f30f7526ee",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik városban áll a Burdzs Kalifa?”",
+      "answers": [
+        "A válasz: Abu-Dzabi",
+        "A válasz: Rijád",
+        "A válasz: Doha",
+        "A válasz: Dubaj"
+      ]
+    },
+    "after": {
+      "text": "Melyik ma élő fejlábú őriz külső, kamrákra osztott házat?",
+      "answers": [
+        "A közönséges polip",
+        "Az óriáskalmár",
+        "A vámpírkalmár",
+        "A nautilusz"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-e43dc4e320ebd04402d1",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik sportban használják a tollaslabdát?”",
+      "answers": [
+        "A válasz: Tenisz",
+        "A válasz: Squash",
+        "A válasz: Badminton",
+        "A válasz: Krikett"
+      ]
+    },
+    "after": {
+      "text": "Mivel szabályozza a nautilusz a felhajtóerejét?",
+      "answers": [
+        "Kizárólag a karjai hosszával",
+        "A háza levedlésével",
+        "Gázzal és folyadékkal a háza kamráiban",
+        "Kövek lenyelésével"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-73ede63a0c0047d5ca10",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Hány bábuja van egy játékosnak a sakk kezdőállásában?”",
+      "answers": [
+        "A válasz: 8",
+        "A válasz: 16",
+        "A válasz: 20",
+        "A válasz: 12"
+      ]
+    },
+    "after": {
+      "text": "Hány hosszabb fogókarja van a kalmárnak a nyolc rövidebb karja mellett?",
+      "answers": [
+        "Négy",
+        "Kettő",
+        "Hat",
+        "Nyolc"
+      ]
+    },
+    "reason": "Jelentésében ismétlődő másodpéldány helyett múzeumi vagy állatkerti forrással ellenőrzött új állattani érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-animal-replacements"
+  },
+  {
+    "id": "q-f83444e8c39e184fe239",
+    "priority": "P0",
+    "before": {
+      "text": "Melyik magyar származású fizikus nevéhez fűződik a Rubik-kocka?",
+      "answers": [
+        "Rubik Ernő",
+        "Szilárd Leó",
+        "Bolyai János",
+        "Neumann János"
+      ]
+    },
+    "after": {
+      "text": "Ki végzett építészmérnökként a Budapesti Műszaki Egyetemen a felsoroltak közül?",
+      "answers": [
+        "Rubik Ernő",
+        "Szilárd Leó",
+        "Bolyai János",
+        "Neumann János"
+      ]
+    },
+    "reason": "Rubik Ernő építészmérnök, nem fizikus. A találmányra kérdező másik banktételtől eltérő életrajzi tudást kérdezünk. Forrás: https://www.bme.hu/hirek/20121203/rubik-zsigmond_forgatas",
+    "batch": "hungarian-fact-corrections"
+  },
+  {
+    "id": "q-783a3095518492d83c56",
+    "priority": "P0",
+    "before": {
+      "text": "Melyik magyar költő született Nagykárolyban?",
+      "answers": [
+        "József Attila",
+        "Arany János",
+        "Petőfi Sándor",
+        "Ady Endre"
+      ]
+    },
+    "after": {
+      "text": "Melyik magyar költő született Érmindszenten?",
+      "answers": [
+        "József Attila",
+        "Arany János",
+        "Petőfi Sándor",
+        "Ady Endre"
+      ]
+    },
+    "reason": "Ady Endre Érmindszenten született; Nagykároly hibás születési hely volt. Forrás: https://dia.hu/dia-osiris/ady-endre/eletrajz",
+    "batch": "hungarian-fact-corrections"
+  },
+  {
+    "id": "q-fc7f0fe84397f787334d",
+    "priority": "P0",
+    "before": {
+      "text": "Melyik tudós nevéhez fűződik a Magyar Tudományos Akadémia alapítása?",
+      "answers": [
+        "Eötvös Loránd",
+        "Semmelweis Ignác",
+        "Széchenyi István",
+        "Kossuth Lajos"
+      ]
+    },
+    "after": {
+      "text": "Ki ajánlotta fel birtokai egyévi jövedelmét 1825-ben a Magyar Tudós Társaság létrehozására?",
+      "answers": [
+        "Eötvös Loránd",
+        "Semmelweis Ignác",
+        "Széchenyi István",
+        "Kossuth Lajos"
+      ]
+    },
+    "reason": "Az MTA alapítási felajánlását Széchenyi István tette; az eredeti tudós megnevezés nem illett rá. Forrás: https://mta.hu/mta_hirei/teljesitette-e-szechenyi-az-akademiai-felajanlasat-107808",
+    "batch": "hungarian-fact-corrections"
+  },
+  {
+    "id": "q-ed6e1b1038662613dcbe",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik a magyar nyelv legnagyobb nyelvcsaládjának neve?",
+      "answers": [
+        "Szláv",
+        "Török",
+        "Indoeurópai",
+        "Uráli"
+      ]
+    },
+    "after": {
+      "text": "Melyik nyelvcsaládba tartozik a magyar nyelv?",
+      "answers": [
+        "Szláv",
+        "Török",
+        "Indoeurópai",
+        "Uráli"
+      ]
+    },
+    "reason": "A nyelvcsaládba tartozás nem legnagyobb nyelvcsalád szerinti rangsor. A válasz ellenőrzésének külön státusza megmarad.",
+    "batch": "hungarian-fact-corrections"
+  },
+  {
+    "id": "q-12859fe63d45c8ed4923",
+    "priority": "P1",
+    "before": {
+      "text": "Furcsa, de igaz! Melyik szerv termeli az inzulint?",
+      "answers": [
+        "Máj",
+        "Lép",
+        "Vese",
+        "Hasnyálmirigy"
+      ]
+    },
+    "after": {
+      "text": "Milyen kőzet adja Petra jellegzetes vöröses sziklatáját?",
+      "answers": [
+        "Márvány",
+        "Obszidián",
+        "Kréta",
+        "Homokkő"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-a912cae0729a80713a65",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik szerv termeli az inzulint?”",
+      "answers": [
+        "A válasz: Vese",
+        "A válasz: Hasnyálmirigy",
+        "A válasz: Lép",
+        "A válasz: Máj"
+      ]
+    },
+    "after": {
+      "text": "Mi segített vízzel ellátni Petra lakóit a száraz vidéken?",
+      "answers": [
+        "Folyamatos tengervíz-szivattyúzással",
+        "Csatornák, gátak és víztározók rendszerével",
+        "Kizárólag mély gleccserkutakkal",
+        "Hatalmas természetes édesvízi tóval"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-100ab247cb87166c4125",
+    "priority": "P1",
+    "before": {
+      "text": "Furcsa, de igaz! Hány oldala van egy dodekaédernek?",
+      "answers": [
+        "12",
+        "10",
+        "20",
+        "8"
+      ]
+    },
+    "after": {
+      "text": "Mi a Petra fő keleti bejáratához vezető Szik különlegessége?",
+      "answers": [
+        "Természetes, kanyargó sziklahasadék",
+        "Mesterségesen emelt kőhíd",
+        "Víz alatti alagút",
+        "Hóval borított hegyi hágó"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-31e9b2a8f5da74d35fec",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Hány oldala van egy dodekaédernek?”",
+      "answers": [
+        "A válasz: 12",
+        "A válasz: 8",
+        "A válasz: 20",
+        "A válasz: 10"
+      ]
+    },
+    "after": {
+      "text": "Melyik két víz között feküdt Petra fontos karavánvárosa?",
+      "answers": [
+        "A Vörös-tenger és a Holt-tenger között",
+        "A Fekete-tenger és a Kaszpi-tenger között",
+        "A Földközi-tenger és a Bajkál-tó között",
+        "A Balti-tenger és az Északi-tenger között"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-16cdbedb69db5788f429",
+    "priority": "P1",
+    "before": {
+      "text": "Furcsa, de igaz! Melyik városban született Mozart?",
+      "answers": [
+        "Prága",
+        "Berlin",
+        "Párizs",
+        "Salzburg"
+      ]
+    },
+    "after": {
+      "text": "Melyik kereskedelmi árucsoport haladt át az ókori Petrán?",
+      "answers": [
+        "Amerikai dohány és kakaó",
+        "Ausztrál gyapjú és kaucsuk",
+        "Kőolaj és földgáz tartályokban",
+        "Arábiai tömjén, kínai selyem és indiai fűszerek"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-348d5c69ba8b6f6a7bcf",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik városban született Mozart?”",
+      "answers": [
+        "A válasz: Salzburg",
+        "A válasz: Párizs",
+        "A válasz: Prága",
+        "A válasz: Berlin"
+      ]
+    },
+    "after": {
+      "text": "Milyen létesítmények egészítik ki Angkor templomait az ősi várostervezés részeként?",
+      "answers": [
+        "Víztározók, gátak és csatornák",
+        "Vasúti alagutak és pályaudvarok",
+        "Mélytengeri kikötők",
+        "Szélmalmokból álló gátsorok"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-15c26d0f82379bc789e8",
+    "priority": "P1",
+    "before": {
+      "text": "Furcsa, de igaz! Melyik ország pénzneme a jen?",
+      "answers": [
+        "Japán",
+        "Thaiföld",
+        "Kína",
+        "Dél-Korea"
+      ]
+    },
+    "after": {
+      "text": "Hol található a gazdagon díszített Bajon-templom Angkor területén belül?",
+      "answers": [
+        "Angkorthomban",
+        "Angkorvat belső udvarában",
+        "A Preah Khan templom belsejében",
+        "A Ta Prohm központi udvarában"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-d392bbcb210d7aedfd40",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik ország pénzneme a jen?”",
+      "answers": [
+        "A válasz: Dél-Korea",
+        "A válasz: Kína",
+        "A válasz: Japán",
+        "A válasz: Thaiföld"
+      ]
+    },
+    "after": {
+      "text": "Milyen növényt termesztenek hagyományosan Angkor régészeti parkjának falvaiban?",
+      "answers": [
+        "Rozst",
+        "Olajbogyót",
+        "Rizst",
+        "Kakaót"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-ca99470e90ddae295e46",
+    "priority": "P1",
+    "before": {
+      "text": "Furcsa, de igaz! Melyik évben indult a YouTube?",
+      "answers": [
+        "2005",
+        "2009",
+        "1995",
+        "2015"
+      ]
+    },
+    "after": {
+      "text": "Körülbelül mekkora Angkor régészeti parkja az erdős részekkel együtt?",
+      "answers": [
+        "400 km²",
+        "4 km²",
+        "40 000 km²",
+        "400 000 km²"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-65fc715ec107cdd073e5",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik évben indult a YouTube?”",
+      "answers": [
+        "A válasz: 2009",
+        "A válasz: 1995",
+        "A válasz: 2015",
+        "A válasz: 2005"
+      ]
+    },
+    "after": {
+      "text": "Melyik építészeti hagyomány hatott kezdetben Angkor templomaira?",
+      "answers": [
+        "A gótikus észak-európai építészet",
+        "Az inka városépítészet",
+        "A japán modernizmus",
+        "Az indiai szubkontinens építészete"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-bdfa170a35ebe74d5d05",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Hány lyukú a szabványos teljes golfkör?”",
+      "answers": [
+        "A válasz: 24",
+        "A válasz: 18",
+        "A válasz: 9",
+        "A válasz: 12"
+      ]
+    },
+    "after": {
+      "text": "Körülbelül milyen tengerszint feletti magasságban áll Machu Picchu?",
+      "answers": [
+        "430 méteren",
+        "2430 méteren",
+        "6430 méteren",
+        "40 méteren"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-23a98e59a78b98ffd54a",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik sportághoz kötődik Wimbledon?”",
+      "answers": [
+        "A válasz: Rögbi",
+        "A válasz: Golf",
+        "A válasz: Krikett",
+        "A válasz: Tenisz"
+      ]
+    },
+    "after": {
+      "text": "Melyik században épült Machu Picchu?",
+      "answers": [
+        "A 3. században",
+        "A 9. században",
+        "A 19. században",
+        "A 15. században"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-1cc5615753e0459ac5bd",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik sportban használják a „strike” kifejezést a bábuk ledöntésére?”",
+      "answers": [
+        "A válasz: Bowling",
+        "A válasz: Biliárd",
+        "A válasz: Asztalitenisz",
+        "A válasz: Darts"
+      ]
+    },
+    "after": {
+      "text": "Milyen táj találkozásánál fekszik Machu Picchu?",
+      "answers": [
+        "Az Andok és az Amazonas-medence határvidékén",
+        "A Szahara és a Nílus-delta találkozásánál",
+        "A Himalája és a Góbi-sivatag peremén",
+        "Az Alpok és a Pó-síkság között"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-5c4ca552189479bb584a",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik évben lépett ember először a Holdra?”",
+      "answers": [
+        "A válasz: 1989",
+        "A válasz: 1969",
+        "A válasz: 1979",
+        "A válasz: 1959"
+      ]
+    },
+    "after": {
+      "text": "Mit választottak külön Machu Picchu felső és alsó városrészében?",
+      "answers": [
+        "A tengeri és a folyami kikötőket",
+        "A mezőgazdasági és a lakóterületeket",
+        "A repülőteret és a vasútállomást",
+        "A sivatagi és a jeges területeket"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-1d4771a5e47e30743f9c",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik évben jelent meg az első iPhone?”",
+      "answers": [
+        "A válasz: 2007",
+        "A válasz: 1997",
+        "A válasz: 2017",
+        "A válasz: 2001"
+      ]
+    },
+    "after": {
+      "text": "Milyen megoldás tagolja Machu Picchu meredek hegyoldalait?",
+      "answers": [
+        "Kőből épített teraszok",
+        "Úszó szigetek",
+        "Függesztett acélhidak",
+        "Földbe vájt felhőkarcolók"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-2e92a28f0fbe43b413c2",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik évben jelent meg a Tetris?”",
+      "answers": [
+        "A válasz: 1974",
+        "A válasz: 2004",
+        "A válasz: 1994",
+        "A válasz: 1984"
+      ]
+    },
+    "after": {
+      "text": "Kiket jelenítettek meg a Húsvét-sziget hatalmas moai szobrai?",
+      "answers": [
+        "Római császárokat",
+        "Európai hajóskapitányokat",
+        "Az ókori olimpia győzteseit",
+        "Ősöket"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-665a586d189ced1f069e",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik cég kezdte pályáját hanafuda játékkártyákkal?”",
+      "answers": [
+        "A válasz: Atari",
+        "A válasz: Sony",
+        "A válasz: Nintendo",
+        "A válasz: Sega"
+      ]
+    },
+    "after": {
+      "text": "Mik az ahuk a Húsvét-szigeten?",
+      "answers": [
+        "Föld alatti vízvezetékek",
+        "Nádból font csónakok",
+        "Szertartási emelvények",
+        "Vulkáni barlangok"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-f0d93e1d4e3b9097c1bb",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik hangszerhez kapcsolódik a Fender Stratocaster?”",
+      "answers": [
+        "A válasz: Szaxofon",
+        "A válasz: Dob",
+        "A válasz: Elektromos gitár",
+        "A válasz: Zongora"
+      ]
+    },
+    "after": {
+      "text": "Milyen kőzetből faragták a moai szobrok többségét?",
+      "answers": [
+        "Fehér márványból",
+        "Kősóból",
+        "Vulkáni tufából",
+        "Pala vékony lapjaiból"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-32f603fb51e0c02db3a8",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik együttes borítóján látható prizma a Dark Side of the Moon albumon?”",
+      "answers": [
+        "A válasz: Pink Floyd",
+        "A válasz: Oasis",
+        "A válasz: Queen",
+        "A válasz: ABBA"
+      ]
+    },
+    "after": {
+      "text": "Miből készült a moai szobrok faragásához használt toki csákány?",
+      "answers": [
+        "Kemény bazaltból",
+        "Puha krétából",
+        "Megmunkált acélból",
+        "Fújt üvegből"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-404b2a43edecf627b6ba",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik zenei utasítás jelent halk előadást?”",
+      "answers": [
+        "A válasz: Forte",
+        "A válasz: Presto",
+        "A válasz: Allegro",
+        "A válasz: Piano"
+      ]
+    },
+    "after": {
+      "text": "Hány moai áll az Ahu Tongariki szertartási emelvényén?",
+      "answers": [
+        "3",
+        "50",
+        "100",
+        "15"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-4cdc98cc384cbd04142c",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik hangszernek van általában 88 billentyűje?”",
+      "answers": [
+        "A válasz: Hárfa",
+        "A válasz: Zongora",
+        "A válasz: Hegedű",
+        "A válasz: Gitár"
+      ]
+    },
+    "after": {
+      "text": "Hány kis szigetre épült Velence az UNESCO leírása szerint?",
+      "answers": [
+        "18-ra",
+        "118-ra",
+        "8-ra",
+        "1118-ra"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-cf6c99af0560044883ee",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Hány szíve van a földigilisztának a köznyelvben „szívként” emlegetett aortaívekből?”",
+      "answers": [
+        "A válasz: Egy",
+        "A válasz: Öt pár",
+        "A válasz: Tíz pár",
+        "A válasz: Három"
+      ]
+    },
+    "after": {
+      "text": "Melyik századra teszi az UNESCO Velence alapítását?",
+      "answers": [
+        "Az 1. századra",
+        "Az 5. századra",
+        "A 12. századra",
+        "A 18. századra"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-f18dc238b77def676cd8",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik rovar képes tánccal jelezni a táplálék helyét?”",
+      "answers": [
+        "A válasz: Mézelő méh",
+        "A válasz: Katicabogár",
+        "A válasz: Szöcske",
+        "A válasz: Szúnyog"
+      ]
+    },
+    "after": {
+      "text": "Milyen hatalommá vált Velence a 10. századra?",
+      "answers": [
+        "Jelentős tengeri hatalommá",
+        "Sivatagi nomád birodalommá",
+        "Zárt hegyvidéki királysággá",
+        "Dél-amerikai gyarmatbirodalommá"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-f9cb54c2bee896b510f0",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik állat színe függhet a táplálék karotinoidjaitól?”",
+      "answers": [
+        "A válasz: Pingvin",
+        "A válasz: Sas",
+        "A válasz: Strucc",
+        "A válasz: Flamingó"
+      ]
+    },
+    "after": {
+      "text": "Miért húzódtak a későbbi velenceiek egy része a lagúna szigeteire az 5. században?",
+      "answers": [
+        "Aranyláz miatt érkeztek",
+        "Gleccserek elől menekültek",
+        "Egy új óceánt kerestek",
+        "Portyázások elől kerestek menedéket"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-ced79642b149ba1505d3",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik állatnak fekete a bőre a fehér szőr alatt?”",
+      "answers": [
+        "A válasz: Jegesmedve",
+        "A válasz: Alpaka",
+        "A válasz: Fehér nyúl",
+        "A válasz: Fehér ló"
+      ]
+    },
+    "after": {
+      "text": "Mi maradt meg vízi útként az összekapcsolt velencei szigetek között?",
+      "answers": [
+        "Csatornahálózat",
+        "Föld alatti patakrendszer",
+        "Édesvizű víztározók sora",
+        "Vízesések lépcsőzete"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-f684643129904c8c8096",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik állat vázának nagy része porc?”",
+      "answers": [
+        "A válasz: Cápa",
+        "A válasz: Ponty",
+        "A válasz: Lazac",
+        "A válasz: Tonhal"
+      ]
+    },
+    "after": {
+      "text": "Milyen anyaghasználat teszi különlegessé Timbuktu történelmi mecsetjeit?",
+      "answers": [
+        "Földépítészeti megoldások",
+        "Acélvázas üvegfalak",
+        "Műanyagból öntött kupolák",
+        "Kizárólag jégből rakott falak"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-7480b2663ffdcb95bc5e",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik kontinenst nem lakják őshonos szárazföldi hangyák?”",
+      "answers": [
+        "A válasz: Afrika",
+        "A válasz: Ázsia",
+        "A válasz: Antarktisz",
+        "A válasz: Európa"
+      ]
+    },
+    "after": {
+      "text": "Melyik egyetem kapcsolódik Timbuktu történelmi tudományos életéhez?",
+      "answers": [
+        "Bologna",
+        "Oxford",
+        "Sankoré",
+        "Uppsala"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-790576320ce4f1176775",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik a Föld legnagyobb sivataga, a jégsivatagokat is beleszámítva?”",
+      "answers": [
+        "A válasz: Antarktisz",
+        "A válasz: Szahara",
+        "A válasz: Góbi",
+        "A válasz: Kalahári"
+      ]
+    },
+    "after": {
+      "text": "Melyik kulturális áruféleséggel is kereskedtek Timbuktu piacain?",
+      "answers": [
+        "Kéziratokkal",
+        "Nyomtatott képregényekkel",
+        "Bakelitlemezekkel",
+        "Mozifilmek kópiáival"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-91ef183d4ec411740a41",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik a legnagyobb óceán?”",
+      "answers": [
+        "A válasz: Indiai-óceán",
+        "A válasz: Csendes-óceán",
+        "A válasz: Jeges-tenger",
+        "A válasz: Atlanti-óceán"
+      ]
+    },
+    "after": {
+      "text": "Mikor élte Timbuktu gazdasági és kulturális virágkorát az UNESCO összefoglalója szerint?",
+      "answers": [
+        "Az 1–2. században",
+        "A 15–16. században",
+        "A 8–9. században",
+        "A 19–20. században"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-b50a6992b4612b9e18dc",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik a világ legnagyobb szigete (Ausztráliát kontinensnek számítva)?”",
+      "answers": [
+        "A válasz: Madagaszkár",
+        "A válasz: Izland",
+        "A válasz: Borneó",
+        "A válasz: Grönland"
+      ]
+    },
+    "after": {
+      "text": "Melyik környezeti folyamat veszélyezteti Timbuktu földből készült műemlékeit?",
+      "answers": [
+        "Gleccserek előrenyomulása",
+        "Tengeri árapály",
+        "Állandó sarkvidéki jégborítás",
+        "Elsivatagosodás"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-0f844a8230f7c93594a9",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik kontinensen található az Atacama-sivatag?”",
+      "answers": [
+        "A válasz: Ázsia",
+        "A válasz: Európa",
+        "A válasz: Afrika",
+        "A válasz: Dél-Amerika"
+      ]
+    },
+    "after": {
+      "text": "Milyen korszakok szertartásairól tanúskodik Stonehenge és Avebury együttese?",
+      "answers": [
+        "A reneszánszról és a barokkról",
+        "A római császárkorról és a középkorról",
+        "Az ipari forradalomról",
+        "Az újkőkorról és a bronzkorról"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-e77a06691fdc0b8fd5e2",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik filmben szerepel a DeLorean időgép?”",
+      "answers": [
+        "A válasz: Mátrix",
+        "A válasz: Vissza a jövőbe",
+        "A válasz: Jurassic Park",
+        "A válasz: Avatar"
+      ]
+    },
+    "after": {
+      "text": "Melyik helyszín őrzi a világ legnagyobb őskori kőkörét az UNESCO szerint?",
+      "answers": [
+        "A Colosseum",
+        "Avebury",
+        "A Pantheon",
+        "A Stonehenge-i belső patkó"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-19f29e507f8109489576",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik filmben van a beszélő Wilson-röplabda?”",
+      "answers": [
+        "A válasz: Forrest Gump",
+        "A válasz: Apollo 13",
+        "A válasz: Terminál",
+        "A válasz: Számkivetett"
+      ]
+    },
+    "after": {
+      "text": "Melyik kétféle követ használták Stonehenge építésénél?",
+      "answers": [
+        "Márványt és alabástromot",
+        "Kősót és krétát",
+        "Obszidiánt és habkövet",
+        "Sarsen homokkövet és bluestone köveket"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-91f290af6b41a6b51b30",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik filmben jelenik meg a „piros pirula vagy kék pirula” döntés?”",
+      "answers": [
+        "A válasz: Eredet",
+        "A válasz: Mátrix",
+        "A válasz: Gladiátor",
+        "A válasz: Titanic"
+      ]
+    },
+    "after": {
+      "text": "Milyen további őskori emlékekből különösen sok található Stonehenge környezetében?",
+      "answers": [
+        "Római vízvezetékekből",
+        "Sírhalmokból",
+        "Gótikus székesegyházakból",
+        "Középkori várárkokból"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-2777af91283621196d8b",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik film főszereplője egy szakácsnak készülő patkány?”",
+      "answers": [
+        "A válasz: Toy Story",
+        "A válasz: Jégkorszak",
+        "A válasz: Shrek",
+        "A válasz: Ratatouille"
+      ]
+    },
+    "after": {
+      "text": "Milyen elrendezés jellemzi Stonehenge alaprajzát?",
+      "answers": [
+        "Szabályos városi utcahálózat",
+        "Hosszú csavarvonal",
+        "Egyenes oszlopcsarnok",
+        "Koncentrikus gyűrűk"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-f7fcdc8eabec6cbe0bb1",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik filmben egy robot a Földön szemetet tömörít?”",
+      "answers": [
+        "A válasz: Coco",
+        "A válasz: Fel!",
+        "A válasz: Wall-E",
+        "A válasz: Verdák"
+      ]
+    },
+    "after": {
+      "text": "Melyik évben került a Nagy-korallzátony a világörökségi listára?",
+      "answers": [
+        "1881-ben",
+        "1921-ben",
+        "1981-ben",
+        "2001-ben"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-ab622217197819fdc3fc",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik ország zászlaján van juharlevél?”",
+      "answers": [
+        "A válasz: Ausztrália",
+        "A válasz: Norvégia",
+        "A válasz: Írország",
+        "A válasz: Kanada"
+      ]
+    },
+    "after": {
+      "text": "Körülbelül mekkora a Nagy-korallzátony világörökségi területe?",
+      "answers": [
+        "348 km²",
+        "3480 km²",
+        "3 480 000 km²",
+        "348 000 km²"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-3e84cbe65f90c0223857",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik ország konyhájához kötődik a kimcsi?”",
+      "answers": [
+        "A válasz: Dél-Korea",
+        "A válasz: Olaszország",
+        "A válasz: Japán",
+        "A válasz: India"
+      ]
+    },
+    "after": {
+      "text": "Melyik állat fontos szaporodóhelye a Nagy-korallzátonyhoz tartozó Raine-sziget?",
+      "answers": [
+        "A zöld tengeri teknősé",
+        "A rozmároké",
+        "A császárpingviné",
+        "A tengeri vidráé"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-d0a55cd0acda3917d133",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik ország konyhájához kötődik a paella?”",
+      "answers": [
+        "A válasz: Portugália",
+        "A válasz: Spanyolország",
+        "A válasz: Görögország",
+        "A válasz: Franciaország"
+      ]
+    },
+    "after": {
+      "text": "Milyen rovarok nagy telelő csoportjai fordulnak elő a Nagy-korallzátony egyes kontinentális szigetein?",
+      "answers": [
+        "Havasi cincéreké",
+        "Pillangóké",
+        "Sarkvidéki szúnyogoké",
+        "Barlangi tücsköké"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-28e8aef4ef684a7433b5",
+    "priority": "P1",
+    "before": {
+      "text": "Melyik állítás illik ehhez a villámkvízhez: „Melyik ország konyhájához kötődik a pho?”",
+      "answers": [
+        "A válasz: Vietnam",
+        "A válasz: Marokkó",
+        "A válasz: Norvégia",
+        "A válasz: Mexikó"
+      ]
+    },
+    "after": {
+      "text": "Melyik tengeri emlőst említi a Nagy-korallzátony élővilágánál az UNESCO?",
+      "answers": [
+        "A dugongot",
+        "A narvált",
+        "A rozmárt",
+        "A grönlandi bálnát"
+      ]
+    },
+    "reason": "A megismételt kérdés helyett új, UNESCO-forrással ellenőrzött kulturális vagy természeti érdekesség. A kategória és a helyes index megmarad.",
+    "batch": "sourced-heritage-replacements"
+  },
+  {
+    "id": "q-b59f67cf2c1e431160fd",
+    "priority": "P1",
+    "before": {
+      "text": "Hány oldala van egy dodekaédernek?",
+      "answers": [
+        "12",
+        "6",
+        "8",
+        "20"
+      ]
+    },
+    "after": {
+      "text": "Hány lapja van egy dodekaédernek?",
+      "answers": [
+        "12",
+        "6",
+        "8",
+        "20"
+      ]
+    },
+    "reason": "A térbeli testnél lapot kérdezünk, nem kétértelmű oldalt.",
+    "batch": "retained-facts-precision"
+  },
+  {
+    "id": "q-75c72c7ccad09ff53e3a",
+    "priority": "P0",
+    "before": {
+      "text": "Furcsa, de igaz! Melyik gyümölcs tartalmaz természetes kálium-40-et?",
+      "answers": [
+        "Alma",
+        "Ananász",
+        "Citrom",
+        "Banán"
+      ]
+    },
+    "after": {
+      "text": "Melyik elem izotópja a banánban is előforduló radioaktív K–40?",
+      "answers": [
+        "Kén",
+        "Kalcium",
+        "Kobalt",
+        "Kálium"
+      ]
+    },
+    "reason": "Az eredeti kérdésnél több felsorolt gyümölcs is tartalmaz természetes radioaktív káliumot. Az új kérdés egyértelmű izotópismeretet kérdez. Forrás: https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/radiation-and-food-safety",
+    "batch": "retained-facts-precision"
+  },
+  {
+    "id": "q-817cfa99654ffa98cbd4",
+    "priority": "P0",
+    "before": {
+      "text": "Furcsa, de igaz! Melyik elem vegyjele W?",
+      "answers": [
+        "Wolframium",
+        "Víz",
+        "Volfrám",
+        "Vas"
+      ]
+    },
+    "after": {
+      "text": "Furcsa, de igaz! Melyik elem vegyjele W?",
+      "answers": [
+        "Vanádium",
+        "Víz",
+        "Volfrám",
+        "Vas"
+      ]
+    },
+    "reason": "A Wolframium és a Volfrám ugyanarra az elemre utalhatott; egyértelműen más elem váltja fel az álhibás választ. Forrás: https://periodic-table.rsc.org/element/74/Tungsten",
+    "batch": "retained-facts-precision"
+  },
+  {
+    "id": "q-a3e01450e143817adbe9",
+    "priority": "P1",
+    "before": {
+      "text": "Furcsa, de igaz! Hány elemű egy bájt?",
+      "answers": [
+        "16 bit",
+        "32 bit",
+        "4 bit",
+        "8 bit"
+      ]
+    },
+    "after": {
+      "text": "Két hexadecimális számjegy hány bitnek felel meg?",
+      "answers": [
+        "16 bit",
+        "32 bit",
+        "4 bit",
+        "8 bit"
+      ]
+    },
+    "reason": "A bájt bitjeinek számát egy másik kártya már kérdezi. Helyette a hexadecimális számjegyek és a bitek kapcsolatát számoljuk ki: log2(16²)=8.",
+    "batch": "retained-facts-precision"
+  },
+  {
+    "id": "q-344e8b9a66f8cb1a44c4",
+    "priority": "P2",
+    "before": {
+      "text": "Furcsa, de igaz! Melyik országban készült az origami?",
+      "answers": [
+        "Norvégia",
+        "Marokkó",
+        "Japán",
+        "Peru"
+      ]
+    },
+    "after": {
+      "text": "Melyik országhoz kötődik a hagyományos origami?",
+      "answers": [
+        "Norvégia",
+        "Marokkó",
+        "Japán",
+        "Peru"
+      ]
+    },
+    "reason": "A készült az origami helyett természetesebb, hagyományra utaló kérdés.",
+    "batch": "retained-facts-precision"
+  },
+  {
+    "id": "q-2ed695d6351bfb1a6956",
+    "priority": "P0",
+    "before": {
+      "text": "Furcsa, de igaz! Melyik filmben van a beszélő Wilson-röplabda?",
+      "answers": [
+        "Forrest Gump",
+        "Terminál",
+        "Számkivetett",
+        "Apollo 13"
+      ]
+    },
+    "after": {
+      "text": "Melyik filmben lesz egy Wilsonnak nevezett röplabda a magányos főhős társa?",
+      "answers": [
+        "Forrest Gump",
+        "Terminál",
+        "Számkivetett",
+        "Apollo 13"
+      ]
+    },
+    "reason": "A röplabda nem beszél a filmben; a főhős megszemélyesíti. Forrás: https://www.wilson.com/en-us/blogs/blog/the-true-story-of-wilson-the-volleyball",
+    "batch": "retained-facts-precision"
   }
 ]

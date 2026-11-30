@@ -1,6 +1,6 @@
 # Páros Est és Társasest – magyar tartalmi audit
 
-Állapot: **folyamatban; nem teljes körűen lezárt audit**, 2026-11-29. Fejlesztői ág: `content/hungarian-tone-audit`. Első kiindulópont: `addcbb5`; az időközben érkezett `35bcd4e` main-változások az auditágba integrálva. A main ágra nem írtunk, PR-merge és publikálás nem történt.
+Állapot: **folyamatban; nem teljes körűen lezárt audit**, 2026-11-30. Fejlesztői ág: `content/hungarian-tone-audit`. Első kiindulópont: `addcbb5`; az időközben érkezett `462e9ff` main-változások az auditágba integrálva. A main ágra nem írtunk, PR-merge és publikálás nem történt.
 
 ## Aktuális ellenőrzési kör
 
@@ -9,13 +9,13 @@
 | Bank elemszáma és azonosítóinak egyedisége | 5000, megfelelt |
 | Négy nem üres, különböző opció; típus, kategória, index, nehézség | 5000, megfelelt |
 | Tudáskérdés / szavazás | 4186 / 814, változatlan |
-| Javított bankrekord | 501 |
-| Matematikailag újraszámolt válasz | 998, mind megfelelt; pontosan egy helyes opció |
-| Külső forrással ellenőrzött ténykérdés | 5 |
-| További, forrásos tényellenőrzésre váró tudáskérdés | 3183 |
+| Javított bankrekord | 591 |
+| Matematikailag újraszámolt válasz | 999, mind megfelelt; pontosan egy helyes opció |
+| Külső forrással ellenőrzött ténykérdés | 91 |
+| További, forrásos tényellenőrzésre váró tudáskérdés | 3096 |
 | A megadott hat sablon előfordulása | 264 → 0 |
 | Írásjeleket és matematikai operátorokat megfelelően kezelő normalizált duplikáció | 0 csoport |
-| Jelentésbeli ismétlésre jelölt csoport | 75; kézi elbírálás nyitott |
+| Jelentésbeli ismétlésre jelölt csoport | 75 → 0; az ismert csoportok 80 másodpéldánya lecserélve |
 
 A **question-review-ledger.jsonl** mind az 5000 rekordra külön rögzíti a szerkezeti ellenőrzést, a célzott szerkesztés státuszát, a válaszellenőrzés bizonyítékszintjét és az ismétlődési jelölést. A `pending-full-reading` és `pending-fact-check` állapotok ténylegesen nyitott munkát jelentenek. Az automatikus leltár nem bizonyít teljes kézi nyelvi átolvasást.
 
@@ -42,12 +42,15 @@ Minden eredeti és új kérdés, válaszlehetőség, azonosító, prioritás és
 | Számsorok egyértelműsítése | 100 | Az állandó különbség vagy állandó szorzótényező kimondása |
 | Valódi időpontszámítás | 50 | A megadott időtartam visszakérdezése helyett a befejezési idő kiszámítása |
 | Időhöz kötött ténykérdések | 4 | Pontos időszak és forrás a ranglistákhoz |
+| Ismételt ténykérdések cseréje | 80 | 20 NASA-, 20 állattani és 40 UNESCO-forrással ellenőrzött új érdekesség |
+| Magyar ténykérdések javítása | 4 | Ady születési helye, Rubik végzettsége, Széchenyi felajánlása, nyelvcsaládi kérdés |
+| Megőrzött érdekességek pontosítása | 6 | Kálium–40, volfrám, Wilson, dodekaéder, hexadecimális számjegyek és origami |
 
 A 264 új szavazás válaszkészlete egymástól különböző. A témák a közös programoktól, emlékektől és hétköznapi bakiktól a képzeletbeli helyzetekig terjednek. Nem ugyanazt a hat mondatkezdést forgatjuk. Az eredeti azonosítók, kategóriák, korhatárok és helyesválasz-indexek megmaradtak; a bank sorrendje és mérete változatlan.
 
 **P0, Egyiptom:** az eredeti kérdés („Melyik kontinensen található Egyiptom?”) Afrika mellett Ázsiát is megengedte. Az új kérdés a terület nagyobb részére kérdez rá. Ugyanezt a hibát a régi 100 kérdéses csomagban is javítottuk. Az egyiptomi környezetvédelmi hatóság Country Profile dokumentuma támasztja alá; a forrás linkje a `factual-checks.json` állományban szerepel.
 
-Az öt forrásolt tétel bizonyítéka a **factual-checks.json** állományban található. Phelps kérdése a 2004–2016-os időszakra, Disneyé az Akadémia 2016-os összesítésére, Streepé a 2018-as 21. jelölésre, Nigériáé 2023-ra vonatkozik. Nem állítunk régi forrás alapján 2026-os rekordot.
+A forrásolt tételek bizonyítéka a **factual-checks.json** állományban található. Phelps kérdése a 2004–2016-os időszakra, Disneyé az Akadémia 2016-os összesítésére, Streepé a 2018-as 21. jelölésre, Nigériáé 2023-ra vonatkozik. Nem állítunk régi forrás alapján 2026-os rekordot.
 
 ## Páros Est – kártyák és működés
 
@@ -83,7 +86,9 @@ A Ki a legvalószínűbb? szabálya most kimondja a nevek megadásához kötött
 
 ## Ismétlődés és bizonytalanság
 
-A 75 jelöltcsoport a „Furcsa, de igaz!” és a „Melyik állítás illik ehhez a villámkvízhez…” burkolatok eltávolítása után mutat közös kérdésmagot. Ezek jelentős ismétlődésre utalnak, de egyenkénti szerkesztői döntésük még szükséges. Az eredeti kérdésazonosítók szerepelnek a gépi leltárban és a rekordonkénti naplóban.
+Az ismert 75 csoportban összesen 80 fölösleges másodpéldányt igazoltunk. Mindet forrásolt új kérdés váltotta fel. A **duplicate-resolution.json** csoportonként megőrzi az eredeti kérdésmagot, a megőrzött ID-t és a lecserélt ID-ket. A nyers bank 5000 különböző szöveget, a megjelenítéskor tisztított bank pedig 4186 különböző tudáskérdést tartalmaz. A változások nem a darabszám csökkentésével szüntették meg az ismétlést.
+
+Ez az ismert csoportok lezárása, nem a teljes bank összes lehetséges szemantikai átfedésének matematikai bizonyítéka. Más, eltérő megfogalmazású ismétlések vizsgálata továbbra is a teljes kézi audit része.
 
 A normalizáló korábbi változata a `9 + 9` és `9 × 9` kérdést összemosta. Az operátorokat most megőrizzük. Ez a jelzés nem volt valódi duplikátum; kérdést emiatt nem töröltünk.
 
@@ -92,7 +97,7 @@ A számtani családok tematikus ismétlődését nem számoljuk automatikusan ta
 ## Tesztek és újrafuttatás
 
 - `node tarsas/tools/apply-quiz-corrections.mjs`: helyi javításokból bank előállítása; ismételten is azonos eredmény.
-- `npm run test:content:hu`: teljesbank-leltár, importálhatóság, 264 eltérő új válaszkészlet, régi sablonok hiánya, százalékok, 998 számítás, öt forrásolt válasz összhangja.
+- `npm run test:content:hu`: teljesbank-leltár, importálhatóság, 264 eltérő új válaszkészlet, régi sablonok hiánya, százalékok, 999 számítás, 91 forrásolt válasz összhangja.
 - `npm run build`: sikeres; a gyökér generált oldalai nem változtak.
 - `npm test`: az újabb main alapra integrálva is **547 sikeres, 0 hiba**.
 - `npm run test:paros`: sikeres; alkalmazás-, 72 jackpot- és 60 akadálymentességi ellenőrzés.
@@ -102,16 +107,29 @@ A számtani családok tematikus ismétlődését nem számoljuk automatikusan ta
 - `node tarsas/tests/new-games-browser.cjs`: sikeres; quickfive és arcade, hét nézetméret, axe, kétjátékos végigjátszás, időkorlát és holtverseny.
 - Homlok négy egységtesztfájlja korábban sikeres. Harry Potter: két sikeres teszt, az online backendteszt hiányzó `HP_BACKEND_ROOT` miatt kihagyott; nem számít sikeres ellenőrzésnek.
 
-Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v46, Társasest v70, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
+Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v46, Társasest v71, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
 
 Környezeti hibák: kezdetben hiányzó Chromium, tiltott localhost, illetve el nem indított 8765-ös statikus szerver. Ezek feloldása után az érintett teszteket újrafuttattuk. Új függőség nincs.
 
 ## Nyitott munkák
 
-1. A 3183 fennmaradó tudáskérdés egyenkénti, bizonyítékkal ellátott tényellenőrzése. A napló minden érintett azonosítót jelöl; ezeket nem nevezzük ellenőrzött ténynek.
-2. A 75 szemantikai ismétlésjelölt kézi elbírálása és szükség szerinti, forrásolható cseréje.
+1. A 3096 fennmaradó tudáskérdés egyenkénti, bizonyítékkal ellátott tényellenőrzése. A napló minden érintett azonosítót jelöl; ezeket nem nevezzük ellenőrzött ténynek.
+2. A megadott sablonokon és az immár lezárt 75 ismétléscsoporton túli szemantikai átfedések keresése.
 3. A teljes 5000-es bank fennmaradó részének teljes kézi nyelvi lektorálása, nehézség- és kategóriaértékelése.
 4. A játékmátrixban nyitott dinamikus UX-nézetek és szabályok egyenkénti ellenőrzése. A sikeres automatizált végigjátszás nem teljes nyelvi bizonyíték.
 5. A külön backendforrást igénylő online Harry Potter-integráció ellenőrzése.
 
 Jelentős, hatókörön kívüli funkcionális hibát eddig nem igazoltunk. A feltárt szabályeltéréseknél a szöveget igazítottuk a meglévő kódhoz. A PR a nyitott munkák miatt továbbra is draft; a teljes feladatot nem tekintjük lezártnak.
+
+
+## 2026-11-30-i ellenőrzési kör
+
+A main új `question-copy.mjs` megjelenítési tisztítását integráltuk. A wrapper-tisztítás tesztje szintetikus mintán is megmarad, a bankbetöltés és a régi ID-s mentés ellenőrzése valódi rekordokon fut. Az összes régi wrapper-másodpéldány lecserélése miatt a fixture-t frissítettük; a tisztítás működése és a régi mentések elfogadása változatlan. A portál cache-verziója v71, a belépő erőforrások verziójával összehangolva.
+
+A megőrzött érdekességek átolvasása három további P0-hibát is kijavított: több gyümölcs is tartalmaz természetes K–40-et, a Wolframium és Volfrám nem egyértelműen különböző válaszok, Wilson pedig nem beszélő röplabda a filmben. Az Ady-, Rubik- és Széchenyi-kérdés külön P0-javítást kapott intézményi forrással. Az első Rubik- és bájt-átírás egy meglévő kérdéssel egyezett; a teszt ezt jelezte, ezért eltérő tudást kérdező végleges kártyák készültek. A teszteket nem gyengítettük.
+
+Jelen körben sikeres: build; Társasest regresszió és Activity18; a kvíz összes hét `.test.mjs` fájlja; bankböngésző; tisztított kérdés és sarokjelölések mindkét témában; helyi, kétjátékos kvíz és offline folytatás; 150 portál-böngészős ellenőrzés. Új mobilteszt: a 12 leghosszabb javított tudáskérdés 320/390 × 600-as nézetben, négy válasszal és túlcsordulás nélkül (`review-layout-browser.cjs`).
+
+A korábban futtatott teljes repóteszt 547/0 eredménye történeti adat; jelen körben a tartalmi változások által érintett teszteket futtattuk újra. A teljes audit továbbra is nyitott a fenti, tételesen jelölt kérdések és UX-feladatok miatt.
+
+A `test:tarsas` csomag most a `test:content:hu` ellenőrzést is futtatja, így a normál Társasest-regresszió része a bank nyelvi javításainak, forrásolt válaszainak és számításainak ellenőrzése.

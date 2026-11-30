@@ -33,5 +33,607 @@
     "sourceScope": "2023",
     "checkedOn": "2026-11-29",
     "answer": "Nigéria"
+  },
+  {
+    "id": "q-ed0e57ed14a73071dd24",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "Egy teljes nappal-éjszaka ciklus 176 földi nap.",
+    "checkedOn": "2026-11-30",
+    "answer": "176"
+  },
+  {
+    "id": "q-4a04e86bc6f59eb8db03",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "A felszíni lépcsők a hűlő belső rész összehúzódásával emelkedtek ki.",
+    "checkedOn": "2026-11-30",
+    "answer": "A belseje hűlés közben összehúzódott"
+  },
+  {
+    "id": "q-0bca33c5319cfe6e1e0d",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "A kráterek névadói elhunyt alkotók, például írók és zenészek.",
+    "checkedOn": "2026-11-30",
+    "answer": "Elhunyt művészekről, írókról és zenészekről"
+  },
+  {
+    "id": "q-9fd57707830df93dc03c",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "A becsapódás finomra tört kőzete messzire szóródik, és jobban veri vissza a fényt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Becsapódáskor kidobott, összezúzott kőzetből"
+  },
+  {
+    "id": "q-dbe0e4955afb69acd801",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "sourceScope": "A Merkúrnak sűrű légkör helyett ritka exoszférája van.",
+    "checkedOn": "2026-11-30",
+    "answer": "Exoszférának"
+  },
+  {
+    "id": "q-8fb0981ca6f22d9dce45",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A 2002 VE jelölést egy illusztrátor Zoozve alakban olvasta vissza; a név 2024-ben hivatalos lett.",
+    "checkedOn": "2026-11-30",
+    "answer": "Egy félreolvasott kézírásos jelölésből"
+  },
+  {
+    "id": "q-bbc978c1ea612f51be41",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A kvázihold a Nap körül kering, miközben a bolygó közelében marad.",
+    "checkedOn": "2026-11-30",
+    "answer": "A Nap körül kering, miközben a Vénusz közelében marad"
+  },
+  {
+    "id": "q-95a862ddeb97abce298c",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A Vénusz retrográd forgása miatt a Nap nyugaton kel, keleten nyugszik.",
+    "checkedOn": "2026-11-30",
+    "answer": "A Vénusz a Földdel ellentétes irányban forog"
+  },
+  {
+    "id": "q-7bc09e302f49322cfd71",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A Galilei által megfigyelt vénuszfázisok a heliocentrikus modell fontos bizonyítékai voltak.",
+    "checkedOn": "2026-11-30",
+    "answer": "A Holdéhoz hasonló fázisai"
+  },
+  {
+    "id": "q-56b34a41543154323a3f",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "sourceScope": "A NASA közel 93-szoros felszíni nyomást ad meg.",
+    "checkedOn": "2026-11-30",
+    "answer": "93-szorosa"
+  },
+  {
+    "id": "q-2b2c84ded1c6f50bdfe4",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "A Phobos és a Deimos tömege nem elég nagy a gömb alak kialakításához.",
+    "checkedOn": "2026-11-30",
+    "answer": "Túl kicsi a tömegük, hogy a gravitáció gömbbé formálja őket"
+  },
+  {
+    "id": "q-e95968942af97405ad03",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "A Phobos pályája fokozatosan közelebb kerül a Marshoz.",
+    "checkedOn": "2026-11-30",
+    "answer": "Phobos"
+  },
+  {
+    "id": "q-2985a2a58f9de43298e4",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "A Deimos laza felszíni törmeléke sok krátert feltölt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Laza felszíni anyag tölti ki sok kráterét"
+  },
+  {
+    "id": "q-6db3294694827d44d23d",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "Az elliptikus pálya miatt a marsi évszakok hossza eltér.",
+    "checkedOn": "2026-11-30",
+    "answer": "A bolygó erősen elliptikus pályán kering"
+  },
+  {
+    "id": "q-597422fd31cef4c71a35",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "sourceScope": "A marsi nap elterjedt neve sol, a solar day rövidüléséből.",
+    "checkedOn": "2026-11-30",
+    "answer": "Sol"
+  },
+  {
+    "id": "q-892346f6bdce4eaca201",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "Nagy nyomáson a folyékony hidrogén elektromosan vezető, fémes állapotba kerülhet.",
+    "checkedOn": "2026-11-30",
+    "answer": "Hidrogén"
+  },
+  {
+    "id": "q-9756022bc3ae98115642",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "A Jupiter gyűrűit a Voyager 1 fedezte fel 1979-ben.",
+    "checkedOn": "2026-11-30",
+    "answer": "Voyager–1"
+  },
+  {
+    "id": "q-24b43144667821b159ee",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "A Juno adatai nagy, részben oldott magra utalnak, éles külső határ nélkül.",
+    "checkedOn": "2026-11-30",
+    "answer": "A mag és környezete között nincs éles anyaghatár"
+  },
+  {
+    "id": "q-3d60bb7d5b47c2cca0e2",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "A világos felhősávok a zónák, a sötétebbek az övek.",
+    "checkedOn": "2026-11-30",
+    "answer": "A világosabb sávokat"
+  },
+  {
+    "id": "q-88c579994296aa3ad60c",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "sourceScope": "A Galileo adatai szerint meteoroidbecsapódások kis holdakról felvert pora táplálhatja a gyűrűket.",
+    "checkedOn": "2026-11-30",
+    "answer": "Becsapódó meteoroidok port vernek fel"
+  },
+  {
+    "id": "q-4cfcd9556df4ecd5ea80",
+    "source": "https://animals.sandiegozoo.org/animals/platypus",
+    "sourceScope": "A csőr elektromos érzékelői segítik a víz alatti táplálékkeresést.",
+    "checkedOn": "2026-11-30",
+    "answer": "A zsákmány izmai keltette gyenge elektromos jelek"
+  },
+  {
+    "id": "q-40ff2f681cf2b12628ce",
+    "source": "https://animals.sandiegozoo.org/animals/platypus",
+    "sourceScope": "A nőstény hasán lévő bőrterületek választják ki a tejet.",
+    "checkedOn": "2026-11-30",
+    "answer": "A has bőrének tejtermelő foltjairól"
+  },
+  {
+    "id": "q-7c609399aae2c0660ded",
+    "source": "https://animals.sandiegozoo.org/animals/platypus",
+    "sourceScope": "A hím hátsó bokájának sarkantyúja méregmirigyhez csatlakozik.",
+    "checkedOn": "2026-11-30",
+    "answer": "A hátsó lábán"
+  },
+  {
+    "id": "q-6e81a37ebc00c78ed972",
+    "source": "https://australian.museum/learn/animals/mammals/platypus/",
+    "sourceScope": "Víz alatt táplálkozva lezárja szemét, fülét és orrnyílásait.",
+    "checkedOn": "2026-11-30",
+    "answer": "Becsukja őket"
+  },
+  {
+    "id": "q-a218bc475df7f6e06413",
+    "source": "https://nationalzoo.si.edu/animals/giant-panda",
+    "sourceScope": "Az álhüvelykujj egy megnyúlt és megnagyobbodott csuklócsont.",
+    "checkedOn": "2026-11-30",
+    "answer": "Egy megnagyobbodott csuklócsontból"
+  },
+  {
+    "id": "q-4557f5362b62a219fde1",
+    "source": "https://nationalzoo.si.edu/animals/giant-panda",
+    "sourceScope": "Emésztőrendszere közelebb áll a ragadozókéhoz, mint a növényevőkéhez.",
+    "checkedOn": "2026-11-30",
+    "answer": "A ragadozó emlősökére"
+  },
+  {
+    "id": "q-9525fdad321a180052eb",
+    "source": "https://nationalzoo.si.edu/animals/giant-panda",
+    "sourceScope": "A pandák mirigyváladékot dörzsölnek tereptárgyakra; kommunikációjuk fontos része a szagjelzés.",
+    "checkedOn": "2026-11-30",
+    "answer": "Szagjelekkel a fákon és sziklákon"
+  },
+  {
+    "id": "q-96541c6c5f65db2eefea",
+    "source": "https://nationalzoo.si.edu/animals/giant-panda",
+    "sourceScope": "Az újszülött rózsaszín, szőrtelen és vak.",
+    "checkedOn": "2026-11-30",
+    "answer": "Rózsaszín, szőrtelen és vak"
+  },
+  {
+    "id": "q-ac8340543e7059759dff",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "Az ormány az orr és a felső ajak együttese.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az orrból és a felső ajakból"
+  },
+  {
+    "id": "q-cc5a90bd377e45b8ec0d",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "Az ormányban sem csont, sem porc nincs.",
+    "checkedOn": "2026-11-30",
+    "answer": "Nincs benne csont vagy porc"
+  },
+  {
+    "id": "q-2382d787d5c9112fb000",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "A felszívott vizet az ormányából a szájába önti.",
+    "checkedOn": "2026-11-30",
+    "answer": "A vizet a szájába önti"
+  },
+  {
+    "id": "q-72bc1922c2c724613c97",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "Az agyarak módosult metszőfogak.",
+    "checkedOn": "2026-11-30",
+    "answer": "Metszőfogakból"
+  },
+  {
+    "id": "q-3f541b6b4ae7c99f9213",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "A fülek vérerei és a legyezés elősegítik a hőleadást.",
+    "checkedOn": "2026-11-30",
+    "answer": "A test hűtésében"
+  },
+  {
+    "id": "q-150e0437f0c255c98d19",
+    "source": "https://animals.sandiegozoo.org/animals/elephant",
+    "sourceScope": "Az új őrlők hátulról előretolják az elkopott fogakat.",
+    "checkedOn": "2026-11-30",
+    "answer": "Hátulról előrefelé tolódva"
+  },
+  {
+    "id": "q-33d47036853b1e32c0cd",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A pigmenttartalmú kromatofórák fontos szerepet kapnak a színváltozásban.",
+    "checkedOn": "2026-11-30",
+    "answer": "A bőr pigmenttartalmú kromatofórái"
+  },
+  {
+    "id": "q-d9d8987ab7c91107f846",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A köpenyüregből a tölcséren kilökött víz ellenkező irányba hajtja az állatot.",
+    "checkedOn": "2026-11-30",
+    "answer": "Vizet présel ki a tölcsérén"
+  },
+  {
+    "id": "q-a7509dba275288b47e9c",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A szépiák pupillája W formájú.",
+    "checkedOn": "2026-11-30",
+    "answer": "W alakú"
+  },
+  {
+    "id": "q-01215d1ba0f30f7526ee",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A ma élő fejlábúak között a nautiluszok viselnek külső kamrás házat.",
+    "checkedOn": "2026-11-30",
+    "answer": "A nautilusz"
+  },
+  {
+    "id": "q-e43dc4e320ebd04402d1",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A kamrák gáz- és folyadéktartalma segíti a lebegőképesség szabályozását.",
+    "checkedOn": "2026-11-30",
+    "answer": "Gázzal és folyadékkal a háza kamráiban"
+  },
+  {
+    "id": "q-73ede63a0c0047d5ca10",
+    "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "sourceScope": "A kalmároknak nyolc karjuk és két specializált hosszabb fogókarjuk van.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kettő"
+  },
+  {
+    "id": "q-f83444e8c39e184fe239",
+    "source": "https://www.bme.hu/hirek/20121203/rubik-zsigmond_forgatas",
+    "sourceScope": "A BME intézményi beszámolója Rubik Ernőt a BME-n építészmérnökként végzett játékfeltalálóként nevezi meg.",
+    "checkedOn": "2026-11-30",
+    "answer": "Rubik Ernő"
+  },
+  {
+    "id": "q-783a3095518492d83c56",
+    "source": "https://dia.hu/dia-osiris/ady-endre/eletrajz",
+    "sourceScope": "Ady Endre Érmindszenten született; Nagykároly hibás születési hely volt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Ady Endre"
+  },
+  {
+    "id": "q-fc7f0fe84397f787334d",
+    "source": "https://mta.hu/mta_hirei/teljesitette-e-szechenyi-az-akademiai-felajanlasat-107808",
+    "sourceScope": "Az MTA alapítási felajánlását Széchenyi István tette; az eredeti tudós megnevezés nem illett rá.",
+    "checkedOn": "2026-11-30",
+    "answer": "Széchenyi István"
+  },
+  {
+    "id": "q-12859fe63d45c8ed4923",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "Petra vörös homokkőből álló tájban fekszik.",
+    "checkedOn": "2026-11-30",
+    "answer": "Homokkő"
+  },
+  {
+    "id": "q-a912cae0729a80713a65",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "A vízelvezető és tárolórendszer gyűjtötte és őrizte meg az időszakos esők vizét.",
+    "checkedOn": "2026-11-30",
+    "answer": "Csatornák, gátak és víztározók rendszerével"
+  },
+  {
+    "id": "q-100ab247cb87166c4125",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "A Siq természetes, kanyargó sziklahasadék.",
+    "checkedOn": "2026-11-30",
+    "answer": "Természetes, kanyargó sziklahasadék"
+  },
+  {
+    "id": "q-31e9b2a8f5da74d35fec",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "Petra a Vörös-tenger és a Holt-tenger közötti térségben helyezkedik el.",
+    "checkedOn": "2026-11-30",
+    "answer": "A Vörös-tenger és a Holt-tenger között"
+  },
+  {
+    "id": "q-16cdbedb69db5788f429",
+    "source": "https://whc.unesco.org/en/list/326/",
+    "sourceScope": "Petra a tömjén, selyem és fűszerek karavánkereskedelmének egyik központja volt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Arábiai tömjén, kínai selyem és indiai fűszerek"
+  },
+  {
+    "id": "q-348d5c69ba8b6f6a7bcf",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "Angkor templomai mellett nagy vízgazdálkodási létesítmények maradtak fenn.",
+    "checkedOn": "2026-11-30",
+    "answer": "Víztározók, gátak és csatornák"
+  },
+  {
+    "id": "q-15c26d0f82379bc789e8",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "A Bayon Angkor Thom területén áll.",
+    "checkedOn": "2026-11-30",
+    "answer": "Angkorthomban"
+  },
+  {
+    "id": "q-d392bbcb210d7aedfd40",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "A park lakói mezőgazdaságból, különösen rizstermesztésből élnek.",
+    "checkedOn": "2026-11-30",
+    "answer": "Rizst"
+  },
+  {
+    "id": "q-ca99470e90ddae295e46",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "A park megközelítőleg 400 négyzetkilométeren terül el.",
+    "checkedOn": "2026-11-30",
+    "answer": "400 km²"
+  },
+  {
+    "id": "q-65fc715ec107cdd073e5",
+    "source": "https://whc.unesco.org/en/list/668/",
+    "sourceScope": "A khmer építészet kezdeti fejlődésében az indiai szubkontinens fontos szerepet játszott.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az indiai szubkontinens építészete"
+  },
+  {
+    "id": "q-bdfa170a35ebe74d5d05",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "Machu Picchu 2430 méter tengerszint feletti magasságban áll.",
+    "checkedOn": "2026-11-30",
+    "answer": "2430 méteren"
+  },
+  {
+    "id": "q-23a98e59a78b98ffd54a",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "A város a tizenötödik században épült.",
+    "checkedOn": "2026-11-30",
+    "answer": "A 15. században"
+  },
+  {
+    "id": "q-1cc5615753e0459ac5bd",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "A helyszín a perui Andok és az Amazonas-medence találkozásánál található.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az Andok és az Amazonas-medence határvidékén"
+  },
+  {
+    "id": "q-5c4ca552189479bb584a",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "A város részei között elkülönült a mezőgazdasági és a lakófunkció.",
+    "checkedOn": "2026-11-30",
+    "answer": "A mezőgazdasági és a lakóterületeket"
+  },
+  {
+    "id": "q-1d4771a5e47e30743f9c",
+    "source": "https://whc.unesco.org/en/list/274/",
+    "sourceScope": "Kőteraszok és mezőgazdasági teraszok illeszkednek a meredek terephez.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kőből épített teraszok"
+  },
+  {
+    "id": "q-2e92a28f0fbe43b413c2",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "A moai szobrok az ősöket ábrázolták.",
+    "checkedOn": "2026-11-30",
+    "answer": "Ősöket"
+  },
+  {
+    "id": "q-665a586d189ced1f069e",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "Az ahu elnevezés szertartási platformokra utal.",
+    "checkedOn": "2026-11-30",
+    "answer": "Szertartási emelvények"
+  },
+  {
+    "id": "q-f0d93e1d4e3b9097c1bb",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "A szobrok többségét sárgásbarna vulkáni tufából faragták.",
+    "checkedOn": "2026-11-30",
+    "answer": "Vulkáni tufából"
+  },
+  {
+    "id": "q-32f603fb51e0c02db3a8",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "A toki faragóeszközök anyaga kemény bazalt volt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kemény bazaltból"
+  },
+  {
+    "id": "q-404b2a43edecf627b6ba",
+    "source": "https://whc.unesco.org/en/list/715/",
+    "sourceScope": "Az Ahu Tongariki tizenöt szobrot hordoz.",
+    "checkedOn": "2026-11-30",
+    "answer": "15"
+  },
+  {
+    "id": "q-4cdc98cc384cbd04142c",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A város 118 kis szigeten terül el.",
+    "checkedOn": "2026-11-30",
+    "answer": "118-ra"
+  },
+  {
+    "id": "q-cf6c99af0560044883ee",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A leírás szerint Velence az ötödik században jött létre.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az 5. századra"
+  },
+  {
+    "id": "q-f18dc238b77def676cd8",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A tizedik századra jelentős tengeri hatalom lett.",
+    "checkedOn": "2026-11-30",
+    "answer": "Jelentős tengeri hatalommá"
+  },
+  {
+    "id": "q-f9cb54c2bee896b510f0",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A lagúna homokos szigetei menedéket adtak a támadások elől.",
+    "checkedOn": "2026-11-30",
+    "answer": "Portyázások elől kerestek menedéket"
+  },
+  {
+    "id": "q-ced79642b149ba1505d3",
+    "source": "https://whc.unesco.org/en/list/394/",
+    "sourceScope": "A szigetek közti vízfelületek csatornákká és kisebb vízi utakká váltak.",
+    "checkedOn": "2026-11-30",
+    "answer": "Csatornahálózat"
+  },
+  {
+    "id": "q-f684643129904c8c8096",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A mecsetek a hagyományos földépítészet kiemelkedő példái.",
+    "checkedOn": "2026-11-30",
+    "answer": "Földépítészeti megoldások"
+  },
+  {
+    "id": "q-7480b2663ffdcb95bc5e",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A Sankore egyetem Timbuktu szellemi központi szerepéhez kapcsolódott.",
+    "checkedOn": "2026-11-30",
+    "answer": "Sankoré"
+  },
+  {
+    "id": "q-790576320ce4f1176775",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A kereskedelmi útvonalak mellett a kéziratkereskedelem is fontos volt.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kéziratokkal"
+  },
+  {
+    "id": "q-91ef183d4ec411740a41",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A gazdasági és kulturális csúcspont a tizenötödik és tizenhatodik századra esett.",
+    "checkedOn": "2026-11-30",
+    "answer": "A 15–16. században"
+  },
+  {
+    "id": "q-b50a6992b4612b9e18dc",
+    "source": "https://whc.unesco.org/en/list/119/",
+    "sourceScope": "A műemlékeket az elsivatagosodás és a homok terjedése is fenyegeti.",
+    "checkedOn": "2026-11-30",
+    "answer": "Elsivatagosodás"
+  },
+  {
+    "id": "q-0f844a8230f7c93594a9",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Az együttes az újkőkori és bronzkori szertartások és temetkezések emléke.",
+    "checkedOn": "2026-11-30",
+    "answer": "Az újkőkorról és a bronzkorról"
+  },
+  {
+    "id": "q-e77a06691fdc0b8fd5e2",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Az UNESCO Avebury kőkörét nevezi a legnagyobb őskori kőkörnek.",
+    "checkedOn": "2026-11-30",
+    "answer": "Avebury"
+  },
+  {
+    "id": "q-19f29e507f8109489576",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Stonehenge a wiltshire-i sarsent és a pembrokeshire-i bluestone kőzeteket egyaránt felhasználta.",
+    "checkedOn": "2026-11-30",
+    "answer": "Sarsen homokkövet és bluestone köveket"
+  },
+  {
+    "id": "q-91f290af6b41a6b51b30",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Stonehenge környezete Nagy-Britannia különösen sűrű sírhalom-koncentrációját őrzi.",
+    "checkedOn": "2026-11-30",
+    "answer": "Sírhalmokból"
+  },
+  {
+    "id": "q-2777af91283621196d8b",
+    "source": "https://whc.unesco.org/en/list/373/",
+    "sourceScope": "Az UNESCO a koncentrikus alaprajzot az együttes jelentős építészeti jellemzőjeként emeli ki.",
+    "checkedOn": "2026-11-30",
+    "answer": "Koncentrikus gyűrűk"
+  },
+  {
+    "id": "q-f7fcdc8eabec6cbe0bb1",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "Az ökoszisztéma 1981-ben került a listára.",
+    "checkedOn": "2026-11-30",
+    "answer": "1981-ben"
+  },
+  {
+    "id": "q-ab622217197819fdc3fc",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "A világörökségi terület mintegy 348 ezer négyzetkilométert fed le.",
+    "checkedOn": "2026-11-30",
+    "answer": "348 000 km²"
+  },
+  {
+    "id": "q-3e84cbe65f90c0223857",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "A Raine-sziget a zöld tengeri teknős kiemelt szaporodóhelye.",
+    "checkedOn": "2026-11-30",
+    "answer": "A zöld tengeri teknősé"
+  },
+  {
+    "id": "q-d0a55cd0acda3917d133",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "Egyes kontinentális szigeteken nagy, áttelelő pillangócsoportok gyűlnek össze.",
+    "checkedOn": "2026-11-30",
+    "answer": "Pillangóké"
+  },
+  {
+    "id": "q-28e8aef4ef684a7433b5",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "sourceScope": "A dugong a zátonyvidék jellegzetes, a leírásban kiemelt tengeri emlőse.",
+    "checkedOn": "2026-11-30",
+    "answer": "A dugongot"
+  },
+  {
+    "id": "q-75c72c7ccad09ff53e3a",
+    "source": "https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/radiation-and-food-safety",
+    "sourceScope": "Az eredeti kérdésnél több felsorolt gyümölcs is tartalmaz természetes radioaktív káliumot. Az új kérdés egyértelmű izotópismeretet kérdez.",
+    "checkedOn": "2026-11-30",
+    "answer": "Kálium"
+  },
+  {
+    "id": "q-817cfa99654ffa98cbd4",
+    "source": "https://periodic-table.rsc.org/element/74/Tungsten",
+    "sourceScope": "A Wolframium és a Volfrám ugyanarra az elemre utalhatott; egyértelműen más elem váltja fel az álhibás választ.",
+    "checkedOn": "2026-11-30",
+    "answer": "Volfrám"
+  },
+  {
+    "id": "q-2ed695d6351bfb1a6956",
+    "source": "https://www.wilson.com/en-us/blogs/blog/the-true-story-of-wilson-the-volleyball",
+    "sourceScope": "A röplabda nem beszél a filmben; a főhős megszemélyesíti.",
+    "checkedOn": "2026-11-30",
+    "answer": "Számkivetett"
   }
 ]

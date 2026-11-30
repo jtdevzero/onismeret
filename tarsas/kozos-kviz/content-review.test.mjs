@@ -5,7 +5,7 @@ import {BANK} from './bank/questions.mjs';
 import {applyCorrections} from '../tools/apply-quiz-corrections.mjs';
 const edits=JSON.parse(readFileSync(new URL('../../docs/content-audit/quiz-corrections.json',import.meta.url),'utf8'));
 test('a szerkesztői javítások újraimportálhatók, és megőrzik a rekordok jelentését',()=>{
- assert.equal(edits.length,501);
+ assert.equal(edits.length,591);
  const replacements=edits.filter(e=>e.batch==='264-template-replacements');
  assert.equal(replacements.length,264);
  assert.equal(new Set(replacements.map(e=>e.after.answers.map(a=>a.toLocaleLowerCase('hu')).sort().join('|'))).size,264);
@@ -24,8 +24,8 @@ test('a szerkesztői javítások újraimportálhatók, és megőrzik a rekordok 
  }
 });
 
-test('az öt külső forrással ellenőrzött válasz továbbra is a kijelölt opción szerepel',()=>{
+test('a kilencvenegy külső forrással ellenőrzött válasz továbbra is a kijelölt opción szerepel',()=>{
  const checked=JSON.parse(readFileSync(new URL('../../docs/content-audit/factual-checks.json',import.meta.url),'utf8'));
- assert.equal(checked.length,5);
+ assert.equal(checked.length,91);
  for(const entry of checked){const q=BANK.find(q=>q.id===entry.id);assert.ok(q,entry.id);assert.equal(q.answers[q.correct],entry.answer);assert.ok(entry.source.startsWith('https://'));}
 });

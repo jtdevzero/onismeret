@@ -1,6 +1,7 @@
 // Csak kifejezetten felismert magyar kérdésszerkezeteket ellenőriz; nincs eval vagy találgatás.
 const WEEK=['hétfő','kedd','szerda','csütörtök','péntek','szombat','vasárnap'];
 export function arithmeticAnswer(text) {
+ if(text==='Két hexadecimális számjegy hány bitnek felel meg?')return Math.log2(16**2);
  const day=text.match(/^Ha ma (hétfő|kedd|szerda|csütörtök|péntek|szombat|vasárnap) van, milyen nap lesz (\d+) nap múlva\?$/);
  if(day)return (WEEK.indexOf(day[1])+Number(day[2]))%7;
  const clock=text.match(/ (\d{2}):(\d{2})-kor kezdődik, és (\d+) percig tart\. Hány órakor ér véget\?$/);
@@ -34,5 +35,5 @@ export function arithmeticAnswer(text) {
 export function numericOption(text) {
  if(WEEK.includes(text.toLocaleLowerCase('hu')))return WEEK.indexOf(text.toLocaleLowerCase('hu'));
  const clock=text.match(/^(\d{2}):(\d{2})$/);
- return clock?Number(clock[1])*60+Number(clock[2]):Number(text.replace(',','.'));
+ return clock?Number(clock[1])*60+Number(clock[2]):Number(text.replace(/\s*bit$/,'').replace(',','.'));
 }
