@@ -333,3 +333,11 @@ Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és 
 - Fájlok: `app.js`, `room-screen.css`, `tv-browser.cjs`, `managed-browser.mjs`, verziózott belépők/cache és Pages-QA. Nincs DB-migráció, adatvesztés vagy jogosultságváltozás.
 - Helyben tesztelt: 96 tévés elrendezés (8 viewport 320–3840 px × 2 téma × quiz/picture/poll × kérdés/felfedés), minden válasz látható, nincs túlcsordulás; a nagy képernyős válaszbetű legalább 28 px. Külön host/vendég folyamatban a tévés szöveg megegyezik a telefonos választógombokkal, a telefon beküldhet, a host felfedhet és léptethet, a helyes jelölés a következő körre eltűnik. Kvíz-, launchpad-, v2-smoke- és társasjáték-regresszió sikeres. Képek: `/tmp/quiz-tv-light.png`, `/tmp/quiz-tv-dark.png`.
 - Állapot: implementált és helyben tesztelt; publikálás és a két éles felületről visszaellenőrzés következik. A böngészős próba emuláció, fizikai tévés vagy készülékes teszt nincs késznek állítva.
+
+### TV-ANSWERS-01 / TV-REVEAL-02 / TV-LAYOUT-03 — Publikált / Élesben ellenőrzött
+
+- #137 main merge: `ad1f0cbaf8d0ff2a8a9c3c139c205205bb2b7f3f`. A v73 Pages-telepítés sikeres: https://github.com/jtdevzero/onismeret/actions/runs/46475996596 . A fő éles HTML `app.js?v=73` és a v73 stílusok betöltését kéri.
+- A meglévő nyilvános Site v10 telepítése sikeres, forrás `d138bed2469126accf06451bc6798d10dc3b5efb`, deployment `appgdep_6b0db53e43808191ad405882f809bbc3`. A hozzáférés, DB és pontozás változatlan. Csomagolt Worker tesztje sikeres.
+- Mindkét valódi éles felületről, külön böngészőkörnyezetben 1920×1080 host és 390×650 vendég: **sikeres**. A tévén a kérdés alatt pontosan négy, a telefonnal azonos szövegű és sorrendű válasz látható; a tévés kártyák nem küldenek választ. Világos/sötét nézet nincs túlcsordulva. Telefonos beküldés, helyes válasz felfedése (pontosan egy jelölt kártya), majd következő kérdés sikeres. A helyes jelölés nem szivárog át a következő körbe.
+- Éles belépő: https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/?v=73 . A már nyitott korábbi kliens újratöltése szükséges az új frontendkódhoz. Képek: `/tmp/quiz-tv-live-light.png`, `/tmp/quiz-tv-live-dark.png`, `/tmp/quiz-tv-live-reveal.png`.
+- A #137 célzott party-regresszió sikeres; a teljes új távoli CI e bejegyzéskor még fut. A vizsgálat böngészős emuláció, fizikai TV- és iPhone/Safari-próbát nem állítunk.
