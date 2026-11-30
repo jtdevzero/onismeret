@@ -52,3 +52,7 @@ adatbázis-takarítása külön, későbbi feladat.
 ## Meglévő Sites-szobaszerver
 
 A külön kvíz 5000 rekordos bankjához, a régi 368 összeállítás megőrzéséhez és a saját Cloudflare-fiók nélküli telepítéshez lásd a [kezelt backend kiadási leírását](managed/README.md). A fenti 100-kérdéses korlát az eredeti Worker alapcsomagját írja le; az új bankos szobák a teljes normalizált bankot használják. A nyilvános Pages-integráció készültségét külön kell igazolni.
+
+## V72 pontozás
+
+Az új kvízekben 15 vagy 30 másodperc választható (alapértelmezés: 30). Helyes válaszért `round(1000 × (1 − eltelt_ms / teljes_ms))` pont jár; hibás vagy lejárt válaszért 0. A többtelefonos szerver saját beérkezési idejéből számol. Félidőben 500 pont jár mindkét módban. Az új helyi játékok ugyanazt a képletet használják; a korábbi mentések és régi klienssel indított szobák korábbi szabályukat őrzik. A szavazás továbbra is időkorlát és pont nélkül fut.

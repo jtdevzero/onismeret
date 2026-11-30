@@ -29,3 +29,7 @@ A fő forrás az `onismeret` repó `tarsas/kozos-kviz/` könyvtára. Ugyanaz a W
 5000 forrásrekord: 4186 tudáskvíz-rekord, tisztítás után 4106 külön kérdésszöveg; 814 külön kezelt szavazókártya. További 8 illusztrált személyportré. A 368 régi összeállítás nem 368 független kérdésbank. Minden új forduló nyolc külön kérdést sorsol a választott kategóriából/nehézségből; a 18+ szavazás időkorlát és pontverseny nélkül fut.
 
 A helyi tesztmátrix 2/5/8 külön tokennel, mindkét online módban vizsgálja a nyolckörös játékot. A Chromium-ellenőrzés emuláció; fizikai iPhone/Safari és valódi telefonos hálózati QA még külön szükséges. A tesztfutás időtartama nem LCP/INP-mérés.
+
+## V72 pontozás
+
+Az új kvízekben 15 vagy 30 másodperc választható (alapértelmezés: 30). Helyes válaszért `round(1000 × (1 − eltelt_ms / teljes_ms))` pont jár; hibás vagy lejárt válaszért 0. A többtelefonos szerver saját beérkezési idejéből számol. Félidőben 500 pont jár mindkét módban. Az új helyi játékok ugyanazt a képletet használják; a korábbi mentések és régi klienssel indított szobák korábbi szabályukat őrzik. A szavazás továbbra is időkorlát és pont nélkül fut.
