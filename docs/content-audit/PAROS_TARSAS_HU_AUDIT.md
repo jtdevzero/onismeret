@@ -9,10 +9,11 @@
 | Bank elemszáma és azonosítóinak egyedisége | 5000, megfelelt |
 | Négy nem üres, különböző opció; típus, kategória, index, nehézség | 5000, megfelelt |
 | Tudáskérdés / szavazás | 4186 / 814, változatlan |
-| Javított bankrekord | 591 |
-| Matematikailag újraszámolt válasz | 999, mind megfelelt; pontosan egy helyes opció |
-| Külső forrással ellenőrzött ténykérdés | 91 |
-| További, forrásos tényellenőrzésre váró tudáskérdés | 3096 |
+| Javított bankrekord | 603 |
+| Matematikailag újraszámolt válasz | 1040, mind megfelelt; pontosan egy helyes opció |
+| Matematikai definícióval vagy levezetéssel ellenőrzött szimbolikus válasz | 4 |
+| Külső forrással ellenőrzött ténykérdés | 95 |
+| További, forrásos tényellenőrzésre váró tudáskérdés | 3047 |
 | A megadott hat sablon előfordulása | 264 → 0 |
 | Írásjeleket és matematikai operátorokat megfelelően kezelő normalizált duplikáció | 0 csoport |
 | Jelentésbeli ismétlésre jelölt csoport | 75 → 0; az ismert csoportok 80 másodpéldánya lecserélve |
@@ -44,6 +45,7 @@ Minden eredeti és új kérdés, válaszlehetőség, azonosító, prioritás és
 | Időhöz kötött ténykérdések | 4 | Pontos időszak és forrás a ranglistákhoz |
 | Ismételt ténykérdések cseréje | 80 | 20 NASA-, 20 állattani és 40 UNESCO-forrással ellenőrzött új érdekesség |
 | Magyar ténykérdések javítása | 4 | Ady születési helye, Rubik végzettsége, Széchenyi felajánlása, nyelvcsaládi kérdés |
+| Iskolai természettudomány és matematika | 12 | SI-egység, hőmérséklet, oxidáció, kvarchomok, kizáró válaszok és pontos feltételek |
 | Megőrzött érdekességek pontosítása | 6 | Kálium–40, volfrám, Wilson, dodekaéder, hexadecimális számjegyek és origami |
 
 A 264 új szavazás válaszkészlete egymástól különböző. A témák a közös programoktól, emlékektől és hétköznapi bakiktól a képzeletbeli helyzetekig terjednek. Nem ugyanazt a hat mondatkezdést forgatjuk. Az eredeti azonosítók, kategóriák, korhatárok és helyesválasz-indexek megmaradtak; a bank sorrendje és mérete változatlan.
@@ -97,7 +99,7 @@ A számtani családok tematikus ismétlődését nem számoljuk automatikusan ta
 ## Tesztek és újrafuttatás
 
 - `node tarsas/tools/apply-quiz-corrections.mjs`: helyi javításokból bank előállítása; ismételten is azonos eredmény.
-- `npm run test:content:hu`: teljesbank-leltár, importálhatóság, 264 eltérő új válaszkészlet, régi sablonok hiánya, százalékok, 999 számítás, 91 forrásolt válasz összhangja.
+- `npm run test:content:hu`: teljesbank-leltár, importálhatóság, 264 eltérő új válaszkészlet, régi sablonok hiánya, százalékok, 1040 számítás, 95 forrásolt válasz összhangja.
 - `npm run build`: sikeres; a gyökér generált oldalai nem változtak.
 - `npm test`: az újabb main alapra integrálva is **547 sikeres, 0 hiba**.
 - `npm run test:paros`: sikeres; alkalmazás-, 72 jackpot- és 60 akadálymentességi ellenőrzés.
@@ -107,13 +109,13 @@ A számtani családok tematikus ismétlődését nem számoljuk automatikusan ta
 - `node tarsas/tests/new-games-browser.cjs`: sikeres; quickfive és arcade, hét nézetméret, axe, kétjátékos végigjátszás, időkorlát és holtverseny.
 - Homlok négy egységtesztfájlja korábban sikeres. Harry Potter: két sikeres teszt, az online backendteszt hiányzó `HP_BACKEND_ROOT` miatt kihagyott; nem számít sikeres ellenőrzésnek.
 
-Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v46, Társasest v71, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
+Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v46, Társasest v72, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
 
 Környezeti hibák: kezdetben hiányzó Chromium, tiltott localhost, illetve el nem indított 8765-ös statikus szerver. Ezek feloldása után az érintett teszteket újrafuttattuk. Új függőség nincs.
 
 ## Nyitott munkák
 
-1. A 3096 fennmaradó tudáskérdés egyenkénti, bizonyítékkal ellátott tényellenőrzése. A napló minden érintett azonosítót jelöl; ezeket nem nevezzük ellenőrzött ténynek.
+1. A 3047 fennmaradó tudáskérdés egyenkénti, bizonyítékkal ellátott tényellenőrzése. A napló minden érintett azonosítót jelöl; ezeket nem nevezzük ellenőrzött ténynek.
 2. A megadott sablonokon és az immár lezárt 75 ismétléscsoporton túli szemantikai átfedések keresése.
 3. A teljes 5000-es bank fennmaradó részének teljes kézi nyelvi lektorálása, nehézség- és kategóriaértékelése.
 4. A játékmátrixban nyitott dinamikus UX-nézetek és szabályok egyenkénti ellenőrzése. A sikeres automatizált végigjátszás nem teljes nyelvi bizonyíték.
@@ -133,3 +135,16 @@ Jelen körben sikeres: build; Társasest regresszió és Activity18; a kvíz ös
 A korábban futtatott teljes repóteszt 547/0 eredménye történeti adat; jelen körben a tartalmi változások által érintett teszteket futtattuk újra. A teljes audit továbbra is nyitott a fenti, tételesen jelölt kérdések és UX-feladatok miatt.
 
 A `test:tarsas` csomag most a `test:content:hu` ellenőrzést is futtatja, így a normál Társasest-regresszió része a bank nyelvi javításainak, forrásolt válaszainak és számításainak ellenőrzése.
+
+
+## Matematikai és természettudományos pontosítások – 2026-11-30
+
+A matematikaérettségi-kategória mind a 45 kérdését és mind a 180 válaszlehetőségét átolvastuk. A `mathematics-review.mjs` kérdésenként külön számítást vagy levezetést rögzít; a teszt mindegyiknél pontosan egy illeszkedő opciót követel meg. 41 új számítás és 4 szimbolikus levezetés egészíti ki a korábbi ellenőrzést. A levezetés nem külső forrásos tényellenőrzés: külön naplóállapotot kapott.
+
+A fizikaérettségi 29 és a kémiaérettségi 35 kérdésének szövegét és válaszait is áttekintettük; ez nem jelenti mind a 64 tétel forrásos igazolását. Négy célzott forrásellenőrzés készült: NIST (SI-egység), USGS (semleges pH hőmérséklete), IUPAC (elektronátadásos oxidáció), OSHA (kvarchomok). A pontos hivatkozások a `factual-checks.json` fájlban szerepelnek.
+
+A 12 javítás teljes eredeti és új szövege a `quiz-corrections.json` `school-science-precision` csomagjában található. Három P0: a gauss és tesla egyaránt mágneses indukcióegység; az oxidáció két értelmezése; az egyenlő oldalú háromszög egyenlő szárú is. A kérdés vagy a zavaró válasz pontosításával mindenhol megmaradt az eredeti helyesválasz-index. A valószínűségi kérdések kimondják a szabályos eszközt és szükség esetén a függetlenséget. A csonka „Mennyi 6!” felirat teljes, felolvasható kérdés lett.
+
+A bank továbbra is 5000 rekord. A nyitott válaszellenőrzések száma 3047; a további 814 szavazásnál nincs objektív helyes válasz. A Társasest offline csomagjának új verziója v72.
+
+E csomag ellenőrzései sikeresek: build; `test:content:hu`; mind a nyolc kvíztesztfájl; `test:tarsas` és Activity18; 150 portál-böngészős ellenőrzés; bankböngésző, helyi kvíz és offline folytatás; két témájú jelölésteszt; 12 hosszú kártya két mobilméreten. Külön összehasonlítás az `addcbb5` bankkal: az 5000 rekord minden szövegen és válaszlehetőségen kívüli mezője, valamint a rekordok sorrendje változatlan. A 603 eltérés megfelel a javítási jegyzéknek.

@@ -1,6 +1,8 @@
+import {mathematicsReview} from './mathematics-review.mjs';
 // Csak kifejezetten felismert magyar kérdésszerkezeteket ellenőriz; nincs eval vagy találgatás.
 const WEEK=['hétfő','kedd','szerda','csütörtök','péntek','szombat','vasárnap'];
 export function arithmeticAnswer(text) {
+ const school=mathematicsReview(text);if(school&&typeof school.value==='number')return school.value;
  if(text==='Két hexadecimális számjegy hány bitnek felel meg?')return Math.log2(16**2);
  const day=text.match(/^Ha ma (hétfő|kedd|szerda|csütörtök|péntek|szombat|vasárnap) van, milyen nap lesz (\d+) nap múlva\?$/);
  if(day)return (WEEK.indexOf(day[1])+Number(day[2]))%7;
@@ -33,6 +35,10 @@ export function arithmeticAnswer(text) {
 }
 
 export function numericOption(text) {
+ text=text.replace(/−/g,'-').replace(/(?:\s*cm[²³]?|\s*fok|°|-nál|-nél)$/,'').trim();
+ const fraction=text.match(/^(-?\d+)\/([1-9]\d*)$/);if(fraction)return Number(fraction[1])/Number(fraction[2]);
+ const radical=text.match(/^√(\d+)(?:\/(\d+))?$/);if(radical)return Math.sqrt(Number(radical[1]))/Number(radical[2]||1);
+ const pi=text.match(/^(\d*)π$/);if(pi)return Number(pi[1]||1)*Math.PI;
  if(WEEK.includes(text.toLocaleLowerCase('hu')))return WEEK.indexOf(text.toLocaleLowerCase('hu'));
  const clock=text.match(/^(\d{2}):(\d{2})$/);
  return clock?Number(clock[1])*60+Number(clock[2]):Number(text.replace(/\s*bit$/,'').replace(',','.'));

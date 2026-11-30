@@ -1,6 +1,8 @@
 {
   "semanticCandidates": [],
-  "arithmeticChecked": 999,
+  "arithmeticChecked": 1040,
+  "mathematicalProofs": 4,
+  "schoolMathematicsReviewed": 45,
   "scope": "Automatikus teljesbank-ellenőrzés; részleges szerkesztői audit",
   "records": 5000,
   "quiz": 4186,
@@ -2834,7 +2836,7 @@
     },
     {
       "path": "tarsas/kozos-kviz/arithmetic-review.mjs",
-      "bytes": 3239,
+      "bytes": 3801,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {
@@ -2849,8 +2851,8 @@
     },
     {
       "path": "tarsas/kozos-kviz/bank/questions.mjs",
-      "bytes": 1360472,
-      "review": "5000 szerkezeti; 591 célzott szerkesztői; 999 számítási ellenőrzés"
+      "bytes": 1360570,
+      "review": "5000 szerkezeti; 603 célzott szerkesztői; 1040 számítási ellenőrzés"
     },
     {
       "path": "tarsas/kozos-kviz/bank-browser.cjs",
@@ -2935,6 +2937,16 @@
     {
       "path": "tarsas/kozos-kviz/local.test.mjs",
       "bytes": 2604,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/mathematics-review.mjs",
+      "bytes": 5419,
+      "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
+    },
+    {
+      "path": "tarsas/kozos-kviz/mathematics-review.test.mjs",
+      "bytes": 759,
       "review": "leltározva, teljes szerkesztői ellenőrzés nyitott"
     },
     {

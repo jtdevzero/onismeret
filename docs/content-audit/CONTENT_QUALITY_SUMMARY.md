@@ -13,6 +13,6 @@ Az audit még nincs lezárva. Az alábbiak szerkesztői vélemények a ténylege
 | Játékélmény | A határokra és passzra vonatkozó ellentmondások csökkentek | A javított feladványok több érdemi választást és megoldandó feladatot adnak |
 | UX-szövegek | Célzott javítások elkészültek, teljes dinamikus audit nyitott | Az Arcade utolsó gombja a végeredményt jelzi; a statikus feliratok átnézve, teljes dinamikus audit nyitott |
 
-591 bankrekord javult, az 5000-es méret és az azonosítók megmaradtak. 999 számtani kérdés újraszámolva, 91 ténykérdés külső forrással ellenőrizve. **3096 tudáskérdés forrásos ellenőrzése még nyitott.** A teljes bank kézi lektorálását sem állítjuk késznek.
+603 bankrekord javult, az 5000-es méret és az azonosítók megmaradtak. 1040 számtani kérdés újraszámolva, további 4 matematikai válasz levezetéssel ellenőrizve, 95 ténykérdés külső forrással ellenőrizve. **3047 tudáskérdés forrásos ellenőrzése még nyitott.** A teljes bank kézi lektorálását sem állítjuk késznek.
 
 Részletes státusz: `PAROS_TARSAS_HU_AUDIT.md`. Tételes eredeti és új szövegek: `quiz-corrections.json`, `ui-corrections.json`. Rekordonkénti bizonyítékszint: `question-review-ledger.jsonl`. Játékonkénti lefedettség: `GAME_REVIEW_MATRIX.md`.

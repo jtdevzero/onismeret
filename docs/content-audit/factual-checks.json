@@ -635,5 +635,33 @@
     "sourceScope": "A röplabda nem beszél a filmben; a főhős megszemélyesíti.",
     "checkedOn": "2026-11-30",
     "answer": "Számkivetett"
+  },
+  {
+    "id": "q-2d191ca5537a6f31b8a5",
+    "source": "https://www.nist.gov/system/files/documents/pml/electromagnetics/magnetics/magnetic_units.pdf",
+    "sourceScope": "A gauss is mágnesesindukció-egység, de nem SI-egység; az SI-kitétel teszi kizárólagossá a teslát.",
+    "checkedOn": "2026-11-30",
+    "answer": "Tesla"
+  },
+  {
+    "id": "q-0f36d4fe1759c46874f3",
+    "source": "https://pubs.usgs.gov/tm/09/a6.4/tm9a6.4.pdf",
+    "sourceScope": "A semleges víz pH-ja hőmérsékletfüggő. 25 °C-on 7,00.",
+    "checkedOn": "2026-11-30",
+    "answer": "7"
+  },
+  {
+    "id": "q-a52498a2af4d3b2d4f65",
+    "source": "https://goldbook.iupac.org/terms/view/O04362",
+    "sourceScope": "Az elektronleadásos definíciót kérdezzük; a klasszikus, oxigénfelvételes értelmezést az eredeti kérdés keverte vele.",
+    "checkedOn": "2026-11-30",
+    "answer": "Elektronleadás"
+  },
+  {
+    "id": "q-1126c0d1f6c4e34edce9",
+    "source": "https://www.osha.gov/enforcement/directives/cpl-02-02-007",
+    "sourceScope": "Nem minden homok főként szilícium-dioxid. A kvarchomokra szűkített kérdés egyértelmű.",
+    "checkedOn": "2026-11-30",
+    "answer": "Szilícium-dioxid"
   }
 ]

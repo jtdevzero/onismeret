@@ -14139,5 +14139,293 @@
     },
     "reason": "A röplabda nem beszél a filmben; a főhős megszemélyesíti. Forrás: https://www.wilson.com/en-us/blogs/blog/the-true-story-of-wilson-the-volleyball",
     "batch": "retained-facts-precision"
+  },
+  {
+    "id": "q-2d191ca5537a6f31b8a5",
+    "priority": "P0",
+    "before": {
+      "text": "Mi a mágneses indukció mértékegysége?",
+      "answers": [
+        "Tesla",
+        "Henry",
+        "Weber",
+        "Gauss"
+      ]
+    },
+    "after": {
+      "text": "Mi a mágneses indukció SI-mértékegysége?",
+      "answers": [
+        "Tesla",
+        "Henry",
+        "Weber",
+        "Gauss"
+      ]
+    },
+    "reason": "A gauss is mágnesesindukció-egység, de nem SI-egység; az SI-kitétel teszi kizárólagossá a teslát. Forrás: https://www.nist.gov/system/files/documents/pml/electromagnetics/magnetics/magnetic_units.pdf",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-0f36d4fe1759c46874f3",
+    "priority": "P1",
+    "before": {
+      "text": "Mennyi a víz pH-ja semleges állapotban?",
+      "answers": [
+        "7",
+        "5",
+        "14",
+        "0"
+      ]
+    },
+    "after": {
+      "text": "Mennyi a tiszta víz semleges pH-ja 25 °C-on?",
+      "answers": [
+        "7",
+        "5",
+        "14",
+        "0"
+      ]
+    },
+    "reason": "A semleges víz pH-ja hőmérsékletfüggő. 25 °C-on 7,00. Forrás: https://pubs.usgs.gov/tm/09/a6.4/tm9a6.4.pdf",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-a52498a2af4d3b2d4f65",
+    "priority": "P0",
+    "before": {
+      "text": "Mi az oxidáció a klasszikus értelemben?",
+      "answers": [
+        "Elektronfelvétel",
+        "Elektronleadás",
+        "Neutronleadás",
+        "Protonfelvétel"
+      ]
+    },
+    "after": {
+      "text": "Mi az oxidáció az elektronátadásos meghatározás szerint?",
+      "answers": [
+        "Elektronfelvétel",
+        "Elektronleadás",
+        "Neutronleadás",
+        "Protonfelvétel"
+      ]
+    },
+    "reason": "Az elektronleadásos definíciót kérdezzük; a klasszikus, oxigénfelvételes értelmezést az eredeti kérdés keverte vele. Forrás: https://goldbook.iupac.org/terms/view/O04362",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-1126c0d1f6c4e34edce9",
+    "priority": "P1",
+    "before": {
+      "text": "Miből áll főként a homok?",
+      "answers": [
+        "Alumínium-oxid",
+        "Szilícium-dioxid",
+        "Kalcium-karbonát",
+        "Nátrium-klorid"
+      ]
+    },
+    "after": {
+      "text": "Mi a kvarchomok fő összetevőjének kémiai neve?",
+      "answers": [
+        "Alumínium-oxid",
+        "Szilícium-dioxid",
+        "Kalcium-karbonát",
+        "Nátrium-klorid"
+      ]
+    },
+    "reason": "Nem minden homok főként szilícium-dioxid. A kvarchomokra szűkített kérdés egyértelmű. Forrás: https://www.osha.gov/enforcement/directives/cpl-02-02-007",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-e19d46ff0dbd4407fc24",
+    "priority": "P0",
+    "before": {
+      "text": "Mi a neve annak a háromszögnek, amelynek minden oldala egyenlő?",
+      "answers": [
+        "Egyenlő szárú háromszög",
+        "Tompaszögű háromszög",
+        "Szabályos háromszög",
+        "Derékszögű háromszög"
+      ]
+    },
+    "after": {
+      "text": "Mi a neve annak a háromszögnek, amelynek minden oldala egyenlő?",
+      "answers": [
+        "Különböző oldalú háromszög",
+        "Tompaszögű háromszög",
+        "Szabályos háromszög",
+        "Derékszögű háromszög"
+      ]
+    },
+    "reason": "Az egyenlő oldalú háromszögnek legalább két oldala egyenlő, így az egyenlő szárú opció is igaz lehetett. A különböző oldalú kizáró válasz.",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-eb60001c9f964128fdbb",
+    "priority": "P1",
+    "before": {
+      "text": "Mekkora a valószínűsége, hogy egy érme kétszeri feldobásakor mindkétszer fej jön?",
+      "answers": [
+        "1/4",
+        "1/2",
+        "1/3",
+        "1/8"
+      ]
+    },
+    "after": {
+      "text": "Mekkora az esélye két fejnek egy szabályos érme két független feldobásakor?",
+      "answers": [
+        "1/4",
+        "1/2",
+        "1/3",
+        "1/8"
+      ]
+    },
+    "reason": "A negyednyi valószínűséghez szabályos érme és független dobások szükségesek.",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-527e5ae344a5ef14b3bd",
+    "priority": "P1",
+    "before": {
+      "text": "Mekkora a valószínűsége, hogy egy szabályos kockával hatost dobunk?",
+      "answers": [
+        "1/2",
+        "1/3",
+        "1/6",
+        "1/12"
+      ]
+    },
+    "after": {
+      "text": "Mekkora az esélye a hatosnak egy szabályos, hatoldalú dobókockával?",
+      "answers": [
+        "1/2",
+        "1/3",
+        "1/6",
+        "1/12"
+      ]
+    },
+    "reason": "A kocka típusát és az egyenlő esélyeket is egyértelművé tesszük.",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-c0db51ecb5b7dfcb83da",
+    "priority": "P1",
+    "before": {
+      "text": "Mi a másodfokú egyenlet diszkriminánsa?",
+      "answers": [
+        "2a",
+        "b² + 4ac",
+        "a − b",
+        "b² − 4ac"
+      ]
+    },
+    "after": {
+      "text": "Mi az ax² + bx + c = 0 másodfokú egyenlet diszkriminánsa, ha a ≠ 0?",
+      "answers": [
+        "2a",
+        "b² + 4ac",
+        "a − b",
+        "b² − 4ac"
+      ]
+    },
+    "reason": "A képletben használt betűk és a másodfokúság feltételének megadása.",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-566bad15fbc72177149e",
+    "priority": "P1",
+    "before": {
+      "text": "Mennyi a kör kerületének képlete?",
+      "answers": [
+        "πd²",
+        "2πr",
+        "πr²",
+        "2r"
+      ]
+    },
+    "after": {
+      "text": "Melyik a kör kerületének képlete, ha r a sugara?",
+      "answers": [
+        "πd²",
+        "2πr",
+        "πr²",
+        "2r"
+      ]
+    },
+    "reason": "A képletben szereplő r jelölésének meghatározása.",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-36649d2b07fae4888748",
+    "priority": "P2",
+    "before": {
+      "text": "Milyen anyag a szódabikarbóna kémiai neve?",
+      "answers": [
+        "Kálium-nitrát",
+        "Nátrium-hidrogén-karbonát",
+        "Kalcium-karbonát",
+        "Nátrium-klorid"
+      ]
+    },
+    "after": {
+      "text": "Mi a szódabikarbóna kémiai neve?",
+      "answers": [
+        "Kálium-nitrát",
+        "Nátrium-hidrogén-karbonát",
+        "Kalcium-karbonát",
+        "Nátrium-klorid"
+      ]
+    },
+    "reason": "Magyartalan kérdésszerkezet javítása.",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-b5fff79ffdbadd631653",
+    "priority": "P2",
+    "before": {
+      "text": "Milyen színre bontja a prizma a fehér fényt?",
+      "answers": [
+        "Csak vörösre és kékre",
+        "Csak zöldre",
+        "A szivárvány színeire",
+        "Feketére és fehérre"
+      ]
+    },
+    "after": {
+      "text": "Milyen színekre bontja a prizma a fehér fényt?",
+      "answers": [
+        "Csak vörösre és kékre",
+        "Csak zöldre",
+        "A szivárvány színeire",
+        "Feketére és fehérre"
+      ]
+    },
+    "reason": "A több színre utaló válaszhoz többes szám illik.",
+    "batch": "school-science-precision"
+  },
+  {
+    "id": "q-27f520e3d487b2c143ab",
+    "priority": "P2",
+    "before": {
+      "text": "Mennyi 6!",
+      "answers": [
+        "36",
+        "120",
+        "5040",
+        "720"
+      ]
+    },
+    "after": {
+      "text": "Mennyi 6 faktoriálisa?",
+      "answers": [
+        "36",
+        "120",
+        "5040",
+        "720"
+      ]
+    },
+    "reason": "Felolvasva is világos kérdés; a faktoriális jele nem helyettesíti a mondat kérdőjelét.",
+    "batch": "school-science-precision"
   }
 ]
