@@ -25,7 +25,7 @@ const BASE=process.env.TARSAS_BASE||'http://127.0.0.1:8765/tarsas/kozos-kviz/';
    await p.setViewportSize({width,height});await p.goto(BASE+'helyi.html');
    await p.evaluate(async({theme,kind,phase})=>{
     TarsasTheme.set(theme);
-    const {BANK}=await import('./bank.mjs');const {createGame,begin,answer}=await import('./local-logic.mjs?v=70');const {saveSession}=await import('./local-sessions.mjs?v=70');
+    const {BANK}=await import('./bank.mjs');const {createGame,begin,answer}=await import('./local-logic.mjs?v=71');const {saveSession}=await import('./local-sessions.mjs?v=71');
     const g=createGame(['Anna'],Math.random,{kind,adult:kind==='poll'});
     if(kind!=='picture'){
      const q=BANK.filter(q=>q.kind===kind).sort((a,b)=>(b.text.length+Math.max(...b.answers.map(a=>a.length))*3)-(a.text.length+Math.max(...a.answers.map(a=>a.length))*3))[0];
