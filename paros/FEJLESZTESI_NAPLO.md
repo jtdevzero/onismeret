@@ -60,3 +60,7 @@ A Társasesttel közös tervezés 1. fázisa elkészült: [leltár, megtartási 
 ## 2026-11-30 — a 2. tervezési fázis elkészült
 
 A [közös termékterv](../docs/tarsas-development/phase-2/README.md) rögzíti a páros navigációt, beszélgetős és titkos válaszadó utakat, privát határlista-képernyőt, takarást és az eredmény játék-/csomagfüggő megengedését. A Közelebb hozzád és Flörtradar alap az R1 két páros mintája; a többi játék elérhető marad saját adapterrel. A személyes válasz memóriás, a jelölések/közös lista/saját lap csak külön opt-in alapján tartós. A specifikáció nem új megvalósítás vagy kéttelefonos Páros mód; a vizuális kidolgozás a következő fázis.
+
+## 2026-11-30 — a 3. fázis vizuális mintái
+
+A [kattintható közös galériában](../docs/tarsas-development/phase-3/index.html?screen=pair-home) a Páros est külön krém/korall/bordó és meleg sötét mályva arculatot kapott. Elkészült a csomagválasztó, hosszú beszélgetőkártya, titkos átadás és válasz, határlista, azonnali takarás, üres pakli, közös eredmény és közös lista látványterve. A közös mátrix 608 Chromium-elrendezést és 148 axe vizsgálatot ellenőriz; a minta nem ír személyes tárolóba. Ez vizuális átadás a következő fázis keretéhez, nem az éles Páros est lecserélése. A tényleges játéklogika, privát RAM-kezelés, saját offline cache és a 14 játék változatlan. Fizikai készülékes/screen reader/hardveres feedback átvétel nyitott. Részletek: [QA és korlátok](../docs/tarsas-development/phase-3/QA.md).

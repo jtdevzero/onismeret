@@ -1,0 +1,45 @@
+name: Társasest vizuális rendszer
+on:
+  pull_request:
+    paths:
+      - 'docs/tarsas-development/phase-3/**'
+      - 'parliamo/fonts/**'
+      - 'tarsas/images/**'
+      - 'tarsas/kozos-kviz/images/**'
+      - '.github/workflows/tarsas-design.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/tarsas-development/phase-3/**'
+      - 'parliamo/fonts/**'
+      - 'tarsas/images/**'
+      - 'tarsas/kozos-kviz/images/**'
+      - '.github/workflows/tarsas-design.yml'
+permissions:
+  contents: read
+concurrency:
+  group: tarsas-design-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  visual-system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Helyi statikus előnézet
+        run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/tarsas-design-server.log 2>&1 &
+      - name: Mobil, TV, témák és akadálymentesség
+        run: node docs/tarsas-development/phase-3/verify.cjs
+      - name: Képek és ellenőrzési riport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarsas-phase3-visual-review
+          path: /tmp/tarsas-phase3/
+          if-no-files-found: warn
