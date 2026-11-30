@@ -23,6 +23,7 @@ Kizárólag a dokumentációba ágyazott, statikus látványtervek vizsgálata. 
 | Mezőhiba | Rövid szobakód `aria-invalid` és szöveges hiba; 6 számjegyből minta lobby |
 | Billentyűzet/modal | Ugrólink, Esc bezárás, fókuszjelzés; natív dialog |
 | Téma/keresés | Témaváltás és név szerinti példakeresés sikeres |
+| Végső fejléc és közvetlen linkek | További 40 célzott ellenőrzés sikeres; Páros 4, Társasest 5 cél a logóval együtt; href és kattintási cél egyezik |
 | Személyes tárolás | Új böngészőkörnyezetben a próba után localStorage=0 és sessionStorage=0 |
 | 200% alapszöveg | A páros beszélgetőkártya nem lóg ki vízszintesen; az első futáson talált grid-hibát javítottuk |
 | Csökkentett mozgás | A loading-forgó animációja `none` |
@@ -54,4 +55,6 @@ A galéria saját HTML+CSS+JS forrása körülbelül 61 kB tömörítés nélkü
 | VIS-06 | P2 | Teljes avatáratlasz tisztítása, régi hibás SVG-k | Tervezett | meglévő assetek, DESIGN_SYSTEM.md | Nincs késznek jelölve |
 | FRAME-01 | P1 | Valódi közös keret, adattartás és adapterek | Tervezett — 4. fázis | 2. fázis szerződései | Nincs késznek jelölve |
 
-Az általános repóteszt végső eredménye és a PR/Pages kiadás bizonyítéka a ciklus zárásakor kerül ide. A futó játékok cache-verziója változatlan.
+**Kiadás:** [#141 PR](https://github.com/jtdevzero/onismeret/pull/141). A commitkori állapot implementált/helyben tesztelt; publikálás csak merge és tényleges Pages-ellenőrzés után állítható. A változó CI/kiadási bizonyítékot a PR leírása és az ott hivatkozott Actions-futások rögzítik. A galéria cél-URL-je: `https://jtdevzero.github.io/onismeret/docs/tarsas-development/phase-3/`. A futó játékok cache-verziója változatlan.
+
+A `.github/workflows/tarsas-design.yml` a galéria és a használt assetek változásakor automatikusan megismétli a teljes `verify.cjs` mátrixot, és elmenti a képeket/riportot. Az eredeti termékfolyamatok QA-ja ettől külön fut.
