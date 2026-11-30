@@ -2,8 +2,8 @@ const{chromium}=require('playwright');const assert=require('node:assert/strict')
 const BASE=process.env.TARSAS_BASE||'http://127.0.0.1:8765/tarsas/kozos-kviz/';
 (async()=>{const b=await chromium.launch();try{
  const p=await b.newPage({viewport:{width:390,height:600},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(BASE+'?v=71');
- assert.ok(await p.locator('.topic-card').evaluateAll(nodes=>nodes.every(n=>new URL(n.href).searchParams.get('v')==='71')));
+ await p.goto(BASE+'?v=72');
+ assert.ok(await p.locator('.topic-card').evaluateAll(nodes=>nodes.every(n=>new URL(n.href).searchParams.get('v')==='72')));
  await p.locator('.topic-card').filter({hasText:'Filmek'}).click();await p.locator('#local-names').fill('Anna');await p.locator('form button').click();await p.getByRole('button',{name:'Készen állok'}).tap();
  const question=await p.locator('.question').innerText();
  assert.equal(new URL(p.url()).searchParams.get('resume'),'1');
@@ -20,11 +20,11 @@ const BASE=process.env.TARSAS_BASE||'http://127.0.0.1:8765/tarsas/kozos-kviz/';
  await p.reload();assert.equal(await p.locator('.question').innerText(),question);
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('tarsas.quiz.local.v1')).order);
  // Entry links always show selection. Resume is a separate, explicit action.
- await p.goto(BASE+'helyi.html?v=71');assert.equal(await p.locator('.question').count(),0);assert.equal(await p.locator('#local-setup').count(),1);
+ await p.goto(BASE+'helyi.html?v=72');assert.equal(await p.locator('.question').count(),0);assert.equal(await p.locator('#local-setup').count(),1);
  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('tarsas.quiz.local.v1')).order),saved);
  await p.getByRole('button',{name:'Mentett játék folytatása'}).tap();assert.equal(await p.locator('.question').innerText(),question);
- await p.goto(BASE+'helyi.html?v=71&category=Filmek');assert.equal(await p.locator('.question').count(),0);assert.equal(await p.locator('#local-category').inputValue(),'Filmek');assert.equal(await p.locator('form button').isDisabled(),true);
- await p.goto(BASE+'helyi.html?v=71&category=Zene');assert.equal(await p.locator('#local-category').inputValue(),'Zene');assert.equal(await p.getByRole('button',{name:'Mentett játék folytatása'}).count(),0);
- for(const kind of ['poll','picture']){await p.goto(BASE+'helyi.html?v=71&mode='+kind);assert.equal(await p.locator('.question').count(),0);assert.equal(await p.locator('#local-kind').inputValue(),kind);}
+ await p.goto(BASE+'helyi.html?v=72&category=Filmek');assert.equal(await p.locator('.question').count(),0);assert.equal(await p.locator('#local-category').inputValue(),'Filmek');assert.equal(await p.locator('form button').isDisabled(),true);
+ await p.goto(BASE+'helyi.html?v=72&category=Zene');assert.equal(await p.locator('#local-category').inputValue(),'Zene');assert.equal(await p.getByRole('button',{name:'Mentett játék folytatása'}).count(),0);
+ for(const kind of ['poll','picture']){await p.goto(BASE+'helyi.html?v=72&mode='+kind);assert.equal(await p.locator('.question').count(),0);assert.equal(await p.locator('#local-kind').inputValue(),kind);}
  assert.deepEqual(errors,[]);console.log('PASS fresh versioned entry, no automatic resume on generic/topic/mode links, explicit resume and reload, distinct light/dark surfaces, vivid answer colours, in-game theme toggle');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

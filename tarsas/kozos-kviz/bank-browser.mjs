@@ -1,5 +1,5 @@
-import {filterBank,CATEGORIES,categoryLabel} from './bank.mjs?v=71';
-import {questionKey} from './question-copy.mjs?v=71';
+import {filterBank,CATEGORIES,categoryLabel} from './bank.mjs?v=72';
+import {questionKey} from './question-copy.mjs?v=72';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const category=document.getElementById('category');category.innerHTML+=CATEGORIES.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
 let limit=20;

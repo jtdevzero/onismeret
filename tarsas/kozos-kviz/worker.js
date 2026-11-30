@@ -1,3 +1,4 @@
+import {timeLimitMs,timePoints} from './scoring.mjs';
 import { QUESTIONS, PACKS, questionsForPack } from './questions.js';
 import {bankQuestion,bankRound,bankCatalog} from './room-bank.mjs';
 const DEFAULT_CATALOG={questions:QUESTIONS,packs:PACKS,questionsForPack};
@@ -48,6 +49,7 @@ export async function handle(request, env, now = Date.now(), catalog = DEFAULT_C
       const hostToken = token(), playerToken = token(), playerId = token();
       const pack = Number.isInteger(payload.pack) && PACKS[payload.pack] ? payload.pack : 0;
       let order;try{order=payload.source==='bank'?bankRound(payload):questionsForPack(pack);}catch(error){return fail(error.message);}
+      if(payload.source!=='bank'&&payload.timeLimit!==undefined){try{order={version:2,source:'legacy',scoring:'time1000',durationMs:timeLimitMs(payload.timeLimit),kind:PACKS[pack]?.adult?'poll':'quiz',refs:order,title:PACKS[pack].title};}catch(error){return fail(error.message);}}
       if(payload.source!=='bank'&&PACKS[pack]?.adult&&payload.adultConfirmed!==true)return fail('A 18+ módhoz önkéntes nagykorú részvétel szükséges.');
       for (let attempts = 0; attempts < 4; attempts++) {
         const roomCode = code();
@@ -103,7 +105,9 @@ export async function handle(request, env, now = Date.now(), catalog = DEFAULT_C
     const q=resolve(order[Math.min(room.round,order.length-1)]);
     const isAdult=modern?spec.kind==='poll':!!PACKS[room.pack]?.adult;
     const isVote=!!q?.adult;
-    const duration=modern&&isVote?0:CLOCK;
+    const timed=modern&&spec.scoring==='time1000';
+    const roundDuration=timed&&[15000,30000].includes(spec.durationMs)?spec.durationMs:CLOCK;
+    const duration=modern&&isVote?0:roundDuration;
     const expired = room.status === 'question' && duration>0 && now >= room.round_started + duration;
     if (action) {
       if (method !== 'POST') return fail('A művelethez POST szükséges.', 405);
@@ -151,6 +155,7 @@ export async function handle(request, env, now = Date.now(), catalog = DEFAULT_C
         if (a.player_id !== p.id || a.round>updated.round || (a.round === updated.round && !revealed)) return sum;
         const question = resolve(order[a.round]);
         if (!question||question.adult||a.choice !== question.correct) return sum;
+        if(timed)return sum+timePoints(a.answered_at-a.round_started,roundDuration);
         const bonus = Math.max(0, Math.floor((CLOCK - Math.max(0, a.answered_at - a.round_started)) / 5000));
         return sum + 100 + Math.min(5, bonus) * 10;
       }, 0);
@@ -158,6 +163,7 @@ export async function handle(request, env, now = Date.now(), catalog = DEFAULT_C
     }).sort((a,b) => b.score - a.score || a.name.localeCompare(b.name, 'hu'));
     const current = resolve(order[Math.min(updated.round, order.length - 1)]);
     const result = { code: roomCode, mode: updated.mode, status: updated.status, round: updated.round, total: order.length,
+      durationMs:duration,maxPoints:timed?1000:150,scoring:timed?'time1000':'legacy',
       deadline: duration?updated.round_started + duration:0, serverTime: now, host, you: player.id,
       revision:updated.round*4+({lobby:0,question:1,reveal:2,finished:3}[updated.status]||0),vote:!!current.adult,adult:isAdult,
       pack: modern?spec.title:PACKS[room.pack]?.title || PACKS[0].title,
