@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "records": 5000,
+    "quizRecords": 4186,
+    "distinctQuiz": 4106,
+    "pollRecords": 814,
+    "pictures": 8,
+    "categories": [
+      "⛓️ Tabuk és határok",
+      "❤️ Kapcsolatok és féltékenység",
+      "🌶️ Pikáns helyzetek",
+      "🍷 Kínos randik",
+      "👀 Társasági szavazások",
+      "🔥 Fantáziák és titkok",
+      "😈 Extrém dilemmák",
+      "🙈 Soha nem tettem még",
+      "Alkotók és karakterek",
+      "Állatvilág",
+      "Általános műveltség",
+      "Angol",
+      "Beugratós kérdések",
+      "Biológia",
+      "Figyelemteszt",
+      "Filmek",
+      "Filmek és sorozatok",
+      "Filmrendezők",
+      "Filmszereplők",
+      "Fizika",
+      "Földrajz",
+      "Furcsa tények",
+      "Gaming és popkultúra",
+      "Gasztro",
+      "Gasztronómia",
+      "Időcsavarok",
+      "Informatika",
+      "Kémia",
+      "Kreatív",
+      "Kultúra",
+      "Logika",
+      "Logikai csavarok",
+      "Logikai turbó",
+      "Magyar irodalom",
+      "Magyar tévéműsorok",
+      "Magyarország",
+      "Márkák és logók",
+      "Matekfeladványok",
+      "Matekos csavarok",
+      "Matematika",
+      "Mesés világ",
+      "Parti szavazás",
+      "Popénekesek",
+      "Rajzfilmek és tévéműsorok",
+      "Retró és popkultúra",
+      "Retró technológia",
+      "Sorozatok",
+      "Sorozatszereplők",
+      "Sport",
+      "Számsorok",
+      "Technológia",
+      "Természet",
+      "Történelem",
+      "Tudomány",
+      "Vicces találósok",
+      "Vicces tények",
+      "Videójátékok",
+      "Világjáró",
+      "Világűr",
+      "Villámkérdés",
+      "Zene",
+      "Zenekarok"
+    ],
+    "difficulties": [
+      1,
+      2,
+      3
+    ]
+  },
+  "quickfive": 60,
+  "activity18": {
+    "total": 840,
+    "levels": {
+      "warm": 60,
+      "spicy": 180,
+      "bold": 180,
+      "intimate": 300,
+      "creative": 120
+    }
+  },
+  "homlok": {
+    "actors": 320,
+    "movies": 250,
+    "decks": [
+      {
+        "id": "world",
+        "name": "Világsztárok",
+        "count": 200
+      },
+      {
+        "id": "hungarian",
+        "name": "Magyar kedvencek",
+        "count": 120
+      },
+      {
+        "id": "movies",
+        "name": "Filmek",
+        "count": 250
+      },
+      {
+        "id": "mix",
+        "name": "Mindent bele!",
+        "count": 570
+      }
+    ]
+  },
+  "harryPotter": {
+    "questions": 40,
+    "types": {
+      "choice": 24,
+      "number": 8,
+      "picture": 8
+    }
+  }
+}

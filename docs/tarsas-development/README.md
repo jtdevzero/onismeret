@@ -341,3 +341,7 @@ Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és 
 - Mindkét valódi éles felületről, külön böngészőkörnyezetben 1920×1080 host és 390×650 vendég: **sikeres**. A tévén a kérdés alatt pontosan négy, a telefonnal azonos szövegű és sorrendű válasz látható; a tévés kártyák nem küldenek választ. Világos/sötét nézet nincs túlcsordulva. Telefonos beküldés, helyes válasz felfedése (pontosan egy jelölt kártya), majd következő kérdés sikeres. A helyes jelölés nem szivárog át a következő körbe.
 - Éles belépő: https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/?v=73 . A már nyitott korábbi kliens újratöltése szükséges az új frontendkódhoz. Képek: `/tmp/quiz-tv-live-light.png`, `/tmp/quiz-tv-live-dark.png`, `/tmp/quiz-tv-live-reveal.png`.
 - A #137 célzott party-regresszió sikeres; a teljes új távoli CI e bejegyzéskor még fut. A vizsgálat böngészős emuláció, fizikai TV- és iPhone/Safari-próbát nem állítunk.
+
+## Új alap tervezése — 1. fázis lezárva (2026-11-30)
+
+A felhasználó kérésére elkészült a Társasest és Páros est közös, friss **[hiteles leltára és megtartási térképe](phase-1/README.md)**, valamint az első új kiadás javasolt prioritáslistája. A baseline a main `2d8c40e` commitja; nincs alkalmazás-újraírás vagy adatmódosítás ebben a fázisban. A géppel olvasható pillanatképek és az auditban futtatott tesztek mellékelve. Az időarányos pontozás miatt elavult fix 400-as vizuális teszt QA-01-ként nyitott; teljes CI-zöld állapotot nem állítunk. A következő fázis termékterv és képernyőtérkép.
