@@ -299,12 +299,22 @@ dialog p{margin:16px 0 24px}
 .answer{padding-top:42px}
 .game-card[hidden]{display:none}
 .theme-toggle{min-width:44px}
+.logo,.top-links a,.section-head>a{min-height:44px;display:inline-flex;align-items:center}
 .lobby .avatar{width:56px;height:56px}
 .play-footer{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .play-body,.talk-card,.play-footer>*{min-width:0}
 .primary,.secondary{overflow-wrap:anywhere}
 .quiz{min-height:max(460px,28rem)}
 @media(max-height:550px) and (orientation:landscape){.quiz{min-height:max(320px,20rem)}
+}
+/* A kompakt felső menü elrejtésekor tableten is megmarad a teljes navigáció. */
+@media(min-width:601px) and (max-width:900px){
+  .bottom-nav{position:fixed;left:50%;transform:translateX(-50%);width:min(600px,calc(100% - 32px));bottom:max(12px,env(safe-area-inset-bottom));z-index:var(--z-nav);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+  .bottom-nav.pair-nav{grid-template-columns:repeat(4,1fr)}
+  .bottom-nav a{min-height:54px;display:grid;place-content:center;text-align:center;gap:3px;text-decoration:none;font-size:12px;font-weight:700;border-radius:16px}
+  .bottom-nav a span{font-size:20px;line-height:1.1}
+  .bottom-nav [aria-current]{background:var(--accent);color:var(--on-accent)}
+  .browse{padding-bottom:120px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }

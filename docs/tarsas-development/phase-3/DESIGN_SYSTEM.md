@@ -13,7 +13,7 @@ A pontos értékek egyetlen forrása a [tokens.css](tokens.css). Négy paletta v
 
 Térközök: 4/8/12/16/24/32/48/64 px. Lekerekítés: 12 px vezérlő, 24 px kártya, teljes chip. Fókusz: 3 px, 4 px eltartás; a kvíz kiválasztási/helyességjelölése nem helyettesíti a billentyűzetfókuszt. Finom hover/active 140 ms, nagyobb váltás legfeljebb 220 ms. `prefers-reduced-motion` esetén nincs animáció.
 
-Töréspontok: 600 px mobilnavigáció/kártyarendezés, 900 px kompakt asztali héj, 1440 px TV-méretezés, legfeljebb 550 px magas fekvő képernyőn külön tömörítés. Rétegek: alap tartalom; 10 navigáció; 20 bemutatósáv; natív dialog a böngésző felső rétegén. A tokenek tervezési alapok, a futó termék még nem használja őket.
+Töréspontok: 600 px mobilkártyarendezés, 900 px alatt mobil/tablet alsó navigáció, felette asztali felső navigáció, 1440 px TV-méretezés, legfeljebb 550 px magas fekvő képernyőn külön tömörítés. Rétegek: alap tartalom; 10 navigáció; 20 bemutatósáv; natív dialog a böngésző felső rétegén. A tokenek tervezési alapok, a futó termék még nem használja őket.
 
 ## Navigáció és képernyőtér
 

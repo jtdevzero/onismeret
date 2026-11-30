@@ -28,6 +28,11 @@ const OUT=process.env.PHASE3_ARTIFACTS||'/tmp/tarsas-phase3';
     const layout=await page.evaluate(()=>({w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,clipped:[...document.querySelectorAll('.answer')].some(n=>n.scrollHeight>n.clientHeight+1),images:[...document.images].filter(n=>!n.complete||!n.naturalWidth).map(n=>n.src)}));
     assert.ok(layout.sw<=width+1,JSON.stringify({screen,theme,width,layout}));
     assert.deepEqual(layout.images,[],`${screen}: képhiba`);
+    if(await page.locator('.browse').count()){
+     const links=page.locator('.bottom-nav a:visible,.top-links a:visible');
+     assert.ok(await links.count()>=3,`${screen}/${width}: hiányzó navigáció`);
+     assert.ok(await links.evaluateAll(xs=>xs.every(n=>n.getBoundingClientRect().height>=44)),`${screen}/${width}: kicsi navigációs cél`);
+    }
     if(fit.includes(screen))assert.ok(layout.sh<=height+1&&!layout.clipped,JSON.stringify({screen,theme,width,height,layout}));
     report.layouts++;
     if(width===390||width===1440){

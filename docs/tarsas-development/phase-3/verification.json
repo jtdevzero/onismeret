@@ -39,17 +39,17 @@
     "tv-reveal-dark-1920.png"
   ],
   "errors": [],
-  "recordedAt": "2026-11-30T18:54:38.598198+00:00",
+  "recordedAt": "2026-11-30T19:02:30.203901+00:00",
   "sourceSha256": {
     "index.html": "fb59cbef0e9e909b9053f50ada17336b6b28ee7317859542b103a8c6034c3a73",
     "tokens.css": "321d721f9d200f4fcfbbcd6cb66aa4cab6eb82e5b706e67410014b33afa3a063",
-    "design.css": "0714995e490033bf6d45aac7d84e6accc0260347392cdca2f0fc3adb1639ce8e",
+    "design.css": "638f84d0beb3a5f45511e647fef6985a6d226c6f73c5946bc6d9cf1229328b76",
     "design.js": "98fcdf6f2cf1b55393bc3005190ef41f87c604afbdf52b186facbf6d37e52520"
   },
   "supplementaryChecks": [
-    "40 fejléc/navigáció ellenőrzés a végső közvetlen linkek és négycélú Páros fejléc javítása után, 320/390/768/1440 px, 2 téma",
-    "Katalógus második kártyája Szóbomba címet nyit; nappali/esti tényleges háttérszín különbözik",
-    "npm test: 547 rendben, 0 hiba; npm run build: sikeres"
-  ],
-  "sourceNote": "A teljes mátrix után csak a fejléc közvetlen linkcéljai és a Páros asztali navigáció rövidült; ezt a kiegészítő 40 eset újraellenőrizte."
+    "40 fejléc/link ellenőrzés: közvetlen href és kattintás egyezik",
+    "Kiválasztott második kártya Szóbomba címet nyit; két téma háttérszíne különbözik",
+    "Tablet-navigációs rés javítva; a CI a végső forráson külön láthatósági és 44 px célméret-ellenőrzést is végez",
+    "npm test: 547 sikeres, 0 hiba; npm run build: sikeres"
+  ]
 }

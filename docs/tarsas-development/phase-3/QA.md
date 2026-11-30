@@ -14,6 +14,7 @@ Kizárólag a dokumentációba ágyazott, statikus látványtervek vizsgálata. 
 | Galéria Chromium elrendezési mátrix | 608 sikeres eset; 37 képernyő × 8 méret × 2 téma + 4 TV-nézet × 2 TV-méret × 2 téma |
 | Méretek | 320×568, 375×667, 390×844, 430×932, 768×1024, 1024×768, 1440×900, 844×390; TV 1920×1080 és 3840×2160 |
 | Vízszintes túlcsordulás, hibás kép | Egyik tesztelt nézetben sincs |
+| Mobil/tablet/desktop navigáció | A katalógus/kezdőlap/beállítás típusú nézeteken minden tesztméretben látszik teljes navigáció; nincs 600–900 px közötti rés |
 | Aktív kvíz | Kérdés/hosszú kérdés/TV/kép/felfedés/szavazás: normál szövegmérettel nincs függőleges görgetés vagy levágott válasz |
 | axe WCAG 2 A/AA, 2.1 AA, 2.2 AA szabályok | 148 vizsgálat, 0 automatikusan észlelt sértés: 37 képernyő × 390/1440 px × 2 téma; nem teljes WCAG-tanúsítás |
 | TV | 4 teljes, csak olvasható válasz; nincs válaszgomb; helyes jelölés csak a felfedési mintán |
