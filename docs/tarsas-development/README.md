@@ -274,3 +274,12 @@ Automatizált tesztek sikeresek; 2/5/8 résztvevős éles próba, reconnect és 
 - Az éles Worker mérete 4 348 886 byte, 32 beágyazott statikus állománnyal. A sikeres szolgáltatási archívum megőrzi a `dist/server/index.js` útvonalat; a gyökérre lapított `server/index.js` útvonalat a szolgáltatás elutasította, telepítés ekkor még nem történt. A helyes csomagolást a `managed/package.mjs` rögzíti és a kiadási leírás tartalmazza.
 - **ROOM-SCREEN-04** helyi Chromium-emulációban tesztelt és a privát Sites-csomag része; privát éles böngészős/iPhone/Safari vizsgálatot nem állítunk. **ROOM-PUBLIC-06 blokkolt:** a közönség bővítése külön felhasználói döntés. A nyilvános Pages `quiz-api-origin` továbbra sincs privát API-ra kapcsolva.
 - A #131 teljes távoli CI-je e bejegyzéskor még fut; a célzott party-regresszió sikeres. A v71 Pages-publikálás és annak cache/útvonal-visszaellenőrzése még nincs késznek jelölve.
+
+### v71 Pages-kiadás és éles mobilpróba
+
+- A #131 PR beolvadt a mainbe: `5ad1f97f5f170a25368c6bc78d6af7eb84391c5e`. A GitHub Pages telepítés **sikeres**: https://github.com/jtdevzero/onismeret/actions/runs/46421651688 .
+- **ROOM-SCREEN-04: Publikált / Élesben célzottan ellenőrzött.** Az éles belépő `app.js?v=71` és `room-screen.css?v=71` hivatkozásokat szolgál ki. A service worker ténylegesen `tarsas-v71`, a kompakt online stílus a cache-csomag része.
+- Éles mobilos Chromium-emuláció, 390×600: friss verziózott belépés; Filmek/Zene külön témaválasztása nem nyitja automatikusan a korábbi játékot; külön, kifejezett folytatás és újratöltés működik; világos/sötét felületek elkülönülnek; élénk válaszszínek és játék közbeni témaváltás sikeres.
+- A felhasználói képen szereplő sűrűséges kérdés éles, régi ID-val betöltött változata tiszta szövegű; nincs „A válasz:” előtag; fehér sarok A–D mindkét témában; nincs görgetés; helyes válasz +100 pont és ugyanaz a mentett kérdés-ID. Ezek a valódi Pages URL-ről futó emulált böngészőpróbák hibamentesek voltak.
+- Éles belépő: https://jtdevzero.github.io/onismeret/tarsas/kozos-kviz/?v=71 . A helyi játék szobaszerver nélkül játszható. A privát többtelefonos backend v8 külön, éles API-n igazolt; a nyilvános Pages-meta nincs privát API-ra kapcsolva.
+- A teljes távoli QA (`46421654357`) és általános CI e bejegyzéskor még fut; teljes távoli zöld állapotot nem állítunk. Nyitott kapu: **ROOM-PUBLIC-06**, a meglévő kvíz-Site közönségének bővítése külön jóváhagyással, majd publikus telefonos bekötés és visszaellenőrzés. Fizikai iPhone/Safari és Web Vitals-mérés nincs igazolva.
