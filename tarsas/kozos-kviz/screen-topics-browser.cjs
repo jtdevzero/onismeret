@@ -25,7 +25,7 @@ const BASE=process.env.TARSAS_BASE||'http://127.0.0.1:8765/tarsas/kozos-kviz/';
    await p.setViewportSize({width,height});await p.goto(BASE+'helyi.html');
    await p.evaluate(async({theme,kind,phase})=>{
     TarsasTheme.set(theme);
-    const {BANK}=await import('./bank.mjs');const {createGame,begin,answer}=await import('./local-logic.mjs?v=69');const {saveSession}=await import('./local-sessions.mjs?v=69');
+    const {BANK}=await import('./bank.mjs');const {createGame,begin,answer}=await import('./local-logic.mjs?v=70');const {saveSession}=await import('./local-sessions.mjs?v=70');
     const g=createGame(['Anna'],Math.random,{kind,adult:kind==='poll'});
     if(kind!=='picture'){
      const q=BANK.filter(q=>q.kind===kind).sort((a,b)=>(b.text.length+Math.max(...b.answers.map(a=>a.length))*3)-(a.text.length+Math.max(...a.answers.map(a=>a.length))*3))[0];
@@ -40,7 +40,7 @@ const BASE=process.env.TARSAS_BASE||'http://127.0.0.1:8765/tarsas/kozos-kviz/';
     return {page:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,height:innerHeight,vw:innerWidth,stage:stage.scrollHeight,box:stage.clientHeight,controls:nodes.map(n=>({text:n.textContent,top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom,height:n.getBoundingClientRect().height,overflow:n.scrollHeight>n.clientHeight+1}))};
    });
    assert.ok(layout.page<=height+1&&layout.width<=width+1&&layout.stage<=layout.box+1&&layout.controls.every(n=>n.top>=0&&n.bottom<=height+1&&n.height>=44&&!n.overflow),JSON.stringify({theme,width,height,kind,phase,layout}));
-   if(width===390&&kind==='quiz'&&phase==='question')await p.screenshot({path:`/tmp/v69-screen-${theme}.png`,fullPage:true});
+   if(width===390&&kind==='quiz'&&phase==='question')await p.screenshot({path:`/tmp/v70-screen-${theme}.png`,fullPage:true});
    checks++;
   }
   assert.deepEqual(errors,[]);console.log('PASS',checks,'egy képernyős nézet: 8 viewport × 2 téma × 3 mód × 3 állapot, minden vezérlő látható, min. 44 px, nincs tartalomvágás vagy görgetés');

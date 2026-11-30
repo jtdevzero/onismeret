@@ -26,7 +26,7 @@ jobs:
         run: node --test tarsas/tests/v2-smoke.test.cjs
 
       - name: Quiz authority and round race regression
-        run: node --test tarsas/kozos-kviz/test.mjs tarsas/kozos-kviz/local.test.mjs tarsas/kozos-kviz/bank.test.mjs tarsas/kozos-kviz/pictures.test.mjs tarsas/kozos-kviz/local-sessions.test.mjs
+        run: node --test tarsas/kozos-kviz/test.mjs tarsas/kozos-kviz/local.test.mjs tarsas/kozos-kviz/bank.test.mjs tarsas/kozos-kviz/pictures.test.mjs tarsas/kozos-kviz/local-sessions.test.mjs tarsas/kozos-kviz/question-copy.test.mjs
 
       - name: New party game logic
         run: node --test tarsas/tests/new-games.test.mjs

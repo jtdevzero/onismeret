@@ -24,3 +24,8 @@ html[data-theme] .round-hud>p{flex:1}
 html[data-theme] :is(.question-meta,.mode-number,.mode-status,.setup-heading>p){color:var(--club-muted)}
 html[data-theme] .score-pill{background:var(--club-raised);color:var(--club-ink)}
 html[data-theme=light] .play-mode{background:#fff;color:var(--club-ink)}
+
+/* A–D is a fixed corner marker; dark backing preserves white-letter contrast on yellow/green. */
+html[data-theme] .option b{position:absolute;top:10px;left:10px;display:grid;place-items:center;min-width:24px;height:24px;margin:0;padding:3px 6px;border-radius:6px;background:#15233c;color:#fff;font-size:12px;line-height:1;font-weight:750;letter-spacing:0}
+html[data-theme] .option{padding-top:39px;hyphens:manual}
+body.local-quiz[data-phase=question] .option span{hyphens:manual}
