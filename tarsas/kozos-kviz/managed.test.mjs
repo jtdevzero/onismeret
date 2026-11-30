@@ -4,7 +4,7 @@ function setup(limits=false){const sql=new DatabaseSync(':memory:');sql.exec(rea
 function request(path,session={},body,method=body===undefined?'GET':'POST'){return new Request('https://quiz.test/api/'+path,{method,headers:{...(session.token?{authorization:'Bearer '+session.token}:{}),...(session.hostToken?{'x-host-token':session.hostToken}:{}),'cf-connecting-ip':'203.0.113.2'},...(method==='POST'?{body:JSON.stringify(body)}:{})})}
 async function call(ctx,path,session={},body,now=1000000){const r=await handle(request(path,session,body),ctx.env,now,managedCatalog);return{...await r.json(),statusCode:r.status}}
 for(const mode of ['stage','phones'])for(const count of [2,5,8])test(`${mode}: ${count} külön játékos, teljes bankos forduló és közös ranglista`,async()=>{
- const c=setup(),host=await call(c,'rooms',{}, {mode,name:'Gazda',source:'bank',kind:'quiz',category:'Filmek',avatar:'🐉'});assert.equal(host.statusCode,200);const room='rooms/'+host.code,all=[host];
+ const c=setup(),host=await call(c,'rooms',{}, {mode,name:'Gazda',source:'bank',timeLimit:30,kind:'quiz',category:'Filmek',avatar:'🐉'});assert.equal(host.statusCode,200);const room='rooms/'+host.code,all=[host];
  for(let i=1;i<count;i++)all.push(await call(c,'join',{}, {code:host.code,name:'Játékos '+i,avatar:'🦊'}));
  let state=await call(c,room,host);assert.equal(state.players.length,count);assert.equal(state.pack,'Filmek');assert.equal((await call(c,room+'/start',all[1],{})).statusCode,403);
  state=await call(c,room+'/start',host,{});
@@ -12,15 +12,15 @@ for(const mode of ['stage','phones'])for(const count of [2,5,8])test(`${mode}: $
   assert.equal(state.round,round);assert.equal(state.question.correct,undefined);assert.equal(state.question.category,'Filmek');
   const stored=JSON.parse(c.sql.prepare('SELECT question_order FROM rooms WHERE code=?').get(host.code).question_order),correct=bankQuestion(stored.refs[round]).correct;
   const replies=await Promise.all(all.map(s=>call(c,room+'/answer',s,{choice:correct,round},state.serverTime+1000)));assert.ok(replies.every(s=>s.statusCode===200));
-  const duplicate=await call(c,room+'/answer',all[1],{choice:(correct+1)%4,round},state.serverTime+2000);assert.equal(duplicate.countAnswered,count);assert.ok(duplicate.players.every(p=>p.score===round*140));
-  state=await call(c,room+'/reveal',host,{round},state.serverTime+3000);assert.equal(state.question.correct,correct);assert.ok(state.players.every(p=>p.score===(round+1)*140));
+  const duplicate=await call(c,room+'/answer',all[1],{choice:(correct+1)%4,round},state.serverTime+2000);assert.equal(duplicate.countAnswered,count);assert.ok(duplicate.players.every(p=>p.score===round*967));
+  state=await call(c,room+'/reveal',host,{round},state.serverTime+3000);assert.equal(state.question.correct,correct);assert.ok(state.players.every(p=>p.score===(round+1)*967));
   state=await call(c,room+'/next',host,{round},state.serverTime+4000);
  }
- assert.equal(state.status,'finished');assert.ok(state.players.every(p=>p.score===1120));
+ assert.equal(state.status,'finished');assert.ok(state.players.every(p=>p.score===7736));
  const reconnect=await call(c,room,all[1]);assert.deepEqual(reconnect.players.map(({isYou,...p})=>p),state.players.map(({isYou,...p})=>p));
 });
 test('Késői csatlakozás, hiányzó/stale kör, lejárt válasz, idegen játékostoken, host kiesés/visszatérés',async()=>{
- const c=setup(),h=await call(c,'rooms',{}, {mode:'phones',name:'Gazda',source:'bank'}),g=await call(c,'join',{}, {code:h.code,name:'Vendég'}),r='rooms/'+h.code;
+ const c=setup(),h=await call(c,'rooms',{}, {mode:'phones',name:'Gazda',source:'bank',timeLimit:15}),g=await call(c,'join',{}, {code:h.code,name:'Vendég'}),r='rooms/'+h.code;
  await call(c,r+'/start',h,{});assert.equal((await call(c,'join',{}, {code:h.code,name:'Késő'})).statusCode,409);
  assert.equal((await call(c,r+'/answer',g,{choice:0})).statusCode,409);assert.equal((await call(c,r+'/answer',g,{choice:0,round:0},1025000)).statusCode,409);
  assert.equal((await call(c,r,{token:'0'.repeat(48)})).statusCode,401);assert.equal((await call(c,r+'/next',g,{round:0})).statusCode,403);
@@ -45,4 +45,20 @@ test('D1-ben tárolt kérésszámkorlát és szűk CORS; nincs nyers IP-adat tá
  const c=setup(true);for(let i=0;i<30;i++)assert.equal((await call(c,'rooms',{}, {mode:'phones',name:'G'+i,source:'bank'})).statusCode,200);
  assert.equal((await call(c,'rooms',{}, {mode:'phones',name:'Limit',source:'bank'})).statusCode,429);assert.ok(c.sql.prepare('SELECT bucket FROM quiz_api_limits').all().every(r=>!r.bucket.includes('203.0.113.2')));
  const worker=createQuizWorker(managedCatalog);assert.equal((await worker.fetch(new Request('https://quiz.test/api/health',{headers:{origin:'https://evil.test'}}),c.env)).status,403);const response=await worker.fetch(new Request('https://quiz.test/api/catalog',{headers:{origin:'https://jtdevzero.github.io'}}),c.env);assert.equal(response.status,200);assert.equal(response.headers.get('access-control-allow-origin'),'https://jtdevzero.github.io');
+});
+for(const seconds of [15,30])test(`Szerver: ${seconds} mp, 1000→500→0 pont, nem módosítható kliensről`,async()=>{
+ const c=setup(),h=await call(c,'rooms',{}, {mode:'phones',name:'G',source:'bank',timeLimit:seconds}),g=await call(c,'join',{}, {code:h.code,name:'V'}),r='rooms/'+h.code;
+ let s=await call(c,r+'/start',h,{});assert.equal(s.durationMs,seconds*1000);assert.equal(s.deadline-s.serverTime,seconds*1000);assert.equal(s.maxPoints,1000);
+ const spec=JSON.parse(c.sql.prepare('SELECT question_order FROM rooms WHERE code=?').get(h.code).question_order),correct=bankQuestion(spec.refs[0]).correct;
+ await call(c,r+'/answer',h,{choice:correct,round:0,score:999999,timeLimit:999},1000000+seconds*500);
+ await call(c,r+'/answer',g,{choice:(correct+1)%4,round:0,score:999999},1000001);
+ s=await call(c,r+'/reveal',h,{round:0},1000000+seconds*1000);assert.equal(s.players.find(p=>p.isYou).score,500);assert.equal(s.players.find(p=>!p.isYou).score,0);
+ assert.equal((await call(c,r+'/answer',g,{choice:correct,round:0},1000000+seconds*1000)).statusCode,409);
+ const legacy=await call(c,'rooms',{}, {mode:'phones',name:'Régi csomag',pack:0,timeLimit:seconds});s=await call(c,'rooms/'+legacy.code+'/start',legacy,{});assert.equal(s.maxPoints,1000);assert.equal(s.durationMs,seconds*1000);
+});
+test('Hibás válaszidő elutasítva; v2 szobák régi szabálya megmarad',async()=>{
+ const c=setup();assert.equal((await call(c,'rooms',{}, {mode:'phones',name:'G',source:'bank',timeLimit:25})).statusCode,400);
+ const h=await call(c,'rooms',{}, {mode:'phones',name:'Régi',source:'bank'}),r='rooms/'+h.code;const spec=JSON.parse(c.sql.prepare('SELECT question_order FROM rooms WHERE code=?').get(h.code).question_order);delete spec.scoring;delete spec.durationMs;c.sql.prepare('UPDATE rooms SET question_order=? WHERE code=?').run(JSON.stringify(spec),h.code);
+ const s=await call(c,r+'/start',h,{});assert.equal(s.durationMs,25000);assert.equal(s.maxPoints,150);
+ await call(c,r+'/answer',h,{choice:bankQuestion(spec.refs[0]).correct,round:0},1001000);const after=await call(c,r+'/reveal',h,{round:0},1002000);assert.equal(after.players[0].score,140);
 });

@@ -34,6 +34,7 @@ jobs:
         run: |
           node tarsas/tests/mobile-smoke.cjs
           node tarsas/tests/viewport-audit.cjs
+          node tarsas/kozos-kviz/scoring-browser.cjs
           node tarsas/kozos-kviz/managed-browser.mjs
           node tarsas/kozos-kviz/local-browser.cjs
           node tarsas/kozos-kviz/bank-browser.cjs
@@ -78,10 +79,10 @@ jobs:
             curl --fail --location --silent --show-error "$BASE/tarsas/" -o /tmp/tarsas-live.html
             curl --fail --location --silent --show-error "$BASE/tarsas-studio/" -o /tmp/studio-live.html
             curl --fail --location --silent --show-error "$BASE/tarsas/kozos-kviz/helyi.html" -o /tmp/quiz-live.html
-            if grep -q 'local-app.mjs?v=71' /tmp/quiz-live.html && grep -q 'studio.css?v=71' /tmp/tarsas-live.html && grep -q 'recovery.js?v=55' /tmp/studio-live.html; then
-              echo 'Published Társasest Kvízaréna v71 verified'; exit 0
+            if grep -q 'local-app.mjs?v=72' /tmp/quiz-live.html && grep -q 'studio.css?v=72' /tmp/tarsas-live.html && grep -q 'recovery.js?v=55' /tmp/studio-live.html; then
+              echo 'Published Társasest Kvízaréna v72 verified'; exit 0
             fi
             sleep 10
           done
-          echo 'The automatic Pages deployment did not serve v71 within six minutes' >&2
+          echo 'The automatic Pages deployment did not serve v72 within six minutes' >&2
           exit 1

@@ -16,6 +16,6 @@ test('A tisztított bank 5000 stabil ID, 80 szövegismétlés feltárva; a nyers
 });
 test('Új partijáték nem sorsolja kétszer ugyanazt a tisztított kérdést; régi ID-s mentés is olvasható',()=>{
  const g=createGame(['Anna','Dani','Miri','Feri','Évi','Béla']);assert.equal(new Set(g.order.map(id=>questionKey(BY_ID.get(id)))).size,g.order.length);
- const wrapped=SOURCE_BANK.find(q=>q.text.startsWith('Melyik állítás illik'));const at=g.order.indexOf(wrapped.id);if(at>=0)[g.order[0],g.order[at]]=[g.order[at],g.order[0]];else g.order[0]=wrapped.id;assert.ok(restore(g));begin(g,1000);assert.doesNotMatch(questionFor(g).q,/Melyik állítás illik/);answer(g,questionFor(g).correct,1001);assert.equal(g.scores[0],100);advance(g);
+ const wrapped=SOURCE_BANK.find(q=>q.text.startsWith('Melyik állítás illik'));const at=g.order.indexOf(wrapped.id);if(at>=0)[g.order[0],g.order[at]]=[g.order[at],g.order[0]];else g.order[0]=wrapped.id;assert.ok(restore(g));begin(g,1000);assert.doesNotMatch(questionFor(g).q,/Melyik állítás illik/);answer(g,questionFor(g).correct,1001);assert.equal(g.scores[0],1000);advance(g);
  const picture=createGame(['Anna'],Math.random,{kind:'picture'});assert.equal(picture.order.length,8);
 });
