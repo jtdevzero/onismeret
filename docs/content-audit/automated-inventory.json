@@ -2606,7 +2606,7 @@
   "inventory": [
     {
       "path": "paros/app.js",
-      "bytes": 78674,
+      "bytes": 80109,
       "review": "célzott szabály- és titkosválasz-szövegek ellenőrzése"
     },
     {

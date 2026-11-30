@@ -58,7 +58,7 @@ async function roll(page,faces,wait=true) {
    await roll(page,[0,2,5],false);await page.keyboard.press('Escape');
    ok(await page.evaluate(()=>masked&&!run.jp.rolling)&&!await page.locator('canvas').count(),'Escape conceals the result and cancels animation');
    await page.locator('[data-a="unmask"]').click();await page.locator('[data-a="jackpotNext"]').click();
-   await roll(page,[0,1,2]);await page.locator('[data-a="jackpotNext"]').click();
+   await roll(page,[0,1,2]);ok(await page.locator('[data-a="jackpotNext"]').innerText()==='Kész, végeredmény'&&await page.locator('[data-a="jackpotPass"]').innerText()==='Passz, végeredmény','both final-roll actions announce results');await page.locator('[data-a="jackpotNext"]').click();
    ok(await page.evaluate(()=>run.phase==='result'&&run.pos===6&&run.count===4&&run.skipped===2),'six rounds end with accurate summary');
    await page.locator('[data-a="restart"]').click();ok(await page.evaluate(()=>run.phase==='limits-cover'&&run.length===6&&run.opts.jp.reward.includes('<img')),'restart preserves options and asks boundaries again');
    await start(page,{...options,custom:[{category:'kiss',t:'<img src=x onerror=alert(2)>'}]});

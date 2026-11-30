@@ -109,7 +109,7 @@ A számtani családok tematikus ismétlődését nem számoljuk automatikusan ta
 - `node tarsas/tests/new-games-browser.cjs`: sikeres; quickfive és arcade, hét nézetméret, axe, kétjátékos végigjátszás, időkorlát és holtverseny.
 - Homlok négy egységtesztfájlja korábban sikeres. Harry Potter: két sikeres teszt, az online backendteszt hiányzó `HP_BACKEND_ROOT` miatt kihagyott; nem számít sikeres ellenőrzésnek.
 
-Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v46, Társasest v74, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
+Az offline csomagokhoz csak verzióazonosító és erőforrás-hivatkozás frissült: Páros Est v47, Társasest v74, Homlok v10, Activity18 `2026-11-29-hu-content-1`. A gyorsítótárazás és az aktiválás működése változatlan. A Társasest portálon a cache és a belépő erőforrásainak verziója a meglévő teszt szerint összetartozik; az első eltérést javítottuk, a tesztet nem gyengítettük.
 
 Környezeti hibák: kezdetben hiányzó Chromium, tiltott localhost, illetve el nem indított 8765-ös statikus szerver. Ezek feloldása után az érintett teszteket újrafuttattuk. Új függőség nincs.
 
@@ -182,3 +182,18 @@ A forrásnapló mind a 130 tételnél a konkrét ellenőrzött kérdésszöveget
 A fizikai kérdések következő átolvasásakor három további P1 pontosítás is elkészült, saját forrásbejegyzéssel (`physics-scope-precision`): a neutron nélküli hidrogénkivételt elkerülő hélium–4-példa; az Eötvös-ingára szűkített és nyelvileg egyeztetett kérdés; az állandó g melletti mgh mint helyzetienergia-növekedés. Ez célzott ellenőrzés, a teljes fizikai kategória forrásauditja még nyitott.
 
 A kémiai és célzott fizikai csomag zárása: a build, a bank négy tartalmi ellenőrzése, mind a nyolc kvíztesztfájl, a 31 Társasest-regresszió és az Activity18 sikeres. A bankböngésző, a helyi kvíz offline folytatással, a 12 hosszú kártya mobilos megjelenítése és a 150 portál-böngészős állítás sikeres. A Páros Est két tartalmi/jackpot-tesztfájlja is sikeres. A teljes repóteszt az első, sandbox miatti Chromium-indítási hiba után a szükséges engedéllyel újrafuttatva **547/0**. A bank eredeti alaphoz hasonlított 612 eltérése kizárólag kérdés- és válaszszöveg; minden ID, index, kategória, korhatár, nehézség és sorrend változatlan.
+
+
+## Páros Est – titkos eredmények és műveletfeliratok
+
+Újabb célzott átolvasás: `paros/app.js` katalógus, beállítás, körindítás, pakliépítés, titkos határválasztás, telefonátadás, kérdés/válasz/tipp, `wishSave`, `resolve`, eredmény, passz, korai lezárás, újrakezdés és időzítő. A Vágyjackpot megjelenített kimeneteit és lezárását is összevetettük az állapotléptetéssel. Ez a közös játékfolyamatok auditja, nem állítás a teljes alkalmazás minden egyéb nézetének lezárásáról.
+
+16 új szövegjavítás került a `ui-corrections.json` jegyzékbe. P0: a Titkos kívánság saját szabályt kapott a korábbi kérdésbankos általánosítás helyett; a két eredménycím most a témaegyezést, illetve a különböző témát mondja ki, és nem állít azonos vagy eltérő vágyat. A határlista üresen hagyása „Most nem zárok ki témát”, nem általános beleegyezés. A második határválasztás lezárása már nem újabb játékost ígér. A pörgető, a pózkocka és a szerepjáték saját, időtartamhoz illő szabályt kapott. A fotós megjegyzés a helyi megőrzést és a felhőszinkront lehetőségként, nem biztos eseményként írja le.
+
+Az utolsó beszélgetőkártya és jackpotdobás gombjai az eredményt nevezik meg. A szerepjáték egysége jelenet, a pörgetőé pörgetés, a kockáé dobás, a kívánságé fejenként egy kívánság. A jelenet lezárását sem beszélgetésként fogalmazzuk. A szöveghez kötött feltételek csak a feliratot választják ki; a kezelők, azonosítók, pontozás, játékállapot és adatmegőrzés változatlan.
+
+Az új böngészős állítások a két határválasztási állapotot, az üres kizárás feliratát, a témaegyező, de eltérő szabad szöveges kívánságokat, az eltérő témájú eredményt, a három időzítős mód szabályát és egységét, az utolsó beszélgetőkártyát és mindkét végső jackpotgombot ellenőrzik. A korábbi fotós teszt a feltételes, pontos megőrzési tájékoztatást követeli meg. Az offline csomag v47, az alkalmazásszkript v36.
+
+További két P1-javítás: a rövid és az üres paklit többé nem tulajdonítjuk biztosan a személyes határoknak. A korábban letiltott lapok és az adott típushoz nem illő saját kártyák is szűkíthetik a paklit. Két új állapotteszt valós pakliépítéssel reprodukálja ezeket az eseteket.
+
+A Páros Est-csomag záró eredménye: build és szintaktikai ellenőrzés sikeres; a tartalmi és jackpot-egységtesztfájlok sikeresek; 360 alkalmazásfolyamat-ellenőrzés, 74 jackpot-böngészős és 60 akadálymentességi ellenőrzés sikeres. A két legutolsó pakliüzenet-javítás után a teljes alkalmazásfolyamat-teszt újrafutott, 360/0 eredménnyel; a változatlan jackpot- és akadálymentességi kört nem ismételtük szükségtelenül. Az offline újratöltés mind a 14 játékot és az új csomagokat is betölti, külső kérés és válaszküldés nélkül.

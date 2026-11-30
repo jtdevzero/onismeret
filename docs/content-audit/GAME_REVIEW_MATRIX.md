@@ -16,7 +16,7 @@ A felsorolás a kód katalógusai és a különálló belépőoldalak alapján k
 | Páros Est | Pajzán pörgető | `paros/app.js`, `paros/data.js` | Katalógus és kártyaforrás áttekintve; teljes dinamikus UX- és szabályaudit még nyitott |
 | Páros Est | Póz- és helyszínkocka | `paros/app.js`, `paros/data.js` | Katalógus és kártyaforrás áttekintve; teljes dinamikus UX- és szabályaudit még nyitott |
 | Páros Est | Vágyjackpot | `paros/app.js`, `paros/data.js`, `paros/jackpot-core.js` | Katalógus és kártyaforrás áttekintve; teljes dinamikus UX- és szabályaudit még nyitott |
-| Páros Est | Titkos kívánság | `paros/app.js`, `paros/data.js` | Katalógus és kártyaforrás áttekintve; teljes dinamikus UX- és szabályaudit még nyitott |
+| Páros Est | Titkos kívánság | `paros/app.js`, `paros/data.js` | Katalógus, saját szabály, titkos átadás, válaszadás, mindkét eredmény, újrakezdés és törlés összevetve; a témaegyezés és a címek pontosítva; kapcsolódó böngészős regresszió sikeres |
 | Páros Est | Szerepjáték | `paros/app.js`, `paros/data.js` | Katalógus és kártyaforrás áttekintve; teljes dinamikus UX- és szabályaudit még nyitott |
 | Társasest | Impostor | `tarsas/app.js, data.js` | Leltározva; a teljes kézi audit még nyitott |
 | Társasest | Én még soha nem… | `tarsas/app.js, data.js` | Leltározva; a teljes kézi audit még nyitott |
