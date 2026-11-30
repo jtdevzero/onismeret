@@ -1,7 +1,7 @@
 import {timeLimitMs,timePoints} from './scoring.mjs';
 import {QUESTIONS} from './questions.js';
-import {BY_ID,filterBank} from './bank.mjs?v=72';
-import {questionKey} from './question-copy.mjs?v=72';
+import {BY_ID,filterBank} from './bank.mjs?v=73';
+import {questionKey} from './question-copy.mjs?v=73';
 export const questionFor=game=>game.version===1?QUESTIONS[game.order[game.turn]]:asLegacy(BY_ID.get(game.order[game.turn]));
 const asLegacy=q=>q&&({q:q.text,a:q.answers,correct:q.correct,category:q.category,image:q.image,source:q.source});
 export const DURATION=25000;

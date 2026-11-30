@@ -17,7 +17,7 @@ try{
  for(let round=0;round<8;round++){const current=await call(r,h);assert.equal(current.question.correct,undefined);const choice=bankQuestion(refs[round]).correct;await Promise.all([call(r+'/answer',h,{choice,round}),call(r+'/answer',g,{choice,round})]);await call(r+'/answer',g,{choice:(choice+1)%4,round});const reveal=await call(r+'/reveal',h,{round});assert.equal(reveal.question.correct,choice);assert.equal(reveal.countAnswered,2);await call(r+'/next',h,{round})}
  const finished=await call(r,h);assert.equal(finished.status,'finished');assert.ok(finished.players.every(p=>p.score>=0&&p.score<=8000));
  const picture=await call('rooms',{}, {mode:'phones',name:'Kép',source:'bank',kind:'picture'});const ps=await call('rooms/'+picture.code+'/start',picture,{});const image=await worker.fetch(new Request(new URL(ps.question.image,'https://quiz.test/')),{DB});assert.equal(image.status,200);assert.match(image.headers.get('content-type'),/image\/webp/);
- const html=await worker.fetch(new Request('https://quiz.test/'),{DB});assert.equal(html.status,200);assert.match(await html.text(),/room-screen.css\?v=72/);
+ const html=await worker.fetch(new Request('https://quiz.test/'),{DB});assert.equal(html.status,200);assert.match(await html.text(),/room-screen.css\?v=73/);
  const css=await worker.fetch(new Request('https://quiz.test/room-screen.css'),{DB});assert.match(css.headers.get('content-type'),/text\/css/);
  console.log('PASS packaged Worker: assets, DB, catalog, full 8-round game, duplicate/authorization protection, picture asset.');
 }finally{sql.close()}

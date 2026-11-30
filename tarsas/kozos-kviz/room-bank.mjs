@@ -1,6 +1,6 @@
 import {timeLimitMs} from './scoring.mjs';
-import {BANK,BY_ID,CATEGORIES,categoryLabel,filterBank} from './bank.mjs?v=72';
-import {questionKey} from './question-copy.mjs?v=72';
+import {BANK,BY_ID,CATEGORIES,categoryLabel,filterBank} from './bank.mjs?v=73';
+import {questionKey} from './question-copy.mjs?v=73';
 const sample=max=>{const n=crypto.getRandomValues(new Uint32Array(1))[0];return n%max;};
 export function bankQuestion(id){const q=BY_ID.get(id);if(!q)return null;return {q:q.text,a:q.answers,correct:q.correct,category:categoryLabel(q.category),adult:q.kind==='poll',image:q.image};}
 export function bankRound(payload){
