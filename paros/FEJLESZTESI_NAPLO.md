@@ -52,3 +52,7 @@ Jelölések: `[x]` elkészült és az elérhető ellenőrzés sikeres; `[~]` fol
 2. 320/390/768/1024 px CI-képek és WCAG axe ellenőrzések, majd 430/1440 px és valódi mobilos szemrevételezés, fókusz- és kontrasztvizsgálat. A CI-képek a beállításokat és a jackpot indulását is tartalmazzák. Az első átadási képsorozat hibásan a beállítást mutatta, mert egy 18+-os játékot megerősítés nélkül akart indítani: nem fogadható el QA-bizonyítékként. Javítás: nem 18+-os titkos kvízmóddal készül, kötelező DOM-ellenőrzéssel, hogy valódi privát átadás látszik.
 3. 14 játék végigjátszása, 18+ határlisták és titkos válaszadás kézi ellenőrzése.
 4. Csak sikeres QA és kifejezett jóváhagyás után merge a `main` ágba.
+
+## 2026-11-30 — új alap tervezésének hiteles leltára
+
+A Társasesttel közös tervezés 1. fázisa elkészült: [leltár, megtartási térkép és R1-prioritások](../docs/tarsas-development/phase-1/README.md). A friss futó katalógus 14 páros játékot, a számláló 1472 kártyát/feladatot és ezen felül 12 szerepjáték-jelenetet igazol. Ebben az auditban a teljes `npm run test:paros` sikeres: 334 funkcionális, 72 jackpot-böngészős és 60 accessibility ellenőrzés, a tartalmi/szabálytesztekkel együtt. A korábbi, helyi böngészőhiányról szóló bejegyzések történetiek. Fizikai készülékes és teljes szerkesztői átvétel továbbra sincs késznek jelölve. Az alkalmazás és a személyes válaszok megőrzési szabálya nem változott.

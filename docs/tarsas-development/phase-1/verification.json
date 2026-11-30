@@ -1,0 +1,163 @@
+{
+  "baselineCommit": "2d8c40e888ca27cfb064955873240e7d2b771cd9",
+  "capturedDate": "2026-11-30",
+  "browser": "Chromium emulation; fresh contexts; no real visitor data",
+  "checks": {
+    "tarsas": "npm run test:tarsas: passed",
+    "quiz": "node --test tarsas/kozos-kviz/test.mjs tarsas/kozos-kviz/*.test.mjs: passed",
+    "paros": "npm run test:paros: passed; 334 functional + 72 jackpot + 60 accessibility checks",
+    "homlok": "npm --prefix tarsas/homlok test: 38 passed",
+    "hp": "npm run test:hp: 2 passed, 1 skipped; HP_BACKEND_ROOT unavailable for this run"
+  },
+  "setupRendering": {
+    "tarsas": [
+      {
+        "id": "impostor",
+        "rendered": true
+      },
+      {
+        "id": "never",
+        "rendered": true
+      },
+      {
+        "id": "likely",
+        "rendered": true
+      },
+      {
+        "id": "bomb",
+        "rendered": true
+      },
+      {
+        "id": "wolf",
+        "rendered": true
+      },
+      {
+        "id": "codes",
+        "rendered": true
+      },
+      {
+        "id": "taboo",
+        "rendered": true
+      },
+      {
+        "id": "act",
+        "rendered": true
+      },
+      {
+        "id": "wave",
+        "rendered": true
+      },
+      {
+        "id": "story",
+        "rendered": true
+      },
+      {
+        "id": "bluff",
+        "rendered": true
+      },
+      {
+        "id": "scale",
+        "rendered": true
+      },
+      {
+        "id": "estimate",
+        "rendered": true
+      },
+      {
+        "id": "dreams",
+        "rendered": true
+      }
+    ],
+    "paros": [
+      {
+        "id": "closer",
+        "rendered": true
+      },
+      {
+        "id": "radar",
+        "rendered": true
+      },
+      {
+        "id": "truth",
+        "rendered": true
+      },
+      {
+        "id": "match",
+        "rendered": true
+      },
+      {
+        "id": "honest",
+        "rendered": true
+      },
+      {
+        "id": "quiz",
+        "rendered": true
+      },
+      {
+        "id": "memories",
+        "rendered": true
+      },
+      {
+        "id": "future",
+        "rendered": true
+      },
+      {
+        "id": "bucket",
+        "rendered": true
+      },
+      {
+        "id": "spin",
+        "rendered": true
+      },
+      {
+        "id": "dice",
+        "rendered": true
+      },
+      {
+        "id": "jackpot",
+        "rendered": true
+      },
+      {
+        "id": "wish",
+        "rendered": true
+      },
+      {
+        "id": "scene",
+        "rendered": true
+      }
+    ]
+  },
+  "sites": [
+    {
+      "id": "appgprj_6b0c142de9588191abe81a532f5c2af1",
+      "version": 10,
+      "access": "public",
+      "health": "200 storage ready via Node fetch"
+    },
+    {
+      "id": "appgprj_6ad8e86c7078819199dca03a80319445",
+      "version": 34,
+      "access": "public",
+      "health": "200 database true via Node fetch"
+    }
+  ],
+  "livePages": {
+    "tarsas": "200; v73",
+    "paros": "200; app35/cache45",
+    "quiz": "200; v73"
+  },
+  "knownCiFailure": {
+    "run": 46476608276,
+    "file": "tarsas/tests/visual-feedback-flow.cjs",
+    "expected": "2 × 400 pont",
+    "actual": "0 matching fixed-score labels",
+    "cause": "test assumption predates proportional scoring; QA-01 remains open"
+  },
+  "limits": [
+    "No physical phone or TV QA",
+    "No new production room created",
+    "No complete human content/fact review",
+    "No Web Vitals measurements",
+    "HTTP health does not prove a complete online game"
+  ]
+}

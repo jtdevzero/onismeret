@@ -1,0 +1,1415 @@
+{
+  "files": [
+    {
+      "path": "tarsas/theme.js",
+      "bytes": 1997,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/enhancements.js",
+      "bytes": 50950,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/launcher.css",
+      "bytes": 3566,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/style.css",
+      "bytes": 35692,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/signals.js",
+      "bytes": 1300,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/studio.css",
+      "bytes": 45917,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/REDESIGN_AUDIT_2026-11-29.md",
+      "bytes": 24145,
+      "ext": ".md"
+    },
+    {
+      "path": "tarsas/games-social.js",
+      "bytes": 16125,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/profiles.css",
+      "bytes": 1580,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/premium.css",
+      "bytes": 17062,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/theme.css",
+      "bytes": 10551,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/family-theme.css",
+      "bytes": 8215,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/games-party.js",
+      "bytes": 20440,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/sw.js",
+      "bytes": 5875,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/manifest.webmanifest",
+      "bytes": 663,
+      "ext": ".webmanifest"
+    },
+    {
+      "path": "tarsas/data.js",
+      "bytes": 19954,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/games-quiz.js",
+      "bytes": 19873,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/gameplay.css",
+      "bytes": 5440,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/games-dreams.js",
+      "bytes": 9778,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/launcher.js",
+      "bytes": 8785,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/index.html",
+      "bytes": 2881,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/games-bluff.js",
+      "bytes": 14035,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/profiles.js",
+      "bytes": 4760,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/arcade-shared.css",
+      "bytes": 4402,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/updates.js",
+      "bytes": 2284,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/app.js",
+      "bytes": 62839,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/shared-session.js",
+      "bytes": 1642,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/nightfall.css",
+      "bytes": 15445,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/images/party-hero.webp",
+      "bytes": 223992,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/studio-hero.webp",
+      "bytes": 63496,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/README.md",
+      "bytes": 2704,
+      "ext": ".md"
+    },
+    {
+      "path": "tarsas/images/game-night-photo.webp",
+      "bytes": 88178,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/club-hero-v2.webp",
+      "bytes": 186274,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/together-photo.webp",
+      "bytes": 156444,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/game-covers.webp",
+      "bytes": 243758,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/club-avatars-v2.webp",
+      "bytes": 245086,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/club-pairs-v2.webp",
+      "bytes": 183656,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/friends-night-hero.webp",
+      "bytes": 95484,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/studio-covers.webp",
+      "bytes": 287414,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/studio-avatars.webp",
+      "bytes": 300062,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/pair-night.webp",
+      "bytes": 116676,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/dreams-atlas.webp",
+      "bytes": 592310,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/tools/audit-local-links.mjs",
+      "bytes": 2009,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/tools/build-club-covers.mjs",
+      "bytes": 4437,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/tools/import-quiz-bank.mjs",
+      "bytes": 1177,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank-browser.cjs",
+      "bytes": 2657,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/style.css",
+      "bytes": 19690,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-app.mjs",
+      "bytes": 14560,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/question-copy.mjs",
+      "bytes": 686,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/schema.sql",
+      "bytes": 841,
+      "ext": ".sql"
+    },
+    {
+      "path": "tarsas/kozos-kviz/play-screen.css",
+      "bytes": 5211,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/kozos-kviz/copy-badges-browser.cjs",
+      "bytes": 2651,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank-browser.mjs",
+      "bytes": 2289,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/README.md",
+      "bytes": 4006,
+      "ext": ".md"
+    },
+    {
+      "path": "tarsas/kozos-kviz/kerdesek.html",
+      "bytes": 2059,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/kozos-kviz/entry-theme-browser.cjs",
+      "bytes": 3568,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/answer-flow-browser.cjs",
+      "bytes": 3154,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/worker.js",
+      "bytes": 16492,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-sessions.test.mjs",
+      "bytes": 2254,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/pictures.mjs",
+      "bytes": 3192,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/schema-deploy.sql",
+      "bytes": 1212,
+      "ext": ".sql"
+    },
+    {
+      "path": "tarsas/kozos-kviz/tv-browser.cjs",
+      "bytes": 3367,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/room-screen.css",
+      "bytes": 5962,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local.test.mjs",
+      "bytes": 2605,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/0002_api_limits.sql",
+      "bytes": 222,
+      "ext": ".sql"
+    },
+    {
+      "path": "tarsas/kozos-kviz/questions.js",
+      "bytes": 6836,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-browser.cjs",
+      "bytes": 3212,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/pictures.test.mjs",
+      "bytes": 1562,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/screen-topics-browser.cjs",
+      "bytes": 5315,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank.mjs",
+      "bytes": 2346,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed-browser.mjs",
+      "bytes": 8548,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/question-copy.test.mjs",
+      "bytes": 2566,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed.test.mjs",
+      "bytes": 9373,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/helyi.html",
+      "bytes": 1244,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/kozos-kviz/scoring.test.mjs",
+      "bytes": 1799,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/scoring.mjs",
+      "bytes": 475,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/0001_avatars.sql",
+      "bytes": 130,
+      "ext": ".sql"
+    },
+    {
+      "path": "tarsas/kozos-kviz/wrangler.toml",
+      "bytes": 235,
+      "ext": ".toml"
+    },
+    {
+      "path": "tarsas/kozos-kviz/index.html",
+      "bytes": 1394,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-sessions.mjs",
+      "bytes": 2437,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/test.mjs",
+      "bytes": 15166,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/scoring-browser.cjs",
+      "bytes": 1499,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/quiz-theme.css",
+      "bytes": 3257,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/kozos-kviz/design-browser.cjs",
+      "bytes": 3126,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/room-bank.mjs",
+      "bytes": 2109,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/app.js",
+      "bytes": 24977,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/kozos-kviz/local-logic.mjs",
+      "bytes": 5316,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank.test.mjs",
+      "bytes": 1457,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/arcade/app.mjs",
+      "bytes": 7921,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/arcade/index.html",
+      "bytes": 525,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/arcade/logic.mjs",
+      "bytes": 765,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/tests/mobile-smoke.cjs",
+      "bytes": 10516,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/profiles.test.cjs",
+      "bytes": 1864,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/gameplay-studio.test.cjs",
+      "bytes": 1724,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/viewport-audit.cjs",
+      "bytes": 2812,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/updates.test.cjs",
+      "bytes": 2235,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/launchpad.test.cjs",
+      "bytes": 11828,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/new-games.test.mjs",
+      "bytes": 2495,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/tests/studio-entry.test.cjs",
+      "bytes": 2560,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/new-games-browser.cjs",
+      "bytes": 2237,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/visual-feedback-flow.cjs",
+      "bytes": 3463,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/v2-smoke.test.cjs",
+      "bytes": 9099,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/tests/theme-feedback-browser.cjs",
+      "bytes": 2598,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/icons/icon-maskable-512.png",
+      "bytes": 107315,
+      "ext": ".png"
+    },
+    {
+      "path": "tarsas/icons/icon-192.png",
+      "bytes": 19614,
+      "ext": ".png"
+    },
+    {
+      "path": "tarsas/icons/icon-512.png",
+      "bytes": 104618,
+      "ext": ".png"
+    },
+    {
+      "path": "tarsas/quickfive/app.mjs",
+      "bytes": 4846,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/quickfive/index.html",
+      "bytes": 534,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/quickfive/logic.mjs",
+      "bytes": 3633,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/activity18/package.json",
+      "bytes": 205,
+      "ext": ".json"
+    },
+    {
+      "path": "tarsas/activity18/game.js",
+      "bytes": 21611,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/README.md",
+      "bytes": 7487,
+      "ext": ".md"
+    },
+    {
+      "path": "tarsas/activity18/styles.css",
+      "bytes": 41885,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/activity18/offline.js",
+      "bytes": 3148,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/icon.svg",
+      "bytes": 313,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/activity18/custom-pack.js",
+      "bytes": 2690,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/difficulty.js",
+      "bytes": 3346,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/prompts.js",
+      "bytes": 27160,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/sw.js",
+      "bytes": 2680,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/manifest.webmanifest",
+      "bytes": 428,
+      "ext": ".webmanifest"
+    },
+    {
+      "path": "tarsas/activity18/prompt-metadata.js",
+      "bytes": 42631,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/favicon.svg",
+      "bytes": 255,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/activity18/index.html",
+      "bytes": 20436,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/activity18/app.js",
+      "bytes": 37667,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/.nojekyll",
+      "bytes": 1,
+      "ext": ""
+    },
+    {
+      "path": "tarsas/atkozott/index.html",
+      "bytes": 63800,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/harry-potter/style.css",
+      "bytes": 16053,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/harry-potter/README.md",
+      "bytes": 3193,
+      "ext": ".md"
+    },
+    {
+      "path": "tarsas/harry-potter/questions.js",
+      "bytes": 8500,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/harry-potter/index.html",
+      "bytes": 1734,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/harry-potter/app.js",
+      "bytes": 31007,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/package.json",
+      "bytes": 308,
+      "ext": ".json"
+    },
+    {
+      "path": "tarsas/homlok/service-worker.js",
+      "bytes": 1479,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/README.md",
+      "bytes": 6605,
+      "ext": ".md"
+    },
+    {
+      "path": "tarsas/homlok/styles.css",
+      "bytes": 30008,
+      "ext": ".css"
+    },
+    {
+      "path": "tarsas/homlok/game-core.js",
+      "bytes": 4832,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/round-recorder.js",
+      "bytes": 12819,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/manifest.webmanifest",
+      "bytes": 367,
+      "ext": ".webmanifest"
+    },
+    {
+      "path": "tarsas/homlok/data.js",
+      "bytes": 13792,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/favicon.svg",
+      "bytes": 211,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/homlok/index.html",
+      "bytes": 14886,
+      "ext": ".html"
+    },
+    {
+      "path": "tarsas/homlok/party-history.js",
+      "bytes": 3180,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/.gitignore",
+      "bytes": 58,
+      "ext": ""
+    },
+    {
+      "path": "tarsas/homlok/app.js",
+      "bytes": 30351,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/.nojekyll",
+      "bytes": 1,
+      "ext": ""
+    },
+    {
+      "path": "tarsas/images/covers/cover-12.webp",
+      "bytes": 17976,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-06.webp",
+      "bytes": 12204,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-05.webp",
+      "bytes": 18254,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-08.webp",
+      "bytes": 12950,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-07.webp",
+      "bytes": 9434,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-00.webp",
+      "bytes": 20994,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-14.webp",
+      "bytes": 13750,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-15.webp",
+      "bytes": 12064,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-11.webp",
+      "bytes": 11552,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-10.webp",
+      "bytes": 21762,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-13.webp",
+      "bytes": 18688,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-01.webp",
+      "bytes": 18514,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-02.webp",
+      "bytes": 10498,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-03.webp",
+      "bytes": 15958,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-04.webp",
+      "bytes": 12072,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/covers/cover-09.webp",
+      "bytes": 19320,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-06.svg",
+      "bytes": 1696,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-19.svg",
+      "bytes": 985,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-02.svg",
+      "bytes": 1668,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-08.svg",
+      "bytes": 1671,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-07.svg",
+      "bytes": 1702,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-01.svg",
+      "bytes": 1691,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-13.svg",
+      "bytes": 1682,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-00.svg",
+      "bytes": 1694,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-10.svg",
+      "bytes": 1736,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-14.svg",
+      "bytes": 1717,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-09.svg",
+      "bytes": 1674,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-05.svg",
+      "bytes": 1689,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-16.svg",
+      "bytes": 1678,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-03.svg",
+      "bytes": 1672,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-18.svg",
+      "bytes": 1033,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-12.svg",
+      "bytes": 1705,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-17.svg",
+      "bytes": 1696,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-04.svg",
+      "bytes": 1692,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-11.svg",
+      "bytes": 1680,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/images/club-covers/cover-15.svg",
+      "bytes": 1711,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/person-beethoven.webp",
+      "bytes": 78456,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/category-atlas.webp",
+      "bytes": 317942,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/portrait-sources.json",
+      "bytes": 5086,
+      "ext": ".json"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/person-mozart.webp",
+      "bytes": 23582,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/person-newton.webp",
+      "bytes": 30542,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/README.md",
+      "bytes": 973,
+      "ext": ".md"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/person-tesla.webp",
+      "bytes": 62112,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/person-einstein.webp",
+      "bytes": 18994,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/person-lovelace.webp",
+      "bytes": 74888,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/person-darwin.webp",
+      "bytes": 26778,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/images/person-curie.webp",
+      "bytes": 54286,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank/questions.mjs",
+      "bytes": 1368804,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/bank/provenance.json",
+      "bytes": 302,
+      "ext": ".json"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/bundle.mjs",
+      "bytes": 3187,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/catalog.mjs",
+      "bytes": 335,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/README.md",
+      "bytes": 5123,
+      "ext": ".md"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/package.mjs",
+      "bytes": 794,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/stage.mjs",
+      "bytes": 2925,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/legacy-packs.json",
+      "bytes": 40655,
+      "ext": ".json"
+    },
+    {
+      "path": "tarsas/kozos-kviz/managed/bundle-check.mjs",
+      "bytes": 3217,
+      "ext": ".mjs"
+    },
+    {
+      "path": "tarsas/activity18/tests/game.test.js",
+      "bytes": 30353,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/tests/offline.test.js",
+      "bytes": 9117,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/tests/helpers.test.js",
+      "bytes": 3842,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/activity18/tests/features.test.js",
+      "bytes": 14766,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/harry-potter/images/diary.svg",
+      "bytes": 815,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/harry-potter/images/goblet.svg",
+      "bytes": 810,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/harry-potter/images/quill.svg",
+      "bytes": 826,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/harry-potter/images/owl.svg",
+      "bytes": 1069,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/harry-potter/images/quill.webp",
+      "bytes": 40510,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/map.svg",
+      "bytes": 1078,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/harry-potter/images/castle-night-photo.webp",
+      "bytes": 64204,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/hallows.svg",
+      "bytes": 678,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/harry-potter/images/owl.webp",
+      "bytes": 40606,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/castle-hero.webp",
+      "bytes": 189822,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/locket.webp",
+      "bytes": 47156,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/potion.webp",
+      "bytes": 40928,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/potion.svg",
+      "bytes": 901,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/harry-potter/images/diary.webp",
+      "bytes": 50078,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/hallows.webp",
+      "bytes": 31780,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/map.webp",
+      "bytes": 66558,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/images/locket.svg",
+      "bytes": 870,
+      "ext": ".svg"
+    },
+    {
+      "path": "tarsas/harry-potter/images/goblet.webp",
+      "bytes": 35520,
+      "ext": ".webp"
+    },
+    {
+      "path": "tarsas/harry-potter/tests/online.test.cjs",
+      "bytes": 12965,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/harry-potter/tests/solo.test.cjs",
+      "bytes": 4858,
+      "ext": ".cjs"
+    },
+    {
+      "path": "tarsas/homlok/test/decks.test.js",
+      "bytes": 1453,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/test/round-recorder.test.js",
+      "bytes": 12348,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/test/game-core.test.js",
+      "bytes": 5633,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/test/party-history.test.js",
+      "bytes": 11353,
+      "ext": ".js"
+    },
+    {
+      "path": "tarsas/homlok/scripts/serve.mjs",
+      "bytes": 3201,
+      "ext": ".mjs"
+    },
+    {
+      "path": "paros/TARTALOM.md",
+      "bytes": 3713,
+      "ext": ".md"
+    },
+    {
+      "path": "paros/style.css",
+      "bytes": 22815,
+      "ext": ".css"
+    },
+    {
+      "path": "paros/README.md",
+      "bytes": 6947,
+      "ext": ".md"
+    },
+    {
+      "path": "paros/icon.svg",
+      "bytes": 319,
+      "ext": ".svg"
+    },
+    {
+      "path": "paros/MASODIK_TELEFON_TERV.md",
+      "bytes": 3162,
+      "ext": ".md"
+    },
+    {
+      "path": "paros/premium.css",
+      "bytes": 11715,
+      "ext": ".css"
+    },
+    {
+      "path": "paros/sw.js",
+      "bytes": 1160,
+      "ext": ".js"
+    },
+    {
+      "path": "paros/manifest.webmanifest",
+      "bytes": 309,
+      "ext": ".webmanifest"
+    },
+    {
+      "path": "paros/data.js",
+      "bytes": 100127,
+      "ext": ".js"
+    },
+    {
+      "path": "paros/jackpot-core.js",
+      "bytes": 5164,
+      "ext": ".js"
+    },
+    {
+      "path": "paros/QA_KEZI_ATVETEL.md",
+      "bytes": 4196,
+      "ext": ".md"
+    },
+    {
+      "path": "paros/jackpot-3d.js",
+      "bytes": 5173,
+      "ext": ".js"
+    },
+    {
+      "path": "paros/index.html",
+      "bytes": 1696,
+      "ext": ".html"
+    },
+    {
+      "path": "paros/app.js",
+      "bytes": 78588,
+      "ext": ".js"
+    },
+    {
+      "path": "paros/FEJLESZTESI_NAPLO.md",
+      "bytes": 8583,
+      "ext": ".md"
+    },
+    {
+      "path": "paros/vendor/README.md",
+      "bytes": 466,
+      "ext": ".md"
+    },
+    {
+      "path": "paros/vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "ext": ".txt"
+    },
+    {
+      "path": "paros/vendor/three-r160.min.js",
+      "bytes": 669884,
+      "ext": ".js"
+    },
+    {
+      "path": "paros/images/README.md",
+      "bytes": 673,
+      "ext": ".md"
+    },
+    {
+      "path": "paros/images/together-photo.webp",
+      "bytes": 156444,
+      "ext": ".webp"
+    },
+    {
+      "path": "paros/images/evening-editorial-v2.webp",
+      "bytes": 155222,
+      "ext": ".webp"
+    },
+    {
+      "path": "paros/tests/jackpot-browser.cjs",
+      "bytes": 10695,
+      "ext": ".cjs"
+    },
+    {
+      "path": "paros/tests/run.cjs",
+      "bytes": 39223,
+      "ext": ".cjs"
+    },
+    {
+      "path": "paros/tests/screenshots.cjs",
+      "bytes": 2757,
+      "ext": ".cjs"
+    },
+    {
+      "path": "paros/tests/a11y.cjs",
+      "bytes": 3796,
+      "ext": ".cjs"
+    },
+    {
+      "path": "paros/tests/content.test.cjs",
+      "bytes": 4079,
+      "ext": ".cjs"
+    },
+    {
+      "path": "paros/tests/jackpot.test.cjs",
+      "bytes": 2852,
+      "ext": ".cjs"
+    }
+  ],
+  "assets": {
+    "count": 85,
+    "bytes": 4907392,
+    "largest": [
+      {
+        "path": "tarsas/images/dreams-atlas.webp",
+        "bytes": 592310,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/kozos-kviz/images/category-atlas.webp",
+        "bytes": 317942,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/images/studio-avatars.webp",
+        "bytes": 300062,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/images/studio-covers.webp",
+        "bytes": 287414,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/images/club-avatars-v2.webp",
+        "bytes": 245086,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/images/game-covers.webp",
+        "bytes": 243758,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/images/party-hero.webp",
+        "bytes": 223992,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/harry-potter/images/castle-hero.webp",
+        "bytes": 189822,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/images/club-hero-v2.webp",
+        "bytes": 186274,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/images/club-pairs-v2.webp",
+        "bytes": 183656,
+        "ext": ".webp"
+      },
+      {
+        "path": "tarsas/images/together-photo.webp",
+        "bytes": 156444,
+        "ext": ".webp"
+      },
+      {
+        "path": "paros/images/together-photo.webp",
+        "bytes": 156444,
+        "ext": ".webp"
+      }
+    ],
+    "identicalGroups": [
+      [
+        "tarsas/images/together-photo.webp",
+        "paros/images/together-photo.webp"
+      ]
+    ]
+  },
+  "entrypoints": {
+    "tarsas/index.html": {
+      "scripts": [
+        "theme.js?v=73",
+        "data.js?v=73",
+        "app.js?v=73",
+        "games-party.js?v=73",
+        "games-social.js?v=73",
+        "games-bluff.js?v=73",
+        "games-quiz.js?v=73",
+        "games-dreams.js?v=73",
+        "enhancements.js?v=73",
+        "launcher.js?v=73",
+        "profiles.js?v=73",
+        "updates.js?v=73"
+      ],
+      "styles": [
+        "style.css?v=73",
+        "premium.css?v=73",
+        "nightfall.css?v=73",
+        "launcher.css?v=73",
+        "profiles.css?v=73",
+        "studio.css?v=73",
+        "gameplay.css?v=73",
+        "theme.css?v=73"
+      ]
+    },
+    "paros/index.html": {
+      "scripts": [
+        "../tarsas/theme.js?v=66",
+        "data.js?v=14",
+        "jackpot-core.js?v=1",
+        "jackpot-3d.js?v=1",
+        "app.js?v=35"
+      ],
+      "styles": [
+        "style.css?v=26",
+        "premium.css?v=35"
+      ]
+    },
+    "tarsas/kozos-kviz/index.html": {
+      "scripts": [
+        "../theme.js?v=66",
+        "../signals.js?v=73",
+        "app.js?v=73"
+      ],
+      "styles": [
+        "style.css?v=73",
+        "../theme.css?v=66",
+        "quiz-theme.css?v=73",
+        "room-screen.css?v=73"
+      ]
+    }
+  }
+}
