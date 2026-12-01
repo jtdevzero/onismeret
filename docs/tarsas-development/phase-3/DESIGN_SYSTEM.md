@@ -52,7 +52,7 @@ Töréspontok: 600 px mobilkártyarendezés, 900 px alatt mobil/tablet alsó nav
 
 A galéria nem növeli a jelenlegi alkalmazások offline csomagját. Az elsődleges hero azonnal töltődik, az alkalmazásba történő bekötéskor a hajtás alatti képeket késleltetve kell kérni. Nem keletkezett új kép vagy új licencigény.
 
-**Audit közben talált örökölt assethiba:** a `tarsas/images/club-covers/*.svg` fájlok XML-attribútumaiban literális `\"` szerepel. Ez nem érvényes SVG. A galéria a működő WebP-borítókat használja; a hibás család nincs késznek minősítve. Javítás és összes régi hivatkozás regressziója a 4. fázis elején szükséges. A `studio-avatars.webp` az eszköz képnézőjével nem volt dekódolható; ezt nem választottuk forrásnak.
+**2026-12-01-i pontosítás:** a `tarsas/images/club-covers/*.svg` húsz fájljának közvetlen XML-feldolgozása sikeres. A korábbi, literális escape-ekre alapozott hibamegállapítás a megjelenített kimenet téves értelmezése volt; az eredeti SVG-k érvényesek és változatlanul megőrzendők. A `studio-avatars.webp` korábbi képnézőhibája önmagában szintén nem bizonyít hibás fájlt. A galéria a külön WebP-borítókat használja.
 
 ## Átadás a 4. fázisnak
 

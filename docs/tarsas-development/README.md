@@ -1,5 +1,7 @@
 # Társasest 3.0 — végrehajtási nyilvántartás
 
+**2026-12-01 — új célrepó és 4. fázis:** a felhasználó külön, nyilvános `jtdevzero/tarsasest` repót választott. [Átemelési és közös keret nyilvántartás](PHASE_4_ATEMELES.md): forrásmanifest, működő új belépő, adatátvételi alap, külön HP-backend és a GitHub-repólétrehozás tényleges jogosultsági blokkolója. Ez módosítja a korábbi monorepós technikai irányt. A 3. fázis SVG-hibamegállapítása közvetlen XML-ellenőrzés alapján visszavonva.
+
 Jóváhagyás: 2026-11-29. Cél: a meglévő `tarsas/` portál és a külön futó `tarsas/kozos-kviz/` működő, tesztelt, mobilra és nagy kijelzőre optimalizált fejlesztése. Ez a dokumentum a következő munkamenetek belépési pontja.
 
 **Aktuális újraalapozási állapot, 2026-11-30:** [1. fázis — hiteles leltár](phase-1/README.md), [2. fázis — termék- és adatszerződés](phase-2/README.md), [3. fázis — kattintható vizuális rendszer](phase-3/index.html). A részletes új vizuális QA és a következő fázis kapui: [phase-3/QA.md](phase-3/QA.md). A korábbi dátumozott bejegyzések és az induló feladattábla történeti állapotokat is tartalmaznak; az adott feladat legfrissebb igazolt bejegyzése az irányadó.
