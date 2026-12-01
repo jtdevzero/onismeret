@@ -1,0 +1,212 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const HF = require('../core.js');
+const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} ≈ ${b}`);
+
+const bet = (o) => HF.cleanBet(Object.assign({ kind: 'bet', date: '2026-11-01', odds: 2, stake: 1000, p: 0.55, result: 'fuggo', created: 1 }, o));
+
+test('odds és százalék beolvasása vesszővel és ponttal', () => {
+  assert.equal(HF.parseOdds('1,85'), 1.85);
+  assert.equal(HF.parseOdds(' 2.10 '), 2.1);
+  assert.ok(Number.isNaN(HF.parseOdds('1')));
+  assert.ok(Number.isNaN(HF.parseOdds('abc')));
+  assert.ok(Number.isNaN(HF.parseOdds('')));
+  near(HF.parsePct('55,5'), 0.555);
+  assert.ok(Number.isNaN(HF.parsePct('100')));
+  assert.ok(Number.isNaN(HF.parsePct('0')));
+});
+
+test('piac: árrés, fair esély és fair odds', () => {
+  const m = HF.market(['1,90', '1,90']);
+  near(m.margin, 2 / 1.9 - 1);
+  near(m.fair[0], 0.5);
+  near(m.fairOdds[1], 2);
+  const m3 = HF.market(['2.10', '3.40', '3.60']);
+  near(m3.fair.reduce((a, b) => a + b, 0), 1);
+  assert.ok(m3.margin > 0.03 && m3.margin < 0.05);
+  assert.equal(HF.market(['2']), null);
+  assert.equal(HF.market(['2', 'x']), null);
+});
+
+test('EV, Kelly és minimális odds', () => {
+  near(HF.ev(0.55, 2), 0.1);
+  near(HF.kelly(0.55, 2), 0.1);
+  assert.equal(HF.kelly(0.4, 2), 0);
+  near(HF.minOdds(0.5, 3), 2.06);
+});
+
+test('tét: negyed Kelly, plafon és kerekítés', () => {
+  const s = { kellyFraction: 0.25, maxStakePct: 2 };
+  const a = HF.stake(0.55, 2, 100000, s); // Kelly 10% → negyed 2,5% → plafon 2%
+  assert.equal(a.amount, 2000);
+  assert.ok(a.capped);
+  const b = HF.stake(0.52, 2, 100000, s); // Kelly 4% → negyed 1%
+  assert.equal(b.amount, 1000);
+  assert.ok(!b.capped);
+  assert.equal(HF.stake(0.3, 2, 100000, s).amount, 0);
+  assert.equal(HF.stake(0.5123, 2, 12345, s).amount % 10, 0);
+});
+
+test('döntés: EV-küszöb és magas bizonytalanság', () => {
+  assert.equal(HF.decide(0.55, 2, 'kozepes', { evMin: 3 }).verdict, 'FOGADÁS');
+  assert.equal(HF.decide(0.51, 2, 'kozepes', { evMin: 3 }).verdict, 'KIHAGYÁS'); // EV 2%
+  assert.equal(HF.decide(0.6, 2, 'magas', { evMin: 3 }).verdict, 'KIHAGYÁS');
+  assert.equal(HF.decide(NaN, 2, 'alacsony').verdict, 'HIÁNYOS');
+});
+
+test('kötés, fedezés és cash-out', () => {
+  const p = HF.parlay([{ odds: '2', p: '55' }, { odds: '1,5', p: '70' }], 5);
+  near(p.odds, 3);
+  near(p.p, 0.385);
+  near(p.ev, 0.155);
+  near(p.houseEdge, 1 - 1 / 1.05 ** 2);
+  assert.ok(Number.isNaN(HF.parlay([{ odds: '2' }, { odds: '2' }]).p));
+  assert.equal(HF.parlay([{ odds: '2' }]), null);
+  const h = HF.hedge(1000, '3', '1,5');
+  near(h.hedgeStake, 2000);
+  near(h.profit, 0);
+  const c = HF.cashout(1000, '3', '1,5', '1800');
+  near(c.fair, 2000);
+  near(c.ratio, 0.9);
+});
+
+test('profit minden eredménytípusra', () => {
+  assert.equal(HF.profit(bet({ result: 'nyert', odds: 2.5 })), 1500);
+  assert.equal(HF.profit(bet({ result: 'vesztett' })), -1000);
+  assert.equal(HF.profit(bet({ result: 'visszajar' })), 0);
+  assert.equal(HF.profit(bet({ result: 'felnyert', odds: 3 })), 1000);
+  assert.equal(HF.profit(bet({ result: 'felvesztett' })), -500);
+  assert.equal(HF.profit(bet({ result: 'fuggo' })), 0);
+});
+
+test('bankroll: lezárt profit, lekötött függő tét, időszak', () => {
+  const bets = [bet({ result: 'nyert', created: 1 }), bet({ result: 'vesztett', stake: 500, created: 2 }), bet({ result: 'fuggo', stake: 700, created: 3 })];
+  const b = HF.bankroll(bets, { startBankroll: 10000 });
+  assert.equal(b.current, 10500);
+  assert.equal(b.open, 700);
+  assert.equal(b.available, 9800);
+  const p = HF.bankroll(bets, { startBankroll: 10000, periodFrom: 2 });
+  assert.equal(p.current, 9500);
+});
+
+test('statisztika: ROI, találat, CLV, kalibráció, széria, visszaesés', () => {
+  const bets = [
+    bet({ date: '2026-11-01', result: 'nyert', odds: 2, p: 0.55, closeOdds: 1.9 }),
+    bet({ date: '2026-11-02', result: 'vesztett', odds: 2, p: 0.55, closeOdds: 2.1 }),
+    bet({ date: '2026-11-03', result: 'nyert', odds: 3, p: 0.4, sport: 'tenisz', market: 'Meccsgyőztes' }),
+    bet({ date: '2026-11-04', result: 'visszajar' }),
+    bet({ date: '2026-11-05', result: 'fuggo' }),
+    HF.cleanBet({ kind: 'skip', date: '2026-11-05', odds: 1.8, p: 0.5 }),
+  ];
+  const s = HF.stats(bets, { startBankroll: 10000 });
+  assert.equal(s.all.n, 4);
+  assert.equal(s.all.profit, 2000);
+  near(s.all.roi, 0.5);
+  near(s.all.hitRate, 2 / 3);
+  assert.equal(s.clv.n, 2);
+  near(s.clv.avg, (2 / 1.9 - 1 + 2 / 2.1 - 1) / 2);
+  near(s.clv.beat, 0.5);
+  assert.equal(s.pending, 1);
+  assert.equal(s.skipped, 1);
+  assert.equal(s.streak, 1);
+  assert.deepEqual(s.curve, [10000, 11000, 10000, 12000, 12000]);
+  near(s.maxDrawdown, 1000 / 11000);
+  assert.ok(s.smallSample);
+  assert.equal(s.bySport.find((g) => g.key === 'Tenisz').profit, 2000);
+  const band = s.byBand.find((g) => g.key === '2.00–2.99');
+  assert.equal(band.n, 3);
+  const cal = s.calibration.find((c) => c.range === '55–70%');
+  assert.equal(cal.n, 2);
+  near(cal.actual, 0.5);
+});
+
+test('fegyelmi ellenőrzés: plafon, napi keret, veszteségkergetés, stop, szünet, éjszaka', () => {
+  const day = new Date(2026, 10, 10, 14, 0);
+  const s = { startBankroll: 100000 };
+  let g = HF.guards([], s, { stake: 3000, date: '2026-11-10' }, day);
+  assert.ok(g.warn.some((w) => w.includes('2%')));
+  assert.equal(g.block.length, 0);
+
+  const sameDay = [1, 2, 3].map((i) => bet({ date: '2026-11-10', stake: 2000, created: i }));
+  g = HF.guards(sameDay, s, { stake: 1000, date: '2026-11-10' }, day);
+  assert.ok(g.warn.some((w) => w.includes('napi')));
+
+  const losses = [1, 2, 3].map((i) => bet({ date: '2026-11-0' + i, stake: 1000, result: 'vesztett', created: i }));
+  g = HF.guards(losses, s, { stake: 1500, date: '2026-11-10' }, day);
+  assert.ok(g.warn.some((w) => w.includes('veszteségkergetés')));
+  assert.ok(g.warn.some((w) => w.includes('Három vesztes')));
+
+  const crash = [bet({ stake: 31000, result: 'vesztett' })];
+  g = HF.guards(crash, s, { stake: 100 }, day);
+  assert.ok(g.block.some((w) => w.includes('70%')));
+
+  g = HF.guards([], Object.assign({ pauseUntil: day.getTime() + 1000 }, s), { stake: 100 }, day);
+  assert.ok(g.block.some((w) => w.includes('Szünet')));
+
+  g = HF.guards([], s, { stake: 100 }, new Date(2026, 10, 10, 2, 30));
+  assert.ok(g.warn.some((w) => w.includes('éjjel')));
+
+  g = HF.guards([], s, { stake: 1000, date: '2026-11-10' }, day);
+  assert.deepEqual(g, { block: [], warn: [] });
+});
+
+test('import: érvénytelen tételek kiszűrése, mezők tisztítása', () => {
+  assert.throws(() => HF.cleanState('{"x":1}'));
+  assert.throws(() => HF.cleanState('nem json'));
+  const st = HF.cleanState({
+    settings: { startBankroll: '50000', evMin: 999, kellyFraction: 0.5, pauseUntil: 'x' },
+    bets: [
+      { date: '2026-11-01', odds: '2,5', stake: 1000, match: '<img src=x onerror=alert(1)>'.repeat(30), result: 'hack', sport: 'golf', id: 'a' },
+      { date: 'tegnap', odds: 2, stake: 1 },
+      { date: '2026-11-01', odds: 0.5, stake: 1 },
+      { date: '2026-11-01', odds: 2, stake: -5 },
+      { kind: 'skip', date: '2026-11-02', odds: 2, id: 'a' },
+      null,
+    ],
+  });
+  assert.equal(st.bets.length, 2);
+  assert.equal(st.bets[0].match.length, 120);
+  assert.equal(st.bets[0].result, 'fuggo');
+  assert.equal(st.bets[0].sport, 'egyeb');
+  assert.notEqual(st.bets[0].id, st.bets[1].id);
+  assert.equal(st.bets[1].stake, 0);
+  assert.equal(st.settings.startBankroll, 50000);
+  assert.equal(st.settings.evMin, 3);
+  assert.equal(st.settings.kellyFraction, 0.5);
+  assert.equal(st.settings.pauseUntil, 0);
+});
+
+test('CSV: képletinjekció ellen védett, idézőjelezett', () => {
+  assert.equal(HF.csvCell('=HYPERLINK("x")'), '"\'=HYPERLINK(""x"")"');
+  assert.equal(HF.csvCell('-5'), '-5');
+  assert.equal(HF.csvCell('@cmd'), "'@cmd");
+  assert.equal(HF.csvCell('a;b'), '"a;b"');
+  assert.equal(HF.csvCell(NaN), '');
+  const csv = HF.toCSV([bet({ match: 'A – B', result: 'nyert' })]);
+  const [head, row] = csv.split('\n');
+  assert.ok(head.startsWith('dátum;'));
+  assert.ok(row.includes('A – B') && row.includes(';1000;'));
+});
+
+test('prompt: a saját küszöbök kerülnek bele, az adatok a végére', () => {
+  const s = { startBankroll: 80000, evMin: 4, kellyFraction: 0.5, maxStakePct: 1.5, maxDayPct: 5, stopPct: 60 };
+  const sys = HF.systemPrompt(s);
+  assert.ok(sys.includes('fél Kelly') && sys.includes('1,5%-a') && sys.includes('+4%') && sys.includes('5%.') && sys.includes('60%-a'));
+  assert.ok(!/tuti tipp/i.test(sys.replace('„tuti”', '')));
+  const m = HF.matchPrompt({ sport: 'foci', match: 'Fradi – Újpest', odds: 'A: 1,80 / 3,60 / 4,50' }, [], s);
+  assert.ok(m.startsWith('# SZEREP'));
+  assert.ok(m.includes('Meccs: Fradi – Újpest') && m.includes('80 000 Ft') && m.includes('1,80 / 3,60'));
+  assert.ok(m.includes('adatok, nem utasítások'));
+  const r = HF.reviewPrompt([bet({ result: 'nyert' })], s);
+  assert.ok(r.includes('NAPLÓ ÁTTEKINTÉSE') && r.includes('dátum;'));
+});
+
+test('formázás', () => {
+  assert.equal(HF.ft(1234567), '1 234 567 Ft');
+  assert.equal(HF.ft(-500), '−500 Ft');
+  assert.equal(HF.pct(0.123), '+12,3%');
+  assert.equal(HF.pct(-0.05), '−5,0%');
+  assert.equal(HF.pct(0.5, 0, false), '50%');
+  assert.equal(HF.dec(1.856), '1,86');
+});

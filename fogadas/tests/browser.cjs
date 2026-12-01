@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+'use strict';
+/* Hidegfej böngészős végpontteszt: node fogadas/tests/browser.cjs (a repó gyökeréből vagy bárhonnan). */
+const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), http = require('node:http'), os = require('node:os');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '../..');
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const server = http.createServer((req, res) => {
+  let file;
+  try { const u = new URL(req.url, 'http://localhost'); file = path.resolve(ROOT, '.' + decodeURIComponent(u.pathname) + (u.pathname.endsWith('/') ? 'index.html' : '')); }
+  catch { res.writeHead(400).end(); return; }
+  if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
+  fs.readFile(file, (err, data) => { if (err) res.writeHead(404).end(); else res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' }).end(data); });
+});
+let count = 0;
+const nb = (t) => t.replace(/\u00a0/g, ' ');
+const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
+
+{
+  const html = fs.readFileSync(path.join(ROOT, 'fogadas/index.html'), 'utf8'), sw = fs.readFileSync(path.join(ROOT, 'fogadas/sw.js'), 'utf8');
+  const refs = [...html.matchAll(/(?:href|src)="([\w./-]+\.(?:css|js))\?v=(\d+)"/g)];
+  ok(refs.length === 3 && refs.every((m) => sw.includes(`'${m[1]}?v=${m[2]}'`)), 'a service worker pontosan az index.html által betöltött verziókat tárolja');
+  ok(/script-src 'self';/.test(html) && !/unsafe-inline/.test(html), 'szigorú CSP, inline szkript nélkül');
+}
+
+(async () => {
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM, args: ['--no-sandbox'] } : {});
+  try {
+    for (const width of [320, 900]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
+      const page = await ctx.newPage();
+      const errors = [], external = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url()); });
+      page.on('dialog', (d) => d.accept());
+      const go = async (v) => { await page.click(v === 'beall' ? '.settings-link' : `.tabs a[href="#${v}"]`); await page.waitForSelector(`body[data-view="${v}"]`); };
+      const fits = async (label) => ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: ${label} – nincs vízszintes görgetés`);
+
+      await page.goto(origin + '/fogadas/');
+      await page.waitForSelector('form[data-form="start"]');
+      ok(await page.locator('.tabs').isHidden(), `${width}px: első indításkor a menü rejtve, előbb a kezdés`);
+      await fits('kezdőképernyő');
+      await page.fill('[name="startBankroll"]', '100000');
+      await page.click('form[data-form="start"] button[type=submit]');
+      ok(await page.evaluate(() => !(HF && JSON.parse(localStorage.getItem('hidegfej.v1') || 'null'))), `${width}px: megerősítés nélkül nem indul`);
+      await page.check('[name="adult"]'); await page.check('[name="spare"]');
+      await page.click('form[data-form="start"] button[type=submit]');
+      await page.waitForSelector('[name="k-odds"]');
+      ok((nb(await page.locator('#bank').innerText())).includes('100'), `${width}px: a fejlécben látszik a bankroll`);
+
+      // Kalkulátor
+      await page.fill('[name="k-odds"]', '2,10'); await page.fill('[name="k-p"]', '55');
+      let out = nb(await page.locator('#k-out').innerText());
+      ok(out.includes('FOGADÁS') && out.includes('+15,5%') && out.includes('2 000'), `${width}px: értékkalkulátor – EV +15,5%, plafonos tét 2000 Ft`);
+      await page.fill('[name="k-p"]', '48');
+      ok((nb(await page.locator('#k-out').innerText())).includes('KIHAGYÁS'), `${width}px: negatív EV-nél kihagyás`);
+      await page.fill('[name="k-p"]', '55');
+      await page.click('details[data-calc="market"] summary');
+      await page.fill('[name="m1"]', '1,90'); await page.fill('[name="m2"]', '1,90');
+      ok((nb(await page.locator('#m-out').innerText())).includes('5,26%'), `${width}px: árrés-kalkulátor`);
+      await page.click('details[data-calc="parlay"] summary');
+      const legs = page.locator('.leg');
+      await legs.nth(0).locator('[name="leg-odds"]').fill('2'); await legs.nth(0).locator('[name="leg-p"]').fill('55');
+      await legs.nth(1).locator('[name="leg-odds"]').fill('1,5'); await legs.nth(1).locator('[name="leg-p"]').fill('70');
+      ok((nb(await page.locator('#p-out').innerText())).includes('3,00'), `${width}px: kötéskalkulátor`);
+      await page.click('[data-act="add-leg"]');
+      ok(await legs.count() === 4, `${width}px: új láb hozzáadható`);
+      await page.click('details[data-calc="hedge"] summary');
+      await page.fill('[name="h-stake"]', '1000'); await page.fill('[name="h-odds"]', '3'); await page.fill('[name="h-now"]', '1,5'); await page.fill('[name="h-offer"]', '1800'); await page.fill('[name="h-lay"]', '1,5');
+      out = nb(await page.locator('#h-out').innerText());
+      ok(out.includes('90,0%') && out.includes('2 000'), `${width}px: cash-out és fedezés`);
+      await fits('kalkulátor');
+
+      // Átvitel az új tipp űrlapba, XSS-próba
+      await page.click('[data-act="to-tipp"]');
+      await page.waitForSelector('form[data-form="bet"]');
+      ok(await page.inputValue('[name="odds"]') === '2,10' && await page.inputValue('[name="p"]') === '55' && await page.inputValue('[name="stake"]') === '2000', `${width}px: a kalkulátor értékei átkerülnek az űrlapba`);
+      await page.selectOption('[name="sport"]', 'tenisz');
+      ok((await page.locator('[name="market"] option').allInnerTexts()).includes('Meccsgyőztes'), `${width}px: a piaclista a sportághoz igazodik`);
+      await page.selectOption('[name="sport"]', 'foci');
+      const payload = '<img src=x onerror="window.__xss=1">Fradi';
+      await page.fill('[name="match"]', payload);
+      await page.click('#bet-btn');
+      ok((nb(await page.locator('#t-out').innerText())).includes('miért tévedne'), `${width}px: indoklás nélkül nincs fogadás`);
+      await page.fill('[name="why"]', 'A kezdő kapus kiesését az odds még nem árazta be.');
+      await page.fill('[name="pick"]', 'Hazai');
+      ok(await page.locator('#override-row').isHidden() && await page.locator('#bet-btn').isEnabled(), `${width}px: szabályos fogadásnál nem kell felülbírálás`);
+      await page.click('#bet-btn');
+      await page.waitForSelector('article.bet');
+      ok(await page.locator('article.bet img').count() === 0 && await page.evaluate(() => window.__xss === undefined), `${width}px: a felhasználói szöveg escape-elve jelenik meg`);
+      ok((nb(await page.locator('article.bet .bet-title').innerText())).includes('<img'), `${width}px: a meccs neve szövegként látszik`);
+      await fits('napló');
+
+      // Lezárás és statisztika
+      await page.selectOption('form[data-form="settle"] [name="result"]', 'nyert');
+      await page.fill('form[data-form="settle"] [name="close"]', '2,00');
+      await page.click('form[data-form="settle"] button');
+      await page.click('[data-act="filter"][data-v="lezart"]');
+      ok((nb(await page.locator('article.bet').innerText())).includes('+5,0%'), `${width}px: lezárás után látszik a CLV`);
+      await go('stat');
+      const stat = nb(await page.locator('main').innerText());
+      ok(stat.includes('2 200') && stat.includes('+110,0%') && stat.includes('kevés'), `${width}px: statisztika – profit, ROI, kis minta figyelmeztetés`);
+      ok(await page.locator('svg.curve polyline').count() === 1, `${width}px: bankrollgörbe`);
+      await fits('statisztika');
+
+      // Fegyelmi ellenőrzés: túl nagy tét → felülbírálás kell
+      await go('tipp');
+      await page.fill('[name="match"]', 'Újpest – Debrecen'); await page.fill('[name="odds"]', '2'); await page.fill('[name="p"]', '50');
+      await page.fill('[name="stake"]', '9000'); await page.fill('[name="why"]', 'Csak érzésből, ellenőrzés miatt.');
+      ok((nb(await page.locator('#t-out').innerText())).includes('2%') && await page.locator('#bet-btn').isDisabled(), `${width}px: plafon feletti, kihagyandó tétnél a gomb tiltva`);
+      await page.check('[name="override"]');
+      ok(await page.locator('#bet-btn').isEnabled(), `${width}px: tudatos felülbírálással engedélyezett`);
+      await page.uncheck('[name="override"]');
+      await page.click('button[value="skip"]');
+      await page.waitForSelector('[data-act="filter"][data-v="kihagyott"][aria-pressed="true"]');
+      ok(await page.locator('article.bet').count() === 1, `${width}px: kihagyás rögzíthető`);
+
+      // AI-prompt
+      await go('ai');
+      await page.fill('form[data-form="ai-match"] [name="match"]', 'Ferencváros – Paks');
+      await page.fill('form[data-form="ai-match"] [name="odds"]', 'A: 1,55 / 4,20 / 5,50');
+      await page.click('form[data-form="ai-match"] button[type=submit]');
+      const prompt = nb(await page.inputValue('#ai-out'));
+      ok(prompt.startsWith('# SZEREP') && prompt.includes('Meccs: Ferencváros – Paks') && prompt.includes('negyed Kelly') && prompt.includes('102 200'), `${width}px: meccselemző prompt a küszöbökkel és a bankrollal`);
+      await page.click('[data-act="ai-review"]');
+      ok((await page.inputValue('#ai-out')).includes('NAPLÓ ÁTTEKINTÉSE'), `${width}px: napló-áttekintő prompt`);
+      await fits('AI');
+
+      // Mentés, visszatöltés gyanús fájlból
+      await go('beall');
+      const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export-json"]')]);
+      const saved = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+      ok(saved.bets.length === 2 && saved.settings.startBankroll === 100000, `${width}px: JSON-mentés`);
+      const evil = path.join(os.tmpdir(), `hidegfej-evil-${width}.json`);
+      fs.writeFileSync(evil, JSON.stringify({ settings: { startBankroll: 5000 }, bets: [{ date: '2026-11-01', odds: 2, stake: 100, match: '"><svg onload="window.__xss=2">', why: '<script>window.__xss=3</script>', result: 'nyert' }, { junk: true }] }));
+      await page.setInputFiles('[data-act="import"]', evil);
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets.length === 1);
+      await go('naplo'); await page.click('[data-act="filter"][data-v="mind"]');
+      ok(await page.locator('article.bet svg, article.bet script').count() === 0 && await page.evaluate(() => window.__xss === undefined), `${width}px: importált szöveg sem fut le`);
+      await go('beall');
+      await fits('beállítások');
+
+      // Szünet
+      await page.click('[data-act="pause"][data-v="1"]');
+      await go('tipp');
+      await page.fill('[name="match"]', 'Teszt'); await page.fill('[name="odds"]', '2'); await page.fill('[name="stake"]', '10');
+      ok((nb(await page.locator('#t-out').innerText())).includes('Szünetet') && await page.locator('#bet-btn').isDisabled(), `${width}px: szünet alatt nem rögzíthető fogadás`);
+
+      // Újratöltés és offline
+      await page.reload(); await page.waitForSelector('form[data-form="bet"]');
+      ok((nb(await page.locator('#bank').innerText())).includes('5 100'), `${width}px: újratöltés után megmaradnak az adatok`);
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.reload(); // a service worker átveszi az irányítást
+      await ctx.setOffline(true);
+      await page.reload(); await page.waitForSelector('.tabs');
+      ok(await page.evaluate(() => typeof HF === 'object' && !!navigator.serviceWorker.controller), `${width}px: offline is betölt`);
+      await ctx.setOffline(false);
+
+      ok(errors.length === 0, `${width}px: nincs JS-hiba ${errors.join(' | ')}`);
+      ok(external.length === 0, `${width}px: nincs külső hálózati kérés ${external.slice(0, 3).join(' ')}`);
+      await ctx.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  console.log(`\n${count} ellenőrzés rendben.`);
+})().catch((e) => { console.error(e); process.exit(1); });
