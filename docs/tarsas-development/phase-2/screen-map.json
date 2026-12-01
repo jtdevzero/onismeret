@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": 1,
+  "status": "design-only",
+  "baselineCommit": "96e3770b4c08a14a0024c0ff7839e5d3c0fd0380",
+  "screens": [
+    {
+      "id": "T_HOME",
+      "product": "Társasest",
+      "title": "Kezdőlap",
+      "context": "Böngészés",
+      "primaryAction": "Játék indítása",
+      "defaultNext": "T_START",
+      "content": "3 fő cselekvés; mentett parti; társaság; Páros est és ajánlott játékok"
+    },
+    {
+      "id": "T_START",
+      "product": "Társasest",
+      "title": "Gyors játékindítás",
+      "context": "Böngészés",
+      "primaryAction": "Ezt választom",
+      "defaultNext": "G_INTRO",
+      "content": "Helyi játék / online kvíz / páros; jelenlegi társasághoz illő ajánlat"
+    },
+    {
+      "id": "T_LIBRARY",
+      "product": "Társasest",
+      "title": "Játékkatalógus",
+      "context": "Böngészés",
+      "primaryAction": "Játék megnyitása",
+      "defaultNext": "G_INTRO",
+      "content": "Kereső, összevonható szűrők, teljes meglévő kínálat; visszalépés megőrzi a szűrést"
+    },
+    {
+      "id": "T_ARENA",
+      "product": "Társasest",
+      "title": "Kvízaréna belépő",
+      "context": "Böngészés",
+      "primaryAction": "Kvíz indítása",
+      "defaultNext": "Q_SETUP",
+      "content": "Egy készülék / közös képernyő / mindenki telefonon; csatlakozás és bank külön cél"
+    },
+    {
+      "id": "T_CREW",
+      "product": "Társasest",
+      "title": "Játékosok",
+      "context": "Böngészés",
+      "primaryAction": "Kész",
+      "defaultNext": "T_HOME",
+      "content": "Nevek, avatarok, aktív társaság; az éppen futó kör névsora nem módosul"
+    },
+    {
+      "id": "T_SETTINGS",
+      "product": "Társasest",
+      "title": "Beállítások",
+      "context": "Böngészés",
+      "primaryAction": "Beállítások mentése",
+      "defaultNext": "T_HOME",
+      "content": "Téma, hang/rezgés, akadálymentesség; mentések kezelése külön szakasz"
+    },
+    {
+      "id": "G_INTRO",
+      "product": "Közös",
+      "title": "Játékbemutató",
+      "context": "Böngészés",
+      "primaryAction": "Beállítás és indítás",
+      "defaultNext": "G_SETUP",
+      "content": "Plakát, rövid ígéret/szabály, eszközök, létszám, becsült idő, korhatár"
+    },
+    {
+      "id": "G_SETUP",
+      "product": "Közös",
+      "title": "Játékbeállítás",
+      "context": "Beállítás",
+      "primaryAction": "Játék indítása",
+      "defaultNext": "G_READY",
+      "content": "Csak a választott mechanikához szükséges mezők; érvényesítés, nincs automatikus indítás"
+    },
+    {
+      "id": "G_READY",
+      "product": "Közös",
+      "title": "Készenlét / átadás",
+      "context": "Játék",
+      "primaryAction": "Készen állok",
+      "defaultNext": "G_ROUND",
+      "content": "A következő résztvevő neve; a titok/kérdés az indulásig rejtett"
+    },
+    {
+      "id": "G_ROUND",
+      "product": "Közös",
+      "title": "Helyi játékkör",
+      "context": "Játék",
+      "primaryAction": "Válasz / körművelet",
+      "defaultNext": "G_FEEDBACK",
+      "content": "Mechanikafüggő tartalom, idő és hozzáférhető vezérlés; nincs katalógusnavigáció"
+    },
+    {
+      "id": "G_FEEDBACK",
+      "product": "Közös",
+      "title": "Köreredmény",
+      "context": "Játék",
+      "primaryAction": "Következő kör",
+      "defaultNext": "G_READY",
+      "content": "Csak az adott játéknál megengedett felfedés/pont; nincs új játék gomb"
+    },
+    {
+      "id": "G_RESULT",
+      "product": "Közös",
+      "title": "Végeredmény",
+      "context": "Eredmény",
+      "primaryAction": "Még egy parti",
+      "defaultNext": "G_SETUP",
+      "content": "Játékspecifikus eredmény; holtverseny/összegzés; külön játék választása"
+    },
+    {
+      "id": "Q_SETUP",
+      "product": "Kvíz",
+      "title": "Kvízbeállítás",
+      "context": "Beállítás",
+      "primaryAction": "Szoba létrehozása / helyi indítás",
+      "defaultNext": "Q_LOBBY",
+      "content": "Játéktípus, kategória, nehézség, 15/30 mp; szavazásnál nincs idő/pont"
+    },
+    {
+      "id": "Q_JOIN",
+      "product": "Kvíz",
+      "title": "Csatlakozás",
+      "context": "Beállítás",
+      "primaryAction": "Csatlakozom",
+      "defaultNext": "Q_LOBBY",
+      "content": "6 karakteres kvízkód, név, avatar; meghívó előtölti a kódot; 18+ külön megerősítés"
+    },
+    {
+      "id": "Q_LOBBY",
+      "product": "Kvíz",
+      "title": "Várakozószoba",
+      "context": "Lobby",
+      "primaryAction": "Játék indítása — csak házigazda",
+      "defaultNext": "Q_TV",
+      "content": "Kód/meghívó, szerepek, csatlakozók, készülékek; indítás a választott mód kérdésnézetére"
+    },
+    {
+      "id": "Q_TV",
+      "product": "Kvíz",
+      "title": "Közös képernyő",
+      "context": "Játék",
+      "primaryAction": "Válaszok felfedése — házigazda",
+      "defaultNext": "Q_REVEAL",
+      "content": "Kérdés + négy olvasható, azonos sorrendű A–D válasz; szerveridő, beküldők száma; nincs szavazógomb"
+    },
+    {
+      "id": "Q_PHONE",
+      "product": "Kvíz",
+      "title": "Telefonos válasz",
+      "context": "Játék",
+      "primaryAction": "Válasz beküldése",
+      "defaultNext": "Q_WAIT",
+      "content": "Teljesen telefonos módban kérdés is látszik; közös képernyős módban azonos válaszok; egyszeri beküldés"
+    },
+    {
+      "id": "Q_WAIT",
+      "product": "Kvíz",
+      "title": "Válasz rögzítve / várakozás",
+      "context": "Játék",
+      "primaryAction": "Nincs új beküldés",
+      "defaultNext": "Q_REVEAL",
+      "content": "Sikeres szerveres rögzítés jelzése; a felfedést és következő kört szerverállapot vezérli"
+    },
+    {
+      "id": "Q_REVEAL",
+      "product": "Kvíz",
+      "title": "Felfedés",
+      "context": "Játék",
+      "primaryAction": "Következő kérdés — házigazda",
+      "defaultNext": "Q_TV",
+      "content": "Helyes megoldás és pontváltozás, vagy névtelen szavazás; TV-n megmaradó válaszkártyák"
+    },
+    {
+      "id": "Q_RESULT",
+      "product": "Kvíz",
+      "title": "Közös végeredmény",
+      "context": "Eredmény",
+      "primaryAction": "Új parti",
+      "defaultNext": "Q_SETUP",
+      "content": "Közös ranglista és holtverseny; szavazásnál beszélgetős lezárás, nincs győztes"
+    },
+    {
+      "id": "Q_BANK",
+      "product": "Kvíz",
+      "title": "Kérdésbank",
+      "context": "Böngészés",
+      "primaryAction": "Szűrés / vissza",
+      "defaultNext": "T_ARENA",
+      "content": "Tudás/kép/18+ szavazás elkülönítve, pontos rekord- és kérdésszám"
+    },
+    {
+      "id": "P_HOME",
+      "product": "Páros est",
+      "title": "Páros kezdőlap",
+      "context": "Böngészés",
+      "primaryAction": "Kezdjünk bele",
+      "defaultNext": "P_LIBRARY",
+      "content": "Rövid esti ajánló, két név, hangulat/idő; munkameneti folytatás csak valós állapotra"
+    },
+    {
+      "id": "P_LIBRARY",
+      "product": "Páros est",
+      "title": "Páros játékválasztó",
+      "context": "Böngészés",
+      "primaryAction": "Játék megnyitása",
+      "defaultNext": "P_INTRO",
+      "content": "Mind a 14 játék; beszélgetős/titkos/játékos szűrés, alap és 18+ csomag jelölve"
+    },
+    {
+      "id": "P_INTRO",
+      "product": "Páros est",
+      "title": "Páros játékbemutató",
+      "context": "Böngészés",
+      "primaryAction": "Pakli és beállítás",
+      "defaultNext": "P_SETUP",
+      "content": "Saját karakterű borító, rövid szabály, átadási és adatmegőrzési magyarázat"
+    },
+    {
+      "id": "P_SETUP",
+      "product": "Páros est",
+      "title": "Pakli és közös beállítás",
+      "context": "Beállítás",
+      "primaryAction": "Kezdhetjük",
+      "defaultNext": "P_COVER",
+      "content": "Két név, csomag, körhossz/mélység; felnőtt csomagnál megerősítés és privát határok"
+    },
+    {
+      "id": "P_COVER",
+      "product": "Páros est",
+      "title": "Privát átadás / takarás",
+      "context": "Játék",
+      "primaryAction": "Nálam a telefon",
+      "defaultNext": "P_SECRET",
+      "content": "Címzett neve; előző személy válasza rejtett; explicit nyitás szükséges"
+    },
+    {
+      "id": "P_TALK",
+      "product": "Páros est",
+      "title": "Beszélgetőkártya",
+      "context": "Játék",
+      "primaryAction": "Következő kártya",
+      "defaultNext": "P_TALK",
+      "content": "Egy kérdés; passz, jelölés és lezárás; nincs kényszerű pontozás"
+    },
+    {
+      "id": "P_LIMITS",
+      "product": "Páros est",
+      "title": "Privát határlista",
+      "context": "Játék",
+      "primaryAction": "Határaim készen vannak",
+      "defaultNext": "P_COVER",
+      "content": "Csak az aktuális személy határai látszanak; a partner listája nem olvasható"
+    },
+    {
+      "id": "P_SECRET",
+      "product": "Páros est",
+      "title": "Titkos válasz",
+      "context": "Játék",
+      "primaryAction": "Válasz rögzítése",
+      "defaultNext": "P_COVER",
+      "content": "Egyéni választás csak ezen a nézeten, utána takarás; később szűrt közös eredmény"
+    },
+    {
+      "id": "P_RESULT",
+      "product": "Páros est",
+      "title": "Közös lezárás",
+      "context": "Eredmény",
+      "primaryAction": "Másik pakli / este folytatása",
+      "defaultNext": "P_LIBRARY",
+      "content": "Játékspecifikus megengedett eredmény, privát nyers válaszok nélkül"
+    },
+    {
+      "id": "P_SPECIAL",
+      "product": "Páros est",
+      "title": "Különleges páros játéknézet",
+      "context": "Játék",
+      "primaryAction": "Dobás / körművelet",
+      "defaultNext": "P_RESULT",
+      "content": "Jackpot, pörgető vagy más speciális mechanika saját vezérléssel; privát határok érvényesek"
+    },
+    {
+      "id": "P_LIST",
+      "product": "Páros est",
+      "title": "Közös lista",
+      "context": "Böngészés",
+      "primaryAction": "Vissza az estéhez",
+      "defaultNext": "P_HOME",
+      "content": "Csak a választott közös elemek; megjegyzés külön kapcsolóval"
+    },
+    {
+      "id": "P_SETTINGS",
+      "product": "Páros est",
+      "title": "Páros beállítások",
+      "context": "Böngészés",
+      "primaryAction": "Kész",
+      "defaultNext": "P_HOME",
+      "content": "Téma, munkameneti visszajelzés, saját lap/jelölés opt-in; adatfajtánkénti törlés"
+    }
+  ],
+  "flows": [
+    {
+      "id": "U1",
+      "title": "Helyi játék felfedezése, indítása és folytatása",
+      "screens": [
+        "T_HOME",
+        "T_START",
+        "T_LIBRARY",
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "Tévés kvíz és csatlakozó telefonok",
+      "screens": [
+        "T_ARENA",
+        "Q_SETUP",
+        "Q_JOIN",
+        "Q_LOBBY",
+        "Q_TV",
+        "Q_PHONE",
+        "Q_WAIT",
+        "Q_REVEAL",
+        "Q_RESULT"
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "Teljesen telefonos kvíz, meghívó és visszacsatlakozás",
+      "screens": [
+        "T_HOME",
+        "T_ARENA",
+        "Q_SETUP",
+        "Q_JOIN",
+        "Q_LOBBY",
+        "Q_PHONE",
+        "Q_WAIT",
+        "Q_REVEAL",
+        "Q_RESULT"
+      ]
+    },
+    {
+      "id": "U4",
+      "title": "Közös páros beszélgetés",
+      "screens": [
+        "P_HOME",
+        "P_LIBRARY",
+        "P_INTRO",
+        "P_SETUP",
+        "P_TALK",
+        "P_RESULT",
+        "P_LIST"
+      ]
+    },
+    {
+      "id": "U5",
+      "title": "Titkos páros válasz, határok és biztonságos lezárás",
+      "screens": [
+        "P_HOME",
+        "P_LIBRARY",
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_LIMITS",
+        "P_SECRET",
+        "P_RESULT",
+        "P_SETTINGS"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "tarsas.impostor",
+      "product": "tarsas",
+      "title": "Impostor",
+      "family": "secret-role",
+      "existingRoute": "tarsas/#impostor",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.never",
+      "product": "tarsas",
+      "title": "Én még soha nem…",
+      "family": "card",
+      "existingRoute": "tarsas/#never",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.likely",
+      "product": "tarsas",
+      "title": "Ki a legvalószínűbb?",
+      "family": "social-vote",
+      "existingRoute": "tarsas/#likely",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.bomb",
+      "product": "tarsas",
+      "title": "Szóbomba",
+      "family": "timed-local",
+      "existingRoute": "tarsas/#bomb",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.wolf",
+      "product": "tarsas",
+      "title": "Vérfarkas",
+      "family": "narrator",
+      "existingRoute": "tarsas/#wolf",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.codes",
+      "product": "tarsas",
+      "title": "Kódnevek",
+      "family": "team-board",
+      "existingRoute": "tarsas/#codes",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.taboo",
+      "product": "tarsas",
+      "title": "Kerülőút",
+      "family": "timed-team",
+      "existingRoute": "tarsas/#taboo",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.act",
+      "product": "tarsas",
+      "title": "Mutasd!",
+      "family": "timed-team",
+      "existingRoute": "tarsas/#act",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.wave",
+      "product": "tarsas",
+      "title": "Közös hullám",
+      "family": "cooperative",
+      "existingRoute": "tarsas/#wave",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.story",
+      "product": "tarsas",
+      "title": "Sztorilánc",
+      "family": "private-writing",
+      "existingRoute": "tarsas/#story",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.bluff",
+      "product": "tarsas",
+      "title": "Kamulexikon",
+      "family": "private-writing",
+      "existingRoute": "tarsas/#bluff",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.scale",
+      "product": "tarsas",
+      "title": "Skála",
+      "family": "hidden-target",
+      "existingRoute": "tarsas/#scale",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.estimate",
+      "product": "tarsas",
+      "title": "Becsüld meg!",
+      "family": "hidden-guess",
+      "existingRoute": "tarsas/#estimate",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.dreams",
+      "product": "tarsas",
+      "title": "Álomképek",
+      "family": "secret-card",
+      "existingRoute": "tarsas/#dreams",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_READY",
+        "G_ROUND",
+        "G_FEEDBACK",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.activity18",
+      "product": "tarsas",
+      "title": "Activity 18+",
+      "family": "timed-team",
+      "existingRoute": "tarsas/activity18/",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_ROUND",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.homlok",
+      "product": "tarsas",
+      "title": "Homlokra!",
+      "family": "gesture-local",
+      "existingRoute": "tarsas/homlok/",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_ROUND",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.harry-potter",
+      "product": "tarsas",
+      "title": "Harry Potter-kvíz",
+      "family": "special-quiz",
+      "existingRoute": "tarsas/harry-potter/",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_ROUND",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.atkozott",
+      "product": "tarsas",
+      "title": "Átkozott döntések",
+      "family": "social-vote",
+      "existingRoute": "tarsas/atkozott/",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_ROUND",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.quickfive",
+      "product": "tarsas",
+      "title": "5 másodperced van!",
+      "family": "timed-local",
+      "existingRoute": "tarsas/quickfive/",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_ROUND",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "tarsas.arcade",
+      "product": "tarsas",
+      "title": "Mini Arcade",
+      "family": "arcade",
+      "existingRoute": "tarsas/arcade/",
+      "r1": "existing-adapter",
+      "screens": [
+        "G_INTRO",
+        "G_SETUP",
+        "G_ROUND",
+        "G_RESULT"
+      ]
+    },
+    {
+      "id": "quiz.arena",
+      "product": "quiz",
+      "title": "Kvízaréna",
+      "family": "quiz",
+      "existingRoute": "tarsas/kozos-kviz/",
+      "r1": "new-shell",
+      "modes": [
+        "local",
+        "stage",
+        "phones"
+      ],
+      "screens": [
+        "T_ARENA",
+        "Q_SETUP",
+        "Q_JOIN",
+        "Q_LOBBY",
+        "Q_TV",
+        "Q_PHONE",
+        "Q_WAIT",
+        "Q_REVEAL",
+        "Q_RESULT",
+        "Q_BANK"
+      ]
+    },
+    {
+      "id": "paros.closer",
+      "product": "paros",
+      "title": "Közelebb hozzád",
+      "family": "pair-talk",
+      "existingRoute": "paros/#closer",
+      "r1": "new-shell",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_TALK",
+        "P_RESULT"
+      ]
+    },
+    {
+      "id": "paros.radar",
+      "product": "paros",
+      "title": "Flörtradar",
+      "family": "pair-radar",
+      "existingRoute": "paros/#radar",
+      "r1": "new-shell",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_SECRET",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    },
+    {
+      "id": "paros.truth",
+      "product": "paros",
+      "title": "Igazság vagy kihívás",
+      "family": "pair-truth",
+      "existingRoute": "paros/#truth",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_TALK",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    },
+    {
+      "id": "paros.match",
+      "product": "paros",
+      "title": "Igen, nem, talán",
+      "family": "pair-match",
+      "existingRoute": "paros/#match",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_SECRET",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    },
+    {
+      "id": "paros.honest",
+      "product": "paros",
+      "title": "Szexről őszintén",
+      "family": "pair-talk",
+      "existingRoute": "paros/#honest",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_TALK",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    },
+    {
+      "id": "paros.quiz",
+      "product": "paros",
+      "title": "Mennyire ismersz?",
+      "family": "pair-quiz",
+      "existingRoute": "paros/#quiz",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_SECRET",
+        "P_RESULT"
+      ]
+    },
+    {
+      "id": "paros.memories",
+      "product": "paros",
+      "title": "Emlékösvény",
+      "family": "pair-talk",
+      "existingRoute": "paros/#memories",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_TALK",
+        "P_RESULT"
+      ]
+    },
+    {
+      "id": "paros.future",
+      "product": "paros",
+      "title": "Jövőnk mozaikja",
+      "family": "pair-talk",
+      "existingRoute": "paros/#future",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_TALK",
+        "P_RESULT"
+      ]
+    },
+    {
+      "id": "paros.bucket",
+      "product": "paros",
+      "title": "Közös bakancslista",
+      "family": "pair-match",
+      "existingRoute": "paros/#bucket",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_SECRET",
+        "P_RESULT"
+      ]
+    },
+    {
+      "id": "paros.spin",
+      "product": "paros",
+      "title": "Pajzán pörgető",
+      "family": "pair-generated",
+      "existingRoute": "paros/#spin",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_SPECIAL",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    },
+    {
+      "id": "paros.dice",
+      "product": "paros",
+      "title": "Póz- és helyszínkocka",
+      "family": "pair-generated",
+      "existingRoute": "paros/#dice",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_SPECIAL",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    },
+    {
+      "id": "paros.jackpot",
+      "product": "paros",
+      "title": "Vágyjackpot",
+      "family": "pair-jackpot",
+      "existingRoute": "paros/#jackpot",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_SPECIAL",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    },
+    {
+      "id": "paros.wish",
+      "product": "paros",
+      "title": "Titkos kívánság",
+      "family": "pair-wish",
+      "existingRoute": "paros/#wish",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_SECRET",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    },
+    {
+      "id": "paros.scene",
+      "product": "paros",
+      "title": "Szerepjáték",
+      "family": "pair-talk",
+      "existingRoute": "paros/#scene",
+      "r1": "existing-adapter",
+      "screens": [
+        "P_INTRO",
+        "P_SETUP",
+        "P_COVER",
+        "P_TALK",
+        "P_RESULT"
+      ],
+      "optionalScreens": [
+        "P_LIMITS"
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "screen": "Q_SETUP",
+      "when": "mode=local",
+      "next": "G_READY"
+    },
+    {
+      "screen": "Q_LOBBY",
+      "when": "mode=stage AND role=controller",
+      "next": "Q_TV"
+    },
+    {
+      "screen": "Q_LOBBY",
+      "when": "role=player",
+      "next": "Q_PHONE"
+    },
+    {
+      "screen": "Q_REVEAL",
+      "when": "lastRound",
+      "next": "Q_RESULT"
+    },
+    {
+      "screen": "Q_REVEAL",
+      "when": "notLastRound AND role=player",
+      "next": "Q_PHONE"
+    },
+    {
+      "screen": "G_FEEDBACK",
+      "when": "lastRound",
+      "next": "G_RESULT"
+    },
+    {
+      "screen": "P_SETUP",
+      "when": "talk AND noPrivateLimits",
+      "next": "P_TALK"
+    },
+    {
+      "screen": "P_SETUP",
+      "when": "privateLimits OR secretTurn",
+      "next": "P_COVER"
+    },
+    {
+      "screen": "P_COVER",
+      "when": "pendingPrivateTask=limits",
+      "next": "P_LIMITS"
+    },
+    {
+      "screen": "P_COVER",
+      "when": "pendingPrivateTask=answer",
+      "next": "P_SECRET"
+    },
+    {
+      "screen": "P_SECRET",
+      "when": "allRequiredAnswersComplete",
+      "next": "P_RESULT"
+    },
+    {
+      "screen": "Q_WAIT",
+      "when": "roomClosed",
+      "next": "Q_RESULT"
+    },
+    {
+      "screen": "Q_TV",
+      "when": "roomClosed",
+      "next": "Q_RESULT"
+    }
+  ],
+  "overlays": [
+    "EXIT_DECISION",
+    "CONNECTION_STATUS",
+    "PRIVACY_COVER",
+    "ROUND_SCOREBOARD",
+    "IMAGE_ERROR",
+    "SAVE_IMPORT_REVIEW"
+  ],
+  "note": "A defaultNext csak fő irány. A feltételes elágazásokat a FELHASZNALOI_UTAK.md rögzíti. A szerep/fázis ellenőrzése kötelező; ezek nem új éles útvonalak."
+}

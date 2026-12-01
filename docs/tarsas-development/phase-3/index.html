@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="hu" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Társasest · 3. fázis · Látványtervek</title>
+  <link rel="stylesheet" href="../../../parliamo/fonts/fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="design.css">
+  <script src="design.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#screen">Ugrás a látványtervre</a>
+  <header class="review-bar" aria-label="Látványterv vezérlése">
+    <a class="review-title" href="README.md">03 / Vizuális rendszer <small>Látványterv · mintadatok</small></a>
+    <label for="screen-choice" class="sr-only">Képernyő</label>
+    <select id="screen-choice"></select>
+    <button id="theme" class="small-button" type="button">Sötét nézet</button>
+    <a class="small-button" id="fullscreen" href="?focus=1">Teljes nézet ↗</a>
+  </header>
+  <main id="screen" tabindex="-1"></main>
+  <dialog id="exit-dialog" aria-labelledby="exit-title">
+    <h2 id="exit-title">Most kiszállsz?</h2>
+    <p id="exit-copy">Ez csak látványterv. A mintapartit bármikor újra megnézheted.</p>
+    <div class="stack"><button class="primary" id="stay">Maradok a játékban</button><button class="secondary" id="leave">Kilépek a bemutatóból</button></div>
+  </dialog>
+  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+</body>
+</html>

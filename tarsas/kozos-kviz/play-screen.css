@@ -1,0 +1,48 @@
+/* Local play is one visible screen. Setup and final results keep normal document flow. */
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]){min-height:0}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) .shell{height:var(--play-height,100dvh);width:100%;max-width:1100px;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) :is(.top,.arena-nav,footer){display:none}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) #local-app{flex:1;min-height:0;width:100%;outline:none}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) .game-stage{height:100%;min-height:0;margin:0;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:none;border-radius:18px}
+.local-quiz .play-exit{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--club-line);border-radius:10px;color:var(--club-ink);text-decoration:none;font-size:13px;font-weight:600;margin-left:auto}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) .round-hud{flex:none;flex-wrap:nowrap;gap:8px;margin:0}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) .round-hud p{font-size:12px;letter-spacing:.025em;min-width:0;overflow-wrap:anywhere}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) .score-pill{flex:none;font-size:11px;padding:6px 8px}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) .question-meta{flex:none;margin:0;font-size:12px;gap:8px}
+body.local-quiz:is([data-phase=question],[data-phase=reveal]) .question{flex:none;margin:0;font-size:var(--question-size,26px);line-height:1.2;font-weight:600;letter-spacing:-.012em}
+body.local-quiz[data-phase=question] .timer{width:44px;height:44px;flex:none;font-size:23px}
+body.local-quiz[data-phase=question] .answers{flex:1;min-height:100px;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+body.local-quiz[data-phase=question] .option{height:100%;min-height:44px;padding:10px;gap:7px;font-size:var(--answer-size,18px);line-height:1.25;flex-direction:column;align-items:flex-start;justify-content:center;box-shadow:0 3px 0 #0002}
+body.local-quiz[data-phase=question] .option b{font-size:12px;line-height:1;min-width:0}
+body.local-quiz[data-phase=question] .option span{max-width:100%;hyphens:auto}
+body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) .btn{flex:none;min-height:44px;margin:0;padding:10px 14px;font-size:15px}
+body.local-quiz:is([data-phase=question],[data-phase=reveal]) .picture-question{flex:1;min-height:40px;max-height:28vh;width:100%;margin:0 auto}
+body.local-quiz:is([data-phase=question],[data-phase=reveal]) .picture-question img{width:100%;height:100%;max-height:100%;object-fit:contain;border-radius:12px;background:transparent}
+body.local-quiz:is([data-phase=question],[data-phase=reveal]) .picture-question figcaption{display:none}
+body.local-quiz[data-phase=reveal] .state{margin:0;padding:12px;font-size:16px;line-height:1.3;flex:none}
+body.local-quiz[data-phase=reveal] .state section{margin-top:8px}
+body.local-quiz[data-phase=reveal] .state h3{display:none}
+body.local-quiz[data-phase=reveal] .state :is(p,ul){margin:0}
+body.local-quiz[data-phase=reveal] .state ul{padding-left:20px}
+body.local-quiz[data-phase=reveal] .state li{margin:5px 0}
+body.local-quiz[data-phase=reveal] [data-local=next]{margin-top:auto}
+body.local-quiz[data-phase=ready] .game-stage>h2{margin:auto 0 0;font-size:clamp(26px,5vw,40px)}
+body.local-quiz[data-phase=ready] .game-stage>p{font-size:16px;line-height:1.4;margin:0}
+body.local-quiz[data-phase=ready] [data-local=begin]{margin-bottom:auto}
+.local-quiz #save-status:empty{display:none}
+.saved-topic-note{max-width:720px;margin:0 auto 16px;color:var(--club-ink);font-size:14px}
+@media(max-height:550px){
+ body.local-quiz:is([data-phase=ready],[data-phase=question],[data-phase=reveal]) .game-stage{gap:6px;padding:9px}
+ body.local-quiz[data-phase=question] .timer{width:36px;height:36px;font-size:20px}
+ body.local-quiz[data-phase=reveal] .state{padding:8px;font-size:14px}
+ body.local-quiz[data-phase=reveal] .state li{margin:3px 0}
+}
+@media(orientation:landscape) and (max-height:550px){
+ body.local-quiz[data-phase=question] .game-stage{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:16px}
+ body.local-quiz[data-phase=question] .round-hud{grid-column:1/-1}
+ body.local-quiz[data-phase=question] .question-meta{grid-column:1;grid-row:2}
+ body.local-quiz[data-phase=question] .question{grid-column:1;grid-row:3}
+ body.local-quiz[data-phase=question] .answers{grid-column:2;grid-row:2/5;height:100%}
+ body.local-quiz[data-phase=question] .picture-question{grid-column:1;grid-row:4;max-height:22vh;height:22vh}
+ body.local-quiz[data-phase=question] [data-local=pass]{grid-column:1;grid-row:4;justify-self:start}
+}

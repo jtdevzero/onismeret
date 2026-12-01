@@ -1,0 +1,129 @@
+{
+  "note": "Kezdő mód: az első napok útmutatója. Ökölszabályok és tapasztalati tanácsok; oktató vagy szakember még nem lektorálta.",
+  "firstDay": {
+    "ski": [
+      { "title": "A kölcsönzőben", "text": "Kérd a cipőt a valódi méreted szerint, vékony sízokniban próbáld fel. Mondd meg a magasságod, a súlyod és hogy kezdő vagy: ebből állítják be a kötést." },
+      { "title": "Cipő fel, csatok", "text": "Ülve húzd fel, a sarkadat kopogtasd hátra, aztán csatold alulról felfelé. Feszes legyen, de ne zsibbadjon a lábad. Járni nehéz benne: ez így normális." },
+      { "title": "Bebújás a lécbe", "text": "Sík terepen tedd le a léceket egymás mellé. A cipő orrát illeszd a kötés elejébe, aztán a sarkaddal nyomd le határozottan, amíg kattan. Kilépés: a bot hegyével nyomd le a kötés hátsó karját." },
+      { "title": "Mozgás sík terepen", "text": "Csúsztasd előre felváltva a léceket, mint a korcsolyát, botok nélkül is. Fordulás helyben: a léc végét tartsd egy pontban, és lépj kis legyezőben." },
+      { "title": "Felfelé lépcsőzés", "text": "Állj keresztben a lejtőre, és oldalazva lépj felfelé, a felső léc élét a hóba nyomva. Így nem csúszol vissza." },
+      { "title": "Az első csúszás", "text": "Egy nagyon lankás, kifutós részen csússz egyenesen le, térd és boka enyhén hajlítva, kezek előre. A kifutó magától megállít." },
+      { "title": "Hóeke: lassítás és megállás", "text": "Told szét a lécek végét, az orruk közel marad, mint egy pizzaszelet. Minél szélesebb az ék, annál jobban fékez. Ezt gyakorold, amíg biztosan meg tudsz állni." },
+      { "title": "Hova menj ma", "text": "Maradj a tanulópályán vagy a legenyhébb kéken. Ha nem tudsz biztosan megállni, ne menj liftbe a nagy pályára." }
+    ],
+    "snowboard": [
+      { "title": "A kölcsönzőben", "text": "Kérd a cipőt a valódi méreted szerint. Mondd meg, melyik lábad van elöl (regular: bal, goofy: jobb). Ha nem tudod, kérd, hogy lökjenek meg finoman hátulról: amelyik lábadra lépsz előre, az legyen elöl." },
+      { "title": "Cipő fel, kötés", "text": "A cipő legyen feszes, a sarkad ne emelkedjen fel benne. A kötés pántjai a lábfej közepén és a lábujjak fölött fogjanak, határozottan, de ne fájdalmasan." },
+      { "title": "Csatolás", "text": "Mindig ülve vagy térdelve csatolj, a deszkát keresztben a lejtőn tartva, hogy ne induljon el. Először csak az első lábat csatold be." },
+      { "title": "Egy lábbal csúszás", "text": "Sík terepen az első láb be van csatolva, a hátsóval lökd magad, mint egy rolleren. A hátsó lábat a két kötés közé tedd, amikor csúszol." },
+      { "title": "Oldalcsúszás a hátsó élen", "text": "Mindkét láb csatolva, arccal a völgy felé. Emeld a lábujjaidat: a hátsó él megfog, és állsz. Engedd le őket egy kicsit: lassan lecsúszol. Ez a fékezésed." },
+      { "title": "Oldalcsúszás az első élen", "text": "Fordulj arccal a hegy felé, térdelj fel, aztán állj fel. Nyomd a lábujjaidat lefelé: az első él megfog. Lazíts kicsit: lecsúszol. Ezzel tudsz megállni a másik irányban." },
+      { "title": "Falevél", "text": "Oldalcsúszás közben a súlyodat tedd az egyik lábadra: a deszka arra felé kezd csúszni. Aztán a másikra. Így cikázol le a lejtőn kanyar nélkül." },
+      { "title": "Hova menj ma", "text": "Maradj a tanulópályán. Az első napon szinte mindenki sokat esik: ez a tanulás része, nem kudarc. Ne menj liftbe a nagy pályára, amíg az oldalcsúszás mindkét élen nem megy." }
+    ]
+  },
+  "falling": {
+    "ski": {
+      "fall": [
+        "Ha érzed, hogy elesel, ne erőlködj: engedd le a csípődet oldalra és hátra, a hó felé.",
+        "Oldalra, a fenekedre és a combod oldalára ess, ne előre és ne egyenesen hátra.",
+        "Tartsd a kezed előre, ne támaszkodj nyújtott karral, és ne kapaszkodj a botba: a hüvelykujjad sérülhet.",
+        "Ne próbáld megállni egy lábon: a csavarodó térd veszélyesebb, mint az esés."
+      ],
+      "getup": [
+        "Fordítsd a lécet keresztbe a lejtőre, a hegy oldaladon fekve. Ha a lécek a lejtő felé néznek, megcsúszol.",
+        "Húzd a térdedet a mellkasod felé, a lécek legyenek a csípőd alatt.",
+        "Tedd a hegyoldali kezed a hóba a csípőd mellé, vagy a két botot összefogva szúrd le, és told fel magad.",
+        "Ha nem megy: csatold ki a völgyoldali lécet, állj fel, és csatold vissza."
+      ]
+    },
+    "snowboard": {
+      "fall": [
+        "Előre esésnél ess térdre, aztán az alkarodra, ökölbe szorított kézzel. Ne nyújtott kézzel támaszkodj: a csukló törik a leggyakrabban.",
+        "Hátra esésnél ülj le a fenekedre, az állad a mellkasodon, a kezeidet tartsd magad előtt vagy a mellkasodon. Ne fejjel ess hátra.",
+        "Hajlított térddel, közel a hóhoz esni kisebb esés: amikor inogsz, inkább guggolj le.",
+        "Kezdőként viselj csuklóvédőt és bukósisakot."
+      ],
+      "getup": [
+        "Hátsó élről: ülve húzd a deszkát a fenekedhez, keresztben a lejtőn. Fogd meg a deszka elejét, vagy told fel magad a kezeddel, és állj fel a sarkadra nehezedve.",
+        "Ha nehéz: fordulj hasra, és az első élről állj fel. Hason, térdelve a deszkát keresztbe fordítod, és a lábujjaidra nehezedve felállsz. Kezdőknek ez gyakran könnyebb.",
+        "Megfordulás: hanyatt fekve emeld a deszkát a levegőbe, és fordulj át vele a hasadra."
+      ]
+    }
+  },
+  "lifts": [
+    { "id": "carpet", "title": "Futószalag (szőnyeglift)", "up": ["Csússz rá egyenesen, a lécek vagy a deszka a menetirányba.", "Állj nyugodtan, ne lépkedj, ne üss bele bottal.", "A végén csússz le egyenesen, és menj arrébb, hogy a következő elférjen."], "snowboard": ["Az első láb csatolva, a hátsó a hátsó kötés előtt a deszkán."], "dont": ["Ne ülj le rajta."] },
+    { "id": "tbar", "title": "Tányéros és csákányos húzólift", "up": ["Állj a vonalra, a lécek vagy a deszka a nyomvályúban, a menetirányba.", "A tányért a lábad közé tedd, és ne ülj rá: hagyd, hogy húzzon, te állsz. Csákánynál a fa a combod hátulján fekszik.", "Maradj a nyomban, ne kormányozz, térd enyhén hajlítva.", "Fent a jelzésnél vedd ki a tányért, engedd el oldalra, és csússz ki a nyomból."], "snowboard": ["Az első láb csatolva, a hátsó láb a hátsó kötés előtt a deszkán, a deszka a nyomvályúban előre néz.", "A tányért a combod közé, nem a hátsó lábad mögé teszed. Ez a legnehezebb lift snowboardosoknak: először futószalagon gyakorolj."], "dont": ["Ne ülj le a tányérra.", "Ha elesel, engedd el azonnal, és gurulj ki a nyomból."] },
+    { "id": "chair", "title": "Ülőlift", "up": ["Állj a jelzett vonalra, és nézz hátra a széke felé.", "Amikor a szék a térded hajlatához ér, ülj le, és csússz hátra.", "Engedd le a biztonsági kart, és ne hajolj ki, ne ugrálj.", "Fent a jelzésnél emeld fel a kart, a léc vagy a deszka orra fel, állj fel, és csússz el egyenesen, aztán azonnal menj arrébb."], "snowboard": ["Csak az első láb legyen csatolva. Leszálláskor a hátsó lábad a hátsó kötés előtt a deszkán: ugyanaz a mozdulat, mint az egy lábbal csúszás."], "dont": ["Ne engedd fel a kart menet közben.", "A hátizsákot vedd le, és tedd az öledbe.", "Ha leesett valami, hagyd ott, és szólj a liftesnek."] }
+  ],
+  "days": {
+    "ski": [
+      { "day": 1, "goal": "Mozgás a lécen és megállás hóekével", "steps": ["Csúszás és fordulás sík terepen", "Felfelé lépcsőzés", "Egyenes csúszás kifutóra", "Megállás hóekével, tízszer egymás után"], "check": "Bármikor meg tudok állni hóekével a tanulópályán." },
+      { "day": 2, "goal": "Hóekés kanyar", "steps": ["Hóekében a súly az egyik lécre: arra felé kanyarodsz", "Kanyarok balra és jobbra, a lejtő aljáig", "Futószalag vagy kis húzólift használata"], "check": "Hóekében mindkét irányba tudok kanyarodni és megállni." },
+      { "day": 3, "goal": "Kanyarok összekötése az első kék pályán", "steps": ["Összekötött hóekés kanyarok", "Sebességszabályozás kanyarral, nem csak fékezéssel", "Ülőlift fel- és leszállás"], "check": "Végig tudok jönni a legkönnyebb kék pályán, megállás nélkül is." },
+      { "day": 4, "goal": "A kanyar végén zárulnak a lécek", "steps": ["A kanyar végén húzd a belső lécet a külső mellé", "Rövid szakaszok párhuzamos lécekkel keresztben a lejtőn", "Bot használata: koppintás a kanyar elején"], "check": "A kanyar végén párhuzamosan állnak a lécek." },
+      { "day": 5, "goal": "Magabiztos kék pálya", "steps": ["Hosszabb kék pálya több körben", "Megállás bárhol, ha kell", "Filmezd le magad, és nézd meg az elemzést"], "check": "Nyugodtan, félelem nélkül jövök le a kék pályán." }
+    ],
+    "snowboard": [
+      { "day": 1, "goal": "Egy lábbal csúszás és oldalcsúszás a hátsó élen", "steps": ["Egy lábbal csúszás sík terepen", "Felállás és esés gyakorlása", "Oldalcsúszás a hátsó élen, megállással"], "check": "A hátsó élen bármikor meg tudok állni." },
+      { "day": 2, "goal": "Oldalcsúszás az első élen és falevél", "steps": ["Oldalcsúszás az első élen", "Falevél a hátsó élen, aztán az első élen", "Futószalag használata"], "check": "Mindkét élen tudok oldalcsúszni és falevelezni." },
+      { "day": 3, "goal": "Az első kanyarok", "steps": ["Falevélből a deszka orrát lefelé fordítod, és átfordulsz a másik élre", "Kanyar először a könnyebbik irányba, aztán a másikba", "Húzólift vagy ülőlift gyakorlása"], "check": "Mindkét irányba megvan legalább egy kanyar." },
+      { "day": 4, "goal": "Kanyarok összekötése", "steps": ["Két-három kanyar egymás után megállás nélkül", "Nézz a kanyar irányába, a vállad és a fejed vezet", "Térd hajlítva, súly az első lábon"], "check": "Össze tudok kötni legalább három kanyart." },
+      { "day": 5, "goal": "Végig a kék pályán", "steps": ["Kék pálya több körben", "Sebességszabályozás kanyarral", "Filmezd le magad, és nézd meg az elemzést"], "check": "Végig tudok jönni a kék pályán, és tudom szabályozni a sebességem." }
+    ]
+  },
+  "rental": [
+    "Vékony, térd alá érő sízokniban menj a kölcsönzőbe, ne vastag pamutzokniban.",
+    "A cipő álló helyzetben elöl épp érintse a lábujjad, előredőlve a sarkad csússzon hátra, és ne emelkedjen fel.",
+    "Sétálj és hajolj előre benne néhány percig: ha valahol nyom vagy zsibbad, kérj másikat. Most még könnyű cserélni.",
+    "Síhez mondd meg a magasságod, a súlyod, a korod és a szinted: ebből állítják be a kötés kioldását.",
+    "Snowboardhoz mondd meg, melyik lábad van elöl (regular vagy goofy), és kérd, hogy állítsák be a kötésszöget kezdőknek.",
+    "Nézd meg, hogy a léc vagy a deszka alja és éle ne legyen sérült, és hogy a kötés rendesen záródik.",
+    "Kérj bukósisakot, és nézd meg, hogy a síszemüveged illik-e hozzá.",
+    "Kérdezd meg, meddig kell visszavinni, és mi a teendő, ha nem jó a cipő."
+  ],
+  "pistes": {
+    "colors": [
+      { "id": "learn", "name": "Tanulópálya (gyakran zöld)", "who": "Az első napok: futószalag, nagyon lankás lejtő, kifutóval." },
+      { "id": "blue", "name": "Kék", "who": "Könnyű pálya. Ha megvan a megállás és a kanyar, ide mehetsz." },
+      { "id": "red", "name": "Piros", "who": "Közepes, meredekebb részekkel. Ha a kéken már biztosan, párhuzamosan vagy összekötött kanyarokkal jössz." },
+      { "id": "black", "name": "Fekete", "who": "Nehéz, meredek, gyakran buckás vagy jeges. Haladóknak." }
+    ],
+    "signs": [
+      { "title": "Lezárt pálya", "text": "Keresztbe tett zsinór vagy tábla jelzi. Ne menj be: lavina-, robbantási vagy géphasználati veszély lehet." },
+      { "title": "Lassú zóna", "text": "Sárga tábla vagy háló, kezdők és gyerekek közelében. Itt tényleg lassíts." },
+      { "title": "Pálya széle", "text": "A pálya szélét jelző oszlopok (rudak): a jobb és bal oldaliak színe gyakran eltér. Ne menj ki közöttük." },
+      { "title": "Lavinaveszély", "text": "Sárga-fekete tábla vagy villogó fény. Pályán kívül életveszély: maradj a jelzett pályán." }
+    ],
+    "note": "A színek országonként kicsit eltérnek: az Alpokban a kék-piros-fekete a megszokott, máshol van zöld is. Ugyanaz a szín két síterepen nem ugyanolyan nehéz."
+  },
+  "glossary": [
+    { "term": "Hóeke", "def": "Síen a lécek vége szét, az orruk közel: fékez és lassít. A kezdők első technikája." },
+    { "term": "Párhuzamos kanyar", "def": "Síen a két léc végig egymás mellett, egy irányba néz a kanyarban." },
+    { "term": "Él", "def": "A léc vagy a deszka acélszéle. Ezzel fogsz a havon; élre állsz, amikor megdöntöd." },
+    { "term": "Élváltás", "def": "Átfordulás az egyik élről a másikra: ez a kanyar kezdete." },
+    { "term": "Carving", "def": "Csúsztatás nélküli, élen vezetett kanyar: a léc vagy a deszka vékony vonalat húz a hóban." },
+    { "term": "Csúsztatott kanyar", "def": "A kanyarban a léc vagy a deszka részben oldalra csúszik. Kezdőként ez a természetes." },
+    { "term": "Regular és goofy", "def": "Snowboardon a bal láb elöl: regular; a jobb láb elöl: goofy." },
+    { "term": "Hátsó él és első él", "def": "Snowboardon a sarkad felőli él a hátsó (heelside), a lábujjad felőli az első (toeside)." },
+    { "term": "Oldalcsúszás", "def": "Snowboardon keresztben a lejtőn, egy élen lecsúszás: a kezdők fékezése." },
+    { "term": "Falevél", "def": "Snowboardon oldalcsúszás közben jobbra-balra cikázás, kanyar nélkül." },
+    { "term": "Switch", "def": "Fordított állásban csúszni: síen hátrafelé, snowboardon a másik lábbal elöl." },
+    { "term": "Kötés (DIN)", "def": "Síen a kötés kioldási erőssége. A súlyod, magasságod, korod, tudásod és a cipőd alapján állítják be." },
+    { "term": "Flex", "def": "A cipő, a léc vagy a deszka keménysége. Kezdőknek a puhább elnézőbb." },
+    { "term": "Csákányos és tányéros lift", "def": "Húzólift: nem ülsz le, hanem állva húz fel." },
+    { "term": "Kifutó", "def": "A lejtő alján sík rész, ahol magától lelassulsz és megállsz." }
+  ],
+  "fear": [
+    { "title": "Lélegezz ki hosszan", "text": "Ijedtségnél visszatartod a lélegzeted, és megmerevedsz. Lassú, hosszú kilégzés: a tested ellazul, és jobban irányítod a lécet vagy a deszkát." },
+    { "title": "Nézz oda, ahova menni akarsz", "text": "Ha a fát nézed, arra mész. Nézz a kanyar kijáratára, a következő szabad hóra." },
+    { "title": "Kisebb lépést válassz", "text": "A meredek rész ijesztő? Menj le oldalcsúszással vagy hóekével keresztben, vagy válassz könnyebb pályát. Nem kell mindent ma." },
+    { "title": "A meredeken menj előre", "text": "Félelemben hátradőlsz, de így gyorsulsz, és nem fog az él. Térd és boka előre, kezek előre: ez ad irányítást." },
+    { "title": "Állj meg a pálya szélén", "text": "Ha sok, állj meg biztonságos, belátható helyen a szélén, és pihenj. Senki nem siettet." },
+    { "title": "A fáradtság a legnagyobb ellenség", "text": "A legtöbb kezdő baleset a nap végén történik. Ha remeg a combod, az utolsó kört hagyd ki." }
+  ],
+  "tips": {
+    "ski": ["Térd és boka enyhén hajlítva, mintha egy alacsony széken ülnél.", "Kezek előre, mintha egy tálcát vinnél magad előtt.", "Nézz előre a kanyar kijáratára, ne a lécedre.", "Hóekében a súly a külső lécre: arra felé kanyarodsz el.", "Érezd a cipő nyelvét a sípcsontodon.", "Lassíts kanyarral, ne csak fékezéssel."],
+    "snowboard": ["Térd hajlítva, a súly inkább az első lábon.", "A vállad és a fejed vezet: nézz a kanyar irányába.", "Oldalcsúszásban emeld a lábujjad, és a hátsó él megfog.", "Ne dőlj hátra a meredeken: menj előre a deszkával.", "Karok lazán a deszka felett, ne hadonássz.", "A kanyar elején a deszka orra lefelé fordul: engedd."]
+  }
+}

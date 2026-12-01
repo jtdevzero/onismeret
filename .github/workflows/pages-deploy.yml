@@ -1,14 +1,12 @@
-name: GitHub Pages – közzététel
+name: Társasest QA és éles ellenőrzés
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: github-pages
+  group: tarsas-qa-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -19,7 +17,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tarsas/tests/v2-smoke.test.cjs
-      - run: npm install --no-save playwright@1.56.1
+      - run: node --test tarsas/tests/launchpad.test.cjs tarsas/tests/profiles.test.cjs tarsas/kozos-kviz/test.mjs
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Start preview server
         run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/party-server.log 2>&1 &
@@ -32,7 +31,22 @@ jobs:
           cat /tmp/party-server.log
           exit 1
       - name: Verify mobile game screens and dilemma voting
-        run: node tarsas/tests/mobile-smoke.cjs
+        run: |
+          node tarsas/tests/mobile-smoke.cjs
+          node tarsas/tests/viewport-audit.cjs
+          node tarsas/kozos-kviz/scoring-browser.cjs
+          node tarsas/kozos-kviz/tv-browser.cjs
+          node tarsas/kozos-kviz/managed-browser.mjs
+          node tarsas/kozos-kviz/local-browser.cjs
+          node tarsas/kozos-kviz/bank-browser.cjs
+          node tarsas/kozos-kviz/design-browser.cjs
+          node tarsas/kozos-kviz/copy-badges-browser.cjs
+          node tarsas/kozos-kviz/entry-theme-browser.cjs
+          node tarsas/kozos-kviz/answer-flow-browser.cjs
+          node tarsas/kozos-kviz/screen-topics-browser.cjs
+          node tarsas/tests/visual-feedback-flow.cjs
+          node tarsas/tests/theme-feedback-browser.cjs
+          node tarsas/tests/new-games-browser.cjs
       - name: Save screenshots on any outcome
         if: always()
         uses: actions/upload-artifact@v4
@@ -47,31 +61,29 @@ jobs:
           node --check paros/app.js
           node --check tarsas/sw.js
           node --check paros/sw.js
-  deploy:
-    needs: verify
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
   live-check:
-    needs: deploy
+    # GitHub Pages already deploys from the main branch. A second deployment
+    # races the automatic one and GitHub rejects it with HTTP 400.
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - name: Verify published GitHub Pages routes
         run: |
           set -eu
           BASE="https://jtdevzero.github.io/onismeret"
-          for route in tarsas/ paros/ tarsas/activity18/ tarsas/homlok/ tarsas/atkozott/ tarsas/harry-potter/; do
+          for route in tarsas/ tarsas-studio/ paros/ tarsas/kozos-kviz/ tarsas/activity18/ tarsas/homlok/ tarsas/atkozott/ tarsas/harry-potter/; do
             echo "Checking $BASE/$route"
             curl --fail --location --retry 5 --retry-delay 3 --retry-connrefused --silent --show-error "$BASE/$route" -o /tmp/page.html
             test -s /tmp/page.html
           done
+          for i in $(seq 1 36); do
+            curl --fail --location --silent --show-error "$BASE/tarsas/" -o /tmp/tarsas-live.html
+            curl --fail --location --silent --show-error "$BASE/tarsas-studio/" -o /tmp/studio-live.html
+            curl --fail --location --silent --show-error "$BASE/tarsas/kozos-kviz/helyi.html" -o /tmp/quiz-live.html
+            if grep -q 'local-app.mjs?v=73' /tmp/quiz-live.html && grep -q 'studio.css?v=73' /tmp/tarsas-live.html && grep -q 'recovery.js?v=55' /tmp/studio-live.html; then
+              echo 'Published Társasest Kvízaréna v73 verified'; exit 0
+            fi
+            sleep 10
+          done
+          echo 'The automatic Pages deployment did not serve v73 within six minutes' >&2
+          exit 1

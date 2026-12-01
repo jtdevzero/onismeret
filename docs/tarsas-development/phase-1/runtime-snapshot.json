@@ -1,0 +1,958 @@
+{
+  "tarsas": {
+    "games": [
+      {
+        "id": "impostor",
+        "name": "Impostor",
+        "emo": "🕵️",
+        "c": "#ff5d6c",
+        "desc": "Egy valaki nem tudja a titkos szót. Ki az?",
+        "min": 3,
+        "max": 24,
+        "time": 10,
+        "difficulty": "Könnyű",
+        "tags": [
+          "blöff",
+          "beszélgetős"
+        ]
+      },
+      {
+        "id": "never",
+        "name": "Én még soha nem…",
+        "emo": "🙈",
+        "c": "#ffcf3f",
+        "desc": "Vallomások, kínos sztorik, nevetés.",
+        "min": 2,
+        "max": 24,
+        "time": 10,
+        "difficulty": "Könnyű",
+        "tags": [
+          "beszélgetős",
+          "laza"
+        ]
+      },
+      {
+        "id": "likely",
+        "name": "Ki a legvalószínűbb?",
+        "emo": "👉",
+        "c": "#4ad6e6",
+        "desc": "Háromra mindenki mutat valakire.",
+        "min": 3,
+        "max": 24,
+        "time": 10,
+        "difficulty": "Könnyű",
+        "tags": [
+          "beszélgetős",
+          "laza"
+        ]
+      },
+      {
+        "id": "bomb",
+        "name": "Szóbomba",
+        "emo": "💣",
+        "c": "#ff8a3d",
+        "desc": "Mondj egy szót, és add tovább, mielőtt robban!",
+        "min": 2,
+        "max": 24,
+        "time": 5,
+        "difficulty": "Könnyű",
+        "tags": [
+          "pörgős",
+          "szavak"
+        ]
+      },
+      {
+        "id": "wolf",
+        "name": "Vérfarkas",
+        "emo": "🐺",
+        "c": "#a98bff",
+        "desc": "Mesélő app titkos szerepekkel, Maffia témában is.",
+        "min": 5,
+        "max": 24,
+        "time": 30,
+        "difficulty": "Összetettebb",
+        "tags": [
+          "blöff",
+          "taktika"
+        ],
+        "extra": "+ 1 mesélő"
+      },
+      {
+        "id": "codes",
+        "name": "Kódnevek",
+        "emo": "🔤",
+        "c": "#4aa8ff",
+        "desc": "Két csapat, egyszavas tippek, 25 kártya.",
+        "min": 4,
+        "max": 24,
+        "time": 20,
+        "difficulty": "Közepes",
+        "tags": [
+          "szavak",
+          "taktika"
+        ]
+      },
+      {
+        "id": "taboo",
+        "name": "Kerülőút",
+        "emo": "🗣️",
+        "c": "#ffb55d",
+        "desc": "Magyarázd el a szót a tiltott kifejezések nélkül!",
+        "min": 4,
+        "max": 24,
+        "time": "10–20 perc",
+        "difficulty": "Könnyű",
+        "tags": [
+          "csapat",
+          "pörgős",
+          "szavak"
+        ]
+      },
+      {
+        "id": "act",
+        "name": "Mutasd!",
+        "emo": "🎭",
+        "c": "#ee8bdd",
+        "desc": "Mutogasd el a feladványt, a csapatod találja ki!",
+        "min": 4,
+        "max": 24,
+        "time": "10–20 perc",
+        "difficulty": "Könnyű",
+        "tags": [
+          "csapat",
+          "pörgős",
+          "mozgás"
+        ]
+      },
+      {
+        "id": "wave",
+        "name": "Közös hullám",
+        "emo": "〰️",
+        "c": "#59dfb3",
+        "desc": "Két külön szóból induljatok, amíg ugyanazt nem mondjátok.",
+        "min": 2,
+        "max": 24,
+        "time": "5–10 perc",
+        "difficulty": "Könnyű",
+        "tags": [
+          "kooperatív",
+          "nyugodt",
+          "szavak"
+        ]
+      },
+      {
+        "id": "story",
+        "name": "Sztorilánc",
+        "emo": "📜",
+        "c": "#ffb17e",
+        "desc": "Csak az előző mondatot látod. Mi sül ki a közös történetből?",
+        "min": 3,
+        "max": 24,
+        "time": "10–20 perc",
+        "difficulty": "Könnyű",
+        "tags": [
+          "kreatív",
+          "nyugodt",
+          "kooperatív"
+        ]
+      },
+      {
+        "id": "bluff",
+        "name": "Kamulexikon",
+        "emo": "🎭",
+        "c": "#f0a6ff",
+        "desc": "Írj hihető kamut, és találd meg az igazat!",
+        "min": 3,
+        "max": 12,
+        "time": "15–25 perc",
+        "difficulty": "Közepes",
+        "tags": [
+          "blöff",
+          "beszélgetés",
+          "baráti"
+        ]
+      },
+      {
+        "id": "scale",
+        "name": "Skála",
+        "emo": "🎚️",
+        "c": "#d7a4ff",
+        "desc": "Egy titkos pont, egy példa: eltaláljátok, mire gondolt?",
+        "min": 3,
+        "max": 24,
+        "time": 15,
+        "difficulty": "Könnyű",
+        "tags": [
+          "csapat",
+          "beszélgetős",
+          "családi"
+        ]
+      },
+      {
+        "id": "estimate",
+        "name": "Becsüld meg!",
+        "emo": "🔢",
+        "c": "#66dbb2",
+        "desc": "Titkos számtippek: a legközelebbi válasz nyer.",
+        "min": 2,
+        "max": 24,
+        "time": 15,
+        "difficulty": "Könnyű",
+        "tags": [
+          "versengő",
+          "kvíz",
+          "családi"
+        ]
+      },
+      {
+        "id": "dreams",
+        "name": "Álomképek",
+        "emo": "🌙",
+        "c": "#c7a0ff",
+        "desc": "Egy kép, egy sejtelmes mondat. Melyikre gondolt a mesélő?",
+        "min": 3,
+        "max": 6,
+        "time": 20,
+        "difficulty": "Közepes",
+        "tags": [
+          "kreatív",
+          "asszociáció",
+          "beszélgetős"
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "Impostor",
+        "href": null,
+        "action": "nav",
+        "view": "impostor",
+        "min": "3",
+        "max": "24",
+        "time": "10",
+        "adult": "false"
+      },
+      {
+        "title": "Én még soha nem…",
+        "href": null,
+        "action": "nav",
+        "view": "never",
+        "min": "2",
+        "max": "24",
+        "time": "10",
+        "adult": "false"
+      },
+      {
+        "title": "Ki a legvalószínűbb?",
+        "href": null,
+        "action": "nav",
+        "view": "likely",
+        "min": "3",
+        "max": "24",
+        "time": "10",
+        "adult": "false"
+      },
+      {
+        "title": "Szóbomba",
+        "href": null,
+        "action": "nav",
+        "view": "bomb",
+        "min": "2",
+        "max": "24",
+        "time": "5",
+        "adult": "false"
+      },
+      {
+        "title": "Vérfarkas",
+        "href": null,
+        "action": "nav",
+        "view": "wolf",
+        "min": "5",
+        "max": "24",
+        "time": "30",
+        "adult": "false"
+      },
+      {
+        "title": "Kódnevek",
+        "href": null,
+        "action": "nav",
+        "view": "codes",
+        "min": "4",
+        "max": "24",
+        "time": "20",
+        "adult": "false"
+      },
+      {
+        "title": "Kerülőút",
+        "href": null,
+        "action": "nav",
+        "view": "taboo",
+        "min": "4",
+        "max": "24",
+        "time": "20",
+        "adult": "false"
+      },
+      {
+        "title": "Mutasd!",
+        "href": null,
+        "action": "nav",
+        "view": "act",
+        "min": "4",
+        "max": "24",
+        "time": "20",
+        "adult": "false"
+      },
+      {
+        "title": "Közös hullám",
+        "href": null,
+        "action": "nav",
+        "view": "wave",
+        "min": "2",
+        "max": "24",
+        "time": "10",
+        "adult": "false"
+      },
+      {
+        "title": "Sztorilánc",
+        "href": null,
+        "action": "nav",
+        "view": "story",
+        "min": "3",
+        "max": "24",
+        "time": "20",
+        "adult": "false"
+      },
+      {
+        "title": "Kamulexikon",
+        "href": null,
+        "action": "nav",
+        "view": "bluff",
+        "min": "3",
+        "max": "12",
+        "time": "25",
+        "adult": "false"
+      },
+      {
+        "title": "Skála",
+        "href": null,
+        "action": "nav",
+        "view": "scale",
+        "min": "3",
+        "max": "24",
+        "time": "15",
+        "adult": "false"
+      },
+      {
+        "title": "Becsüld meg!",
+        "href": null,
+        "action": "nav",
+        "view": "estimate",
+        "min": "2",
+        "max": "24",
+        "time": "15",
+        "adult": "false"
+      },
+      {
+        "title": "Álomképek",
+        "href": null,
+        "action": "nav",
+        "view": "dreams",
+        "min": "3",
+        "max": "6",
+        "time": "20",
+        "adult": "false"
+      },
+      {
+        "title": "Activity 18+",
+        "href": "activity18/",
+        "min": "2",
+        "max": "24",
+        "time": "20",
+        "adult": "true"
+      },
+      {
+        "title": "Homlokra!",
+        "href": "homlok/",
+        "min": "2",
+        "max": "24",
+        "time": "10",
+        "adult": "false"
+      },
+      {
+        "title": "Harry Potter-kvíz",
+        "href": "harry-potter/",
+        "min": "1",
+        "max": "24",
+        "time": "15",
+        "adult": "false"
+      },
+      {
+        "title": "Átkozott döntések",
+        "href": "atkozott/",
+        "min": "2",
+        "max": "24",
+        "time": "10",
+        "adult": "true"
+      },
+      {
+        "title": "5 másodperced van!",
+        "href": "quickfive/",
+        "min": "2",
+        "max": "16",
+        "time": "15",
+        "adult": "false"
+      },
+      {
+        "title": "Mini Arcade",
+        "href": "arcade/",
+        "min": "2",
+        "max": "16",
+        "time": "20",
+        "adult": "false"
+      }
+    ],
+    "data": {
+      "impostor": {
+        "allat": {
+          "name": "Állatok",
+          "count": 34,
+          "spicy": false
+        },
+        "etel": {
+          "name": "Étel és ital",
+          "count": 30,
+          "spicy": false
+        },
+        "hely": {
+          "name": "Helyek",
+          "count": 30,
+          "spicy": false
+        },
+        "munka": {
+          "name": "Foglalkozások",
+          "count": 30,
+          "spicy": false
+        },
+        "targy": {
+          "name": "Tárgyak",
+          "count": 30,
+          "spicy": false
+        },
+        "mese": {
+          "name": "Mesék és filmek",
+          "count": 30,
+          "spicy": false
+        },
+        "sport": {
+          "name": "Sport és hobbi",
+          "count": 30,
+          "spicy": false
+        }
+      },
+      "helyszinek": 26,
+      "never": {
+        "light": {
+          "name": "Light",
+          "count": 25,
+          "spicy": false
+        },
+        "buli": {
+          "name": "Buli",
+          "count": 20,
+          "spicy": false
+        },
+        "utazas": {
+          "name": "Utazás",
+          "count": 15,
+          "spicy": false
+        },
+        "kinos": {
+          "name": "Kínos",
+          "count": 18,
+          "spicy": false
+        },
+        "pikans": {
+          "name": "Pikáns 18+",
+          "count": 20,
+          "spicy": true
+        },
+        "uj_kalandok": {
+          "name": "Kalandok és bakik",
+          "count": 12,
+          "spicy": false
+        },
+        "uj_barati": {
+          "name": "Barátok között",
+          "count": 12,
+          "spicy": false
+        }
+      },
+      "likely": {
+        "normal": {
+          "name": "Vegyes",
+          "count": 59,
+          "spicy": false
+        },
+        "pikans": {
+          "name": "Pikáns 18+",
+          "count": 20,
+          "spicy": true
+        },
+        "uj_kaosz": {
+          "name": "Káoszkommandó",
+          "count": 12,
+          "spicy": false
+        },
+        "uj_szuperero": {
+          "name": "Titkos szupererők",
+          "count": 12,
+          "spicy": false
+        }
+      },
+      "bomb": {
+        "betu": {
+          "count": 0,
+          "spicy": false
+        },
+        "resz": {
+          "count": 0,
+          "spicy": false
+        },
+        "kat": {
+          "count": 0,
+          "spicy": false
+        }
+      },
+      "wolfSkins": {
+        "farkas": {
+          "name": "Vérfarkas",
+          "count": 0,
+          "spicy": false
+        },
+        "maffia": {
+          "name": "Maffia",
+          "count": 0,
+          "spicy": false
+        }
+      },
+      "wolfRoles": {
+        "farkas": {
+          "count": 0,
+          "spicy": false
+        },
+        "latno": {
+          "count": 0,
+          "spicy": false
+        },
+        "gyogyito": {
+          "count": 0,
+          "spicy": false
+        },
+        "boszi": {
+          "count": 0,
+          "spicy": false
+        },
+        "vadasz": {
+          "count": 0,
+          "spicy": false
+        },
+        "falusi": {
+          "count": 0,
+          "spicy": false
+        }
+      },
+      "codes": 212,
+      "CODES_VERSION": 1
+    }
+  },
+  "paros": {
+    "total": 1472,
+    "games": [
+      {
+        "id": "closer",
+        "graded": true,
+        "name": "Közelebb hozzád",
+        "symbol": "☕",
+        "desc": "Kérdések, amelyekből beszélgetés lesz. Lépésről lépésre személyesebben.",
+        "type": "talk",
+        "time": "10–20 perc",
+        "adult": false,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": false,
+            "count": 48
+          },
+          {
+            "id": "valentin",
+            "name": "Valentin-nap",
+            "adult": false,
+            "count": 12
+          },
+          {
+            "id": "evfordulo",
+            "name": "Évforduló",
+            "adult": false,
+            "count": 12
+          },
+          {
+            "id": "nyaralas",
+            "name": "Nyaralás",
+            "adult": false,
+            "count": 12
+          },
+          {
+            "id": "elsorandi",
+            "name": "Első randi",
+            "adult": false,
+            "count": 12
+          },
+          {
+            "id": "abszurd",
+            "name": "Nevessünk! · abszurd kérdések",
+            "adult": false,
+            "count": 24
+          }
+        ]
+      },
+      {
+        "id": "radar",
+        "name": "Flörtradar",
+        "symbol": "✦",
+        "desc": "Külön választotok, együtt fedezitek fel, miben vagytok egy hullámhosszon.",
+        "type": "radar",
+        "time": "5–10 perc",
+        "adult": false,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": false,
+            "count": 48
+          },
+          {
+            "id": "chemistry",
+            "name": "Kémia · 18+",
+            "adult": true,
+            "count": 48
+          },
+          {
+            "id": "fire",
+            "name": "Tűzpróba · mocskos 18+",
+            "adult": true,
+            "count": 100
+          },
+          {
+            "id": "dilemmas",
+            "name": "Lehetetlen döntések · vicces",
+            "adult": false,
+            "count": 24
+          }
+        ]
+      },
+      {
+        "id": "truth",
+        "name": "Igazság vagy kihívás",
+        "symbol": "♧",
+        "desc": "Őszinte mondatok és játékos, romantikus ötletek. Bármelyik kör passzolható.",
+        "type": "truth",
+        "time": "10–15 perc",
+        "adult": false,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": false,
+            "count": 96
+          },
+          {
+            "id": "spark",
+            "name": "Flört és szikra · 18+",
+            "adult": true,
+            "count": 96
+          },
+          {
+            "id": "naughty",
+            "name": "Mocskos · 18+",
+            "adult": true,
+            "count": 200
+          }
+        ]
+      },
+      {
+        "id": "match",
+        "name": "Igen, nem, talán",
+        "symbol": "◒",
+        "desc": "Kíváncsiság, közös ötletek. A végén kizárólag a kölcsönös igenek látszanak.",
+        "type": "match",
+        "time": "5–10 perc",
+        "adult": true,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": true,
+            "count": 48
+          },
+          {
+            "id": "desires",
+            "name": "Vágyak, közös igenek · 18+",
+            "adult": true,
+            "count": 48
+          },
+          {
+            "id": "wishlist",
+            "name": "Mocskos kívánságlista · 18+",
+            "adult": true,
+            "count": 100
+          }
+        ]
+      },
+      {
+        "id": "honest",
+        "name": "Szexről őszintén",
+        "symbol": "♡",
+        "desc": "Nyugodt beszélgetés a közelségről, vágyakról, határokról és figyelemről.",
+        "type": "talk",
+        "time": "15–25 perc",
+        "adult": true,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": true,
+            "count": 48
+          },
+          {
+            "id": "intimacy",
+            "name": "Intimitásról nyíltan · 18+",
+            "adult": true,
+            "count": 48
+          },
+          {
+            "id": "frank",
+            "name": "Szex, kertelés nélkül · 18+",
+            "adult": true,
+            "count": 100
+          },
+          {
+            "id": "taboo",
+            "name": "Tabuk nélkül · 18+",
+            "adult": true,
+            "count": 120
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "name": "Mennyire ismersz?",
+        "symbol": "◎",
+        "desc": "Mit választanál te, és mit gondolsz a másikról? Titkos tippek, közös felfedés.",
+        "type": "quiz",
+        "time": "10–15 perc",
+        "adult": false,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": false,
+            "count": 48
+          }
+        ]
+      },
+      {
+        "id": "memories",
+        "name": "Emlékösvény",
+        "symbol": "❧",
+        "desc": "Közös történetek, elfelejtett apróságok és pillanatok, amiket újra felidéznétek.",
+        "type": "talk",
+        "time": "10–20 perc",
+        "adult": false,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": false,
+            "count": 48
+          }
+        ]
+      },
+      {
+        "id": "future",
+        "name": "Jövőnk mozaikja",
+        "symbol": "◇",
+        "desc": "Kis közös tervek és nagy ötletek. Miről álmodtok, és mi lehet az első lépés?",
+        "type": "talk",
+        "time": "15–25 perc",
+        "adult": false,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": false,
+            "count": 48
+          }
+        ]
+      },
+      {
+        "id": "bucket",
+        "name": "Közös bakancslista",
+        "symbol": "☀",
+        "desc": "Válasszatok titokban programötleteket. A közös listára csak a két igen kerül.",
+        "type": "match",
+        "time": "5–10 perc",
+        "adult": false,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": false,
+            "count": 48
+          }
+        ]
+      },
+      {
+        "id": "spin",
+        "spin": true,
+        "name": "Pajzán pörgető",
+        "symbol": "✺",
+        "desc": "Egy pörgetés: mit, hol és meddig. Ti döntitek el, belefér-e.",
+        "type": "talk",
+        "time": "5–15 perc",
+        "adult": true,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": true,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "dice",
+        "dice": true,
+        "name": "Póz- és helyszínkocka",
+        "symbol": "⚄",
+        "desc": "Egy dobás: póz, hely a lakásban és időtartam. Csak ha mindkettőtöknek belefér.",
+        "type": "talk",
+        "time": "10–30 perc",
+        "adult": true,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": true,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "jackpot",
+        "name": "Vágyjackpot",
+        "symbol": "⚄",
+        "desc": "Három neonfényes kocka, közös feladatok és a saját jackpototok. Egy telefon, két játékos.",
+        "type": "jackpot",
+        "time": "10–30 perc",
+        "adult": true,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": true,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "wish",
+        "name": "Titkos kívánság",
+        "symbol": "✧",
+        "desc": "Mindketten titokban leírtok egy kívánságot. Csak akkor derül ki, ha ugyanarra vágytok.",
+        "type": "wish",
+        "time": "5 perc",
+        "adult": true,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": true,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "scene",
+        "name": "Szerepjáték",
+        "symbol": "◐",
+        "desc": "Két szerep, egy helyszín, egy kezdőmondat és egy csavar félidőben. Ti írjátok tovább.",
+        "type": "talk",
+        "time": "20–40 perc",
+        "adult": true,
+        "packs": [
+          {
+            "id": "base",
+            "name": "Alapcsomag",
+            "adult": true,
+            "count": 12
+          }
+        ]
+      }
+    ],
+    "data": {
+      "closer": 48,
+      "honest": 48,
+      "truth": 48,
+      "dare": 48,
+      "radar": 48,
+      "match": 48,
+      "quiz": 48,
+      "memories": 48,
+      "future": 48,
+      "bucket": 48
+    },
+    "scenes": 12,
+    "jackpot": [
+      {
+        "id": "kiss",
+        "name": "Csók",
+        "count": 6
+      },
+      {
+        "id": "hug",
+        "name": "Ölelés",
+        "count": 6
+      },
+      {
+        "id": "massage",
+        "name": "Masszázs",
+        "count": 6
+      },
+      {
+        "id": "compliment",
+        "name": "Bók",
+        "count": 6
+      },
+      {
+        "id": "moment",
+        "name": "Közös pillanat",
+        "count": 6
+      },
+      {
+        "id": "surprise",
+        "name": "Meglepetés",
+        "count": 6
+      }
+    ],
+    "preferences": {
+      "namesOnlyKey": "paros.preferences.v1",
+      "optionalKeys": [
+        "paros.together.v1",
+        "paros.marks.v1",
+        "paros.custom.v1",
+        "paros.favorite-games.v1"
+      ]
+    }
+  }
+}

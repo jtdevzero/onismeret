@@ -8,6 +8,15 @@ const SKEY = 'tarsas.v1', RKEY = 'tarsas.run.v1';
 const S = Object.assign({ players: [], settings: { spicy: false, sound: true, vibrate: true, tts: true, revealRole: true } }, read(localStorage, SKEY));
 S.settings = Object.assign({ spicy: false, sound: true, vibrate: true, tts: true, revealRole: true }, S.settings);
 const R = Object.assign({ view: 'home', back: 'home', games: {}, results: [] }, read(sessionStorage, RKEY));
+// Merge legacy session results with the durable, non-sensitive score history.
+// Existing sessions win on matching IDs so an in-progress score update survives.
+const HISTORY_KEY = 'tarsas.results.v1';
+const savedResults = read(localStorage, HISTORY_KEY);
+const resultMap = new Map();
+for (const result of [...(Array.isArray(savedResults) ? savedResults : []), ...(Array.isArray(R.results) ? R.results : [])]) {
+  if (result && typeof result.id === 'string' && result.id.length <= 100 && typeof result.game === 'string' && Array.isArray(result.entries) && Number.isFinite(Number(result.at))) resultMap.set(result.id, result);
+}
+R.results = [...resultMap.values()].sort((a,b)=>a.at-b.at).slice(-100);
 const TICKERS = {}, PRIVACY = [];
 let privacyCovered = false;
 function recordResult(game, entries) {
@@ -27,6 +36,7 @@ function updateResult(s, game, entries) {
 function read(store, key) { try { return JSON.parse(store.getItem(key)) || {}; } catch (e) { return {}; } }
 function save() {
   try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {}
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(R.results)); } catch (e) {}
   try { sessionStorage.setItem(RKEY, JSON.stringify(R)); } catch (e) {}
 }
 
@@ -54,7 +64,7 @@ const GAMES = {
 let AC = null;
 function audio() {
   if (!S.settings.sound) return null;
-  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return null; }
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume()?.catch?.(()=>{}); if(navigator.audioSession) {try{navigator.audioSession.type='playback';}catch{}} } catch (e) { return null; }
   return AC;
 }
 function beep(freq = 880, dur = 0.06, vol = 0.25, type = 'square') {
@@ -169,7 +179,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
-  const fn = A[e.target.dataset.a]; if (fn) { fn(e.target); save(); render(); }
+  const fn = A[e.target.dataset.a]; if (fn && fn(e.target) !== false) { save(); render(); }
 });
 
 /* ---------- Render ---------- */
@@ -177,6 +187,7 @@ function render() {
   clearTimeout(render.t);
   const v = R.view;
   document.body.dataset.view = v;
+  document.body.dataset.bombState=v==='bomb'?(R.games.bomb?.phase||'setup'):'';
   document.getElementById('back').hidden = v === 'home';
   document.getElementById('title').textContent = GAMES[v] ? GAMES[v].name : ({ players: 'Társaság', settings: 'Beállítások', codekey: 'Kémfőnöki kulcs' }[v] || 'Társasest');
   document.documentElement.style.setProperty('--c', GAMES[v] ? GAMES[v].c : (v === 'codekey' ? GAMES.codes.c : '#ffcf3f'));
@@ -185,7 +196,7 @@ function render() {
     $app.innerHTML = '<div class="bigcard"><div class="huge">🔒</div><h2>A játék elrejtve</h2><p class="muted">A megfelelő játékosnál van a telefon?</p></div><button class="btn primary big" data-a="privacyResume">Folytatás</button>';
     after = null; return;
   }
-  $app.innerHTML = fn();
+  $app.innerHTML = (V.clubNav && ['home','library','players','settings'].includes(v) ? V.clubNav(v) : '') + fn();
   if (after) { const f = after; after = null; f(); }
   tick();
 }
@@ -243,7 +254,7 @@ function crewLine(min) {
 /* ---------- Beállítások ---------- */
 V.settings = () => {
   const t = (k, label, sub) => `<label class="toggle"><span>${label}${sub ? `<br><span class="muted small">${sub}</span>` : ''}</span><input type="checkbox" data-a="setting" data-v="${k}" ${S.settings[k] ? 'checked' : ''}></label>`;
-  return `<div class="panel">
+  return `<div class="panel"><h2>Megjelenés és jelzések</h2><div class="theme-choices" role="group" aria-label="Megjelenés"><button data-a="theme" data-v="light" data-theme-choice="light" aria-pressed="${window.TarsasTheme?.get()!=='dark'}">Világos mód</button><button data-a="theme" data-v="dark" data-theme-choice="dark" aria-pressed="${window.TarsasTheme?.get()==='dark'}">Esti mód</button></div><button class="btn ghost" data-a="feedbackTest">Hang és rezgés kipróbálása</button><p id="feedbackTestStatus" class="muted small" role="status">A próbahanghoz a média hangereje is legyen bekapcsolva.</p>
     ${t('spicy', 'Pikáns 18+ kártyák', 'Megjelenik egy külön pikáns csomag az „Én még soha nem” és a „Ki a legvalószínűbb” játékban.')}
     <hr>${t('sound', 'Hangok', 'Ketyegés, robbanás, időzítő.')}
     <hr>${t('vibrate', 'Rezgés', vibrationSupported() ? 'Támogatott böngészőben a Szóbomba minden ketyegésnél röviden rezeg.' : 'Ez a böngésző nem támogatja a folyamatos rezgést (például iPhone). iPhone-on, iOS 18-tól koppintáskor rövid rezgés jelez, például a Szóbomba indításakor és a vesztes kiválasztásakor; a ketyegést és a robbanást a hang és a vizuális pulzálás jelzi.')}
@@ -255,6 +266,8 @@ V.settings = () => {
     <button class="btn ghost" data-a="resetGames">Minden játék nullázása</button></div>
   <p class="muted small center">A nevek és beállítások csak ezen a telefonon tárolódnak.</p>`;
 };
+A.theme = value => { window.TarsasTheme?.set(value); };
+A.feedbackTest = () => {const status=document.getElementById('feedbackTestStatus');if(!S.settings.sound){status.textContent='A Hangok kapcsoló ki van kapcsolva.';return false;}beep(660,.12,.18,'sine');setTimeout(()=>beep(880,.15,.18,'sine'),160);buzz(40);status.textContent='Próbahang elindítva. Ha nem hallod, ellenőrizd a média hangerejét.';return false;};
 A.setting = (k, el) => {
   if (!Object.hasOwn(S.settings, k)) return;
   S.settings[k] = !!el.checked;
@@ -314,13 +327,26 @@ function tick() {
     const left = Math.max(0, t.end - Date.now());
     const el = document.getElementById('tmr');
     if (el) { el.textContent = fmt(left); el.classList.toggle('done', left === 0); }
-    if (left === 0 && !t.rang) { t.rang = true; save(); alarm(); }
+    if (left === 0 && !t.rang) { t.rang = true; save(); if (document.visibilityState !== 'hidden') alarm(); }
   }
+  // A háttérben is az abszolút végidő számít, de nem indítunk hangot vagy animációt.
+  if (document.visibilityState === 'hidden') return;
   if (R.view === 'bomb') bombTick(s);
   if (R.view === 'likely') likelyTick(s);
   if (TICKERS[R.view]) TICKERS[R.view](s);
 }
-setInterval(tick, 100);
+// A gyors játékoknak 100 ms, az általános időzítőknek 250 ms,
+// a statikus nézeteknek 1 s elegendő. Háttérben nincs fölösleges 10 Hz-es ciklus.
+function scheduleTick() {
+  tick();
+  const s = g();
+  const fast = (R.view === 'bomb' && s?.phase === 'armed') ||
+    (R.view === 'likely' && s?.phase === 'count') ||
+    (TICKERS[R.view] && s?.phase === 'play');
+  const delay = document.visibilityState === 'hidden' ? 1000 : fast ? 100 : s?.timer && !s.timer.paused ? 250 : 1000;
+  setTimeout(scheduleTick, delay);
+}
+scheduleTick();
 
 const stepper = (a, val, min, max) => `<div class="stepper"><button data-a="${a}" data-v="-1" ${val <= min ? 'disabled' : ''}>−</button><b>${val}</b><button data-a="${a}" data-v="1" ${val >= max ? 'disabled' : ''}>+</button></div>`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -560,13 +586,13 @@ V.bomb = () => {
     <div class="bigcard">
       <div class="kicker">${esc(s.prompt.k)}</div>
       <div class="huge" style="font-size:clamp(36px,12vw,64px)">${esc(s.prompt.t)}</div>
-      <div class="bomb" id="bombEmo" aria-hidden="true">💣</div><p class="bomb-feedback" id="bombFeedback" aria-live="off">Ketyeg a bomba…</p>
+      <div class="bomb" id="bombEmo" aria-hidden="true"><span class="bomb-shell"></span><span class="bomb-spark">✦</span></div><div class="bomb-signal"><span class="bomb-light" aria-hidden="true"></span><p class="bomb-feedback" id="bombFeedback" aria-live="off">Ketyeg a bomba…</p></div>
       <div class="sub">Mondd és add tovább!</div>
     </div>
     <button class="btn ghost" data-a="bombDefuse">Leállítom</button>`;
   return `
     <div class="bigcard" style="--c:var(--red)">
-      <div class="huge">BUMM! 💥</div>
+      <div class="bomb-result" role="status">BUMM! 💥</div>
       <div class="sub">Kinél robbant?</div>
       <div class="chips" style="justify-content:center">${S.players.map(n => `<button class="chip" data-a="bombLoser" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
     </div>
@@ -593,12 +619,13 @@ function bombTick(s) {
     buzz(p > .8 ? 35 : 20);
     s.nextTick = now + gap;
     const visual = document.getElementById('bombEmo');
-    if (visual) { visual.classList.remove('pulse-tick'); void visual.offsetWidth; visual.classList.add('pulse-tick'); }
+    if (visual && (!s.lastVisual || now-s.lastVisual>=400)) {s.lastVisual=now;const feedback=document.getElementById('bombFeedback');if(feedback)feedback.textContent='TIK · MONDD ÉS ADD TOVÁBB!';visual.classList.remove('pulse-tick');void visual.offsetWidth;visual.classList.add('pulse-tick');}
   }
   const el = document.getElementById('bombEmo'); if (el) el.classList.toggle('fast', p > .75);
 }
 A.bombSet = v => { const [k, x] = v.split(':'); bombState()[k] = x; };
 A.bombArm = () => {
+  audio(); beep(520,.12,.22,'sine'); buzz(35);
   const s = bombState(), [a, b] = BOMB_LEN[s.len];
   s.prompt = bombPrompt(s.mode); s.start = Date.now(); s.end = s.start + (a + Math.random() * (b - a)) * 1000; s.nextTick = 0; s.phase = 'armed';
 };

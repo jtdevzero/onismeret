@@ -1,0 +1,51 @@
+name: Páros Est browser regression
+on:
+  push:
+    branches:
+      - main
+      - codex/paros-premium-phase-1
+    paths:
+      - 'paros/**'
+      - '.github/workflows/paros-regression.yml'
+      - 'package.json'
+      - 'package-lock.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'paros/**'
+      - '.github/workflows/paros-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Syntax checks
+        run: |
+          node --check paros/app.js
+          node --check paros/data.js
+          node --check paros/jackpot-core.js
+          node --check paros/jackpot-3d.js
+      - name: Run full regression including privacy, offline and accessibility
+        run: npm run test:paros
+      - name: Capture mobile and desktop screenshots
+        if: always()
+        run: node paros/tests/screenshots.cjs
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paros-visual-qa
+          path: test-artifacts/paros/
+          if-no-files-found: ignore

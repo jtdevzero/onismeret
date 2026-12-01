@@ -1,0 +1,6 @@
+name = "tarsasest-kozos-kviz"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+# The deployment workflow appends the account-specific D1 binding; database IDs
+# are never guessed or checked into this repository.

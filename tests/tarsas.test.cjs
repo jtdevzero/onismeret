@@ -30,7 +30,7 @@ function createApp(seed = {}) {
   const setLocation = value => { if (typeof value !== 'string') return; location.hash = value.includes('#') ? '#' + value.split('#')[1] : ''; location.href = location.origin + (value.startsWith('/') ? value : location.pathname + location.hash); };
   const document = {
     getElementById:node, querySelector:() => null, querySelectorAll:() => [], visibilityState:'visible', hidden:false,
-    documentElement:{style:{setProperty:noop}}, body:node('body'),
+    documentElement:{dataset:{},style:{setProperty:noop}}, body:node('body'),
     addEventListener:(name,fn) => { const list=listeners.get(name)||[]; list.push(fn); listeners.set(name,list); }
   };
   const context = {
@@ -77,18 +77,58 @@ test('all fourteen games load through the production index and every setup rende
   }
 });
 
-test('Activity 18+ is a separate home link without entering the fourteen internal games', () => {
+test('All independent games are catalog links without entering the fourteen internal games', () => {
   const app=createApp();
+  app.run("go('library');");
   const home=app.html();
-  assert.equal((home.match(/class="game(?:\s|\")/g)||[]).length,15);
-  assert.match(home,/<a class="game standalone-game(?: [^"]*)?"[^>]*href="\.\/activity18\/"/);
-  assert(home.includes('840 rövid feladvány') && home.includes('saját csapatok és beállítások'));
-  assert.match(home,/<a class="btn primary big" href="homlok\/">Homlok! indítása/,'concurrent Homlok launcher remains available');
+  assert.equal((home.match(/class="game(?:\s|\")/g)||[]).length,20);
+  for(const route of ['activity18/','homlok/','harry-potter/','atkozott/','quickfive/','arcade/'])
+    assert.ok(home.includes(`href="${route}"`),`Missing catalog card: ${route}`);
   assert.equal(app.run('Object.keys(GAMES).length'),14);
   app.run("go('recommend');");
   assert(!app.html().includes('standalone-game'),'recommendations use the shared internal roster only');
   app.run("go('evening');");
   assert(!app.html().includes('value="activity18"'),'the external game is not an incompatible evening queue item');
+});
+
+test('random game never launches a mode with an invalid player count', () => {
+  const app = createApp();
+  app.run("S.players=['Anna'];go('home');");
+  app.action('portalSurprise');
+  assert.equal(app.run('R.view'), 'players');
+  app.run("S.players=['Anna','Béla','Csilla','Dani'];go('home');");
+  app.action('portalSurprise');
+  const chosen = app.run('R.view');
+  assert(app.run(`GAMES[${JSON.stringify(chosen)}].min`) <= 4);
+  assert(app.run(`GAMES[${JSON.stringify(chosen)}].max`) >= 4);
+});
+
+test('legacy hub still opens saved sessions while home uses standalone links', () => {
+  const app = createApp();
+  for (const [key,path] of Object.entries({activity18:'activity18/',homlok:'homlok/',potter:'harry-potter/',atkozott:'atkozott/'})) {
+    app.action('hubOpen', key);
+    assert.equal(app.run('R.view'), 'hub');
+    assert(app.html().includes(`src="${path}"`), `${key} uses its existing game engine`);
+    app.action('hubBack');
+    assert.equal(app.run('R.view'), 'home');
+  }
+  app.run("go('library');");
+  assert.doesNotMatch(app.html(), /A teljes játékklub/);
+  assert.match(app.html(), /href="activity18\/"/);
+  assert.match(app.html(), /href="homlok\/"/);
+  assert.match(app.html(), /href="harry-potter\/"/);
+  assert.match(app.html(), /href="atkozott\/"/);
+});
+
+test('shared hub scores reject unknown players and retain valid evening points', () => {
+  const app = createApp();
+  app.run("S.players=['Anna','Béla'];R.hubGame='homlok';");
+  const result = app.run("A.hubScore({elements:{player:{value:'Anna'},points:{value:'3'}}})");
+  assert.equal(result,false,'recording points must not reload the embedded game');
+  assert.equal(app.run("R.results.at(-1).entries[0].points"),3);
+  const before = app.run('R.results.length');
+  app.run("A.hubScore({elements:{player:{value:'Ismeretlen'},points:{value:'99'}}})");
+  assert.equal(app.run('R.results.length'),before);
 });
 
 test('Impostor final guess keeps the solution hidden until the guess is resolved', () => {

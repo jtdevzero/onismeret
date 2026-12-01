@@ -68,11 +68,42 @@ test('a prémium stílus minden céloldalon és a cache-ben szerepel', () => {
   for (const rootName of ['tarsas','paros']) {
     const html = readRoot(rootName+'/index.html');
     const worker = readRoot(rootName+'/sw.js');
-    const version = html.match(/(?:style|styles)\.css\?v=(\d+)/)?.[1];
-    assert.ok(version, rootName+' asset version');
-    assert.ok(worker.includes(rootName+'-v'+version), rootName+' cache version');
-    assert.match(worker, new RegExp('premium\\.css\\?v='+version));
+    const styleVersion = html.match(/(?:style|styles)\.css\?v=(\d+)/)?.[1];
+    const premiumVersion = html.match(/premium\.css\?v=(\d+)/)?.[1];
+    assert.ok(styleVersion && premiumVersion, rootName+' asset versions');
+    assert.match(worker, new RegExp(rootName+'-v\\d+'), rootName+' cache namespace');
+    assert.ok(worker.includes('style.css?v='+styleVersion), rootName+' style cache version');
+    assert.ok(worker.includes('premium.css?v='+premiumVersion), rootName+' premium cache version');
   }
+});
+
+test('Ultimate 3.0: vezérlőpanel és véletlen játék navigációja', () => {
+  assert.match(enhancement, /A\.portalSurprise\s*=\s*\(\)\s*=>/);
+  assert.match(enhancement, /const nightOverview\s*=\s*\(\)\s*=>/);
+  assert.match(enhancement, /class="night-stats"/);
+  assert.match(read('launcher.js'), /class="club-navigation"/);
+  assert.match(enhancement, /go\(choices\[Math\.floor\(Math\.random\(\) \* choices\.length\)\], 'home'\)/);
+  const premium = read('premium.css');
+  assert.match(premium, /ULTIMATE 3\.0/);
+  assert.match(premium, /prefers-reduced-motion/);
+  assert.match(sw, /images\/game-covers\.webp/);
+});
+test('After Dark közös arculat és játékközpont mind a négy külön játékhoz', () => {
+  const family = read('family-theme.css');
+  const portal = read('index.html');
+  const enhancements = read('enhancements.js');
+  for (const game of ['activity18','homlok','potter','atkozott']) {
+    assert.match(enhancements, new RegExp(game + ':\\s*\\{'));
+  }
+  const version = portal.match(/style\.css\?v=(\d+)/)?.[1];
+  assert.ok(version, 'a portál CSS-verziója szerepel a HTML-ben');
+  assert.ok(portal.includes(`nightfall.css?v=${version}`), 'az After Dark stílus a portállal azonos verziót használ');
+  assert.match(enhancements, /V\.hub\s*=\s*\(\)\s*=>/);
+  assert.match(family, /prefers-reduced-motion/);
+  for (const file of ['activity18/index.html','homlok/index.html','harry-potter/index.html']) {
+    assert.match(read(file), /family-theme\.css\?v=1/, file);
+  }
+  assert.match(read('sw.js'), /family-theme\.css\?v=1/);
 });
 test('Átkozott döntések: egyéni mód csak a végén mutat eredményt', () => {
   const fs = require('node:fs');

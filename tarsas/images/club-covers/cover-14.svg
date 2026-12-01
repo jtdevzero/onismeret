@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img">
+  <defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#794B3F"/><stop offset="1" stop-color="#EDB47E"/></linearGradient>
+  <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#EFD4B9" opacity=".13"/></pattern></defs>
+  <rect width="640" height="400" fill="url(#b)"/><rect width="640" height="400" fill="url(#g)"/>
+  <path d="M-30 360Q160 190 340 360T670 320" fill="none" stroke="#EFD4B9" stroke-width="24" opacity=".13"/>
+  <circle cx="515" cy="-25" r="155" fill="#EFD4B9" opacity=".12"/>
+  <rect x="30" y="30" width="580" height="340" rx="27" fill="none" stroke="#EFD4B9" stroke-width="2" opacity=".55"/>
+  <path d="M45 65h68M45 77h42M527 325h68" stroke="#EFD4B9" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+  <circle cx="308" cy="208" r="2" fill="#EFD4B9" opacity=".53"/><circle cx="395" cy="275" r="4" fill="#EFD4B9" opacity=".53"/><circle cx="482" cy="72" r="2" fill="#EFD4B9" opacity=".53"/><circle cx="569" cy="139" r="4" fill="#EFD4B9" opacity=".53"/><circle cx="156" cy="206" r="2" fill="#EFD4B9" opacity=".53"/><circle cx="243" cy="273" r="4" fill="#EFD4B9" opacity=".53"/><circle cx="330" cy="70" r="2" fill="#EFD4B9" opacity=".53"/>
+  <circle cx="320" cy="198" r="133" fill="#EFD4B9" opacity=".15"/>
+  <circle cx="320" cy="190" r="109" fill="#EFD4B9" opacity=".12" stroke="#EFD4B9" stroke-width="2"/>
+  <g transform="translate(202 69) scale(9.8)" fill="none" stroke="#EFD4B9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3m-8 8-3 3"/><circle cx="12" cy="12" r="4"/></g>
+  </svg>
