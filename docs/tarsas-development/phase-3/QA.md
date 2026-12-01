@@ -37,7 +37,7 @@ A részletes sikeres gépi összesítés a [verification.json](verification.json
 - Fizikai iPhone, Android, TV/projektor; Safari/Firefox; mobil billentyűzet és dinamikusan összehúzódó böngészősáv; VoiceOver/TalkBack/NVDA teljes kézi átvétel.
 - Minden képernyő minden elemének kézi kontrasztmérése, 200%-os szövegnagyítás és 400%-os reflow teljes mátrixa. Az axe automatikus kontrasztvizsgálata nem helyettesíti a képes hátterek kézi ellenőrzését.
 - Valódi hang, haptika, időzítő, pontozás, multiplayer, offline játék és adatátvétel: a galéria nem implementálja. A `Q_TV` tervezett nem versenyzői szerepe és a lezárt szoba új backend-munka.
-- Az avatáratlasz körbevágott kisméretű használata elfogadható a mintában; nagy avatárképnél a színes szélmaradványokat javítani kell. A hibás régi SVG-család javítása és hivatkozásvizsgálata nyitott.
+- Az avatáratlasz körbevágott kisméretű használata elfogadható a mintában; nagy avatárképnél a színes szélmaradványokat javítani kell. A régi SVG-család hibájára vonatkozó állítást a 2026-12-01-i közvetlen XML-ellenőrzés visszavonta; a fájlok érvényesek.
 - QA-01: az örökölt teljes Társasest QA fix 400 pontos elvárásának javítása; MERGE-01: #127 tartalmi összeegyeztetése. Ez a fázis ezeket nem jelöli lezártnak.
 
 ## Teljesítmény
@@ -53,7 +53,7 @@ A galéria saját HTML+CSS+JS forrása körülbelül 61 kB tömörítés nélkü
 | VIS-03 | P1 | Egylapos kvíz, élénk A–D mezők, olvasható TV | Implementált, tesztelt | design.css/js; külön TV-mátrix | Galéria, nem runtime |
 | VIS-04 | P1 | Páros csomag/kártya/privát/határ/üres/eredmény | Implementált, tesztelt | design.js; takarási és beleegyezési minta | Galéria, nem runtime |
 | VIS-05 | P5 | Reprodukálható vizuális és a11y QA, dokumentált hatókör | Implementált, tesztelt | verify.cjs, verification.json, QA.md | Kiadási hivatkozás lent |
-| VIS-06 | P2 | Teljes avatáratlasz tisztítása, régi hibás SVG-k | Tervezett | meglévő assetek, DESIGN_SYSTEM.md | Nincs késznek jelölve |
+| VIS-06 | P2 | Teljes avatáratlasz széleinek vizuális felülvizsgálata | Tervezett | meglévő assetek, DESIGN_SYSTEM.md | Nincs késznek jelölve |
 | FRAME-01 | P1 | Valódi közös keret, adattartás és adapterek | Tervezett — 4. fázis | 2. fázis szerződései | Nincs késznek jelölve |
 
 **Kiadás:** [#141 PR](https://github.com/jtdevzero/onismeret/pull/141). A commitkori állapot implementált/helyben tesztelt; publikálás csak merge és tényleges Pages-ellenőrzés után állítható. A változó CI/kiadási bizonyítékot a PR leírása és az ott hivatkozott Actions-futások rögzítik. A galéria cél-URL-je: `https://jtdevzero.github.io/onismeret/docs/tarsas-development/phase-3/`. A futó játékok cache-verziója változatlan.
