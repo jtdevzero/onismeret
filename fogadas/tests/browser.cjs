@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), http = require('node:http'), os = require('node:os');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
 const server = http.createServer((req, res) => {
   let file;
   try { const u = new URL(req.url, 'http://localhost'); file = path.resolve(ROOT, '.' + decodeURIComponent(u.pathname) + (u.pathname.endsWith('/') ? 'index.html' : '')); }
@@ -24,6 +24,10 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
   const refs = [...html.matchAll(/(?:href|src)="([\w./-]+\.(?:css|js))\?v=(\d+)"/g)];
   ok(refs.length === 4 && refs.every((m) => sw.includes(`'${m[1]}?v=${m[2]}'`)), 'a service worker pontosan az index.html által betöltött verziókat tárolja');
   ok(/script-src 'self';/.test(html) && !/unsafe-inline/.test(html), 'szigorú CSP, inline szkript nélkül');
+  const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'fogadas/manifest.webmanifest'), 'utf8'));
+  const pngs = man.icons.filter((i) => i.type === 'image/png');
+  ok(pngs.length >= 3 && pngs.every((i) => { const b = fs.readFileSync(path.join(ROOT, 'fogadas', i.src)); const [w, h] = [b.readUInt32BE(16), b.readUInt32BE(20)]; return b.toString('ascii', 1, 4) === 'PNG' && `${w}x${h}` === i.sizes && sw.includes(`'${i.src}'`); }) && pngs.some((i) => i.purpose === 'maskable'), 'telepíthető PNG ikonok a megadott méretben, maszkolható is, offline gyorsítótárban');
+  ok(/rel="apple-touch-icon" href="apple-touch-icon.png"/.test(html) && fs.readFileSync(path.join(ROOT, 'fogadas/apple-touch-icon.png')).readUInt32BE(16) === 180, 'iPhone kezdőképernyő-ikon (180 px)');
 }
 
 (async () => {

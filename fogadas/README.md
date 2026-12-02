@@ -19,6 +19,14 @@ szabályaidba, naplóz, visszamér, és megállít, ha kell.
 - **Megjelenés:** világos és sötét téma (alapból a rendszer szerint), döntéskártya, egy érintéses Nyert/Vesztett a naplóban, CLV-trend és kalibrációs grafikon.
 - **Odds-szerver (nem kötelező):** a saját Cloudflare Worker (`worker/`) az OddsPapi v4 API-ból hozza az oddsokat. Az Új tipp űrlapon meccs választható, egy árra koppintva kitöltődik az űrlap (több irodánál a legjobb ár kiemelve). A záró odds a kezdés után automatikusan betölthető, egyesével vagy egyszerre. A várólistán egy gombbal ellenőrizhető, elérte-e az odds a célt.
 
+## Telefonra telepítés
+
+Az app PWA: a böngészőből a kezdőképernyőre tehető, saját ikonnal, teljes képernyőn és offline is fut.
+- **Android (Chrome):** nyisd meg a címet → menü (⋮) → „Alkalmazás telepítése” vagy „Hozzáadás a kezdőképernyőhöz”.
+- **iPhone (Safari):** nyisd meg a címet → Megosztás → „Főképernyőhöz adás”.
+
+Az adatok a telefon böngészőtárában vannak: időnként ments JSON-t a Beállításokban, és telefoncsere előtt mindenképp.
+
 ## Odds-szerver telepítése
 
 1. Ingyenes fiók: oddspapi.io → Account, onnan az API-kulcs (havi 250 kérés; az ártörténet nem fogy a keretből).
