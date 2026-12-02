@@ -119,6 +119,51 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       await page.click('button[value="skip"]');
       await page.waitForSelector('[data-act="filter"][data-v="kihagyott"][aria-pressed="true"]');
       ok(await page.locator('article.bet').count() === 1, `${width}px: kihagyás rögzíthető`);
+      await page.selectOption('form[data-form="settle"] [name="result"]', 'vesztett');
+      await page.click('form[data-form="settle"] button');
+      ok(nb(await page.locator('article.bet').innerText()).includes('Mi lett volna'), `${width}px: kihagyásnál beírható, mi lett volna`);
+      await go('stat');
+      ok(nb(await page.locator('main').innerText()).includes('Jól döntöttél'), `${width}px: a statisztika értékeli a kihagyásokat`);
+
+      // Szerkesztés: a lezárt fogadás eredménye és záró oddsa megmarad
+      await go('naplo'); await page.click('[data-act="filter"][data-v="lezart"]');
+      await page.click('article.bet [data-act="edit"]');
+      await page.waitForSelector('form[data-form="bet"]');
+      ok(await page.inputValue('[name="match"]') === payload && await page.inputValue('[name="stake"]') === '2000', `${width}px: szerkesztéskor az űrlap a tétel adataival nyílik`);
+      await page.fill('[name="match"]', 'Ferencváros – Paks (javítva)');
+      await page.click('#bet-btn');
+      await page.waitForSelector('body[data-view="naplo"]');
+      await page.click('[data-act="filter"][data-v="lezart"]');
+      const edited = nb(await page.locator('article.bet').innerText());
+      ok(await page.locator('article.bet').count() === 1 && edited.includes('(javítva)') && edited.includes('Nyert') && edited.includes('+5,0%'), `${width}px: szerkesztés után egy tétel marad, eredménnyel és CLV-vel`);
+
+      // Várólista: célodds a becslésből, majd tipp lesz belőle
+      await go('tipp');
+      await page.fill('[name="match"]', 'Lakers – Celtics'); await page.selectOption('[name="sport"]', 'kosar');
+      await page.fill('[name="odds"]', '1,80'); await page.fill('[name="p"]', '52');
+      await page.click('#watch-btn');
+      await page.waitForSelector('[data-act="filter"][data-v="figyelt"][aria-pressed="true"]');
+      ok(nb(await page.locator('article.bet').innerText()).includes('1,98'), `${width}px: várólistán a célodds (1,03 / 0,52 = 1,98)`);
+      await page.click('[data-act="watch-hit"]');
+      await page.waitForSelector('form[data-form="bet"]');
+      ok(await page.inputValue('[name="match"]') === 'Lakers – Celtics' && await page.inputValue('[name="p"]') === '52' && await page.inputValue('[name="odds"]') === '' && await page.locator('.alert.ok').count() === 1, `${width}px: a várólistáról előtöltött tipp, friss odds nélkül`);
+      await page.fill('[name="odds"]', '1,85');
+      await page.click('button[value="skip"]');
+      await page.waitForSelector('[data-act="filter"][data-v="kihagyott"][aria-pressed="true"]');
+      ok(await page.evaluate(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets.filter((b) => b.kind === 'watch').length === 0), `${width}px: a várólista-tétel a rögzítéssel lekerül`);
+
+      // Esélybecslő modell átvétele
+      await go('kalk');
+      await page.click('details[data-calc="model"] summary');
+      await page.fill('[name="f-h"]', '1,6'); await page.fill('[name="f-a"]', '1,1');
+      ok(nb(await page.locator('#f-out').innerText()).includes('49,0%'), `${width}px: Poisson-modell 1,6–1,1 xG-ből`);
+      await page.fill('[name="e-a"]', '2400'); await page.fill('[name="e-b"]', '2000');
+      ok(nb(await page.locator('#e-out').innerText()).includes('90,9%'), `${width}px: Elo-modell`);
+      await page.fill('[name="b-m"]', '4'); await page.fill('[name="b-sp"]', '-4');
+      ok(nb(await page.locator('#b-out').innerText()).includes('50,0%'), `${width}px: kosár normál modell`);
+      await page.locator('#f-out [data-act="use-p"]').first().click();
+      ok(await page.inputValue('[name="k-p"]') === '49,0', `${width}px: a modell esélye átvehető a kalkulátorba`);
+      await fits('kalkulátor modellekkel');
 
       // AI-prompt
       await go('ai');
@@ -135,7 +180,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       await go('beall');
       const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export-json"]')]);
       const saved = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
-      ok(saved.bets.length === 2 && saved.settings.startBankroll === 100000, `${width}px: JSON-mentés`);
+      ok(saved.bets.length === 3 && saved.settings.startBankroll === 100000, `${width}px: JSON-mentés`);
       const evil = path.join(os.tmpdir(), `hidegfej-evil-${width}.json`);
       fs.writeFileSync(evil, JSON.stringify({ settings: { startBankroll: 5000 }, bets: [{ date: '2026-11-01', odds: 2, stake: 100, match: '"><svg onload="window.__xss=2">', why: '<script>window.__xss=3</script>', result: 'nyert' }, { junk: true }] }));
       await page.setInputFiles('[data-act="import"]', evil);
@@ -163,6 +208,19 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
 
       ok(errors.length === 0, `${width}px: nincs JS-hiba ${errors.join(' | ')}`);
       ok(external.length === 0, `${width}px: nincs külső hálózati kérés ${external.slice(0, 3).join(' ')}`);
+      await ctx.close();
+    }
+
+    // Lejárt függő fogadás: sáv a kalkulátoron, kattintásra a függő fogadások
+    {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      const page = await ctx.newPage();
+      await page.goto(origin + '/fogadas/');
+      await page.evaluate(() => localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 50000 }, bets: [{ kind: 'bet', date: '2020-01-01', odds: 2, stake: 500, p: 0.55, match: 'Régi meccs' }] })));
+      await page.reload();
+      await page.click('.banner');
+      await page.waitForSelector('body[data-view="naplo"]');
+      ok((await page.locator('.banner').innerText()).includes('1 függő') && (await page.locator('article.bet .bet-title').innerText()) === 'Régi meccs', 'lejárt függő fogadásra figyelmeztet, és a naplóba visz');
       await ctx.close();
     }
 

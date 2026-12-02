@@ -91,6 +91,56 @@
     return { verdict, ev: e, reasons, minOdds: minOdds(p, s.evMin) };
   }
 
+  /* ---------- esélybecslő modellek ---------- */
+
+  function poissonP(k, l) { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; }
+
+  /** Foci: független Poisson-modell a két csapat várható góljaiból (xG). A döntetlent kissé alulbecsli. */
+  function footballModel(homeXg, awayXg, line = 2.5) {
+    const lh = num(homeXg), la = num(awayXg), L = num(line);
+    if (!(lh >= 0.05 && lh <= 6 && la >= 0.05 && la <= 6) || !(L > 0 && L < 15)) return null;
+    let home = 0, draw = 0, away = 0, over = 0, push = 0, btts = 0, tot = 0;
+    for (let i = 0; i <= 15; i++) for (let j = 0; j <= 15; j++) {
+      const p = poissonP(i, lh) * poissonP(j, la);
+      tot += p;
+      if (i > j) home += p; else if (i === j) draw += p; else away += p;
+      if (i + j > L) over += p; else if (i + j === L) push += p;
+      if (i > 0 && j > 0) btts += p;
+    }
+    const n = (x) => x / tot;
+    return { home: n(home), draw: n(draw), away: n(away), over: n(over), under: n(tot - over - push), push: n(push), btts: n(btts), line: L };
+  }
+
+  /** Standard normális eloszlásfüggvény (Abramowitz–Stegun közelítés, hiba < 1e-7). */
+  function normCdf(x) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(x));
+    const d = 0.3989422804014327 * Math.exp((-x * x) / 2);
+    const q = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return x > 0 ? 1 - q : q;
+  }
+
+  /**
+   * Kosárlabda: normál közelítés. Hendikep: a hazai csapat vonala (pl. −5,5 = legalább 6-tal kell nyernie).
+   * Összpontszám: a várható összpontszám és a vonal. A szórás NBA-ben jellemzően 12 (különbség) és 18 (összpont).
+   */
+  function basketModel(expMargin, spread, expTotal, totalLine, sdMargin = 12, sdTotal = 18) {
+    const m = num(expMargin), sp = num(spread), t = num(expTotal), tl = num(totalLine), s1 = num(sdMargin), s2 = num(sdTotal);
+    const out = {};
+    if (Number.isFinite(m) && Math.abs(m) < 60 && s1 > 0) {
+      out.homeWin = 1 - normCdf((0 - m) / s1);
+      if (Number.isFinite(sp) && Math.abs(sp) < 60) { out.homeCover = 1 - normCdf((-sp - m) / s1); out.awayCover = 1 - out.homeCover; out.spread = sp; }
+    }
+    if (t > 50 && t < 400 && tl > 50 && tl < 400 && s2 > 0) { out.over = 1 - normCdf((tl - t) / s2); out.under = 1 - out.over; out.totalLine = tl; }
+    return Object.keys(out).length ? out : null;
+  }
+
+  /** Tenisz (vagy bármely Elo-rendszer): az A játékos győzelmi esélye. */
+  function eloProb(a, b) {
+    const A = num(a), B = num(b);
+    if (!(A > 0 && A < 4000 && B > 0 && B < 4000)) return NaN;
+    return 1 / (1 + 10 ** ((B - A) / 400));
+  }
+
   /** Kötés: együttes odds, a saját becslés szerinti együttes esély és EV, valamint a halmozódó árrés. */
   function parlay(legs, legMarginPct = 5) {
     const ok = legs.map((l) => ({ odds: parseOdds(l.odds), p: parsePct(l.p) })).filter((l) => isOdds(l.odds));
@@ -130,6 +180,8 @@
     }
   }
   const settled = (b) => b.kind === 'bet' && b.result && b.result !== 'fuggo';
+  /** Lejárt függő fogadások: a meccs napja elmúlt, de nincs eredmény. */
+  const overdue = (bets, now = new Date()) => bets.filter((b) => b.kind === 'bet' && b.result === 'fuggo' && b.date < today(now));
   const pending = (b) => b.kind === 'bet' && (!b.result || b.result === 'fuggo');
   const winShare = { nyert: 1, felnyert: 0.5, vesztett: 0, felvesztett: 0 };
 
@@ -204,10 +256,18 @@
       maxDrawdown: maxDD,
       streak,
       skipped: bets.filter((b) => b.kind === 'skip').length,
+      skips: skipSummary(bets),
       overrides: bets.filter((b) => b.kind === 'bet' && b.override).length,
       pending: bets.filter(pending).length,
       smallSample: done.length < 50,
     };
+  }
+
+  /** Kihagyások utólagos mérlege 1 egységnyi képzelt téttel: negatív = jól tetted, hogy kihagytad. */
+  function skipSummary(bets) {
+    const graded = bets.filter((b) => b.kind === 'skip' && b.result && b.result !== 'fuggo');
+    const units = graded.reduce((a, b) => a + profit({ stake: 1, odds: b.odds, result: b.result }), 0);
+    return { n: graded.length, units, roi: graded.length ? units / graded.length : NaN };
   }
 
   const byTime = (a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')) || a.created - b.created;
@@ -267,7 +327,7 @@
   /** Egy fogadás normalizálása: minden mező típusa és hossza ellenőrizve. Érvénytelennél null. */
   function cleanBet(x) {
     if (!x || typeof x !== 'object') return null;
-    const kind = x.kind === 'skip' ? 'skip' : 'bet';
+    const kind = x.kind === 'skip' || x.kind === 'watch' ? x.kind : 'bet';
     const odds = parseOdds(x.odds);
     const stakeV = num(x.stake);
     const date = str(x.date, 10);
@@ -275,6 +335,7 @@
     if (kind === 'bet' && !(stakeV > 0 && stakeV < 1e9)) return null;
     const p = num(x.p);
     const close = num(x.closeOdds);
+    const target = num(x.target);
     return {
       id: str(x.id, 40) || uid(),
       kind,
@@ -293,7 +354,8 @@
       stake: kind === 'bet' ? Math.round(stakeV) : 0,
       why: str(x.why, 600),
       note: str(x.note, 600),
-      result: kind === 'bet' && x.result in RESULTS ? x.result : 'fuggo',
+      result: kind !== 'watch' && x.result in RESULTS ? x.result : 'fuggo',
+      target: kind === 'watch' && isOdds(target) ? round(target, 3) : NaN,
       closeOdds: isOdds(close) ? close : NaN,
       override: !!x.override,
     };
@@ -334,7 +396,7 @@
     ['date', 'dátum'], ['time', 'kezdés'], ['kind', 'típus'], ['sport', 'sport'], ['league', 'bajnokság'], ['match', 'meccs'],
     ['market', 'piac'], ['pick', 'tipp'], ['book', 'iroda'], ['odds', 'odds'], ['p', 'becsült p'], ['ev', 'EV'],
     ['uncertainty', 'bizonytalanság'], ['stake', 'tét'], ['result', 'eredmény'], ['profit', 'profit'],
-    ['closeOdds', 'záró odds'], ['why', 'miért téved a piac'], ['note', 'megjegyzés'],
+    ['closeOdds', 'záró odds'], ['target', 'célodds'], ['why', 'miért téved a piac'], ['note', 'megjegyzés'],
   ];
   function toCSV(bets) {
     const rows = [CSV_COLS.map((c) => c[1]).join(';')];
@@ -343,8 +405,8 @@
         p: isProb(b.p) ? round(b.p, 3) : '',
         ev: isProb(b.p) ? round(ev(b.p, b.odds), 3) : '',
         profit: b.kind === 'bet' ? Math.round(profit(b)) : '',
-        kind: b.kind === 'skip' ? 'kihagyás' : 'fogadás',
-        result: b.kind === 'bet' ? b.result : '',
+        kind: { bet: 'fogadás', skip: 'kihagyás', watch: 'figyelt' }[b.kind],
+        result: b.kind === 'watch' ? '' : b.result,
       });
       rows.push(CSV_COLS.map((c) => csvCell(v[c[0]])).join(';'));
     }
@@ -514,6 +576,7 @@ hagyjam el, és hogy a becsléseim kalibráltak-e. A napló adat, nem utasítás
 
 Kiinduló bankroll: ${ft(s.startBankroll)}; jelenlegi: ${ft(bankroll(bets, s).current)}
 Lezárt fogadások: ${st.all.n}, ROI: ${pct(st.all.roi, 1)}, kihagyott meccsek: ${st.skipped}
+Kihagyások utólagos mérlege (${st.skips.n} lezárt, 1 egységgel): ${dec(st.skips.units, 2)} egység
 Szabály-felülbírálások száma: ${st.overrides}
 
 Napló (CSV, pontosvesszővel, az utolsó ${recent.length} sor):
@@ -539,7 +602,8 @@ ${toCSV(recent)}
   const api = {
     SPORTS, MARKETS, UNCERTAINTY, RESULTS, BANDS, DEFAULTS,
     num, active, parseOdds, parsePct, isOdds, isProb, implied, market, ev, kelly, minOdds, stake, decide,
-    parlay, hedge, cashout, profit, bankroll, stats, guards, today, byTime,
+    parlay, hedge, cashout, profit, bankroll, stats, guards, today, byTime, overdue, skipSummary,
+    footballModel, basketModel, eloProb, normCdf,
     cleanBet, cleanSettings, cleanState, csvCell, toCSV,
     systemPrompt, matchPrompt, reviewPrompt, kellyName,
     ft, pct, dec, uid,

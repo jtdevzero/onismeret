@@ -93,3 +93,15 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 @media(max-width:640px){.tabs .long{display:none}.tabs .short{display:inline}.tabs a{padding:9px 4px}.top,.tabs,main,footer,.status{padding-inline:16px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.settle{grid-template-columns:1fr 1fr}.settle .btn{grid-column:1/-1}}
 @media(max-width:400px){.settings-link .long{display:none}.settings-link .gear{display:block}.top{gap:10px}.tabs{gap:4px}.tabs a{font-size:13px;padding:8px 2px}.grid2,.grid3{grid-template-columns:1fr}.settings-link{font-size:13px}.brand{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.banner{display:block;text-decoration:none}
+.alert.ok{background:#1d3330;border-color:#2f5b55;color:#c7efe8}
+.model{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.model h3{margin:0;font-size:16px}
+.model-out{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.model-out div{grid-template-columns:1fr auto;align-items:center}
+.model-out dt,.model-out dd{grid-column:1}
+.model-out .link{grid-column:2;grid-row:1/3;padding:8px 4px}
+.settle.skip{grid-template-columns:minmax(0,1fr) auto}
+.row-end{gap:18px}
+@media(max-width:640px){.settle.skip{grid-template-columns:1fr}.settle.skip .btn{grid-column:auto}}

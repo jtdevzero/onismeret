@@ -210,3 +210,56 @@ test('formázás', () => {
   assert.equal(HF.pct(0.5, 0, false), '50%');
   assert.equal(HF.dec(1.856), '1,86');
 });
+
+test('foci Poisson-modell: összegek, szimmetria, egész vonal', () => {
+  const m = HF.footballModel('1,6', '1,1');
+  near(m.home + m.draw + m.away, 1);
+  near(m.over + m.under + m.push, 1);
+  assert.equal(m.push, 0);
+  assert.ok(m.home > m.away && m.draw > 0.2 && m.draw < 0.3);
+  const sym = HF.footballModel(1.3, 1.3);
+  near(sym.home, sym.away);
+  // 1-1 xG mellett a 0–0 esélye e^-2
+  const z = HF.footballModel(1, 1, 0.5);
+  near(z.under, Math.exp(-2));
+  const w = HF.footballModel(1.5, 1.5, 3);
+  assert.ok(w.push > 0.2);
+  near(w.over + w.under + w.push, 1);
+  assert.equal(HF.footballModel(0, 1), null);
+  assert.equal(HF.footballModel(1, 9), null);
+});
+
+test('kosár normál modell és Elo', () => {
+  near(HF.normCdf(0), 0.5);
+  near(HF.normCdf(1.96), 0.975, 1e-4);
+  near(HF.normCdf(-1), 1 - HF.normCdf(1));
+  const b = HF.basketModel(4, -4, 220, 220);
+  near(b.homeCover, 0.5);
+  near(b.over, 0.5);
+  near(b.homeWin, HF.normCdf(4 / 12));
+  const c = HF.basketModel(4, -5.5, '', '');
+  assert.ok(c.homeCover < 0.5 && c.over === undefined);
+  assert.equal(HF.basketModel('', '', '', ''), null);
+  near(HF.eloProb(2000, 2000), 0.5);
+  near(HF.eloProb(2400, 2000), 10 / 11);
+  assert.ok(Number.isNaN(HF.eloProb('', 2000)));
+});
+
+test('kihagyások mérlege, várólista és lejárt függő fogadások', () => {
+  const skip = (o) => HF.cleanBet(Object.assign({ kind: 'skip', date: '2026-11-01', odds: 2 }, o));
+  const s = HF.skipSummary([skip({ result: 'vesztett' }), skip({ result: 'vesztett' }), skip({ result: 'nyert', odds: 3 }), skip({}), bet({ result: 'vesztett' })]);
+  assert.equal(s.n, 3);
+  near(s.units, 0);
+  const w = HF.cleanBet({ kind: 'watch', date: '2026-11-01', odds: 1.8, p: 0.55, target: 1.873, result: 'nyert' });
+  assert.equal(w.kind, 'watch');
+  assert.equal(w.result, 'fuggo');
+  near(w.target, 1.873);
+  assert.ok(Number.isNaN(bet({ target: 2 }).target));
+  const st = HF.stats([w, bet({ result: 'nyert' })], { startBankroll: 1000 });
+  assert.equal(st.all.n, 1);
+  assert.equal(st.pending, 0);
+  const now = new Date(2026, 10, 5, 12);
+  const od = HF.overdue([bet({ date: '2026-11-04' }), bet({ date: '2026-11-05' }), bet({ date: '2026-11-01', result: 'nyert' }), w], now);
+  assert.equal(od.length, 1);
+  assert.ok(HF.toCSV([w]).includes('figyelt'));
+});
