@@ -101,3 +101,78 @@ body.ready #loading { display: none; }
   #players { grid-template-columns: 1fr; }
   #lobby h1 { font-size: 30px; }
 }
+
+/* Eredmények gombjai */
+.res-actions { display: flex; gap: 10px; margin-top: 14px; }
+.big { flex: 1; padding: 14px; font: inherit; font-size: 18px; font-weight: 800; border-radius: 14px; border: 2px solid var(--slate-200); background: #fff; color: var(--ink); cursor: pointer; }
+.big.primary { background: linear-gradient(135deg, var(--sapphire), #7c3aed); border: 0; color: #fff; box-shadow: 0 8px 22px rgba(29, 78, 216, 0.3); }
+.solo-btn { display: block; width: 100%; margin-top: 12px; padding: 14px; font: inherit; font-weight: 800; font-size: 17px; border-radius: 14px; border: 2px solid var(--gold); background: #fff; color: var(--ink); cursor: pointer; }
+.small { font-size: 13px; color: #64748b; display: block; margin-top: 8px; }
+
+/* Egyjátékos menü (telefon) */
+#solo { inset: 0; border-radius: 0; overflow: auto; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: rgba(241, 245, 249, 0.96); }
+#solo > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+.solo-head h1 { font-family: var(--serif); font-size: 32px; margin: 0 0 10px; }
+.solo-head h1 span { color: var(--gold); font-size: 22px; }
+#solo h3 { font-family: var(--serif); font-size: 20px; margin: 14px 0 6px; }
+.solo-hero { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 4px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, var(--cc, #1d4ed8), #0f172a 140%); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.2); }
+.solo-hero img { width: 108px; height: 108px; flex: none; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35)); }
+.solo-hero b { display: block; font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+.solo-hero span { color: rgba(255, 255, 255, 0.85); font-size: 14px; }
+.solo-hero .stats { display: grid; gap: 5px; margin-top: 8px; }
+.solo-hero .stat { display: grid; grid-template-columns: 86px 1fr; align-items: center; gap: 8px; font-size: 12px; }
+.solo-hero .bar2 { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+.solo-hero .bar2 i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #fde68a); }
+.solo-chars { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 6px; scroll-snap-type: x mandatory; }
+.sc { flex: none; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 18px; scroll-snap-align: start; cursor: pointer; background: var(--slate-200); background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--cc) 45%, #fff), color-mix(in srgb, var(--cc) 18%, #fff) 70%); box-shadow: 0 2px 0 var(--slate-200); }
+.sc img { width: 100%; height: 100%; display: block; }
+.sc.sel { box-shadow: 0 0 0 4px var(--gold), 0 6px 16px rgba(15, 23, 42, 0.2); }
+.solo-tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.st { position: relative; text-align: left; padding: 12px 10px 12px 16px; border-radius: 14px; border: 2px solid var(--slate-200); background: #fff; font: inherit; color: var(--ink); cursor: pointer; overflow: hidden; }
+.st::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc, var(--sapphire)); }
+.st b { display: block; font-family: var(--serif); font-size: 16px; }
+.st span { display: block; font-size: 11px; color: var(--ink-2); }
+.st.sel { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+.st[data-theme="city"] { --tc: linear-gradient(#22d3ee, #f472b6); }
+.st[data-theme="crystal"] { --tc: linear-gradient(#a78bfa, #22d3ee); }
+.st[data-theme="synth"] { --tc: linear-gradient(#f97316, #db2777); }
+.seg { display: flex; border-radius: 14px; overflow: hidden; border: 2px solid var(--slate-200); margin: 10px 0 0; background: var(--slate-50); }
+.seg button { flex: 1; padding: 12px 6px; border: 0; background: transparent; font: inherit; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.seg button.on { background: var(--sapphire); color: #fff; }
+#solo-start { display: block; width: 100%; margin-top: 14px; font-size: 22px; }
+
+/* Érintőgombok verseny közben */
+#touchpad { position: fixed; inset: 0; pointer-events: none; z-index: 4; user-select: none; -webkit-user-select: none; }
+#touchpad button { pointer-events: auto; touch-action: none; font-family: inherit; }
+.tp-left, .tp-right { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 12px; align-items: flex-end; }
+.tp-left { left: max(14px, env(safe-area-inset-left)); flex-direction: column; align-items: flex-start; }
+.tp-right { right: max(14px, env(safe-area-inset-right)); }
+.tp-arrows { display: flex; gap: 12px; }
+#touchpad.tilt .tp-arrows { display: none; }
+.tp-btn { width: 84px; height: 84px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.85); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: 0.5px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); opacity: 0.88; transition: transform 0.05s; }
+.tp-btn.down { transform: scale(0.92); opacity: 1; }
+.tp-l, .tp-r { background: rgba(15, 23, 42, 0.55); font-size: 26px; }
+.tp-brake { background: rgba(159, 18, 57, 0.85); width: 74px; height: 74px; }
+.tp-gas { background: rgba(4, 120, 87, 0.9); width: 104px; height: 104px; }
+.tp-drift { background: rgba(29, 78, 216, 0.9); width: 104px; height: 104px; font-size: 17px; }
+.tp-item { background: rgba(212, 167, 44, 0.95); color: var(--ink); align-self: flex-start; }
+.tp-top { position: absolute; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; margin-top: 34px; }
+.tp-chip { padding: 6px 10px; border-radius: 999px; border: 0; background: rgba(248, 250, 252, 0.88); color: var(--ink); font-weight: 700; font-size: 12px; white-space: nowrap; }
+.rotate { display: none; position: fixed; inset: 0; z-index: 20; place-items: center; text-align: center; padding: 30px; background: var(--slate-100); font-family: var(--serif); font-size: 26px; }
+@media (orientation: portrait) { body.solo-racing .rotate { display: grid; } }
+
+/* Kis, fekvő telefon-kijelző: kisebb HUD, hogy ne takarja a pályát */
+@media (max-height: 500px) {
+  .vp .place .n { font-size: 54px; }
+  .vp .place .of { font-size: 20px; }
+  .vp .place { bottom: auto; top: 50px; right: 12px; }
+  .vp .slot { width: 56px; height: 56px; border-width: 3px; }
+  .vp .slot svg { width: 38px; height: 38px; }
+  .vp .lap { font-size: 14px; padding: 4px 10px; top: 8px; right: 12px; }
+  .vp .tag { font-size: 12px; top: 8px; }
+  .vp .item { left: 10px; top: 8px; }
+  .vp .msg { font-size: 30px; }
+  #countdown { font-size: 100px; }
+  #minimap { width: 110px; height: 100px; left: auto; right: 10px; bottom: auto; top: 110px; }
+  #fps { display: none; }
+}

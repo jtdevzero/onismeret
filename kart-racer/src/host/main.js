@@ -20,10 +20,12 @@ import { gridSlots, createRace, updateRace, results, fmtTime } from './race.js';
 import { createItems, updateItems, useItem, aiItemDecision } from './items.js';
 import { createAudio } from './audio.js';
 import { toon, part } from './toon.js';
+import { createTouchpad } from './touchpad.js';
 
 const DT = 1 / cfg.SIM_HZ;
 const params = new URLSearchParams(location.search);
 const TRANSPORT = params.get('net') === 'local' ? 'local' : 'peer';
+const IS_PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -60,6 +62,12 @@ async function start() {
   const fx = createEffects(view.scene);
   const audio = createAudio();
   const keyboard = createInput(window);
+  // Egyjátékos telefonos mód: a játék és a kormány ugyanazon a telefonon
+  let soloMode = false;
+  const touchpad = createTouchpad($('touchpad'), cfg.SENSORS, {
+    onItem: () => pendingItems.push({ key: 'solo', dir: 'auto' }),
+    onMenu: () => toLobby(),
+  });
 
   // Tárgydoboz-kristályok (saját forma: arany-zafír oktaéder) és lövedékek
   const boxGeo = new THREE.OctahedronGeometry(0.9, 0);
@@ -246,12 +254,53 @@ async function start() {
       else if (e.code === 'Escape') toLobby();
     } else if (phase === 'race' || phase === 'countdown') {
       if (e.code === 'KeyE') pendingItems.push({ key: 'kbd', dir: 'forward' });
+      if (e.code === 'KeyE' && soloMode) pendingItems.push({ key: 'solo', dir: 'forward' });
       if (e.code === 'KeyQ') pendingItems.push({ key: 'kbd', dir: 'back' });
       if (e.code === 'Escape') toLobby();
       if (e.code === 'KeyN') { settings.music = !settings.music; audio.music(settings.music); }
     }
   });
   document.addEventListener('pointerdown', () => audio.unlock());
+
+  // ---------- Egyjátékos mód ----------
+  const portraitUrl = id => new URL(`../../assets/portraits/${encodeURIComponent(id)}.webp`, import.meta.url).href;
+  const soloStore = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(`kr.solo.${k}`)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(`kr.solo.${k}`, JSON.stringify(v)); } catch { /* privát mód */ } } };
+  function enterSolo() {
+    soloMode = true;
+    if (net && !players.some(p => p.kind === 'phone')) { net.close(); net = null; }
+    for (let i = players.length - 1; i >= 0; i--) if (players[i].kind !== 'phone') players.splice(i, 1);
+    const saved = soloStore.get('char', CHARACTERS[0].id);
+    players.push({ key: 'solo', connId: null, cid: 'solo', name: 'Te', char: CHARACTERS.some(c => c.id === saved) ? saved : CHARACTERS[0].id, ready: true, kind: 'local', input: null, slot: freeSlot() ?? 0, online: true });
+    $('lobby').hidden = true;
+    $('solo').hidden = false;
+    renderSolo();
+  }
+  function renderSolo() {
+    const me = players.find(p => p.kind === 'local');
+    if (!me) return;
+    const c = characterById(me.char);
+    const bar = (label, v) => `<div class="stat">${label}<span class="bar2"><i style="width:${Math.max(8, Math.round(((v - 0.82) / 0.3) * 100))}%"></i></span></div>`;
+    $('solo-hero').style.setProperty('--cc', c.colors.body);
+    $('solo-hero').innerHTML = `<img src="${portraitUrl(c.id)}" alt=""><div><b>${esc(c.name)}</b><span>${esc(c.tagline)} · ${esc(c.weightClass)}</span>
+      <div class="stats">${bar('Végsebesség', c.stats.speed)}${bar('Gyorsulás', c.stats.accel)}${bar('Tapadás', c.stats.grip)}</div></div>`;
+    $('solo-chars').innerHTML = CHARACTERS.map(ch => `<button type="button" class="sc ${ch.id === me.char ? 'sel' : ''}" data-id="${ch.id}" style="--cc:${ch.colors.body}" aria-label="${esc(ch.name)}"><img src="${portraitUrl(ch.id)}" alt="" loading="lazy"></button>`).join('');
+    $('solo-tracks').innerHTML = trackList.map(t => { const rec = records[t.id]; return `<button type="button" class="st ${t.id === settings.track ? 'sel' : ''}" data-id="${esc(t.id)}" data-theme="${esc(t.theme)}"><b>${esc(t.name)}</b>${rec && rec.total ? `<span>Rekord: ${fmtTime(rec.total)}</span>` : ''}</button>`; }).join('');
+    document.querySelectorAll('#solo-mode button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.mode));
+    document.querySelectorAll('#solo-diff button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.difficulty));
+    $('solo-diff').hidden = settings.mode !== 'race';
+  }
+  $('solo-chars').addEventListener('click', e => {
+    const b = e.target.closest('.sc'); const me = players.find(p => p.kind === 'local');
+    if (!b || !me) return;
+    me.char = b.dataset.id; soloStore.set('char', me.char); renderSolo();
+  });
+  $('solo-tracks').addEventListener('click', e => { const b = e.target.closest('.st'); if (b) { applySettings({ track: b.dataset.id }); renderSolo(); } });
+  $('solo-mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { applySettings({ mode: b.dataset.v }); renderSolo(); } });
+  $('solo-diff').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { applySettings({ difficulty: b.dataset.v }); renderSolo(); } });
+  $('solo-start').addEventListener('click', async () => { audio.unlock(); await touchpad.activate(); startRace(); });
+  $('solo-btn').addEventListener('click', enterSolo);
+  $('res-again').addEventListener('click', async () => { if (soloMode) await touchpad.activate(); startRace(); });
+  $('res-menu').addEventListener('click', () => toLobby());
 
   // ---------- Verseny indítása ----------
   function clearRace() {
@@ -312,8 +361,13 @@ async function start() {
     audio.music(settings.music);
     if (net) net.broadcast({ t: 'phase', phase });
     $('lobby').hidden = true;
+    $('solo').hidden = true;
     $('results').hidden = true;
     $('hud').hidden = false;
+    const local = humans.some(h => h.player.kind === 'local');
+    touchpad.show(local);
+    document.body.classList.toggle('solo-racing', local);
+    if (local) setTimeout(() => touchpad.calibrate(), 400);
     $('minimap').hidden = false;
     $('minimap').className = `n${humans.length}`;
   }
@@ -327,7 +381,10 @@ async function start() {
     $('results').hidden = true;
     $('countdown').hidden = true;
     $('minimap').hidden = true;
-    $('lobby').hidden = false;
+    touchpad.show(false);
+    document.body.classList.remove('solo-racing');
+    if (soloMode) { $('solo').hidden = false; renderSolo(); }
+    else $('lobby').hidden = false;
     broadcastLobby();
     if (net) net.broadcast({ t: 'phase', phase });
   }
@@ -439,6 +496,7 @@ async function start() {
       const tags = [p === l ? 'házigazda' : '', p.kind === 'keyboard' ? 'billentyűzet' : '', !p.online ? 'nincs kapcsolat' : ''].filter(Boolean).map(t => `<em>${t}</em>`).join(' ');
       return `<li class="${p.online ? '' : 'offline'}"><span class="dot" style="--pc:${PLAYER_COLORS[slot]}"></span><b>${esc(p.name)}</b><span class="ch">${esc(ch.name)}</span>${tags}${p.ready && p.online ? '<strong>kész</strong>' : ''}</li>`;
     }).join('');
+    $('solo-btn').hidden = !IS_PHONE;
     const tInfo = trackList.find(t => t.id === settings.track);
     const rec = records[settings.track];
     $('lobby-track').innerHTML = `<b>${esc(tInfo.name)}</b> · ${esc(tInfo.desc)}<br><span class="mode">${settings.mode === 'race' ? 'Verseny' : 'Időfutam (AI és tárgyak nélkül)'}</span>${rec && rec.total ? ` · Rekord: ${fmtTime(rec.total)} (${esc(rec.totalBy)}), legjobb kör: ${fmtTime(rec.lap)}` : ' · Még nincs rekord ezen a pályán'}`;
@@ -457,6 +515,8 @@ async function start() {
     $('countdown').hidden = true;
     $('hud').hidden = true;
     $('minimap').hidden = true;
+    touchpad.show(false);
+    document.body.classList.remove('solo-racing');
     if (net) {
       net.broadcast({ t: 'phase', phase: 'results' });
       net.broadcast({ t: 'results', list: list.map(r => ({ place: r.place, name: r.name, char: r.char, human: r.human, timeText: fmtTime(r.time) })) });
@@ -465,6 +525,7 @@ async function start() {
 
   // ---------- Szimuláció ----------
   function humanInput(r, now) {
+    if (r.player.kind === 'local') return touchpad.read();
     if (r.player.kind === 'keyboard') {
       const k = keyboard.read();
       if (k.reset) { resetToTrack(r.state, track); if (r.cam) r.cam.snap(); }
@@ -731,12 +792,12 @@ async function start() {
     get phase() { return phase; }, get racers() { return racers; }, get race() { return race; }, get players() { return players; },
     get code() { return code; }, get items() { return items; }, get track() { return track; }, cfg, stats, settings,
     get drawCalls() { return view.renderer.info.render.calls; },
-    startRace, toLobby, toggleKeyboardPlayer,
+    startRace, toLobby, toggleKeyboardPlayer, enterSolo, touchpad, get soloMode() { return soloMode; },
     get state() { const k = racers.find(r => r.id === 'kbd'); return k ? k.state : null; },
   };
 
   if (params.get('debug') === '1') import('./debug.js').then(m => m.createDebugPanel(cfg));
-  openNet();
+  if (params.get('solo') === '1') enterSolo(); else openNet();
   document.body.classList.add('ready');
   requestAnimationFrame(frame);
 }

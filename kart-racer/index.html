@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Kart Racer</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="./src/host/host.css">
@@ -40,10 +40,28 @@
   <ul id="players"></ul>
   <p id="lobby-settings" class="settings"></p>
   <p id="start-hint" class="hint"></p>
+  <button id="solo-btn" class="solo-btn" type="button" hidden>Nincs TV? Játssz ezen a telefonon</button>
   <p class="keys">Billentyűzet: K = billentyűzetes játékos · ← → karakter · T = pálya · M = mód · 1/2/3 nehézség · A = AI be/ki · N = zene · Enter = indítás · vezetés: nyilak, Szóköz drift, E/Q tárgy, R vissza a pályára</p>
 </section>
 
+<section id="solo" class="panel" hidden>
+  <header class="solo-head">
+    <h1>Kart Racer <span>egyjátékos</span></h1>
+  </header>
+  <div id="solo-hero" class="solo-hero"></div>
+  <div id="solo-chars" class="solo-chars"></div>
+  <h3>Pálya</h3>
+  <div id="solo-tracks" class="solo-tracks"></div>
+  <div class="seg" id="solo-mode"><button type="button" data-v="race">Verseny</button><button type="button" data-v="timetrial">Időfutam</button></div>
+  <div class="seg" id="solo-diff"><button type="button" data-v="konnyu">Könnyű</button><button type="button" data-v="normal">Normál</button><button type="button" data-v="nehez">Nehéz</button></div>
+  <button id="solo-start" class="big primary" type="button">Rajt!</button>
+  <p class="small">Fordítsd fekvőbe, és fogd két kézzel, mint egy kormányt: döntéssel kanyarodsz, a gáz automatikus. A gombok helyett a kormány a Menü melletti kapcsolóval állítható.</p>
+  <a class="small" href="./play/">Van TV? Ott nyisd meg a játékot, és csatlakozz telefonnal kontrollerként.</a>
+</section>
+
 <div id="hud"></div>
+<div id="touchpad" hidden></div>
+<div id="rotate" class="rotate"><p>Fordítsd a telefont fekvő helyzetbe</p></div>
 <div id="countdown" hidden></div>
 <canvas id="minimap" width="220" height="200" hidden></canvas>
 <p id="fps">– fps</p>
@@ -55,6 +73,7 @@
     <tbody id="results-body"></tbody>
   </table>
   <p id="results-record" class="record"></p>
+  <div class="res-actions"><button id="res-again" class="big primary" type="button">Visszavágó</button><button id="res-menu" class="big" type="button">Menü</button></div>
   <p class="hint">Visszavágó: a házigazda telefonján, vagy Enter · Vissza a lobbiba: Esc</p>
 </section>
 

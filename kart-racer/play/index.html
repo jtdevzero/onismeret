@@ -16,12 +16,21 @@
 
 <!-- 1. Csatlakozás -->
 <section id="s-join" class="screen">
-  <h1>Kart Racer <span>kontroller</span></h1>
-  <label>Neved <input id="name" maxlength="14" autocomplete="nickname" placeholder="pl. JT"></label>
-  <label>Szobakód (a TV-n látod) <input id="room" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD"></label>
-  <button id="join-btn" class="big primary" type="button">Mehetsz!</button>
-  <p id="join-msg" class="msg"></p>
-  <p class="small">A telefon kormányként működik: fekvő helyzetben, két kézzel fogd. A gombnyomás engedélyt kér a mozgásérzékelőhöz.</p>
+  <div class="hero">
+    <div class="hero-crew" aria-hidden="true">
+      <img src="../assets/portraits/nyx.webp" alt=""><img src="../assets/portraits/byte.webp" alt=""><img src="../assets/portraits/tyuk.webp" alt="">
+    </div>
+    <h1>Kart Racer</h1>
+    <p class="hero-sub">Turbó Brigád · a telefonod a kormány</p>
+  </div>
+  <div class="form-card">
+    <label>Neved <input id="name" maxlength="14" autocomplete="nickname" placeholder="pl. JT"></label>
+    <label>Szobakód <span class="lbl-note">a TV-n látod</span> <input id="room" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD"></label>
+    <button id="join-btn" class="big primary" type="button">Beszállok</button>
+    <p id="join-msg" class="msg"></p>
+  </div>
+  <a class="solo-link" href="../?solo=1">Nincs TV? Játssz egyedül ezen a telefonon →</a>
+  <p class="small center">Versenyben fekvő helyzetben, két kézzel fogd, mint egy kormányt. A gomb engedélyt kér a mozgásérzékelőhöz.</p>
 </section>
 
 <!-- 2. Lobby: karakterválasztás -->
@@ -30,9 +39,10 @@
     <span id="me-dot" class="dot"></span><b id="me-name"></b>
     <span id="conn" class="conn">kapcsolódva</span>
   </header>
-  <h2>Válassz karaktert</h2>
+  <div id="pick-hero" class="pick-hero"></div>
+  <h2>Válassz versenyzőt</h2>
   <div id="chars" class="chars"></div>
-  <div class="row">
+  <div class="sticky-ready">
     <button id="ready-btn" class="big" type="button">Kész vagyok</button>
   </div>
   <div id="leader-box" class="leader" hidden>

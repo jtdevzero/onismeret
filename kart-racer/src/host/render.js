@@ -5,7 +5,10 @@ import { toon } from './toon.js';
 
 export function createRenderer(canvas, cfg) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // telefonon kisebb felbontásplafon: a kijelző kicsi, az akkumulátor és a hőfok számít
+  const isPhone = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  const maxRatio = Math.min(window.devicePixelRatio || 1, isPhone ? 1.5 : 2);
+  renderer.setPixelRatio(maxRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; // a telített színeket megtartja
   renderer.toneMappingExposure = 0.95;
@@ -117,7 +120,6 @@ export function createRenderer(canvas, cfg) {
   }
 
   // Automatikus minőség: gyenge gépen (pl. TV böngészője) csökkenti a felbontást, erősön visszaemeli
-  const maxRatio = Math.min(window.devicePixelRatio || 1, 2);
   let ratio = maxRatio, low = 0, high = 0;
   function adapt(fps) {
     if (fps < 40) { low++; high = 0; } else if (fps > 57) { high++; low = 0; } else { low = 0; high = 0; }

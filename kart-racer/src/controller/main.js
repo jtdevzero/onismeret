@@ -141,12 +141,11 @@ function renderLobby() {
   S.myChar = me ? me.char : null;
   S.ready = me ? me.ready : false;
   $('me-dot').style.background = S.color;
+  renderPickHero(S.myChar);
   $('chars').innerHTML = CHARACTERS.map(c => {
     const taken = L.taken.includes(c.id) && c.id !== S.myChar;
-    const bar = v => `<div class="stat"><i style="width:${Math.round(((v - 0.85) / 0.25) * 100)}%"></i></div>`;
-    return `<button type="button" class="char ${c.id === S.myChar ? 'sel' : ''} ${taken ? 'taken' : ''}" data-id="${c.id}" ${taken ? 'disabled' : ''}>
-      <div class="face" style="background:${c.colors.body}"></div><b>${esc(c.name)}</b><span>${esc(c.tagline)}</span><span>${esc(c.weightClass)}</span>
-      <div class="stats">${bar(c.stats.speed)}${bar(c.stats.accel)}${bar(c.stats.grip)}</div></button>`;
+    return `<button type="button" class="char ${c.id === S.myChar ? 'sel' : ''} ${taken ? 'taken' : ''}" data-id="${c.id}" ${taken ? 'disabled' : ''} style="--cc:${c.colors.body}">
+      <span class="tile"><img src="${portrait(c.id)}" alt="" loading="lazy"></span><b>${esc(c.name)}</b><span class="wc">${esc(c.weightClass)}</span></button>`;
   }).join('');
   $('ready-btn').textContent = S.ready ? 'Kész ✓' : 'Kész vagyok';
   $('ready-btn').classList.toggle('on', S.ready);
@@ -159,7 +158,16 @@ function renderLobby() {
   const fmt = t => { if (!t) return ''; const m = Math.floor(t / 60); return `${m}:${(t - m * 60).toFixed(2).padStart(5, '0')}`; };
   $('tracks').innerHTML = (L.tracks || []).map(t => `<button type="button" class="track-card ${t.id === L.settings.track ? 'sel' : ''}" data-id="${esc(t.id)}" data-theme="${esc(t.theme)}"><b>${esc(t.name)}</b><span>${esc(t.desc)}</span>${t.record && t.record.total ? `<span>Rekord: ${fmt(t.record.total)} (${esc(t.record.totalBy)})</span>` : ''}</button>`).join('');
   setMsg('lobby-msg', S.leader ? 'Ha mindenki kész, indíthatod a versenyt.' : 'Várjuk, hogy a házigazda elindítsa a versenyt.');
-  $('others').innerHTML = L.players.filter(p => p.slot !== S.slot).map(p => `<li><span class="dot" style="background:${p.color}"></span>${esc(p.name)} · ${esc(characterById(p.char).name)}${p.ready ? ' ✓' : ''}</li>`).join('');
+  $('others').innerHTML = L.players.filter(p => p.slot !== S.slot).map(p => `<li><img src="${portrait(p.char)}" alt=""><span class="dot" style="background:${p.color}"></span><b>${esc(p.name)}</b> · ${esc(characterById(p.char).name)}${p.ready ? ' ✓' : ''}</li>`).join('');
+}
+const portrait = id => `../assets/portraits/${encodeURIComponent(id || 'nyx')}.webp`;
+function renderPickHero(id) {
+  const c = characterById(id || CHARACTERS[0].id);
+  const bar = (label, v) => `<div class="stat">${label}<span class="bar2"><i style="width:${Math.max(8, Math.round(((v - 0.82) / 0.3) * 100))}%"></i></span></div>`;
+  const el = $('pick-hero');
+  el.style.setProperty('--cc', c.colors.body);
+  el.innerHTML = `<img src="${portrait(c.id)}" alt=""><div><b>${esc(c.name)}</b><span>${esc(c.tagline)}</span><span class="chip">${esc(c.weightClass)}</span>
+    <div class="stats">${bar('Végsebesség', c.stats.speed)}${bar('Gyorsulás', c.stats.accel)}${bar('Tapadás', c.stats.grip)}</div></div>`;
 }
 $('chars').addEventListener('click', e => {
   const b = e.target.closest('.char');
@@ -279,7 +287,7 @@ function renderHud() {
 
 function renderResults(list) {
   const meName = $('name').value.trim() || 'Játékos';
-  $('res-list').innerHTML = list.map(r => `<li class="${r.human && r.name === meName ? 'me' : ''}"><span>${r.place}. ${esc(r.name)}</span><span>${esc(r.timeText || '–')}</span></li>`).join('');
+  $('res-list').innerHTML = list.map(r => `<li class="${r.human && r.name === meName ? 'me' : ''}"><span><img src="${portrait(r.char)}" alt="">${r.place}. ${esc(r.name)}</span><span>${esc(r.timeText || '–')}</span></li>`).join('');
   $('res-leader').hidden = !S.leader;
   setMsg('res-msg', S.leader ? '' : 'A házigazda indíthat visszavágót.');
 }

@@ -73,3 +73,11 @@ Build lépés nincs; a Three.js, a QR-kód és a PeerJS CDN-ről jön. A telefon
 - Tíz animált szörny-sofőr saját neon kartokban (Neon Nyx, Byte Béla, Kód-Nindzsa, Turbó Cápa, Glitch, Zorg kapitány, Bitmágus, Jeti Józsi, Turbó Tyúk, Ork Oszkár): ütéskor összerezzennek, célba érve táncolnak. Plusz öt űrkadét kész kartmodellel.
 - Digitális tárgyak: Pixelbomba, Glitch-folt, Turbó-chip.
 - Assetek (mind CC0): Kenney Car Kit (assets/models/kenney/), Quaternius Ultimate Monsters (assets/models/quaternius/). A licencfájlok a mappákban.
+
+### Egyjátékos telefonon, új telefonos képernyők
+- Egyjátékos mód TV nélkül: a kontroller nyitóképernyőjén „Nincs TV? Játssz egyedül ezen a telefonon”, vagy a játék címe `?solo=1`-gyel. A játék a telefonon fut, a kormány a telefon döntése (ha nincs mozgásérzékelő, nyílgombok), a gáz automatikus vagy gombos; FÉK, DRIFT, TÁRGY érintőgombok, Menü gomb.
+- Új nyitó- és karakterválasztó képernyő a telefonon: renderelt portrék minden versenyzőről, kiemelt kártya statisztikákkal, ragadós „Kész vagyok” gomb.
+- Az eredménytáblán Visszavágó és Menü gomb (egérrel vagy érintéssel is).
+- Telefonon alacsonyabb felbontásplafon és kisebb HUD fekvő kijelzőn.
+- A Quaternius-modellek bináris adata és textúrája külön fájlban van, így a szigorú CSP maradhatott (nincs data:/blob: kivétel).
+- Új teszt: `node kart-racer/tests/solo.cjs`.
