@@ -106,6 +106,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       const stat = nb(await page.locator('main').innerText());
       ok(stat.includes('2 200') && stat.includes('+110,0%') && stat.includes('kevés'), `${width}px: statisztika – profit, ROI, kis minta figyelmeztetés`);
       ok(await page.locator('svg.curve polyline').count() === 1, `${width}px: bankrollgörbe`);
+      ok(stat.includes('Hónapok'), `${width}px: havi bontás`);
       await fits('statisztika');
 
       // Fegyelmi ellenőrzés: túl nagy tét → felülbírálás kell
@@ -174,6 +175,16 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       ok(prompt.startsWith('# SZEREP') && prompt.includes('Meccs: Ferencváros – Paks') && prompt.includes('negyed Kelly') && prompt.includes('102 200'), `${width}px: meccselemző prompt a küszöbökkel és a bankrollal`);
       await page.click('[data-act="ai-review"]');
       ok((await page.inputValue('#ai-out')).includes('NAPLÓ ÁTTEKINTÉSE'), `${width}px: napló-áttekintő prompt`);
+      await page.fill('form[data-form="ai-daily"] [name="list"]', 'Újpest – ZTE: 2,05 / 3,30 / 3,60');
+      await page.click('form[data-form="ai-daily"] button[type=submit]');
+      const daily = nb(await page.inputValue('#ai-out'));
+      ok(daily.includes('NAPI SZŰRÉS') && daily.includes('Újpest – ZTE: 2,05') && daily.includes('még felhasználható'), `${width}px: napi szűrés prompt a kínálattal és a napi kerettel`);
+      await page.fill('form[data-form="ai-import"] [name="answer"]', '**Döntés:** FOGADÁS\n**Naplósor:** 2026-12-05 | Foci | <img src=x onerror="window.__xss=4">Újpest – ZTE | 1X2 hazai | 2,05 | 1 500 Ft | 55% | +12,8% | A vendégek kezdője hiányzik');
+      await page.click('form[data-form="ai-import"] button[type=submit]');
+      await page.waitForSelector('form[data-form="bet"]');
+      ok(await page.inputValue('[name="odds"]') === '2,05' && await page.inputValue('[name="p"]') === '55' && await page.inputValue('[name="stake"]') === '1500' && await page.inputValue('[name="market"]') === '1X2 hazai' && (await page.inputValue('[name="match"]')).startsWith('<img'), `${width}px: az AI naplósora előtölti az Új tipp űrlapot`);
+      ok(await page.locator('main img').count() === 0 && await page.evaluate(() => window.__xss === undefined) && await page.locator('.alert.ok').count() === 1, `${width}px: az AI-válaszból jött szöveg nem fut le, figyelmeztetés látszik`);
+      ok(nb(await page.locator('#t-out').innerText()).includes('A nap keretéből még'), `${width}px: a tipp űrlap mutatja a napi keret maradékát`);
       await fits('AI');
 
       // Mentés, visszatöltés gyanús fájlból

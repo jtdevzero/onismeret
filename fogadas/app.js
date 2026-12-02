@@ -270,9 +270,10 @@ function viewTipp() {
   const sport = f.sport in HF.SPORTS ? f.sport : 'foci';
   const markets = HF.MARKETS[sport].includes(f.market) || !f.market ? HF.MARKETS[sport] : [f.market, ...HF.MARKETS[sport]];
   const editing = !!f.editId;
+  const fromAi = f.fromAi ? '<p class="alert ok">Az AI naplósorából töltöttem ki. Az odds és a tét az AI szerint szerepel: írd be a saját irodád mostani oddsát, és a tétet a saját szabályaid döntik el.</p>' : '';
   const fromWatch = f.fromWatch ? '<p class="alert ok">A várólistáról jön: írd be a mostani oddsot, és nézd meg, eléri-e még a célt.</p>' : '';
   return `<form class="panel" data-form="bet" novalidate>
-  <h2>${editing ? 'Tétel szerkesztése' : 'Új tipp'}</h2>${fromWatch}
+  <h2>${editing ? 'Tétel szerkesztése' : 'Új tipp'}</h2>${fromWatch}${fromAi}
   <div class="grid3">
     ${field('Dátum', 'date', `type="date" required value="${esc(f.date || HF.today())}"`)}
     ${field('Kezdés', 'time', `type="time" value="${esc(f.time || '')}"`)}
@@ -331,6 +332,7 @@ function updateTipp() {
       ['EV', pct(d.ev, 1), d.ev >= 0 ? 'pos' : 'neg'],
       ['Legalacsonyabb elfogadható odds', dec(d.minOdds)],
       ['Ajánlott tét', d.verdict === 'FOGADÁS' && rec ? ft(rec.amount) : '0 Ft'],
+      ['A nap keretéből még', ft(HF.dayBudget(othersThan(prefill && prefill.editId), S(), val('date') || HF.today()).left)],
     ]);
     if (d.verdict === 'FOGADÁS' && rec && rec.amount > 0) html += `<div class="actions"><button class="btn" type="button" data-act="use-stake" data-v="${rec.amount}">Ajánlott tét beírása</button></div>`;
   } else {
@@ -500,7 +502,7 @@ function viewStat() {
     : '';
   return `<h1 class="h-page">Statisztika</h1>${warn}<div class="tiles">${tiles}</div>${skipNote}
   <section class="panel"><h2>Bankroll alakulása</h2>${curve(st.curve, s.startBankroll)}${clvNote}</section>
-  ${table('Sportágak', st.bySport)}${table('Piacok', st.byMarket)}${table('Odds-sávok', st.byBand)}${cal}`;
+  ${table('Hónapok', st.byMonth)}${table('Sportágak', st.bySport)}${table('Piacok', st.byMarket)}${table('Odds-sávok', st.byBand)}${cal}`;
 }
 function curve(points, start) {
   if (points.length < 2) return '';
@@ -532,6 +534,18 @@ function viewAi() {
   <label>Oddsok (irodánként)<textarea name="odds" rows="3" maxlength="1000" placeholder="pl. Iroda A: 2,10 / 3,40 / 3,60"></textarea></label>
   <label>Ismert hírek, hiányzók<textarea name="news" rows="3" maxlength="2000"></textarea></label>
   <button class="btn primary" type="submit">Prompt elkészítése</button>
+</form>
+<form class="panel" data-form="ai-daily">
+  <h2>Napi szűrés</h2>
+  <p class="small muted">Másold be a mai kínálatot (meccs és odds soronként). Az AI előbb 3–5 meccsre szűkít, és csak azokat elemzi, ahol konkrét ok van az ár hibájára.</p>
+  <label>Mai kínálat<textarea name="list" rows="5" maxlength="6000" placeholder="Fradi – Paks: 1,55 / 4,20 / 5,50&#10;Sinner – Rune: 1,40 / 2,95"></textarea></label>
+  <button class="btn primary" type="submit">Napi szűrés prompt</button>
+</form>
+<form class="panel" data-form="ai-import">
+  <h2>AI-válasz → Új tipp</h2>
+  <p class="small muted">Illeszd be az AI válaszát (vagy csak a „Naplósor” sort). Az adatok az Új tipp űrlapba kerülnek; ott ellenőrizd őket, és írd be a saját irodád friss oddsát.</p>
+  <label>AI-válasz<textarea name="answer" rows="4" maxlength="20000" placeholder="Naplósor: 2026-12-05 | Foci | Fradi – Paks | 1X2 hazai | 1,85 | 2000 Ft | 58% | +7,3% | indok"></textarea></label>
+  <button class="btn" type="submit">Átvétel az Új tipp űrlapba</button>
 </form>
 <section class="panel">
   <h2>Egyéb promptok</h2>
@@ -657,6 +671,15 @@ main.addEventListener('submit', (e) => {
   } else if (kind === 'ai-match') {
     if (!val('match', f).trim()) { say('Add meg a meccset.'); return; }
     showAi(HF.matchPrompt({ sport: val('sport', f), league: val('league', f), match: val('match', f), kickoff: val('kickoff', f), market: val('market', f), odds: val('odds', f), news: val('news', f) }, state.bets, S()));
+  } else if (kind === 'ai-daily') {
+    if (!val('list', f).trim()) { say('Másold be a mai kínálatot.'); return; }
+    showAi(HF.dailyPrompt(val('list', f), state.bets, S()));
+  } else if (kind === 'ai-import') {
+    const r = HF.parseLogLine(val('answer', f));
+    if (!r) { say('Nem találtam naplósort (dátum | sport | meccs | piac | odds | tét | becsült p | …).'); return; }
+    prefill = { date: r.date || HF.today(), sport: r.sport, match: r.match, market: r.market, odds: dec(r.odds), p: pctNum(r.p), stake: r.stake, why: r.why, fromAi: true };
+    say('Az AI naplósora átkerült. Ellenőrizd az oddsot és a tétet, mielőtt rögzíted.');
+    location.hash = 'tipp';
   } else if (kind === 'settings') {
     const next = HF.cleanSettings(Object.assign({}, state.settings, {
       startBankroll: val('startBankroll', f), evMin: val('evMin', f), kellyFraction: val('kellyFraction', f),
@@ -769,7 +792,7 @@ function importFile(file) {
   r.readAsText(file);
 }
 
-window.addEventListener('hashchange', () => { if (location.hash !== '#tipp' && prefill && (prefill.editId || prefill.fromWatch)) prefill = null; render(); main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (location.hash !== '#tipp' && prefill && (prefill.editId || prefill.fromWatch || prefill.fromAi)) prefill = null; render(); main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
 render();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

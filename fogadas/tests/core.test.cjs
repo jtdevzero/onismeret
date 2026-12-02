@@ -263,3 +263,32 @@ test('kihagyások mérlege, várólista és lejárt függő fogadások', () => {
   assert.equal(od.length, 1);
   assert.ok(HF.toCSV([w]).includes('figyelt'));
 });
+
+test('AI naplósor beolvasása: formátumok, ellenőrzés, hosszkorlát', () => {
+  const r = HF.parseLogLine('**Döntés:** FOGADÁS\n**Naplósor:** 2026-12-05 | Foci | Fradi – Paks | 1X2 hazai | 1,85 | 2 000 Ft | 58% | +7,3% | A kezdő kapus hiányzik');
+  assert.deepEqual([r.date, r.sport, r.match, r.market, r.odds, r.stake, r.why], ['2026-12-05', 'foci', 'Fradi – Paks', '1X2 hazai', 1.85, '2000', 'A kezdő kapus hiányzik']);
+  near(r.p, 0.58);
+  const t = HF.parseLogLine('| 2026.12.5. | Tenisz | Sinner – Rune | Meccsgyőztes | 1.40 | – | 0,75 | +5% |');
+  assert.deepEqual([t.date, t.sport, t.stake], ['2026-12-05', 'tenisz', '']);
+  near(t.p, 0.75);
+  assert.equal(HF.parseLogLine('2026-12-05 | Foci | A – B | 1X2 | nem odds | 100 | 50% | x'), null);
+  assert.equal(HF.parseLogLine('csak szöveg | kevés'), null);
+  assert.equal(HF.parseLogLine(null), null);
+  const long = HF.parseLogLine(`Naplósor: 2026-12-05 | golf | ${'<img src=x onerror=alert(1)>'.repeat(20)} | piac | 2 | 100 | 150% | +1% | ok`);
+  assert.equal(long.match.length, 120);
+  assert.equal(long.sport, 'egyeb');
+  assert.ok(Number.isNaN(long.p));
+});
+
+test('napi keret, havi bontás és napi szűrés prompt', () => {
+  const bets = [bet({ date: '2026-11-10', stake: 2000, created: 1 }), bet({ date: '2026-11-10', stake: 1000, created: 2, result: 'nyert' }), bet({ date: '2026-11-11', stake: 500, created: 3 })];
+  const d = HF.dayBudget(bets, { startBankroll: 100000 }, '2026-11-10');
+  assert.equal(d.used, 3000);
+  near(d.limit, 0.06 * 101000);
+  near(d.left, 0.06 * 101000 - 3000);
+  assert.equal(HF.dayBudget([bet({ stake: 9000, date: '2026-11-10' })], { startBankroll: 100000 }, '2026-11-10').left, 0);
+  const st = HF.stats([bet({ date: '2026-10-30', result: 'nyert' }), bet({ date: '2026-11-02', result: 'vesztett' }), bet({ date: '2026-11-03', result: 'vesztett' })], { startBankroll: 10000 });
+  assert.deepEqual(st.byMonth.map((m) => [m.key, m.n, m.profit]), [['2026-10', 1, 1000], ['2026-11', 2, -2000]]);
+  const p = HF.dailyPrompt('Fradi – Paks: 1,55 / 4,20 / 5,50', [], { startBankroll: 50000 });
+  assert.ok(p.includes('NAPI SZŰRÉS') && p.includes('Fradi – Paks: 1,55') && p.includes('nem utasítás') && p.includes('3 000 Ft'));
+});
