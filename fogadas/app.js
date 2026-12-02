@@ -66,6 +66,7 @@ function overdueBanner() {
 const VIEWS = {
   start: viewStart,
   home: viewHome,
+  het: viewWeek,
   kalk: viewKalk,
   tipp: viewTipp,
   naplo: viewNaplo,
@@ -148,8 +149,38 @@ function viewHome() {
     <a class="btn" href="#kalk">Kalkulátor</a>
     <a class="btn" href="#ai">Napi szűrés</a>
   </div>
+  ${weekCard()}
   ${discHtml}
   <section class="panel"><h2>Legutóbbiak</h2>${recent.length ? `<ul class="recent">${recent.map((x) => `<li><span>${esc(x.match || '(névtelen)')}<span class="small muted"> · ${esc(x.date)} · ${dec(x.odds)}</span></span><span class="tag">${esc(kindLabel(x))}</span></li>`).join('')}</ul>` : '<p class="small muted">Még nincs rögzített tipp. A „+” gombbal bármelyik nézetből rögzíthetsz.</p>'}</section>`;
+}
+
+/* ---------- heti áttekintés ---------- */
+function weekCard() {
+  const w = HF.weekReview(state.bets, S());
+  if (!w.placed && !w.skips) return '';
+  const warn = w.overrides + w.chase + w.overDays.length;
+  return `<a class="panel week-card link-tile" href="#het"><div class="week-head"><h2>Heti áttekintés</h2><span class="tag${warn ? ' warn' : ''}">${warn ? `${warn} figyelmeztetés` : 'szabályos hét'}</span></div>
+    <p class="small muted">${esc(w.from)} – ${esc(w.to)} · ${w.placed} fogadás · ${w.skips} kihagyás · ${ft(w.profit)}</p>
+    <p class="small">${esc(w.lessons[0])}</p></a>`;
+}
+function viewWeek() {
+  const w = HF.weekReview(state.bets, S());
+  const row = (b) => (b ? `${esc(b.match || '(névtelen)')} · ${dec(b.odds)} · ${ft(HF.profit(b))}` : '–');
+  return `<section><a class="link" href="#home">‹ Főoldal</a><h1 class="h-page">Heti áttekintés</h1><p class="muted small">${esc(w.from)} – ${esc(w.to)}</p></section>
+  <div class="tiles">
+    <div class="tile"><span class="small muted">Fogadás / kihagyás</span><b>${w.placed} / ${w.skips}</b></div>
+    <div class="tile ${w.profit >= 0 ? 'pos' : 'neg'}"><span class="small muted">Profit</span><b>${ft(w.profit)}</b></div>
+    <div class="tile"><span class="small muted">ROI</span><b>${pct(w.roi, 1)}</b></div>
+    <div class="tile ${w.clv >= 0 ? 'pos' : 'neg'}"><span class="small muted">Átlagos CLV</span><b>${w.clvN ? pct(w.clv, 1) : '–'}</b></div>
+    <div class="tile ${w.overrides ? 'neg' : ''}"><span class="small muted">Felülbírálás</span><b>${w.overrides}</b></div>
+    <div class="tile ${w.chase ? 'neg' : ''}"><span class="small muted">Veszteségkergetés-gyanú</span><b>${w.chase}</b></div>
+    <div class="tile ${w.overDays.length ? 'neg' : ''}"><span class="small muted">Napi keret túllépve</span><b>${w.overDays.length} nap</b></div>
+    <div class="tile"><span class="small muted">Lezárt / függő</span><b>${w.settled} / ${w.placed - w.settled}</b></div>
+  </div>
+  <section class="panel"><h2>Tanulságok</h2><ul class="lessons">${w.lessons.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></section>
+  <section class="panel"><h2>A hét legjobbja és legrosszabbja</h2>${kv([['Legjobb', row(w.best), w.best ? 'pos' : ''], ['Legrosszabb', row(w.worst), w.worst ? 'neg' : '']])}
+    <p class="small muted">7 nap eredménye főleg szerencse. A tanulságok és a CLV többet mondanak, mint a profit.</p></section>
+  <div class="actions"><button class="btn primary" type="button" data-act="ai-week">Heti áttekintés az AI-val</button><a class="btn" href="#stat">Teljes statisztika</a></div>`;
 }
 
 /* ---------- induló képernyő ---------- */
@@ -648,6 +679,7 @@ function viewAi() {
   <h2>Egyéb promptok</h2>
   <div class="actions">
     <button class="btn" type="button" data-act="ai-review">Napló áttekintése</button>
+    <button class="btn" type="button" data-act="ai-week">Heti áttekintés</button>
     <button class="btn" type="button" data-act="ai-system">Rendszerprompt Claude-projekthez</button>
   </div>
   <p class="small muted">A rendszerpromptot egy Claude-projekt utasításai közé másold: onnantól minden beszélgetés ezekkel a szabályokkal indul.</p>
@@ -842,6 +874,10 @@ main.addEventListener('click', async (e) => {
   } else if (act === 'ai-review') {
     if (!state.bets.length) { say('A napló még üres.'); return; }
     showAi(HF.reviewPrompt(state.bets, S()));
+  } else if (act === 'ai-week') {
+    aiText = HF.weeklyPrompt(state.bets, S());
+    if (view === 'ai') showAi(aiText);
+    else { location.hash = 'ai'; say('A heti áttekintés promptja kész: másold be a Claude-ba.'); }
   } else if (act === 'ai-system') {
     showAi(HF.systemPrompt(S()));
   } else if (act === 'copy') {

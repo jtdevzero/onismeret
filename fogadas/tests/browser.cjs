@@ -359,6 +359,24 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       await ctx.close();
     }
 
+    // Heti áttekintés: főoldali kártya → nézet → AI-prompt
+    {
+      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 860 } });
+      const page = await ctx.newPage();
+      await page.goto(origin + '/fogadas/');
+      await page.evaluate(() => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 100000 }, bets: [
+        { kind: 'bet', date: d, odds: 2, stake: 1000, p: 0.55, result: 'nyert', match: 'Heti A', created: 1, override: true },
+        { kind: 'skip', date: d, odds: 1.8, p: 0.5, match: 'Heti B', created: 2 },
+      ] })); });
+      await page.reload(); await page.waitForSelector('.week-card');
+      ok((await page.locator('.week-card').innerText()).includes('1 figyelmeztetés'), 'főoldal: heti kártya a figyelmeztetések számával');
+      await page.click('.week-card'); await page.waitForSelector('body[data-view="het"]');
+      ok((await page.locator('.lessons').innerText()).includes('felülbíráltad'), 'heti nézet: tanulságok');
+      await page.click('[data-act="ai-week"]'); await page.waitForSelector('body[data-view="ai"]');
+      ok((await page.inputValue('#ai-out')).includes('HETI ÁTTEKINTÉS'), 'heti AI-prompt kész az AI fülön');
+      await ctx.close();
+    }
+
     // Lejárt függő fogadás: sáv a kalkulátoron, kattintásra a függő fogadások
     {
       const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 800 } });
@@ -378,7 +396,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       const page = await ctx.newPage();
       await page.goto(origin + '/fogadas/');
       await page.evaluate(() => localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 1234567 }, bets: [{ kind: 'bet', date: '2026-11-01', odds: 2.05, stake: 24690, p: 0.55, result: 'nyert', match: 'Paris Saint-Germain – Borussia Mönchengladbach', market: 'Mindkét csapat szerez gólt' }] })));
-      for (const v of ['home', 'kalk', 'tipp', 'naplo', 'stat', 'ai', 'beall']) {
+      for (const v of ['home', 'het', 'kalk', 'tipp', 'naplo', 'stat', 'ai', 'beall']) {
         await page.goto(origin + '/fogadas/#' + v); await page.reload();
         await page.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif!important}' });
         await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));

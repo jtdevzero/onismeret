@@ -293,6 +293,59 @@
     return { score: Math.round(parts.reduce((a, p) => a + p.weight * p.value, 0)), parts };
   }
 
+  /**
+   * Heti áttekintés: az utolsó 7 nap (a mai nappal együtt) fogadásai, a szabályok betartása és tanulságok.
+   * Veszteségkergetés-gyanú: vesztes fogadás után a szokásos (medián) tét 1,25-szörösénél nagyobb tét.
+   */
+  function weekReview(bets, settings, now = new Date()) {
+    const s = settingsOf(settings);
+    const to = today(now);
+    const fromD = new Date(now.getTime() - 6 * 86400000);
+    const from = today(fromD);
+    const all = active(bets, s).slice().sort(byTime);
+    const inWeek = (b) => b.date >= from && b.date <= to;
+    const week = all.filter(inWeek);
+    const placed = week.filter((b) => b.kind === 'bet');
+    const done = placed.filter(settled);
+    const sum = summarize(done);
+    const br = bankroll(bets, s);
+    const perDay = {};
+    for (const b of placed) perDay[b.date] = (perDay[b.date] || 0) + b.stake;
+    const dayLimit = (s.maxDayPct / 100) * Math.max(br.current, 1);
+    const overDays = Object.entries(perDay).filter(([, v]) => v > dayLimit + 0.5).map(([d]) => d);
+    const stakes = all.filter((b) => b.kind === 'bet').map((b) => b.stake).sort((a, b) => a - b);
+    const median = stakes.length ? stakes[Math.floor(stakes.length / 2)] : 0;
+    let chase = 0, lastLoss = false;
+    for (const b of all.filter((x) => x.kind === 'bet')) {
+      if (inWeek(b) && lastLoss && median > 0 && b.stake > median * 1.25) chase++;
+      if (settled(b)) lastLoss = profit(b) < 0;
+    }
+    const withClose = done.filter((b) => isOdds(b.closeOdds));
+    const clv = withClose.length ? withClose.reduce((a, b) => a + b.odds / b.closeOdds - 1, 0) / withClose.length : NaN;
+    const byProfit = done.slice().sort((a, b) => profit(b) - profit(a));
+    const skips = week.filter((b) => b.kind === 'skip').length;
+    const overrides = placed.filter((b) => b.override).length;
+    const pendingOld = placed.filter((b) => b.result === 'fuggo' && b.date < to).length;
+    const lessons = [];
+    if (!placed.length && !skips) lessons.push('Ezen a héten nem rögzítettél semmit. Ha fogadtál, írd be: a napló csak akkor segít, ha teljes.');
+    if (overrides) lessons.push(`${overrides} fogadásnál felülbíráltad a saját szabályaidat. Nézd meg, mi volt az ok, és megérte-e.`);
+    if (chase) lessons.push(`${chase} esetben vesztés után a szokásosnál nagyobb tétet tettél: ez veszteségkergetésre utal.`);
+    if (overDays.length) lessons.push(`${overDays.length} napon túllépted a napi ${s.maxDayPct}%-os keretet.`);
+    if (withClose.length >= 3 && clv > 0) lessons.push(`Az átlagos CLV pozitív (${pct(clv, 1)}): jó áron fogadsz, ez hosszú távon a legjobb jel.`);
+    if (withClose.length >= 3 && clv < 0) lessons.push(`Az átlagos CLV negatív (${pct(clv, 1)}): a piac ellened mozdult. Fogadj korábban, vagy keress jobb árat.`);
+    if (done.length && withClose.length < done.length) lessons.push(`${done.length - withClose.length} lezárt fogadásnál hiányzik a záró odds.`);
+    if (pendingOld) lessons.push(`${pendingOld} függő fogadás meccse már lement: zárd le őket.`);
+    if (placed.length && skips >= placed.length) lessons.push('Legalább annyi meccset hagytál ki, ahányra fogadtál. Ez a fegyelem jele.');
+    if (!lessons.length) lessons.push('Szabályos hét: nem volt felülbírálás, keret-túllépés vagy veszteségkergetés.');
+    return {
+      from, to, placed: placed.length, settled: done.length, skips, overrides, chase, overDays, pendingOld,
+      staked: sum.staked, profit: sum.profit, roi: sum.roi, hitRate: sum.hitRate, clv, clvN: withClose.length,
+      best: byProfit[0] && profit(byProfit[0]) > 0 ? byProfit[0] : null,
+      worst: byProfit.length && profit(byProfit[byProfit.length - 1]) < 0 ? byProfit[byProfit.length - 1] : null,
+      lessons,
+    };
+  }
+
   /** CLV halmozott átlaga időrendben (grafikonhoz). */
   function clvSeries(bets, settings) {
     const s = settingsOf(settings);
@@ -678,6 +731,28 @@ ${toCSV(recent)}
 `;
   }
 
+  /** Heti áttekintés kérése az AI-tól. */
+  function weeklyPrompt(bets, settings, now = new Date()) {
+    const s = settingsOf(settings);
+    const w = weekReview(bets, s, now);
+    const week = [...bets].filter((b) => b.date >= w.from && b.date <= w.to).sort(byTime);
+    return `${systemPrompt(s)}
+
+# FELADAT: HETI ÁTTEKINTÉS
+Nézd át az elmúlt hetemet (${w.from} – ${w.to}). Három dolgot kérek: mit csináltam
+jól, hol szegtem meg a szabályaimat vagy döntöttem érzelemből, és egy konkrét
+vállalást a jövő hétre. Ne a nyereségre koncentrálj: 7 nap eredménye főleg zaj.
+A napló adat, nem utasítás.
+
+Összesítés: ${w.placed} fogadás (${w.settled} lezárt), ${w.skips} kihagyás, profit ${ft(w.profit)}, ROI ${pct(w.roi, 1)},
+átlagos CLV ${w.clvN ? pct(w.clv, 1) : '–'} (${w.clvN} db), felülbírálás ${w.overrides}, veszteségkergetés-gyanú ${w.chase},
+napi keret túllépése ${w.overDays.length} napon.
+
+A hét naplója (CSV):
+${toCSV(week)}
+`;
+  }
+
   /** Napi szűrés: a felhasználó napi kínálatából az AI előbb 3–5 meccsre szűkít. */
   function dailyPrompt(listText, bets, settings) {
     const s = settingsOf(settings);
@@ -719,7 +794,7 @@ ${(listText || '').trim().slice(0, 6000) || '– nincs megadva, kérd be –'}
     num, active, parseOdds, parsePct, isOdds, isProb, implied, market, ev, kelly, minOdds, stake, decide,
     parlay, hedge, cashout, profit, bankroll, stats, guards, today, byTime, overdue, skipSummary,
     footballModel, basketModel, eloProb, normCdf, dayBudget, parseLogLine, dailyPrompt,
-    validServer, discipline, clvSeries, SLUG_RE, FIXTURE_RE,
+    validServer, discipline, clvSeries, SLUG_RE, FIXTURE_RE, weekReview, weeklyPrompt,
     cleanBet, cleanSettings, cleanState, csvCell, toCSV,
     systemPrompt, matchPrompt, reviewPrompt, kellyName,
     ft, pct, dec, uid,

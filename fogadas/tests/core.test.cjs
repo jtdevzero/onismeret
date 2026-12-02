@@ -292,3 +292,30 @@ test('napi keret, havi bontás és napi szűrés prompt', () => {
   const p = HF.dailyPrompt('Fradi – Paks: 1,55 / 4,20 / 5,50', [], { startBankroll: 50000 });
   assert.ok(p.includes('NAPI SZŰRÉS') && p.includes('Fradi – Paks: 1,55') && p.includes('nem utasítás') && p.includes('3 000 Ft'));
 });
+
+test('heti áttekintés: hét határai, felülbírálás, veszteségkergetés, napi keret, CLV, tanulságok, prompt', () => {
+  const now = new Date(2026, 11, 6, 12);
+  const bets = [
+    bet({ date: '2026-11-20', result: 'nyert', created: 1 }),
+    bet({ date: '2026-11-21', result: 'nyert', created: 2 }),
+    bet({ date: '2026-12-01', result: 'vesztett', created: 3, closeOdds: 2.1 }),
+    bet({ date: '2026-12-02', stake: 3000, result: 'nyert', override: true, created: 4, closeOdds: 1.8 }),
+    bet({ date: '2026-12-03', stake: 1000, result: 'nyert', created: 5, closeOdds: 1.9 }),
+    bet({ date: '2026-12-04', stake: 7000, created: 6 }),
+    HF.cleanBet({ kind: 'skip', date: '2026-12-05', odds: 1.8, created: 7 }),
+  ];
+  const w = HF.weekReview(bets, { startBankroll: 100000 }, now);
+  assert.deepEqual([w.from, w.to, w.placed, w.settled, w.skips, w.overrides, w.chase], ['2026-11-30', '2026-12-06', 4, 3, 1, 1, 1]);
+  assert.deepEqual(w.overDays, ['2026-12-04']);
+  assert.equal(w.pendingOld, 1);
+  assert.equal(w.profit, -1000 + 3000 + 1000);
+  near(w.clv, (2 / 2.1 - 1 + 2 / 1.8 - 1 + 2 / 1.9 - 1) / 3);
+  assert.equal(w.best.stake, 3000);
+  assert.equal(w.worst.result, 'vesztett');
+  assert.ok(w.lessons.some((l) => l.includes('veszteségkergetés')) && w.lessons.some((l) => l.includes('napi 6%')) && w.lessons.some((l) => l.includes('felülbíráltad')));
+  const clean = HF.weekReview([bet({ date: '2026-12-05', result: 'nyert' }), HF.cleanBet({ kind: 'skip', date: '2026-12-05', odds: 2 })], { startBankroll: 100000 }, now);
+  assert.ok(clean.lessons.some((l) => l.includes('fegyelem')));
+  assert.ok(HF.weekReview([], {}, now).lessons[0].includes('nem rögzítettél'));
+  const p = HF.weeklyPrompt(bets, { startBankroll: 100000 }, now);
+  assert.ok(p.includes('HETI ÁTTEKINTÉS') && p.includes('2026-11-30 – 2026-12-06') && p.includes('veszteségkergetés-gyanú 1') && !p.includes('2026-11-20;'));
+});
