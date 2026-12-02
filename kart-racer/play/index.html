@@ -37,10 +37,18 @@
   </div>
   <div id="leader-box" class="leader" hidden>
     <h3>Házigazda vagy</h3>
+    <p class="small">Pálya</p>
+    <div id="tracks" class="tracks"></div>
+    <div class="seg" id="gmode">
+      <button type="button" data-v="race">Verseny</button><button type="button" data-v="timetrial">Időfutam</button>
+    </div>
+    <div id="race-opts">
     <div class="seg" id="difficulty">
       <button type="button" data-v="konnyu">Könnyű</button><button type="button" data-v="normal">Normál</button><button type="button" data-v="nehez">Nehéz</button>
     </div>
     <label class="switch"><input type="checkbox" id="ai-toggle" checked> AI-ellenfelek</label>
+    </div>
+    <label class="switch"><input type="checkbox" id="music-toggle" checked> Zene a TV-n</label>
     <button id="start-btn" class="big primary" type="button">Verseny indítása</button>
   </div>
   <p id="lobby-msg" class="msg">Várjuk, hogy a házigazda elindítsa a versenyt.</p>

@@ -118,6 +118,24 @@ const BASE = `http://127.0.0.1:${PORT}/kart-racer/`;
     await phones[0].ph.click('#rematch');
     await tv.waitForFunction(() => window.__kartRacer.phase === 'countdown', null, { timeout: 5000 }).catch(() => fail('a visszavágó nem indult'));
 
+    // Vissza a lobbiba; a házigazda pályát és módot vált a telefonján: Fenyves-hágó, időfutam
+    await tv.keyboard.press('Escape');
+    await phones[0].ph.waitForFunction(() => document.body.dataset.screen === 'lobby', null, { timeout: 5000 }).catch(() => fail('a telefon nem tért vissza a lobbiba'));
+    await phones[0].ph.click('.track-card[data-id="fenyves"]');
+    await phones[0].ph.click('#gmode button[data-v="timetrial"]');
+    await tv.waitForFunction(() => window.__kartRacer.settings.track === 'fenyves' && window.__kartRacer.settings.mode === 'timetrial', null, { timeout: 5000 }).catch(() => fail('a pálya- vagy módválasztás nem jutott el a TV-re'));
+    await tv.waitForTimeout(800);
+    await shot(tv, 'tv-lobby-fenyves.png');
+    await shot(phones[0].ph, 'phone-leader.png');
+    await phones[0].ph.click('#start-btn');
+    await tv.waitForFunction(() => window.__kartRacer.phase === 'countdown', null, { timeout: 5000 }).catch(() => fail('az időfutam nem indult'));
+    const trial = await tv.evaluate(() => ({ n: window.__kartRacer.racers.length, theme: window.__kartRacer.track ? window.__kartRacer.track.theme : null, boxes: window.__kartRacer.items.boxes.length }));
+    if (trial.n !== 2 || trial.theme !== 'mountain' || trial.boxes !== 0) fail(`időfutam: ${JSON.stringify(trial)}`);
+    for (const { ph } of phones) await ph.evaluate(() => { window.__ctrl.setTouch(0, true); document.getElementById('calib').hidden = true; });
+    await tv.waitForFunction(() => window.__kartRacer.phase === 'race', null, { timeout: 30000 });
+    await tv.waitForTimeout(4000);
+    await shot(tv, 'tv-trial-fenyves.png');
+
     const relevant = errors.filter(e => !/favicon|peerjs|ERR_FAILED|net::/i.test(e));
     if (relevant.length) fail(`konzolhiba: ${relevant.join(' | ')}`);
     if (!failed) console.log(`OK · szoba ${code} · 2 telefon · 8 versenyző · ${sp.map(v => Math.round(v * 3.6)).join('/')} km/h a telefonos gázzal`);

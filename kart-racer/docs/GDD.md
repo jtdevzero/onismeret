@@ -230,7 +230,9 @@ Hét egymásra épülő mérföldkő. Mindegyik végén van egy játszható verz
 7. **M7 – Csiszolás és TV-teszt.** Menük, hangok, zene, lobby-animáció, teszt a TV/projektor saját böngészőjén (Hisense VIDAA) és laptop + HDMI útvonalon.
    - Elfogadás: egy baráti este elejétől a végéig lemegy segítség nélkül.
 
-**Nincs benne az MVP-ben:** internetes játék különböző háztartások között, több pálya, kupa, kartfejlesztés, végleges glTF-modellek. Ezek a v2-be kerülnek.
+**Nincs benne az MVP-ben:** internetes játék különböző háztartások között, kupa, kartfejlesztés, végleges glTF-modellek. Ezek a v2-be kerülnek.
+
+**Elkészült az MVP fölött:** két további pálya (Fenyves-hágó, Kaktusz-kanyon), pálya- és módválasztás, időfutam pályarekordokkal, saját chiptune zene.
 
 ## Munkamódszer Claude Code-dal
 

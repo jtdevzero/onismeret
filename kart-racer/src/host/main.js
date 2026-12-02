@@ -35,13 +35,25 @@ const ITEM_ICON = {
 
 async function start() {
   const canvas = $('game');
-  const def = await (await fetch(new URL('../../assets/tracks/track01.json', import.meta.url))).json();
-  const track = buildTrack(def, cfg.TRACK.sampleSpacing);
-  prepareAiLine(track, cfg);
+  const trackBase = new URL('../../assets/tracks/', import.meta.url);
+  const trackList = await (await fetch(new URL('index.json', trackBase))).json();
+  const trackDefs = {};
+  await Promise.all(trackList.map(async t => { trackDefs[t.id] = await (await fetch(new URL(t.file, trackBase))).json(); }));
 
   const view = createRenderer(canvas, cfg);
-  const trackView = buildTrackMeshes(track, cfg);
-  view.scene.add(trackView.group);
+  if (params.get('quality')) view.renderer.setPixelRatio(+params.get('quality'));
+  let def = null, track = null, trackView = null, currentTrackId = null;
+  function loadTrack(id) {
+    if (id === currentTrackId) return;
+    if (trackView) view.scene.remove(trackView.group);
+    currentTrackId = id;
+    def = trackDefs[id];
+    track = buildTrack(def, cfg.TRACK.sampleSpacing);
+    prepareAiLine(track, cfg);
+    trackView = buildTrackMeshes(track, cfg);
+    view.scene.add(trackView.group);
+    mmBounds = null;
+  }
   const fx = createEffects(view.scene);
   const audio = createAudio();
   const keyboard = createInput(window);
@@ -59,7 +71,12 @@ async function start() {
 
   // ---------- Játékállapot ----------
   const players = [];          // { key, connId, cid, name, char, ready, kind, input, lastInput, slot, online, offlineSince }
-  const settings = { difficulty: 'normal', ai: true };
+  const settings = { difficulty: 'normal', ai: true, track: trackList[0].id, mode: 'race', music: true };
+  let mmBounds = null;
+  loadTrack(settings.track);
+  // Rekordok pályánként (időfutam és verseny): legjobb kör és legjobb teljes idő
+  const records = (() => { try { return JSON.parse(localStorage.getItem('kr.records') || '{}'); } catch { return {}; } })();
+  const saveRecords = () => { try { localStorage.setItem('kr.records', JSON.stringify(records)); } catch { /* privát mód */ } };
   let phase = 'lobby';
   let race = null, items = null, racers = [], humans = [], boxMeshes = [], projMeshes = new Map(), hazardMeshes = new Map();
   let orbit = 0, countdownShown = -1;
@@ -106,6 +123,7 @@ async function start() {
     const l = leader();
     return {
       t: 'lobby', phase, settings,
+      tracks: trackList.map(t => ({ id: t.id, name: t.name, theme: t.theme, desc: t.desc, record: records[`${t.id}`] || null })),
       players: players.map(p => ({ slot: p.slot, name: p.name, char: p.char, ready: p.ready, online: p.online, kind: p.kind, color: PLAYER_COLORS[p.slot] })),
       taken: players.filter(p => p.char).map(p => p.char),
       leader: l ? l.slot : -1,
@@ -150,9 +168,7 @@ async function start() {
       case 'ready': p.ready = !!m.v; broadcastLobby(); break;
       case 'settings':
         if (leader() === p) {
-          if (['konnyu', 'normal', 'nehez'].includes(m.difficulty)) settings.difficulty = m.difficulty;
-          if (typeof m.ai === 'boolean') settings.ai = m.ai;
-          broadcastLobby();
+          applySettings(m);
         }
         break;
       case 'start': case 'rematch':
@@ -170,6 +186,16 @@ async function start() {
         break;
       default:
     }
+  }
+
+  function applySettings(m) {
+    if (phase !== 'lobby' && phase !== 'results') return;
+    if (['konnyu', 'normal', 'nehez'].includes(m.difficulty)) settings.difficulty = m.difficulty;
+    if (typeof m.ai === 'boolean') settings.ai = m.ai;
+    if (typeof m.music === 'boolean') { settings.music = m.music; audio.music(settings.music && phase !== 'lobby'); }
+    if (['race', 'timetrial'].includes(m.mode)) settings.mode = m.mode;
+    if (m.track && trackDefs[m.track]) { settings.track = m.track; if (phase === 'lobby') loadTrack(m.track); }
+    broadcastLobby();
   }
 
   // ---------- Billentyűzetes játékos (fejlesztéshez, telefon nélkül) ----------
@@ -204,17 +230,22 @@ async function start() {
       else if (e.code === 'ArrowLeft') cycleKeyboardChar(-1);
       else if (e.code === 'ArrowRight') cycleKeyboardChar(1);
       else if (e.code === 'Enter' && players.length) startRace();
-      else if (e.code === 'Digit1') { settings.difficulty = 'konnyu'; broadcastLobby(); }
-      else if (e.code === 'Digit2') { settings.difficulty = 'normal'; broadcastLobby(); }
-      else if (e.code === 'Digit3') { settings.difficulty = 'nehez'; broadcastLobby(); }
-      else if (e.code === 'KeyA') { settings.ai = !settings.ai; broadcastLobby(); }
+      else if (e.code === 'Digit1') applySettings({ difficulty: 'konnyu' });
+      else if (e.code === 'Digit2') applySettings({ difficulty: 'normal' });
+      else if (e.code === 'Digit3') applySettings({ difficulty: 'nehez' });
+      else if (e.code === 'KeyA') applySettings({ ai: !settings.ai });
+      else if (e.code === 'KeyT') { const i = trackList.findIndex(t => t.id === settings.track); applySettings({ track: trackList[(i + 1) % trackList.length].id }); }
+      else if (e.code === 'KeyM') applySettings({ mode: settings.mode === 'race' ? 'timetrial' : 'race' });
+      else if (e.code === 'KeyN') applySettings({ music: !settings.music });
     } else if (phase === 'results') {
+      if (e.code === 'KeyN') applySettings({ music: !settings.music });
       if (e.code === 'Enter') startRace();
       else if (e.code === 'Escape') toLobby();
     } else if (phase === 'race' || phase === 'countdown') {
       if (e.code === 'KeyE') pendingItems.push({ key: 'kbd', dir: 'forward' });
       if (e.code === 'KeyQ') pendingItems.push({ key: 'kbd', dir: 'back' });
       if (e.code === 'Escape') toLobby();
+      if (e.code === 'KeyN') { settings.music = !settings.music; audio.music(settings.music); }
     }
   });
   document.addEventListener('pointerdown', () => audio.unlock());
@@ -239,7 +270,9 @@ async function start() {
     audio.unlock();
     const used = ps.map(p => p.char);
     const aiChars = CHARACTERS.filter(c => !used.includes(c.id)).map(c => c.id);
-    const total = settings.ai ? Math.max(ps.length, cfg.RACE.racers) : ps.length;
+    loadTrack(settings.track);
+    const trial = settings.mode === 'timetrial';
+    const total = settings.ai && !trial ? Math.max(ps.length, cfg.RACE.racers) : ps.length;
     const entries = [];
     for (let i = 0; i < total - ps.length; i++) {
       const ch = aiChars[i % aiChars.length];
@@ -260,7 +293,8 @@ async function start() {
     humans = racers.filter(r => r.human).sort((a, b) => a.player.slot - b.player.slot);
     humans.forEach(h => { h.cam = createChaseCamera(cfg); h.camHint = h.state.hint; });
     race = createRace(track, racers.map(r => ({ id: r.id, name: r.name, char: r.char, human: r.human, state: r.state })), cfg);
-    items = createItems(track, def, cfg);
+    items = createItems(track, trial ? { ...def, itemRows: [] } : def, cfg);
+    race.trial = trial;
     boxMeshes = items.boxes.map(b => {
       const m = new THREE.Mesh(boxGeo, boxMat);
       m.add(new THREE.Mesh(boxCoreGeo, boxCore));
@@ -272,6 +306,7 @@ async function start() {
     phase = 'countdown';
     countdownShown = -1;
     acc = 0;
+    audio.music(settings.music);
     if (net) net.broadcast({ t: 'phase', phase });
     $('lobby').hidden = true;
     $('results').hidden = true;
@@ -282,6 +317,7 @@ async function start() {
 
   function toLobby() {
     clearRace();
+    audio.music(false);
     race = null;
     phase = 'lobby';
     for (const p of players) p.ready = p.kind === 'keyboard';
@@ -309,7 +345,7 @@ async function start() {
       el.style.height = `${vp.h * 100}%`;
       el.style.setProperty('--pc', PLAYER_COLORS[h.player.slot]);
       el.innerHTML = `<div class="tag">${esc(h.name)} · ${esc(characterById(h.char).name)}</div>
-        <div class="place"><span class="n">–</span><span class="of">/${racers.length}</span></div>
+        <div class="place ${race.trial ? 'trial' : ''}"><span class="n">–</span><span class="of">${race.trial ? '' : `/${racers.length}`}</span></div>
         <div class="lap">Kör <span>1</span>/${cfg.RACE.laps}</div>
         <div class="item"><div class="slot"></div></div>
         <div class="msg"></div>`;
@@ -327,7 +363,7 @@ async function start() {
   function updateHud(now) {
     for (const h of humans) {
       const rr = race.racers.find(x => x.id === h.id);
-      h.hud.place.textContent = rr.place;
+      h.hud.place.textContent = race.trial ? fmtTime(rr.finished ? rr.finishTime : phase === 'race' ? race.time : 0) : rr.place;
       h.hud.lap.textContent = Math.max(1, Math.min(rr.lap, cfg.RACE.laps));
       const itemKey = h.rolling > 0 ? 'rolling' : h.item || '';
       if (itemKey !== h.hud.lastItem) {
@@ -353,7 +389,6 @@ async function start() {
 
   // Minitérkép
   const mini = $('minimap'), mg = mini.getContext('2d');
-  let mmBounds = null;
   function drawMinimap() {
     const W = mini.width, H = mini.height;
     if (!mmBounds) {
@@ -401,7 +436,10 @@ async function start() {
       const tags = [p === l ? 'házigazda' : '', p.kind === 'keyboard' ? 'billentyűzet' : '', !p.online ? 'nincs kapcsolat' : ''].filter(Boolean).map(t => `<em>${t}</em>`).join(' ');
       return `<li class="${p.online ? '' : 'offline'}"><span class="dot" style="--pc:${PLAYER_COLORS[slot]}"></span><b>${esc(p.name)}</b><span class="ch">${esc(ch.name)}</span>${tags}${p.ready && p.online ? '<strong>kész</strong>' : ''}</li>`;
     }).join('');
-    $('lobby-settings').textContent = `Nehézség: ${{ konnyu: 'könnyű', normal: 'normál', nehez: 'nehéz' }[settings.difficulty]} · AI-ellenfelek: ${settings.ai ? 'be' : 'ki'} · ${cfg.RACE.laps} kör`;
+    const tInfo = trackList.find(t => t.id === settings.track);
+    const rec = records[settings.track];
+    $('lobby-track').innerHTML = `<b>${esc(tInfo.name)}</b> · ${esc(tInfo.desc)}<br><span class="mode">${settings.mode === 'race' ? 'Verseny' : 'Időfutam (AI és tárgyak nélkül)'}</span>${rec && rec.total ? ` · Rekord: ${fmtTime(rec.total)} (${esc(rec.totalBy)}), legjobb kör: ${fmtTime(rec.lap)}` : ' · Még nincs rekord ezen a pályán'}`;
+    $('lobby-settings').textContent = `${settings.mode === 'race' ? `Nehézség: ${{ konnyu: 'könnyű', normal: 'normál', nehez: 'nehéz' }[settings.difficulty]} · AI-ellenfelek: ${settings.ai ? 'be' : 'ki'} · ` : ''}${cfg.RACE.laps} kör · Zene: ${settings.music ? 'be' : 'ki'}`;
     $('start-hint').textContent = players.length
       ? (l ? `${l.name} indíthatja a versenyt a telefonjáról (vagy Enter).` : 'Enter: indítás')
       : 'Olvasd be a QR-kódot a telefonoddal, vagy nyomd meg a K-t a billentyűzetes játékhoz.';
@@ -409,6 +447,8 @@ async function start() {
 
   function showResults() {
     const list = results(race);
+    const rec = records[currentTrackId];
+    $('results-record').textContent = rec && rec.total ? `Pályarekord (${trackList.find(t => t.id === currentTrackId).name}): ${fmtTime(rec.total)} – ${rec.totalBy} · legjobb kör: ${fmtTime(rec.lap)} – ${rec.lapBy}` : '';
     $('results-body').innerHTML = list.map(r => `<tr class="${r.human ? 'human' : ''}"><td>${r.place}.</td><td>${esc(r.name)}${r.human ? ` <span class="small">${esc(characterById(r.char).name)}</span>` : ''}</td><td>${fmtTime(r.time)}</td><td>${fmtTime(r.best)}</td></tr>`).join('');
     $('results').hidden = false;
     $('countdown').hidden = true;
@@ -456,7 +496,7 @@ async function start() {
     }
     if (phase === 'countdown') { updateRace(race, track, cfg, DT, inputs); return; }
     for (const r of racers) { savePrev(r); stepKart(r.state, inputs.get(r.id), track, cfg, DT); }
-    for (let i = 0; i < racers.length; i++) for (let j = i + 1; j < racers.length; j++) collideKarts(racers[i].state, racers[j].state, cfg);
+    if (!race.trial) for (let i = 0; i < racers.length; i++) for (let j = i + 1; j < racers.length; j++) collideKarts(racers[i].state, racers[j].state, cfg);
     for (const r of racers) r.place = race.racers.find(x => x.id === r.id).place;
     while (pendingItems.length) {
       const pi = pendingItems.shift();
@@ -497,7 +537,8 @@ async function start() {
         const h = humanOf(e.id);
         if (h) {
           const rr = race.racers.find(x => x.id === e.id);
-          flash(h, `CÉL! ${rr.place}. hely`, 1e9);
+          const isRecord = updateRecord(rr, h.name);
+          flash(h, race.trial ? `CÉL! ${fmtTime(rr.finishTime)}${isRecord ? ' · rekord!' : ''}` : `CÉL! ${rr.place}. hely${isRecord ? ' · rekord!' : ''}`, 1e9);
           audio.sfx.finish();
           sendTo(h.player, { t: 'rumble', ms: 300 });
         }
@@ -532,6 +573,17 @@ async function start() {
       }
       r.state.events.length = 0;
     }
+  }
+
+  // Rekord: legjobb kör és legjobb teljes idő pályánként (a böngészőben tárolva)
+  function updateRecord(rr, name) {
+    const rec = records[currentTrackId] || (records[currentTrackId] = {});
+    let improved = false;
+    const best = rr.lapTimes.length ? Math.min(...rr.lapTimes) : null;
+    if (best && (!rec.lap || best < rec.lap)) { rec.lap = best; rec.lapBy = name; improved = true; }
+    if (rr.finished && (!rec.total || rr.finishTime < rec.total)) { rec.total = rr.finishTime; rec.totalBy = name; improved = true; }
+    if (improved) saveRecords();
+    return improved;
   }
 
   let hudSendTime = 0;
@@ -652,14 +704,20 @@ async function start() {
     fx.update(elapsed);
 
     frames++;
-    if (now - fpsTime >= 500) { stats.fps = Math.round(frames * 1000 / (now - fpsTime)); frames = 0; fpsTime = now; $('fps').textContent = `${stats.fps} fps`; }
+    if (now - fpsTime >= 500) {
+      stats.fps = Math.round(frames * 1000 / (now - fpsTime));
+      frames = 0;
+      fpsTime = now;
+      const q = params.get('quality') ? +params.get('quality') : view.adapt(stats.fps);
+      $('fps').textContent = `${stats.fps} fps · ${Math.round(q * 100)}%`;
+    }
     requestAnimationFrame(frame);
   }
 
   // Tesztekhez és hibakereséshez
   window.__kartRacer = {
     get phase() { return phase; }, get racers() { return racers; }, get race() { return race; }, get players() { return players; },
-    get code() { return code; }, get items() { return items; }, track, cfg, stats, settings,
+    get code() { return code; }, get items() { return items; }, get track() { return track; }, cfg, stats, settings,
     get drawCalls() { return view.renderer.info.render.calls; },
     startRace, toLobby, toggleKeyboardPlayer,
     get state() { const k = racers.find(r => r.id === 'kbd'); return k ? k.state : null; },

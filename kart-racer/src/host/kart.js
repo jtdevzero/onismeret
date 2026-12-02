@@ -1,6 +1,33 @@
 // Kart és sofőr modellek Three.js-primitívekből, rajzfilmes stílusban. A modell előre a +z irányba néz.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, toon } from './toon.js';
+
+// Teljesítmény: egy csoport mozdulatlan részeit anyagonként egyetlen geometriába vonja össze
+// (kartonként ~120 helyett ~20 rajzolási hívás – a TV böngészőjének sokat számít).
+function bakeGroup(group, exclude = []) {
+  group.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(group.matrixWorld).invert();
+  const buckets = new Map();
+  const meshes = [];
+  const excluded = o => { for (let p = o; p; p = p.parent) if (exclude.includes(p)) return true; return false; };
+  group.traverse(o => { if (o.isMesh && !excluded(o)) meshes.push(o); });
+  for (const o of meshes) {
+    const rel = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+    const src = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', src.getAttribute('position').clone());
+    g.setAttribute('normal', src.getAttribute('normal').clone());
+    g.applyMatrix4(rel);
+    if (!buckets.has(o.material)) buckets.set(o.material, []);
+    buckets.get(o.material).push(g);
+  }
+  for (const o of meshes) o.parent && o.parent.remove(o);
+  for (const [mat, geos] of buckets) {
+    const merged = mergeGeometries(geos, false);
+    if (merged) group.add(new THREE.Mesh(merged, mat));
+  }
+}
 
 const S = (r, w = 16, h = 12) => new THREE.SphereGeometry(r, w, h);
 const C = (rt, rb, h, n = 12) => new THREE.CylinderGeometry(rt, rb, h, n);
@@ -159,6 +186,8 @@ export function createKartModel(character, playerColor = null) {
   flame.position.set(0, 0.6, -1.6);
   flame.visible = false;
   body.add(flame);
+
+  bakeGroup(body, [flame]);
 
   // Árnyékfolt
   const blobCv = document.createElement('canvas');

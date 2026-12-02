@@ -152,7 +152,12 @@ function renderLobby() {
   $('ready-btn').classList.toggle('on', S.ready);
   $('leader-box').hidden = !S.leader;
   document.querySelectorAll('#difficulty button').forEach(b => b.classList.toggle('on', b.dataset.v === L.settings.difficulty));
+  document.querySelectorAll('#gmode button').forEach(b => b.classList.toggle('on', b.dataset.v === L.settings.mode));
   $('ai-toggle').checked = !!L.settings.ai;
+  $('music-toggle').checked = !!L.settings.music;
+  $('race-opts').hidden = L.settings.mode !== 'race';
+  const fmt = t => { if (!t) return ''; const m = Math.floor(t / 60); return `${m}:${(t - m * 60).toFixed(2).padStart(5, '0')}`; };
+  $('tracks').innerHTML = (L.tracks || []).map(t => `<button type="button" class="track-card ${t.id === L.settings.track ? 'sel' : ''}" data-id="${esc(t.id)}" data-theme="${esc(t.theme)}"><b>${esc(t.name)}</b><span>${esc(t.desc)}</span>${t.record && t.record.total ? `<span>Rekord: ${fmt(t.record.total)} (${esc(t.record.totalBy)})</span>` : ''}</button>`).join('');
   setMsg('lobby-msg', S.leader ? 'Ha mindenki kész, indíthatod a versenyt.' : 'Várjuk, hogy a házigazda elindítsa a versenyt.');
   $('others').innerHTML = L.players.filter(p => p.slot !== S.slot).map(p => `<li><span class="dot" style="background:${p.color}"></span>${esc(p.name)} · ${esc(characterById(p.char).name)}${p.ready ? ' ✓' : ''}</li>`).join('');
 }
@@ -163,6 +168,9 @@ $('chars').addEventListener('click', e => {
 $('ready-btn').addEventListener('click', () => S.net && S.net.send({ t: 'ready', v: !S.ready }));
 $('difficulty').addEventListener('click', e => { const b = e.target.closest('button'); if (b && S.net) S.net.send({ t: 'settings', difficulty: b.dataset.v }); });
 $('ai-toggle').addEventListener('change', e => S.net && S.net.send({ t: 'settings', ai: e.target.checked }));
+$('music-toggle').addEventListener('change', e => S.net && S.net.send({ t: 'settings', music: e.target.checked }));
+$('gmode').addEventListener('click', e => { const b = e.target.closest('button'); if (b && S.net) S.net.send({ t: 'settings', mode: b.dataset.v }); });
+$('tracks').addEventListener('click', e => { const b = e.target.closest('.track-card'); if (b && S.net) S.net.send({ t: 'settings', track: b.dataset.id }); });
 $('start-btn').addEventListener('click', () => S.net && S.net.send({ t: 'start' }));
 
 // ---------- Kontroller ----------

@@ -88,5 +88,78 @@ export function createAudio() {
     engines.clear();
   }
 
-  return { unlock, sfx, engine, stopEngines, get enabled() { return enabled; } };
+  // ---------- Zene: saját, kódból generált chiptune-loop (nincs hangfájl) ----------
+  // 132 BPM, tizenhatodokban; akkordmenet C – Am – F – G, basszus, arpeggio, dallam, lábdob és cintányér.
+  const midi = n => 440 * Math.pow(2, (n - 69) / 12);
+  const CHORDS = [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]];
+  const LEAD = [
+    72, 0, 76, 0, 79, 0, 76, 74, 72, 0, 74, 76, 74, 0, 0, 0,
+    69, 0, 72, 0, 76, 0, 74, 72, 69, 0, 72, 74, 72, 0, 0, 0,
+    65, 0, 69, 0, 72, 0, 74, 76, 77, 0, 76, 74, 72, 0, 69, 0,
+    67, 0, 71, 0, 74, 0, 77, 76, 74, 0, 72, 71, 74, 0, 0, 0,
+  ];
+  let musicOn = false, musicGain = null, step = 0, nextTime = 0, timer = null;
+  const STEP = 60 / 132 / 4;
+  function note(freq, t, dur, type, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(musicGain);
+    o.start(t);
+    o.stop(t + dur + 0.02);
+  }
+  function drum(t, kick) {
+    if (kick) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(140, t);
+      o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+      g.gain.setValueAtTime(0.5, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      o.connect(g).connect(musicGain);
+      o.start(t); o.stop(t + 0.16);
+    } else {
+      const len = Math.floor(ctx.sampleRate * 0.04), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = buf; f.type = 'highpass'; f.frequency.value = 6000; g.gain.value = 0.12;
+      src.connect(f).connect(g).connect(musicGain);
+      src.start(t);
+    }
+  }
+  function schedule() {
+    while (nextTime < ctx.currentTime + 0.12) {
+      const bar = Math.floor(step / 16) % 4, s16 = step % 16, chord = CHORDS[bar];
+      if (s16 % 2 === 0) note(midi(chord[0] - 12), nextTime, STEP * 1.8, 'square', 0.09);
+      note(midi(chord[s16 % 3] + 12), nextTime, STEP * 0.9, 'triangle', 0.035);
+      const ln = LEAD[step % 64];
+      if (ln) note(midi(ln), nextTime, STEP * 1.6, 'square', 0.05);
+      if (s16 % 4 === 0) drum(nextTime, true);
+      if (s16 % 4 === 2) drum(nextTime, false);
+      step++;
+      nextTime += STEP;
+    }
+  }
+  function music(on) {
+    if (!enabled && on) unlock();
+    if (!ctx) return;
+    if (on && !musicOn) {
+      musicOn = true;
+      musicGain = ctx.createGain();
+      musicGain.gain.value = 0.55;
+      musicGain.connect(master);
+      step = 0;
+      nextTime = ctx.currentTime + 0.1;
+      timer = setInterval(schedule, 25);
+    } else if (!on && musicOn) {
+      musicOn = false;
+      clearInterval(timer);
+      const g = musicGain;
+      g.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
+      setTimeout(() => g.disconnect(), 800);
+    }
+  }
+
+  return { unlock, sfx, engine, stopEngines, music, get enabled() { return enabled; } };
 }

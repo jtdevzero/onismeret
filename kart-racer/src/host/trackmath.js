@@ -75,7 +75,7 @@ export function buildTrack(def, spacing = 1) {
     samples[k].tz = dz / len;
     samples[k].slope = (q.y - p.y) / len;
   }
-  return { samples, length, count, step, jumps, boostPads, name: def.name, laps: def.laps || 3 };
+  return { samples, length, count, step, jumps, boostPads, name: def.name, laps: def.laps || 3, theme: def.theme || 'beach' };
 }
 
 const segInfo = (track, i, x, z) => {

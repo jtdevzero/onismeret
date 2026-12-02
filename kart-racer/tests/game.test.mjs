@@ -184,3 +184,34 @@ test('tárgyak: a hátra dobott olajfolton a mögötte jövő megcsúszik, a dob
   for (let i = 0; i < 120 && !hit; i++) { stepKart(b.state, { throttle: 1, brake: 0, steer: 0 }, track, cfg, DT); updateItems(items, [b], track, cfg, DT); hit = b.state.spin > 0; }
   assert.ok(hit, 'nem csúszott meg az olajon');
 });
+
+// ---------- Minden pálya ----------
+const index = JSON.parse(readFileSync(new URL('../assets/tracks/index.json', import.meta.url), 'utf8'));
+for (const t of index) {
+  test(`pálya: ${t.name} – zárt, nem fedi önmagát, az AI végigmegy rajta`, () => {
+    const d = JSON.parse(readFileSync(new URL(`../assets/tracks/${t.file}`, import.meta.url), 'utf8'));
+    const tr = buildTrack(d, cfg.TRACK.sampleSpacing);
+    prepareAiLine(tr, cfg);
+    assert.equal(tr.theme, t.theme);
+    assert.ok(tr.length > 800 && tr.length < 1500, `hossz ${tr.length}`);
+    const S = tr.samples, n = tr.count, corridor = 2 * (8 + cfg.TRACK.shoulder) + 4;
+    for (let i = 0; i < n; i += 3) for (let j = i + 1; j < n; j += 3) {
+      if (Math.min(j - i, n - (j - i)) < 90) continue;
+      assert.ok(Math.hypot(S[i].x - S[j].x, S[i].z - S[j].z) > corridor, `átfedés (${i}, ${j})`);
+    }
+    const grid = gridSlots(tr, 1, cfg);
+    const st = createKartState(tr, grid[0].index, 0);
+    const brain = createAiBrain(1, 'nehez', cfg);
+    const race = createRace(tr, [{ id: 'a', name: 'A', char: 'rezi', human: false, state: st }], cfg);
+    race.phase = 'race';
+    race.laps = 1;
+    let t0 = 0;
+    for (let i = 0; i < 120 * cfg.SIM_HZ && race.phase === 'race'; i++) {
+      stepKart(st, aiInput(st, brain, tr, cfg, DT), tr, cfg, DT);
+      updateRace(race, tr, cfg, DT, new Map());
+      t0 += DT;
+    }
+    assert.equal(race.racers[0].finished, true, `nem ért körbe 120 mp alatt (${t0.toFixed(0)} mp)`);
+    assert.ok(st.maxAir > 0.3 || !(d.jumps || []).length, 'az ugratón nem repült');
+  });
+}

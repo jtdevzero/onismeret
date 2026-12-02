@@ -1,0 +1,23 @@
+[
+  {
+    "id": "napfeny",
+    "file": "track01.json",
+    "name": "Napfény-öböl",
+    "theme": "beach",
+    "desc": "Tengerparti kör egy ugratóval és egy szoros hajtűvel."
+  },
+  {
+    "id": "fenyves",
+    "file": "track02.json",
+    "name": "Fenyves-hágó",
+    "theme": "mountain",
+    "desc": "Kanyargós hegyi út fenyők között, 12 méter szintkülönbséggel."
+  },
+  {
+    "id": "kaktusz",
+    "file": "track03.json",
+    "name": "Kaktusz-kanyon",
+    "theme": "desert",
+    "desc": "Szerpentines sivatagi kör két ugratóval."
+  }
+]

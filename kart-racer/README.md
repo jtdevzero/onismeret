@@ -10,10 +10,10 @@ Specifikáció: [docs/GDD.md](docs/GDD.md) · Szabályok ügynököknek: [CLAUDE
 
 1. Nyisd meg a host oldalt a TV-n (vagy laptopon, HDMI-n a TV-re kötve). Megjelenik egy QR-kód és egy 4 betűs szobakód.
 2. Mindenki beolvassa a QR-kódot a telefonjával (vagy megnyitja a `/play/` címet és beírja a kódot), majd megnyomja a **Mehetsz!** gombot. iPhone-on ekkor engedélyt kér a mozgásérzékelőhöz.
-3. A telefonon karaktert választ. Az első csatlakozó a házigazda: ő állítja a nehézséget és indítja a versenyt.
+3. A telefonon karaktert választ. Az első csatlakozó a házigazda: ő választ pályát (Napfény-öböl, Fenyves-hágó, Kaktusz-kanyon) és módot (Verseny vagy Időfutam), állítja a nehézséget, az AI-t és a zenét, és ő indítja a versenyt.
 4. Kalibrálás után a telefon kormány: döntéssel kormányzol, a jobb oldali gombokkal gázolsz, driftelsz és használod a tárgyat. Mozgás módban felrántással ugrasz és driftelsz, előre lökéssel előre, hátra rántással hátra dobod a tárgyat. A beállításokban Vegyes vagy Érintés módra is válthatsz.
 
-Telefon nélkül: a host oldalon **K** = billentyűzetes játékos, Enter = indítás; vezetés nyilakkal, Szóköz = drift, E/Q = tárgy előre/hátra, R = vissza a pályára. Hangolópanel: `?debug=1`.
+Telefon nélkül: a host oldalon **K** = billentyűzetes játékos, T = pálya, M = mód, N = zene, Enter = indítás; vezetés nyilakkal, Szóköz = drift, E/Q = tárgy előre/hátra, R = vissza a pályára. Hangolópanel: `?debug=1`. Rögzített felbontás: `?quality=1` (különben a játék gyenge gépen magától csökkenti).
 
 A telefon és a TV a PeerJS ingyenes nyilvános szerverén keresztül talál egymásra (WebRTC), utána közvetlenül az otthoni wifin kommunikálnak. Egy gépen, több lapon szerver nélkül is kipróbálható: `?net=local` a host és a kontroller címén is.
 
@@ -29,6 +29,13 @@ Build lépés nincs; a Three.js, a QR-kód és a PeerJS CDN-ről jön. A telefon
   Opcionális: `NPM_DIR` a CDN-csomagok helyi kiszolgálásához, `CHROME` rendszer-Chrome-hoz, `SHOT_DIR` képernyőképekhez.
 
 ## Változásnapló
+
+### Pályák, módok, zene, teljesítmény (2026-12-02)
+- Két új pálya: **Fenyves-hágó** (hegyi út fenyőkkel, 12 m szintkülönbség, havas csúcsok) és **Kaktusz-kanyon** (sivatagi szerpentin két ugratóval, kaktuszokkal, asztalhegyekkel). Pályatémák: talaj, háttér, dekoráció, földszínű rézsű a magasan futó szakaszok alatt.
+- Pálya- és módválasztás a házigazda telefonján (és T/M billentyűvel a TV-n); a lobby mutatja a pálya leírását és rekordját.
+- **Időfutam** mód: AI, tárgyak és kart-ütközés nélkül, futó idővel; pályarekordok (legjobb kör és teljes idő) mentése a TV böngészőjében, „rekord!” jelzés célba éréskor.
+- Saját, kódból generált chiptune zene (basszus, arpeggio, dallam, dob), ki-be kapcsolható.
+- Teljesítmény: a kartok mozdulatlan részei anyagonként egy geometriába vonva (sokkal kevesebb rajzolási hívás), automatikus felbontás-csökkentés gyenge gépen.
 
 ### M2–M7 – Drift, telefonos mozgásvezérlés, verseny, Turbó Brigád, tárgyak, hangok (2026-12-02)
 - **Látvány:** rajzfilmes arcade stílus: toon-árnyalás, fekete körvonalak, telített színek, színátmenetes ég felhőkkel, rajtkapu felirattal, zászlók, piros-sárga-kék falak.

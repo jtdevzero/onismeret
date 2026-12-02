@@ -78,7 +78,19 @@ export function createRenderer(canvas, cfg) {
     renderer.render(scene, camera);
   }
 
-  return { renderer, scene, layout, renderView, size: () => ({ width, height }) };
+  // Automatikus minőség: gyenge gépen (pl. TV böngészője) csökkenti a felbontást, erősön visszaemeli
+  const maxRatio = Math.min(window.devicePixelRatio || 1, 2);
+  let ratio = maxRatio, low = 0, high = 0;
+  function adapt(fps) {
+    if (fps < 40) { low++; high = 0; } else if (fps > 57) { high++; low = 0; } else { low = 0; high = 0; }
+    let next = ratio;
+    if (low >= 2 && ratio > 0.6) next = Math.max(0.6, ratio - 0.25);
+    if (high >= 8 && ratio < maxRatio) next = Math.min(maxRatio, ratio + 0.25);
+    if (next !== ratio) { ratio = next; low = 0; high = 0; renderer.setPixelRatio(ratio); resize(); }
+    return ratio;
+  }
+
+  return { renderer, scene, layout, renderView, adapt, size: () => ({ width, height }), get quality() { return ratio; } };
 }
 
 // Követő kamera egy karthoz: mögötte és fölötte, simított mozgással, boostnál szélesebb látószöggel.

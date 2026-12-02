@@ -11,6 +11,7 @@
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
   "qrcode-generator": "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.mjs"
 } }
 </script>
@@ -35,10 +36,11 @@
       <p class="step">3. Válassz karaktert a telefonon, és tartsd a telefont kormányként.</p>
     </div>
   </div>
+  <p id="lobby-track" class="track"></p>
   <ul id="players"></ul>
   <p id="lobby-settings" class="settings"></p>
   <p id="start-hint" class="hint"></p>
-  <p class="keys">Billentyűzet: K = billentyűzetes játékos · ← → karakter · 1/2/3 nehézség · A = AI be/ki · Enter = indítás · vezetés: nyilak, Szóköz drift, E/Q tárgy, R vissza a pályára</p>
+  <p class="keys">Billentyűzet: K = billentyűzetes játékos · ← → karakter · T = pálya · M = mód · 1/2/3 nehézség · A = AI be/ki · N = zene · Enter = indítás · vezetés: nyilak, Szóköz drift, E/Q tárgy, R vissza a pályára</p>
 </section>
 
 <div id="hud"></div>
@@ -52,6 +54,7 @@
     <thead><tr><th>Hely</th><th>Versenyző</th><th>Idő</th><th>Legjobb kör</th></tr></thead>
     <tbody id="results-body"></tbody>
   </table>
+  <p id="results-record" class="record"></p>
   <p class="hint">Visszavágó: a házigazda telefonján, vagy Enter · Vissza a lobbiba: Esc</p>
 </section>
 
