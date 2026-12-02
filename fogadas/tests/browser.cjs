@@ -13,6 +13,9 @@ const server = http.createServer((req, res) => {
   fs.readFile(file, (err, data) => { if (err) res.writeHead(404).end(); else res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' }).end(data); });
 });
 let count = 0;
+// A lap szélességét túllépő elemek (hibakereséshez a tesztüzenetben).
+const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth ? [] :
+  [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5).slice(0, 5).map((e) => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '')));
 const nb = (t) => t.replace(/\u00a0/g, ' ');
 const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
 
@@ -36,7 +39,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url()); });
       page.on('dialog', (d) => d.accept());
       const go = async (v) => { await page.click(v === 'beall' ? '.settings-link' : `.tabs a[href="#${v}"]`); await page.waitForSelector(`body[data-view="${v}"]`); };
-      const fits = async (label) => ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: ${label} – nincs vízszintes görgetés`);
+      const fits = async (label) => { const over = await overflow(page); ok(over.length === 0, `${width}px: ${label} – nincs vízszintes görgetés ${over.join(' ')}`); };
 
       await page.goto(origin + '/fogadas/');
       await page.waitForSelector('form[data-form="start"]');
@@ -160,6 +163,22 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
 
       ok(errors.length === 0, `${width}px: nincs JS-hiba ${errors.join(' | ')}`);
       ok(external.length === 0, `${width}px: nincs külső hálózati kérés ${external.slice(0, 3).join(' ')}`);
+      await ctx.close();
+    }
+
+    // Széles betűtípus (a CI-gépeken jellemző DejaVu Sans) mellett is minden nézet elfér 320 px-en.
+    {
+      const ctx = await browser.newContext({ viewport: { width: 320, height: 800 }, bypassCSP: true });
+      const page = await ctx.newPage();
+      await page.goto(origin + '/fogadas/');
+      await page.evaluate(() => localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 1234567 }, bets: [{ kind: 'bet', date: '2026-11-01', odds: 2.05, stake: 24690, p: 0.55, result: 'nyert', match: 'Paris Saint-Germain – Borussia Mönchengladbach', market: 'Mindkét csapat szerez gólt' }] })));
+      for (const v of ['kalk', 'tipp', 'naplo', 'stat', 'ai', 'beall']) {
+        await page.goto(origin + '/fogadas/#' + v); await page.reload();
+        await page.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif!important}' });
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+        const over = await overflow(page);
+        ok(over.length === 0, `széles betűvel, 320px: ${v} elfér ${over.join(' ')}`);
+      }
       await ctx.close();
     }
   } finally {
