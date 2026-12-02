@@ -5,10 +5,18 @@
    Kímélet: a havi ingyenes keret 250 kérés, ezért minden válasz gyorsítótárba kerül (CACHE KV, ha nincs: memória).
    A szolgáltató válaszai adatok: csak a szükséges mezőket adjuk tovább, hosszra vágva. */
 
+import { publicKey, subscribe, unsubscribe, cleanSchedule, runSchedule, sendPush, validSub } from "./push.js";
+
 const API = "https://api.oddspapi.io/v4";
+const PUSH_SUBJECT = "https://jtdevzero.github.io/onismeret/fogadas/";
 const SECURITY_HEADERS = { "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
-const PATHS = ["/account", "/fixtures", "/odds", "/closing"];
+const ODDS_PATHS = ["/account", "/fixtures", "/odds", "/closing"];
+const DATA_PATHS = ["/sync/get", "/sync/put", "/push/key", "/push/subscribe", "/push/unsubscribe", "/push/schedule", "/push/test"];
+const PATHS = [...ODDS_PATHS, ...DATA_PATHS];
 const MAX_BODY = 4096;
+const MAX_SYNC = 3 * 1024 * 1024; // titkosított állapot: több ezer tétel is belefér
+const MAX_SCHEDULE = 32 * 1024;
+const limitFor = (path) => (path === "/sync/put" ? MAX_SYNC : path === "/push/schedule" ? MAX_SCHEDULE : MAX_BODY);
 /* Gyorsítótár-élettartamok másodpercben. */
 const TTL = { sports: 30 * 86400, markets: 7 * 86400, account: 600, fixtures: 1800, odds: 90, closing: 30 * 86400 };
 /* Az app sportágai → OddsPapi sport-slug. */
@@ -196,9 +204,60 @@ async function closing(env, body) {
   return [200, { price: before[0].price, at: s(before[0].createdAt, 40) }];
 }
 
-const HANDLERS = { "/account": (env) => account(env).then((v) => [200, v]), "/fixtures": fixtures, "/odds": odds, "/closing": closing };
+/* ---------- szinkron: a szerver csak titkosított adatot lát ---------- */
+/* A böngésző a jelmondatból származtatott kulccsal (PBKDF2 + AES-GCM) titkosít; ide csak a titkos szöveg érkezik. */
+const ENVELOPE_RE = /^[A-Za-z0-9+/=:,"{}._-]+$/;
+async function syncGet(env) {
+  const rec = await env.DATA.get("sync", "json");
+  return [200, rec ? { rev: rec.rev, at: rec.at, data: rec.data } : { rev: 0, at: 0, data: null }];
+}
+async function syncPut(env, body) {
+  if (!Number.isInteger(body.rev) || body.rev < 0 || typeof body.data !== "string" || body.data.length > MAX_SYNC || !ENVELOPE_RE.test(body.data)) return [400, { error: "bad_request" }];
+  const rec = await env.DATA.get("sync", "json");
+  const rev = rec ? rec.rev : 0;
+  if (body.rev !== rev) return [409, { error: "conflict", rev }];
+  const at = Date.now();
+  await env.DATA.put("sync", JSON.stringify({ rev: rev + 1, at, data: body.data }));
+  return [200, { rev: rev + 1, at }];
+}
+
+/* ---------- értesítések ---------- */
+async function bestPrice(env, w) {
+  if (!env.ODDSPAPI_KEY) return null;
+  const [status, d] = await odds(env, { fixtureId: w.fixtureId, bookmakers: w.bookmakers });
+  if (status !== 200) return null;
+  const m = d.markets.find((x) => x.marketId === w.marketId), o = m && m.outcomes.find((x) => x.outcomeId === w.outcomeId);
+  const best = o ? Object.entries(o.prices).sort((a, b) => b[1] - a[1])[0] : null;
+  return best ? { bookmaker: best[0], price: best[1] } : null;
+}
+async function push(path, env, body) {
+  if (path === "/push/key") return [200, { key: await publicKey(env.DATA) }];
+  if (path === "/push/subscribe") return (await subscribe(env.DATA, body)) ? [200, { ok: true }] : [400, { error: "bad_subscription" }];
+  if (path === "/push/unsubscribe") { await unsubscribe(env.DATA, body.endpoint); return [200, { ok: true }]; }
+  if (path === "/push/schedule") {
+    const items = cleanSchedule(body.items);
+    if (!items) return [400, { error: "bad_request" }];
+    await env.DATA.put("sched", JSON.stringify(items));
+    return [200, { count: items.length }];
+  }
+  if (path === "/push/test") {
+    if (!validSub(body.subscription)) return [400, { error: "bad_subscription" }];
+    const status = await sendPush(env.DATA, body.subscription, { title: "Hidegfej", body: "Az értesítések működnek.", url: "./#home", tag: "hidegfej-test" }, PUSH_SUBJECT);
+    return status >= 200 && status < 300 ? [200, { ok: true }] : [502, { error: "push_failed", status }];
+  }
+  return [404, { error: "not_found" }];
+}
+
+const HANDLERS = {
+  "/account": (env) => account(env).then((v) => [200, v]), "/fixtures": fixtures, "/odds": odds, "/closing": closing,
+  "/sync/get": (env) => syncGet(env), "/sync/put": syncPut,
+};
 
 export default {
+  async scheduled(event, env, ctx) {
+    if (env.DATA) ctx.waitUntil(runSchedule(env.DATA, PUSH_SUBJECT, (w) => bestPrice(env, w)));
+  },
+
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
     const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((x) => x.trim()).filter(Boolean);
@@ -214,7 +273,7 @@ export default {
     const path = new URL(req.url).pathname;
     if (req.method !== "POST" || !PATHS.includes(path)) return json({ error: "not_found" }, 404, cors);
     if (!originOk) return json({ error: "origin" }, 403, cors);
-    if (!env.APP_PASSWORD || !env.ODDSPAPI_KEY) return json({ error: "server_config" }, 500, cors);
+    if (!env.APP_PASSWORD) return json({ error: "server_config" }, 500, cors);
     if (!(await safeEqual(req.headers.get("x-app-key") || "", env.APP_PASSWORD))) {
       if (env.AUTH_LIMITER) {
         const { success } = await env.AUTH_LIMITER.limit({ key: "fail:" + (req.headers.get("CF-Connecting-IP") || "unknown") });
@@ -226,17 +285,20 @@ export default {
       const { success } = await env.LIMITER.limit({ key: "all" });
       if (!success) return json({ error: "rate_limited" }, 429, cors);
     }
+    if (ODDS_PATHS.includes(path) && !env.ODDSPAPI_KEY) return json({ error: "odds_not_configured" }, 503, cors);
+    if (DATA_PATHS.includes(path) && !env.DATA) return json({ error: "storage_not_configured" }, 503, cors);
+    const max = limitFor(path);
     const len = parseInt(req.headers.get("content-length") || "0", 10);
-    if (len > MAX_BODY) return json({ error: "too_big" }, 413, cors);
+    if (len > max) return json({ error: "too_big" }, 413, cors);
     let body = {};
     try {
       const text = await req.text();
-      if (text.length > MAX_BODY) return json({ error: "too_big" }, 413, cors);
+      if (text.length > max) return json({ error: "too_big" }, 413, cors);
       body = text ? JSON.parse(text) : {};
       if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("shape");
     } catch { return json({ error: "bad_json" }, 400, cors); }
     try {
-      const [status, data] = await HANDLERS[path](env, body);
+      const [status, data] = path.startsWith("/push/") ? await push(path, env, body) : await HANDLERS[path](env, body);
       return json(data, status, cors);
     } catch (e) {
       if (e instanceof Upstream) return json({ error: "upstream", code: e.code, retryMs: e.retryMs }, e.status, cors);

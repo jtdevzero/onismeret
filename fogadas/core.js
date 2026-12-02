@@ -479,6 +479,7 @@
       id: str(x.id, 40) || uid(),
       kind,
       created: Number.isFinite(x.created) ? x.created : Date.now(),
+      updated: Number.isFinite(x.updated) ? x.updated : Number.isFinite(x.created) ? x.created : Date.now(),
       date,
       time: TIME_RE.test(x.time) ? x.time : '',
       sport: x.sport in SPORTS ? x.sport : 'egyeb',
@@ -530,7 +531,33 @@
     const bets = raw.bets.slice(0, 20000).map(cleanBet).filter(Boolean);
     const seen = new Set();
     for (const b of bets) { while (seen.has(b.id)) b.id = uid(); seen.add(b.id); }
-    return { v: 1, settings: cleanSettings(raw.settings), bets };
+    const deleted = Array.isArray(raw.deleted) ? [...new Set(raw.deleted.filter((d) => typeof d === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(d)))].slice(-5000) : [];
+    const del = new Set(deleted);
+    return { v: 1, settings: cleanSettings(raw.settings), bets: bets.filter((b) => !del.has(b.id)), deleted };
+  }
+
+  /**
+   * Két eszköz állapotának összefésülése (szinkron). Tételenként a később módosított nyer
+   * (egyenlőségnél a helyi, ha preferLocal); a törölt azonosítók (sírkövek) mindkét oldalról törlődnek.
+   * Beállítások: a preferált oldalé, de a szünet a kettő közül a későbbi (biztonság), az időszak a frissebb.
+   */
+  function mergeStates(local, remote, preferLocal) {
+    const L = cleanState(local), R = cleanState(remote);
+    const deleted = [...new Set([...L.deleted, ...R.deleted])].slice(-5000);
+    const del = new Set(deleted);
+    const map = new Map();
+    const t = (b) => b.updated || b.created || 0;
+    for (const b of R.bets) if (!del.has(b.id)) map.set(b.id, b);
+    for (const b of L.bets) {
+      if (del.has(b.id)) continue;
+      const cur = map.get(b.id);
+      if (!cur || t(b) > t(cur) || (t(b) === t(cur) && preferLocal)) map.set(b.id, b);
+    }
+    const base = preferLocal ? L.settings : R.settings;
+    const settings = Object.assign({}, base, { pauseUntil: Math.max(L.settings.pauseUntil || 0, R.settings.pauseUntil || 0) });
+    const newer = L.settings.periodFrom >= R.settings.periodFrom ? L.settings : R.settings;
+    if (L.settings.periodFrom !== R.settings.periodFrom) { settings.periodFrom = newer.periodFrom; settings.startBankroll = newer.startBankroll; }
+    return { v: 1, settings, bets: [...map.values()], deleted };
   }
 
   /** CSV-cella: idézőjelezés és képletinjekció elleni védelem táblázatkezelőkhöz. */
@@ -794,7 +821,7 @@ ${(listText || '').trim().slice(0, 6000) || '– nincs megadva, kérd be –'}
     num, active, parseOdds, parsePct, isOdds, isProb, implied, market, ev, kelly, minOdds, stake, decide,
     parlay, hedge, cashout, profit, bankroll, stats, guards, today, byTime, overdue, skipSummary,
     footballModel, basketModel, eloProb, normCdf, dayBudget, parseLogLine, dailyPrompt,
-    validServer, discipline, clvSeries, SLUG_RE, FIXTURE_RE, weekReview, weeklyPrompt,
+    validServer, discipline, clvSeries, SLUG_RE, FIXTURE_RE, weekReview, weeklyPrompt, mergeStates,
     cleanBet, cleanSettings, cleanState, csvCell, toCSV,
     systemPrompt, matchPrompt, reviewPrompt, kellyName,
     ft, pct, dec, uid,

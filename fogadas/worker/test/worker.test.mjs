@@ -3,6 +3,7 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import worker, { safeEqual, _clearMemoryCache } from "../src/index.js";
+import { cleanSchedule, messageFor, runSchedule } from "../src/push.js";
 
 const ORIGIN = "https://jtdevzero.github.io";
 const KEY = "secret-oddspapi-key-123";
@@ -12,7 +13,12 @@ function kv() {
   return { async get(k, t) { const v = m.get(k); return v === undefined ? null : t === "json" ? JSON.parse(v) : v; }, async put(k, v) { m.set(k, v); }, size: () => m.size };
 }
 function limiter(n) { const c = new Map(); return { async limit({ key }) { c.set(key, (c.get(key) || 0) + 1); return { success: c.get(key) <= n }; } }; }
-const env = (o = {}) => ({ ODDSPAPI_KEY: KEY, APP_PASSWORD: PASS, ALLOWED_ORIGINS: ORIGIN, CACHE: kv(), LIMITER: limiter(100), AUTH_LIMITER: limiter(3), ...o });
+function kvList() {
+  const m = new Map();
+  return { m, async get(k, t) { const v = m.get(k); return v === undefined ? null : t === "json" ? JSON.parse(v) : v; }, async put(k, v) { m.set(k, v); }, async delete(k) { m.delete(k); },
+    async list({ prefix }) { return { keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }; } };
+}
+const env = (o = {}) => ({ ODDSPAPI_KEY: KEY, APP_PASSWORD: PASS, ALLOWED_ORIGINS: ORIGIN, CACHE: kv(), DATA: kvList(), LIMITER: limiter(100), AUTH_LIMITER: limiter(3), ...o });
 const call = (e, path, { key = PASS, body = {}, origin = ORIGIN, method = "POST", ip = "1.2.3.4" } = {}) =>
   worker.fetch(new Request("https://w.example" + path, { method, headers: { Origin: origin, "x-app-key": key, "content-type": "application/json", "CF-Connecting-IP": ip }, body: method === "POST" ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined }), e);
 
@@ -68,7 +74,8 @@ test("eredet, út, módszer és szerverbeállítás", async () => {
   const pre = await worker.fetch(new Request("https://w.example/odds", { method: "OPTIONS", headers: { Origin: ORIGIN } }), e);
   assert.equal(pre.status, 204);
   assert.equal(pre.headers.get("access-control-allow-origin"), ORIGIN);
-  assert.equal((await call(env({ ODDSPAPI_KEY: "" }), "/account")).status, 500);
+  assert.equal((await call(env({ ODDSPAPI_KEY: "" }), "/account")).status, 503, "odds-kulcs nélkül az odds-végpontok nem élnek");
+  assert.equal((await call(env({ DATA: undefined }), "/sync/get")).status, 503, "adattár nélkül nincs szinkron");
   assert.equal((await call(env({ APP_PASSWORD: "" }), "/account", { key: "" })).status, 500);
   assert.equal(calls.length, 0, "rossz kérés nem fogyaszt a keretből");
 });
@@ -173,4 +180,71 @@ test("KV nélkül memóriában tárol", async () => {
   const e = env({ CACHE: undefined });
   await call(e, "/account"); await call(e, "/account");
   assert.equal(calls.length, 1);
+});
+
+test("szinkron: csak titkosított borítékot tárol, verzióütközésnél 409, odds-kulcs nélkül is működik", async () => {
+  const e = env({ ODDSPAPI_KEY: "" });
+  let d = await (await call(e, "/sync/get")).json();
+  assert.deepEqual(d, { rev: 0, at: 0, data: null });
+  const env1 = JSON.stringify({ v: 1, s: "c2FsdA==", i: "aXY=", c: "Y2lwaGVy" });
+  let r = await call(e, "/sync/put", { body: { rev: 0, data: env1 } });
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).rev, 1);
+  r = await call(e, "/sync/put", { body: { rev: 0, data: env1 } });
+  assert.equal(r.status, 409);
+  assert.equal((await r.json()).rev, 1);
+  d = await (await call(e, "/sync/get")).json();
+  assert.equal(d.rev, 1); assert.equal(d.data, env1);
+  assert.equal((await call(e, "/sync/put", { body: { rev: 1, data: "<script>nem titkos</script>" } })).status, 400, "csak boríték-karakterek");
+  assert.equal((await call(e, "/sync/put", { body: { rev: "1", data: env1 } })).status, 400);
+  assert.equal(calls.length, 0, "a szinkron nem hívja a szolgáltatót");
+});
+
+test("értesítések: kulcs, feliratkozás csak valódi push-szolgáltatásra, ütemezés ellenőrzése", async () => {
+  const e = env();
+  const k = await (await call(e, "/push/key")).json();
+  assert.ok(typeof k.key === "string" && k.key.length > 60);
+  const good = { endpoint: "https://fcm.googleapis.com/fcm/send/abc", keys: { p256dh: "BNc", auth: "xyz" } };
+  assert.equal((await call(e, "/push/subscribe", { body: { subscription: good } })).status, 200);
+  assert.equal((await call(e, "/push/subscribe", { body: { subscription: { ...good, endpoint: "https://evil.example/hook" } } })).status, 400, "SSRF ellen: csak ismert push-szolgáltatás");
+  assert.equal([...e.DATA.m.keys()].filter((x) => x.startsWith("sub:")).length, 1);
+  const now = Date.now();
+  const r = await call(e, "/push/schedule", { body: { items: [
+    { id: "a1", kind: "result", at: now + 3600e3 },
+    { id: "a2", kind: "pause", at: now + 7200e3 },
+    { id: "a3", kind: "watch", at: now + 3600e3, watch: { fixtureId: "id1000001761301153", marketId: 101, outcomeId: 101, target: 1.6, bookmakers: ["pinnacle+30", "BAD!"] } },
+    { id: "bad id", kind: "result", at: now },
+    { id: "a4", kind: "exec", at: now },
+    { id: "a5", kind: "result", at: now + 400 * 86400e3 },
+    { id: "a6", kind: "watch", at: now, watch: { fixtureId: "x" } },
+  ] } });
+  assert.deepEqual(await r.json(), { count: 3 });
+  const sched = JSON.parse(e.DATA.m.get("sched"));
+  assert.deepEqual(sched[2].watch.bookmakers, ["pinnacle+30"]);
+  assert.ok(!JSON.stringify(sched).includes("match"), "nincs meccsnév a szerveren");
+  await call(e, "/push/unsubscribe", { body: { endpoint: good.endpoint } });
+  assert.equal([...e.DATA.m.keys()].filter((x) => x.startsWith("sub:")).length, 0);
+});
+
+test("ütemező: csak a lejárt tételeket küldi, várólistánál csak elért célnál, a kiküldött törlődik, a megszűnt feliratkozás is", async () => {
+  const now = Date.now();
+  assert.equal(cleanSchedule("x"), null);
+  assert.ok((await messageFor({ kind: "result" })).body.includes("eredményt"));
+  assert.equal(await messageFor({ kind: "watch", watch: { target: 2 } }, async () => ({ price: 1.9, bookmaker: "b" })), null);
+  assert.ok((await messageFor({ kind: "watch", watch: { target: 1.8 } }, async () => ({ price: 1.9, bookmaker: "tippmixpro" }))).body.includes("1,9 (tippmixpro)"));
+  const data = kvList();
+  data.m.set("sub:1", JSON.stringify({ sub: { endpoint: "https://fcm.googleapis.com/fcm/send/1", keys: { p256dh: "x", auth: "y" } } }));
+  data.m.set("sched", JSON.stringify([{ id: "a", kind: "result", at: now - 1000 }, { id: "b", kind: "pause", at: now + 3600e3 }]));
+  const sent = [];
+  override = (u) => { sent.push(u); return new Response("", { status: 410 }); };
+  /* A push-titkosításhoz valódi P-256 böngészőkulcs kell: generálunk egyet. */
+  const ua = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const raw = new Uint8Array(await crypto.subtle.exportKey("raw", ua.publicKey));
+  const b64u = (b) => Buffer.from(b).toString("base64url");
+  data.m.set("sub:1", JSON.stringify({ sub: { endpoint: "https://fcm.googleapis.com/fcm/send/1", keys: { p256dh: b64u(raw), auth: b64u(crypto.getRandomValues(new Uint8Array(16))) } } }));
+  await runSchedule(data, "https://example.test", null, now);
+  assert.equal(sent.length, 1, "egy lejárt tétel, egy feliratkozás");
+  assert.equal(sent[0].hostname, "fcm.googleapis.com");
+  assert.deepEqual(JSON.parse(data.m.get("sched")).map((x) => x.id), ["b"], "a kiküldött törlődik");
+  assert.equal(data.m.has("sub:1"), false, "a 410-es (megszűnt) feliratkozás törlődik");
 });

@@ -262,3 +262,5 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}
 .week-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .lessons{margin:0;padding-left:20px;display:grid;gap:8px}
 .lessons li::marker{color:var(--accent)}
+
+.grid-form{display:grid;gap:12px}

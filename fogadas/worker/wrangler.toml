@@ -1,6 +1,6 @@
 # Hidegfej odds-szerver (Cloudflare Worker).
 # Titkos értékek, amiket NEM ide kell írni, hanem `wrangler secret put` paranccsal vagy a GitHub Actions titkaiként adsz meg:
-#   ODDSPAPI_KEY   az OddsPapi v4 API-kulcsod (oddspapi.io → Account)
+#   ODDSPAPI_KEY   az OddsPapi v4 API-kulcsod (oddspapi.io → Account); nélküle csak a szinkron és az értesítések működnek
 #   APP_PASSWORD   a belépőkód, amit a Hidegfej Beállításainál megadsz (legalább 12 karakter)
 name = "hidegfej-odds"
 main = "src/index.js"
@@ -15,6 +15,16 @@ ALLOWED_ORIGINS = "https://jtdevzero.github.io"
 # [[kv_namespaces]]
 # binding = "CACHE"
 # id = "..."
+
+# Szinkron és értesítések tárolója (KV): titkosított állapot, feliratkozások, ütemezés, VAPID-kulcs.
+# Az id-t a GitHub Actions telepítés automatikusan beírja; gépről: `npx wrangler kv namespace create hidegfej-data`.
+# [[kv_namespaces]]
+# binding = "DATA"
+# id = "..."
+
+# Emlékeztetők: negyedóránként kiküldi a lejárt időpontúakat.
+[triggers]
+crons = ["*/15 * * * *"]
 
 # Legfeljebb 30 kérés percenként, hogy egy kiszivárgott belépőkóddal se lehessen elfogyasztani a keretet.
 [[ratelimits]]

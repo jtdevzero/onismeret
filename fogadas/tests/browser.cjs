@@ -22,7 +22,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
 {
   const html = fs.readFileSync(path.join(ROOT, 'fogadas/index.html'), 'utf8'), sw = fs.readFileSync(path.join(ROOT, 'fogadas/sw.js'), 'utf8');
   const refs = [...html.matchAll(/(?:href|src)="([\w./-]+\.(?:css|js))\?v=(\d+)"/g)];
-  ok(refs.length === 5 && refs.every((m) => sw.includes(`'${m[1]}?v=${m[2]}'`)), 'a service worker pontosan az index.html által betöltött verziókat tárolja');
+  ok(refs.length === 6 && refs.every((m) => sw.includes(`'${m[1]}?v=${m[2]}'`)), 'a service worker pontosan az index.html által betöltött verziókat tárolja');
   ok(/script-src 'self';/.test(html) && !/unsafe-inline/.test(html), 'szigorú CSP, inline szkript nélkül');
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'fogadas/manifest.webmanifest'), 'utf8'));
   const pngs = man.icons.filter((i) => i.type === 'image/png');
@@ -375,6 +375,72 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       await page.click('[data-act="ai-week"]'); await page.waitForSelector('body[data-view="ai"]');
       ok((await page.inputValue('#ai-out')).includes('HETI ÁTTEKINTÉS'), 'heti AI-prompt kész az AI fülön');
       await ctx.close();
+    }
+
+    // Titkosított szinkron két eszköz között, utánzott szerverrel; értesítési ütemezés
+    {
+      const SERVER = 'https://hidegfej-odds.szinkron.workers.dev';
+      const store = { rev: 0, at: 0, data: null }, puts = [];
+      const route = async (r) => {
+        const path = new URL(r.request().url()).pathname, body = JSON.parse(r.request().postData() || '{}');
+        if (path === '/sync/get') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(store) });
+        if (path === '/sync/put') {
+          puts.push(body.data);
+          if (body.rev !== store.rev) return r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'conflict', rev: store.rev }) });
+          Object.assign(store, { rev: store.rev + 1, at: Date.now(), data: body.data });
+          return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ rev: store.rev, at: store.at }) });
+        }
+        return r.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"not_found"}' });
+      };
+      const device = async (bets) => {
+        const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 860 } });
+        await ctx.route(SERVER + '/**', route);
+        const page = await ctx.newPage();
+        page.on('dialog', (d) => d.accept());
+        await page.goto(origin + '/fogadas/');
+        await page.evaluate(([b, S]) => { localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 100000, oddsServer: S }, bets: b })); localStorage.setItem('hidegfej.oddskey', 'szinkron-kod-123'); }, [bets, SERVER]);
+        await page.reload(); await page.click('.settings-link'); await page.waitForSelector('body[data-view="beall"]');
+        return { ctx, page };
+      };
+      const A = await device([{ kind: 'bet', date: '2026-11-01', odds: 2, stake: 1000, p: 0.55, result: 'nyert', match: 'Csak az A-n', created: 1, id: 'aaa1' }]);
+      await A.page.fill('[name="syncPass"]', 'nagyon-titkos-jelmondat');
+      await A.page.click('form[data-form="sync-settings"] button[type=submit]');
+      await A.page.waitForFunction(() => /Szinkron kész/.test(document.getElementById('status').textContent), null, { timeout: 15000 });
+      ok(store.rev === 1 && !store.data.includes('Csak az A-n') && /^\{"v":1,"s":"[^"]+","i":"[^"]+","c":"[^"]+"\}$/.test(store.data), 'A feltöltött: a szerver csak titkosított borítékot kap, meccsnév nélkül');
+      ok(await A.page.evaluate(() => !JSON.parse(localStorage.getItem('hidegfej.v1')).settings.syncPass && !JSON.stringify(JSON.parse(localStorage.getItem('hidegfej.v1'))).includes('nagyon-titkos')), 'a jelmondat nincs a mentett állapotban');
+
+      const B = await device([{ kind: 'bet', date: '2026-11-02', odds: 1.8, stake: 500, p: 0.6, result: 'vesztett', match: 'Csak a B-n', created: 2, id: 'bbb1' }]);
+      await B.page.fill('[name="syncPass"]', 'rossz-jelmondat-xx');
+      await B.page.click('form[data-form="sync-settings"] button[type=submit]');
+      await B.page.waitForFunction(() => /Hibás jelmondat/.test(document.getElementById('status').textContent), null, { timeout: 15000 });
+      ok(store.rev === 1 && await B.page.locator('[name="syncPass"]').count() === 1, 'rossz jelmondattal nincs hozzáférés, és nem ír felül semmit');
+      await B.page.fill('[name="syncPass"]', 'nagyon-titkos-jelmondat');
+      await B.page.click('form[data-form="sync-settings"] button[type=submit]');
+      await B.page.waitForFunction(() => /Szinkron kész/.test(document.getElementById('status').textContent), null, { timeout: 15000 });
+      const bMatches = await B.page.evaluate(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets.map((b) => b.match).sort().join('|'));
+      ok(bMatches === 'Csak a B-n|Csak az A-n' && store.rev === 2, 'B megkapta A tételét, és a sajátja is megmaradt (összefésülés) ' + bMatches + ' rev=' + store.rev);
+
+      // A behúzza B tételét, törli, szinkronizál; B-n is eltűnik
+      await A.page.click('[data-sact="now"]');
+      await A.page.waitForFunction(() => /Szinkron kész/.test(document.getElementById('status').textContent));
+      await A.page.click('.tabs a[href="#naplo"]'); await A.page.click('[data-act="filter"][data-v="mind"]');
+      await A.page.locator('article.bet', { hasText: 'Csak a B-n' }).locator('[data-act="del"]').click();
+      await A.page.click('.settings-link'); await A.page.click('[data-sact="now"]');
+      await A.page.waitForFunction(() => /Szinkron kész/.test(document.getElementById('status').textContent) && JSON.parse(localStorage.getItem('hidegfej.v1')).deleted.includes('bbb1'));
+      await B.page.click('[data-sact="now"]');
+      await B.page.waitForFunction(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets.length === 1, null, { timeout: 15000 });
+      ok(await B.page.evaluate(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets[0].match === 'Csak az A-n'), 'az A-n törölt tétel B-n is törlődik (sírkő), nem támad fel');
+
+      // Értesítési ütemezés: csak idő és típus, meccsnév nélkül
+      const items = await B.page.evaluate(() => {
+        const soon = new Date(Date.now() + 3 * 86400e3), d = new Date(soon.getTime() - soon.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        state.bets.push(HF.cleanBet({ kind: 'bet', date: d, time: '20:00', odds: 2, stake: 100, match: 'Titkos meccs', id: 'ccc1' }));
+        state.bets.push(HF.cleanBet({ kind: 'watch', date: d, odds: 1.8, p: 0.55, target: 1.9, match: 'Titkos várólista', id: 'ddd1', fixtureId: 'id1000009', start: soon.toISOString(), marketId: 101, outcomeId: 101 }));
+        state.settings.pauseUntil = Date.now() + 86400e3;
+        return SYNC.scheduleItems();
+      });
+      ok(items.length === 3 && items.map((x) => x.kind).sort().join() === 'pause,result,watch' && !JSON.stringify(items).includes('Titkos') && items.find((x) => x.kind === 'watch').watch.target === 1.9, 'értesítési ütemezés: eredmény, várólista, szünet, meccsnév nélkül');
+      await A.ctx.close(); await B.ctx.close();
     }
 
     // Lejárt függő fogadás: sáv a kalkulátoron, kattintásra a függő fogadások

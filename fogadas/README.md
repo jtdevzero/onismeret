@@ -16,8 +16,12 @@ szabályaidba, naplóz, visszamér, és megállít, ha kell.
 - **Beállítások:** küszöbök, új időszak, JSON-mentés és -visszatöltés, CSV-kivitel, felelős játék.
 
 - **Főoldal:** bankroll, a mai keret maradéka, függő és várólistás tételek, ROI, fegyelmi pontszám (szabálykövetés, záró odds rögzítése, kihagyási arány; nem a nyereséget méri), legutóbbi tételek. Lebegő „+” gomb minden nézetben az Új tipphez.
+- **Heti áttekintés:** az utolsó 7 nap eredménye, CLV, felülbírálások, veszteségkergetés-gyanú, napi keret túllépése, automatikus tanulságok és heti AI-prompt (főoldali kártya, `#het` nézet).
+- **Szinkron több eszköz között (nem kötelező):** végpontok közötti titkosítással; a jelmondatból PBKDF2 (310 000 kör) + AES-GCM 256 kulcs készül a böngészőben, a szerver csak titkos szöveget lát. Tételenként a később módosított nyer, a törlések nem támadnak fel, a szünet a hosszabb marad.
+- **Értesítések (nem kötelező):** web push a saját szerverről: a meccs után az eredményre és a záró oddsra, a szünet végén, és ha egy várólistás meccs a kezdés előtt 2 órával eléri a célt. Az app csak az időpontot és a típust küldi, a szöveg fix sablon, meccsnév és tét nélkül.
+- **Mozgás:** felpörgő számok, animált fegyelmi gyűrű, csúszó menüjelző, nézetváltó és belépő animációk, kirajzolódó grafikonok, húzással lezárás a naplóban (jobbra Nyert, balra Vesztett), rezgő visszajelzés. Csökkentett mozgás beállításnál minden animáció kikapcsol.
 - **Megjelenés:** világos és sötét téma (alapból a rendszer szerint), döntéskártya, egy érintéses Nyert/Vesztett a naplóban, CLV-trend és kalibrációs grafikon.
-- **Odds-szerver (nem kötelező):** a saját Cloudflare Worker (`worker/`) az OddsPapi v4 API-ból hozza az oddsokat. Az Új tipp űrlapon meccs választható, egy árra koppintva kitöltődik az űrlap (több irodánál a legjobb ár kiemelve). A záró odds a kezdés után automatikusan betölthető, egyesével vagy egyszerre. A várólistán egy gombbal ellenőrizhető, elérte-e az odds a célt.
+- **Saját szerver (nem kötelező):** a saját Cloudflare Worker a szinkront és az értesítéseket OddsPapi-kulcs nélkül is adja; a kulccsal (`worker/`) az OddsPapi v4 API-ból hozza az oddsokat. Az Új tipp űrlapon meccs választható, egy árra koppintva kitöltődik az űrlap (több irodánál a legjobb ár kiemelve). A záró odds a kezdés után automatikusan betölthető, egyesével vagy egyszerre. A várólistán egy gombbal ellenőrizhető, elérte-e az odds a célt.
 
 ## Telefonra telepítés
 
@@ -29,10 +33,10 @@ Az adatok a telefon böngészőtárában vannak: időnként ments JSON-t a Beál
 
 ## Odds-szerver telepítése
 
-1. Ingyenes fiók: oddspapi.io → Account, onnan az API-kulcs (havi 250 kérés; az ártörténet nem fogy a keretből).
-2. A GitHub repó Settings → Secrets and variables → Actions oldalán: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (ugyanaz, mint a Parliamónál), `ODDSPAPI_KEY`, `HIDEGFEJ_APP_PASSWORD` (belépőkód, legalább 12 karakter).
+1. (Csak az oddsokhoz.) Ingyenes fiók: oddspapi.io → Account, onnan az API-kulcs (havi 250 kérés; az ártörténet nem fogy a keretből).
+2. A GitHub repó Settings → Secrets and variables → Actions oldalán: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (ugyanaz, mint a Parliamónál), `HIDEGFEJ_APP_PASSWORD` (belépőkód, legalább 12 karakter), és ha oddsot is szeretnél: `ODDSPAPI_KEY`.
 3. Actions → „Hidegfej odds-szerver telepítése” → Run workflow. A szerver címe: `https://hidegfej-odds.<fiókod>.workers.dev`.
-4. A Hidegfej Beállításainál add meg a címet és a belépőkódot, majd válaszd ki az irodákat (a lista a kulcsod csomagjából jön).
+4. A Hidegfej Beállításainál add meg a címet és a belépőkódot, majd válaszd ki az irodákat (a lista a kulcsod csomagjából jön). Ugyanott kapcsolható be a szinkron (jelmondattal, minden eszközön ugyanazzal) és az értesítések (iPhone-on csak a kezdőképernyőre tett appból).
 
 A szerver csak a `https://jtdevzero.github.io` eredetről fogad kérést (`ALLOWED_ORIGINS`), belépőkódot kér, a hibás próbálkozásokat IP-címenként korlátozza, és gyorsítótáraz (sportlista és piackatalógus hetekig, meccslista 30 percig, odds 90 másodpercig), hogy a havi keret kitartson. Az API-kulcs nem jut el a böngészőig. Az app CSP-je ehhez a `https://*.workers.dev` címeket engedi pluszban (a Parliamóval azonos módon). Az iroda oldalát az app nem olvassa és nem lép be sehova: az oddsot egy hivatalos adatszolgáltató adja, a fogadást te adod le.
 
@@ -46,7 +50,7 @@ A szerver csak a `https://jtdevzero.github.io` eredetről fogad kérést (`ALLOW
 
 - `core.js` – tiszta számítási mag (`window.HF`, Node-ban `module.exports`): oddsmatek, tét, döntés, fegyelmi ellenőrzés, statisztika, import, CSV, prompt.
 - `app.js` – felület, hash-alapú nézetek (`#home`, `#kalk`, `#tipp`, `#naplo`, `#stat`, `#ai`, `#beall`).
-- `odds.js` – az odds-szerver kliense és felülete (az `app.js` előtt töltődik be).
+- `fx.js` – mozgás és visszajelzés; `odds.js` – az odds-szerver kliense; `sync.js` – titkosított szinkron és értesítések (mind az `app.js` előtt töltődik be).
 - `worker/` – a Cloudflare Worker (`npm test` a könyvtárban), telepítés: `.github/workflows/hidegfej-odds.yml`.
 - `sw.js` – `/fogadas/` hatókörű service worker, `hidegfej-` gyorsítótár. Fájl módosításakor emeld a `?v=` számot az `index.html`-ben és az `sw.js`-ben is (a teszt ellenőrzi).
 

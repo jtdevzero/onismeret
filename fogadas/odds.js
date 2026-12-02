@@ -22,6 +22,10 @@ function oddsErr(status, d) {
   if (code === 'RESTRICTED_ACCESS') return 'A csomagod nem tartalmazza ezt a sportot vagy irodát.';
   if (code === 'no_closing_price') return 'Ehhez nincs záró ár (lehet, hogy a meccset még nem játszották le).';
   if (code === 'server_config') return 'A szerveren hiányzik az API-kulcs vagy a belépőkód.';
+  if (code === 'odds_not_configured') return 'A szerveren nincs OddsPapi-kulcs: odds nem tölthető be (a szinkron és az értesítések működnek).';
+  if (code === 'storage_not_configured') return 'A szerveren nincs adattár (DATA): futtasd újra a telepítő munkafolyamatot.';
+  if (code === 'conflict') return 'Közben egy másik eszköz is mentett; újrapróbálom.';
+  if (code === 'bad_subscription' || code === 'push_failed') return 'Az értesítés nem küldhető erre az eszközre.';
   if (code === 'sport_unavailable') return 'Ez a sportág nem érhető el a szolgáltatónál.';
   return 'Az odds-szerver hibát jelzett (' + status + ').';
 }
@@ -38,7 +42,7 @@ async function oddsApi(path, body) {
   finally { clearTimeout(timer); }
   let d = {};
   try { d = await r.json(); } catch (e) { d = {}; }
-  if (!r.ok) throw new Error(oddsErr(r.status, d));
+  if (!r.ok) { const err = new Error(oddsErr(r.status, d)); err.status = r.status; err.data = d; throw err; }
   return d && typeof d === 'object' ? d : {};
 }
 
@@ -146,6 +150,7 @@ async function oddsClosing(b) {
   const d = await oddsApi('/closing', { fixtureId: b.fixtureId, bookmaker: b.bookmaker, marketId: b.marketId, outcomeId: b.outcomeId, start: b.start });
   if (!(HF.isOdds(d.price))) throw new Error('A szerver érvénytelen árat adott.');
   b.closeOdds = Math.round(d.price * 1000) / 1000;
+  b.updated = Date.now();
   save();
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

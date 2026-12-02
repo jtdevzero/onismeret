@@ -15,10 +15,10 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) return HF.cleanState(raw);
   } catch (e) { /* sérült vagy elérhetetlen tároló: üres állapot */ }
-  return { v: 1, settings: HF.cleanSettings({}), bets: [] };
+  return { v: 1, settings: HF.cleanSettings({}), bets: [], deleted: [] };
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  try { localStorage.setItem(KEY, JSON.stringify(state)); SYNC.changed(); return true; }
   catch (e) { say('A mentés nem sikerült: a böngésző nem engedi a helyi tárolást.'); return false; }
 }
 
@@ -467,6 +467,7 @@ function submitBet(form, kind) {
     id: old ? old.id : undefined,
     kind,
     created: old ? old.created : Date.now(),
+    updated: Date.now(),
     date: val('date'),
     time: val('time'),
     sport: val('sport'),
@@ -734,6 +735,7 @@ function viewBeall() {
   <label>Téma<select name="theme" data-act-change="theme">${options({ auto: 'A rendszer szerint', light: 'Világos', dark: 'Sötét' }, s.theme)}</select></label>
 </section>
 ${oddsSettingsHtml()}
+${SYNC.settingsHtml()}
 <section class="panel">
   <h2>Szünet</h2>
   ${paused ? `<p class="alert warn">Szünet eddig: ${esc(new Date(s.pauseUntil).toLocaleString('hu-HU'))}. Addig nem rögzíthetsz fogadást. A szünet szándékosan nem vonható vissza.</p>` : '<p class="small muted">Ha érzed, hogy elragad a játék, kérj szünetet. Addig nem rögzíthetsz fogadást, és a szünet nem vonható vissza.</p>'}
@@ -805,6 +807,7 @@ main.addEventListener('submit', (e) => {
     if (close && !HF.isOdds(co)) { say('A záró odds 1-nél nagyobb tizedes szám legyen.'); return; }
     b.result = val('result', f) in HF.RESULTS ? val('result', f) : 'fuggo';
     b.closeOdds = co;
+    b.updated = Date.now();
     save(); say('Mentve.'); render();
   } else if (kind === 'ai-match') {
     if (!val('match', f).trim()) { say('Add meg a meccset.'); return; }
@@ -847,7 +850,7 @@ main.addEventListener('click', async (e) => {
     say(`Becsült esély átvéve: ${input.value}%. Korrigáld a friss hírek alapján.`);
   } else if (act === 'quick') {
     const b = state.bets.find((x) => x.id === t.dataset.id);
-    if (b && t.dataset.v in HF.RESULTS) { b.result = t.dataset.v; save(); FX.haptic(15); say(`Lezárva: ${HF.RESULTS[b.result]}. Írd be a záró oddsot is, ha megvan.`); render(); }
+    if (b && t.dataset.v in HF.RESULTS) { b.result = t.dataset.v; b.updated = Date.now(); save(); FX.haptic(15); say(`Lezárva: ${HF.RESULTS[b.result]}. Írd be a záró oddsot is, ha megvan.`); render(); }
   } else if (act === 'filter-go') {
     filter = t.dataset.v;
     if (view === 'naplo') render();
@@ -869,7 +872,7 @@ main.addEventListener('click', async (e) => {
   } else if (act === 'del') {
     const b = state.bets.find((x) => x.id === t.dataset.id);
     if (b && confirm(`Törlöd ezt a tételt? (${b.match || 'névtelen'}, ${b.date})`)) {
-      state.bets = state.bets.filter((x) => x !== b); save(); render();
+      state.bets = state.bets.filter((x) => x !== b); state.deleted = [...(state.deleted || []), b.id].slice(-5000); save(); render();
     }
   } else if (act === 'ai-review') {
     if (!state.bets.length) { say('A napló még üres.'); return; }
@@ -901,7 +904,8 @@ main.addEventListener('click', async (e) => {
     download(`hidegfej-naplo-${HF.today()}.csv`, '﻿' + HF.toCSV(state.bets), 'text/csv');
   } else if (act === 'wipe') {
     if (confirm('Minden fogadás és beállítás törlődik erről az eszközről. Előtte érdemes menteni. Biztosan törlöd?')) {
-      state = { v: 1, settings: HF.cleanSettings({}), bets: [] };
+      state = { v: 1, settings: HF.cleanSettings({}), bets: [], deleted: [] };
+      SYNC.forget();
       try { localStorage.removeItem(KEY); localStorage.removeItem('hidegfej.oddskey'); } catch (err) { /* nincs teendő */ }
       navigate(''); say('Minden adat törölve.');
     }
