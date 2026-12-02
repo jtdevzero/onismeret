@@ -1,9 +1,13 @@
 # Kart Racer
-- Specifikáció: docs/GDD.md. Ettől csak kérdés után térj el.
+- Ez a projekt az onismeret repó kart-racer/ mappájában él. Minden fájlja ide kerül; a repó többi részéhez ne nyúlj.
+- Specifikáció: kart-racer/docs/GDD.md (nem a repó gyökerében lévő docs/). Ettől csak kérdés után térj el.
+- Élő címek: host (TV) https://jtdevzero.github.io/onismeret/kart-racer/ · kontroller (telefon) https://jtdevzero.github.io/onismeret/kart-racer/play/
+- Minden hivatkozás relatív legyen, mert a játék alútvonalon fut.
 - Three.js import mapen keresztül, vanilla JS ES modulok, build lépés nélkül.
-- Host: index.html (TV). Kontroller: play/index.html (telefon). Közös kód: src/shared/.
+- Host: kart-racer/index.html. Kontroller: kart-racer/play/index.html. Közös kód: kart-racer/src/shared/.
 - A host dönt mindenről; a telefon csak bemenetet küld (protocol.js).
-- Minden hangolható paraméter (fizika, szenzorküszöbök) a src/shared/config.js-ben legyen.
+- Minden hangolható paraméter (fizika, szenzorküszöbök) a kart-racer/src/shared/config.js-ben legyen.
 - Fix 60 Hz-es szimuláció, a renderelés ettől külön fusson.
-- Mindig csak egy mérföldkövet implementálj; a végén legyen futtatható állapot és egy rövid changelog a README-ben.
+- Mindig csak egy mérföldkövet implementálj; a végén legyen futtatható állapot és egy rövid changelog a kart-racer/README.md-ben.
 - Csak saját vagy CC0 assetet használj; semmilyen Nintendo-név, -karakter vagy -elem nem lehet benne.
+- A repó gyökerében lévő AGENTS.md szabályai itt is érvényesek.
