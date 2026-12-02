@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kart Racer – M1</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root {
+    --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0;
+    --ink: #0f172a; --ink-2: #334155;
+    --emerald: #047857; --sapphire: #1d4ed8; --burgundy: #9f1239; --gold: #d4a72c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--slate-100); color: var(--ink); font-family: 'Inter', Helvetica, Arial, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .panel { position: fixed; background: rgba(248, 250, 252, 0.88); border: 1px solid var(--slate-200); border-radius: 14px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12); backdrop-filter: blur(6px); }
+  #speedo { right: 20px; bottom: 20px; padding: 12px 18px; min-width: 150px; text-align: right; }
+  #speedo .num { font-family: 'Cardo', 'Lora', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1; color: var(--ink); }
+  #speedo .unit { font-size: 13px; color: var(--ink-2); margin-left: 4px; }
+  #speedo .row { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+  #hud-surface { font-weight: 600; padding: 2px 8px; border-radius: 999px; color: var(--slate-50); background: var(--ink-2); }
+  #hud-surface[data-surface="asphalt"] { background: var(--sapphire); }
+  #hud-surface[data-surface="curb"] { background: var(--burgundy); }
+  #hud-surface[data-surface="grass"] { background: var(--emerald); }
+  #help { left: 20px; top: 20px; padding: 14px 18px; max-width: 300px; }
+  #help h1 { font-family: 'Cardo', 'Lora', Georgia, serif; font-size: 22px; margin: 0 0 2px; }
+  #help h1 span { color: var(--gold); }
+  #help p { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
+  #help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 13px; }
+  #help dt { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  #help dd { margin: 0; color: var(--ink-2); }
+  #help button { margin-top: 10px; font: inherit; font-size: 12px; color: var(--sapphire); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  #help.collapsed dl, #help.collapsed p { display: none; }
+  #loading { inset: 0; display: grid; place-items: center; position: fixed; font-family: 'Cardo', 'Lora', Georgia, serif; font-size: 24px; color: var(--ink-2); }
+  body.ready #loading { display: none; }
+  #error { left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 20px 24px; max-width: 420px; border-left: 4px solid var(--burgundy); }
+  #error h2 { font-family: 'Cardo', 'Lora', Georgia, serif; margin: 0 0 6px; }
+  #error p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  @media (max-width: 640px) { #help { max-width: calc(100% - 40px); } #speedo .num { font-size: 40px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="game" aria-label="Kart Racer játéktér"></canvas>
+<div id="loading">Pálya betöltése…</div>
+
+<section id="help" class="panel">
+  <h1>Kart Racer <span>M1</span></h1>
+  <p>Napfény-öböl · próbavezetés billentyűzettel</p>
+  <dl>
+    <dt>↑ / W</dt><dd>gáz</dd>
+    <dt>↓ / S</dt><dd>fék, tolatás</dd>
+    <dt>← → / A D</dt><dd>kormányzás</dd>
+    <dt>R</dt><dd>vissza a pálya közepére</dd>
+  </dl>
+  <button type="button" id="help-toggle">Elrejtés</button>
+</section>
+
+<section id="speedo" class="panel" aria-live="off">
+  <div><span class="num" id="hud-speed">0</span><span class="unit">km/h</span></div>
+  <div class="row"><span id="hud-surface" data-surface="asphalt">aszfalt</span><span id="hud-fps">– fps</span></div>
+</section>
+
+<section id="error" class="panel" hidden>
+  <h2>Hiba történt</h2>
+  <p></p>
+</section>
+
+<script>
+  document.getElementById('help-toggle').addEventListener('click', e => {
+    const box = document.getElementById('help');
+    box.classList.toggle('collapsed');
+    e.target.textContent = box.classList.contains('collapsed') ? 'Irányítás' : 'Elrejtés';
+  });
+  // Saját, szűkebb hatókörű service worker: így a főoldal gyorsítótára nem ragasztja be a játék régi fájljait.
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+<script type="module" src="./src/host/main.js"></script>
+</body>
+</html>

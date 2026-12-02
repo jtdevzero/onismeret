@@ -106,19 +106,19 @@ Arcade fizika, nem szimuláció: a cél az, hogy jól lehessen irányítani, nem
 - **Felületek:** aszfalt 1,0×, fű/homok 0,45× végsebesség-szorzó, boostmező 1,6× rövid ideig. A felülettípust a pályagörbétől mért távolság adja (útszél után padka, majd fű).
 - **Ütközés:** a falak visszalöknek és lassítanak (nem állítják meg teljesen az autót). Kart–kart ütközésnél kör alakú hitboxok, a könnyebb kart jobban lepattan.
 
-Kezdő paraméterek, hangolásra:
+Kezdő paraméterek, hangolásra (1 egység = 1 méter; az aktuális értékek a `src/shared/config.js`-ben):
 
 | Paraméter | Érték | Megjegyzés |
 | --- | --- | --- |
-| maxSpeed | 9,0 egység/s | alap végsebesség |
-| accel | 6,0 egység/s² | |
-| brake | 12,0 egység/s² | |
-| turnRate | 2,4 rad/s | alacsony sebességnél |
+| maxSpeed | 28 m/s (~100 km/h) | alap végsebesség |
+| accel | 16 m/s² | a végsebesség 80%-áig teljes erővel |
+| brake | 34 m/s² | |
+| turnRate | 2,3 rad/s | végsebességen 42%-kal kevesebb |
 | grip | 8,0 | oldalirányú csillapítás |
-| driftGrip | 2,5 | drift közben |
-| boostMult | 1,35× | maxSpeed szorzó |
-| boostTime | 0,6 / 1,2 mp | kék / narancs |
-| offroadMult | 0,45× | fű, homok |
+| driftGrip | 2,5 | drift közben (M2) |
+| boostMult | 1,35× | maxSpeed szorzó (M2) |
+| boostTime | 0,6 / 1,2 mp | kék / narancs (M2) |
+| offroadMult | 0,45× | fű |
 
 ## Pálya
 
