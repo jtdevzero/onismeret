@@ -55,7 +55,19 @@ export function buildTrack(def, spacing = 1) {
       w: a.w + (b.w - a.w) * f, bank: a.bank + (b.bank - a.bank) * f, s,
     });
   }
-  // 3) Érintő (vízszintes, egységnyi) és lejtés minden mintára.
+  // 3) Ugratók: a megadott helyen a pálya lineárisan megemelkedik, majd az élnél hirtelen visszaesik.
+  const jumpLen = def.jumpLength || 14, jumpH = def.jumpHeight || 1.8;
+  const jumps = (def.jumps || []).map(f => ({ along: f * length }));
+  for (const j of jumps) {
+    for (const smp of samples) {
+      let d = smp.s - (j.along - jumpLen);
+      if (d < 0) d += length;
+      if (d >= 0 && d <= jumpLen) { smp.y += jumpH * (d / jumpLen); smp.ramp = true; }
+    }
+  }
+  const boostPads = (def.boostPads || []).map(f => ({ along: f * length }));
+
+  // 4) Érintő (vízszintes, egységnyi) és lejtés minden mintára.
   for (let k = 0; k < count; k++) {
     const p = samples[(k - 1 + count) % count], q = samples[(k + 1) % count];
     const dx = q.x - p.x, dz = q.z - p.z, len = Math.hypot(dx, dz) || 1;
@@ -63,7 +75,7 @@ export function buildTrack(def, spacing = 1) {
     samples[k].tz = dz / len;
     samples[k].slope = (q.y - p.y) / len;
   }
-  return { samples, length, count, step, name: def.name, laps: def.laps || 3 };
+  return { samples, length, count, step, jumps, boostPads, name: def.name, laps: def.laps || 3 };
 }
 
 const segInfo = (track, i, x, z) => {
@@ -115,4 +127,12 @@ export function surfaceAt(q, cfg) {
   if (d <= q.halfWidth) return 'asphalt';
   if (d <= q.halfWidth + cfg.curbWidth) return 'curb';
   return 'grass';
+}
+
+// Előjeles távolság a pálya mentén (a kör körbefordulását figyelembe véve).
+export function alongDelta(track, a, b) {
+  let d = a - b;
+  if (d > track.length / 2) d -= track.length;
+  if (d < -track.length / 2) d += track.length;
+  return d;
 }

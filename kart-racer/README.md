@@ -6,18 +6,39 @@ Specifikáció: [docs/GDD.md](docs/GDD.md) · Szabályok ügynököknek: [CLAUDE
 - Host (TV): https://jtdevzero.github.io/onismeret/kart-racer/
 - Kontroller (telefon, az M3-tól): https://jtdevzero.github.io/onismeret/kart-racer/play/
 
+## Így játszd
+
+1. Nyisd meg a host oldalt a TV-n (vagy laptopon, HDMI-n a TV-re kötve). Megjelenik egy QR-kód és egy 4 betűs szobakód.
+2. Mindenki beolvassa a QR-kódot a telefonjával (vagy megnyitja a `/play/` címet és beírja a kódot), majd megnyomja a **Mehetsz!** gombot. iPhone-on ekkor engedélyt kér a mozgásérzékelőhöz.
+3. A telefonon karaktert választ. Az első csatlakozó a házigazda: ő állítja a nehézséget és indítja a versenyt.
+4. Kalibrálás után a telefon kormány: döntéssel kormányzol, a jobb oldali gombokkal gázolsz, driftelsz és használod a tárgyat. Mozgás módban felrántással ugrasz és driftelsz, előre lökéssel előre, hátra rántással hátra dobod a tárgyat. A beállításokban Vegyes vagy Érintés módra is válthatsz.
+
+Telefon nélkül: a host oldalon **K** = billentyűzetes játékos, Enter = indítás; vezetés nyilakkal, Szóköz = drift, E/Q = tárgy előre/hátra, R = vissza a pályára. Hangolópanel: `?debug=1`.
+
+A telefon és a TV a PeerJS ingyenes nyilvános szerverén keresztül talál egymásra (WebRTC), utána közvetlenül az otthoni wifin kommunikálnak. Egy gépen, több lapon szerver nélkül is kipróbálható: `?net=local` a host és a kontroller címén is.
+
 ## Futtatás helyben
 
 A repó gyökeréből: `python3 -m http.server 8000`, majd http://localhost:8000/kart-racer/.
-Build lépés nincs; a Three.js az import mapen keresztül CDN-ről jön.
+Build lépés nincs; a Three.js, a QR-kód és a PeerJS CDN-ről jön. A telefonos mozgásérzékelőhöz HTTPS kell, ezért telefonon a GitHub Pages-es címen próbáld ki.
 
 ## Tesztek
 
-- Pálya és fizika (Node): `node --test kart-racer/tests/*.test.mjs`
-- Böngészős füstteszt (Playwright, a repó gyökeréből): `node kart-racer/tests/browser.cjs`
-  Opcionális: `THREE_DIR` helyi Three.js-hez, `CHROME` rendszer-Chrome-hoz, `SHOT_DIR` képernyőképekhez.
+- Pálya, fizika, drift, ugrató, szenzorok, verseny, AI, tárgyak (Node): `node --test kart-racer/tests/*.test.mjs`
+- Végponttól végpontig (Playwright, a repó gyökeréből): `node kart-racer/tests/browser.cjs` – TV + két telefon egy böngészőben, `local` kapcsolattal.
+  Opcionális: `NPM_DIR` a CDN-csomagok helyi kiszolgálásához, `CHROME` rendszer-Chrome-hoz, `SHOT_DIR` képernyőképekhez.
 
 ## Változásnapló
+
+### M2–M7 – Drift, telefonos mozgásvezérlés, verseny, Turbó Brigád, tárgyak, hangok (2026-12-02)
+- **Látvány:** rajzfilmes arcade stílus: toon-árnyalás, fekete körvonalak, telített színek, színátmenetes ég felhőkkel, rajtkapu felirattal, zászlók, piros-sárga-kék falak.
+- **M2:** drift két boostszinttel (kék és narancs szikra), boostmezők görgetett nyilakkal, ugrató levegőben töltött idővel és árnyékkal, láng és szélesebb látószög boostnál, rugózás leérkezéskor, kamerarázás, hangolópanel.
+- **M3:** lobby a TV-n QR-kóddal és szobakóddal; telefonos kontroller: csatlakozás, karakterválasztás, házigazda-beállítások, kalibrálás, kormányzás döntéssel, gesztusok (felrántás, előre lökés, hátra rántás), gombos tartalék, Érintés mód csúszkával, rezgés, Wake Lock, újracsatlakozás ugyanarra a helyre.
+- **M4:** rajtrács, 3-2-1 visszaszámlálás rajtboosttal és lefulladással, 3 kör, levágás elleni ellenőrzőpontok, élő helyezés, osztott képernyő 1–4 játékosnak, minitérkép, eredmények a TV-n és a telefonon, visszavágó.
+- **M5:** a Turbó Brigád 8 saját karaktere primitívekből (egyedi fejek és kiegészítők), AI-ellenfelek görbület alapú sebességgel, drifttel, enyhe rubber bandinggel és három nehézséggel.
+- **M6:** arany-zafír tárgykristályok, rulett, kiosztás helyezés szerint; pattogó bomba, olajfolt, nitrokanna; az AI is használja őket.
+- **M7:** hangok a Web Audio API-val (motor, boost, találat, visszaszámlálás, felvétel, kör, cél).
+- Ismert korlátok: zene még nincs; élő telefonos teszt (iPhone, Android) és a projektor böngészőjén futó teszt még hátravan; a kapcsolat a PeerJS nyilvános szerverén múlik.
 
 ### M1 – Vezetés 3D-ben (2026-12-02)
 - A pálya a `assets/tracks/track01.json` kontrollpontjaiból generálódik centripetális Catmull–Rom görbével: út szaggatott felezővonallal, piros-fehér padka, füves sáv, kék-fehér fal arany tetőléccel, rajtvonal, homokos part, tenger, pálmák és sziklák.

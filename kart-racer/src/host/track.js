@@ -1,23 +1,27 @@
 // A pálya 3D-s megjelenítése a trackmath mintáiból: út, padka, fű, falak, rajtvonal, dekoráció.
 import * as THREE from 'three';
 import { queryTrack } from './trackmath.js';
+import { toon, part } from './toon.js';
 
 const COLORS = {
-  asphaltA: new THREE.Color('#4b5563'),
-  asphaltB: new THREE.Color('#525b69'),
-  line: new THREE.Color('#f8fafc'),
-  curbRed: new THREE.Color('#9f1239'),
-  curbWhite: new THREE.Color('#f1f5f9'),
-  grassA: new THREE.Color('#2f9e5b'),
-  grassB: new THREE.Color('#2a9153'),
-  wallA: new THREE.Color('#1d4ed8'),
-  wallB: new THREE.Color('#f8fafc'),
-  wallTop: new THREE.Color('#d4a72c'),
-  sand: new THREE.Color('#e9d8a6'),
-  water: new THREE.Color('#1e6fa8'),
-  trunk: new THREE.Color('#8b5e34'),
-  leaves: new THREE.Color('#15803d'),
-  rock: new THREE.Color('#94a3b8'),
+  asphaltA: new THREE.Color('#5b6474'),
+  asphaltB: new THREE.Color('#646e80'),
+  line: new THREE.Color('#ffffff'),
+  curbRed: new THREE.Color('#e11d48'),
+  curbWhite: new THREE.Color('#ffffff'),
+  grassA: new THREE.Color('#4ade80'),
+  grassB: new THREE.Color('#34c76a'),
+  wallA: new THREE.Color('#2563eb'),
+  wallB: new THREE.Color('#ffffff'),
+  wallC: new THREE.Color('#e11d48'),
+  wallTop: new THREE.Color('#facc15'),
+  rampA: new THREE.Color('#facc15'),
+  rampB: new THREE.Color('#2563eb'),
+  sand: new THREE.Color('#fde68a'),
+  water: new THREE.Color('#38bdf8'),
+  trunk: new THREE.Color('#a16207'),
+  leaves: new THREE.Color('#16a34a'),
+  rock: new THREE.Color('#cbd5e1'),
 };
 
 const GROUND_Y = -0.6;
@@ -59,7 +63,8 @@ function wall(track, side, cfg) {
     const quad = side > 0
       ? [[ax, GROUND_Y, az], [bx, GROUND_Y, bz], [ax, ay + top, az], [ax, ay + top, az], [bx, GROUND_Y, bz], [bx, by + top, bz]]
       : [[ax, GROUND_Y, az], [ax, ay + top, az], [bx, GROUND_Y, bz], [ax, ay + top, az], [bx, by + top, bz], [bx, GROUND_Y, bz]];
-    const c = Math.floor(a.s / 4) % 2 ? COLORS.wallA : COLORS.wallB;
+    const k = Math.floor(a.s / 4) % 4;
+    const c = k === 1 ? COLORS.wallA : k === 3 ? COLORS.wallC : COLORS.wallB;
     for (const p of quad) { pos.push(...p); col.push(c.r, c.g, c.b); }
   }
   const g = new THREE.BufferGeometry();
@@ -81,16 +86,16 @@ function rng(seed) {
 
 export function buildTrackMeshes(track, cfg) {
   const group = new THREE.Group();
-  const vc = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  const vc = toon(0xffffff, { vertexColors: true, side: THREE.DoubleSide });
   const hw = s => s.w / 2;
   const curb = cfg.TRACK.curbWidth, shoulder = cfg.TRACK.shoulder;
 
   // Út: 4 méteres sávokban enyhén váltakozó árnyalat, hogy a sebesség látszódjon
   group.add(new THREE.Mesh(ribbon(track, s => -hw(s), s => hw(s),
-    (i, s) => (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB)), vc));
+    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB))), vc));
   // Felezővonal szaggatva
   group.add(new THREE.Mesh(ribbon(track, () => -0.15, () => 0.15,
-    (i, s) => (Math.floor(s.s / 3) % 3 === 0 ? COLORS.line : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB)), 0.01), vc));
+    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : Math.floor(s.s / 3) % 3 === 0 ? COLORS.line : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB)), 0.01), vc));
   // Padka mindkét oldalon, piros-fehér csíkokkal
   const curbColor = (i, s) => (Math.floor(s.s / 2) % 2 ? COLORS.curbRed : COLORS.curbWhite);
   group.add(new THREE.Mesh(ribbon(track, s => hw(s), s => hw(s) + curb, curbColor, 0.02), vc));
@@ -102,7 +107,7 @@ export function buildTrackMeshes(track, cfg) {
   // Falak, arany tetőléccel
   group.add(new THREE.Mesh(wall(track, 1, cfg), vc));
   group.add(new THREE.Mesh(wall(track, -1, cfg), vc));
-  const topMat = new THREE.MeshLambertMaterial({ color: COLORS.wallTop, side: THREE.DoubleSide });
+  const topMat = toon(COLORS.wallTop.getStyle(), { side: THREE.DoubleSide });
   const top = cfg.TRACK.wallHeight;
   group.add(new THREE.Mesh(ribbon(track, s => hw(s) + shoulder - 0.15, s => hw(s) + shoulder + 0.15, () => COLORS.wallTop, top), topMat));
   group.add(new THREE.Mesh(ribbon(track, s => -hw(s) - shoulder - 0.15, s => -hw(s) - shoulder + 0.15, () => COLORS.wallTop, top), topMat));
@@ -133,11 +138,11 @@ export function buildTrackMeshes(track, cfg) {
   }
   const cxm = (minX + maxX) / 2, czm = (minZ + maxZ) / 2;
   const span = Math.max(maxX - minX, maxZ - minZ) + 160;
-  const sand = new THREE.Mesh(new THREE.CircleGeometry(span * 0.75, 64), new THREE.MeshLambertMaterial({ color: COLORS.sand }));
+  const sand = new THREE.Mesh(new THREE.CircleGeometry(span * 0.75, 64), toon(COLORS.sand.getStyle()));
   sand.rotation.x = -Math.PI / 2;
   sand.position.set(cxm, GROUND_Y, czm);
   group.add(sand);
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(span * 6, span * 6), new THREE.MeshLambertMaterial({ color: COLORS.water }));
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(span * 6, span * 6), toon(COLORS.water.getStyle()));
   water.rotation.x = -Math.PI / 2;
   water.position.set(cxm, GROUND_Y - 0.3, czm);
   group.add(water);
@@ -159,8 +164,8 @@ export function buildTrackMeshes(track, cfg) {
   trunkGeo.translate(0, 3.5, 0);
   const leafGeo = new THREE.ConeGeometry(3, 1.6, 7);
   leafGeo.translate(0, 7.4, 0);
-  const trunks = new THREE.InstancedMesh(trunkGeo, new THREE.MeshLambertMaterial({ color: COLORS.trunk }), palms.length);
-  const leaves = new THREE.InstancedMesh(leafGeo, new THREE.MeshLambertMaterial({ color: COLORS.leaves }), palms.length);
+  const trunks = new THREE.InstancedMesh(trunkGeo, toon(COLORS.trunk.getStyle()), palms.length);
+  const leaves = new THREE.InstancedMesh(leafGeo, toon(COLORS.leaves.getStyle()), palms.length);
   const m = new THREE.Matrix4(), qn = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3();
   palms.forEach((t, i) => {
     qn.setFromEuler(new THREE.Euler((t.r - 0.5) * 0.25, t.r * 6.28, (t.r - 0.5) * 0.2));
@@ -170,7 +175,7 @@ export function buildTrackMeshes(track, cfg) {
   });
   group.add(trunks, leaves);
   const rockGeo = new THREE.DodecahedronGeometry(1.6, 0);
-  const rockMesh = new THREE.InstancedMesh(rockGeo, new THREE.MeshLambertMaterial({ color: COLORS.rock, flatShading: true }), rocks.length);
+  const rockMesh = new THREE.InstancedMesh(rockGeo, toon(COLORS.rock.getStyle()), rocks.length);
   rocks.forEach((t, i) => {
     qn.setFromEuler(new THREE.Euler(t.r * 3, t.r * 5, t.r * 2));
     m.compose(p.set(t.x, GROUND_Y + 0.4, t.z), qn, sc.set(t.s * 1.4, t.s, t.s * 1.2));
@@ -178,5 +183,71 @@ export function buildTrackMeshes(track, cfg) {
   });
   group.add(rockMesh);
 
-  return { group, center: new THREE.Vector3(cxm, 0, czm), span };
+  // Boostmezők: görgetett, világító nyilak
+  const padCv = document.createElement('canvas');
+  padCv.width = 64; padCv.height = 128;
+  const pc = padCv.getContext('2d');
+  pc.fillStyle = '#f97316'; pc.fillRect(0, 0, 64, 128);
+  pc.fillStyle = '#fde047';
+  for (const y0 of [8, 72]) { pc.beginPath(); pc.moveTo(8, y0 + 40); pc.lineTo(32, y0); pc.lineTo(56, y0 + 40); pc.lineTo(44, y0 + 48); pc.lineTo(32, y0 + 26); pc.lineTo(20, y0 + 48); pc.closePath(); pc.fill(); }
+  const padTex = new THREE.CanvasTexture(padCv);
+  padTex.colorSpace = THREE.SRGBColorSpace;
+  padTex.wrapS = padTex.wrapT = THREE.RepeatWrapping;
+  padTex.repeat.set(1, 2);
+  const padMat = new THREE.MeshBasicMaterial({ map: padTex });
+  for (const pad of track.boostPads || []) {
+    const i = Math.round(pad.along / track.step) % track.count;
+    const s = track.samples[i];
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(cfg.BOOST.padHalfWidth * 2, cfg.BOOST.padLength), padMat);
+    m.rotation.order = 'YXZ';
+    m.rotation.y = Math.atan2(s.tx, s.tz) + Math.PI; // a nyilak menetirányba mutassanak
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(s.x, s.y + 0.04, s.z);
+    group.add(m);
+  }
+
+  // Rajtkapu: két oszlop és egy felirat a rajtvonal fölött
+  const gate = new THREE.Group();
+  const gw = s0.w + 2 * curb + 2;
+  for (const side of [-1, 1]) gate.add(part(new THREE.CylinderGeometry(0.45, 0.55, 7, 12), '#e11d48', { pos: [side * gw / 2, 3.5, 0] }));
+  const bannerCv = document.createElement('canvas');
+  bannerCv.width = 512; bannerCv.height = 96;
+  const bc = bannerCv.getContext('2d');
+  bc.fillStyle = '#1d4ed8'; bc.fillRect(0, 0, 512, 96);
+  for (let x = 0; x < 512; x += 32) { bc.fillStyle = (x / 32) % 2 ? '#0f172a' : '#ffffff'; bc.fillRect(x, 0, 32, 12); bc.fillStyle = (x / 32) % 2 ? '#ffffff' : '#0f172a'; bc.fillRect(x, 84, 32, 12); }
+  bc.fillStyle = '#facc15'; bc.font = 'bold 54px Inter, Helvetica, sans-serif'; bc.textAlign = 'center'; bc.textBaseline = 'middle';
+  bc.fillText((track.name || 'Kart Racer').toUpperCase(), 256, 50);
+  const bannerTex = new THREE.CanvasTexture(bannerCv);
+  bannerTex.colorSpace = THREE.SRGBColorSpace;
+  const banner = new THREE.Mesh(new THREE.BoxGeometry(gw + 1, 2, 0.5), [
+    toon('#1d4ed8'), toon('#1d4ed8'), toon('#1d4ed8'), toon('#1d4ed8'),
+    new THREE.MeshBasicMaterial({ map: bannerTex }), new THREE.MeshBasicMaterial({ map: bannerTex }),
+  ]);
+  banner.position.y = 7.4;
+  gate.add(banner);
+  gate.position.set(s0.x, s0.y, s0.z);
+  gate.rotation.y = Math.atan2(s0.tx, s0.tz);
+  group.add(gate);
+
+  // Lufik és zászlók a falakon (színes hangulat)
+  const flagColors = ['#e11d48', '#facc15', '#2563eb', '#16a34a', '#f97316'];
+  const flagGeo = new THREE.ConeGeometry(0.5, 1.4, 3);
+  const poleGeo = new THREE.CylinderGeometry(0.05, 0.05, 3, 5);
+  for (let k = 0; k < track.count; k += 22) {
+    const s = track.samples[k];
+    for (const side of [-1, 1]) {
+      const [x, y, z] = pointAt(s, side * (s.w / 2 + shoulder + 0.4));
+      const pole = new THREE.Mesh(poleGeo, toon('#f8fafc'));
+      pole.position.set(x, y + cfg.TRACK.wallHeight + 1.5, z);
+      const flag = new THREE.Mesh(flagGeo, toon(flagColors[(k / 22 + (side > 0 ? 2 : 0)) % flagColors.length | 0]));
+      flag.rotation.z = Math.PI / 2;
+      flag.position.set(0.6, 1.0, 0);
+      pole.add(flag);
+      pole.rotation.y = Math.atan2(s.tx, s.tz);
+      group.add(pole);
+    }
+  }
+
+  const tick = dt => { padTex.offset.y -= dt * 1.6; };
+  return { group, center: new THREE.Vector3(cxm, 0, czm), span, tick };
 }

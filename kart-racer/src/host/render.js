@@ -1,37 +1,93 @@
-// Jelenet, fények, kamera és átméretezés.
+// Jelenet, égbolt, fények, osztott képernyős kamerák és átméretezés.
 import * as THREE from 'three';
+import { toon } from './toon.js';
 
 export function createRenderer(canvas, cfg) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setScissorTest(true);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#9fd3f5');
-  scene.fog = new THREE.Fog('#bfe3f8', 120, 520);
+  scene.background = new THREE.Color('#7cc4f8');
+  scene.fog = new THREE.Fog('#cdeafd', 160, 620);
 
-  const hemi = new THREE.HemisphereLight('#e0f2fe', '#c9b27c', 1.1);
-  const sun = new THREE.DirectionalLight('#fff7e6', 1.6);
+  // Égbolt: függőleges színátmenet egy nagy gömb belsején, köd nélkül
+  const skyGeo = new THREE.SphereGeometry(900, 24, 12);
+  const top = new THREE.Color('#2f80ed'), horizon = new THREE.Color('#d6f0ff');
+  const colors = [];
+  const pos = skyGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const t = Math.max(0, Math.min(1, pos.getY(i) / 500));
+    const c = horizon.clone().lerp(top, Math.pow(t, 0.6));
+    colors.push(c.r, c.g, c.b);
+  }
+  skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+  sky.renderOrder = -1;
+  scene.add(sky);
+
+  // Bolyhos felhők
+  const cloudMat = toon('#ffffff');
+  const cloudGeo = new THREE.SphereGeometry(1, 12, 8);
+  for (let k = 0; k < 18; k++) {
+    const cl = new THREE.Group();
+    const a = (k / 18) * Math.PI * 2 + Math.sin(k * 7.3) * 0.2;
+    const r = 420 + (k % 5) * 40;
+    for (let j = 0; j < 5; j++) {
+      const puff = new THREE.Mesh(cloudGeo, cloudMat);
+      const sc = 14 + ((k * 13 + j * 7) % 10);
+      puff.scale.set(sc * 1.4, sc * 0.8, sc);
+      puff.position.set((j - 2) * 14, Math.sin(j * 2.1) * 4, Math.cos(j * 1.7) * 6);
+      cl.add(puff);
+    }
+    cl.position.set(Math.cos(a) * r, 70 + (k % 4) * 18, Math.sin(a) * r);
+    cl.lookAt(0, cl.position.y, 0);
+    sky.add(cl);
+  }
+
+  const hemi = new THREE.HemisphereLight('#ffffff', '#dfc58a', 1.25);
+  const sun = new THREE.DirectionalLight('#fffaf0', 1.7);
   sun.position.set(80, 140, 40);
   scene.add(hemi, sun);
 
-  const camera = new THREE.PerspectiveCamera(cfg.CAMERA.fov, 1, 0.3, 1500);
-
+  let width = 1, height = 1;
   function resize() {
-    const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || window.innerHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    width = canvas.clientWidth || window.innerWidth;
+    height = canvas.clientHeight || window.innerHeight;
+    renderer.setSize(width, height, false);
   }
   window.addEventListener('resize', resize);
   resize();
 
-  // Követő kamera: a kart mögött és fölött, simított mozgással
+  // Osztott képernyő elrendezése: 1 = teljes, 2 = felső/alsó, 3–4 = negyedek (bal-alsó sarokból mérve)
+  function layout(n) {
+    if (n <= 1) return [{ x: 0, y: 0, w: 1, h: 1 }];
+    if (n === 2) return [{ x: 0, y: 0.5, w: 1, h: 0.5 }, { x: 0, y: 0, w: 1, h: 0.5 }];
+    return [{ x: 0, y: 0.5, w: 0.5, h: 0.5 }, { x: 0.5, y: 0.5, w: 0.5, h: 0.5 }, { x: 0, y: 0, w: 0.5, h: 0.5 }, { x: 0.5, y: 0, w: 0.5, h: 0.5 }];
+  }
+
+  function renderView(camera, vp) {
+    const x = Math.floor(vp.x * width), y = Math.floor(vp.y * height);
+    const w = Math.ceil(vp.w * width), h = Math.ceil(vp.h * height);
+    renderer.setViewport(x, y, w, h);
+    renderer.setScissor(x, y, w, h);
+    const aspect = w / h;
+    if (Math.abs(camera.aspect - aspect) > 1e-3) { camera.aspect = aspect; camera.updateProjectionMatrix(); }
+    sky.position.copy(camera.position);
+    renderer.render(scene, camera);
+  }
+
+  return { renderer, scene, layout, renderView, size: () => ({ width, height }) };
+}
+
+// Követő kamera egy karthoz: mögötte és fölötte, simított mozgással, boostnál szélesebb látószöggel.
+export function createChaseCamera(cfg) {
+  const camera = new THREE.PerspectiveCamera(cfg.CAMERA.fov, 1, 0.3, 2000);
   const camPos = new THREE.Vector3();
   const look = new THREE.Vector3();
-  let first = true;
-  function follow(x, y, z, h, dt, constrain) {
+  let first = true, shake = 0, fov = cfg.CAMERA.fov;
+  function follow(x, y, z, h, dt, { constrain, boosting } = {}) {
     const C = cfg.CAMERA;
     const fx = Math.sin(h), fz = Math.cos(h);
     const tx = x - fx * C.distance, ty = y + C.height, tz = z - fz * C.distance;
@@ -42,9 +98,16 @@ export function createRenderer(canvas, cfg) {
     camPos.z += (tz - camPos.z) * k;
     if (constrain) constrain(camPos);
     camera.position.copy(camPos);
+    if (shake > 0.01) {
+      shake *= Math.exp(-7 * dt);
+      camera.position.x += (Math.random() - 0.5) * shake;
+      camera.position.y += (Math.random() - 0.5) * shake;
+    }
     look.set(x + fx * C.lookAhead, y + C.lookHeight, z + fz * C.lookAhead);
     camera.lookAt(look);
+    const targetFov = C.fov + (boosting ? cfg.FX.boostFov : 0);
+    fov += (targetFov - fov) * (1 - Math.exp(-5 * dt));
+    if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = fov; camera.updateProjectionMatrix(); }
   }
-
-  return { renderer, scene, camera, follow, render: () => renderer.render(scene, camera), snapCamera: () => { first = true; } };
+  return { camera, follow, snap: () => { first = true; }, shake: s => { shake = Math.max(shake, s); } };
 }

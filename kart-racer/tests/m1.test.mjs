@@ -90,3 +90,61 @@ test('állva nem fordul a kart', () => {
   run(st, { throttle: 0, brake: 0, steer: 1 }, 1);
   assert.ok(Math.abs(st.h - h0) < 1e-6);
 });
+
+// ---- M2: drift, boost, boostmező, ugrató ----
+import { alongDelta } from '../src/host/trackmath.js';
+
+const at = f => Math.floor(f * track.count);
+
+test('drift: elég hosszú drift után nagy boost, a végsebesség fölé visz', async () => {
+  const { steerToward } = await import('../src/host/ai.js');
+  const st = createKartState(track, at(0.15));
+  run(st, { throttle: 1, brake: 0, steer: 0 }, 2.5);
+  stepKart(st, { throttle: 1, brake: 0, steer: 1, drift: true }, track, cfg, DT);
+  assert.equal(st.drifting, 1, 'nem indult drift');
+  // a játékos a kanyar ívét követi a kormánnyal, a drift gombot nyomva tartja
+  for (let i = 0; i < (cfg.DRIFT.tier2 + 0.1) * cfg.SIM_HZ; i++) {
+    stepKart(st, { throttle: 1, brake: 0, steer: steerToward(st, track, 14).steer, drift: true }, track, cfg, DT);
+  }
+  assert.equal(st.driftTier, 2, `szint: ${st.driftTier}`);
+  run(st, { throttle: 1, brake: 0, steer: 0, drift: false }, 0.5);
+  assert.ok(st.boostTime > 0, 'nincs boost');
+  assert.ok(st.speed > cfg.PHYSICS.maxSpeed * 1.05, `boost sebesség: ${st.speed.toFixed(1)}`);
+});
+
+test('drift: rövid drift után nincs boost', () => {
+  const st = createKartState(track, 0);
+  run(st, { throttle: 1, brake: 0, steer: 0 }, 3);
+  stepKart(st, { throttle: 1, brake: 0, steer: -1, drift: true }, track, cfg, DT);
+  run(st, { throttle: 1, brake: 0, steer: 0, drift: true }, 0.3);
+  run(st, { throttle: 1, brake: 0, steer: 0, drift: false }, 0.1);
+  assert.equal(st.boostTime, 0);
+});
+
+test('boostmező: áthajtva a végsebesség fölé gyorsít', () => {
+  const pad = track.boostPads[0];
+  const st = createKartState(track, Math.round((pad.along - 40) / track.step));
+  let peak = 0;
+  for (let i = 0; i < 4 * cfg.SIM_HZ; i++) { stepKart(st, { throttle: 1, brake: 0, steer: 0 }, track, cfg, DT); peak = Math.max(peak, st.speed); }
+  assert.ok(peak > cfg.PHYSICS.maxSpeed * 1.2, `csúcs: ${peak.toFixed(1)}`);
+});
+
+test('ugrató: teljes sebességgel a levegőbe repül, majd leérkezik', () => {
+  const j = track.jumps[0];
+  const st = createKartState(track, Math.round((j.along - 120) / track.step));
+  run(st, { throttle: 1, brake: 0, steer: 0 }, 7);
+  assert.ok(st.maxAir > 0.35, `levegőben: ${st.maxAir.toFixed(2)} mp`);
+  assert.equal(st.airborne, false, 'nem érkezett le');
+  assert.ok(Math.abs(alongDelta(track, st.along, j.along)) > 20, 'nem haladt át az ugratón');
+});
+
+test('két kart ütközésénél a könnyebb jobban lepattan', async () => {
+  const { collideKarts } = await import('../src/host/physics.js');
+  const a = createKartState(track, 10, 0, { speed: 1, accel: 1, grip: 1, weight: 0.8 });
+  const b = createKartState(track, 10, 1.5, { speed: 1, accel: 1, grip: 1, weight: 1.3 });
+  a.vx = 0; b.vx = 0;
+  const ax = a.x, bx = b.x, az = a.z, bz = b.z;
+  assert.ok(collideKarts(a, b, cfg));
+  const da = Math.hypot(a.x - ax, a.z - az), db = Math.hypot(b.x - bx, b.z - bz);
+  assert.ok(da > db, `könnyű: ${da.toFixed(2)}, nehéz: ${db.toFixed(2)}`);
+});

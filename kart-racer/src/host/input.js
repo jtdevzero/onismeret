@@ -1,5 +1,5 @@
 // Billentyűzet és gamepad a hoston (fejlesztéshez és telefon nélküli teszthez).
-// Kimenet: { throttle, brake, steer (pozitív = jobbra), reset }
+// Kimenet: { throttle, brake, steer (pozitív = jobbra), drift, reset }
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -7,6 +7,7 @@ const KEYS = {
   left: ['ArrowLeft', 'KeyA'],
   right: ['ArrowRight', 'KeyD'],
   reset: ['KeyR'],
+  drift: ['Space', 'ShiftLeft', 'ShiftRight'],
 };
 
 export function createInput(target = window) {
@@ -27,10 +28,11 @@ export function createInput(target = window) {
     let throttle = any(KEYS.up) ? 1 : 0;
     let brake = any(KEYS.down) ? 1 : 0;
     let steer = (any(KEYS.right) ? 1 : 0) - (any(KEYS.left) ? 1 : 0);
+    let drift = any(KEYS.drift);
     let reset = resetPressed;
     resetPressed = false;
 
-    // Első csatlakoztatott gamepad: bal kar = kormány, A/RT = gáz, B/LT = fék, Y = vissza a pályára
+    // Első csatlakoztatott gamepad: bal kar = kormány, A/RT = gáz, B/LT = fék, RB/X = drift, Y = vissza a pályára
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     for (const p of pads) {
       if (!p) continue;
@@ -40,9 +42,10 @@ export function createInput(target = window) {
       throttle = Math.max(throttle, btn(0), btn(7));
       brake = Math.max(brake, btn(1), btn(6));
       if (btn(3) > 0.5) reset = true;
+      if (btn(5) > 0.5 || btn(2) > 0.5) drift = true;
       break;
     }
-    return { throttle, brake, steer, reset };
+    return { throttle, brake, steer, drift, reset };
   }
 
   return { read };

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1f5f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kart Racer – kontroller</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../src/controller/controller.css">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" defer></script>
+</head>
+<body data-screen="join">
+
+<!-- 1. Csatlakozás -->
+<section id="s-join" class="screen">
+  <h1>Kart Racer <span>kontroller</span></h1>
+  <label>Neved <input id="name" maxlength="14" autocomplete="nickname" placeholder="pl. JT"></label>
+  <label>Szobakód (a TV-n látod) <input id="room" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD"></label>
+  <button id="join-btn" class="big primary" type="button">Mehetsz!</button>
+  <p id="join-msg" class="msg"></p>
+  <p class="small">A telefon kormányként működik: fekvő helyzetben, két kézzel fogd. A gombnyomás engedélyt kér a mozgásérzékelőhöz.</p>
+</section>
+
+<!-- 2. Lobby: karakterválasztás -->
+<section id="s-lobby" class="screen">
+  <header class="bar">
+    <span id="me-dot" class="dot"></span><b id="me-name"></b>
+    <span id="conn" class="conn">kapcsolódva</span>
+  </header>
+  <h2>Válassz karaktert</h2>
+  <div id="chars" class="chars"></div>
+  <div class="row">
+    <button id="ready-btn" class="big" type="button">Kész vagyok</button>
+  </div>
+  <div id="leader-box" class="leader" hidden>
+    <h3>Házigazda vagy</h3>
+    <div class="seg" id="difficulty">
+      <button type="button" data-v="konnyu">Könnyű</button><button type="button" data-v="normal">Normál</button><button type="button" data-v="nehez">Nehéz</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="ai-toggle" checked> AI-ellenfelek</label>
+    <button id="start-btn" class="big primary" type="button">Verseny indítása</button>
+  </div>
+  <p id="lobby-msg" class="msg">Várjuk, hogy a házigazda elindítsa a versenyt.</p>
+  <ul id="others" class="others"></ul>
+</section>
+
+<!-- 3. Kontroller -->
+<section id="s-pad" class="screen">
+  <div class="pad">
+    <div class="left">
+      <div id="steer-zone" class="steer-zone" aria-label="Kormánycsúszka"><div class="knob"></div></div>
+      <button id="brake" class="btn brake" type="button">FÉK</button>
+    </div>
+    <div class="mid">
+      <div class="hudline"><span id="h-place">–</span><span id="h-lap">Kör –</span></div>
+      <div id="h-item" class="itembox"></div>
+      <div id="wheel" class="wheel"><div class="spoke"></div></div>
+      <p id="h-hint" class="hint">Döntsd a telefont a kormányzáshoz</p>
+      <div class="tools"><button id="recal" type="button">Kalibrálás</button><button id="settings-btn" type="button">Beállítások</button></div>
+    </div>
+    <div class="right">
+      <button id="item" class="btn item" type="button">TÁRGY</button>
+      <button id="drift" class="btn drift" type="button">DRIFT</button>
+      <button id="gas" class="btn gas" type="button">GÁZ</button>
+    </div>
+  </div>
+  <div id="portrait" class="overlay"><p>Fordítsd a telefont fekvő helyzetbe, és fogd két kézzel, mint egy kormányt.</p></div>
+  <div id="calib" class="overlay" hidden>
+    <div class="card">
+      <h2>Kalibrálás</h2>
+      <p>Tartsd a telefont fekvő helyzetben, egyenesen, ahogy a kormányt fognád, majd nyomd meg:</p>
+      <button id="calib-ok" class="big primary" type="button">Kész, ez az egyenes</button>
+      <p class="small">Mozdulatok: <b>felrántás</b> = ugrás és drift · <b>előre lökés</b> = tárgy előre · <b>hátra rántás</b> = tárgy hátra</p>
+    </div>
+  </div>
+  <div id="settings" class="overlay" hidden>
+    <div class="card">
+      <h2>Beállítások</h2>
+      <div class="seg" id="mode">
+        <button type="button" data-v="motion">Mozgás</button><button type="button" data-v="mixed">Vegyes</button><button type="button" data-v="touch">Érintés</button>
+      </div>
+      <p class="small" id="mode-help"></p>
+      <label class="switch"><input type="checkbox" id="autogas"> Automata gáz</label>
+      <label>Kormány érzékenysége <input type="range" id="sens" min="0.6" max="1.8" step="0.1" value="1"></label>
+      <label class="switch"><input type="checkbox" id="invert"> Kormányirány megfordítása</label>
+      <label class="switch"><input type="checkbox" id="flip-push"> Előre/hátra mozdulat felcserélése</label>
+      <button id="settings-ok" class="big primary" type="button">Kész</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Eredmények -->
+<section id="s-results" class="screen">
+  <h2>Eredmények</h2>
+  <ol id="res-list" class="res"></ol>
+  <div id="res-leader" class="row" hidden>
+    <button id="rematch" class="big primary" type="button">Visszavágó</button>
+    <button id="to-lobby" class="big" type="button">Vissza a lobbiba</button>
+  </div>
+  <p class="msg" id="res-msg">A házigazda indíthat visszavágót.</p>
+</section>
+
+<section id="s-full" class="screen">
+  <h2>Most nem lehet csatlakozni</h2>
+  <p id="full-msg" class="msg">A szoba megtelt (4 játékos), vagy épp verseny zajlik. Várd meg a végét, és próbáld újra.</p>
+  <button id="retry" class="big" type="button">Újra</button>
+</section>
+
+<script type="module" src="../src/controller/main.js"></script>
+</body>
+</html>
