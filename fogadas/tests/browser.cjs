@@ -22,7 +22,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
 {
   const html = fs.readFileSync(path.join(ROOT, 'fogadas/index.html'), 'utf8'), sw = fs.readFileSync(path.join(ROOT, 'fogadas/sw.js'), 'utf8');
   const refs = [...html.matchAll(/(?:href|src)="([\w./-]+\.(?:css|js))\?v=(\d+)"/g)];
-  ok(refs.length === 3 && refs.every((m) => sw.includes(`'${m[1]}?v=${m[2]}'`)), 'a service worker pontosan az index.html által betöltött verziókat tárolja');
+  ok(refs.length === 4 && refs.every((m) => sw.includes(`'${m[1]}?v=${m[2]}'`)), 'a service worker pontosan az index.html által betöltött verziókat tárolja');
   ok(/script-src 'self';/.test(html) && !/unsafe-inline/.test(html), 'szigorú CSP, inline szkript nélkül');
 }
 
@@ -38,7 +38,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url()); });
       page.on('dialog', (d) => d.accept());
-      const go = async (v) => { await page.click(v === 'beall' ? '.settings-link' : `.tabs a[href="#${v}"]`); await page.waitForSelector(`body[data-view="${v}"]`); };
+      const go = async (v) => { await page.click(v === 'beall' ? '.settings-link' : v === 'tipp' ? '#fab' : `.tabs a[href="#${v}"]`); await page.waitForSelector(`body[data-view="${v}"]`); };
       const fits = async (label) => { const over = await overflow(page); ok(over.length === 0, `${width}px: ${label} – nincs vízszintes görgetés ${over.join(' ')}`); };
 
       await page.goto(origin + '/fogadas/');
@@ -50,7 +50,9 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       ok(await page.evaluate(() => !(HF && JSON.parse(localStorage.getItem('hidegfej.v1') || 'null'))), `${width}px: megerősítés nélkül nem indul`);
       await page.check('[name="adult"]'); await page.check('[name="spare"]');
       await page.click('form[data-form="start"] button[type=submit]');
-      await page.waitForSelector('[name="k-odds"]');
+      await page.waitForSelector('body[data-view="home"]');
+      ok(nb(await page.locator('.hero-card').innerText()).includes('100 000'), `${width}px: kezdés után a főoldal mutatja a bankrollt`);
+      await go('kalk');
       ok((nb(await page.locator('#bank').innerText())).includes('100'), `${width}px: a fejlécben látszik a bankroll`);
 
       // Kalkulátor
@@ -222,6 +224,103 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       await ctx.close();
     }
 
+    // Főoldal, téma, egy érintéses lezárás, grafikonok és odds-szerver (utánzott workers.dev címen)
+    {
+      const SERVER = 'https://hidegfej-odds.teszt.workers.dev';
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
+      const page = await ctx.newPage();
+      const errors = [], seen = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('dialog', (d) => d.accept());
+      const startIso = new Date(Date.now() - 26 * 3600 * 1000).toISOString();
+      await ctx.route(SERVER + '/**', async (route) => {
+        const req = route.request(), path = new URL(req.url()).pathname;
+        seen.push({ path, key: req.headers()['x-app-key'], body: req.postData() });
+        if (req.headers()['x-app-key'] !== 'teszt-belepokod-1') return route.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"unauthorized"}' });
+        const data = {
+          '/account': { bookmakers: ['pinnacle+30', 'tippmixpro'], requestLimit: 250, requestCount: 7 },
+          '/fixtures': { fixtures: [{ id: 'id1000001', start: startIso, home: '<img src=x onerror="window.__xss=9">Fradi', away: 'Paks', tournament: 'NB I', category: 'Hungary' }, { id: 'id1000002', start: startIso, home: 'Újpest', away: 'ZTE', tournament: 'NB I', category: 'Hungary' }] },
+          '/odds': { fixture: { id: 'id1000001', start: startIso, home: '<img src=x onerror="window.__xss=9">Fradi', away: 'Paks', tournament: 'NB I' }, markets: [
+            { marketId: 101, name: 'Full Time Result', type: '1x2', period: 'fulltime', line: 0, outcomes: [{ outcomeId: 101, name: '1', prices: { 'pinnacle+30': 1.62, tippmixpro: 1.55 } }, { outcomeId: 102, name: 'X', prices: { 'pinnacle+30': 4.1 } }] },
+            { marketId: 1010, name: 'Over/Under', type: 'totals', period: 'fulltime', line: 2.5, outcomes: [{ outcomeId: 1010, name: 'Over', prices: { 'pinnacle+30': 1.9 } }] }] },
+          '/closing': { price: 1.58, at: startIso },
+        }[path];
+        return route.fulfill({ status: data ? 200 : 404, contentType: 'application/json', body: JSON.stringify(data || { error: 'not_found' }) });
+      });
+      await page.goto(origin + '/fogadas/');
+      await page.evaluate(() => localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 100000 }, bets: [
+        { kind: 'bet', date: '2026-11-01', odds: 2, stake: 1000, p: 0.55, result: 'fuggo', match: 'Függő meccs', created: 1 },
+        { kind: 'bet', date: '2026-11-02', odds: 2.2, stake: 1000, p: 0.5, result: 'nyert', closeOdds: 2.0, match: 'A', created: 2 },
+        { kind: 'bet', date: '2026-11-03', odds: 1.9, stake: 1000, p: 0.6, result: 'vesztett', closeOdds: 2.0, match: 'B', created: 3, override: true },
+        { kind: 'skip', date: '2026-11-04', odds: 1.8, p: 0.5, match: 'C', created: 4 },
+      ] })));
+      await page.reload(); await page.waitForSelector('body[data-view="home"]');
+      const home = (await page.locator('main').innerText()).replace(/\u00a0/g, ' ');
+      ok(home.includes('100 200') && home.includes('Fegyelmi pontszám') && home.includes('Függő fogadás'), 'főoldal: bankroll, csempék, fegyelmi pontszám');
+      ok(await page.locator('.disc-score').innerText() === '71', 'fegyelmi pontszám: 50×(2/3) + 25×1 + 25×(0,25/0,5) ≈ 71');
+      ok(await page.locator('#fab').isVisible(), 'a gyorsrögzítő gomb látszik a főoldalon');
+      await page.click('#fab'); await page.waitForSelector('body[data-view="tipp"]');
+      ok(await page.locator('#fab').isHidden(), 'az Új tipp nézetben a gomb rejtve');
+      ok((await page.locator('.odds-hint').innerText()).includes('odds-szerver'), 'beállítás nélkül csak utalás az odds-szerverre');
+
+      // Egy érintéses lezárás
+      await page.click('.tabs a[href="#naplo"]'); await page.waitForSelector('body[data-view="naplo"]');
+      await page.click('[data-act="quick"][data-v="nyert"]');
+      ok(await page.evaluate(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets.find((b) => b.match === 'Függő meccs').result === 'nyert'), 'Nyert gomb egy érintéssel lezár');
+
+      // Grafikonok
+      await page.click('.tabs a[href="#stat"]'); await page.waitForSelector('body[data-view="stat"]');
+      ok(await page.locator('svg.cal circle.dot').count() >= 1 && await page.locator('svg.curve').count() >= 2, 'kalibrációs és CLV-grafikon');
+
+      // Téma
+      await page.click('.settings-link'); await page.waitForSelector('body[data-view="beall"]');
+      await page.selectOption('[name="theme"]', 'light');
+      ok(await page.evaluate(() => document.documentElement.dataset.theme === 'light' && getComputedStyle(document.body).backgroundColor === 'rgb(244, 247, 248)'), 'világos téma beállítható');
+      await page.selectOption('[name="theme"]', 'dark');
+      ok(await page.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(15, 20, 23)'), 'sötét téma');
+
+      // Odds-szerver beállítása
+      await page.fill('[name="oddsServer"]', 'http://gonosz.example.com');
+      await page.fill('[name="oddsKey"]', 'teszt-belepokod-1');
+      await page.click('form[data-form="odds-settings"] button[type=submit]');
+      ok((await page.locator('#status').innerText()).includes('workers.dev') && seen.length === 0, 'nem workers.dev cím elutasítva, kérés nem megy ki');
+      await page.fill('[name="oddsServer"]', SERVER + '/');
+      await page.click('form[data-form="odds-settings"] button[type=submit]');
+      await page.waitForSelector('[name="bm"]');
+      ok(seen[0].path === '/account' && seen[0].key === 'teszt-belepokod-1', 'kapcsolat ellenőrzése a belépőkóddal');
+      ok((await page.locator('form[data-form="odds-settings"]').innerText()).includes('7') && await page.locator('[name="bm"]').count() === 2, 'keret és választható irodák');
+      await page.check('[name="bm"][value="tippmixpro"]');
+      ok(await page.evaluate(() => { const st = JSON.parse(localStorage.getItem('hidegfej.v1')); return st.settings.bookmakers.join() === 'pinnacle+30,tippmixpro' && !JSON.stringify(st).includes('teszt-belepokod'); }), 'irodák mentve; a belépőkód nincs a mentett állapotban');
+
+      // Meccs és ár kiválasztása
+      await page.click('#fab'); await page.waitForSelector('#odds-box');
+      await page.click('[data-oact="fixtures"]');
+      await page.waitForSelector('.fx');
+      ok(await page.locator('.fx').count() === 2 && await page.locator('#odds-box img').count() === 0, 'meccslista, a szerver szövege nem fut le');
+      await page.fill('[name="odds-q"]', 'újpest');
+      ok(await page.locator('.fx').count() === 1, 'meccslista szűrhető');
+      await page.fill('[name="odds-q"]', '');
+      await page.locator('.fx').first().click();
+      await page.waitForSelector('.price');
+      ok(await page.locator('.price.best').count() === 1 && (await page.locator('.price.best').innerText()).includes('1,62'), 'a legjobb ár kiemelve');
+      await page.locator('.price.best').click();
+      ok(await page.inputValue('[name="odds"]') === '1,62' && (await page.inputValue('[name="match"]')).endsWith('Fradi – Paks') && await page.inputValue('[name="market"]') === 'Full Time Result' && await page.inputValue('[name="book"]') === 'pinnacle+30', 'az árra koppintva kitöltődik az űrlap');
+      await page.fill('[name="p"]', '66'); await page.fill('[name="why"]', 'A vendégek kezdő kapusa hiányzik.');
+      await page.fill('[name="stake"]', '1200'); // a tesztadatban vesztes után vagyunk: nagyobb tét veszteségkergetés-figyelmeztetést adna
+      await page.click('#bet-btn');
+      await page.waitForSelector('body[data-view="naplo"]');
+      const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets.find((b) => b.fixtureId));
+      ok(saved && saved.fixtureId === 'id1000001' && saved.marketId === 101 && saved.outcomeId === 101 && saved.bookmaker === 'pinnacle+30' && saved.start === startIso, 'a fogadás megőrzi az ár forrását');
+      ok(await page.evaluate(() => window.__xss === undefined) && await page.locator('main img').count() === 0, 'a szerverről jött név a naplóban sem fut le');
+
+      // Záró odds automatikusan
+      await page.click('[data-oact="closing"]');
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets.find((b) => b.fixtureId).closeOdds === 1.58);
+      ok(JSON.parse(seen.at(-1).body).marketId === 101, 'záró odds betöltve az ártörténetből');
+      ok(errors.length === 0, 'nincs JS-hiba ' + errors.join(' | '));
+      await ctx.close();
+    }
+
     // Lejárt függő fogadás: sáv a kalkulátoron, kattintásra a függő fogadások
     {
       const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
@@ -241,7 +340,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       const page = await ctx.newPage();
       await page.goto(origin + '/fogadas/');
       await page.evaluate(() => localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 1234567 }, bets: [{ kind: 'bet', date: '2026-11-01', odds: 2.05, stake: 24690, p: 0.55, result: 'nyert', match: 'Paris Saint-Germain – Borussia Mönchengladbach', market: 'Mindkét csapat szerez gólt' }] })));
-      for (const v of ['kalk', 'tipp', 'naplo', 'stat', 'ai', 'beall']) {
+      for (const v of ['home', 'kalk', 'tipp', 'naplo', 'stat', 'ai', 'beall']) {
         await page.goto(origin + '/fogadas/#' + v); await page.reload();
         await page.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif!important}' });
         await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));

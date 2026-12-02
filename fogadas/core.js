@@ -29,6 +29,9 @@
     stopPct: 70,
     pauseUntil: 0,
     periodFrom: 0, // ms: az aktuális időszak kezdete (Új időszak)
+    theme: 'auto',
+    oddsServer: '',
+    bookmakers: [],
   });
 
   const num = (v) => {
@@ -271,6 +274,33 @@
     return { n: graded.length, units, roi: graded.length ? units / graded.length : NaN };
   }
 
+  /**
+   * Fegyelmi pontszám (0–100): nem a nyereséget méri, hanem a szabályok betartását.
+   * Szabálykövetés 50%, záró odds rögzítése 25%, kihagyási arány 25% (legalább a meccsek fele kihagyás = teljes pont).
+   */
+  function discipline(bets, settings) {
+    const s = settingsOf(settings);
+    const list = active(bets, s);
+    const placed = list.filter((b) => b.kind === 'bet');
+    const skips = list.filter((b) => b.kind === 'skip').length;
+    if (placed.length + skips < 3) return null;
+    const done = placed.filter(settled);
+    const parts = [
+      { key: 'rules', label: 'Szabálykövetés', weight: 50, value: placed.length ? 1 - placed.filter((b) => b.override).length / placed.length : 1 },
+      { key: 'close', label: 'Záró odds rögzítve', weight: 25, value: done.length ? done.filter((b) => isOdds(b.closeOdds)).length / done.length : 1 },
+      { key: 'skip', label: 'Kihagyási arány', weight: 25, value: Math.min(1, skips / (skips + placed.length) / 0.5) },
+    ];
+    return { score: Math.round(parts.reduce((a, p) => a + p.weight * p.value, 0)), parts };
+  }
+
+  /** CLV halmozott átlaga időrendben (grafikonhoz). */
+  function clvSeries(bets, settings) {
+    const s = settingsOf(settings);
+    const list = active(bets, s).filter((b) => settled(b) && isOdds(b.closeOdds)).sort(byTime);
+    let sum = 0;
+    return list.map((b, i) => { sum += b.odds / b.closeOdds - 1; return sum / (i + 1); });
+  }
+
   const byTime = (a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')) || a.created - b.created;
   const today = (now = new Date()) => {
     const d = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
@@ -368,6 +398,16 @@
 
   const str = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, max) : '');
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const SLUG_RE = /^[a-z0-9][a-z0-9+._-]{0,39}$/;
+  const FIXTURE_RE = /^[A-Za-z0-9_-]{4,40}$/;
+  /** Odds-szerver címe: csak HTTPS workers.dev cím, felhasználónév, lekérdezés és horgony nélkül. */
+  function validServer(v) {
+    try {
+      const u = new URL(String(v));
+      if (u.protocol !== 'https:' || !u.hostname.endsWith('.workers.dev') || u.username || u.password || u.search || u.hash) return '';
+      return u.origin;
+    } catch (e) { return ''; }
+  }
   const TIME_RE = /^\d{2}:\d{2}$/;
 
   /** Egy fogadás normalizálása: minden mező típusa és hossza ellenőrizve. Érvénytelennél null. */
@@ -404,6 +444,11 @@
       target: kind === 'watch' && isOdds(target) ? round(target, 3) : NaN,
       closeOdds: isOdds(close) ? close : NaN,
       override: !!x.override,
+      fixtureId: FIXTURE_RE.test(x.fixtureId || '') ? x.fixtureId : '',
+      start: typeof x.start === 'string' && !Number.isNaN(Date.parse(x.start)) ? x.start.slice(0, 30) : '',
+      bookmaker: SLUG_RE.test(x.bookmaker || '') ? x.bookmaker : '',
+      marketId: Number.isInteger(x.marketId) && x.marketId > 0 ? x.marketId : 0,
+      outcomeId: Number.isInteger(x.outcomeId) && x.outcomeId > 0 ? x.outcomeId : 0,
     };
   }
 
@@ -419,6 +464,9 @@
     s.stopPct = n(x.stopPct, 0, 100, DEFAULTS.stopPct);
     s.pauseUntil = n(x.pauseUntil, 0, 1e14, 0);
     s.periodFrom = n(x.periodFrom, 0, 1e14, 0);
+    s.theme = ['auto', 'light', 'dark'].includes(x.theme) ? x.theme : 'auto';
+    s.oddsServer = validServer(x.oddsServer || '');
+    s.bookmakers = Array.isArray(x.bookmakers) ? [...new Set(x.bookmakers.filter((b) => SLUG_RE.test(b)))].slice(0, 3) : [];
     return s;
   }
 
@@ -671,6 +719,7 @@ ${(listText || '').trim().slice(0, 6000) || '– nincs megadva, kérd be –'}
     num, active, parseOdds, parsePct, isOdds, isProb, implied, market, ev, kelly, minOdds, stake, decide,
     parlay, hedge, cashout, profit, bankroll, stats, guards, today, byTime, overdue, skipSummary,
     footballModel, basketModel, eloProb, normCdf, dayBudget, parseLogLine, dailyPrompt,
+    validServer, discipline, clvSeries, SLUG_RE, FIXTURE_RE,
     cleanBet, cleanSettings, cleanState, csvCell, toCSV,
     systemPrompt, matchPrompt, reviewPrompt, kellyName,
     ft, pct, dec, uid,

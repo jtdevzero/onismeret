@@ -1,0 +1,9 @@
+{
+  "name": "hidegfej-odds",
+  "private": true,
+  "type": "module",
+  "description": "A Hidegfej odds-szervere: az OddsPapi API-kulcsot a szerveren tartja, a böngésző csak a belépőkódot ismeri.",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs"
+  }
+}

@@ -42,6 +42,12 @@ const oddsAttrs = (v = '') => `type="text" inputmode="decimal" autocomplete="off
 const pctAttrs = (v = '') => `type="text" inputmode="decimal" autocomplete="off" placeholder="pl. 55" value="${esc(v)}"`;
 const options = (obj, sel) => Object.entries(obj).map(([k, v]) => `<option value="${esc(k)}"${k === sel ? ' selected' : ''}>${esc(v)}</option>`).join('');
 const listOptions = (arr, sel) => arr.map((v) => `<option${v === sel ? ' selected' : ''}>${esc(v)}</option>`).join('');
+/** Döntéskártya: nagy, egyértelmű ítélet egy mondattal, alatta az indokok. */
+function decisionCard(d, stakeText) {
+  const cls = d.verdict === 'FOGADÁS' ? 'go' : d.verdict === 'KIHAGYÁS' ? 'skip' : 'none';
+  const line = d.verdict === 'FOGADÁS' ? `Van érték. Tét: ${stakeText}.` : d.verdict === 'KIHAGYÁS' ? (Number.isFinite(d.minOdds) ? `Nincs érték. Csak ${dec(d.minOdds)} vagy jobb oddsnál.` : 'Nincs érték.') : '';
+  return `<div class="dcard d-${cls}" role="status"><div class="dcard-v">${esc(d.verdict)}</div><p class="dcard-line">${esc(line)}</p><ul>${d.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>`;
+}
 const verdictBadge = (v) => `<span class="verdict v-${v === 'FOGADÁS' ? 'go' : v === 'KIHAGYÁS' ? 'skip' : 'none'}">${esc(v)}</span>`;
 const kv = (rows) => `<dl class="kv">${rows.map(([k, v, cls]) => `<div${cls ? ` class="${cls}"` : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const pctNum = (p) => (Number.isFinite(p) ? dec(p * 100, 1).replace(',0', '') : '');
@@ -54,6 +60,7 @@ function overdueBanner() {
 /* ---------- nézetek ---------- */
 const VIEWS = {
   start: viewStart,
+  home: viewHome,
   kalk: viewKalk,
   tipp: viewTipp,
   naplo: viewNaplo,
@@ -65,7 +72,7 @@ const VIEWS = {
 function route() {
   const h = location.hash.slice(1);
   if (!(S().startBankroll > 0) && h !== 'beall') return 'start';
-  return VIEWS[h] && h !== 'start' ? h : 'kalk';
+  return VIEWS[h] && h !== 'start' ? h : 'home';
 }
 
 function render() {
@@ -77,6 +84,8 @@ function render() {
     else a.removeAttribute('aria-current');
   });
   document.querySelector('.tabs').hidden = view === 'start';
+  document.getElementById('fab').hidden = view === 'start' || view === 'tipp';
+  applyTheme();
   const b = br();
   document.getElementById('bank').textContent = S().startBankroll > 0 ? ft(b.current) : '';
   update();
@@ -85,6 +94,51 @@ function render() {
 function update() {
   if (view === 'kalk') updateKalk();
   if (view === 'tipp') updateTipp();
+}
+
+function applyTheme() {
+  const t = S().theme;
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+  const dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0f1417' : '#f4f7f8');
+}
+
+/* ---------- kezdőlap ---------- */
+function viewHome() {
+  const s = S(), b = br();
+  const day = HF.dayBudget(state.bets, s, HF.today());
+  const pend = state.bets.filter((x) => x.kind === 'bet' && x.result === 'fuggo').length;
+  const watch = state.bets.filter((x) => x.kind === 'watch').length;
+  const disc = HF.discipline(state.bets, s);
+  const paused = s.pauseUntil > Date.now();
+  const change = b.current - b.start;
+  const recent = [...state.bets].sort(HF.byTime).reverse().slice(0, 5);
+  const kindLabel = (x) => (x.kind === 'bet' ? (x.result === 'fuggo' ? 'függő' : HF.RESULTS[x.result].toLowerCase()) : x.kind === 'skip' ? 'kihagyva' : 'várólista');
+  const discHtml = disc
+    ? `<section class="panel disc"><div class="disc-head"><h2>Fegyelmi pontszám</h2><b class="disc-score ${disc.score >= 80 ? 'pos' : disc.score >= 60 ? '' : 'neg'}">${disc.score}</b></div>
+      <p class="small muted">A szabályaid betartását méri, nem a nyereséget. A nyereség rövid távon szerencse; a fegyelem rajtad múlik.</p>
+      ${disc.parts.map((p) => `<div class="bar"><span>${esc(p.label)} <span class="muted small">(${p.weight}%)</span></span><meter min="0" max="1" low="0.6" high="0.8" optimum="1" value="${p.value.toFixed(3)}">${Math.round(p.value * 100)}%</meter><b>${Math.round(p.value * 100)}%</b></div>`).join('')}</section>`
+    : '<section class="panel"><h2>Fegyelmi pontszám</h2><p class="small muted">Néhány rögzített tipp vagy kihagyás után jelenik meg.</p></section>';
+  return `${overdueBanner()}${paused ? `<p class="alert warn">Szünet eddig: ${esc(new Date(s.pauseUntil).toLocaleString('hu-HU'))}.</p>` : ''}
+  <section class="hero-card">
+    <span class="small muted">Bankroll</span>
+    <b class="big">${ft(b.current)}</b>
+    <span class="small ${change >= 0 ? 'pos' : 'neg'}">${change >= 0 ? '+' : ''}${ft(change)} a kezdéshez képest</span>
+  </section>
+  <div class="tiles">
+    <a class="tile link-tile" href="#tipp"><span class="small muted">Mai keretből még</span><b>${ft(day.left)}</b></a>
+    <a class="tile link-tile" href="#naplo" data-act="filter-go" data-v="fuggo"><span class="small muted">Függő fogadás</span><b>${pend}</b></a>
+    <a class="tile link-tile" href="#naplo" data-act="filter-go" data-v="figyelt"><span class="small muted">Várólista</span><b>${watch}</b></a>
+    <a class="tile link-tile" href="#stat"><span class="small muted">Lezárt / ROI</span><b>${HF.stats(state.bets, s).all.n} / ${pct(HF.stats(state.bets, s).all.roi, 1)}</b></a>
+  </div>
+  <div class="actions quick">
+    <a class="btn primary" href="#tipp">Új tipp</a>
+    <a class="btn" href="#kalk">Kalkulátor</a>
+    <a class="btn" href="#ai">Napi szűrés</a>
+  </div>
+  ${discHtml}
+  <section class="panel"><h2>Legutóbbiak</h2>${recent.length ? `<ul class="recent">${recent.map((x) => `<li><span>${esc(x.match || '(névtelen)')}<span class="small muted"> · ${esc(x.date)} · ${dec(x.odds)}</span></span><span class="tag">${esc(kindLabel(x))}</span></li>`).join('')}</ul>` : '<p class="small muted">Még nincs rögzített tipp. A „+” gombbal bármelyik nézetből rögzíthetsz.</p>'}</section>`;
 }
 
 /* ---------- induló képernyő ---------- */
@@ -213,7 +267,7 @@ function updateKalk() {
   } else {
     const d = HF.decide(p, odds, u, s);
     const st = HF.stake(p, odds, br().current, s);
-    out.innerHTML = `<div class="decision">${verdictBadge(d.verdict)}<ul>${d.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>
+    out.innerHTML = `${decisionCard(d, ft(st.amount))}
     ${kv([
       ['Az odds implikált esélye', pct(HF.implied(odds), 1, false)],
       ['Saját esélyed', pct(p, 1, false)],
@@ -274,6 +328,7 @@ function viewTipp() {
   const fromWatch = f.fromWatch ? '<p class="alert ok">A várólistáról jön: írd be a mostani oddsot, és nézd meg, eléri-e még a célt.</p>' : '';
   return `<form class="panel" data-form="bet" novalidate>
   <h2>${editing ? 'Tétel szerkesztése' : 'Új tipp'}</h2>${fromWatch}${fromAi}
+  ${oddsPanelHtml()}
   <div class="grid3">
     ${field('Dátum', 'date', `type="date" required value="${esc(f.date || HF.today())}"`)}
     ${field('Kezdés', 'time', `type="time" value="${esc(f.time || '')}"`)}
@@ -327,7 +382,7 @@ function updateTipp() {
   const out = $('#t-out');
   let html = '';
   if (d.verdict !== 'HIÁNYOS') {
-    html += `<div class="decision">${verdictBadge(d.verdict)}<ul>${d.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>`;
+    html += decisionCard(d, rec ? ft(rec.amount) : '–');
     html += kv([
       ['EV', pct(d.ev, 1), d.ev >= 0 ? 'pos' : 'neg'],
       ['Legalacsonyabb elfogadható odds', dec(d.minOdds)],
@@ -388,6 +443,7 @@ function submitBet(form, kind) {
     closeOdds: keep ? old.closeOdds : NaN,
     target: kind === 'watch' ? HF.minOdds(c.p, S().evMin) : NaN,
     override: kind === 'bet' && (c.d.verdict !== 'FOGADÁS' || c.g.warn.length > 0),
+    ...oddsSource(old),
   });
   if (!bet) { say('A tipp adatai hiányosak.'); return; }
   const before = state.bets;
@@ -416,7 +472,7 @@ function viewNaplo() {
     .join('');
   const empty = { fuggo: 'Nincs függő fogadás.', figyelt: 'A várólista üres. Az Új tipp űrlapon teheted ide azt a meccset, ahol csak jobb oddsnál lenne érték.' }[filter] || 'Itt még nincs semmi.';
   const items = list.length ? list.map(betItem).join('') : `<div class="panel empty"><p class="muted">${empty}</p><a class="btn primary" href="#tipp">Új tipp</a></div>`;
-  return `${overdueBanner()}<section><h1 class="h-page">Napló</h1><div class="chips" role="group" aria-label="Szűrés">${tabs}</div></section>${items}`;
+  return `${overdueBanner()}${oddsBulkTools()}<section><h1 class="h-page">Napló</h1><div class="chips" role="group" aria-label="Szűrés">${tabs}</div></section>${items}`;
 }
 function betItem(b) {
   const evV = HF.isProb(b.p) ? HF.ev(b.p, b.odds) : NaN;
@@ -438,8 +494,11 @@ function betItem(b) {
   const why = b.why ? `<p class="small"><span class="muted">Miért téved a piac:</span> ${esc(b.why)}</p>` : '';
   const note = b.note ? `<p class="small muted">${esc(b.note)}</p>` : '';
   const flag = b.override ? '<span class="tag warn">szabály felülbírálva</span>' : '';
+  const quick = isBet && b.result === 'fuggo'
+    ? `<div class="actions quick-settle"><button class="btn win" type="button" data-act="quick" data-v="nyert" data-id="${esc(b.id)}">Nyert</button><button class="btn lose" type="button" data-act="quick" data-v="vesztett" data-id="${esc(b.id)}">Vesztett</button></div>`
+    : '';
   const settle = isBet
-    ? `<form class="settle" data-form="settle" data-id="${esc(b.id)}">
+    ? `${quick}${oddsBetTools(b)}<form class="settle" data-form="settle" data-id="${esc(b.id)}">
         <label>Eredmény<select name="result">${options(HF.RESULTS, b.result)}</select></label>
         <label>Záró odds<input name="close" type="text" inputmode="decimal" placeholder="kezdéskor" value="${HF.isOdds(b.closeOdds) ? esc(dec(b.closeOdds)) : ''}"></label>
         <button class="btn" type="submit">Mentés</button>
@@ -449,7 +508,7 @@ function betItem(b) {
         <label>Mi lett volna?<select name="result">${options(HF.RESULTS, b.result)}</select></label>
         <button class="btn" type="submit">Mentés</button>
       </form>`
-      : `<div class="actions"><button class="btn primary" type="button" data-act="watch-hit" data-id="${esc(b.id)}">Elérte a célt: tipp ebből</button></div>`;
+      : `${oddsWatchTools(b)}<div class="actions"><button class="btn primary" type="button" data-act="watch-hit" data-id="${esc(b.id)}">Elérte a célt: tipp ebből</button></div>`;
   return `<article class="panel bet${b.result === 'fuggo' && isBet ? ' open' : ''}">${head}${flag}${facts}${why}${note}${settle}
     <div class="row-end"><button class="link" type="button" data-act="edit" data-id="${esc(b.id)}">Szerkesztés</button><button class="link danger" type="button" data-act="del" data-id="${esc(b.id)}">Törlés</button></div></article>`;
 }
@@ -501,8 +560,34 @@ function viewStat() {
     ? `<section class="panel"><h2>Kihagyások utólag</h2><p class="small">${st.skips.n} kihagyott meccsnél írtad be, mi lett volna. Ha mindegyikre 1 egységet tettél volna, az eredmény ${dec(st.skips.units, 2)} egység lenne (${pct(st.skips.roi, 1)}). ${st.skips.units <= 0 ? 'Jól döntöttél, hogy kihagytad őket.' : 'A kihagyások most nyerők lettek volna. Kis mintán ez véletlen is lehet; ha tartósan így marad, a szabályaid túl szigorúak.'}</p></section>`
     : '';
   return `<h1 class="h-page">Statisztika</h1>${warn}<div class="tiles">${tiles}</div>${skipNote}
-  <section class="panel"><h2>Bankroll alakulása</h2>${curve(st.curve, s.startBankroll)}${clvNote}</section>
+  <section class="panel"><h2>Bankroll alakulása</h2>${curve(st.curve, s.startBankroll)}</section>
+  <section class="panel"><h2>CLV-trend</h2>${clvChart(HF.clvSeries(state.bets, s))}${clvNote}</section>
+  <section class="panel"><h2>Kalibráció grafikonon</h2>${calChart(st.calibration)}<p class="small muted">A pontok annál jobbak, minél közelebb vannak az átlóhoz. Az átló fölött: alábecsülted magad; alatta: túl magabiztos voltál. A pont mérete a fogadások számát jelzi.</p></section>
   ${table('Hónapok', st.byMonth)}${table('Sportágak', st.bySport)}${table('Piacok', st.byMarket)}${table('Odds-sávok', st.byBand)}${cal}`;
+}
+function clvChart(series) {
+  if (series.length < 2) return '<p class="small muted">Legalább két záró oddsos fogadás kell a trendhez.</p>';
+  const W = 600, H = 160, pad = 8;
+  const lo = Math.min(0, ...series), hi = Math.max(0, ...series), span = hi - lo || 0.01;
+  const x = (i) => pad + (i * (W - 2 * pad)) / (series.length - 1);
+  const y = (v) => H - pad - ((v - lo) * (H - 2 * pad)) / span;
+  const last = series[series.length - 1];
+  return `<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Halmozott átlagos CLV, most ${esc(pct(last, 1))}">
+    <line x1="0" x2="${W}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" class="base"/>
+    <polyline points="${series.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" class="${last >= 0 ? 'up' : 'down'}"/></svg>`;
+}
+function calChart(cal) {
+  const pts = cal.filter((c) => c.n > 0);
+  if (!pts.length) return '<p class="small muted">Becsült esélyű, lezárt fogadások kellenek hozzá.</p>';
+  const W = 300, P = 28, A = W - 2 * P;
+  const X = (p) => P + p * A, Y = (p) => W - P - p * A;
+  const maxN = Math.max(...pts.map((c) => c.n));
+  const ticks = [0, 0.25, 0.5, 0.75, 1];
+  return `<svg class="cal" viewBox="0 0 ${W} ${W}" role="img" aria-label="Kalibráció: becsült és tényleges találati arány sávonként">
+    ${ticks.map((t) => `<line class="grid" x1="${X(t)}" x2="${X(t)}" y1="${Y(0)}" y2="${Y(1)}"/><line class="grid" x1="${X(0)}" x2="${X(1)}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${X(t)}" y="${W - 8}" text-anchor="middle">${t * 100}%</text><text x="6" y="${Y(t) + 4}">${t * 100}</text>`).join('')}
+    <line class="diag" x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}"/>
+    ${pts.map((c) => `<circle class="dot" cx="${X(c.predicted).toFixed(1)}" cy="${Y(c.actual).toFixed(1)}" r="${(4 + 8 * Math.sqrt(c.n / maxN)).toFixed(1)}"><title>${esc(c.range)}: becslés ${esc(pct(c.predicted, 0, false))}, tényleges ${esc(pct(c.actual, 0, false))} (${c.n} db)</title></circle>`).join('')}
+  </svg>`;
 }
 function curve(points, start) {
   if (points.length < 2) return '';
@@ -601,6 +686,11 @@ function viewBeall() {
   <button class="btn primary" type="submit">Mentés</button>
 </form>
 <section class="panel">
+  <h2>Megjelenés</h2>
+  <label>Téma<select name="theme" data-act-change="theme">${options({ auto: 'A rendszer szerint', light: 'Világos', dark: 'Sötét' }, s.theme)}</select></label>
+</section>
+${oddsSettingsHtml()}
+<section class="panel">
   <h2>Szünet</h2>
   ${paused ? `<p class="alert warn">Szünet eddig: ${esc(new Date(s.pauseUntil).toLocaleString('hu-HU'))}. Addig nem rögzíthetsz fogadást. A szünet szándékosan nem vonható vissza.</p>` : '<p class="small muted">Ha érzed, hogy elragad a játék, kérj szünetet. Addig nem rögzíthetsz fogadást, és a szünet nem vonható vissza.</p>'}
   <div class="actions">${[[1, '24 óra'], [7, '7 nap'], [30, '30 nap']].map(([d, l]) => `<button class="btn" type="button" data-act="pause" data-v="${d}">${l}</button>`).join('')}</div>
@@ -639,6 +729,10 @@ main.addEventListener('input', (e) => {
 main.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches('[data-act="import"]')) { importFile(t.files && t.files[0]); t.value = ''; return; }
+  if (t.dataset.actChange === 'theme') {
+    state.settings.theme = ['auto', 'light', 'dark'].includes(t.value) ? t.value : 'auto';
+    save(); applyTheme(); return;
+  }
   if (view === 'tipp' && t.name === 'sport') {
     const m = $('[name="market"]');
     m.innerHTML = listOptions(HF.MARKETS[t.value] || HF.MARKETS.egyeb);
@@ -656,7 +750,7 @@ main.addEventListener('submit', (e) => {
     if (!(v > 0)) { say('Adj meg pozitív összeget.'); return; }
     if (!f.adult.checked || !f.spare.checked) { say('Mindkét feltételt meg kell erősítened.'); return; }
     state.settings = HF.cleanSettings(Object.assign({}, state.settings, { startBankroll: v }));
-    if (save()) navigate('kalk');
+    if (save()) navigate('home');
   } else if (kind === 'bet') {
     submitBet(f, (e.submitter && e.submitter.value) || 'bet');
   } else if (kind === 'settle') {
@@ -707,6 +801,9 @@ main.addEventListener('click', async (e) => {
     input.scrollIntoView({ block: 'center', behavior: 'smooth' });
     input.focus({ preventScroll: true });
     say(`Becsült esély átvéve: ${input.value}%. Korrigáld a friss hírek alapján.`);
+  } else if (act === 'quick') {
+    const b = state.bets.find((x) => x.id === t.dataset.id);
+    if (b && t.dataset.v in HF.RESULTS) { b.result = t.dataset.v; save(); say(`Lezárva: ${HF.RESULTS[b.result]}. Írd be a záró oddsot is, ha megvan.`); render(); }
   } else if (act === 'filter-go') {
     filter = t.dataset.v;
     if (view === 'naplo') render();
@@ -757,7 +854,7 @@ main.addEventListener('click', async (e) => {
   } else if (act === 'wipe') {
     if (confirm('Minden fogadás és beállítás törlődik erről az eszközről. Előtte érdemes menteni. Biztosan törlöd?')) {
       state = { v: 1, settings: HF.cleanSettings({}), bets: [] };
-      try { localStorage.removeItem(KEY); } catch (err) { /* nincs teendő */ }
+      try { localStorage.removeItem(KEY); localStorage.removeItem('hidegfej.oddskey'); } catch (err) { /* nincs teendő */ }
       navigate(''); say('Minden adat törölve.');
     }
   }

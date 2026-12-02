@@ -15,20 +15,35 @@ szabályaidba, naplóz, visszamér, és megállít, ha kell.
 - **AI:** profi prompt a saját küszöbeiddel: meccselemzés, napi szűrés (a napi kínálatból 3–5 meccs), napló-áttekintés, rendszerprompt Claude-projekthez. Az AI válaszának „Naplósor” sora visszailleszthető, és előtölti az Új tipp űrlapot (adatként kezelve, ellenőrzött, hosszra vágott mezőkkel). Az app nem küld adatot sehova, a promptot te másolod át.
 - **Beállítások:** küszöbök, új időszak, JSON-mentés és -visszatöltés, CSV-kivitel, felelős játék.
 
+- **Főoldal:** bankroll, a mai keret maradéka, függő és várólistás tételek, ROI, fegyelmi pontszám (szabálykövetés, záró odds rögzítése, kihagyási arány; nem a nyereséget méri), legutóbbi tételek. Lebegő „+” gomb minden nézetben az Új tipphez.
+- **Megjelenés:** világos és sötét téma (alapból a rendszer szerint), döntéskártya, egy érintéses Nyert/Vesztett a naplóban, CLV-trend és kalibrációs grafikon.
+- **Odds-szerver (nem kötelező):** a saját Cloudflare Worker (`worker/`) az OddsPapi v4 API-ból hozza az oddsokat. Az Új tipp űrlapon meccs választható, egy árra koppintva kitöltődik az űrlap (több irodánál a legjobb ár kiemelve). A záró odds a kezdés után automatikusan betölthető, egyesével vagy egyszerre. A várólistán egy gombbal ellenőrizhető, elérte-e az odds a célt.
+
+## Odds-szerver telepítése
+
+1. Ingyenes fiók: oddspapi.io → Account, onnan az API-kulcs (havi 250 kérés; az ártörténet nem fogy a keretből).
+2. A GitHub repó Settings → Secrets and variables → Actions oldalán: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (ugyanaz, mint a Parliamónál), `ODDSPAPI_KEY`, `HIDEGFEJ_APP_PASSWORD` (belépőkód, legalább 12 karakter).
+3. Actions → „Hidegfej odds-szerver telepítése” → Run workflow. A szerver címe: `https://hidegfej-odds.<fiókod>.workers.dev`.
+4. A Hidegfej Beállításainál add meg a címet és a belépőkódot, majd válaszd ki az irodákat (a lista a kulcsod csomagjából jön).
+
+A szerver csak a `https://jtdevzero.github.io` eredetről fogad kérést (`ALLOWED_ORIGINS`), belépőkódot kér, a hibás próbálkozásokat IP-címenként korlátozza, és gyorsítótáraz (sportlista és piackatalógus hetekig, meccslista 30 percig, odds 90 másodpercig), hogy a havi keret kitartson. Az API-kulcs nem jut el a böngészőig. Az app CSP-je ehhez a `https://*.workers.dev` címeket engedi pluszban (a Parliamóval azonos módon). Az iroda oldalát az app nem olvassa és nem lép be sehova: az oddsot egy hivatalos adatszolgáltató adja, a fogadást te adod le.
+
 ## Adatvédelem és biztonság
 
-- Minden adat a böngésző `localStorage`-ában, `hidegfej.v1` kulcs alatt. Nincs szerver, fiók, analitika vagy külső kérés.
-- Szigorú CSP (`script-src 'self'`, `connect-src 'self'`), minden megjelenített szöveg `esc()`-en megy át.
+- Minden adat a böngésző `localStorage`-ában, `hidegfej.v1` kulcs alatt. Az odds-szerver belépőkódja külön (`hidegfej.oddskey`), a mentésfájlba nem kerül. Analitika nincs; külső kérés csak a saját odds-szerveredhez megy, ha beállítod.
+- Szigorú CSP (`script-src 'self'`, `connect-src 'self' https://*.workers.dev`), minden megjelenített szöveg `esc()`-en megy át.
 - Az importált fájl minden mezőjét típus- és hosszellenőrzés tisztítja (`HF.cleanState`). A CSV-kivitel védett a táblázatkezelős képletinjekció ellen.
 
 ## Felépítés
 
 - `core.js` – tiszta számítási mag (`window.HF`, Node-ban `module.exports`): oddsmatek, tét, döntés, fegyelmi ellenőrzés, statisztika, import, CSV, prompt.
-- `app.js` – felület, hash-alapú nézetek (`#kalk`, `#tipp`, `#naplo`, `#stat`, `#ai`, `#beall`).
+- `app.js` – felület, hash-alapú nézetek (`#home`, `#kalk`, `#tipp`, `#naplo`, `#stat`, `#ai`, `#beall`).
+- `odds.js` – az odds-szerver kliense és felülete (az `app.js` előtt töltődik be).
+- `worker/` – a Cloudflare Worker (`npm test` a könyvtárban), telepítés: `.github/workflows/hidegfej-odds.yml`.
 - `sw.js` – `/fogadas/` hatókörű service worker, `hidegfej-` gyorsítótár. Fájl módosításakor emeld a `?v=` számot az `index.html`-ben és az `sw.js`-ben is (a teszt ellenőrzi).
 
 Nincs generált kód, a fájlok közvetlenül szerkeszthetők. Helyben: `python3 -m http.server 8000` a repó gyökeréből, majd `http://localhost:8000/fogadas/`.
 
 ## Teszt
 
-`npm run test:fogadas` (a mag egységtesztjei és a Playwright végpontteszt 320 és 900 px szélességen).
+`npm run test:fogadas` (a mag egységtesztjei és a Playwright végpontteszt 320 és 900 px szélességen, széles betűvel és utánzott odds-szerverrel is), valamint `cd fogadas/worker && npm test`.
