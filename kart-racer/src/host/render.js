@@ -1,14 +1,24 @@
 // Jelenet, égbolt, fények, osztott képernyős kamerák és átméretezés.
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { toon } from './toon.js';
 
 export function createRenderer(canvas, cfg) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping; // a telített színeket megtartja
+  renderer.toneMappingExposure = 0.95;
   renderer.setScissorTest(true);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
 
   const scene = new THREE.Scene();
+  // Környezeti fény és tükröződés (a lakkozott és króm felületekhez)
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.45;
   scene.background = new THREE.Color('#7cc4f8');
   scene.fog = new THREE.Fog('#cdeafd', 160, 620);
 
@@ -23,7 +33,7 @@ export function createRenderer(canvas, cfg) {
     colors.push(c.r, c.g, c.b);
   }
   skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+  const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }));
   sky.renderOrder = -1;
   scene.add(sky);
 
@@ -46,10 +56,25 @@ export function createRenderer(canvas, cfg) {
     sky.add(cl);
   }
 
-  const hemi = new THREE.HemisphereLight('#ffffff', '#dfc58a', 1.25);
-  const sun = new THREE.DirectionalLight('#fffaf0', 1.7);
+  const hemi = new THREE.HemisphereLight('#e0f2fe', '#c9a96e', 0.65);
+  const sun = new THREE.DirectionalLight('#fff4e0', 2.1);
   sun.position.set(80, 140, 40);
-  scene.add(hemi, sun);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const sc = sun.shadow.camera;
+  sc.left = -55; sc.right = 55; sc.top = 55; sc.bottom = -55; sc.near = 10; sc.far = 400;
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.04;
+  scene.add(hemi, sun, sun.target);
+  const sunOffset = new THREE.Vector3(60, 120, 30);
+  // Az árnyéktérkép a játékosok körül készül, képkockánként egyszer (osztott képernyőnél sem többször)
+  function updateShadows(x, y, z) {
+    if (!renderer.shadowMap.enabled) return;
+    sun.target.position.set(x, y, z);
+    sun.position.set(x + sunOffset.x, y + sunOffset.y, z + sunOffset.z);
+    sun.target.updateMatrixWorld();
+    renderer.shadowMap.needsUpdate = true;
+  }
 
   let width = 1, height = 1;
   function resize() {
@@ -86,11 +111,21 @@ export function createRenderer(canvas, cfg) {
     let next = ratio;
     if (low >= 2 && ratio > 0.6) next = Math.max(0.6, ratio - 0.25);
     if (high >= 8 && ratio < maxRatio) next = Math.min(maxRatio, ratio + 0.25);
-    if (next !== ratio) { ratio = next; low = 0; high = 0; renderer.setPixelRatio(ratio); resize(); }
+    if (next !== ratio) {
+      ratio = next; low = 0; high = 0;
+      renderer.setPixelRatio(ratio);
+      resize();
+      // nagyon gyenge gépen az árnyék kikapcsol (a kartok alatt marad a lágy árnyékfolt)
+      const wantShadows = ratio > 0.85;
+      if (wantShadows !== renderer.shadowMap.enabled) {
+        renderer.shadowMap.enabled = wantShadows;
+        scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });
+      }
+    }
     return ratio;
   }
 
-  return { renderer, scene, layout, renderView, adapt, size: () => ({ width, height }), get quality() { return ratio; } };
+  return { renderer, scene, layout, renderView, adapt, updateShadows, size: () => ({ width, height }), get quality() { return ratio; } };
 }
 
 // Követő kamera egy karthoz: mögötte és fölötte, simított mozgással, boostnál szélesebb látószöggel.

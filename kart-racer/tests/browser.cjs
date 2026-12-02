@@ -43,7 +43,7 @@ const BASE = `http://127.0.0.1:${PORT}/kart-racer/`;
     const tv = await ctx.newPage();
     await tv.setViewportSize({ width: 1280, height: 720 });
     watch(tv, 'tv');
-    await tv.goto(`${BASE}?net=local`);
+    await tv.goto(`${BASE}?net=local&quality=0.5`);
     await tv.waitForFunction(() => document.body.classList.contains('ready') && window.__kartRacer && window.__kartRacer.code, null, { timeout: 30000 });
     const code = await tv.evaluate(() => window.__kartRacer.code);
     if (!/^[A-Z]{4}$/.test(code)) fail(`rossz szobakód: ${code}`);
@@ -92,7 +92,7 @@ const BASE = `http://127.0.0.1:${PORT}/kart-racer/`;
     // Kormány a telefonról: jobbra
     const h0 = await tv.evaluate(() => window.__kartRacer.racers.find(r => r.human).state.h);
     await phones[0].ph.evaluate(() => window.__ctrl.setTouch(1, true));
-    await tv.waitForTimeout(600);
+    await tv.waitForFunction(h => window.__kartRacer.racers.find(r => r.human).state.h < h - 0.15, h0, { timeout: 10000 }).catch(() => {});
     await phones[0].ph.evaluate(() => window.__ctrl.setTouch(0, true));
     const h1 = await tv.evaluate(() => window.__kartRacer.racers.find(r => r.human).state.h);
     if (!(h1 < h0 - 0.15)) fail(`a telefonos kormány nem fordít jobbra: ${h0.toFixed(2)} → ${h1.toFixed(2)}`);

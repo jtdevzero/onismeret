@@ -4,6 +4,7 @@ Kanapés 3D kart racer Three.js-ben: a játék a TV-n fut, a telefonok a mozgás
 Specifikáció: [docs/GDD.md](docs/GDD.md) · Szabályok ügynököknek: [CLAUDE.md](CLAUDE.md)
 
 - Host (TV): https://jtdevzero.github.io/onismeret/kart-racer/
+- Garázs (a karakterek bemutatója): https://jtdevzero.github.io/onismeret/kart-racer/garage.html (egy karakter: `?char=neon`)
 - Kontroller (telefon, az M3-tól): https://jtdevzero.github.io/onismeret/kart-racer/play/
 
 ## Így játszd
@@ -29,6 +30,14 @@ Build lépés nincs; a Three.js, a QR-kód és a PeerJS CDN-ről jön. A telefon
   Opcionális: `NPM_DIR` a CDN-csomagok helyi kiszolgálásához, `CHROME` rendszer-Chrome-hoz, `SHOT_DIR` képernyőképekhez.
 
 ## Változásnapló
+
+### Modern látvány és új karaktermodellek (2026-12-02)
+- Fizikai alapú anyagok: lakkozott karosszéria, króm, gumi, bársonyos szövet és bőr; környezeti tükröződés, semleges tónusleképezés a telített színekért.
+- Valódi, lágy árnyékok a nap felől, a játékosok körül képkockánként egyszer számolva; gyenge gépen automatikusan kikapcsolnak.
+- Új kart: profilból kihúzott, lekerekített karosszéria, oldaldobozok, króm kipufogócsövek, áramvonalas hátsó szárny, küllős króm felnik, lekerekített gumik, rajtszám-korong.
+- Új karakterek: sima formák, kifejező arcok (szemfehérje, írisz, pupilla, csillanás, szemhéj, szemöldök, mosoly), kesztyűs kezek a kormányon; minden karakter saját kiegészítőkkel.
+- Szemcsés út- és fűtextúra; a körvonalas rajzfilmes stílus megszűnt.
+- Garázs oldal a karakterek megtekintéséhez.
 
 ### Pályák, módok, zene, teljesítmény (2026-12-02)
 - Két új pálya: **Fenyves-hágó** (hegyi út fenyőkkel, 12 m szintkülönbség, havas csúcsok) és **Kaktusz-kanyon** (sivatagi szerpentin két ugratóval, kaktuszokkal, asztalhegyekkel). Pályatémák: talaj, háttér, dekoráció, földszínű rézsű a magasan futó szakaszok alatt.

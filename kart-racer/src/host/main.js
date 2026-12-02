@@ -614,6 +614,7 @@ async function start() {
 
   function orbitView(dt) {
     orbit += dt * 0.08;
+    view.updateShadows(trackView.center.x, 0, trackView.center.z);
     const c = trackView.center, r = trackView.span * 0.5;
     orbitCam.position.set(c.x + Math.cos(orbit) * r, 110, c.z + Math.sin(orbit) * r);
     orbitCam.lookAt(c.x, 0, c.z);
@@ -684,6 +685,10 @@ async function start() {
 
       const lay = layoutNow();
       if (humans.length) {
+        // árnyék a játékosok középpontja körül
+        let sx = 0, sy = 0, sz = 0;
+        for (const h of humans) { const rp = h.render || h.state; sx += rp.x; sy += rp.y; sz += rp.z; }
+        view.updateShadows(sx / humans.length, sy / humans.length, sz / humans.length);
         humans.forEach((h, i) => {
           const rp = h.render || h.state;
           h.cam.follow(rp.x, rp.y, rp.z, rp.h ?? h.state.h, elapsed, { constrain: cameraInside(h), boosting: h.state.boostTime > 0 });

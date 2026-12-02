@@ -41,19 +41,24 @@ function pointAt(s, lat, yOff = 0) {
 // Egy pálya menti szalag két oldaltávolság között; quadonként egy szín (élesen váltó csíkokhoz).
 function ribbon(track, latA, latB, colorOf, yOff = 0) {
   const { samples, count } = track;
-  const pos = [], col = [];
+  const pos = [], col = [], uv = [];
   for (let i = 0; i < count; i++) {
     const a = samples[i], b = samples[(i + 1) % count];
     const a1 = pointAt(a, latA(a), yOff), a2 = pointAt(a, latB(a), yOff);
     const b1 = pointAt(b, latA(b), yOff), b2 = pointAt(b, latB(b), yOff);
-    // két háromszög, felfelé néző normálissal (a1, b1, a2) és (a2, b1, b2)
-    const tri = latA(a) < latB(a) ? [a1, a2, b1, a2, b2, b1] : [a1, b1, a2, a2, b1, b2];
+    const bs = i === count - 1 ? track.length : b.s;
+    const ua1 = [latA(a) / 4, a.s / 4], ua2 = [latB(a) / 4, a.s / 4], ub1 = [latA(b) / 4, bs / 4], ub2 = [latB(b) / 4, bs / 4];
+    // két háromszög, felfelé néző normálissal
+    const up = latA(a) < latB(a);
+    const tri = up ? [a1, a2, b1, a2, b2, b1] : [a1, b1, a2, a2, b1, b2];
+    const tuv = up ? [ua1, ua2, ub1, ua2, ub2, ub1] : [ua1, ub1, ua2, ua2, ub1, ub2];
     const c = colorOf(i, a);
-    for (const p of tri) { pos.push(...p); col.push(c.r, c.g, c.b); }
+    tri.forEach((p, k) => { pos.push(...p); col.push(c.r, c.g, c.b); uv.push(...tuv[k]); });
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.computeVertexNormals();
   return g;
 }
@@ -99,24 +104,42 @@ export function buildTrackMeshes(track, cfg) {
   const group = new THREE.Group();
   const T = THEMES[track.theme] || THEMES.beach;
   const grassA = new THREE.Color(T.grassA), grassB = new THREE.Color(T.grassB), earth = new THREE.Color(T.earth);
-  const vc = toon(0xffffff, { vertexColors: true, side: THREE.DoubleSide });
+  // Finom szemcsés textúra az útra és a fűre (a csúcsszínekkel szorozva), hogy ne legyen lapos
+  const grain = (base, spread, seed) => {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 128;
+    const g = cv.getContext('2d');
+    const r = rng(seed);
+    const img = g.createImageData(128, 128);
+    for (let i = 0; i < img.data.length; i += 4) { const v = base + (r() - 0.5) * spread; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(cv);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  };
+  const vc = toon(0xffffff, { vertexColors: true, side: THREE.DoubleSide, rough: 0.85 });
+  const roadMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: grain(232, 46, 7), roughness: 0.82, side: THREE.DoubleSide });
+  const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: grain(225, 60, 11), roughness: 0.95, side: THREE.DoubleSide });
+  const shadowed = m => { m.receiveShadow = true; return m; };
   const hw = s => s.w / 2;
   const curb = cfg.TRACK.curbWidth, shoulder = cfg.TRACK.shoulder;
 
   // Út: 4 méteres sávokban enyhén váltakozó árnyalat, hogy a sebesség látszódjon
-  group.add(new THREE.Mesh(ribbon(track, s => -hw(s), s => hw(s),
-    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB))), vc));
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => -hw(s), s => hw(s),
+    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB))), roadMat)));
   // Felezővonal szaggatva
   group.add(new THREE.Mesh(ribbon(track, () => -0.15, () => 0.15,
-    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : Math.floor(s.s / 3) % 3 === 0 ? COLORS.line : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB)), 0.01), vc));
+    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : Math.floor(s.s / 3) % 3 === 0 ? COLORS.line : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB)), 0.01), roadMat));
   // Padka mindkét oldalon, piros-fehér csíkokkal
   const curbColor = (i, s) => (Math.floor(s.s / 2) % 2 ? COLORS.curbRed : COLORS.curbWhite);
-  group.add(new THREE.Mesh(ribbon(track, s => hw(s), s => hw(s) + curb, curbColor, 0.02), vc));
-  group.add(new THREE.Mesh(ribbon(track, s => -hw(s) - curb, s => -hw(s), curbColor, 0.02), vc));
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => hw(s), s => hw(s) + curb, curbColor, 0.02), vc)));
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => -hw(s) - curb, s => -hw(s), curbColor, 0.02), vc)));
   // Füves sáv a padkától a falig
   const grassColor = (i, s) => (Math.floor(s.s / 6) % 2 ? grassA : grassB);
-  group.add(new THREE.Mesh(ribbon(track, s => hw(s) + curb, s => hw(s) + shoulder, grassColor), vc));
-  group.add(new THREE.Mesh(ribbon(track, s => -hw(s) - shoulder, s => -hw(s) - curb, grassColor), vc));
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => hw(s) + curb, s => hw(s) + shoulder, grassColor), grassMat)));
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => -hw(s) - shoulder, s => -hw(s) - curb, grassColor), grassMat)));
   // Falak, arany tetőléccel
   group.add(new THREE.Mesh(wall(track, 1, cfg, earth), vc));
   group.add(new THREE.Mesh(wall(track, -1, cfg, earth), vc));
@@ -151,7 +174,7 @@ export function buildTrackMeshes(track, cfg) {
   }
   const cxm = (minX + maxX) / 2, czm = (minZ + maxZ) / 2;
   const span = Math.max(maxX - minX, maxZ - minZ) + 160;
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(span * 0.75, 64), toon(T.ground));
+  const ground = shadowed(new THREE.Mesh(new THREE.CircleGeometry(span * 0.75, 64), toon(T.ground, { rough: 0.95 })));
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(cxm, GROUND_Y, czm);
   group.add(ground);
@@ -193,7 +216,8 @@ export function buildTrackMeshes(track, cfg) {
     (rand() < 0.78 ? trees : rocks).push({ x, z, r: rand(), s: 0.8 + rand() * 0.6 });
   }
   const instanced = (geo, color, list, place) => {
-    const im = new THREE.InstancedMesh(geo, toon(color), list.length);
+    const im = new THREE.InstancedMesh(geo, toon(color, { rough: 0.8 }), list.length);
+    im.castShadow = true;
     list.forEach((t, i) => { place(t); im.setMatrixAt(i, m); });
     group.add(im);
   };

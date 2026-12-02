@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kart Racer – Garázs</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #f1f5f9; font-family: 'Inter', Helvetica, sans-serif; color: #0f172a; }
+  #garage { position: fixed; inset: 0; width: 100%; height: 100%; }
+  h1 { position: fixed; left: 20px; top: 14px; margin: 0; font-family: 'Cardo', Georgia, serif; font-size: 30px; }
+  h1 span { color: #d4a72c; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="garage" aria-label="A Turbó Brigád kartjai"></canvas>
+<h1>Garázs <span>Turbó Brigád</span></h1>
+<script type="module" src="./src/host/garage.js"></script>
+</body>
+</html>
