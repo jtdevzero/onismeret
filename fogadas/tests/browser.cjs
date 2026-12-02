@@ -56,7 +56,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       // Kalkulátor
       await page.fill('[name="k-odds"]', '2,10'); await page.fill('[name="k-p"]', '55');
       let out = nb(await page.locator('#k-out').innerText());
-      ok(out.includes('FOGADÁS') && out.includes('+15,5%') && out.includes('2 000'), `${width}px: értékkalkulátor – EV +15,5%, plafonos tét 2000 Ft`);
+      ok(out.includes('FOGADÁS') && out.includes('+15,5%') && out.includes('2 000'), `${width}px: értékkalkulátor – EV +15,5%, plafonos tét 2000 Ft ${out.includes('FOGADÁS') ? '' : JSON.stringify(out.slice(0, 160))}`);
       await page.fill('[name="k-p"]', '48');
       ok((nb(await page.locator('#k-out').innerText())).includes('KIHAGYÁS'), `${width}px: negatív EV-nél kihagyás`);
       await page.fill('[name="k-p"]', '55');

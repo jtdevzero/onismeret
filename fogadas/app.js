@@ -642,7 +642,7 @@ main.addEventListener('submit', (e) => {
     if (!(v > 0)) { say('Adj meg pozitív összeget.'); return; }
     if (!f.adult.checked || !f.spare.checked) { say('Mindkét feltételt meg kell erősítened.'); return; }
     state.settings = HF.cleanSettings(Object.assign({}, state.settings, { startBankroll: v }));
-    if (save()) { location.hash = 'kalk'; render(); }
+    if (save()) navigate('kalk');
   } else if (kind === 'bet') {
     submitBet(f, (e.submitter && e.submitter.value) || 'bet');
   } else if (kind === 'settle') {
@@ -735,10 +735,17 @@ main.addEventListener('click', async (e) => {
     if (confirm('Minden fogadás és beállítás törlődik erről az eszközről. Előtte érdemes menteni. Biztosan törlöd?')) {
       state = { v: 1, settings: HF.cleanSettings({}), bets: [] };
       try { localStorage.removeItem(KEY); } catch (err) { /* nincs teendő */ }
-      location.hash = ''; render(); say('Minden adat törölve.');
+      navigate(''); say('Minden adat törölve.');
     }
   }
 });
+
+/** Nézetváltás egyetlen kirajzolással: ha a hash változik, a hashchange rajzol (különben a késve érkező
+ *  második kirajzolás letörölné, amit közben beírtak); ha nem változik, itt rajzolunk. */
+function navigate(hash) {
+  if (location.hash.slice(1) === hash) render();
+  else location.hash = hash;
+}
 
 function download(name, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
