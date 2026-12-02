@@ -31,7 +31,47 @@ const THEMES = {
   beach: { grassA: '#4ade80', grassB: '#34c76a', ground: '#fde68a', far: '#38bdf8', earth: '#d6b26a', trees: 'palm', rock: '#cbd5e1', leaves: '#16a34a', trunk: '#a16207' },
   mountain: { grassA: '#22c55e', grassB: '#16a34a', ground: '#7cc06a', far: '#5f9f4f', earth: '#8b7355', trees: 'pine', rock: '#94a3b8', leaves: '#166534', trunk: '#78350f', peaks: true },
   desert: { grassA: '#f4b26a', grassB: '#e9a258', ground: '#f6c27a', far: '#f0b46a', earth: '#c2410c', trees: 'cactus', rock: '#c2410c', leaves: '#15803d', trunk: '#15803d', mesas: true },
+  // Neon virtuális világ (éjszaka): sötét út, világító szegélyek, rácsos talaj
+  city: {
+    neon: true, road: ['#1a1c2c', '#20233a'], line: '#67e8f9', curbs: ['#f472b6', '#22d3ee'], grid: '#22d3ee', gridBg: '#08061a',
+    wall: '#141127', wallGlow: '#f472b6', ground: '#07051a', far: '#04030c', earth: '#110e24', decor: 'city', rock: '#312e81',
+    env: { sky: ['#05010f', '#3b0764', '#ff3fa4'], fog: '#1b0b30', fogNear: 140, fogFar: 760, hemi: ['#7c3aed', '#0b1020', 0.75], sun: ['#e9d5ff', 1.1], env: 0.4, stars: true, sunDisc: ['#fde047', '#ff2fd1'] },
+  },
+  crystal: {
+    neon: true, road: ['#141a2e', '#182038'], line: '#a78bfa', curbs: ['#22d3ee', '#e0f2fe'], grid: '#a78bfa', gridBg: '#050816',
+    wall: '#0f1426', wallGlow: '#22d3ee', ground: '#050816', far: '#03050d', earth: '#0b1022', decor: 'crystal', peaks: true, rock: '#1e1b4b',
+    env: { sky: ['#020617', '#1e1b4b', '#7c3aed'], fog: '#0f0b2a', fogNear: 140, fogFar: 760, hemi: ['#60a5fa', '#0b1020', 0.75], sun: ['#c7d2fe', 1.1], env: 0.4, stars: true, sunDisc: null },
+  },
+  synth: {
+    neon: true, road: ['#1d1230', '#24173a'], line: '#fde047', curbs: ['#facc15', '#ff2fd1'], grid: '#ff2fd1', gridBg: '#12051f',
+    wall: '#1a0d2b', wallGlow: '#facc15', ground: '#12051f', far: '#0a0314', earth: '#1d0b2e', decor: 'synth', mesas: true, rock: '#4c1d95',
+    env: { sky: ['#0b0326', '#5b21b6', '#ff7a3d'], fog: '#3a0c46', fogNear: 140, fogFar: 760, hemi: ['#f472b6', '#160a24', 0.8], sun: ['#fed7aa', 1.2], env: 0.4, stars: true, sunDisc: ['#fde047', '#ff2fd1'] },
+  },
 };
+
+// Világító rácsminta (szintwave talaj): sötét alap, a csempe szélén neonvonal
+function gridTexture(bg, line) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 128;
+  const g = cv.getContext('2d');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = line;
+  g.lineWidth = 4;
+  g.globalAlpha = 0.9;
+  g.strokeRect(0, 0, 128, 128);
+  g.globalAlpha = 0.25;
+  g.lineWidth = 10;
+  g.strokeRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+// Kitalált hologram-reklámok a pálya mellé
+const ADS = ['TURBÓ-CHIP', 'PIXEL COLA', 'NEON NEXUS', 'BYTE BURGER', 'SZÜRKE KONZORCIUM', 'GLITCH FM 88.8', 'KRÓM GARÁZS', 'ŰRKADÉT AKADÉMIA'];
 
 function pointAt(s, lat, yOff = 0) {
   const rx = -s.tz, rz = s.tx;
@@ -123,27 +163,34 @@ export function buildTrackMeshes(track, cfg) {
   const roadMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: grain(232, 46, 7), roughness: 0.82, side: THREE.DoubleSide });
   const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: grain(225, 60, 11), roughness: 0.95, side: THREE.DoubleSide });
   const shadowed = m => { m.receiveShadow = true; return m; };
+  const NEON = !!T.neon;
+  const aA = NEON ? new THREE.Color(T.road[0]) : COLORS.asphaltA, aB = NEON ? new THREE.Color(T.road[1]) : COLORS.asphaltB;
+  const lineC = NEON ? new THREE.Color(T.line) : COLORS.line;
+  const curbA = NEON ? new THREE.Color(T.curbs[0]) : COLORS.curbRed, curbB = NEON ? new THREE.Color(T.curbs[1]) : COLORS.curbWhite;
+  const glowVC = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  const gridMat = NEON ? new THREE.MeshBasicMaterial({ map: gridTexture(T.gridBg, T.grid), side: THREE.DoubleSide }) : null;
   const hw = s => s.w / 2;
   const curb = cfg.TRACK.curbWidth, shoulder = cfg.TRACK.shoulder;
 
   // Út: 4 méteres sávokban enyhén váltakozó árnyalat, hogy a sebesség látszódjon
   group.add(shadowed(new THREE.Mesh(ribbon(track, s => -hw(s), s => hw(s),
-    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB))), roadMat)));
+    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : (Math.floor(s.s / 4) % 2 ? aA : aB))), roadMat)));
   // Felezővonal szaggatva
   group.add(new THREE.Mesh(ribbon(track, () => -0.15, () => 0.15,
-    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : Math.floor(s.s / 3) % 3 === 0 ? COLORS.line : (Math.floor(s.s / 4) % 2 ? COLORS.asphaltA : COLORS.asphaltB)), 0.01), roadMat));
+    (i, s) => (s.ramp ? (Math.floor(s.s / 2) % 2 ? COLORS.rampA : COLORS.rampB) : Math.floor(s.s / 3) % 3 === 0 ? lineC : (Math.floor(s.s / 4) % 2 ? aA : aB)), 0.01), NEON ? glowVC : roadMat));
   // Padka mindkét oldalon, piros-fehér csíkokkal
-  const curbColor = (i, s) => (Math.floor(s.s / 2) % 2 ? COLORS.curbRed : COLORS.curbWhite);
-  group.add(shadowed(new THREE.Mesh(ribbon(track, s => hw(s), s => hw(s) + curb, curbColor, 0.02), vc)));
-  group.add(shadowed(new THREE.Mesh(ribbon(track, s => -hw(s) - curb, s => -hw(s), curbColor, 0.02), vc)));
+  const curbColor = (i, s) => (Math.floor(s.s / 2) % 2 ? curbA : curbB);
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => hw(s), s => hw(s) + curb, curbColor, 0.02), NEON ? glowVC : vc)));
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => -hw(s) - curb, s => -hw(s), curbColor, 0.02), NEON ? glowVC : vc)));
   // Füves sáv a padkától a falig
   const grassColor = (i, s) => (Math.floor(s.s / 6) % 2 ? grassA : grassB);
-  group.add(shadowed(new THREE.Mesh(ribbon(track, s => hw(s) + curb, s => hw(s) + shoulder, grassColor), grassMat)));
-  group.add(shadowed(new THREE.Mesh(ribbon(track, s => -hw(s) - shoulder, s => -hw(s) - curb, grassColor), grassMat)));
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => hw(s) + curb, s => hw(s) + shoulder, grassColor), NEON ? gridMat : grassMat)));
+  group.add(shadowed(new THREE.Mesh(ribbon(track, s => -hw(s) - shoulder, s => -hw(s) - curb, grassColor), NEON ? gridMat : grassMat)));
   // Falak, arany tetőléccel
-  group.add(new THREE.Mesh(wall(track, 1, cfg, earth), vc));
-  group.add(new THREE.Mesh(wall(track, -1, cfg, earth), vc));
-  const topMat = toon(COLORS.wallTop.getStyle(), { side: THREE.DoubleSide });
+  const wallMat = NEON ? new THREE.MeshStandardMaterial({ color: T.wall, metalness: 0.6, roughness: 0.35, side: THREE.DoubleSide }) : vc;
+  group.add(new THREE.Mesh(wall(track, 1, cfg, earth), wallMat));
+  group.add(new THREE.Mesh(wall(track, -1, cfg, earth), wallMat));
+  const topMat = NEON ? new THREE.MeshBasicMaterial({ color: T.wallGlow, side: THREE.DoubleSide }) : toon(COLORS.wallTop.getStyle(), { side: THREE.DoubleSide });
   const top = cfg.TRACK.wallHeight;
   group.add(new THREE.Mesh(ribbon(track, s => hw(s) + shoulder - 0.15, s => hw(s) + shoulder + 0.15, () => COLORS.wallTop, top), topMat));
   group.add(new THREE.Mesh(ribbon(track, s => -hw(s) - shoulder - 0.15, s => -hw(s) - shoulder + 0.15, () => COLORS.wallTop, top), topMat));
@@ -174,7 +221,13 @@ export function buildTrackMeshes(track, cfg) {
   }
   const cxm = (minX + maxX) / 2, czm = (minZ + maxZ) / 2;
   const span = Math.max(maxX - minX, maxZ - minZ) + 160;
-  const ground = shadowed(new THREE.Mesh(new THREE.CircleGeometry(span * 0.75, 64), toon(T.ground, { rough: 0.95 })));
+  let groundMat = toon(T.ground, { rough: 0.95 });
+  if (NEON) {
+    const gt = gridTexture(T.gridBg, T.grid);
+    gt.repeat.set(span * 1.5 / 8, span * 1.5 / 8);
+    groundMat = new THREE.MeshBasicMaterial({ map: gt });
+  }
+  const ground = shadowed(new THREE.Mesh(new THREE.CircleGeometry(span * 0.75, 64), groundMat));
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(cxm, GROUND_Y, czm);
   group.add(ground);
@@ -188,8 +241,8 @@ export function buildTrackMeshes(track, cfg) {
   if (T.peaks || T.mesas) {
     const n = 22;
     const geo = T.peaks ? new THREE.ConeGeometry(1, 1, 7) : new THREE.CylinderGeometry(0.8, 1, 1, 7);
-    const body = new THREE.InstancedMesh(geo, toon(T.peaks ? '#64748b' : '#c2410c'), n);
-    const cap = T.peaks ? new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), toon('#f8fafc'), n) : null;
+    const body = new THREE.InstancedMesh(geo, NEON ? new THREE.MeshStandardMaterial({ color: T.peaks ? '#111433' : '#2a0b3d', roughness: 0.6, metalness: 0.3 }) : toon(T.peaks ? '#64748b' : '#c2410c'), n);
+    const cap = T.peaks ? new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), NEON ? new THREE.MeshBasicMaterial({ color: T.grid }) : toon('#f8fafc'), n) : null;
     for (let k = 0; k < n; k++) {
       const a = (k / n) * Math.PI * 2 + Math.sin(k * 3.7) * 0.12;
       const r = span * (0.9 + (k % 3) * 0.15);
@@ -215,14 +268,14 @@ export function buildTrackMeshes(track, cfg) {
     if (Math.abs(q.lateral) < q.halfWidth + shoulder + 3) continue; // ne kerüljön másik pályarészre
     (rand() < 0.78 ? trees : rocks).push({ x, z, r: rand(), s: 0.8 + rand() * 0.6 });
   }
-  const instanced = (geo, color, list, place) => {
-    const im = new THREE.InstancedMesh(geo, toon(color, { rough: 0.8 }), list.length);
+  const instanced = (geo, color, list, place, material = null) => {
+    const im = new THREE.InstancedMesh(geo, material || toon(color, { rough: 0.8 }), list.length);
     im.castShadow = true;
     list.forEach((t, i) => { place(t); im.setMatrixAt(i, m); });
     group.add(im);
   };
   const upright = t => { qn.setFromEuler(new THREE.Euler((t.r - 0.5) * 0.2, t.r * 6.28, (t.r - 0.5) * 0.15)); m.compose(p.set(t.x, GROUND_Y, t.z), qn, sc.setScalar(t.s)); };
-  if (T.trees === 'palm') {
+  if (NEON) { /* a neon témák saját dekorációt kapnak lent */ } else if (T.trees === 'palm') {
     instanced(new THREE.CylinderGeometry(0.25, 0.4, 7, 6).translate(0, 3.5, 0), T.trunk, trees, upright);
     instanced(new THREE.ConeGeometry(3, 1.6, 7).translate(0, 7.4, 0), T.leaves, trees, upright);
   } else if (T.trees === 'pine') {
@@ -234,10 +287,117 @@ export function buildTrackMeshes(track, cfg) {
     instanced(new THREE.CapsuleGeometry(0.35, 1.6, 4, 8).rotateZ(Math.PI / 2).translate(1.0, 2.4, 0), T.leaves, trees, upright);
     instanced(new THREE.CapsuleGeometry(0.33, 1.4, 4, 8).translate(1.75, 3.1, 0), T.leaves, trees, upright);
   }
+  if (T.decor === 'city') {
+    // Felhőkarcolók világító ablakokkal, kicsit távolabb a pályától
+    const winCv = document.createElement('canvas');
+    winCv.width = 64; winCv.height = 128;
+    const wg = winCv.getContext('2d');
+    wg.fillStyle = '#0b0a1a'; wg.fillRect(0, 0, 64, 128);
+    const wr = rng(5);
+    for (let y = 4; y < 128; y += 8) for (let x = 4; x < 64; x += 8) {
+      if (wr() < 0.55) { wg.fillStyle = ['#67e8f9', '#f0abfc', '#fde047', '#e0e7ff'][Math.floor(wr() * 4)]; wg.fillRect(x, y, 4, 4); }
+    }
+    const winTex = new THREE.CanvasTexture(winCv);
+    winTex.colorSpace = THREE.SRGBColorSpace;
+    winTex.wrapS = winTex.wrapT = THREE.RepeatWrapping;
+    winTex.repeat.set(2, 3);
+    const towerMat = new THREE.MeshStandardMaterial({ color: '#141228', roughness: 0.4, metalness: 0.5, emissive: '#ffffff', emissiveMap: winTex, emissiveIntensity: 1.1 });
+    const towers = [];
+    const tr = rng(77);
+    for (let k = 0; k < 900 && towers.length < 70; k++) {
+      const smp = track.samples[Math.floor(tr() * track.count)];
+      const side = tr() < 0.5 ? -1 : 1;
+      const [x, , z] = pointAt(smp, side * (smp.w / 2 + shoulder + 18 + tr() * 70));
+      const q = queryTrack(track, x, z, -1);
+      if (Math.abs(q.lateral) < q.halfWidth + shoulder + 14) continue;
+      towers.push({ x, z, w: 8 + tr() * 10, h: 20 + tr() * 70, r: tr() });
+    }
+    const towerMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), towerMat, towers.length);
+    towers.forEach((t, i) => { qn.setFromEuler(new THREE.Euler(0, t.r * 3, 0)); m.compose(p.set(t.x, GROUND_Y, t.z), qn, sc.set(t.w, t.h, t.w)); towerMesh.setMatrixAt(i, m); });
+    group.add(towerMesh);
+    // Tetőfények
+    const roofMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.6, 1), new THREE.MeshBasicMaterial({ color: '#f472b6' }), towers.length);
+    towers.forEach((t, i) => { qn.setFromEuler(new THREE.Euler(0, t.r * 3, 0)); m.compose(p.set(t.x, GROUND_Y + t.h, t.z), qn, sc.set(t.w * 1.02, 1, t.w * 1.02)); roofMesh.setMatrixAt(i, m); });
+    group.add(roofMesh);
+  }
+  if (T.decor === 'crystal') {
+    const cA = [], cB = [];
+    trees.forEach((t, i) => (i % 2 ? cA : cB).push(t));
+    const crystalGeo = new THREE.OctahedronGeometry(1, 0).scale(1, 2.6, 1).translate(0, 2.4, 0);
+    instanced(crystalGeo, '#000', cA, upright, new THREE.MeshBasicMaterial({ color: '#22d3ee', transparent: true, opacity: 0.85 }));
+    instanced(crystalGeo, '#000', cB, upright, new THREE.MeshBasicMaterial({ color: '#a78bfa', transparent: true, opacity: 0.85 }));
+  }
+  if (T.decor === 'synth') {
+    const cacMat = new THREE.MeshBasicMaterial({ color: '#4ade80' });
+    instanced(new THREE.CapsuleGeometry(0.4, 4.2, 4, 8).translate(0, 2.6, 0), '#000', trees, upright, cacMat);
+    instanced(new THREE.CapsuleGeometry(0.28, 1.6, 4, 8).rotateZ(Math.PI / 2).translate(1.0, 2.4, 0), '#000', trees, upright, cacMat);
+    instanced(new THREE.CapsuleGeometry(0.26, 1.4, 4, 8).translate(1.75, 3.1, 0), '#000', trees, upright, new THREE.MeshBasicMaterial({ color: '#ff2fd1' }));
+  }
   instanced(new THREE.DodecahedronGeometry(1.6, 0), T.rock, rocks, t => {
     qn.setFromEuler(new THREE.Euler(t.r * 3, t.r * 5, t.r * 2));
     m.compose(p.set(t.x, GROUND_Y + 0.4, t.z), qn, sc.set(t.s * 1.4, t.s, t.s * 1.2));
   });
+
+  if (NEON) {
+    // Neonkapuk a pálya fölött, váltakozó színekkel (sebességérzet)
+    const archGeo = new THREE.TorusGeometry(1, 0.035, 8, 48, Math.PI);
+    const archMats = [new THREE.MeshBasicMaterial({ color: T.curbs[0] }), new THREE.MeshBasicMaterial({ color: T.curbs[1] })];
+    for (let k = 40, n = 0; k < track.count - 20; k += 70, n++) {
+      const smp = track.samples[k];
+      const r = smp.w / 2 + curb + 1.5;
+      const a = new THREE.Mesh(archGeo, archMats[n % 2]);
+      a.scale.set(r, r * 0.6, r);
+      a.position.set(smp.x, smp.y, smp.z);
+      a.rotation.y = Math.atan2(smp.tx, smp.tz) + Math.PI / 2;
+      group.add(a);
+    }
+    // Hologram-reklámtáblák a falakon kívül
+    const adMats = ADS.map((text, i) => {
+      const cv = document.createElement('canvas');
+      cv.width = 512; cv.height = 192;
+      const g = cv.getContext('2d');
+      const col = [T.curbs[0], T.curbs[1], T.line, T.wallGlow][i % 4];
+      g.fillStyle = 'rgba(8,6,26,0.55)'; g.fillRect(0, 0, 512, 192);
+      g.strokeStyle = col; g.lineWidth = 10; g.strokeRect(8, 8, 496, 176);
+      g.fillStyle = col; g.font = 'bold 64px Inter, Helvetica, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(text, 256, 100, 470);
+      const t = new THREE.CanvasTexture(cv);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+    });
+    const boardGeo = new THREE.PlaneGeometry(12, 4.5);
+    for (let k = 90, n = 0; k < track.count; k += 150, n++) {
+      const smp = track.samples[k];
+      const side = n % 2 ? 1 : -1;
+      const [x, y, z] = pointAt(smp, side * (smp.w / 2 + shoulder + 6));
+      const b = new THREE.Mesh(boardGeo, adMats[n % adMats.length]);
+      b.position.set(x, y + 6, z);
+      b.rotation.y = Math.atan2(smp.tx, smp.tz) + (side > 0 ? -Math.PI / 2 : Math.PI / 2) + side * 0.5;
+      group.add(b);
+    }
+    // Retró csíkos nap a láthatáron
+    if (T.env.sunDisc) {
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = 256;
+      const g = cv.getContext('2d');
+      const grd = g.createLinearGradient(0, 0, 0, 256);
+      grd.addColorStop(0, T.env.sunDisc[0]);
+      grd.addColorStop(1, T.env.sunDisc[1]);
+      g.fillStyle = grd;
+      g.beginPath(); g.arc(128, 128, 126, 0, Math.PI * 2); g.fill();
+      g.globalCompositeOperation = 'destination-out';
+      for (let k = 0; k < 7; k++) { const y = 140 + k * 17; g.fillRect(0, y, 256, 3 + k * 1.6); }
+      const t = new THREE.CanvasTexture(cv);
+      t.colorSpace = THREE.SRGBColorSpace;
+      const sun = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, depthWrite: false, toneMapped: false }));
+      const dist = span * 2.2, size = span * 0.9;
+      sun.scale.set(size, size, 1);
+      sun.position.set(cxm - dist, size * 0.22, czm + dist * 0.25);
+      sun.lookAt(cxm, size * 0.22, czm);
+      sun.renderOrder = -0.5;
+      group.add(sun);
+    }
+  }
 
   // Boostmezők: görgetett, világító nyilak
   const padCv = document.createElement('canvas');
@@ -305,5 +465,5 @@ export function buildTrackMeshes(track, cfg) {
   }
 
   const tick = dt => { padTex.offset.y -= dt * 1.6; };
-  return { group, center: new THREE.Vector3(cxm, 0, czm), span, tick };
+  return { group, center: new THREE.Vector3(cxm, 0, czm), span, tick, env: T.env || null };
 }

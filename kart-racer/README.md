@@ -67,3 +67,9 @@ Build lépés nincs; a Three.js, a QR-kód és a PeerJS CDN-ről jön. A telefon
 - Irányítás a hoston: billentyűzet (nyilak/WASD, R = vissza a pályára) és gamepad.
 - Saját service worker a mappára, hogy a főoldal gyorsítótára ne adjon régi játékfájlt.
 - A GDD fizikai táblázata a valós pályamérethez igazítva (1 egység = 1 méter).
+
+### Neon világ és szörny-sofőrök
+- Virtuális neonvilág: a három pálya új témát kapott (Neon Nexus – éjszakai neonváros, Kristályhágó – világító kristályok, Szintwave-sivatag – retró nap és neon kaktuszok). Rácsos padló, világító falcsík, hologram-reklámok, csillagos ég; az égbolt, köd és fények a pálya témájából jönnek.
+- Tíz animált szörny-sofőr saját neon kartokban (Neon Nyx, Byte Béla, Kód-Nindzsa, Turbó Cápa, Glitch, Zorg kapitány, Bitmágus, Jeti Józsi, Turbó Tyúk, Ork Oszkár): ütéskor összerezzennek, célba érve táncolnak. Plusz öt űrkadét kész kartmodellel.
+- Digitális tárgyak: Pixelbomba, Glitch-folt, Turbó-chip.
+- Assetek (mind CC0): Kenney Car Kit (assets/models/kenney/), Quaternius Ultimate Monsters (assets/models/quaternius/). A licencfájlok a mappákban.

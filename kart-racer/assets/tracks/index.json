@@ -2,22 +2,22 @@
   {
     "id": "napfeny",
     "file": "track01.json",
-    "name": "Napfény-öböl",
-    "theme": "beach",
-    "desc": "Tengerparti kör egy ugratóval és egy szoros hajtűvel."
+    "name": "Neon Nexus",
+    "theme": "city",
+    "desc": "Éjszakai neonváros felhőkarcolókkal, hologram-reklámokkal és egy ugratóval."
   },
   {
     "id": "fenyves",
     "file": "track02.json",
-    "name": "Fenyves-hágó",
-    "theme": "mountain",
-    "desc": "Kanyargós hegyi út fenyők között, 12 méter szintkülönbséggel."
+    "name": "Kristályhágó",
+    "theme": "crystal",
+    "desc": "Kanyargós hegyi út világító kristályok között, 12 méter szintkülönbséggel."
   },
   {
     "id": "kaktusz",
     "file": "track03.json",
-    "name": "Kaktusz-kanyon",
-    "theme": "desert",
-    "desc": "Szerpentines sivatagi kör két ugratóval."
+    "name": "Szintwave-sivatag",
+    "theme": "synth",
+    "desc": "Retró nap a láthatáron, neon kaktuszok, két ugrató."
   }
 ]

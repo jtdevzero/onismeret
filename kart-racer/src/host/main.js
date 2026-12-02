@@ -11,7 +11,7 @@ import { createHostNet, makeRoomCode } from '../shared/net.js';
 import { buildTrack, queryTrack } from './trackmath.js';
 import { buildTrackMeshes } from './track.js';
 import { createKartState, stepKart, resetToTrack, startBoost, collideKarts } from './physics.js';
-import { createKartModel } from './kart.js';
+import { createKartModel, preloadModels } from './kart.js';
 import { createRenderer, createChaseCamera } from './render.js';
 import { createInput } from './input.js';
 import { createEffects } from './effects.js';
@@ -40,6 +40,8 @@ async function start() {
   const trackDefs = {};
   await Promise.all(trackList.map(async t => { trackDefs[t.id] = await (await fetch(new URL(t.file, trackBase))).json(); }));
 
+  // kész kart-modellek (Kenney Car Kit) előtöltése; ha nem sikerül, a karakter a saját kódos modellt kapja
+  await preloadModels(CHARACTERS, new URL('../../assets/models/', import.meta.url));
   const view = createRenderer(canvas, cfg);
   if (params.get('quality')) view.renderer.setPixelRatio(+params.get('quality'));
   let def = null, track = null, trackView = null, currentTrackId = null;
@@ -52,6 +54,7 @@ async function start() {
     prepareAiLine(track, cfg);
     trackView = buildTrackMeshes(track, cfg);
     view.scene.add(trackView.group);
+    view.setEnvironment(trackView.env);
     mmBounds = null;
   }
   const fx = createEffects(view.scene);
@@ -534,6 +537,8 @@ async function start() {
         const h = humanOf(e.id);
         if (h) { flash(h, e.lap === cfg.RACE.laps ? 'Utolsó kör!' : `${e.lap}. kör`); audio.sfx.lap(); }
       } else if (e.type === 'finish') {
+        const fr = racers.find(x => x.id === e.id);
+        if (fr) fr.model.react('win');
         const h = humanOf(e.id);
         if (h) {
           const rr = race.racers.find(x => x.id === e.id);
@@ -553,6 +558,8 @@ async function start() {
       if (e.type === 'pickup' && h) audio.sfx.pickup();
       else if (e.type === 'got' && h) { audio.sfx.got(); sendTo(h.player, { t: 'rumble', ms: 40 }); }
       else if (e.type === 'hit') {
+        const victim = racers.find(x => x.id === e.id);
+        if (victim) victim.model.react('hit');
         fx.burst(e.x, e.y + 0.8, e.z, ['#facc15', '#f97316', '#ffffff'], 26, 6);
         if (h) { audio.sfx.hit(); flash(h, 'Eltaláltak!'); sendTo(h.player, { t: 'rumble', ms: 250 }); h.cam.shake(0.6); }
         const by = humanOf(e.by);

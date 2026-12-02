@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CHARACTERS } from '../shared/characters.js';
-import { createKartModel } from './kart.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createKartModel, preloadModels } from './kart.js';
 
 const canvas = document.getElementById('garage');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -29,11 +30,24 @@ floor.receiveShadow = true;
 scene.add(floor);
 
 const params = new URLSearchParams(location.search);
+await preloadModels(CHARACTERS, new URL('../../assets/models/', import.meta.url));
+if (params.get('set') === 'kenney') {
+  const names = ['oobi', 'oodi', 'ooli', 'oopi', 'oozi'];
+  const loader = new GLTFLoader();
+  names.forEach((n, i) => loader.load(`./assets/models/kenney/kart-${n}.glb`, gl => {
+    const m = gl.scene;
+    m.scale.setScalar(2.4);
+    m.position.set((i - 2) * 4.2, 0, 0);
+    m.rotation.y = 0.5;
+    m.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    scene.add(m);
+  }));
+}
 const only = params.get('char');
-const list = only ? CHARACTERS.filter(c => c.id === only) : CHARACTERS;
+const list = params.get('set') === 'kenney' ? [] : only ? CHARACTERS.filter(c => c.id === only) : CHARACTERS;
 const karts = list.map((ch, i) => {
   const k = createKartModel(ch);
-  const cols = Math.min(4, list.length), row = Math.floor(i / cols), col = i % cols;
+  const cols = Math.min(5, list.length), row = Math.floor(i / cols), col = i % cols;
   k.root.position.set((col - (cols - 1) / 2) * 4.6, 0, -row * 5.5);
   k.root.rotation.y = 0.5;
   k.update({ steer: 0, forwardOnTrack: 0, speed: 0, drifting: 0, spin: 0, boostTime: 0, y: 0 }, 0, 0);
@@ -41,7 +55,7 @@ const karts = list.map((ch, i) => {
   return k;
 });
 const camera = new THREE.PerspectiveCamera(only ? 30 : 36, 1, 0.1, 200);
-const rows = Math.ceil(list.length / 4);
+const rows = Math.max(1, Math.ceil(list.length / 5));
 if (only) camera.position.set(3.2, 2.6, 5.2); else camera.position.set(0, 7 + rows * 2, 14 + rows * 3);
 camera.lookAt(0, only ? 1.1 : 0.8, only ? 0 : -(rows - 1) * 2.75);
 

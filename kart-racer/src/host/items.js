@@ -3,7 +3,7 @@ import { queryTrack } from './trackmath.js';
 import { spinOut, startBoost } from './physics.js';
 
 export const ITEM_TYPES = ['bomb', 'oil', 'nitro'];
-export const ITEM_LABELS = { bomb: 'Pattogó bomba', oil: 'Olajfolt', nitro: 'Nitrokanna' };
+export const ITEM_LABELS = { bomb: 'Pixelbomba', oil: 'Glitch-folt', nitro: 'Turbó-chip' };
 
 export function createItems(track, def, cfg) {
   const boxes = [];

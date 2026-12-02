@@ -51,7 +51,7 @@ const BASE = `http://127.0.0.1:${PORT}/kart-racer/`;
 
     // Két telefon (fekvő képernyő)
     const phones = [];
-    for (const [i, name, ch] of [[0, 'Anna', 'neon'], [1, 'Bence', 'baro']]) {
+    for (const [i, name, ch] of [[0, 'Anna', 'nyx'], [1, 'Bence', 'bitmagus']]) {
       const ph = await ctx.newPage();
       await ph.setViewportSize({ width: 844, height: 390 });
       watch(ph, `telefon${i + 1}`);
@@ -64,7 +64,7 @@ const BASE = `http://127.0.0.1:${PORT}/kart-racer/`;
     }
     await tv.waitForFunction(() => window.__kartRacer.players.length === 2 && window.__kartRacer.players.every(p => p.char), null, { timeout: 5000 }).catch(() => fail('a TV nem látja a két játékost'));
     const chars = await tv.evaluate(() => window.__kartRacer.players.map(p => p.char));
-    if (chars.join() !== 'neon,baro') fail(`karakterválasztás: ${chars}`);
+    if (chars.join() !== 'nyx,bitmagus') fail(`karakterválasztás: ${chars}`);
     const isLeader = await phones[0].ph.evaluate(() => !document.getElementById('leader-box').hidden);
     const notLeader = await phones[1].ph.evaluate(() => document.getElementById('leader-box').hidden);
     if (!isLeader || !notLeader) fail('a házigazda-jelölés hibás');
@@ -118,7 +118,7 @@ const BASE = `http://127.0.0.1:${PORT}/kart-racer/`;
     await phones[0].ph.click('#rematch');
     await tv.waitForFunction(() => window.__kartRacer.phase === 'countdown', null, { timeout: 5000 }).catch(() => fail('a visszavágó nem indult'));
 
-    // Vissza a lobbiba; a házigazda pályát és módot vált a telefonján: Fenyves-hágó, időfutam
+    // Vissza a lobbiba; a házigazda pályát és módot vált a telefonján: Kristályhágó, időfutam
     await tv.keyboard.press('Escape');
     await phones[0].ph.waitForFunction(() => document.body.dataset.screen === 'lobby', null, { timeout: 5000 }).catch(() => fail('a telefon nem tért vissza a lobbiba'));
     await phones[0].ph.click('.track-card[data-id="fenyves"]');
@@ -130,7 +130,7 @@ const BASE = `http://127.0.0.1:${PORT}/kart-racer/`;
     await phones[0].ph.click('#start-btn');
     await tv.waitForFunction(() => window.__kartRacer.phase === 'countdown', null, { timeout: 5000 }).catch(() => fail('az időfutam nem indult'));
     const trial = await tv.evaluate(() => ({ n: window.__kartRacer.racers.length, theme: window.__kartRacer.track ? window.__kartRacer.track.theme : null, boxes: window.__kartRacer.items.boxes.length }));
-    if (trial.n !== 2 || trial.theme !== 'mountain' || trial.boxes !== 0) fail(`időfutam: ${JSON.stringify(trial)}`);
+    if (trial.n !== 2 || trial.theme !== 'crystal' || trial.boxes !== 0) fail(`időfutam: ${JSON.stringify(trial)}`);
     for (const { ph } of phones) await ph.evaluate(() => { window.__ctrl.setTouch(0, true); document.getElementById('calib').hidden = true; });
     await tv.waitForFunction(() => window.__kartRacer.phase === 'race', null, { timeout: 30000 });
     await tv.waitForTimeout(4000);

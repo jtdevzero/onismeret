@@ -56,6 +56,19 @@ export function createRenderer(canvas, cfg) {
     sky.add(cl);
   }
 
+  // Csillagok az éjszakai (neon) témákhoz
+  const starGeo = new THREE.BufferGeometry();
+  const sp = [];
+  for (let i = 0; i < 1400; i++) {
+    const u = Math.random() * Math.PI * 2, v = Math.acos(1 - Math.random() * 0.9);
+    sp.push(Math.cos(u) * Math.sin(v) * 850, Math.cos(v) * 850, Math.sin(u) * Math.sin(v) * 850);
+  }
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#ffffff', size: 2.2, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85 }));
+  stars.visible = false;
+  sky.add(stars);
+  const clouds = sky.children.filter(c => c.isGroup);
+
   const hemi = new THREE.HemisphereLight('#e0f2fe', '#c9a96e', 0.65);
   const sun = new THREE.DirectionalLight('#fff4e0', 2.1);
   sun.position.set(80, 140, 40);
@@ -125,7 +138,30 @@ export function createRenderer(canvas, cfg) {
     return ratio;
   }
 
-  return { renderer, scene, layout, renderView, adapt, updateShadows, size: () => ({ width, height }), get quality() { return ratio; } };
+  // Pályatéma szerinti égbolt, köd és fények (nappal vagy neon éjszaka)
+  const dayEnv = { sky: ['#2f80ed', '#9fd3f5', '#d6f0ff'], fog: '#cdeafd', fogNear: 160, fogFar: 620, hemi: ['#e0f2fe', '#c9a96e', 0.65], sun: ['#fff4e0', 2.1], env: 0.45, stars: false };
+  function setEnvironment(env) {
+    const e = env || dayEnv;
+    const [cTop, cMid, cHor] = e.sky.map(c => new THREE.Color(c));
+    const col = skyGeo.attributes.color;
+    for (let i = 0; i < pos.count; i++) {
+      const t = Math.max(0, Math.min(1, pos.getY(i) / 500));
+      const c = t < 0.25 ? cHor.clone().lerp(cMid, t / 0.25) : cMid.clone().lerp(cTop, Math.pow((t - 0.25) / 0.75, 0.7));
+      col.setXYZ(i, c.r, c.g, c.b);
+    }
+    col.needsUpdate = true;
+    scene.background = cHor.clone();
+    scene.fog.color.set(e.fog);
+    scene.fog.near = e.fogNear;
+    scene.fog.far = e.fogFar;
+    hemi.color.set(e.hemi[0]); hemi.groundColor.set(e.hemi[1]); hemi.intensity = e.hemi[2];
+    sun.color.set(e.sun[0]); sun.intensity = e.sun[1];
+    scene.environmentIntensity = e.env;
+    stars.visible = !!e.stars;
+    for (const c of clouds) c.visible = !e.stars;
+  }
+
+  return { renderer, scene, layout, renderView, adapt, updateShadows, setEnvironment, size: () => ({ width, height }), get quality() { return ratio; } };
 }
 
 // Követő kamera egy karthoz: mögötte és fölötte, simított mozgással, boostnál szélesebb látószöggel.
