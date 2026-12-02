@@ -31,6 +31,9 @@ const { ft, pct, dec } = HF;
 let sayTimer = 0;
 function say(msg) {
   statusEl.textContent = msg;
+  statusEl.classList.remove('show');
+  void statusEl.offsetWidth;
+  statusEl.classList.add('show');
   clearTimeout(sayTimer);
   sayTimer = setTimeout(() => { statusEl.textContent = ''; }, 6000);
 }
@@ -46,7 +49,9 @@ const listOptions = (arr, sel) => arr.map((v) => `<option${v === sel ? ' selecte
 function decisionCard(d, stakeText) {
   const cls = d.verdict === 'FOGADÁS' ? 'go' : d.verdict === 'KIHAGYÁS' ? 'skip' : 'none';
   const line = d.verdict === 'FOGADÁS' ? `Van érték. Tét: ${stakeText}.` : d.verdict === 'KIHAGYÁS' ? (Number.isFinite(d.minOdds) ? `Nincs érték. Csak ${dec(d.minOdds)} vagy jobb oddsnál.` : 'Nincs érték.') : '';
-  return `<div class="dcard d-${cls}" role="status"><div class="dcard-v">${esc(d.verdict)}</div><p class="dcard-line">${esc(line)}</p><ul>${d.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>`;
+  const pop = d.verdict !== lastVerdict ? ' pop' : '';
+  lastVerdict = d.verdict;
+  return `<div class="dcard d-${cls}${pop}" role="status"><div class="dcard-v">${esc(d.verdict)}</div><p class="dcard-line">${esc(line)}</p><ul>${d.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>`;
 }
 const verdictBadge = (v) => `<span class="verdict v-${v === 'FOGADÁS' ? 'go' : v === 'KIHAGYÁS' ? 'skip' : 'none'}">${esc(v)}</span>`;
 const kv = (rows) => `<dl class="kv">${rows.map(([k, v, cls]) => `<div${cls ? ` class="${cls}"` : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
@@ -75,8 +80,12 @@ function route() {
   return VIEWS[h] && h !== 'start' ? h : 'home';
 }
 
+let lastView = '';
+let lastVerdict = '';
 function render() {
   view = route();
+  const changed = view !== lastView;
+  lastView = view;
   document.body.dataset.view = view;
   main.innerHTML = VIEWS[view]();
   document.querySelectorAll('.tabs a').forEach((a) => {
@@ -89,6 +98,7 @@ function render() {
   const b = br();
   document.getElementById('bank').textContent = S().startBankroll > 0 ? ft(b.current) : '';
   update();
+  FX.after(changed);
 }
 
 function update() {
@@ -116,14 +126,15 @@ function viewHome() {
   const recent = [...state.bets].sort(HF.byTime).reverse().slice(0, 5);
   const kindLabel = (x) => (x.kind === 'bet' ? (x.result === 'fuggo' ? 'függő' : HF.RESULTS[x.result].toLowerCase()) : x.kind === 'skip' ? 'kihagyva' : 'várólista');
   const discHtml = disc
-    ? `<section class="panel disc"><div class="disc-head"><h2>Fegyelmi pontszám</h2><b class="disc-score ${disc.score >= 80 ? 'pos' : disc.score >= 60 ? '' : 'neg'}">${disc.score}</b></div>
+    ? `<section class="panel disc"><div class="disc-head"><h2>Fegyelmi pontszám</h2>
+      <div class="ring-wrap"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="50" pathLength="1"/><circle class="ring-fg ${disc.score >= 80 ? 'pos' : disc.score >= 60 ? 'mid' : 'neg'}" cx="60" cy="60" r="50" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-v="${(disc.score / 100).toFixed(3)}"/></svg><b class="disc-score" data-count="${disc.score}" data-fmt="int">${disc.score}</b></div></div>
       <p class="small muted">A szabályaid betartását méri, nem a nyereséget. A nyereség rövid távon szerencse; a fegyelem rajtad múlik.</p>
       ${disc.parts.map((p) => `<div class="bar"><span>${esc(p.label)} <span class="muted small">(${p.weight}%)</span></span><meter min="0" max="1" low="0.6" high="0.8" optimum="1" value="${p.value.toFixed(3)}">${Math.round(p.value * 100)}%</meter><b>${Math.round(p.value * 100)}%</b></div>`).join('')}</section>`
     : '<section class="panel"><h2>Fegyelmi pontszám</h2><p class="small muted">Néhány rögzített tipp vagy kihagyás után jelenik meg.</p></section>';
   return `${overdueBanner()}${paused ? `<p class="alert warn">Szünet eddig: ${esc(new Date(s.pauseUntil).toLocaleString('hu-HU'))}.</p>` : ''}
   <section class="hero-card">
     <span class="small muted">Bankroll</span>
-    <b class="big">${ft(b.current)}</b>
+    <b class="big" data-count="${Math.round(b.current)}" data-fmt="ft">${ft(b.current)}</b>
     <span class="small ${change >= 0 ? 'pos' : 'neg'}">${change >= 0 ? '+' : ''}${ft(change)} a kezdéshez képest</span>
   </section>
   <div class="tiles">
@@ -450,6 +461,7 @@ function submitBet(form, kind) {
   state.bets = state.bets.filter((b) => b.id !== editId && !(prefill && prefill.fromWatch && b.id === prefill.fromWatch && kind !== 'watch'));
   state.bets.push(bet);
   if (!save()) { state.bets = before; return; }
+  FX.haptic(18);
   prefill = null;
   filter = { bet: 'fuggo', skip: 'kihagyott', watch: 'figyelt' }[kind];
   say(editId ? 'Módosítás mentve.' : { bet: 'Fogadás rögzítve.', skip: 'Kihagyás rögzítve. Jó döntés lehet.', watch: `Várólistára téve. Célodds: ${dec(bet.target)}.` }[kind]);
@@ -574,7 +586,7 @@ function clvChart(series) {
   const last = series[series.length - 1];
   return `<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Halmozott átlagos CLV, most ${esc(pct(last, 1))}">
     <line x1="0" x2="${W}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" class="base"/>
-    <polyline points="${series.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" class="${last >= 0 ? 'up' : 'down'}"/></svg>`;
+    <polyline points="${series.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" pathLength="1" class="draw ${last >= 0 ? 'up' : 'down'}"/></svg>`;
 }
 function calChart(cal) {
   const pts = cal.filter((c) => c.n > 0);
@@ -600,7 +612,7 @@ function curve(points, start) {
   const last = points[points.length - 1];
   return `<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bankroll: ${esc(ft(start))} kezdés, most ${esc(ft(last))}">
     <line x1="0" x2="${W}" y1="${y(start).toFixed(1)}" y2="${y(start).toFixed(1)}" class="base"/>
-    <polyline points="${pts}" fill="none" class="${last >= start ? 'up' : 'down'}"/></svg>`;
+    <polyline points="${pts}" fill="none" pathLength="1" class="draw ${last >= start ? 'up' : 'down'}"/></svg>`;
 }
 
 /* ---------- AI ---------- */
@@ -803,7 +815,7 @@ main.addEventListener('click', async (e) => {
     say(`Becsült esély átvéve: ${input.value}%. Korrigáld a friss hírek alapján.`);
   } else if (act === 'quick') {
     const b = state.bets.find((x) => x.id === t.dataset.id);
-    if (b && t.dataset.v in HF.RESULTS) { b.result = t.dataset.v; save(); say(`Lezárva: ${HF.RESULTS[b.result]}. Írd be a záró oddsot is, ha megvan.`); render(); }
+    if (b && t.dataset.v in HF.RESULTS) { b.result = t.dataset.v; save(); FX.haptic(15); say(`Lezárva: ${HF.RESULTS[b.result]}. Írd be a záró oddsot is, ha megvan.`); render(); }
   } else if (act === 'filter-go') {
     filter = t.dataset.v;
     if (view === 'naplo') render();
@@ -889,7 +901,7 @@ function importFile(file) {
   r.readAsText(file);
 }
 
-window.addEventListener('hashchange', () => { if (location.hash !== '#tipp' && prefill && (prefill.editId || prefill.fromWatch || prefill.fromAi)) prefill = null; render(); main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (location.hash !== '#tipp' && prefill && (prefill.editId || prefill.fromWatch || prefill.fromAi)) prefill = null; FX.transition(render); main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
 render();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

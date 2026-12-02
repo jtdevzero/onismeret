@@ -56,7 +56,7 @@ function oddsPanelHtml() {
 }
 function oddsBodyHtml() {
   const u = oddsUi;
-  if (u.phase === 'loading') return `<p class="small muted">${esc(u.msg || 'Betöltés…')}</p>`;
+  if (u.phase === 'loading') return `<div class="skeleton" role="status"><span class="sr-only">${esc(u.msg || 'Betöltés…')}</span><i></i><i></i><i></i></div>`;
   if (u.phase === 'error') return `<p class="alert bad">${esc(u.msg)}</p>`;
   if (u.phase === 'fixtures') {
     const q = u.q.trim().toLowerCase();

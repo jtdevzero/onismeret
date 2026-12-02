@@ -22,7 +22,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
 {
   const html = fs.readFileSync(path.join(ROOT, 'fogadas/index.html'), 'utf8'), sw = fs.readFileSync(path.join(ROOT, 'fogadas/sw.js'), 'utf8');
   const refs = [...html.matchAll(/(?:href|src)="([\w./-]+\.(?:css|js))\?v=(\d+)"/g)];
-  ok(refs.length === 4 && refs.every((m) => sw.includes(`'${m[1]}?v=${m[2]}'`)), 'a service worker pontosan az index.html által betöltött verziókat tárolja');
+  ok(refs.length === 5 && refs.every((m) => sw.includes(`'${m[1]}?v=${m[2]}'`)), 'a service worker pontosan az index.html által betöltött verziókat tárolja');
   ok(/script-src 'self';/.test(html) && !/unsafe-inline/.test(html), 'szigorú CSP, inline szkript nélkül');
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'fogadas/manifest.webmanifest'), 'utf8'));
   const pngs = man.icons.filter((i) => i.type === 'image/png');
@@ -36,7 +36,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
   const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM, args: ['--no-sandbox'] } : {});
   try {
     for (const width of [320, 900]) {
-      const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
+      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width, height: 900 }, acceptDownloads: true });
       const page = await ctx.newPage();
       const errors = [], external = [];
       page.on('pageerror', (e) => errors.push(e.message));
@@ -231,7 +231,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
     // Főoldal, téma, egy érintéses lezárás, grafikonok és odds-szerver (utánzott workers.dev címen)
     {
       const SERVER = 'https://hidegfej-odds.teszt.workers.dev';
-      const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
+      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 860 } });
       const page = await ctx.newPage();
       const errors = [], seen = [];
       page.on('pageerror', (e) => errors.push(e.message));
@@ -325,9 +325,43 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       await ctx.close();
     }
 
+    // Mozgás: felpörgő szám, gyűrű, csúszó menüjelző, húzással lezárás (animációk bekapcsolva)
+    {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 860 }, reducedMotion: 'no-preference' });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto(origin + '/fogadas/');
+      await page.evaluate(() => localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 100000 }, bets: [
+        { kind: 'bet', date: '2026-11-01', odds: 2, stake: 1000, p: 0.55, result: 'fuggo', match: 'Húzós meccs', created: 1 },
+        { kind: 'bet', date: '2026-11-02', odds: 2, stake: 1000, p: 0.55, result: 'nyert', closeOdds: 1.9, match: 'A', created: 2 },
+        { kind: 'skip', date: '2026-11-03', odds: 2, p: 0.5, match: 'B', created: 3 },
+      ] })));
+      await page.reload(); await page.waitForSelector('.hero-card');
+      await page.waitForFunction(() => document.querySelector('.hero-card .big').textContent.replace(/\u00a0/g, ' ') === '101 000 Ft', null, { timeout: 3000 });
+      ok(true, 'a bankroll felpörgő animációval a végső értékre áll');
+      await page.waitForFunction(() => document.querySelector('.ring-fg').getAttribute('stroke-dashoffset') !== '1', null, { timeout: 3000 });
+      ok(await page.evaluate(() => document.querySelector('#app').classList.contains('enter') && !!document.querySelector('.tab-ind')), 'belépő animáció és csúszó menüjelző');
+      const ind1 = await page.evaluate(() => document.querySelector('.tab-ind').style.transform);
+      await page.click('.tabs a[href="#naplo"]'); await page.waitForSelector('body[data-view="naplo"]');
+      ok(await page.evaluate((a) => document.querySelector('.tab-ind').style.transform !== a, ind1), 'a menüjelző a kiválasztott fülre csúszik');
+      await page.waitForTimeout(500); // a nézetváltó animáció alatt a böngésző a teljes oldalnak adja a kattintást
+      await page.locator('article.bet.open').scrollIntoViewIfNeeded();
+      const box = await page.locator('article.bet.open').boundingBox();
+      await page.mouse.move(box.x + 60, box.y + 44);
+      await page.mouse.down();
+      for (let i = 1; i <= 10; i++) await page.mouse.move(box.x + 60 + i * 16, box.y + 46);
+      ok(await page.locator('article.bet.swipe-win').count() === 1, 'jobbra húzáskor zöld jelzés');
+      await page.mouse.up();
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('hidegfej.v1')).bets.find((b) => b.match === 'Húzós meccs').result === 'nyert');
+      ok(true, 'jobbra húzás után a fogadás Nyert');
+      ok(errors.length === 0, 'animációk közben nincs JS-hiba ' + errors.join(' | '));
+      await ctx.close();
+    }
+
     // Lejárt függő fogadás: sáv a kalkulátoron, kattintásra a függő fogadások
     {
-      const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 800 } });
       const page = await ctx.newPage();
       await page.goto(origin + '/fogadas/');
       await page.evaluate(() => localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 50000 }, bets: [{ kind: 'bet', date: '2020-01-01', odds: 2, stake: 500, p: 0.55, match: 'Régi meccs' }] })));
@@ -340,7 +374,7 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
 
     // Széles betűtípus (a CI-gépeken jellemző DejaVu Sans) mellett is minden nézet elfér 320 px-en.
     {
-      const ctx = await browser.newContext({ viewport: { width: 320, height: 800 }, bypassCSP: true });
+      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 320, height: 800 }, bypassCSP: true });
       const page = await ctx.newPage();
       await page.goto(origin + '/fogadas/');
       await page.evaluate(() => localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 1234567 }, bets: [{ kind: 'bet', date: '2026-11-01', odds: 2.05, stake: 24690, p: 0.55, result: 'nyert', match: 'Paris Saint-Germain – Borussia Mönchengladbach', market: 'Mindkét csapat szerez gólt' }] })));
