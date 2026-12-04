@@ -1,11 +1,18 @@
 /* Belépési pont: adatok betöltése, útválasztás a hash alapján. */
 import { h, clear } from './dom.js';
 import { loadData, S } from './data.js';
-import { startView, homeView, learnView, lessonView, logView, settingsView, dayView } from './views-main.js';
+import { startView, homeView } from './views-home.js';
+import { learnView, lessonView } from './views-learn.js';
+import { logView, dayView } from './views-log.js';
+import { settingsView } from './views-settings.js';
 import { prepView, programView, exerciseView, sessionView } from './views-train.js';
 import { snowView, analysisView } from './views-snow.js';
 import { slopeView } from './views-slope.js';
-import { safetyView, stanceView, reportView, badgesView, gearView } from './views-extra.js';
+import { safetyView } from './views-safety.js';
+import { stanceView } from './views-stance.js';
+import { reportView } from './views-report.js';
+import { badgesView } from './views-badges.js';
+import { gearView } from './views-gear.js';
 import { compareView } from './views-compare.js';
 import { beginnerView } from './views-beginner.js';
 
