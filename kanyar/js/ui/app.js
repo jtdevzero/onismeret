@@ -47,6 +47,8 @@ async function route() {
 async function boot() {
   try { await loadData(); }
   catch (e) { console.error(e); clear(main).append(h('div', { class: 'page' }, h('h1', null, 'Nem sikerült betölteni'), h('p', null, 'Ellenőrizd az internetkapcsolatot, és töltsd újra az oldalt.'))); return; }
+  /* ha a tárolt adat újabb, mint amit ez a változat ismer (régi gyorsítótárból fut az app), szólunk, és nem írunk rá */
+  if (S.schema && S.schema.newer) { clear(main).append(h('div', { class: 'page' }, h('h1', null, 'Frissítsd az appot'), h('p', null, 'A tárolt adataid egy újabb változattal készültek. Zárd be az appot minden lapon, és nyisd meg újra, hogy a friss változat töltődjön be.'))); return; }
   addEventListener('hashchange', route);
   await route();
   document.documentElement.dataset.ready = '1';

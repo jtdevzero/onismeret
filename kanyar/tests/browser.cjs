@@ -577,6 +577,16 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
     await page.evaluate(async () => { const d = await import('./js/ui/data.js'); await d.saveSettings({ level: 1 }); });
   });
 
+  await step('újabb formátumú tárolt adatnál az app frissítést kér, és nem ír az adatokra', async () => {
+    await page.evaluate(async () => { const st = await import('./js/ui/store.js'); await st.kvSet('dataVersion', 99); });
+    await page.reload();
+    await page.getByRole('heading', { name: 'Frissítsd az appot' }).waitFor();
+    assert.equal(await page.evaluate(async () => (await (await import('./js/ui/store.js')).kvGet('dataVersion', null))), 99);
+    await page.evaluate(async () => { const st = await import('./js/ui/store.js'); await st.kvSet('dataVersion', 1); });
+    await page.reload();
+    await page.waitForFunction(() => document.documentElement.dataset.view != null);
+  });
+
   await step('kalibrációs csomag: az összes havas mérés egy fájlban, kép nélkül', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mérési adatok mind egy fájlban' }).click()]);

@@ -61,7 +61,7 @@ export async function wipeAll() {
 export async function exportAll() {
   const settings = { ...(await kvGet('settings', {})) };
   delete settings.ai;
-  return { app: 'kanyar', version: 1, exported: new Date().toISOString(), settings, profileResults: await kvGet('assessment', {}), program: await kvGet('program', null), items: await itemsAll(),
+  return { app: 'kanyar', version: 1, dataVersion: await kvGet('dataVersion', 1), exported: new Date().toISOString(), settings, profileResults: await kvGet('assessment', {}), program: await kvGet('program', null), items: await itemsAll(),
     extra: { goal: await kvGet('goal', null), safetyQuiz: await kvGet('safetyQuiz', null) } };
 }
 
