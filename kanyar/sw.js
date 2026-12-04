@@ -1,7 +1,7 @@
 /* Kanyar service worker. GENERÁLT FÁJL (kanyar/build.py), ne szerkeszd kézzel.
    Az app váza, a kód és a tananyag telepítéskor a gyorsítótárba kerül. A pózbecslő (kb. 16 MB) az első
    használatkor, vagy a Beállítások „Letöltés offline használatra” gombjával. Az AI-kérések nem mennek át rajta. */
-const SHELL = 'kanyar-shell-dd6feb2ef7';
+const SHELL = 'kanyar-shell-bbc85d4fde';
 const VENDOR = 'kanyar-vendor-62fc9e8c57';
 const PRECACHE = [
 "./",
@@ -9,7 +9,6 @@ const PRECACHE = [
 "styles.css",
 "manifest.webmanifest",
 "icons/apple-touch-icon.png",
-"icons/hero.svg",
 "icons/icon-192.png",
 "icons/icon-512.png",
 "icons/icon.svg",
