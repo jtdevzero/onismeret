@@ -20,7 +20,8 @@ export function dayProgress(state, days) {
 }
 
 /* Mind az öt nap kész és a szint még kezdő: javasolt szintlépés. → új szint vagy null */
-export const levelUpSuggestion = (prog, level) => (prog.all && Number.isInteger(level) && level <= 2 ? level + 1 : null);
+export const levelUpSuggestion = (prog, level) =>
+  prog.all && Number.isInteger(level) && level <= 2 ? level + 1 : null;
 
 /* A tippkártya sorrendje: ha van friss elemzés, annak a tippje az első. */
 export function tipDeck(tips, lastCue) {
