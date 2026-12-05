@@ -650,7 +650,8 @@ async function boot() {
   // Teszt- és mérőfelület (a böngészőtesztek és a teljesítménymérés használja)
   window.__alkony = {
     get screen() { return screen; }, get paused() { return paused; }, get mode() { return mode; }, get menu() { return menus.active; }, get focus() { return menus.focusKey; },
-    get session() { return session; }, get records() { return records; }, get ghost() { return savedGhost; }, settings, track,
+    get session() { return session; }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
+    get racerNames() { return racers.map(r => r.rr.name); }, get records() { return records; }, get ghost() { return savedGhost; }, settings, track,
     // vezetési tipp a tesztekhez: merre kell kormányozni és mekkora a kanyartempó
     hint() {
       if (!session) return null;

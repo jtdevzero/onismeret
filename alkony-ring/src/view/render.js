@@ -128,7 +128,8 @@ export function createRenderer(canvas, cfg) {
       renderer.shadowMap.enabled = wantShadows;
       scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });
     }
-    ratio = light ? Math.min(1, maxRatio) : maxRatio;
+    ratio = Math.min(ratio, light ? Math.min(1, maxRatio) : maxRatio);
+    if (!light && wantShadows && ratio <= 0.85) { renderer.shadowMap.enabled = false; }
     renderer.setPixelRatio(ratio);
     resize();
     scene.fog.near = baseFog.near * (light ? 0.6 : 1);
@@ -142,20 +143,22 @@ export function createRenderer(canvas, cfg) {
     applyQuality();
   }
 
-  // Automatikus minőség: gyenge gépen (pl. TV böngészője) csökkenti a felbontást, erősön visszaemeli
+  // Automatikus felbontás: ha a gép nem bírja, csökkenti a renderelési felbontást, ha bírja, visszaemeli.
+  // Könnyű módban is működik (ott a plafon alacsonyabb, és árnyék soha nincs) – a mérés szerint a rögzített
+  // felbontás gyenge gépen lassabb volt, mint az alkalmazkodó.
   let low = 0, high = 0;
   function adapt(fps) {
-    if (quality === 'light') return ratio; // könnyű módban rögzített beállítás
+    const cap = quality === 'light' ? Math.min(1, maxRatio) : maxRatio;
     if (fps < 40) { low++; high = 0; } else if (fps > 57) { high++; low = 0; } else { low = 0; high = 0; }
-    let next = ratio;
+    let next = Math.min(ratio, cap);
     if (low >= 2 && ratio > 0.6) next = Math.max(0.6, ratio - 0.25);
-    if (high >= 8 && ratio < maxRatio) next = Math.min(maxRatio, ratio + 0.25);
+    if (high >= 8 && ratio < cap) next = Math.min(cap, ratio + 0.25);
     if (next !== ratio) {
       ratio = next; low = 0; high = 0;
       renderer.setPixelRatio(ratio);
       resize();
       // nagyon gyenge gépen az árnyék kikapcsol (a kartok alatt marad a lágy árnyékfolt)
-      const wantShadows = ratio > 0.85;
+      const wantShadows = quality !== 'light' && ratio > 0.85;
       if (wantShadows !== renderer.shadowMap.enabled) {
         renderer.shadowMap.enabled = wantShadows;
         scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });
