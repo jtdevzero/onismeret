@@ -1,6 +1,41 @@
 /* Kanyar – mobil-első felület. Nagy érintési felületek (kesztyű, hideg), erős kontraszt (napfény, hó).
    Alpesi színvilág: mély éjkék, gleccserkék, a nap melegsárgája csak díszítésként. */
 :root {
+  /* Alap: éjszakai (sötét) téma, narancs kiemeléssel – ugyanaz a világ, mint a kezdőlapon. */
+  --bg: #070b12;
+  --bg-2: #0c131d;
+  --surface: #111b29;
+  --text: #eef3f9;
+  --muted: #a6b3c2;
+  --line: #233142;
+  --accent: #ff9a4d;
+  --accent-strong: #ffb37a;
+  --accent-soft: #2b1c10;
+  --accent-text: #1a0d00;
+  --sun: #ffc24d;
+  --sun-soft: #3b2c0c;
+  --good: #7fe2aa;
+  --good-bg: #113a2a;
+  --warn: #ffc66e;
+  --warn-bg: #45300a;
+  --danger: #ff9089;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.28);
+  --hero-a: #0b2545;
+  --hero-b: #13539a;
+  --hero-c: #2f8fd8;
+  --hot: #ff7a1a;
+  --hot-strong: #ff9447;
+  --hot-text: #1a0d00;
+  --hot-soft: #ffb37a;
+  --night: #05080e;
+  --night-2: #0b1626;
+  --snow: #eef3f9;
+  --radius: 18px;
+  --radius-s: 12px;
+  color-scheme: dark;
+}
+/* Világos téma erős napfényhez (Beállítások → Megjelenés). */
+html[data-theme='light'] {
   --bg: #edf2f8;
   --bg-2: #e2eaf3;
   --surface: #ffffff;
@@ -18,45 +53,8 @@
   --warn: #8a4a00;
   --warn-bg: #fde9c8;
   --danger: #a8231c;
-  --hero-a: #0b2545;
-  --hero-b: #13539a;
-  --hero-c: #2f8fd8;
-  --hot: #ff7a1a;
-  --hot-strong: #ff9447;
-  --hot-text: #1a0d00;
-  --hot-soft: #ffb37a;
-  --night: #05080e;
-  --night-2: #0b1626;
-  --snow: #eef3f9;
   --shadow: 0 1px 2px rgba(13, 27, 42, 0.06), 0 6px 18px rgba(13, 27, 42, 0.07);
-  --radius: 18px;
-  --radius-s: 12px;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a121b;
-    --bg-2: #101b27;
-    --surface: #152231;
-    --text: #e9eff6;
-    --muted: #a2b1c1;
-    --line: #28384a;
-    --accent: #6db7ff;
-    --accent-strong: #9ccdff;
-    --accent-soft: #14304b;
-    --accent-text: #05203b;
-    --sun: #ffc24d;
-    --sun-soft: #3b2c0c;
-    --good: #7fe2aa;
-    --good-bg: #113a2a;
-    --warn: #ffc66e;
-    --warn-bg: #45300a;
-    --danger: #ff9089;
-    --hero-a: #07182d;
-    --hero-b: #0e3f78;
-    --hero-c: #1d6fb4;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.28);
-  }
+  color-scheme: light;
 }
 * {
   box-sizing: border-box;
@@ -498,11 +496,11 @@ progress::-webkit-progress-bar {
   border-radius: 999px;
 }
 progress::-webkit-progress-value {
-  background: linear-gradient(90deg, var(--accent), #3aa0ff);
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
   border-radius: 999px;
 }
 progress::-moz-progress-bar {
-  background: linear-gradient(90deg, var(--accent), #3aa0ff);
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
   border-radius: 999px;
 }
 

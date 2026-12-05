@@ -864,8 +864,8 @@ test('visszatöltés: a mentés mezőnként ellenőrizve, a hibás rész kimarad
   const c = sanitizeBackup(good, ctx);
   assert.deepEqual(
     c.settings,
-    { sport: 'snowboard', level: 3, stance: 'goofy', health: { pain: true }, accepted: d },
-    'az AI-kód nem jön át',
+    { sport: 'snowboard', level: 3, stance: 'goofy', health: { pain: true }, theme: 'dark', accepted: d },
+    'az AI-kód nem jön át, a téma érvényes értéket kap',
   );
   assert.deepEqual(Object.keys(c.assessment), ['deep_squat']);
   assert.deepEqual(c.program.done, { '1-0': d });
@@ -894,6 +894,11 @@ test('visszatöltés: a mentés mezőnként ellenőrizve, a hibás rész kimarad
   );
   assert.equal(badProg.program, null, 'ismeretlen gyakorlatú program kimarad');
   assert.equal(sanitizeBackup({ ...good, settings: { sport: 'golf', level: 2 } }, ctx).settings, null);
+  assert.equal(
+    sanitizeBackup({ ...good, settings: { ...good.settings, theme: 'light' } }, ctx).settings.theme,
+    'light',
+  );
+  assert.equal(sanitizeBackup({ ...good, settings: { ...good.settings, theme: '<b>' } }, ctx).settings.theme, 'dark');
 });
 
 test('felszerelésajánló: rétegek, kabát, lencse és hossz az időjárás, a sportág és a szint szerint', async () => {

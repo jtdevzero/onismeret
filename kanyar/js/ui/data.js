@@ -53,3 +53,10 @@ export const lessonsFor = (sport, kind, level) =>
   D.lessons.lessons.filter(
     l => l.kind === kind && (l.sport === sport || l.sport === 'both') && (level == null || l.level === level),
   );
+
+/* Megjelenés: az alap az éjszakai (sötét) téma; a világos erős napfényhez választható. */
+export function applyTheme() {
+  const light = !!(S.settings && S.settings.theme === 'light');
+  if (light) document.documentElement.dataset.theme = 'light';
+  else delete document.documentElement.dataset.theme;
+}

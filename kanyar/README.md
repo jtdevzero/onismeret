@@ -97,3 +97,6 @@ A tárolt adatok formátumának van verziószáma (`js/core/migrate.js`, `DATA_V
 
 ## Kódformázás
 A `kanyar/` JavaScript- és CSS-fájljait a Prettier formázza (`kanyar/.prettierrc.json`, 120 karakteres sorhossz). Formázás: `npm run format:kanyar` a repó gyökeréből; a CI ellenőrzi (`npm run format:kanyar:check`). A generált fájlok, a `vendor/`, a `data/` és a `worker/` kimarad (`kanyar/.prettierignore`).
+
+## Megjelenés
+Az alap az éjszakai (sötét) téma narancs kiemeléssel, az egész appban egységesen. A Beállítások → Megjelenés alatt világos téma választható erős napfényhez (`html[data-theme='light']`). A böngészőteszt mindkét témában ellenőrzi a kontrasztot (axe, WCAG 2 A/AA).

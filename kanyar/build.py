@@ -28,7 +28,7 @@ HEAD = f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b5cad">
+<meta name="theme-color" content="#05080e">
 <meta name="description" content="Sí- és snowboard-edző: szezon előtti felkészülés mozgásfelméréssel, és technikai visszajelzés a csúszásodról készült videóból. A videó a telefonodon marad.">
 <title>Kanyar</title>
 <link rel="manifest" href="manifest.webmanifest">

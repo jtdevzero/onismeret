@@ -167,6 +167,31 @@ const go = async (page, hash) => {
   /* Egy lépés: tiszta lapról indul (újratöltés: a memóriában lévő állapot és a tesztpótlók nem szivárognak át),
      a tárolt adatok az előző sikeres lépés végi állapotában vannak. Ha a lépés elbukik, az adatbázist
      visszaállítjuk az utolsó jó állapotra, így a hiba nem gyűrűzik tovább a következő lépésekre. */
+  /* Akadálymentességi ellenőrzés (axe, WCAG 2 A/AA) a megadott útvonalakon. → a talált hibák listája.
+     Az eszközt page.evaluate-tel töltjük be: a szigorú CSP a beszúrt <script>-et (helyesen) blokkolná. */
+  const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+  const axeScan = async hashes => {
+    const found = [];
+    for (const hash of hashes) {
+      await go(page, hash);
+      await page
+        .evaluate(src => {
+          if (!window.axe) (0, eval)(src);
+        }, AXE)
+        .catch(() => {});
+      const res = await page.evaluate(async () =>
+        window.axe
+          ? (
+              await window.axe.run(document, {
+                runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+              })
+            ).violations.map(v => v.id + ': ' + v.nodes.length + ' elem, pl. ' + v.nodes[0].html.slice(0, 90))
+          : ['az axe nem töltődött be'],
+      );
+      for (const v of res) found.push(hash + ' → ' + v);
+    }
+    return found;
+  };
   let first = true;
   const step = async (name, fn) => {
     try {
@@ -930,6 +955,31 @@ const go = async (page, hash) => {
     await page.waitForFunction(() => document.documentElement.dataset.view != null);
   });
 
+  await step(
+    'megjelenés: alapból sötét, a világos téma választható, megmarad, és a kontrasztja is megfelel',
+    async () => {
+      const bg = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+      await go(page, '#/settings');
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.theme || 'dark'), 'dark');
+      const dark = await bg();
+      await page.getByText('Világos (napfényhez)', { exact: true }).click();
+      await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+      assert.notEqual(await bg(), dark, 'a színek tényleg váltanak');
+      await fresh();
+      assert.equal(
+        await page.evaluate(() => document.documentElement.dataset.theme),
+        'light',
+        'újratöltés után is világos',
+      );
+      const found = await axeScan(['#/prep', '#/snow', '#/log', '#/settings', '#/gear', '#/b', '#/badges']);
+      assert.deepEqual(found, [], found.join('\n     '));
+      await shot('light-theme');
+      await go(page, '#/settings');
+      await page.getByText('Sötét', { exact: true }).click();
+      await page.waitForFunction(() => !document.documentElement.dataset.theme);
+    },
+  );
+
   await step('kalibrációs csomag: az összes havas mérés egy fájlban, kép nélkül', async () => {
     await go(page, '#/settings');
     const [dl] = await Promise.all([
@@ -997,13 +1047,11 @@ const go = async (page, hash) => {
   });
 
   await step('akadálymentesség (axe, WCAG 2 A/AA): a fő képernyőkön nincs hiba', async () => {
-    const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const [snowId, snowId2] = await page.evaluate(async () => {
       const st = await import('./js/ui/store.js');
       return (await st.itemsAll()).filter(i => i.kind === 'snow').map(i => i.id);
     });
-    const found = [];
-    for (const hash of [
+    const found = await axeScan([
       '#/',
       '#/prep',
       '#/program',
@@ -1032,25 +1080,7 @@ const go = async (page, hash) => {
       '#/b/tip',
       '#/settings',
       '#/start',
-    ]) {
-      await go(page, hash);
-      await page
-        .evaluate(src => {
-          if (!window.axe) (0, eval)(src);
-        }, axe)
-        .catch(() => {});
-      if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe }).catch(() => {});
-      const res = await page.evaluate(async () =>
-        window.axe
-          ? (
-              await window.axe.run(document, {
-                runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
-              })
-            ).violations.map(v => v.id + ': ' + v.nodes.length + ' elem, pl. ' + v.nodes[0].html.slice(0, 90))
-          : ['az axe nem töltődött be'],
-      );
-      for (const v of res) found.push(hash + ' → ' + v);
-    }
+    ]);
     assert.deepEqual(found, [], found.join('\n     '));
   });
 
