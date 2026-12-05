@@ -52,7 +52,49 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   let n = 0;
   const shot = async name => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, String(++n).padStart(2, '0') + '-' + name + '.png'), fullPage: true }); };
   const text = () => page.locator('#main').innerText();
-  const step = async (name, fn) => { try { await fn(); console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n     ' + (e.message || e).split('\n')[0]); process.exitCode = 1; await shot('fail-' + n); } };
+  /* Az adatbázis másolása két IndexedDB között a lapon belül (a videók blobjai is átmennek). */
+  const copyDb = (from, to) => page.evaluate(async ([from, to]) => {
+    const STORES = [['kv', undefined], ['items', { keyPath: 'id' }], ['videos', undefined]];
+    const open = name => new Promise((res, rej) => {
+      const r = indexedDB.open(name, 1);
+      r.onupgradeneeded = () => { for (const [st, opt] of STORES) if (!r.result.objectStoreNames.contains(st)) r.result.createObjectStore(st, opt); };
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+    const a = await open(from), b = await open(to);
+    for (const [st, opt] of STORES) {
+      const rows = await new Promise((res, rej) => {
+        const out = [], c = a.transaction(st).objectStore(st).openCursor();
+        c.onsuccess = () => { const cur = c.result; if (cur) { out.push([cur.key, cur.value]); cur.continue(); } else res(out); };
+        c.onerror = () => rej(c.error);
+      });
+      await new Promise((res, rej) => {
+        const t = b.transaction(st, 'readwrite'), os = t.objectStore(st);
+        os.clear();
+        for (const [k, v] of rows) { if (opt) os.put(v); else os.put(v, k); }
+        t.oncomplete = res; t.onerror = () => rej(t.error);
+      });
+    }
+    a.close(); b.close();
+  }, [from, to]);
+  const fresh = async () => { await page.goto(base); await page.waitForFunction(() => document.documentElement.dataset.ready === '1'); };
+  /* Egy lépés: tiszta lapról indul (újratöltés: a memóriában lévő állapot és a tesztpótlók nem szivárognak át),
+     a tárolt adatok az előző sikeres lépés végi állapotában vannak. Ha a lépés elbukik, az adatbázist
+     visszaállítjuk az utolsó jó állapotra, így a hiba nem gyűrűzik tovább a következő lépésekre. */
+  let first = true;
+  const step = async (name, fn) => {
+    try {
+      if (!first) await fresh();
+      first = false;
+      await fn();
+      await copyDb('kanyar', 'kanyar_snap');
+      console.log('ok   ' + name);
+    } catch (e) {
+      console.log('FAIL ' + name + '\n     ' + (e.message || e).split('\n')[0]);
+      process.exitCode = 1;
+      await shot('fail-' + n).catch(() => {});
+      await fresh().then(() => copyDb('kanyar_snap', 'kanyar')).catch(() => {});
+    }
+  };
 
   await page.goto(base);
   await page.waitForFunction(() => document.documentElement.dataset.ready === '1');
@@ -148,6 +190,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   });
 
   await step('nem videófájl: elutasítja', async () => {
+    await go(page, '#/snow');
     await page.setInputFiles('input[type=file]', { name: 'kep.png', mimeType: 'image/png', buffer: Buffer.from('x') });
     await page.waitForFunction(() => /Ez nem videófájl/.test(document.getElementById('main').innerText));
   });
@@ -272,6 +315,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   });
 
   await step('AI-szerver: csak workers.dev címet fogad el; a válasz szövegként jelenik meg, a rossz formájút eldobja', async () => {
+    await go(page, '#/settings');
     await page.locator('input[type=url]').fill('https://evil.example/');
     await page.locator('input[type=password]').fill('titkos-kod-123');
     await page.getByRole('button', { name: 'Mentés', exact: true }).click();
@@ -600,6 +644,8 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   });
 
   await step('mentés fájlba és visszatöltés: a belépőkód nem kerül bele, a hibás bejegyzés kimarad', async () => {
+    /* a lépés maga állítja be az AI-szervert, nem egy korábbi lépésre számít */
+    await page.evaluate(async () => { const d = await import('./js/ui/data.js'); await d.saveSettings({ ai: { url: 'https://kanyar-teszt.workers.dev', code: 'titkos-kod-123' } }); });
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);
     const data = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
