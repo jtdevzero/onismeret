@@ -52,7 +52,49 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   let n = 0;
   const shot = async name => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, String(++n).padStart(2, '0') + '-' + name + '.png'), fullPage: true }); };
   const text = () => page.locator('#main').innerText();
-  const step = async (name, fn) => { try { await fn(); console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n     ' + (e.message || e).split('\n')[0]); process.exitCode = 1; await shot('fail-' + n); } };
+  /* Az adatbázis másolása két IndexedDB között a lapon belül (a videók blobjai is átmennek). */
+  const copyDb = (from, to) => page.evaluate(async ([from, to]) => {
+    const STORES = [['kv', undefined], ['items', { keyPath: 'id' }], ['videos', undefined]];
+    const open = name => new Promise((res, rej) => {
+      const r = indexedDB.open(name, 1);
+      r.onupgradeneeded = () => { for (const [st, opt] of STORES) if (!r.result.objectStoreNames.contains(st)) r.result.createObjectStore(st, opt); };
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+    const a = await open(from), b = await open(to);
+    for (const [st, opt] of STORES) {
+      const rows = await new Promise((res, rej) => {
+        const out = [], c = a.transaction(st).objectStore(st).openCursor();
+        c.onsuccess = () => { const cur = c.result; if (cur) { out.push([cur.key, cur.value]); cur.continue(); } else res(out); };
+        c.onerror = () => rej(c.error);
+      });
+      await new Promise((res, rej) => {
+        const t = b.transaction(st, 'readwrite'), os = t.objectStore(st);
+        os.clear();
+        for (const [k, v] of rows) { if (opt) os.put(v); else os.put(v, k); }
+        t.oncomplete = res; t.onerror = () => rej(t.error);
+      });
+    }
+    a.close(); b.close();
+  }, [from, to]);
+  const fresh = async () => { await page.goto(base); await page.waitForFunction(() => document.documentElement.dataset.ready === '1'); };
+  /* Egy lépés: tiszta lapról indul (újratöltés: a memóriában lévő állapot és a tesztpótlók nem szivárognak át),
+     a tárolt adatok az előző sikeres lépés végi állapotában vannak. Ha a lépés elbukik, az adatbázist
+     visszaállítjuk az utolsó jó állapotra, így a hiba nem gyűrűzik tovább a következő lépésekre. */
+  let first = true;
+  const step = async (name, fn) => {
+    try {
+      if (!first) await fresh();
+      first = false;
+      await fn();
+      await copyDb('kanyar', 'kanyar_snap');
+      console.log('ok   ' + name);
+    } catch (e) {
+      console.log('FAIL ' + name + '\n     ' + (e.message || e).split('\n')[0]);
+      process.exitCode = 1;
+      await shot('fail-' + n).catch(() => {});
+      await fresh().then(() => copyDb('kanyar_snap', 'kanyar')).catch(() => {});
+    }
+  };
 
   await page.goto(base);
   await page.waitForFunction(() => document.documentElement.dataset.ready === '1');
