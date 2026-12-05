@@ -22,6 +22,16 @@ test('havi naptár: hétfővel kezd, teljes heteket ad, a napokon jelöli az edz
   assert.equal(day(21).assessment, 1); assert.equal(day(21).today, true);
 });
 
+test('havi naptár: a szomszéd hónapból kilógó napon nincs „ma” jelölés', () => {
+  // 2026. december 2. a novemberi rács utolsó hetébe esik (nov. 30. hétfő – dec. 6. vasárnap)
+  const nov = monthGrid([], 2026, 10, at(2026, 11, 2));
+  const spill = nov.weeks.flat().find(c => !c.inMonth && new Date(c.date).getMonth() === 11 && c.day === 2);
+  assert.ok(spill, 'a novemberi rácsban látszik december 2.');
+  assert.equal(nov.weeks.flat().filter(c => c.today).length, 0);
+  const dec = monthGrid([], 2026, 11, at(2026, 11, 2));
+  assert.equal(dec.weeks.flat().filter(c => c.today).length, 1);
+});
+
 test('havi összefoglaló: edzés, aktív nap, perc, szintlépés, leghosszabb sorozat, előző hónap', () => {
   const items = [
     { kind: 'workout', date: at(2026, 10, 1), minutes: 20, changes: [{ ladder: 'push', from: 1, to: 2 }, { ladder: 'core', from: 2, to: 1 }] },

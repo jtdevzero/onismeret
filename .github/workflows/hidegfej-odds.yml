@@ -1,0 +1,75 @@
+name: Hidegfej odds-szerver telepítése
+# Kézzel indítható: Actions fül → „Hidegfej odds-szerver telepítése” → Run workflow.
+# A szerver adja az oddsokat (ha van ODDSPAPI_KEY), a titkosított szinkront és az értesítéseket.
+# Szükséges titkok (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (ugyanazok, mint a Parliamónál),
+#   HIDEGFEJ_APP_PASSWORD (a belépőkód, legalább 12 karakter); elhagyható: ODDSPAPI_KEY (oddspapi.io → Account, nélküle nincs odds)
+on:
+  workflow_dispatch:
+# A munkafolyamat csak olvassa a repót; írási jogot egyik lépés sem kap.
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # A wrangler 4-hez legalább Node.js 22 kell.
+          node-version: 22
+      - name: Szükséges titkok megvannak?
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          HIDEGFEJ_APP_PASSWORD: ${{ secrets.HIDEGFEJ_APP_PASSWORD }}
+        run: |
+          missing=""
+          for n in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID HIDEGFEJ_APP_PASSWORD; do
+            [ -n "${!n}" ] || missing="$missing $n"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Hiányzó titkok:$missing. Add meg őket: Settings → Secrets and variables → Actions → New repository secret."
+            exit 1
+          fi
+          # A belépőkód hosszát ellenőrizzük, értéket nem írunk ki.
+          if [ "${#HIDEGFEJ_APP_PASSWORD}" -lt 12 ]; then echo "::error::A HIDEGFEJ_APP_PASSWORD legyen legalább 12 karakter."; exit 1; fi
+          if [ -z "$ODDSPAPI_KEY" ]; then echo "::notice::Nincs ODDSPAPI_KEY: a szerver odds nélkül települ (szinkron és értesítések működnek)."; fi
+      - name: Tesztek telepítés előtt
+        working-directory: fogadas/worker
+        run: npm test
+      - name: Tárolók (KV) létrehozása vagy megkeresése
+        working-directory: fogadas/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          find_id() { npx --yes wrangler@4.152.0 kv namespace list | NAME="$1" node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const n=a.find(x=>x.title.endsWith(process.env.NAME));process.stdout.write(n?n.id:"")})'; }
+          for pair in CACHE:hidegfej-cache DATA:hidegfej-data; do
+            BINDING=${pair%%:*}; NAME=${pair#*:}
+            ID=$(find_id "$NAME")
+            if [ -z "$ID" ]; then npx --yes wrangler@4.152.0 kv namespace create "$NAME"; ID=$(find_id "$NAME"); fi
+            test -n "$ID"
+            printf '\n[[kv_namespaces]]\nbinding = "%s"\nid = "%s"\n' "$BINDING" "$ID" >> wrangler.toml
+          done
+      - name: Telepítés a Cloudflare-re
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: fogadas/worker
+          wranglerVersion: "4.152.0"
+      - name: Titkok feltöltése a szerverre
+        working-directory: fogadas/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          APP_PASSWORD: ${{ secrets.HIDEGFEJ_APP_PASSWORD }}
+        run: |
+          # Az értékek a szabványos bemeneten mennek át, a naplóba nem kerülnek.
+          for n in ODDSPAPI_KEY APP_PASSWORD; do
+            if [ -n "${!n}" ]; then printf '%s' "${!n}" | npx --yes wrangler@4.152.0 secret put "$n"; echo "$n feltöltve"; fi
+          done
+          echo "Kész. A szerver címe: https://hidegfej-odds.<fiókod>.workers.dev – ezt írd be a Hidegfej Beállításainál."

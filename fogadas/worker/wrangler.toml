@@ -1,0 +1,43 @@
+# Hidegfej odds-szerver (Cloudflare Worker).
+# Titkos értékek, amiket NEM ide kell írni, hanem `wrangler secret put` paranccsal vagy a GitHub Actions titkaiként adsz meg:
+#   ODDSPAPI_KEY   az OddsPapi v4 API-kulcsod (oddspapi.io → Account); nélküle csak a szinkron és az értesítések működnek
+#   APP_PASSWORD   a belépőkód, amit a Hidegfej Beállításainál megadsz (legalább 12 karakter)
+name = "hidegfej-odds"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+[vars]
+# Vesszővel elválasztva: honnan hívhatja a szervert böngésző.
+ALLOWED_ORIGINS = "https://jtdevzero.github.io"
+
+# Gyorsítótár (KV), hogy a havi 250 kérés kitartson. Az id-t a GitHub Actions telepítés automatikusan beírja;
+# gépről: `npx wrangler kv namespace create hidegfej-cache`, majd az id ide.
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "..."
+
+# Szinkron és értesítések tárolója (KV): titkosított állapot, feliratkozások, ütemezés, VAPID-kulcs.
+# Az id-t a GitHub Actions telepítés automatikusan beírja; gépről: `npx wrangler kv namespace create hidegfej-data`.
+# [[kv_namespaces]]
+# binding = "DATA"
+# id = "..."
+
+# Emlékeztetők: negyedóránként kiküldi a lejárt időpontúakat.
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Legfeljebb 30 kérés percenként, hogy egy kiszivárgott belépőkóddal se lehessen elfogyasztani a keretet.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2001"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# Hibás belépőkód: IP-címenként legfeljebb 10 próbálkozás percenként.
+[[ratelimits]]
+name = "AUTH_LIMITER"
+namespace_id = "2002"
+  [ratelimits.simple]
+  limit = 10
+  period = 60

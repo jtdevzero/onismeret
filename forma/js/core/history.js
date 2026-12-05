@@ -22,7 +22,9 @@ export function monthGrid(items, year, month, now = Date.now()) {
     const week = [];
     for (let i = 0; i < 7; i++) {
       const e = by.get(dayKey(d.getTime())) || {};
-      week.push({ date: d.getTime(), day: d.getDate(), inMonth: d.getMonth() === month, today: dayKey(d.getTime()) === todayK,
+      const inMonth = d.getMonth() === month;
+      // A szomszéd hónapból kilógó nap nem „ma”: a mai napot csak a saját hónapja jelöli.
+      week.push({ date: d.getTime(), day: d.getDate(), inMonth, today: inMonth && dayKey(d.getTime()) === todayK,
         workout: e.workout || 0, cardio: e.cardio || 0, assessment: e.assessment || 0, light: e.light || 0, minutes: e.minutes || 0 });
       d.setDate(d.getDate() + 1);
     }

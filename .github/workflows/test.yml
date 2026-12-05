@@ -46,6 +46,11 @@ jobs:
       - name: Páros est mobilfelület és adatvédelem
         if: ${{ !cancelled() }}
         run: npm run test:paros
+      - name: Hidegfej fogadási segéd
+        if: ${{ !cancelled() }}
+        run: |
+          npm run test:fogadas
+          cd fogadas/worker && npm test
       - name: Parliamo AI-szerver (worker) tesztjei
         if: ${{ !cancelled() }}
         working-directory: parliamo/worker

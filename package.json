@@ -11,6 +11,7 @@
     "test:tarsas:browser": "node tests/tarsas-browser.cjs",
     "test:paros": "node --test paros/tests/content.test.cjs paros/tests/jackpot.test.cjs && node paros/tests/run.cjs && node paros/tests/jackpot-browser.cjs && node paros/tests/a11y.cjs",
     "test:hp": "node --test tarsas/harry-potter/tests/*.test.cjs",
+    "test:fogadas": "node --test fogadas/tests/core.test.cjs && node fogadas/tests/browser.cjs",
     "format:kanyar": "prettier --write --ignore-path kanyar/.prettierignore kanyar",
     "format:kanyar:check": "prettier --check --ignore-path kanyar/.prettierignore kanyar"
   },
