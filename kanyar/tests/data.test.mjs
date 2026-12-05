@@ -306,6 +306,11 @@ test('build: az index.html és az sw.js friss, a gyorsítótár-lista minden fá
   assert.ok(list.includes('js/ui/app.js') && list.includes('data/faults.json'));
   assert.ok(!list.some(f => f.includes('vendor/')), 'a 16 MB-os pózbecslő nem a telepítéskor töltődik');
   const csp = /Content-Security-Policy" content="([^"]+)"/.exec(before[0])[1];
+  /* a kimenő kapcsolatok engedélylistája pontosan ennyi: a saját AI-szerver és az időjárás két gépneve */
+  assert.equal(
+    /connect-src ([^;]+);/.exec(csp)[1],
+    "'self' https://*.workers.dev https://api.open-meteo.com https://geocoding-api.open-meteo.com",
+  );
   assert.match(csp, /script-src 'self' 'wasm-unsafe-eval';/);
   assert.match(csp, /style-src 'self';/);
   assert.doesNotMatch(csp, /unsafe-inline|(?<!wasm-)unsafe-eval|\*(?!\.workers\.dev)/);
@@ -1042,4 +1047,86 @@ test('tárolt adatok verziója: lépések sorban, hiba esetén megáll, újabb a
       },
     };
   assert.deepEqual(await runMigrations(api3, 3, list), { version: 9, newer: true, failed: null });
+});
+
+test('időjárás: a szolgáltatás válasza ellenőrizve, kódok és jelzések, felszerelés-bemenet', async () => {
+  const W = await import('../js/core/weather.js');
+  assert.equal(W.geoUrl('a'), null, 'egy betűre nem keres');
+  assert.match(W.geoUrl('  Schladming & Co  '), /name=Schladming%20%26%20Co&count=6&language=hu/);
+  assert.equal(W.geoUrl('x'.repeat(200)).includes('x'.repeat(61)), false, 'a keresett szöveg legfeljebb 60 karakter');
+  assert.equal(W.forecastUrl({ lat: 999, lon: 1 }), null);
+  assert.match(
+    W.forecastUrl({ lat: 47.39, lon: 13.69 }, 1800),
+    /latitude=47\.3900&longitude=13\.6900&elevation=1800&daily=weather_code,/,
+  );
+  assert.doesNotMatch(W.forecastUrl({ lat: 47.39, lon: 13.69 }, 99999), /elevation=/, 'képtelen magasság kimarad');
+  const places = W.parsePlaces({
+    results: [
+      {
+        name: 'Schladming',
+        admin1: 'Steiermark',
+        country: 'Ausztria',
+        latitude: 47.39,
+        longitude: 13.69,
+        elevation: 745,
+      },
+      { name: '<img src=x>', latitude: 'x', longitude: 1 },
+      null,
+      { name: '', latitude: 1, longitude: 1 },
+    ],
+  });
+  assert.deepEqual(places, [
+    { name: 'Schladming', region: 'Steiermark', country: 'Ausztria', lat: 47.39, lon: 13.69, elevation: 745 },
+  ]);
+  assert.deepEqual(W.parsePlaces({}), []);
+  assert.deepEqual(W.parsePlaces(null), []);
+  const f = W.parseForecast({
+    elevation: 1800,
+    daily: {
+      time: ['2026-12-20', 'rossz', '2026-12-22'],
+      weather_code: [71, 0, 3],
+      temperature_2m_max: [-4, 1, 'x'],
+      temperature_2m_min: [-9, -3, -5],
+      snowfall_sum: [12.5, 0, 0],
+      precipitation_sum: [10, 0, 0],
+      wind_speed_10m_max: [20, 5, 5],
+      wind_gusts_10m_max: [75, 10, 10],
+      uv_index_max: [2, 7, 1],
+    },
+  });
+  assert.equal(f.elevation, 1800);
+  assert.equal(f.days.length, 1, 'a hibás dátumú és a hiányos nap kimarad');
+  assert.deepEqual(f.days[0], {
+    date: '2026-12-20',
+    code: 71,
+    tmax: -4,
+    tmin: -9,
+    snow: 12.5,
+    precip: 10,
+    wind: 20,
+    gust: 75,
+    uv: 2,
+  });
+  assert.equal(W.parseForecast({ daily: { time: [] } }), null);
+  assert.equal(W.parseForecast({ error: true, reason: 'x' }), null);
+  assert.deepEqual(W.gearInputs(f.days[0]), { temp: 'cold', weather: 'snow' });
+  assert.deepEqual(W.gearInputs({ tmax: 8, tmin: 2, code: 0 }), { temp: 'spring', weather: 'sunny' });
+  assert.deepEqual(W.gearInputs({ tmax: -12, tmin: -20, code: 63 }), { temp: 'arctic', weather: 'wet' });
+  assert.deepEqual(
+    W.dayNotes(f.days[0]).map(n => [n.id, n.level]),
+    [
+      ['wind', 'warn'],
+      ['snow', 'info'],
+    ],
+  );
+  assert.ok(W.dayNotes({ tmax: -10, tmin: -18, code: 0, uv: 7 }).some(n => n.id === 'cold' && n.level === 'warn'));
+  assert.deepEqual(W.dayNotes({ tmax: 0, tmin: -3, code: 2, gust: 10, snow: 0, uv: 2 }), []);
+  for (let c = 0; c <= 99; c++) assert.ok(W.codeInfo(c).label && W.codeInfo(c).kind);
+  assert.equal(W.codeInfo(null).label, 'Nincs adat');
+  assert.equal(W.ageHours(0, 5 * 3600000), 5);
+  const now = new Date(2026, 11, 20, 23, 30);
+  assert.deepEqual(
+    ['2026-12-20', '2026-12-21', '2026-12-19', '2027-01-01'].map(d => W.dayOffset(d, now)),
+    [0, 1, -1, 12],
+  );
 });

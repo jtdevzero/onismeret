@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 # hálózati kérés csak a saját eredetre és a saját AI-szerverre (workers.dev) mehet.
 CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; "
        "img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; "
-       "connect-src 'self' https://*.workers.dev; manifest-src 'self'; worker-src 'self'; "
+       "connect-src 'self' https://*.workers.dev https://api.open-meteo.com https://geocoding-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; "
        "object-src 'none'; base-uri 'none'; form-action 'none'")
 
 HEAD = f"""<!doctype html>

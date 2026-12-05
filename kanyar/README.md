@@ -15,6 +15,7 @@ Telefonra telepíthető webapp két részből:
 - **Célok és jelvények:** heti edzéscél és 13 jelvény a naplóból számolva.
 - **Kezdő mód** (1–2. szinten a kezdőlapon kiemelve): első napom lépésről lépésre (kipipálható), esés és felállás, liftiskola (futószalag, tányéros, csákányos, ülőlift, snowboardos külön tippekkel), az első 5 nap terve önellenőrzéssel és szintlépés-javaslattal, kölcsönzős lista, pályák és táblák (melyik pálya való neked), kereshető szótár, tanácsok félelem ellen, és nagybetűs, felolvasható tippkártya a pályára (a legutóbbi elemzés tippjével kezd).
 - **Felszerelés és öltözet:** hőmérséklet, időjárás és „hamar fázom” alapján rétegek, mire figyelj a kabátnál és a nadrágnál (vízoszlop, lélegzés, varratok, hófogó, kapucni, szellőzők), síszemüveg-lencse (S1–S3), kesztyű, védőfelszerelés, léc- vagy deszkahossz és cipőtanácsok, valamint kipipálható csomagolási lista. Ökölszabályok, márkát nem ajánl.
+- **Időjárás a síterepen** (a Pályanap oldalon): helykeresés név szerint, 7 napos előrejelzés (hőmérséklet, friss hó, széllökés, UV), síeléshez fontos jelzések (viharos szél, sok friss hó, nagy hideg, olvadás), és egy gombbal átadja a napot a felszerelésajánlónak. A pálya magassága megadható. Az utolsó előrejelzés a készüléken marad, térerő nélkül is látszik. Forrás: Open-Meteo (CC BY 4.0); kereséskor csak a beírt helynév és a koordináták mennek el.
 - **Havas elemzés:** a csúszásról készült 10–30 másodperces videóból testtartás-mérés, kanyarfelismerés, mutatók, és visszajelzés: mi megy jól, mi a fő hiba, melyik gyakorlat javítja.
 
 A videó a készüléken marad. A pózbecslés (MediaPipe Pose Landmarker) a böngészőben fut, a `vendor/` mappából.
@@ -100,3 +101,6 @@ A `kanyar/` JavaScript- és CSS-fájljait a Prettier formázza (`kanyar/.prettie
 
 ## Megjelenés
 Az alap az éjszakai (sötét) téma narancs kiemeléssel, az egész appban egységesen. A Beállítások → Megjelenés alatt világos téma választható erős napfényhez (`html[data-theme='light']`). A böngészőteszt mindkét témában ellenőrzi a kontrasztot (axe, WCAG 2 A/AA).
+
+## Külső szolgáltatás
+Az app egyetlen külső szolgáltatást hív: az időjáráshoz az Open-Meteót (`api.open-meteo.com`, `geocoding-api.open-meteo.com`), és csak akkor, ha a felhasználó keres vagy frissít. A CSP `connect-src` listája pontosan ezt a két gépnevet és a saját AI-szervert (`*.workers.dev`) engedi; teszt ellenőrzi. A válasz mezőnként ellenőrizve kerül feldolgozásra (`js/core/weather.js`), és szövegként jelenik meg.

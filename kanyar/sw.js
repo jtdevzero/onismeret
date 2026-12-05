@@ -1,7 +1,7 @@
 /* Kanyar service worker. GENERÁLT FÁJL (kanyar/build.py), ne szerkeszd kézzel.
    Az app váza, a kód és a tananyag telepítéskor a gyorsítótárba kerül. A pózbecslő (kb. 16 MB) az első
    használatkor, vagy a Beállítások „Letöltés offline használatra” gombjával. Az AI-kérések nem mennek át rajta. */
-const SHELL = 'kanyar-shell-7f7bc64f02';
+const SHELL = 'kanyar-shell-a9a0efbb3e';
 const VENDOR = 'kanyar-vendor-62fc9e8c57';
 const PRECACHE = [
 "./",
@@ -28,6 +28,7 @@ const PRECACHE = [
 "img/tile-gear.webp",
 "img/tile-learn.webp",
 "img/tile-lift.webp",
+"img/tile-log.webp",
 "img/tile-prep.webp",
 "img/tile-slope.webp",
 "img/tile-snow.webp",
@@ -49,6 +50,7 @@ const PRECACHE = [
 "js/core/snow.js",
 "js/core/stance.js",
 "js/core/track.js",
+"js/core/weather.js",
 "js/ui/app.js",
 "js/ui/coach-client.js",
 "js/ui/data.js",
@@ -73,6 +75,7 @@ const PRECACHE = [
 "js/ui/views-snow.js",
 "js/ui/views-stance.js",
 "js/ui/views-train.js",
+"js/ui/weather.js",
 "js/ui/widgets.js",
 "data/beginner.json",
 "data/exercises.json",

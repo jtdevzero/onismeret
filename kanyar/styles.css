@@ -760,6 +760,7 @@ html[data-view='#/gear'] .page > h1:first-child {
     html[data-view='#/learn'],
     html[data-view='#/slope'],
     html[data-view='#/gear'],
+    html[data-view='#/log'],
     html[data-view='#/b'],
     html[data-view='#/b/lift'],
     html[data-view='#/b/first'],
@@ -789,6 +790,7 @@ html[data-view='#/gear'] .page > h1:first-child {
     html[data-view='#/learn'],
     html[data-view='#/slope'],
     html[data-view='#/gear'],
+    html[data-view='#/log'],
     html[data-view='#/b'],
     html[data-view='#/b/lift'],
     html[data-view='#/b/first'],
@@ -810,6 +812,9 @@ html[data-view='#/snow'] .page > h1:first-child {
 }
 html[data-view='#/learn'] .page > h1:first-child {
   background-image: url(img/tile-learn.webp);
+}
+html[data-view='#/log'] .page > h1:first-child {
+  background-image: url(img/tile-log.webp);
 }
 html[data-view='#/slope'] .page > h1:first-child {
   background-image: url(img/tile-slope.webp);
@@ -977,24 +982,51 @@ html[data-view='#/slope'] .page > h1:first-child {
   color: var(--muted);
   flex: none;
 }
-.fig-limb {
+.fig-limb,
+.fig-foot,
+.fig-torso,
+.fig-neck {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.fig-far {
-  opacity: 0.38;
+/* a törzs és a fej világos, a végtagok a kiemelő színben: így a mozgó részek ugranak ki */
+.fig-limb {
+  stroke: currentColor;
+  stroke-width: 6.5;
+}
+.fig-foot {
+  stroke: currentColor;
+  stroke-width: 8;
+}
+.fig-torso {
+  stroke: var(--text);
+  stroke-width: 11;
+}
+.fig-neck {
+  stroke: var(--text);
+  stroke-width: 5;
 }
 .fig-head {
-  fill: currentColor;
+  fill: var(--text);
+}
+.fig-joint {
+  fill: var(--bg-2);
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.fig-far {
+  opacity: 0.4;
+}
+.fig-shadow {
+  fill: #000;
+  opacity: 0.22;
 }
 .fig-ground {
   stroke: var(--muted);
-  stroke-width: 2.5;
+  stroke-width: 2;
   stroke-linecap: round;
-  opacity: 0.55;
+  opacity: 0.45;
 }
 
 /* ---- naptár ---- */
@@ -1926,4 +1958,39 @@ html[data-view='#/b/days'] .page > h1:first-child {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+/* ---- időjárás ---- */
+.wx {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.wx-day {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.wx-day:first-child {
+  border-top: 0;
+}
+.wx-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.wx-temp {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.wx-day p {
+  margin: 4px 0;
+}
+.wx-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.wx-note.warn {
+  color: var(--warn);
+  font-weight: 650;
 }
