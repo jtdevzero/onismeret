@@ -1,0 +1,11 @@
+# Alkony-ring
+- Ez a projekt az onismeret repó alkony-ring/ mappájában él. Minden fájlja ide kerül; a repó többi részéhez (a kart-racer/ mappához sem) ne nyúlj.
+- Rejtett almappa: a főoldalról nem linkeljük, és jóváhagyás nélkül nem kerül a main ágra (a GitHub Pages onnan települ).
+- Minden hivatkozás relatív legyen. Nincs build lépés: vanilla ES modulok, a Three.js a vendor/ mappából jön import mapen át (internet nélkül is fut).
+- Belépési pont: alkony-ring/index.html → src/game/main.js. Indítás: `cd alkony-ring && python3 -m http.server 3000 --bind 127.0.0.1`, majd http://localhost:3000/
+- src/sim/: szabályok és fizika, Three.js és DOM nélkül, fix 60 Hz – minden itt lévő viselkedéshez legyen Node-teszt. src/view/: megjelenítés és hang. src/game/: menük, bemenet, mentés, fő ciklus.
+- Minden hangolható érték a src/config.js-ben legyen.
+- Tesztek: `cd alkony-ring && node --test tests/*.test.mjs` (szabályok), `node tests/browser.cjs` (böngészős végigjátszás, Playwright).
+- Csak saját vagy CC0 asset használható (Kenney, Quaternius – licencfájl a mappájukban). Semmilyen Nintendo-név, -karakter, -modell, -pálya vagy -hang nem kerülhet bele.
+- Mentés: localStorage `alkony.v1.*` kulcsok, mindig védett olvasással (src/game/storage.js). Formátumváltásnál új verziószám.
+- A repó gyökerében lévő AGENTS.md szabályai itt is érvényesek.

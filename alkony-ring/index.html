@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Alkony-ring | Kart Lab</title>
+<link rel="stylesheet" href="./src/game/game.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="Alkony-ring 3D versenypálya"></canvas>
+
+<div id="hud" hidden>
+  <div class="hud-box hud-left">
+    <div class="hud-big"><span id="hud-place">1.</span><small id="hud-place-of"></small></div>
+    <div id="hud-lap">1. kör</div>
+  </div>
+  <div class="hud-box hud-right">
+    <div class="hud-big"><span id="hud-speed">0</span><small> km/h</small></div>
+    <div id="hud-time">0:00.00</div>
+    <div id="hud-best"></div>
+  </div>
+  <div class="hud-bottom">
+    <div id="hud-item" hidden><span id="hud-item-icon"></span><small id="hud-item-name"></small></div>
+    <div id="hud-turbo"><div id="hud-turbo-fill"></div><span id="hud-turbo-label">Turbó</span></div>
+  </div>
+  <canvas id="minimap" width="150" height="110" aria-hidden="true"></canvas>
+  <div id="hud-banner" role="status" aria-live="polite"></div>
+  <div id="hud-wrong" hidden>Rossz irány!</div>
+</div>
+<div id="countdown" hidden></div>
+<div id="flash"></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<header id="title"><small>KART LAB</small><h1>Alkony-ring</h1></header>
+<main id="menus"></main>
+<div id="loading">Pálya betöltése…</div>
+
+<div id="touch" hidden>
+  <button type="button" data-key="ArrowLeft" aria-label="Balra">◀</button>
+  <button type="button" data-key="ArrowRight" aria-label="Jobbra">▶</button>
+  <button type="button" data-key="Space">Drift</button>
+  <button type="button" data-key="KeyE">Tárgy</button>
+  <button type="button" data-key="ArrowDown">Fék</button>
+  <button type="button" data-key="ArrowUp">Gáz</button>
+  <button type="button" data-key="Escape" aria-label="Szünet">Ⅱ</button>
+</div>
+
+<script type="module" src="./src/game/main.js"></script>
+</body>
+</html>

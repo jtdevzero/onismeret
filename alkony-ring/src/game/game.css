@@ -1,0 +1,77 @@
+/* Alkony-ring – felület. Színek a KartLab-prototípus alkonyati palettájából. */
+:root { --ink: #12203d; --panel: #12203de8; --gold: #ffcd69; --gold2: #ffdb83; --coral: #e77a64; --cream: #f3dfad; --teal: #8fd3c8; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #162337; color: #fff; font: 16px/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+canvas#view { display: block; width: 100vw; height: 100dvh; }
+[hidden] { display: none !important; }
+
+#title { position: absolute; top: 4vh; left: 4vw; pointer-events: none; text-shadow: 0 2px 14px #0008; }
+#title small { font-weight: 750; letter-spacing: .18em; color: var(--gold2); }
+#title h1 { font: italic 850 clamp(30px, 6vw, 72px)/1 system-ui, sans-serif; margin: 0; letter-spacing: -.05em; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; background: #162337; font-weight: 700; letter-spacing: .08em; color: var(--gold2); z-index: 20; }
+
+/* ---------- Menük ---------- */
+#menus { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; padding: 2vh 3vw; }
+@media (min-width: 1100px) and (min-height: 560px) { #menus { justify-items: end; padding-right: 6vw; } }
+@media (max-width: 1099px), (max-height: 559px) { #title h1 { font-size: clamp(22px, 4vw, 34px); } #title { top: 1.2vh; left: 3vw; } #menus { padding-top: 7vh; } }
+.panel { pointer-events: auto; width: min(560px, 94vw); max-height: 92dvh; overflow: auto; background: var(--panel); border: 1px solid #ffffff22; border-radius: 16px; padding: 20px 22px 14px; box-shadow: 0 20px 60px #0009; backdrop-filter: blur(6px); }
+.panel h2 { margin: 0 0 4px; font: italic 800 28px/1.1 system-ui, sans-serif; letter-spacing: -.02em; color: var(--gold2); }
+.panel-note { min-height: 0; color: #dbe4f5; font-size: 14px; margin-bottom: 8px; white-space: pre-line; }
+.panel-extra:empty { display: none; }
+.rows { display: grid; gap: 6px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; padding: 11px 14px; border: 2px solid transparent; border-radius: 10px; background: #ffffff10; color: #fff; font: 600 17px system-ui, sans-serif; text-align: left; cursor: pointer; touch-action: manipulation; }
+.row-button { background: #ffffff1c; }
+.row-button.primary { background: var(--gold); color: #182334; }
+.row.focus { border-color: var(--gold); background: #ffffff26; outline: 3px solid #ffcd6955; outline-offset: 1px; }
+.row-button.primary.focus { background: #ffe09a; border-color: #fff; }
+.row-value { font-variant-numeric: tabular-nums; color: var(--gold2); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.row-button.primary .row-value { color: #182334; }
+.bar { display: inline-block; width: 110px; height: 8px; border-radius: 4px; background: #ffffff2a; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--gold); }
+.panel-hint { margin-top: 10px; font-size: 12.5px; color: #b9c6dd; text-align: center; }
+.racer-card { display: flex; align-items: center; gap: 12px; margin: 2px 0 10px; padding: 8px 10px; border-radius: 10px; background: #ffffff10; }
+.racer-card img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: #0004; }
+.racer-card b { display: block; font-size: 18px; }
+.racer-card span { color: #dbe4f5; font-size: 14px; }
+table.results { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
+table.results th { text-align: left; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #b9c6dd; padding: 4px 8px; }
+table.results td { padding: 7px 8px; border-top: 1px solid #ffffff1c; }
+table.results tr.me td { color: var(--gold2); font-weight: 800; }
+table.results td.num { text-align: right; }
+.result-head { font: italic 800 22px system-ui, sans-serif; margin: 2px 0 6px; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; font-variant-numeric: tabular-nums; }
+.hud-box { position: absolute; top: max(14px, 2.5vh); background: var(--panel); border-radius: 12px; padding: 9px 16px; min-width: 120px; }
+.hud-left { left: max(14px, 2.5vw); }
+.hud-right { right: max(14px, 2.5vw); text-align: right; }
+.hud-big { font: italic 850 34px/1 system-ui, sans-serif; }
+.hud-big small { font: 700 14px system-ui, sans-serif; color: #c7d3ea; }
+#hud-lap, #hud-time { font-weight: 750; font-size: 18px; }
+#hud-best { font-size: 13px; color: var(--gold2); min-height: 17px; }
+.hud-bottom { position: absolute; left: 50%; bottom: max(18px, 3.5vh); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; }
+#hud-turbo { position: relative; width: min(320px, 56vw); height: 26px; border-radius: 13px; background: #0d1830cc; border: 2px solid #ffffff33; overflow: hidden; }
+#hud-turbo-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #c7d3ea; transition: background .1s; }
+#hud-turbo.t1 #hud-turbo-fill { background: #5ec8f5; }
+#hud-turbo.t2 #hud-turbo-fill { background: var(--gold); }
+#hud-turbo.boost #hud-turbo-fill { background: linear-gradient(90deg, var(--coral), var(--gold)); }
+#hud-turbo.t2, #hud-turbo.boost { border-color: var(--gold); }
+#hud-turbo-label { position: absolute; inset: 0; display: grid; place-items: center; font: 800 13px system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 1px 3px #000a; }
+#hud-item { width: 62px; height: 62px; border-radius: 12px; background: var(--panel); border: 2px solid var(--gold); display: grid; place-items: center; text-align: center; line-height: 1; }
+#hud-item-icon { font-size: 28px; }
+#hud-item-name { font-size: 10.5px; color: var(--gold2); }
+#minimap { position: absolute; right: max(14px, 2.5vw); bottom: max(18px, 3.5vh); background: #0d183099; border-radius: 10px; }
+#hud-banner { position: absolute; left: 50%; top: 21%; transform: translateX(-50%); font: italic 850 clamp(22px, 4vw, 40px)/1.1 system-ui, sans-serif; text-shadow: 0 3px 16px #000b; text-align: center; opacity: 0; transition: opacity .25s; white-space: pre-line; }
+#hud-banner.on { opacity: 1; }
+#hud-wrong { position: absolute; left: 50%; top: 36%; transform: translateX(-50%); background: #b3261e; padding: 8px 18px; border-radius: 10px; font-weight: 800; font-size: 20px; }
+#countdown { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font: italic 900 clamp(80px, 18vw, 190px)/1 system-ui, sans-serif; color: var(--gold2); text-shadow: 0 6px 30px #000c; pointer-events: none; }
+#flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 70%, #fff6d8, #ffb36a 55%, #ff8a4a00 80%); }
+#toast { position: absolute; left: 50%; top: max(14px, 2.5vh); transform: translateX(-50%); background: var(--panel); border: 1px solid #ffffff33; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 650; z-index: 5; }
+
+/* ---------- Érintőgombok ---------- */
+#touch { position: absolute; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); display: flex; justify-content: space-around; padding: 0 8px; touch-action: none; z-index: 4; }
+#touch button { min-width: 58px; min-height: 58px; border: 0; border-radius: 12px; background: #ffcd69dd; color: #182334; font: 800 15px system-ui, sans-serif; touch-action: none; }
+@media (pointer: coarse) { .hud-bottom { bottom: 84px; } #minimap { bottom: 84px; width: 110px; height: 80px; } }
+@media (max-width: 640px) { .hud-big { font-size: 26px; } .hud-box { padding: 7px 11px; min-width: 96px; } #minimap { display: none; } .row { font-size: 15.5px; padding: 10px 11px; } .bar { width: 70px; } }
+@media (prefers-reduced-motion: reduce) { #hud-banner, #hud-turbo-fill { transition: none; } }
