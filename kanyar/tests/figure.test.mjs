@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { figurePoints, LEN } from '../js/core/figure.js';
 
 const figs = JSON.parse(readFileSync(new URL('../data/figures.json', import.meta.url))).figures;
-const exIds = new Set(JSON.parse(readFileSync(new URL('../data/exercises.json', import.meta.url))).exercises.map(e => e.id));
+const exIds = new Set(
+  JSON.parse(readFileSync(new URL('../data/exercises.json', import.meta.url))).exercises.map(e => e.id),
+);
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
 
 test('álló alapállás: fej fent, láb a talajon', () => {
@@ -28,9 +30,15 @@ test('minden ábra létező gyakorlathoz tartozik, és véges koordinátákat ad
       assert.ok(fr.label, id + ' felirat');
       const f = figurePoints(fr.pose);
       const pts = [f.pelvis, f.neck, f.head, ...f.armN, ...f.armF, ...f.legN, ...f.legF];
-      assert.ok(pts.every(p => Number.isFinite(p.x) && Number.isFinite(p.y)), id);
+      assert.ok(
+        pts.every(p => Number.isFinite(p.x) && Number.isFinite(p.y)),
+        id,
+      );
       assert.ok(f.box.x1 > f.box.x0 && f.box.y1 > f.box.y0, id);
-      assert.ok(pts.every(p => p.y <= f.ground + 0.01), id + ': semmi sincs a talaj alatt');
+      assert.ok(
+        pts.every(p => p.y <= f.ground + 0.01),
+        id + ': semmi sincs a talaj alatt',
+      );
     }
   }
 });

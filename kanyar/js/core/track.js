@@ -9,8 +9,8 @@ const KEY = [11, 12, 23, 24, 25, 26, 27, 28];
 /* Csak a szinte láthatatlan alakokat dobjuk el; a részben látható alakot követjük (a visszajátszáson így is van csontváz),
    a mérésből pedig a series.js szűri ki a bizonytalan képkockákat. */
 const MIN_VIS = 0.15;
-const MAX_JUMP = 0.15;   /* ennél nagyobb csípőugrás két képkocka között már másik ember (a kép méretéhez képest) */
-const MAX_GAP = 0.5;     /* ennyi másodpercnyi kiesés után a nyomvonal lezárul */
+const MAX_JUMP = 0.15; /* ennél nagyobb csípőugrás két képkocka között már másik ember (a kép méretéhez képest) */
+const MAX_GAP = 0.5; /* ennyi másodpercnyi kiesés után a nyomvonal lezárul */
 
 const visOf = p => KEY.reduce((a, i) => a + (p[i][3] ?? 1), 0) / KEY.length;
 const visible = p => visOf(p) >= MIN_VIS;
@@ -27,8 +27,15 @@ export function pickNearest(poses, prevHip) {
   const c = (poses || []).filter(p => p && visible(p));
   if (!c.length) return null;
   if (prevHip) {
-    let best = null, bd = Infinity;
-    for (const p of c) { const d = dist(hipOf(p), prevHip); if (d < bd) { bd = d; best = p; } }
+    let best = null,
+      bd = Infinity;
+    for (const p of c) {
+      const d = dist(hipOf(p), prevHip);
+      if (d < bd) {
+        bd = d;
+        best = p;
+      }
+    }
     if (bd <= MAX_JUMP * 2) return best;
   }
   return c.reduce((a, b) => (heightOf(b) > heightOf(a) ? b : a));
@@ -41,20 +48,30 @@ export function trackSubject(raw) {
     /* a még élő nyomvonalak és a jelöltek párosítása a legkisebb távolságok szerint */
     const live = tracks.filter(tr => f.t - tr.lastT <= MAX_GAP);
     const pairs = [];
-    for (const tr of live) for (const c of cands) { const d = dist(tr.lastHip, c.hip); if (d <= MAX_JUMP) pairs.push({ tr, c, d }); }
+    for (const tr of live)
+      for (const c of cands) {
+        const d = dist(tr.lastHip, c.hip);
+        if (d <= MAX_JUMP) pairs.push({ tr, c, d });
+      }
     pairs.sort((a, b) => a.d - b.d);
-    const usedT = new Set(), usedC = new Set();
+    const usedT = new Set(),
+      usedC = new Set();
     for (const { tr, c } of pairs) {
       if (usedT.has(tr) || usedC.has(c)) continue;
-      usedT.add(tr); usedC.add(c);
-      tr.points.set(f.t, c.p); tr.lastHip = c.hip; tr.lastT = f.t;
+      usedT.add(tr);
+      usedC.add(c);
+      tr.points.set(f.t, c.p);
+      tr.lastHip = c.hip;
+      tr.lastT = f.t;
     }
-    for (const c of cands) if (!usedC.has(c)) tracks.push({ points: new Map([[f.t, c.p]]), lastHip: c.hip, lastT: f.t });
+    for (const c of cands)
+      if (!usedC.has(c)) tracks.push({ points: new Map([[f.t, c.p]]), lastHip: c.hip, lastT: f.t });
   }
   /* pontszám: minden képkockán a magasság, a láthatósággal és a kép közepétől való távolsággal súlyozva */
   const score = tr => {
     let s = 0;
-    for (const p of tr.points.values()) s += heightOf(p) * visOf(p) * Math.max(0.1, 1 - 1.2 * Math.abs(hipOf(p)[0] - 0.5));
+    for (const p of tr.points.values())
+      s += heightOf(p) * visOf(p) * Math.max(0.1, 1 - 1.2 * Math.abs(hipOf(p)[0] - 0.5));
     return s;
   };
   const best = tracks.reduce((a, b) => (!a || score(b) > score(a) ? b : a), null);

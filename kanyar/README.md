@@ -94,3 +94,6 @@ A kezdőlap és a szekciók fotói (`img/*.webp`) erre az appra AI-val generált
 
 ## Tárolt adatok verziója
 A tárolt adatok formátumának van verziószáma (`js/core/migrate.js`, `DATA_VERSION`). Ha az adatok alakja megváltozik, növeld a számot, és vegyél fel egy átállító lépést a `MIGRATIONS` listába: induláskor sorban lefutnak. Ha a tárolt adat újabb, mint amit a futó kód ismer, az app frissítést kér, és nem ír az adatokra.
+
+## Kódformázás
+A `kanyar/` JavaScript- és CSS-fájljait a Prettier formázza (`kanyar/.prettierrc.json`, 120 karakteres sorhossz). Formázás: `npm run format:kanyar` a repó gyökeréből; a CI ellenőrzi (`npm run format:kanyar:check`). A generált fájlok, a `vendor/`, a `data/` és a `worker/` kimarad (`kanyar/.prettierignore`).

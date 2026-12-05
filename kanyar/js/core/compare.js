@@ -19,15 +19,18 @@ export function compareRuns(prev, cur) {
   if (!comparable(prev, cur)) return null;
   const rows = [];
   for (const id of Object.keys(cur.metrics)) {
-    const p = prev.metrics[id], c = cur.metrics[id];
+    const p = prev.metrics[id],
+      c = cur.metrics[id];
     if (!reliable(p) || !reliable(c)) continue;
-    const dp = distance(id, p.value), dc = distance(id, c.value);
+    const dp = distance(id, p.value),
+      dc = distance(id, c.value);
     let change = 'same';
     if (dp > 0 && dc === 0) change = 'better';
     else if (dp === 0 && dc > 0) change = 'worse';
     else if (dp > 0 && dc > 0) {
       /* mindkétszer a sávon kívül: az számít változásnak, ha a távolság legalább tizedével nőtt vagy csökkent */
-      if (dc < dp * 0.9) change = 'better'; else if (dc > dp * 1.1) change = 'worse';
+      if (dc < dp * 0.9) change = 'better';
+      else if (dc > dp * 1.1) change = 'worse';
     }
     rows.push({ id, from: p.band, to: c.band, change });
   }
@@ -51,7 +54,8 @@ export function syncPlan(durations, offsets) {
 }
 /* Egy rajzolt vonal dőlése a függőlegeshez képest, fokban (0 = függőleges, 90 = vízszintes). Képpontban mért végpontok. */
 export function lineAngle(p, q) {
-  const dx = q.x - p.x, dy = q.y - p.y;
+  const dx = q.x - p.x,
+    dy = q.y - p.y;
   if (!dx && !dy) return null;
-  return Math.round(Math.atan2(Math.abs(dx), Math.abs(dy)) * 180 / Math.PI);
+  return Math.round((Math.atan2(Math.abs(dx), Math.abs(dy)) * 180) / Math.PI);
 }

@@ -21,7 +21,12 @@ export async function runMigrations(api, target = DATA_VERSION, list = MIGRATION
   if (plan.newer) return { version: plan.from, newer: true, failed: null };
   let version = plan.from;
   for (const step of plan.steps) {
-    try { await step.run(api); } catch { if (version !== stored) await api.kvSet('dataVersion', version); return { version, newer: false, failed: step.to }; }
+    try {
+      await step.run(api);
+    } catch {
+      if (version !== stored) await api.kvSet('dataVersion', version);
+      return { version, newer: false, failed: step.to };
+    }
     version = step.to;
   }
   if (version !== stored) await api.kvSet('dataVersion', version);
