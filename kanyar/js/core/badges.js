@@ -3,20 +3,44 @@
 import { weeklyActivity, weekStreak, testProgress } from './progress.js';
 
 /* o: { items, profile, program, tests, quizPerfect, now } → [{ id, title, desc, earned, have, need }] */
-export function badges({ items = [], profile = null, program = null, tests = [], quizPerfect = false, now = Date.now() } = {}) {
+export function badges({
+  items = [],
+  profile = null,
+  program = null,
+  tests = [],
+  quizPerfect = false,
+  now = Date.now(),
+} = {}) {
   const count = k => items.filter(i => i.kind === k).length;
-  const testsDone = profile ? profile.done : 0, testsTotal = profile ? profile.total : tests.length;
-  const workouts = count('workout'), runs = count('snow'), days = count('day');
-  const done = program ? Object.keys(program.done || {}).length : 0, total = program ? program.program.weeks.length * 3 : 18;
+  const testsDone = profile ? profile.done : 0,
+    testsTotal = profile ? profile.total : tests.length;
+  const workouts = count('workout'),
+    runs = count('snow'),
+    days = count('day');
+  const done = program ? Object.keys(program.done || {}).length : 0,
+    total = program ? program.program.weeks.length * 3 : 18;
   const streak = weekStreak(items, now);
   const improved = testProgress(items, tests).filter(p => p.trend === 'better').length;
   const kneeTested = !!(profile && profile.scores && (profile.scores.drop_landing || profile.scores.sl_squat));
   const kneeOk = kneeTested && !profile.weak.includes('knee_control');
-  const B = (id, title, desc, have, need) => ({ id, title, desc, have: Math.min(have, need), need, earned: have >= need });
+  const B = (id, title, desc, have, need) => ({
+    id,
+    title,
+    desc,
+    have: Math.min(have, need),
+    need,
+    earned: have >= need,
+  });
   return [
     B('first_test', 'Első lépés', 'Az első felmérő teszt megvan.', testsDone, 1),
     B('assessment', 'Teljes felmérés', 'Mind a nyolc felmérő teszt kész.', testsDone, testsTotal || 8),
-    B('knee_ok', 'Stabil térd', 'A térdkontroll rendben van a felmérés szerint (leérkezés vagy egylábas guggolás).', kneeOk ? 1 : 0, 1),
+    B(
+      'knee_ok',
+      'Stabil térd',
+      'A térdkontroll rendben van a felmérés szerint (leérkezés vagy egylábas guggolás).',
+      kneeOk ? 1 : 0,
+      1,
+    ),
     B('improved', 'Fejlődés', 'Egy újramért teszt jobb lett, mint az első.', improved, 1),
     B('first_workout', 'Elindultál', 'Az első vezetett edzés kész.', workouts, 1),
     B('program_half', 'Félúton', 'A 6 hetes program fele kész.', done, Math.ceil(total / 2)),

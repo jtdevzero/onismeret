@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kart Racer</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="./src/host/host.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "qrcode-generator": "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.mjs"
+} }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" defer></script>
+</head>
+<body>
+<canvas id="game" aria-label="Kart Racer játéktér"></canvas>
+<div id="loading">Pálya betöltése…</div>
+
+<section id="lobby" class="panel">
+  <header>
+    <h1>Kart Racer <span>Turbó Brigád</span></h1>
+    <p id="net-status" data-state="warn">Kapcsolódás a szerverhez…</p>
+  </header>
+  <div class="join">
+    <canvas id="qr" width="220" height="220" aria-label="QR-kód a csatlakozáshoz"></canvas>
+    <div class="how">
+      <p class="step">1. Olvasd be a QR-kódot a telefonoddal, vagy nyisd meg:</p>
+      <p id="join-url" class="url">…</p>
+      <p class="step">2. Szobakód:</p>
+      <p id="room-code" class="code">––––</p>
+      <p class="step">3. Válassz karaktert a telefonon, és tartsd a telefont kormányként.</p>
+    </div>
+  </div>
+  <p id="lobby-track" class="track"></p>
+  <ul id="players"></ul>
+  <p id="lobby-settings" class="settings"></p>
+  <p id="start-hint" class="hint"></p>
+  <button id="solo-btn" class="solo-btn" type="button" hidden>Nincs TV? Játssz ezen a telefonon</button>
+  <p class="keys">Billentyűzet: K = billentyűzetes játékos · ← → karakter · T = pálya · M = mód · 1/2/3 nehézség · A = AI be/ki · N = zene · Enter = indítás · vezetés: nyilak, Szóköz drift, E/Q tárgy, R vissza a pályára</p>
+</section>
+
+<section id="solo" class="panel" hidden>
+  <header class="solo-head">
+    <h1>Kart Racer <span>egyjátékos</span></h1>
+  </header>
+  <div id="solo-hero" class="solo-hero"></div>
+  <div id="solo-chars" class="solo-chars"></div>
+  <h3>Pálya</h3>
+  <div id="solo-tracks" class="solo-tracks"></div>
+  <div class="seg" id="solo-mode"><button type="button" data-v="race">Verseny</button><button type="button" data-v="timetrial">Időfutam</button></div>
+  <div class="seg" id="solo-diff"><button type="button" data-v="konnyu">Könnyű</button><button type="button" data-v="normal">Normál</button><button type="button" data-v="nehez">Nehéz</button></div>
+  <button id="solo-start" class="big primary" type="button">Rajt!</button>
+  <p class="small">Fordítsd fekvőbe, és fogd két kézzel, mint egy kormányt: döntéssel kanyarodsz, a gáz automatikus. A gombok helyett a kormány a Menü melletti kapcsolóval állítható.</p>
+  <a class="small" href="./play/">Van TV? Ott nyisd meg a játékot, és csatlakozz telefonnal kontrollerként.</a>
+</section>
+
+<div id="hud"></div>
+<div id="touchpad" hidden></div>
+<div id="rotate" class="rotate"><p>Fordítsd a telefont fekvő helyzetbe</p></div>
+<div id="countdown" hidden></div>
+<canvas id="minimap" width="220" height="200" hidden></canvas>
+<p id="fps">– fps</p>
+
+<section id="results" class="panel" hidden>
+  <h2>Eredmények</h2>
+  <table>
+    <thead><tr><th>Hely</th><th>Versenyző</th><th>Idő</th><th>Legjobb kör</th></tr></thead>
+    <tbody id="results-body"></tbody>
+  </table>
+  <p id="results-record" class="record"></p>
+  <div class="res-actions"><button id="res-again" class="big primary" type="button">Visszavágó</button><button id="res-menu" class="big" type="button">Menü</button></div>
+  <p class="hint">Visszavágó: a házigazda telefonján, vagy Enter · Vissza a lobbiba: Esc</p>
+</section>
+
+<section id="error" class="panel" hidden>
+  <h2>Hiba történt</h2>
+  <p></p>
+</section>
+
+<script>
+  // Saját, szűkebb hatókörű service worker: így a főoldal gyorsítótára nem ragasztja be a játék régi fájljait.
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+<script type="module" src="./src/host/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "napfeny",
+    "file": "track01.json",
+    "name": "Neon Nexus",
+    "theme": "city",
+    "desc": "Éjszakai neonváros felhőkarcolókkal, hologram-reklámokkal és egy ugratóval."
+  },
+  {
+    "id": "fenyves",
+    "file": "track02.json",
+    "name": "Kristályhágó",
+    "theme": "crystal",
+    "desc": "Kanyargós hegyi út világító kristályok között, 12 méter szintkülönbséggel."
+  },
+  {
+    "id": "kaktusz",
+    "file": "track03.json",
+    "name": "Szintwave-sivatag",
+    "theme": "synth",
+    "desc": "Retró nap a láthatáron, neon kaktuszok, két ugrató."
+  }
+]

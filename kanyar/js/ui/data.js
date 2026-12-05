@@ -1,8 +1,22 @@
 /* A tartalom (gyakorlatok, leckék, hibakatalógus) betöltése és a közös állapot. */
-import { kvGet, kvSet } from './store.js';
+import { kvGet, kvSet, itemsAll, itemPut } from './store.js';
+import { runMigrations } from '../core/migrate.js';
 
-export const D = { exercises: null, lessons: null, faults: null, figures: {}, slope: null, safety: null, beginner: null, ex: {}, lesson: {} };
-export const S = { settings: null }; /* beállítások: { sport, level, stance, health: { pain }, accepted, ai: { url, code } } */
+export const D = {
+  exercises: null,
+  lessons: null,
+  faults: null,
+  figures: {},
+  slope: null,
+  safety: null,
+  beginner: null,
+  ex: {},
+  lesson: {},
+};
+export const S = {
+  settings: null,
+  schema: null,
+}; /* beállítások: { sport, level, stance, health: { pain }, accepted, ai: { url, code } } */
 
 const DATA = new URL('../../data/', import.meta.url);
 async function load(name) {
@@ -12,10 +26,20 @@ async function load(name) {
 }
 export async function loadData() {
   let figures;
-  [D.exercises, D.lessons, D.faults, figures, D.slope, D.safety, D.beginner] = await Promise.all([load('exercises.json'), load('lessons.json'), load('faults.json'), load('figures.json'), load('slope.json'), load('safety.json'), load('beginner.json')]);
+  [D.exercises, D.lessons, D.faults, figures, D.slope, D.safety, D.beginner] = await Promise.all([
+    load('exercises.json'),
+    load('lessons.json'),
+    load('faults.json'),
+    load('figures.json'),
+    load('slope.json'),
+    load('safety.json'),
+    load('beginner.json'),
+  ]);
   D.figures = figures.figures;
   D.ex = Object.fromEntries(D.exercises.exercises.map(e => [e.id, e]));
   D.lesson = Object.fromEntries(D.lessons.lessons.map(l => [l.id, l]));
+  /* a tárolt adatok formátumának ellenőrzése és szükség esetén átállítása, mielőtt bármi olvasná őket */
+  S.schema = await runMigrations({ kvGet, kvSet, itemsAll, itemPut });
   S.settings = await kvGet('settings', null);
 }
 export async function saveSettings(patch) {
@@ -25,4 +49,7 @@ export async function saveSettings(patch) {
 }
 export const sportName = s => (s === 'snowboard' ? 'Snowboard' : 'Sí');
 export const levelName = (sport, level) => (D.lessons.levels[sport] || [])[level - 1] || '';
-export const lessonsFor = (sport, kind, level) => D.lessons.lessons.filter(l => l.kind === kind && (l.sport === sport || l.sport === 'both') && (level == null || l.level === level));
+export const lessonsFor = (sport, kind, level) =>
+  D.lessons.lessons.filter(
+    l => l.kind === kind && (l.sport === sport || l.sport === 'both') && (level == null || l.level === level),
+  );

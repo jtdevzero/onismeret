@@ -19,7 +19,16 @@ export function figurePoints(pose) {
   };
   const arm = a => limb(shoulder, a || [5, 5], [LEN.upper, LEN.fore]);
   const leg = l => limb(pelvis, l || [0, 0, 90], [LEN.thigh, LEN.shin, LEN.foot]);
-  const pts = { pelvis, neck, shoulder, head, armN: arm(pose.aN), armF: arm(pose.aF), legN: leg(pose.lN), legF: leg(pose.lF) };
+  const pts = {
+    pelvis,
+    neck,
+    shoulder,
+    head,
+    armN: arm(pose.aN),
+    armF: arm(pose.aF),
+    legN: leg(pose.lN),
+    legF: leg(pose.lF),
+  };
   /* a talaj a legalsó pont alatt (a fejnél a koponya alja számít); ugrásnál lejjebb */
   const all = [pelvis, neck, ...pts.armN, ...pts.armF, ...pts.legN, ...pts.legF, { x: head.x, y: head.y + LEN.head }];
   const ground = Math.max(...all.map(p => p.y)) + (pose.lift || 0);

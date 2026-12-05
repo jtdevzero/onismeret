@@ -1,0 +1,11 @@
+# generált fájlok (a build.py állítja elő)
+index.html
+sw.js
+# vendorolt pózbecslő
+vendor/
+# adatfájlok és a Worker: kézzel szerkesztett, külön kezelt tartalom
+data/
+worker/
+src/
+*.md
+*.webmanifest
