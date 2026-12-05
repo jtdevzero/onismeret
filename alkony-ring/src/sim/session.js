@@ -9,7 +9,7 @@ import { createRecorder } from './ghost.js';
 const IDLE = { throttle: 0, brake: 0, steer: 0, drift: false };
 
 // opts: { mode: 'trial' | 'race', track, def, cfg, laps, difficulty, items, seed,
-//         player: { id, name, char, stats }, opponents: [{ id, name, char, stats }] }
+//         players: [{ id, name, char, stats }] (emberi játékosok; régi alak: player), opponents: [{ id, name, char, stats }] }
 export function createSession(opts) {
   const { mode, track, def, difficulty = 'normal', seed = 1 } = opts;
   const trial = mode === 'trial';
@@ -18,14 +18,17 @@ export function createSession(opts) {
   let rs = (seed * 2654435761) >>> 0;
   const rand = () => { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 4294967296; };
 
-  const list = trial ? [opts.player] : [opts.player, ...(opts.opponents || [])];
+  const people = (opts.players || [opts.player]).slice(0, trial ? 1 : 4);
+  const bots = trial ? [] : (opts.opponents || []);
+  const list = [...people, ...bots];
   const slots = gridSlots(track, list.length, cfg);
   const racers = list.map((r, i) => {
-    // a játékos a rajtrács végéről indul, a gépi ellenfelek elé kell kerülnie
-    const slot = trial ? { index: slots[0].index, lateral: 0 } : slots[i === 0 ? list.length - 1 : i - 1];
-    const brain = i === 0 ? null : createAiBrain(seed * 7 + i, difficulty, cfg);
+    // az emberek a rajtrács végéről indulnak, a gépi ellenfeleket meg kell előzniük
+    const isHuman = i < people.length;
+    const slot = trial ? { index: slots[0].index, lateral: 0 } : slots[isHuman ? bots.length + i : i - people.length];
+    const brain = isHuman ? null : createAiBrain(seed * 7 + i, difficulty, cfg);
     return {
-      id: r.id, name: r.name, char: r.char, human: i === 0,
+      id: r.id, name: r.name, char: r.char, human: isHuman, prevItemBtn: false,
       state: createKartState(track, slot.index, slot.lateral, r.stats || null),
       brain, item: null, rolling: 0, pending: null,
       // a gépi ellenfél ekkor lép a gázra a visszaszámlálás alatt (a jobbak néha rajtturbót kapnak)
@@ -38,22 +41,23 @@ export function createSession(opts) {
   const items = itemsOn ? createItems(track, def, cfg) : null;
 
   const s = {
-    mode, trial, cfg, dt, track, race, player, items, events: [],
+    mode, trial, cfg, dt, track, race, player, humans: race.racers.filter(r => r.human), items, events: [],
     best: null,            // a futam legjobb szabályos köre: { time, ghost }
     lastLap: null,
     steps: 0,
-    prevItemBtn: false,
   };
   let recorder = null;
 
-  // input: a játékos bemenete erre a lépésre: { throttle, brake, steer, drift, item, reset }
+  // input: a játékos bemenete erre a lépésre: { throttle, brake, steer, drift, item, reset };
+  // több játékosnál Map (azonosító → bemenet). Akinek nincs bemenete, az áll.
   s.step = function step(input = IDLE) {
+    const inputOf = input instanceof Map ? (r => input.get(r.id) || IDLE) : (r => (r === player ? input : IDLE));
     const R = race.racers, states = R.map(r => r.state);
     const inputs = new Map();
     const racing = race.phase === 'race' || race.phase === 'results';
     for (const r of R) {
       let inp;
-      if (r.human && !r.finished) inp = input;
+      if (r.human && !r.finished) inp = inputOf(r);
       else if (race.phase === 'countdown') inp = { ...IDLE, throttle: race.time >= r.startAt ? 1 : 0 };
       else {
         if (!r.brain) r.brain = createAiBrain(seed * 7 + 99, 'normal', cfg); // célba ért játékos: levezető kör
@@ -62,7 +66,7 @@ export function createSession(opts) {
       inputs.set(r.id, inp);
       if (!racing) continue;
       if (r.stalled && race.time < cfg.RACE.stallTime) inp = { ...inp, throttle: 0 };
-      if (r.human && !r.finished && input.reset) respawnAtCheckpoint(r, race, track, cfg);
+      if (r.human && !r.finished && inp.reset) respawnAtCheckpoint(r, race, track, cfg);
       if (r.brain && r.brain.wantReset) { r.brain.wantReset = false; respawnAtCheckpoint(r, race, track, cfg); }
       stepKart(r.state, inp, track, cfg, dt);
     }
@@ -70,14 +74,14 @@ export function createSession(opts) {
       for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) collideKarts(R[i].state, R[j].state, cfg);
     }
     if (racing && items) {
-      const btn = !!input.item;
-      if (btn && !s.prevItemBtn && !player.finished && player.item) {
-        const dir = player.item === 'oil' ? (input.throttle > 0.5 && input.brake < 0.5 && input.steer === 0 && input.drift ? 'forward' : 'back') : (input.brake > 0.5 ? 'back' : 'forward');
-        useItem(items, player, dir, track, cfg);
-      }
-      s.prevItemBtn = btn;
       for (const r of R) {
-        if (r.human && !r.finished) continue;
+        if (r.human && !r.finished) {
+          // tárgy használata a gomb lenyomásának pillanatában; fékkel együtt hátrafelé megy
+          const inp = inputOf(r), btn = !!inp.item;
+          if (btn && !r.prevItemBtn && r.item) useItem(items, r, r.item === 'oil' ? (inp.brake > 0.5 ? 'forward' : 'back') : (inp.brake > 0.5 ? 'back' : 'forward'), track, cfg);
+          r.prevItemBtn = btn;
+          continue;
+        }
         if (!r.item) { r.brain.itemTimer = 0; continue; }
         r.brain.itemTimer += dt;
         if (r.brain.itemTimer < 0.8 + r.brain.reaction * 2) continue;

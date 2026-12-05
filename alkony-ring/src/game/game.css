@@ -75,3 +75,29 @@ table.results td.num { text-align: right; }
 @media (pointer: coarse) { .hud-bottom { bottom: 84px; } #minimap { bottom: 84px; width: 110px; height: 80px; } }
 @media (max-width: 640px) { .hud-big { font-size: 26px; } .hud-box { padding: 7px 11px; min-width: 96px; } #minimap { display: none; } .row { font-size: 15.5px; padding: 10px 11px; } .bar { width: 70px; } }
 @media (prefers-reduced-motion: reduce) { #hud-banner, #hud-turbo-fill { transition: none; } }
+
+/* ---------- Több játékos: váró és osztott képernyős HUD ---------- */
+.lobby { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin: 4px 0 10px; }
+.lobby-join { display: grid; gap: 4px; justify-items: center; max-width: 220px; text-align: center; }
+.lobby-qr { border-radius: 8px; }
+.lobby-code { font: 800 20px system-ui, sans-serif; letter-spacing: .08em; color: var(--gold2); }
+.lobby-url { font-size: 12.5px; color: #c9d4ea; overflow-wrap: anywhere; }
+.lobby-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.lobby-list li { display: grid; grid-template-columns: 14px auto 1fr; gap: 8px; align-items: center; background: #ffffff12; border-radius: 9px; padding: 7px 10px; }
+.lobby-list i { width: 14px; height: 14px; border-radius: 50%; }
+.lobby-list span { color: #c9d4ea; font-size: 13px; text-align: right; }
+@media (max-width: 560px), (max-height: 420px) { .lobby { grid-template-columns: 1fr; } .lobby-qr { max-height: 110px; width: auto !important; } }
+#hud.split .hud-box, #hud.split .hud-bottom, #hud.split #minimap, #hud.split #hud-wrong { display: none; }
+#split { position: absolute; inset: 0; pointer-events: none; font-variant-numeric: tabular-nums; }
+.vhud { position: absolute; box-shadow: inset 0 0 0 1px #0d1830; }
+.v-top { position: absolute; left: 8px; top: 8px; display: flex; gap: 8px; align-items: baseline; background: #0d1830cc; border-left: 4px solid var(--pc); border-radius: 8px; padding: 4px 9px; font-size: 14px; }
+.v-name { color: var(--pc); }
+.v-place { font-weight: 800; }
+.v-item { position: absolute; right: 8px; top: 8px; background: #0d1830cc; border: 2px solid var(--gold); border-radius: 8px; padding: 3px 8px; font-weight: 700; font-size: 14px; }
+.v-turbo { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: min(200px, 60%); height: 18px; border-radius: 9px; background: #0d1830cc; border: 2px solid #ffffff33; overflow: hidden; }
+.v-turbo i { position: absolute; inset: 0 auto 0 0; width: 0; background: #c7d3ea; }
+.v-turbo.t1 i { background: #5ec8f5; } .v-turbo.t2 i { background: var(--gold); } .v-turbo.boost i { background: linear-gradient(90deg, var(--coral), var(--gold)); }
+.v-turbo span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 11px system-ui, sans-serif; text-transform: uppercase; text-shadow: 0 1px 3px #000a; }
+.v-banner { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); background: #0d1830d9; border-radius: 10px; padding: 6px 14px; font-weight: 800; font-size: 18px; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.v-banner.on { opacity: 1; }
+.v-wrong { position: absolute; left: 50%; top: 56%; transform: translateX(-50%); background: var(--coral); color: #1c1014; font-weight: 800; border-radius: 8px; padding: 4px 12px; }

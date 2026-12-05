@@ -19,6 +19,8 @@ import { createKartModel, preloadModels } from '../view/kart.js';
 import { createEffects } from '../view/effects.js';
 import { createAudio } from '../view/audio.js';
 import { createSkidMarks } from '../view/skid.js';
+import { createPhoneHost } from '../net/phones.js';
+import { drawQR } from '../net/qr.js';
 
 const $ = id => document.getElementById(id);
 const cfg = JSON.parse(JSON.stringify({ ...CFG }));
@@ -60,14 +62,14 @@ async function boot() {
   const fx = createEffects(scene);
   const skid = createSkidMarks(scene);
   const audio = createAudio();
-  const cam = createChaseCamera(cfg);
+  const cams = [0, 1, 2, 3].map(() => createChaseCamera(cfg)); // játékosonként egy kamera (osztott képernyő)
   const orbitCam = new THREE.PerspectiveCamera(55, 1, 1, 3000);
   const kartGroup = new THREE.Group(), itemGroup = new THREE.Group();
   scene.add(kartGroup, itemGroup);
 
   const applySettings = () => {
     audio.setVolumes({ master: settings.volMaster, engine: settings.volEngine, sfx: settings.volSfx, music: settings.volMusic });
-    cam.options({ shake: settings.shake, motion: settings.motion });
+    for (const c of cams) c.options({ shake: settings.shake, motion: settings.motion });
     view.setQuality(settings.gfx, trackView.decor);
   };
   applySettings();
@@ -110,6 +112,67 @@ async function boot() {
   const rng = (key, label, min = 0, max = 1, step = 0.1, format) => ({ kind: 'range', key, label, min, max, step, format, get: () => settings[key], set: v => { settings[key] = v; } });
 
   let screen = 'menu';          // 'menu' | 'play'
+
+  // ---------- Játékosok: billentyűzet, külön kontrollerek, telefonok ----------
+  const transport = params.get('net') === 'local' ? 'local' : 'peer';
+  const padPlayers = new Set();   // külön játékosként beszállt kontrollerek (gamepad index)
+  let localOn = true, lobbyDirty = false, stateKey = '', stateTime = 0, phoneHudTime = 0;
+  const phoneActs = [];
+  const phones = createPhoneHost({
+    cfg, transport, characters: CHARACTERS.map(c => c.id),
+    onChange: () => { lobbyDirty = true; stateKey = ''; },
+    onAction: (cid, a) => phoneActs.push({ cid, a }),
+  });
+  const PLAYER_COLORS = ['#ffcd69', '#7ff5e2', '#ff9d8a', '#c9a0ff'];
+  // A futam emberi résztvevői, legfeljebb négyen. Ha senki más nincs, a billentyűzetes játékos mindig indul.
+  function roster() {
+    const out = [], used = new Set();
+    const take = pref => { const c = CHARACTERS.find(x => x.id === pref && !used.has(x.id)) || CHARACTERS.find(x => !used.has(x.id)); used.add(c.id); return c; };
+    const ph = phones.list.filter(x => x.connected);
+    if (localOn || (!ph.length && !padPlayers.size)) { const c = take(settings.character); out.push({ id: 'p1', kind: 'local', name: c.name, char: c.id, stats: c.stats, via: 'billentyűzet' }); }
+    for (const idx of padPlayers) { const c = take(null); out.push({ id: 'pad' + idx, kind: 'pad', pad: idx, name: c.name, char: c.id, stats: c.stats, via: `${idx + 1}. kontroller` }); }
+    for (const x of ph) { const c = take(x.char); out.push({ id: 'ph-' + x.cid, kind: 'phone', cid: x.cid, name: x.name, char: c.id, stats: c.stats, via: 'telefon' }); }
+    return out.slice(0, cfg.NET.maxPlayers);
+  }
+  function joinUrl() {
+    const u = new URL('play/', location.href);
+    u.search = ''; u.hash = '';
+    u.searchParams.set('r', phones.code);
+    if (transport === 'local') u.searchParams.set('net', 'local');
+    return u.href;
+  }
+  let lobbyEl = null, lobbyQr = '';
+  function renderLobby(el) {
+    if (!lobbyEl) {
+      lobbyEl = document.createElement('div');
+      lobbyEl.className = 'lobby';
+      lobbyEl.innerHTML = '<div class="lobby-join"><canvas class="lobby-qr" hidden></canvas><div class="lobby-code"></div><div class="lobby-url"></div></div><ol class="lobby-list"></ol>';
+    }
+    if (lobbyEl.parentNode !== el) { el.innerHTML = ''; el.append(lobbyEl); }
+    const qr = lobbyEl.querySelector('.lobby-qr'), code = lobbyEl.querySelector('.lobby-code'), url = lobbyEl.querySelector('.lobby-url');
+    const ready = phones.status === 'ready' || phones.status === 'reconnecting';
+    qr.hidden = !ready;
+    if (ready) {
+      const link = joinUrl();
+      if (lobbyQr !== link) { lobbyQr = link; try { drawQR(qr, link, 150); } catch { qr.hidden = true; } }
+      code.textContent = `Szobakód: ${phones.code}`;
+      const local = /^(localhost|127\.|\[::1\])/.test(location.hostname);
+      url.textContent = local ? 'Ez a cím csak ezen a gépen él. Telefonhoz a játéknak a hálózaton, HTTPS-címen kell futnia.' : `Olvasd be a kódot a telefonnal, vagy nyisd meg: ${link.replace(/^https?:\/\//, '')}`;
+    } else {
+      code.textContent = phones.status === 'starting' ? 'Kapcsolódás…' : phones.status === 'error' ? 'Nem sikerült kapcsolódni' : 'Telefonok: kikapcsolva';
+      url.textContent = phones.status === 'error' ? 'A telefonos kapcsolathoz internet kell. A kontrollerek és a billentyűzet enélkül is működnek.' : 'A telefonok fogadását az alábbi gombbal kapcsolod be.';
+    }
+    const list = lobbyEl.querySelector('.lobby-list');
+    list.innerHTML = '';
+    roster().forEach((h, i) => {
+      const li = document.createElement('li');
+      const dot = document.createElement('i'); dot.style.background = PLAYER_COLORS[i];
+      const b = document.createElement('b'); b.textContent = h.name;
+      const sp = document.createElement('span'); sp.textContent = h.kind === 'phone' ? `telefon · ${characterById(h.char).name}` : h.via;
+      li.append(dot, b, sp);
+      list.append(li);
+    });
+  }
   let session = null, mode = 'trial', paused = false, pauseNote = '', settingsBack = 'main';
   let sessionCount = 0, resultRows = null, resultHead = '';
 
@@ -133,12 +196,24 @@ async function boot() {
     },
     rows: [
       { kind: 'button', key: 'trial', label: 'Időfutam', value: () => 'szellemgokarttal', action: () => start('trial') },
-      { kind: 'button', key: 'race', label: 'Gyors verseny', value: () => `${settings.laps} kör · 3 ellenfél`, action: () => start('race') },
+      { kind: 'button', key: 'race', label: 'Gyors verseny', value: () => { const n = roster().length; return n > 1 ? `${settings.laps} kör · ${n} játékos` : `${settings.laps} kör · 3 ellenfél`; }, action: () => start('race') },
       opt('character', 'Versenyző', CHARACTERS.map(c => ({ value: c.id, label: c.name }))),
       opt('difficulty', 'Ellenfelek', Object.entries(DIFF_LABEL).map(([value, label]) => ({ value, label }))),
       rng('laps', 'Körök száma', 1, 5, 1, v => `${v}`),
       tog('items', 'Tárgydobozok'),
+      { kind: 'button', key: 'lobby', label: 'Játékosok és telefonok', value: () => `${roster().length} játékos`, action: () => menus.show('lobby') },
       { kind: 'button', key: 'settings', label: 'Beállítások', action: () => { settingsBack = 'main'; menus.show('settings'); } },
+    ],
+  });
+  menus.define({
+    id: 'lobby', title: 'Játékosok és telefonok',
+    note: () => 'Legfeljebb 4 játékos, osztott képernyőn. Kontrollerrel az Ⓧ gombbal szállsz be vagy ki; a telefon a QR-kóddal csatlakozik.',
+    extra: renderLobby,
+    rows: [
+      { kind: 'button', key: 'go', label: 'Verseny indítása', value: () => { const n = roster().length; return `${n} játékos · ${Math.max(0, cfg.RACE.racers - n)} gépi ellenfél`; }, action: () => start('race') },
+      { kind: 'button', key: 'phones', label: 'Telefonok fogadása', value: () => ({ off: 'Bekapcsolás', starting: 'Kapcsolódás…', ready: `Be · ${phones.code}`, reconnecting: 'Újracsatlakozás…', error: 'Újrapróbálás' }[phones.status] || ''), action: () => { phones.start(); } },
+      { kind: 'toggle', key: 'local', label: 'Billentyűzetes játékos', get: () => localOn, set: v => { localOn = v; } },
+      { kind: 'button', key: 'back', label: 'Vissza', action: () => menus.show('main', 'lobby') },
     ],
   });
   menus.define({
@@ -178,7 +253,7 @@ async function boot() {
       for (const r of resultRows) {
         const tr = document.createElement('tr');
         if (r.human) tr.className = 'me';
-        for (const [text, cls] of [[`${r.place}.`, ''], [r.human ? `${r.name} (te)` : r.name, ''], [r.time == null ? 'nem ért célba' : fmtTime(r.time), 'num'], [fmtTime(r.best), 'num']]) {
+        for (const [text, cls] of [[`${r.place}.`, ''], [r.human ? (r.solo ? `${r.name} (te)` : `${r.name} · ${r.via}`) : r.name, ''], [r.time == null ? 'nem ért célba' : fmtTime(r.time), 'num'], [fmtTime(r.best), 'num']]) {
           const td = document.createElement('td');
           td.textContent = text;
           if (cls) td.className = cls;
@@ -254,7 +329,8 @@ async function boot() {
   let ghostModel = null, ghostPos = null, activeGhost = null;
   let boxMeshes = [], projMeshes = new Map(), hazardMeshes = new Map();
   const stepper = createStepper(DT);
-  let pending = { reset: false };
+  let views = [];               // emberi játékosonként: { rr, src, racer, cam, hint, el, lost }
+  const pending = new Map();    // visszahelyezési kérések (játékos-azonosító → igaz)
   let lastCount = -1, nextCp = -1, wasPad = false;
 
   const boxGeo = new THREE.BoxGeometry(1.5, 1.5, 1.5), boxMat = new THREE.MeshStandardMaterial({ color: '#ffcd69', emissive: '#8a5a12', roughness: 0.3, metalness: 0.2, transparent: true, opacity: 0.9 });
@@ -278,17 +354,20 @@ async function boot() {
     mode = m;
     clearSession();
     sessionCount++;
-    const me = characterById(settings.character);
-    const others = CHARACTERS.filter(c => c.id !== me.id);
-    const pick = [0, 1, 2].map(i => others[(sessionCount * 3 + i * 2) % others.length]).filter((c, i, a) => a.indexOf(c) === i);
-    while (pick.length < 3) pick.push(others.find(c => !pick.includes(c)));
+    const people = m === 'trial' ? roster().slice(0, 1) : roster();
+    const others = CHARACTERS.filter(c => !people.some(h => h.char === c.id));
+    const nBots = m === 'trial' ? 0 : Math.max(0, cfg.RACE.racers - people.length);
+    const pick = [];
+    for (let i = 0; pick.length < nBots && i < others.length * 3; i++) { const c = others[(sessionCount * 3 + i * 2) % others.length]; if (!pick.includes(c)) pick.push(c); }
+    for (const c of others) if (pick.length < nBots && !pick.includes(c)) pick.push(c);
     session = createSession({
       mode, track, def, cfg, laps: settings.laps, difficulty: settings.difficulty, items: settings.items, seed: sessionCount,
-      player: { id: 'p1', name: me.name, char: me.id, stats: me.stats },
+      players: people.map(h => ({ id: h.id, name: h.name, char: h.char, stats: h.stats })),
       opponents: pick.map((c, i) => ({ id: 'ai' + (i + 1), name: c.name, char: c.id, stats: c.stats })),
     });
     for (const rr of session.race.racers) {
-      const model = createKartModel(characterById(rr.char), rr.human ? '#ffcd69' : null);
+      const hi = session.humans.indexOf(rr);
+      const model = createKartModel(characterById(rr.char), hi >= 0 ? PLAYER_COLORS[hi] : null);
       kartGroup.add(model.root);
       const st = rr.state;
       racers.push({ rr, model, prev: { x: st.x, y: st.y, z: st.z, h: st.h }, render: { x: st.x, y: st.y, z: st.z, h: st.h }, wasBoost: false, shield: null });
@@ -308,16 +387,19 @@ async function boot() {
       kartGroup.add(ghostModel.root);
       activeGhost = savedGhost;
     }
+    views = session.humans.map((rr, i) => ({ rr, src: people[i], racer: racers.find(r => r.rr === rr), cam: cams[i], hint: -1, el: null, lost: false, bannerTimer: 0 }));
+    buildSplitHud();
     stepper.reset();
-    cam.snap();
-    pending = { reset: false };
+    for (const c of cams) c.snap();
+    pending.clear();
+    phoneActs.length = 0;
     lastCount = -1; nextCp = -1;
     paused = false; pauseNote = '';
     screen = 'play';
     menus.hide();
     $('title').hidden = true;
     $('hud').hidden = false;
-    $('touch').hidden = !coarse;
+    $('touch').hidden = !(coarse && views.some(v => v.src.kind === 'local'));
     hud.count.hidden = true;
     hud.wrong.hidden = true;
     hud.banner.classList.remove('on');
@@ -325,6 +407,36 @@ async function boot() {
     if (audio.enabled) audio.music(true);
     if (mode === 'trial') banner(records.lap ? `Időfutam · verd meg: ${fmtTime(records.lap)}` : 'Időfutam · fuss egy szabályos kört', 2600);
   }
+
+  // Osztott képernyő: játékosonként egy kis HUD a saját képrészén
+  function buildSplitHud() {
+    const root = $('split');
+    root.innerHTML = '';
+    const multi = views.length > 1;
+    $('hud').classList.toggle('split', multi);
+    root.hidden = !multi;
+    if (!multi) return;
+    const lay = view.layout(views.length);
+    views.forEach((v, i) => {
+      const vp = lay[i], el = document.createElement('div');
+      el.className = 'vhud';
+      el.style.cssText = `left:${vp.x * 100}%;top:${(1 - vp.y - vp.h) * 100}%;width:${vp.w * 100}%;height:${vp.h * 100}%;--pc:${PLAYER_COLORS[i]}`;
+      el.innerHTML = '<div class="v-top"><b class="v-name"></b><span class="v-place"></span><span class="v-lap"></span></div><div class="v-item" hidden></div><div class="v-turbo"><i></i><span></span></div><div class="v-banner"></div><div class="v-wrong" hidden>Rossz irány!</div>';
+      el.querySelector('.v-name').textContent = v.rr.name;
+      root.append(el);
+      v.el = { place: el.querySelector('.v-place'), lap: el.querySelector('.v-lap'), item: el.querySelector('.v-item'), turbo: el.querySelector('.v-turbo'), fill: el.querySelector('.v-turbo i'), label: el.querySelector('.v-turbo span'), banner: el.querySelector('.v-banner'), wrong: el.querySelector('.v-wrong') };
+    });
+  }
+  // Üzenet egy játékosnak: egyedül a nagy felirat, osztott képernyőn a saját képrészén
+  function say(v, text, ms = 1800) {
+    if (!v) return;
+    if (views.length === 1) { banner(text, ms); return; }
+    v.el.banner.textContent = text;
+    v.el.banner.classList.add('on');
+    clearTimeout(v.bannerTimer);
+    v.bannerTimer = setTimeout(() => v.el.banner.classList.remove('on'), ms);
+  }
+  const viewOf = id => views.find(v => v.rr.id === id);
 
   function pause(note = '') {
     if (screen !== 'play' || paused) return;
@@ -344,7 +456,8 @@ async function boot() {
   }
   function toMenu() {
     clearSession();
-    session = null;
+    session = null; views = [];
+    $('split').hidden = true;
     screen = 'menu';
     paused = false;
     audio.music(false);
@@ -357,14 +470,19 @@ async function boot() {
   document.addEventListener('visibilitychange', () => { if (document.hidden && screen === 'play' && !paused && session.race.phase !== 'results') pause(); });
 
   function showResults() {
-    const race = session.race, me = session.player;
+    const race = session.race, me = session.player, solo = views.length === 1;
     resultRows = [...race.racers].sort((a, b) => a.place - b.place).map(r => ({
-      place: r.place, name: r.name, human: r.human, time: r.finished ? r.finishTime : null, best: r.lapTimes.length ? Math.min(...r.lapTimes) : null,
+      place: r.place, name: r.name, human: r.human, solo, via: r.human ? viewOf(r.id).src.via : '', time: r.finished ? r.finishTime : null, best: r.lapTimes.length ? Math.min(...r.lapTimes) : null,
     }));
-    const key = String(race.laps);
-    let rec = '';
-    if (me.finished && (!records.race[key] || me.finishTime < records.race[key])) { records.race[key] = me.finishTime; store.saveRecords(records); rec = ' · új egyéni csúcs!'; }
-    resultHead = `${me.place}. hely a ${race.racers.length} versenyzőből${rec}`;
+    if (solo) {
+      const key = String(race.laps);
+      let rec = '';
+      if (me.finished && (!records.race[key] || me.finishTime < records.race[key])) { records.race[key] = me.finishTime; store.saveRecords(records); rec = ' · új egyéni csúcs!'; }
+      resultHead = `${me.place}. hely a ${race.racers.length} versenyzőből${rec}`;
+    } else {
+      const top = [...session.humans].sort((a, b) => a.place - b.place)[0];
+      resultHead = `${top.name} a legjobb játékos: ${top.place}. hely`;
+    }
     paused = false;
     menus.show('results');
   }
@@ -373,17 +491,17 @@ async function boot() {
   function handleEvents() {
     const race = session.race, me = session.player;
     for (const e of session.drain()) {
-      const mine = e.id === me.id;
+      const v = viewOf(e.id), mine = !!v, r0 = v ? v.rr : null;
       switch (e.type) {
         case 'go': audio.sfx.go(); hud.count.textContent = 'RAJT!'; hud.count.hidden = false; setTimeout(() => { hud.count.hidden = true; }, 700); break;
-        case 'startBoost': if (mine) banner('Rajtturbó!'); break;
-        case 'stall': if (mine) banner('Túl korai gáz – lefulladt!'); break;
+        case 'startBoost': say(v, 'Rajtturbó!'); break;
+        case 'stall': say(v, 'Túl korai gáz – lefulladt!'); break;
         case 'lapStart':
-          if (mine && e.lap > 1 && e.lap <= race.laps) { audio.sfx.lap(); if (mode === 'race') banner(e.lap === race.laps ? 'Utolsó kör!' : `${e.lap}. kör`); }
-          if (mine && mode === 'trial') activeGhost = settings.ghost ? savedGhost : null;
+          if (mine && e.lap > 1 && e.lap <= race.laps) { audio.sfx.lap(); if (mode === 'race') say(v, e.lap === race.laps ? 'Utolsó kör!' : `${e.lap}. kör`); }
+          if (e.id === me.id && mode === 'trial') activeGhost = settings.ghost ? savedGhost : null;
           break;
         case 'lapDone':
-          if (mine && mode === 'trial') {
+          if (e.id === me.id && mode === 'trial') {
             const old = records.lap;
             if (!e.clean) banner(`${fmtTime(e.time)}\nvisszahelyezés miatt nem számít rekordnak`, 2600);
             else if (old && e.time >= old) banner(`${fmtTime(e.time)}  (+${(e.time - old).toFixed(2)})`, 2400);
@@ -401,10 +519,10 @@ async function boot() {
           break;
         case 'finish':
           { const r = racers.find(x => x.rr.id === e.id); if (r) r.model.react('win'); }
-          if (mine) { audio.sfx.finish(); banner(`CÉL! ${me.place}. hely`, 2500); }
+          if (mine) { audio.sfx.finish(); say(v, `CÉL! ${r0.place}. hely`, 2500); }
           break;
         case 'results': if (mode === 'race') showResults(); break;
-        case 'respawn': if (mine) { cam.snap(); banner('Visszahelyezve az utolsó kapuhoz', 1600); } break;
+        case 'respawn': if (mine) { v.cam.snap(); say(v, 'Visszahelyezve az utolsó kapuhoz', 1600); } break;
         case 'pickup': if (mine) audio.sfx.pickup(); break;
         case 'got': if (mine) audio.sfx.got(); break;
         case 'use': if (mine && e.item === 'shield') audio.sfx.shield(); break;
@@ -412,27 +530,28 @@ async function boot() {
           const victim = racers.find(x => x.rr.id === e.id);
           if (victim) victim.model.react('hit');
           fx.burst(e.x, e.y + 0.8, e.z, ['#ffcd69', '#e77a64', '#ffffff'], 26, 6);
-          if (mine) { audio.sfx.hit(); banner('Eltaláltak!'); cam.shake(0.6); flash(0.3); }
-          else if (e.by === me.id) banner('Talált!');
+          if (mine) { audio.sfx.hit(); say(v, 'Eltaláltak!'); v.cam.shake(0.6); if (views.length === 1) flash(0.3); if (v.src.kind === 'phone') phones.send(v.src.cid, { t: 'rumble', ms: 250 }); }
+          say(viewOf(e.by), 'Talált!');
           break;
         }
         case 'explode': fx.burst(e.x, e.y, e.z, ['#ff8a5c', '#27324c', '#ffcd69'], 18, 5); audio.sfx.explode(); break;
         default: break;
       }
     }
+    const solo = views.length === 1;
     for (const r of racers) {
-      const st = r.rr.state, human = r.rr.human;
+      const st = r.rr.state, v = viewOf(r.rr.id), human = !!v;
       for (const e of st.events) {
         if (e.type === 'land') r.model.land(Math.min(1, e.impact / 10));
         if (e.type === 'boost' || e.type === 'nitro') exhaustPop(st, human);
         if (!human) continue;
-        if (e.type === 'boost' || e.type === 'nitro') { audio.sfx.boost(); audio.sfx.pop(); flash(0.45); cam.shake(0.25); }
-        else if (e.type === 'pad') { audio.sfx.pad(); cam.shake(0.15); }
+        if (e.type === 'boost' || e.type === 'nitro') { audio.sfx.boost(); audio.sfx.pop(); if (solo) flash(0.45); v.cam.shake(0.25); }
+        else if (e.type === 'pad') { audio.sfx.pad(); v.cam.shake(0.15); }
         else if (e.type === 'tier') audio.sfx.tier(e.tier);
-        else if (e.type === 'land') { audio.sfx.land(); cam.shake(Math.min(0.5, e.impact * cfg.AIR.landingShake * 0.1)); }
-        else if (e.type === 'wall') { audio.sfx.wall(); cam.shake(Math.min(0.4, e.speed * 0.04)); }
+        else if (e.type === 'land') { audio.sfx.land(); v.cam.shake(Math.min(0.5, e.impact * cfg.AIR.landingShake * 0.1)); }
+        else if (e.type === 'wall') { audio.sfx.wall(); v.cam.shake(Math.min(0.4, e.speed * 0.04)); }
         else if (e.type === 'bump') audio.sfx.wall();
-        else if (e.type === 'shieldBreak') { audio.sfx.shieldBreak(); banner('A pajzs megvédett!'); }
+        else if (e.type === 'shieldBreak') { audio.sfx.shieldBreak(); say(v, 'A pajzs megvédett!'); }
       }
       st.events.length = 0;
       // a turbó kifogyása: utópukkanások a kipufogóból
@@ -457,9 +576,10 @@ async function boot() {
   let last = performance.now(), orbit = 0, hudTick = 0;
   const frameTimes = new Float32Array(600);
   let frameIdx = 0, frameCount = 0, fpsFrames = 0, fpsTime = last;
+  let camView = null;
   const cameraInside = p => {
-    const q = queryTrack(track, p.x, p.z, camHint);
-    camHint = q.index;
+    const q = queryTrack(track, p.x, p.z, camView.hint);
+    camView.hint = q.index;
     const limit = q.halfWidth + cfg.TRACK.shoulder - 0.8;
     if (Math.abs(q.lateral) > limit) {
       const over = Math.abs(q.lateral) - limit, side = Math.sign(q.lateral);
@@ -468,16 +588,24 @@ async function boot() {
     }
     p.y = Math.max(p.y, q.y + 1.5);
   };
-  let camHint = -1;
+  const IDLE = { throttle: 0, brake: 0, steer: 0, drift: false, item: false };
+  // Egy játékos bemenete a saját eszközéről
+  function inputOf(v) {
+    if (v.src.kind === 'local') return input.drive(padPlayers);
+    if (v.src.kind === 'pad') return input.padDrive(v.src.pad) || IDLE;
+    return phones.inputFor(v.src.cid);
+  }
 
   function simulate(elapsed) {
     const n = stepper.advance(elapsed);
     if (!n) return;
-    const drive = input.drive();
+    const drive = new Map();
+    for (const v of views) drive.set(v.rr.id, { ...inputOf(v), reset: false });
     for (let i = 0; i < n; i++) {
       for (const r of racers) { const st = r.rr.state; r.prev.x = st.x; r.prev.y = st.y; r.prev.z = st.z; r.prev.h = st.h; }
-      session.step({ ...drive, reset: pending.reset });
-      pending.reset = false;
+      for (const [id, d] of drive) d.reset = pending.has(id);
+      pending.clear();
+      session.step(drive);
     }
     handleEvents();
   }
@@ -521,6 +649,37 @@ async function boot() {
       setText(hud.itemName, me.rolling > 0 ? '…' : ITEM_LABELS[type]);
     }
     hud.wrong.hidden = !(me.wrongWay > cfg.RACE.wrongWayTime && race.phase === 'race' && !me.finished);
+  }
+  function updateSplitHud(now) {
+    const race = session.race;
+    if (race.phase === 'countdown') {
+      const left = Math.ceil(cfg.RACE.countdown - race.time);
+      if (left !== lastCount && left > 0) { lastCount = left; hud.count.textContent = String(left); hud.count.hidden = false; audio.sfx.count(); }
+    }
+    for (const v of views) {
+      const r = v.rr, st = r.state, el = v.el;
+      setText(el.place, `${r.place || racers.length}. hely`);
+      setText(el.lap, r.finished ? fmtTime(r.finishTime) : `${Math.max(1, Math.min(r.lap, race.laps))}/${race.laps}. kör · ${Math.round(st.speed * 3.6)} km/h`);
+      let fill = 0, cls = '', label = '';
+      if (st.boostTime > 0) { fill = Math.min(1, st.boostTime / cfg.DRIFT.boost2); cls = 'boost'; label = 'TURBÓ!'; }
+      else if (st.drifting) { fill = Math.min(1, st.driftTime / cfg.DRIFT.tier2); cls = st.driftTier === 2 ? 't2' : st.driftTier === 1 ? 't1' : ''; label = st.driftTier ? 'Engedd el' : 'Drift…'; }
+      el.fill.style.width = `${Math.round(fill * 100)}%`;
+      if (cache.get(el.turbo) !== cls) { cache.set(el.turbo, cls); el.turbo.className = 'v-turbo ' + cls; }
+      setText(el.label, label);
+      const showItem = !!session.items && (r.item || r.rolling > 0);
+      el.item.hidden = !showItem;
+      if (showItem) { const type = r.rolling > 0 ? ['bomb', 'oil', 'nitro', 'shield'][Math.floor(now / 90) % 4] : r.item; setText(el.item, `${ITEM_ICONS[type]} ${r.rolling > 0 ? '…' : ITEM_LABELS[type]}`); }
+      el.wrong.hidden = !(r.wrongWay > cfg.RACE.wrongWayTime && race.phase === 'race' && !r.finished);
+    }
+  }
+  // A telefonok kijelzőjére: helyezés, kör, tárgy
+  function sendPhoneHud() {
+    const race = session.race;
+    for (const v of views) {
+      if (v.src.kind !== 'phone') continue;
+      const r = v.rr;
+      phones.send(v.src.cid, { t: 'hud', phase: 'play', trial: mode === 'trial', place: r.place || racers.length, total: racers.length, lap: Math.max(1, Math.min(r.lap, race.laps)), laps: race.laps, item: r.item ? ITEM_LABELS[r.item] : '', rolling: r.rolling > 0 });
+    }
   }
 
   function renderPlay(elapsed, now) {
@@ -583,27 +742,42 @@ async function boot() {
       }
       for (const [id, m] of hazardMeshes) if (!seenH.has(id)) { itemGroup.remove(m); hazardMeshes.delete(id); }
     }
-    // A következő ellenőrzőpont kiemelése
-    const want = (me.cp + 1) % session.race.cpCount;
+    // A következő ellenőrzőpont kiemelése (osztott képernyőn nincs kiemelés: mindenkinek más a következő)
+    const want = views.length === 1 ? (me.cp + 1) % session.race.cpCount : -1;
     if (want !== nextCp) {
       nextCp = want;
       cpMarks.forEach((lamps, c) => lamps.forEach(l => { l.material = c === want ? cpMatNext : cpMatIdle; l.scale.setScalar(c === want ? 1.5 : 1); }));
     }
-    const pr = racers[0].render, st = me.state;
     if (!paused) {
       fx.update(elapsed);
       trackView.tick(elapsed);
-      audio.engine('p1', st.speed, st.boostTime > 0, 0.05);
-      audio.skid(st.drifting && !st.airborne ? 0.5 + st.driftTier * 0.25 : 0);
+      let skidLevel = 0;
+      for (const v of views) {
+        const st = v.rr.state;
+        audio.engine(v.rr.id, st.speed, st.boostTime > 0, 0.05 / Math.sqrt(views.length));
+        if (st.drifting && !st.airborne) skidLevel = Math.max(skidLevel, 0.5 + st.driftTier * 0.25);
+      }
+      audio.skid(skidLevel);
     }
-    const ai = (st.hint + Math.round(cfg.CAMERA.trackLook / track.step)) % track.count, as = track.samples[ai];
-    cam.follow(pr.x, pr.y, pr.z, pr.h, paused ? 0 : elapsed, {
-      constrain: cameraInside, boosting: st.boostTime > 0, speedRatio: st.speed / cfg.PHYSICS.maxSpeed,
-      ahead: st.forwardOnTrack > 2 ? { x: as.x, y: as.y, z: as.z } : null,
+    const lay = view.layout(views.length);
+    let sx = 0, sy = 0, sz = 0;
+    for (const v of views) { sx += v.racer.render.x; sy += v.racer.render.y; sz += v.racer.render.z; }
+    view.updateShadows(sx / views.length, sy / views.length, sz / views.length);
+    views.forEach((v, i) => {
+      const pr = v.racer.render, st = v.rr.state;
+      const ai = (st.hint + Math.round(cfg.CAMERA.trackLook / track.step)) % track.count, as = track.samples[ai];
+      camView = v;
+      v.cam.follow(pr.x, pr.y, pr.z, pr.h, paused ? 0 : elapsed, {
+        constrain: cameraInside, boosting: st.boostTime > 0, speedRatio: st.speed / cfg.PHYSICS.maxSpeed,
+        ahead: st.forwardOnTrack > 2 ? { x: as.x, y: as.y, z: as.z } : null,
+      });
+      view.renderView(v.cam.camera, lay[i]);
     });
-    view.updateShadows(pr.x, pr.y, pr.z);
-    view.renderView(cam.camera, { x: 0, y: 0, w: 1, h: 1 });
-    if (now - hudTick > 50) { hudTick = now; updateHud(now); drawMinimap(ghostPos); }
+    if (now - hudTick > 50) {
+      hudTick = now;
+      if (views.length === 1) { updateHud(now); drawMinimap(ghostPos); } else updateSplitHud(now);
+    }
+    if (now - phoneHudTime > 1000 / cfg.NET.hudHz) { phoneHudTime = now; sendPhoneHud(); }
   }
 
   function renderMenu(elapsed) {
@@ -624,21 +798,54 @@ async function boot() {
     fpsFrames++;
     if (now - fpsTime >= 1000) { if (screen === 'play' && !paused) view.adapt(fpsFrames * 1000 / (now - fpsTime)); fpsFrames = 0; fpsTime = now; }
 
-    const p = input.poll(elapsed);
+    const p = input.poll(elapsed, padPlayers);
+    const racing = screen === 'play' && !paused && session.race.phase !== 'results';
     if (p.padFound) toast(`Kontroller csatlakoztatva: ${p.padName}`);
-    if (p.padLost) {
-      if (screen === 'play' && !paused && session.race.phase !== 'results') pause('A kontroller levált. Csatlakoztasd újra, vagy folytasd billentyűzettel.');
+    for (const idx of p.lostPads) {
+      const v = views.find(x => x.src.kind === 'pad' && x.src.pad === idx);
+      if (racing && (v || views.some(x => x.src.kind === 'local'))) pause(v ? `${v.rr.name} kontrollere levált. Csatlakoztasd újra, majd folytasd.` : 'A kontroller levált. Csatlakoztasd újra, vagy folytasd billentyűzettel.');
       else toast('A kontroller levált.');
+      if (!v) { padPlayers.delete(idx); lobbyDirty = true; }
     }
+    // telefon leválása verseny közben: szünet, egyértelmű üzenettel (visszatéréskor ugyanazt a kartot kapja)
+    for (const v of views) {
+      if (v.src.kind !== 'phone') continue;
+      const lost = phones.isLost(v.src.cid);
+      if (lost && !v.lost && racing) pause(`${v.rr.name} telefonja levált. Ha visszatért, folytasd a futamot.`);
+      v.lost = lost;
+    }
+    // a váróban a kontrollerek az X gombbal szállnak be vagy ki
+    if (menus.active === 'lobby') {
+      for (const e of p.pads) if (e.join) {
+        if (padPlayers.has(e.index)) padPlayers.delete(e.index);
+        else if (roster().length < cfg.NET.maxPlayers) padPlayers.add(e.index);
+        else toast('Megtelt: legfeljebb 4 játékos.');
+        lobbyDirty = true;
+      }
+    }
+    // telefonos gombnyomások: menüvezérlés, szünet, visszahelyezés
+    for (const { cid, a } of phoneActs.splice(0)) {
+      if (a === 'reset') { const v = views.find(x => x.src.kind === 'phone' && x.src.cid === cid); if (v) pending.set(v.rr.id, true); }
+      else p[a] = true;
+    }
+    for (const e of p.pads) if (e.reset && e.claimed) { const v = views.find(x => x.src.kind === 'pad' && x.src.pad === e.index); if (v) pending.set(v.rr.id, true); }
     if (menus.active) {
       const back = menus.handle(p);
       if (menus.active === 'pause' && (back || p.pause)) resume();
       else if (menus.active === 'settings' && back) menus.show(settingsBack, 'settings');
+      else if (menus.active === 'lobby' && back) menus.show('main', 'lobby');
       else if (menus.active === 'results' && p.restart) start('race');
     } else if (screen === 'play') {
       if (p.pause) pause();
       else if (p.restart) start(mode);
-      else if (p.reset) pending.reset = true;
+      else if (p.reset) { const v = views.find(x => x.src.kind === 'local'); if (v) pending.set(v.rr.id, true); }
+    }
+    if (lobbyDirty && menus.active) { lobbyDirty = false; menus.render(); }
+    // a telefonok tudják, hogy vezetni kell-e vagy a menüt vezérlik
+    const sk = screen === 'play' ? (menus.active ? 'pause' : 'play') : menus.active === 'lobby' ? 'lobby' : 'menu';
+    if (sk !== stateKey || now - stateTime > 2000) {
+      stateKey = sk; stateTime = now;
+      phones.broadcast({ t: 'state', screen: screen === 'play' ? 'play' : sk, paused: sk === 'pause' });
     }
     if (screen === 'play' && session) {
       if (!paused) simulate(elapsed);
@@ -650,7 +857,8 @@ async function boot() {
   // Teszt- és mérőfelület (a böngészőtesztek és a teljesítménymérés használja)
   window.__alkony = {
     get screen() { return screen; }, get paused() { return paused; }, get mode() { return mode; }, get menu() { return menus.active; }, get focus() { return menus.focusKey; },
-    get session() { return session; }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
+    get session() { return session; }, get players() { return views.map(v => ({ id: v.rr.id, kind: v.src.kind, name: v.rr.name, place: v.rr.place, lap: v.rr.lap, x: v.rr.state.x, z: v.rr.state.z, speed: v.rr.state.speed })); },
+    get roster() { return roster().map(h => ({ id: h.id, kind: h.kind, name: h.name })); }, get phones() { return { status: phones.status, code: phones.code, n: phones.list.length }; }, get joinUrl() { return joinUrl(); }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
     get racerNames() { return racers.map(r => r.rr.name); }, get records() { return records; }, get ghost() { return savedGhost; }, settings, track,
     // vezetési tipp a tesztekhez: merre kell kormányozni és mekkora a kanyartempó
     hint() {

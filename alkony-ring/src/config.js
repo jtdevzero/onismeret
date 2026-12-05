@@ -152,3 +152,23 @@ export const GHOST = {
   hz: 20,                // szellemgokart mintavétele
   maxSeconds: 180,       // ennél hosszabb kört nem rögzítünk
 };
+
+export const NET = {
+  peerPrefix: 'alkony-ring-jt-', // a PeerJS-azonosító előtagja (szobakód elé)
+  inputHz: 30,           // a telefon ennyiszer küld bemenetet másodpercenként
+  inputTimeout: 1.0,     // mp: ennyi csend után a gép nullának veszi a telefon bemenetét
+  lostTimeout: 3.0,      // mp: ennyi csend után a telefon leváltnak számít (a futam megáll)
+  hudHz: 6,              // a gép ennyiszer küld állapotot a telefonnak
+  maxPlayers: 4,
+};
+
+export const SENSORS = {
+  maxTilt: 35,           // fok: ekkora döntés jelenti a teljes kormányzást
+  deadzone: 3,           // fok holtjáték
+  smoothing: 0.25,       // 0..1, a kormány simítása (nagyobb = gyorsabb reakció)
+  gravityFilter: 0.85,   // aluláteresztő a gravitáció becsléséhez
+  liftThreshold: 11,     // m/s², felfelé rántás
+  pushThreshold: 11,     // m/s², előre lökés / hátra rántás
+  gestureCooldown: 0.4,  // mp két gesztus között
+  steerFreeze: 0.2,      // mp: gesztus után ennyi ideig nem változik a kormány
+};

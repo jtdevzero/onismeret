@@ -5,7 +5,9 @@
 - Belépési pont: alkony-ring/index.html → src/game/main.js. Indítás: `cd alkony-ring && python3 -m http.server 3000 --bind 127.0.0.1`, majd http://localhost:3000/
 - src/sim/: szabályok és fizika, Three.js és DOM nélkül, fix 60 Hz – minden itt lévő viselkedéshez legyen Node-teszt. src/view/: megjelenítés és hang. src/game/: menük, bemenet, mentés, fő ciklus.
 - Minden hangolható érték a src/config.js-ben legyen.
-- Tesztek: `cd alkony-ring && node --test tests/*.test.mjs` (szabályok), `node tests/browser.cjs` (böngészős végigjátszás, Playwright).
+- Tesztek: `cd alkony-ring && node --test tests/*.test.mjs` (szabályok), `node tests/browser.cjs` (böngészős végigjátszás, Playwright), `node tests/phone.browser.cjs` (több játékos, telefon).
+- Több játékos: src/net/ (PeerJS-kapcsolat, telefonok kezelése a gép oldalán), play/ + src/phone/ (a telefon oldala). A telefon csak bemenetet küld; minden beérkező üzenetet ellenőrizni kell (src/net/phones.js). Teszt: `node tests/phone.browser.cjs` (`?net=local` átvitellel).
+- A vendor/ mappa (three, peerjs, qrcode) vendorolt, ne módosítsd. A CSP-t ne lazítsd: a telefonos kapcsolathoz csak a 0.peerjs.com van engedélyezve.
 - Csak saját vagy CC0 asset használható (Kenney, Quaternius – licencfájl a mappájukban). Semmilyen Nintendo-név, -karakter, -modell, -pálya vagy -hang nem kerülhet bele.
 - Mentés: localStorage `alkony.v1.*` kulcsok, mindig védett olvasással (src/game/storage.js). Formátumváltásnál új verziószám.
 - A repó gyökerében lévő AGENTS.md szabályai itt is érvényesek.
