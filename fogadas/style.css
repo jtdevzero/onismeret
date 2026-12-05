@@ -264,3 +264,8 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}
 .lessons li::marker{color:var(--accent)}
 
 .grid-form{display:grid;gap:12px}
+
+/* ---------- napló: keresés, pénzmozgás ---------- */
+.naplo-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,10em);gap:8px;margin-top:10px}
+.bet.cash .bet-num b{font-size:18px}
+@media(max-width:400px){.naplo-search{grid-template-columns:1fr}}

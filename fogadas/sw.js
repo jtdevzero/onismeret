@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='hidegfej-v13';
-const SHELL=['./','index.html','style.css?v=8','core.js?v=6','fx.js?v=1','odds.js?v=4','sync.js?v=2','app.js?v=8','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+const CACHE='hidegfej-v14';
+const SHELL=['./','index.html','style.css?v=9','core.js?v=7','fx.js?v=1','odds.js?v=4','sync.js?v=2','app.js?v=9','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hidegfej-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

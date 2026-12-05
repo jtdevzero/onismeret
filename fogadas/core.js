@@ -30,6 +30,8 @@
     pauseUntil: 0,
     periodFrom: 0, // ms: az aktuális időszak kezdete (Új időszak)
     theme: 'auto',
+    depositLimit: 0, // havi befizetési limit forintban (0 = nincs)
+    autoCool: false, // egy napon 3 vesztes után 12 óra automatikus szünet
     oddsServer: '',
     bookmakers: [],
   });
@@ -193,7 +195,10 @@
     bets = active(bets, s);
     const realised = bets.filter(settled).reduce((a, b) => a + profit(b), 0);
     const open = bets.filter(pending).reduce((a, b) => a + b.stake, 0);
-    return { start: s.startBankroll, current: s.startBankroll + realised, realised, open, available: s.startBankroll + realised - open };
+    const cash = bets.filter((b) => b.kind === 'cash').reduce((a, b) => a + b.amount, 0);
+    const current = s.startBankroll + cash + realised;
+    // base: a kezdő összeg és a nettó befizetés; a megállási szabály ehhez mér, hogy egy befizetés ne fedje el a veszteséget.
+    return { start: s.startBankroll, cash, base: s.startBankroll + cash, current, realised, open, available: current - open };
   }
 
   function summarize(list) {
@@ -265,6 +270,31 @@
       pending: bets.filter(pending).length,
       smallSample: done.length < 50,
     };
+  }
+
+  /** Egy hónap (ÉÉÉÉ-HH) befizetései és kifizetései. */
+  function cashMonth(bets, month) {
+    const list = bets.filter((b) => b.kind === 'cash' && b.date.slice(0, 7) === month);
+    const dep = list.filter((b) => b.amount > 0).reduce((a, b) => a + b.amount, 0);
+    const wd = -list.filter((b) => b.amount < 0).reduce((a, b) => a + b.amount, 0);
+    return { deposits: dep, withdrawals: wd, net: dep - wd, n: list.length };
+  }
+
+  /** Befizetés előtti ellenőrzés a havi limittel. */
+  function depositCheck(bets, settings, amount, date) {
+    const s = settingsOf(settings);
+    if (!(amount > 0) || !(s.depositLimit > 0)) return { over: false };
+    const m = cashMonth(bets, String(date).slice(0, 7));
+    const after = m.deposits + amount;
+    return { over: after > s.depositLimit, after, limit: s.depositLimit, left: Math.max(0, s.depositLimit - m.deposits) };
+  }
+
+  /** Automatikus hűtési idő: ha be van kapcsolva és a mai napon legalább 3 vesztes lezárt fogadás van. */
+  function coolOffDue(bets, settings, now = new Date()) {
+    const s = settingsOf(settings);
+    if (!s.autoCool || (s.pauseUntil && s.pauseUntil > now.getTime())) return false;
+    const day = today(now);
+    return active(bets, s).filter((b) => b.kind === 'bet' && b.date === day && (b.result === 'vesztett' || b.result === 'felvesztett')).length >= 3;
   }
 
   /** Kihagyások utólagos mérlege 1 egységnyi képzelt téttel: negatív = jól tetted, hogy kihagytad. */
@@ -373,8 +403,8 @@
     if (s.pauseUntil && now.getTime() < s.pauseUntil) {
       out.block.push(`Szünetet kértél eddig: ${new Date(s.pauseUntil).toLocaleString('hu-HU')}.`);
     }
-    if (s.startBankroll > 0 && br.current < (s.stopPct / 100) * s.startBankroll) {
-      out.block.push(`A bankroll a kiinduló érték ${s.stopPct}%-a alá esett. Állj meg, és nézd át a naplót. Új időszakot a Beállításokban indíthatsz.`);
+    if (br.base > 0 && br.current < (s.stopPct / 100) * br.base) {
+      out.block.push(`A bankroll a kiinduló érték (befizetésekkel együtt) ${s.stopPct}%-a alá esett. Állj meg, és nézd át a naplót. Új időszakot a Beállításokban indíthatsz.`);
     }
     if (St > 0 && br.current > 0 && St > (s.maxStakePct / 100) * br.current + 0.5) {
       out.warn.push(`A tét több, mint a bankroll ${s.maxStakePct}%-a (${ft((s.maxStakePct / 100) * br.current)}).`);
@@ -466,10 +496,20 @@
   /** Egy fogadás normalizálása: minden mező típusa és hossza ellenőrizve. Érvénytelennél null. */
   function cleanBet(x) {
     if (!x || typeof x !== 'object') return null;
-    const kind = x.kind === 'skip' || x.kind === 'watch' ? x.kind : 'bet';
+    const kind = x.kind === 'skip' || x.kind === 'watch' || x.kind === 'cash' ? x.kind : 'bet';
+    const date = str(x.date, 10);
+    if (kind === 'cash') {
+      const amount = Math.round(num(x.amount));
+      if (!DATE_RE.test(date) || !Number.isFinite(amount) || amount === 0 || Math.abs(amount) >= 1e9) return null;
+      return {
+        id: str(x.id, 40) || uid(), kind, date,
+        created: Number.isFinite(x.created) ? x.created : Date.now(),
+        updated: Number.isFinite(x.updated) ? x.updated : Number.isFinite(x.created) ? x.created : Date.now(),
+        amount, note: str(x.note, 200), override: !!x.override,
+      };
+    }
     const odds = parseOdds(x.odds);
     const stakeV = num(x.stake);
-    const date = str(x.date, 10);
     if (!isOdds(odds) || !DATE_RE.test(date)) return null;
     if (kind === 'bet' && !(stakeV > 0 && stakeV < 1e9)) return null;
     const p = num(x.p);
@@ -519,6 +559,8 @@
     s.pauseUntil = n(x.pauseUntil, 0, 1e14, 0);
     s.periodFrom = n(x.periodFrom, 0, 1e14, 0);
     s.theme = ['auto', 'light', 'dark'].includes(x.theme) ? x.theme : 'auto';
+    s.depositLimit = Math.round(n(x.depositLimit, 0, 1e9, 0));
+    s.autoCool = x.autoCool === true;
     s.oddsServer = validServer(x.oddsServer || '');
     s.bookmakers = Array.isArray(x.bookmakers) ? [...new Set(x.bookmakers.filter((b) => SLUG_RE.test(b)))].slice(0, 3) : [];
     return s;
@@ -578,9 +620,11 @@
       const v = Object.assign({}, b, {
         p: isProb(b.p) ? round(b.p, 3) : '',
         ev: isProb(b.p) ? round(ev(b.p, b.odds), 3) : '',
-        profit: b.kind === 'bet' ? Math.round(profit(b)) : '',
-        kind: { bet: 'fogadás', skip: 'kihagyás', watch: 'figyelt' }[b.kind],
-        result: b.kind === 'watch' ? '' : b.result,
+        profit: b.kind === 'bet' ? Math.round(profit(b)) : b.kind === 'cash' ? b.amount : '',
+        kind: { bet: 'fogadás', skip: 'kihagyás', watch: 'figyelt', cash: b.amount > 0 ? 'befizetés' : 'kifizetés' }[b.kind],
+        result: b.kind === 'watch' || b.kind === 'cash' ? '' : b.result,
+        odds: b.kind === 'cash' ? '' : b.odds,
+        stake: b.kind === 'cash' ? Math.abs(b.amount) : b.stake,
       });
       rows.push(CSV_COLS.map((c) => csvCell(v[c[0]])).join(';'));
     }
@@ -822,6 +866,7 @@ ${(listText || '').trim().slice(0, 6000) || '– nincs megadva, kérd be –'}
     parlay, hedge, cashout, profit, bankroll, stats, guards, today, byTime, overdue, skipSummary,
     footballModel, basketModel, eloProb, normCdf, dayBudget, parseLogLine, dailyPrompt,
     validServer, discipline, clvSeries, SLUG_RE, FIXTURE_RE, weekReview, weeklyPrompt, mergeStates,
+    cashMonth, depositCheck, coolOffDue,
     cleanBet, cleanSettings, cleanState, csvCell, toCSV,
     systemPrompt, matchPrompt, reviewPrompt, kellyName,
     ft, pct, dec, uid,

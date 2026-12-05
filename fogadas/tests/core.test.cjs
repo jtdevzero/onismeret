@@ -319,3 +319,35 @@ test('heti áttekintés: hét határai, felülbírálás, veszteségkergetés, n
   const p = HF.weeklyPrompt(bets, { startBankroll: 100000 }, now);
   assert.ok(p.includes('HETI ÁTTEKINTÉS') && p.includes('2026-11-30 – 2026-12-06') && p.includes('veszteségkergetés-gyanú 1') && !p.includes('2026-11-20;'));
 });
+
+test('pénzmozgás: bankroll, megállási szabály a befizetésekkel, havi limit, hűtési idő, CSV', () => {
+  const cash = (amount, date = '2026-12-02') => HF.cleanBet({ kind: 'cash', date, amount, note: 'iroda' });
+  assert.equal(HF.cleanBet({ kind: 'cash', date: '2026-12-02', amount: 0 }), null);
+  assert.equal(HF.cleanBet({ kind: 'cash', date: 'x', amount: 100 }), null);
+  const bets = [cash(50000), cash(-10000), bet({ result: 'vesztett', stake: 2000 })];
+  const b = HF.bankroll(bets, { startBankroll: 100000 });
+  assert.deepEqual([b.cash, b.base, b.current, b.realised], [40000, 140000, 138000, -2000]);
+  const st = HF.stats(bets, { startBankroll: 100000 });
+  assert.equal(st.all.n, 1, 'a pénzmozgás nem fogadás');
+  assert.equal(st.all.roi, -1);
+  // 100 000 kezdés, 60 000 veszteség, majd 50 000 befizetés: a befizetés nem oldja fel a megállást
+  const crash = [bet({ stake: 60000, result: 'vesztett' }), cash(50000)];
+  const g = HF.guards(crash, { startBankroll: 100000 }, { stake: 100 }, new Date(2026, 11, 2, 12));
+  assert.ok(g.block.some((x) => x.includes('befizetésekkel')), 'a befizetés nem fedi el a veszteséget');
+  const m = HF.cashMonth([cash(30000, '2026-12-01'), cash(20000, '2026-12-15'), cash(-5000, '2026-12-20'), cash(9000, '2026-11-30')], '2026-12');
+  assert.deepEqual([m.deposits, m.withdrawals, m.net, m.n], [50000, 5000, 45000, 3]);
+  const dc = HF.depositCheck([cash(30000, '2026-12-01')], { depositLimit: 40000 }, 15000, '2026-12-10');
+  assert.deepEqual([dc.over, dc.after, dc.left], [true, 45000, 10000]);
+  assert.equal(HF.depositCheck([], { depositLimit: 0 }, 1e6, '2026-12-10').over, false, 'limit nélkül nincs korlát');
+  assert.equal(HF.depositCheck([], { depositLimit: 1000 }, -5000, '2026-12-10').over, false, 'a kifizetés sosem limitált');
+  const now = new Date(2026, 11, 2, 20);
+  const losses = [1, 2, 3].map((i) => bet({ date: '2026-12-02', result: i === 3 ? 'felvesztett' : 'vesztett', created: i }));
+  assert.equal(HF.coolOffDue(losses, { autoCool: true }, now), true);
+  assert.equal(HF.coolOffDue(losses, { autoCool: false }, now), false);
+  assert.equal(HF.coolOffDue(losses.slice(0, 2), { autoCool: true }, now), false);
+  assert.equal(HF.coolOffDue(losses, { autoCool: true, pauseUntil: now.getTime() + 1000 }, now), false, 'futó szünetnél nem indul újra');
+  const csv = HF.toCSV([cash(-7000)]).split('\n')[1];
+  assert.ok(csv.includes('kifizetés') && csv.includes(';7000;') && csv.includes(';-7000;'));
+  const merged = HF.mergeStates({ bets: [cash(1000)], settings: {} }, { bets: [], settings: {} }, true);
+  assert.equal(merged.bets[0].kind, 'cash', 'a szinkron is viszi');
+});

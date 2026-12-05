@@ -443,6 +443,46 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       await A.ctx.close(); await B.ctx.close();
     }
 
+    // Pénzmozgás havi limittel, keresés, duplikálás, automatikus hűtési idő
+    {
+      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 860 } });
+      const page = await ctx.newPage();
+      page.on('dialog', (d) => d.accept());
+      await page.goto(origin + '/fogadas/');
+      await page.evaluate(() => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); localStorage.setItem('hidegfej.v1', JSON.stringify({ settings: { startBankroll: 100000, depositLimit: 30000, autoCool: true }, bets: [
+        ...[1, 2, 3].map((i) => ({ kind: 'bet', date: d, odds: 2, stake: 1000, p: 0.55, result: 'fuggo', match: 'Vesztes ' + i, league: 'NB I', sport: 'foci', created: i })),
+        { kind: 'bet', date: d, odds: 1.9, stake: 1000, p: 0.6, result: 'nyert', match: 'Sinner – Rune', sport: 'tenisz', created: 9 },
+      ] })); });
+      await page.reload(); await page.click('.tabs a[href="#naplo"]'); await page.waitForSelector('body[data-view="naplo"]');
+      // keresés és sportszűrő
+      await page.click('[data-act="filter"][data-v="mind"]');
+      await page.fill('[name="nq"]', 'sinner');
+      ok(await page.locator('#naplo-list article').count() === 1 && await page.evaluate(() => document.activeElement.name === 'nq'), 'napló: keresés, a mező megtartja a fókuszt');
+      await page.fill('[name="nq"]', '');
+      await page.selectOption('[name="nsport"]', 'foci');
+      ok(await page.locator('#naplo-list article').count() === 3, 'napló: sportági szűrő');
+      await page.selectOption('[name="nsport"]', '');
+      // befizetés a limit felett
+      await page.click('[data-act="filter"][data-v="penz"]');
+      await page.fill('[name="cashAmount"]', '40000');
+      await page.click('form[data-form="cash"] button[type=submit]');
+      ok((await page.locator('#status').innerText()).includes('túllépi') && await page.locator('#cash-override-row').isVisible() && await page.evaluate(() => !JSON.parse(localStorage.getItem('hidegfej.v1')).bets.some((b) => b.kind === 'cash')), 'limit feletti befizetés csak tudatos megerősítéssel');
+      await page.check('[name="cashOverride"]');
+      await page.click('form[data-form="cash"] button[type=submit]');
+      await page.waitForSelector('article.bet.cash');
+      ok((await page.locator('article.bet.cash').innerText()).includes('havi limit felett') && (await page.locator('#bank').innerText()).replace(/\u00a0/g, ' ').includes('140 900'), 'befizetés rögzítve, jelölve, a bankrollban megjelenik');
+      // duplikálás
+      await page.click('[data-act="filter"][data-v="lezart"]');
+      await page.click('#naplo-list [data-act="dup"]');
+      await page.waitForSelector('form[data-form="bet"]');
+      ok(await page.inputValue('[name="match"]') === 'Sinner – Rune' && await page.inputValue('[name="odds"]') === '' && await page.inputValue('[name="p"]') === '60', 'duplikálás: az adatok átjönnek, az odds üres');
+      // hűtési idő: 3 vesztes lezárás után
+      await page.click('.tabs a[href="#naplo"]'); await page.click('[data-act="filter"][data-v="fuggo"]');
+      for (let i = 0; i < 3; i++) await page.locator('[data-act="quick"][data-v="vesztett"]').first().click();
+      ok(await page.evaluate(() => JSON.parse(localStorage.getItem('hidegfej.v1')).settings.pauseUntil > Date.now() + 11 * 3600e3) && (await page.locator('#status').innerText()).includes('hűtési idő'), 'három vesztes után automatikus 12 órás hűtési idő');
+      await ctx.close();
+    }
+
     // Lejárt függő fogadás: sáv a kalkulátoron, kattintásra a függő fogadások
     {
       const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 800 } });
