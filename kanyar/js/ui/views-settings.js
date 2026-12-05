@@ -1,7 +1,7 @@
 /* Beállítások: eszközpróba, offline letöltés, AI-edző, mentés és visszatöltés, kalibrációs csomag. */
 import { h, clear, toast } from './dom.js';
-import { page, card, btn, link, note, list, benchmark } from './widgets.js';
-import { D, S, saveSettings, sportName, levelName } from './data.js';
+import { page, card, btn, link, note, list, choice, benchmark } from './widgets.js';
+import { D, S, saveSettings, sportName, levelName, applyTheme } from './data.js';
 import { itemsAll, wipeAll, exportAll, importClean } from './store.js';
 import { sanitizeBackup } from '../core/backup.js';
 import { TESTS } from '../core/program.js';
@@ -241,6 +241,22 @@ export async function settingsView() {
   };
   return page(
     'Beállítások',
+    card(
+      h('h2', null, 'Megjelenés'),
+      h('p', null, 'Az alap a sötét téma. Erős napfényben, a pályán a világos jobban olvasható.'),
+      choice(
+        'theme',
+        [
+          ['dark', 'Sötét'],
+          ['light', 'Világos (napfényhez)'],
+        ],
+        s.theme === 'light' ? 'light' : 'dark',
+        async v => {
+          await saveSettings({ theme: v === 'light' ? 'light' : 'dark' });
+          applyTheme();
+        },
+      ),
+    ),
     card(
       h('h2', null, 'Sportág és szint'),
       h(

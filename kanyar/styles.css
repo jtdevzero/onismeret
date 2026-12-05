@@ -1,6 +1,41 @@
 /* Kanyar – mobil-első felület. Nagy érintési felületek (kesztyű, hideg), erős kontraszt (napfény, hó).
    Alpesi színvilág: mély éjkék, gleccserkék, a nap melegsárgája csak díszítésként. */
 :root {
+  /* Alap: éjszakai (sötét) téma, narancs kiemeléssel – ugyanaz a világ, mint a kezdőlapon. */
+  --bg: #070b12;
+  --bg-2: #0c131d;
+  --surface: #111b29;
+  --text: #eef3f9;
+  --muted: #a6b3c2;
+  --line: #233142;
+  --accent: #ff9a4d;
+  --accent-strong: #ffb37a;
+  --accent-soft: #2b1c10;
+  --accent-text: #1a0d00;
+  --sun: #ffc24d;
+  --sun-soft: #3b2c0c;
+  --good: #7fe2aa;
+  --good-bg: #113a2a;
+  --warn: #ffc66e;
+  --warn-bg: #45300a;
+  --danger: #ff9089;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.28);
+  --hero-a: #0b2545;
+  --hero-b: #13539a;
+  --hero-c: #2f8fd8;
+  --hot: #ff7a1a;
+  --hot-strong: #ff9447;
+  --hot-text: #1a0d00;
+  --hot-soft: #ffb37a;
+  --night: #05080e;
+  --night-2: #0b1626;
+  --snow: #eef3f9;
+  --radius: 18px;
+  --radius-s: 12px;
+  color-scheme: dark;
+}
+/* Világos téma erős napfényhez (Beállítások → Megjelenés). */
+html[data-theme='light'] {
   --bg: #edf2f8;
   --bg-2: #e2eaf3;
   --surface: #ffffff;
@@ -18,45 +53,8 @@
   --warn: #8a4a00;
   --warn-bg: #fde9c8;
   --danger: #a8231c;
-  --hero-a: #0b2545;
-  --hero-b: #13539a;
-  --hero-c: #2f8fd8;
-  --hot: #ff7a1a;
-  --hot-strong: #ff9447;
-  --hot-text: #1a0d00;
-  --hot-soft: #ffb37a;
-  --night: #05080e;
-  --night-2: #0b1626;
-  --snow: #eef3f9;
   --shadow: 0 1px 2px rgba(13, 27, 42, 0.06), 0 6px 18px rgba(13, 27, 42, 0.07);
-  --radius: 18px;
-  --radius-s: 12px;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a121b;
-    --bg-2: #101b27;
-    --surface: #152231;
-    --text: #e9eff6;
-    --muted: #a2b1c1;
-    --line: #28384a;
-    --accent: #6db7ff;
-    --accent-strong: #9ccdff;
-    --accent-soft: #14304b;
-    --accent-text: #05203b;
-    --sun: #ffc24d;
-    --sun-soft: #3b2c0c;
-    --good: #7fe2aa;
-    --good-bg: #113a2a;
-    --warn: #ffc66e;
-    --warn-bg: #45300a;
-    --danger: #ff9089;
-    --hero-a: #07182d;
-    --hero-b: #0e3f78;
-    --hero-c: #1d6fb4;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.28);
-  }
+  color-scheme: light;
 }
 * {
   box-sizing: border-box;
@@ -498,11 +496,11 @@ progress::-webkit-progress-bar {
   border-radius: 999px;
 }
 progress::-webkit-progress-value {
-  background: linear-gradient(90deg, var(--accent), #3aa0ff);
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
   border-radius: 999px;
 }
 progress::-moz-progress-bar {
-  background: linear-gradient(90deg, var(--accent), #3aa0ff);
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
   border-radius: 999px;
 }
 
@@ -762,6 +760,7 @@ html[data-view='#/gear'] .page > h1:first-child {
     html[data-view='#/learn'],
     html[data-view='#/slope'],
     html[data-view='#/gear'],
+    html[data-view='#/log'],
     html[data-view='#/b'],
     html[data-view='#/b/lift'],
     html[data-view='#/b/first'],
@@ -791,6 +790,7 @@ html[data-view='#/gear'] .page > h1:first-child {
     html[data-view='#/learn'],
     html[data-view='#/slope'],
     html[data-view='#/gear'],
+    html[data-view='#/log'],
     html[data-view='#/b'],
     html[data-view='#/b/lift'],
     html[data-view='#/b/first'],
@@ -812,6 +812,9 @@ html[data-view='#/snow'] .page > h1:first-child {
 }
 html[data-view='#/learn'] .page > h1:first-child {
   background-image: url(img/tile-learn.webp);
+}
+html[data-view='#/log'] .page > h1:first-child {
+  background-image: url(img/tile-log.webp);
 }
 html[data-view='#/slope'] .page > h1:first-child {
   background-image: url(img/tile-slope.webp);
@@ -979,24 +982,51 @@ html[data-view='#/slope'] .page > h1:first-child {
   color: var(--muted);
   flex: none;
 }
-.fig-limb {
+.fig-limb,
+.fig-foot,
+.fig-torso,
+.fig-neck {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.fig-far {
-  opacity: 0.38;
+/* a törzs és a fej világos, a végtagok a kiemelő színben: így a mozgó részek ugranak ki */
+.fig-limb {
+  stroke: currentColor;
+  stroke-width: 6.5;
+}
+.fig-foot {
+  stroke: currentColor;
+  stroke-width: 8;
+}
+.fig-torso {
+  stroke: var(--text);
+  stroke-width: 11;
+}
+.fig-neck {
+  stroke: var(--text);
+  stroke-width: 5;
 }
 .fig-head {
-  fill: currentColor;
+  fill: var(--text);
+}
+.fig-joint {
+  fill: var(--bg-2);
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.fig-far {
+  opacity: 0.4;
+}
+.fig-shadow {
+  fill: #000;
+  opacity: 0.22;
 }
 .fig-ground {
   stroke: var(--muted);
-  stroke-width: 2.5;
+  stroke-width: 2;
   stroke-linecap: round;
-  opacity: 0.55;
+  opacity: 0.45;
 }
 
 /* ---- naptár ---- */
@@ -1928,4 +1958,39 @@ html[data-view='#/b/days'] .page > h1:first-child {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+/* ---- időjárás ---- */
+.wx {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.wx-day {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.wx-day:first-child {
+  border-top: 0;
+}
+.wx-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.wx-temp {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.wx-day p {
+  margin: 4px 0;
+}
+.wx-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.wx-note.warn {
+  color: var(--warn);
+  font-weight: 650;
 }

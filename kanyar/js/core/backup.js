@@ -15,6 +15,7 @@ function cleanSettings(s) {
     level: s.level,
     stance: s.sport === 'snowboard' && ['regular', 'goofy'].includes(s.stance) ? s.stance : null,
     health: { pain: !!(isObj(s.health) && s.health.pain === true) },
+    theme: s.theme === 'light' ? 'light' : 'dark',
     accepted: num(s.accepted, MIN_DATE, 8.64e15) ? s.accepted : Date.now(),
   };
 }

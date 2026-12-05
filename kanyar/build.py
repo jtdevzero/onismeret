@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 # hálózati kérés csak a saját eredetre és a saját AI-szerverre (workers.dev) mehet.
 CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; "
        "img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; "
-       "connect-src 'self' https://*.workers.dev; manifest-src 'self'; worker-src 'self'; "
+       "connect-src 'self' https://*.workers.dev https://api.open-meteo.com https://geocoding-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; "
        "object-src 'none'; base-uri 'none'; form-action 'none'")
 
 HEAD = f"""<!doctype html>
@@ -28,7 +28,7 @@ HEAD = f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b5cad">
+<meta name="theme-color" content="#05080e">
 <meta name="description" content="Sí- és snowboard-edző: szezon előtti felkészülés mozgásfelméréssel, és technikai visszajelzés a csúszásodról készült videóból. A videó a telefonodon marad.">
 <title>Kanyar</title>
 <link rel="manifest" href="manifest.webmanifest">

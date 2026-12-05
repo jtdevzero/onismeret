@@ -29,10 +29,29 @@ function frameSvg(frame, opts) {
   });
   svg.append(line({ x: x0 - pad, y: f.ground + 2 }, { x: x1 + pad, y: f.ground + 2 }, 'fig-ground'));
   if (wallX != null) svg.append(line({ x: wallX, y: y0 - pad }, { x: wallX, y: f.ground + 2 }, 'fig-ground'));
-  const far = opts.front ? 'fig-limb' : 'fig-limb fig-far';
-  svg.append(path(f.legF, far), path(f.armF, far));
-  svg.append(line(f.pelvis, f.neck, 'fig-limb'), line(f.neck, f.head, 'fig-limb'));
-  svg.append(path(f.legN, 'fig-limb'), path(f.armN, 'fig-limb'));
+  /* árnyék a talajon, a figura alatt */
+  svg.append(
+    el('ellipse', {
+      cx: ((x0 + x1) / 2).toFixed(1),
+      cy: (f.ground + 2).toFixed(1),
+      rx: Math.max(14, (x1 - x0) / 2 - 2).toFixed(1),
+      ry: 3,
+      class: 'fig-shadow',
+    }),
+  );
+  const far = opts.front ? '' : ' fig-far';
+  const dot = (pt, cls = 'fig-joint') => el('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: 2.6, class: cls });
+  /* egy végtag: a szár (comb+lábszár vagy felkar+alkar), a lábfej külön, vastagabb vonal, és az ízület pöttye */
+  const limb = (pts, extra) => {
+    const out = [path(pts.slice(0, 3), 'fig-limb' + extra)];
+    if (pts.length > 3) out.push(line(pts[2], pts[3], 'fig-foot' + extra));
+    out.push(dot(pts[1], 'fig-joint' + extra));
+    return out;
+  };
+  svg.append(...limb(f.legF, far), ...limb(f.armF, far));
+  svg.append(line(f.pelvis, f.neck, 'fig-torso'), line(f.neck, f.head, 'fig-neck'));
+  svg.append(...limb(f.legN, ''), ...limb(f.armN, ''));
+  svg.append(dot(f.pelvis), dot(f.shoulder));
   svg.append(el('circle', { cx: f.head.x.toFixed(1), cy: f.head.y.toFixed(1), r: LEN.head, class: 'fig-head' }));
   return svg;
 }

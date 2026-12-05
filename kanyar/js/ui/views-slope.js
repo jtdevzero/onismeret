@@ -5,6 +5,7 @@ import { D, S } from './data.js';
 import { itemsAll, itemPut, kvGet, kvSet } from './store.js';
 import { speak } from './live.js';
 import { sameDay, runsOfDay, cleanDay } from '../core/progress.js';
+import { weatherCard } from './weather.js';
 
 /* Tömör, gombszerű választó (a választás egy rádiógomb-csoport, billentyűzettel is kezelhető). */
 const seg = (name, labels, value, onchange) =>
@@ -187,6 +188,7 @@ export async function slopeView(_, onCleanup) {
   return page(
     'Pályanap',
     h('p', { class: 'muted' }, 'Bemelegítés a hegyen, a nap jegyzetei és a mai elemzéseid egy helyen.'),
+    await weatherCard(),
     warmupCard(onCleanup),
     await journalCard(items),
     card(

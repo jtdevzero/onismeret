@@ -435,7 +435,8 @@ const RESULTS = { deep_squat: 2, shoulder_reach: 2, ankle_wall: 9, sit_reach: 0,
     const title = await page.locator('.cal-head h2').innerText();
     await page.locator('.cal-head a').first().click();
     await page.waitForFunction(t => /^#\/log\/\d{4}-\d{2}$/.test(location.hash) && document.querySelector('.cal-head h2').innerText !== t, title);
-    assert.equal(await page.locator('.cal-day.today').count(), 0, 'az előző hónapban nincs „ma”');
+    /* a rács a szomszédos hónapok napjait is mutatja (.out): a hónap első napjaiban a mai nap ott jogosan megjelenik */
+    assert.equal(await page.locator('.cal-day.today:not(.out)').count(), 0, 'az előző hónap saját napjai között nincs „ma”');
   });
 
   await step('eszközök: húzódzkodó rúddal a program húzódzkodásra vált', async () => {

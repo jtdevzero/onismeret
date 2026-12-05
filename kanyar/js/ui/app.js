@@ -1,6 +1,6 @@
 /* Belépési pont: adatok betöltése, útválasztás a hash alapján. */
 import { h, clear } from './dom.js';
-import { loadData, S } from './data.js';
+import { loadData, S, applyTheme } from './data.js';
 import { startView, homeView } from './views-home.js';
 import { learnView, lessonView } from './views-learn.js';
 import { logView, dayView } from './views-log.js';
@@ -141,6 +141,7 @@ async function boot() {
     return;
   }
   addEventListener('hashchange', route);
+  applyTheme();
   await route();
   document.documentElement.dataset.ready = '1';
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost'))
