@@ -190,6 +190,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   });
 
   await step('nem videófájl: elutasítja', async () => {
+    await go(page, '#/snow');
     await page.setInputFiles('input[type=file]', { name: 'kep.png', mimeType: 'image/png', buffer: Buffer.from('x') });
     await page.waitForFunction(() => /Ez nem videófájl/.test(document.getElementById('main').innerText));
   });
@@ -314,6 +315,7 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   });
 
   await step('AI-szerver: csak workers.dev címet fogad el; a válasz szövegként jelenik meg, a rossz formájút eldobja', async () => {
+    await go(page, '#/settings');
     await page.locator('input[type=url]').fill('https://evil.example/');
     await page.locator('input[type=password]').fill('titkos-kod-123');
     await page.getByRole('button', { name: 'Mentés', exact: true }).click();
@@ -642,6 +644,8 @@ const go = async (page, hash) => { await page.evaluate(h => { if (location.hash 
   });
 
   await step('mentés fájlba és visszatöltés: a belépőkód nem kerül bele, a hibás bejegyzés kimarad', async () => {
+    /* a lépés maga állítja be az AI-szervert, nem egy korábbi lépésre számít */
+    await page.evaluate(async () => { const d = await import('./js/ui/data.js'); await d.saveSettings({ ai: { url: 'https://kanyar-teszt.workers.dev', code: 'titkos-kod-123' } }); });
     await go(page, '#/settings');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Mentés fájlba' }).click()]);
     const data = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
