@@ -91,3 +91,6 @@ Az `ALLOWED_ORIGINS` a `wrangler.toml`-ban azt az eredetet sorolja fel, ahonnan 
 
 ## Képek
 A kezdőlap és a szekciók fotói (`img/*.webp`) erre az appra AI-val generált, saját képek: nem valódi személyt, márkát vagy logót ábrázolnak. WebP-ben, összesen nagyjából 270 KB, és a service worker előtárolja őket (offline is látszanak).
+
+## Tárolt adatok verziója
+A tárolt adatok formátumának van verziószáma (`js/core/migrate.js`, `DATA_VERSION`). Ha az adatok alakja megváltozik, növeld a számot, és vegyél fel egy átállító lépést a `MIGRATIONS` listába: induláskor sorban lefutnak. Ha a tárolt adat újabb, mint amit a futó kód ismer, az app frissítést kér, és nem ír az adatokra.

@@ -1,11 +1,18 @@
 /* Belépési pont: adatok betöltése, útválasztás a hash alapján. */
 import { h, clear } from './dom.js';
 import { loadData, S } from './data.js';
-import { startView, homeView, learnView, lessonView, logView, settingsView, dayView } from './views-main.js';
+import { startView, homeView } from './views-home.js';
+import { learnView, lessonView } from './views-learn.js';
+import { logView, dayView } from './views-log.js';
+import { settingsView } from './views-settings.js';
 import { prepView, programView, exerciseView, sessionView } from './views-train.js';
 import { snowView, analysisView } from './views-snow.js';
 import { slopeView } from './views-slope.js';
-import { safetyView, stanceView, reportView, badgesView, gearView } from './views-extra.js';
+import { safetyView } from './views-safety.js';
+import { stanceView } from './views-stance.js';
+import { reportView } from './views-report.js';
+import { badgesView } from './views-badges.js';
+import { gearView } from './views-gear.js';
 import { compareView } from './views-compare.js';
 import { beginnerView } from './views-beginner.js';
 
@@ -40,6 +47,8 @@ async function route() {
 async function boot() {
   try { await loadData(); }
   catch (e) { console.error(e); clear(main).append(h('div', { class: 'page' }, h('h1', null, 'Nem sikerült betölteni'), h('p', null, 'Ellenőrizd az internetkapcsolatot, és töltsd újra az oldalt.'))); return; }
+  /* ha a tárolt adat újabb, mint amit ez a változat ismer (régi gyorsítótárból fut az app), szólunk, és nem írunk rá */
+  if (S.schema && S.schema.newer) { clear(main).append(h('div', { class: 'page' }, h('h1', null, 'Frissítsd az appot'), h('p', null, 'A tárolt adataid egy újabb változattal készültek. Zárd be az appot minden lapon, és nyisd meg újra, hogy a friss változat töltődjön be.'))); return; }
   addEventListener('hashchange', route);
   await route();
   document.documentElement.dataset.ready = '1';

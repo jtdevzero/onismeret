@@ -539,3 +539,24 @@ test('kezdő mód: tartalom mindkét sportágra, pályaválasztás, napi haladá
   assert.deepEqual(tipDeck(['a'], null), ['a']);
   assert.ok(isBeginner(1) && isBeginner(2) && !isBeginner(3));
 });
+
+test('tárolt adatok verziója: lépések sorban, hiba esetén megáll, újabb adatnál nem ír', async () => {
+  const { planMigrations, runMigrations, DATA_VERSION, MIGRATIONS } = await import('../js/core/migrate.js');
+  assert.ok(Number.isInteger(DATA_VERSION) && DATA_VERSION >= 1);
+  assert.ok(MIGRATIONS.every(m => Number.isInteger(m.to) && m.to <= DATA_VERSION && typeof m.run === 'function'));
+  assert.deepEqual(planMigrations(null, 1, []), { from: 1, steps: [], newer: false }, 'verzió nélküli adat 1-es');
+  assert.equal(planMigrations(5, 3, []).newer, true);
+  const log = [], list = [{ to: 3, run: async () => { log.push(3); } }, { to: 2, run: async () => { log.push(2); } }];
+  assert.deepEqual(planMigrations(1, 3, list).steps.map(s => s.to), [2, 3]);
+  const store = new Map();
+  const api = { kvGet: async (k, f) => (store.has(k) ? store.get(k) : f), kvSet: async (k, v) => { store.set(k, v); } };
+  assert.deepEqual(await runMigrations(api, 3, list), { version: 3, newer: false, failed: null });
+  assert.deepEqual(log, [2, 3]); assert.equal(store.get('dataVersion'), 3);
+  assert.deepEqual(await runMigrations(api, 3, list), { version: 3, newer: false, failed: null });
+  assert.deepEqual(log, [2, 3], 'másodszor nem fut újra');
+  const bad = new Map(), api2 = { kvGet: async (k, f) => (bad.has(k) ? bad.get(k) : f), kvSet: async (k, v) => { bad.set(k, v); } };
+  const r = await runMigrations(api2, 3, [{ to: 2, run: async () => {} }, { to: 3, run: async () => { throw new Error('x'); } }]);
+  assert.deepEqual(r, { version: 2, newer: false, failed: 3 }); assert.equal(bad.get('dataVersion'), 2, 'az utolsó sikeres lépésnél marad');
+  const newer = new Map([['dataVersion', 9]]), api3 = { kvGet: async (k, f) => (newer.has(k) ? newer.get(k) : f), kvSet: async () => { throw new Error('nem írhat'); } };
+  assert.deepEqual(await runMigrations(api3, 3, list), { version: 9, newer: true, failed: null });
+});
