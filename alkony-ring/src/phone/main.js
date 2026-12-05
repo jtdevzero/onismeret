@@ -52,7 +52,7 @@ function connect(code) {
   net.on('message', m => {
     if (!m || typeof m !== 'object') return;
     if (m.t === 'welcome') { joined = true; document.body.dataset.screen = 'pad'; setStatus(`${m.slot}. játékos · ${m.name}`); startSending(); keepAwake(); }
-    else if (m.t === 'full') { msgEl.textContent = 'A szoba megtelt (legfeljebb 4 telefon).'; net.close(); }
+    else if (m.t === 'full') { msgEl.textContent = 'A szoba megtelt (legfeljebb 8 játékos).'; net.close(); }
     else if (m.t === 'kicked') { joined = false; document.body.dataset.screen = 'join'; msgEl.textContent = 'A házigazda kivett a váróból.'; net.close(); }
     else if (m.t === 'state') { hostState = m; showRemote(); }
     else if (m.t === 'hud') hud(m);

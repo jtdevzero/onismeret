@@ -41,6 +41,7 @@ export const KART = {
 };
 
 export const CAMERA = {
+  sharedMin: 34, sharedMax: 230, sharedZoom: 1.25, sharedTilt: 0.55, sharedFollow: 3, // közös kamera 4 játékos fölött: magasság (m), távolodás a szórással, dőlés, simítás
   distance: 7.5,
   height: 3.2,
   lookAhead: 5,
@@ -159,7 +160,8 @@ export const NET = {
   inputTimeout: 1.0,     // mp: ennyi csend után a gép nullának veszi a telefon bemenetét
   lostTimeout: 3.0,      // mp: ennyi csend után a telefon leváltnak számít (a futam megáll)
   hudHz: 6,              // a gép ennyiszer küld állapotot a telefonnak
-  maxPlayers: 4,
+  maxPlayers: 8,         // emberi játékosok felső határa
+  splitMax: 4,           // eddig osztott képernyő, efölött közös kamera
 };
 
 export const SENSORS = {

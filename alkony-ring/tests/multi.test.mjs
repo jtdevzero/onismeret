@@ -43,6 +43,21 @@ test('több játékos: négy ember gépi ellenfél nélkül is végigmegy egy 1 
   assert.deepEqual(s.race.racers.map(r => r.place).sort(), [1, 2, 3, 4]);
 });
 
+test('több játékos: nyolc ember elfér a rajtrácson, és végigmegy egy 1 körös futamon', () => {
+  const s = newSession('race', { players: people(8), opponents: [], laps: 1 });
+  assert.equal(s.humans.length, 8);
+  const pos = s.race.racers.map(r => r.state);
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) assert.ok(Math.hypot(pos[i].x - pos[j].x, pos[i].z - pos[j].z) > 2.5, 'a rajtnál nem állnak egymásban');
+  let done = false;
+  for (let n = 0; n < Math.round(150 / DT) && !done; n++) {
+    s.step(new Map(s.humans.map(r => [r.id, drive(r)])));
+    for (const r of s.race.racers) r.state.events.length = 0;
+    done = s.race.phase === 'results';
+  }
+  assert.ok(done, 'a futam eredménnyel zárul');
+  assert.deepEqual(s.race.racers.map(r => r.place).sort(), [1, 2, 3, 4, 5, 6, 7, 8]);
+});
+
 test('több játékos: a visszahelyezés csak azt érinti, aki kérte', () => {
   const s = newSession('race', { players: people(2), opponents: [] });
   const [a, b] = s.humans;
@@ -84,8 +99,8 @@ test('telefonok: csatlakozás, ellenőrzött bemenet, műveletek, megtelt szoba,
   assert.equal(host.isLost('aaaaaaaa'), false);
   t += cfg.NET.lostTimeout;
   assert.equal(host.isLost('aaaaaaaa'), true);
-  for (const id of ['bbbbbbbb', 'cccccccc', 'dddddddd']) assert.equal((await join(id, id)).m.t, 'welcome');
-  assert.equal((await join('eeeeeeee', 'ötödik')).m.t, 'full');
+  for (let i = 1; i < cfg.NET.maxPlayers; i++) assert.equal((await join('telefon' + i, 'T' + i)).m.t, 'welcome');
+  assert.equal((await join('tulsokadik', 'sok')).m.t, 'full');
   assert.equal(host.list.length, cfg.NET.maxPlayers);
   for (const c of clients) c.close();
   host.stop();

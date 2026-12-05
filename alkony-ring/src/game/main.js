@@ -62,7 +62,7 @@ async function boot() {
   const fx = createEffects(scene);
   const skid = createSkidMarks(scene);
   const audio = createAudio();
-  const cams = [0, 1, 2, 3].map(() => createChaseCamera(cfg)); // játékosonként egy kamera (osztott képernyő)
+  const cams = Array.from({ length: 8 }, () => createChaseCamera(cfg)); // játékosonként egy kamera (osztott képernyő)
   const orbitCam = new THREE.PerspectiveCamera(55, 1, 1, 3000);
   const kartGroup = new THREE.Group(), itemGroup = new THREE.Group();
   scene.add(kartGroup, itemGroup);
@@ -123,12 +123,12 @@ async function boot() {
     onChange: () => { lobbyDirty = true; stateKey = ''; },
     onAction: (cid, a) => phoneActs.push({ cid, a }),
   });
-  const PLAYER_COLORS = ['#ffcd69', '#7ff5e2', '#ff9d8a', '#c9a0ff'];
+  const PLAYER_COLORS = ['#ffcd69', '#7ff5e2', '#ff9d8a', '#c9a0ff', '#9be37a', '#6fb6ff', '#ff8fd0', '#ffffff'];
   // A futam emberi résztvevői, legfeljebb négyen. Ha senki más nincs, a billentyűzetes játékos mindig indul.
   function roster() {
     const out = [], used = new Set();
     const take = pref => { const c = CHARACTERS.find(x => x.id === pref && !used.has(x.id)) || CHARACTERS.find(x => !used.has(x.id)); used.add(c.id); return c; };
-    const ph = phones.list.filter(x => x.connected);
+    const ph = phones.list.filter(x => !phones.isLost(x.cid)); // a néma (levált) telefon nem indul
     if (localOn || (!ph.length && !padPlayers.size)) { const c = take(settings.character); out.push({ id: 'p1', kind: 'local', name: c.name, char: c.id, stats: c.stats, via: 'billentyűzet' }); }
     for (const idx of padPlayers) { const c = take(null); out.push({ id: 'pad' + idx, kind: 'pad', pad: idx, name: c.name, char: c.id, stats: c.stats, via: `${idx + 1}. kontroller` }); }
     for (const x of ph) { const c = take(x.char); out.push({ id: 'ph-' + x.cid, kind: 'phone', cid: x.cid, name: x.name, char: c.id, stats: c.stats, via: 'telefon' }); }
@@ -207,7 +207,7 @@ async function boot() {
   });
   menus.define({
     id: 'lobby', title: 'Játékosok és telefonok',
-    note: () => 'Legfeljebb 4 játékos, osztott képernyőn. Kontrollerrel az Ⓧ gombbal szállsz be vagy ki; a telefon a QR-kóddal csatlakozik.',
+    note: () => 'Legfeljebb 8 játékos: négyig osztott képernyő, afölött közös kamera. Kontrollerrel az Ⓧ gombbal szállsz be vagy ki; a telefon a QR-kóddal csatlakozik.',
     extra: renderLobby,
     rows: [
       { kind: 'button', key: 'go', label: 'Verseny indítása', value: () => { const n = roster().length; return `${n} játékos · ${Math.max(0, cfg.RACE.racers - n)} gépi ellenfél`; }, action: () => start('race') },
@@ -329,6 +329,9 @@ async function boot() {
   let ghostModel = null, ghostPos = null, activeGhost = null;
   let boxMeshes = [], projMeshes = new Map(), hazardMeshes = new Map();
   const stepper = createStepper(DT);
+  let shared = false;           // 4 játékos fölött: egy közös kamera, névcímkékkel és állástáblával
+  const sharedCam = new THREE.PerspectiveCamera(48, 1, 1, 3000), sharedPos = new THREE.Vector3(), sharedLook = new THREE.Vector3(), tagVec = new THREE.Vector3();
+  let sharedFirst = true, boardEl = null;
   let views = [];               // emberi játékosonként: { rr, src, racer, cam, hint, el, lost }
   const pending = new Map();    // visszahelyezési kérések (játékos-azonosító → igaz)
   let lastCount = -1, nextCp = -1, wasPad = false;
@@ -413,9 +416,31 @@ async function boot() {
     const root = $('split');
     root.innerHTML = '';
     const multi = views.length > 1;
+    shared = views.length > cfg.NET.splitMax;
+    sharedFirst = true;
     $('hud').classList.toggle('split', multi);
     root.hidden = !multi;
     if (!multi) return;
+    if (shared) {
+      // közös kamera: állástábla a bal szélen, a kartok fölött névcímke
+      boardEl = document.createElement('ol');
+      boardEl.className = 'board';
+      root.append(boardEl);
+      views.forEach((v, i) => {
+        const tag = document.createElement('div');
+        tag.className = 'tag';
+        tag.style.setProperty('--pc', PLAYER_COLORS[i]);
+        tag.textContent = v.rr.name;
+        root.append(tag);
+        const li = document.createElement('li');
+        li.style.setProperty('--pc', PLAYER_COLORS[i]);
+        li.innerHTML = '<b></b><span class="b-name"></span><span class="b-lap"></span>';
+        li.querySelector('.b-name').textContent = v.rr.name;
+        boardEl.append(li);
+        v.el = { tag, li, place: li.querySelector('b'), lap: li.querySelector('.b-lap') };
+      });
+      return;
+    }
     const lay = view.layout(views.length);
     views.forEach((v, i) => {
       const vp = lay[i], el = document.createElement('div');
@@ -431,6 +456,7 @@ async function boot() {
   function say(v, text, ms = 1800) {
     if (!v) return;
     if (views.length === 1) { banner(text, ms); return; }
+    if (shared) return; // közös kameránál nincs saját képrész; a telefon kijelzi a helyezést és a tárgyat
     v.el.banner.textContent = text;
     v.el.banner.classList.add('on');
     clearTimeout(v.bannerTimer);
@@ -656,6 +682,15 @@ async function boot() {
       const left = Math.ceil(cfg.RACE.countdown - race.time);
       if (left !== lastCount && left > 0) { lastCount = left; hud.count.textContent = String(left); hud.count.hidden = false; audio.sfx.count(); }
     }
+    if (shared) {
+      for (const v of views) {
+        const r = v.rr;
+        setText(v.el.place, `${r.place || racers.length}.`);
+        setText(v.el.lap, r.finished ? fmtTime(r.finishTime) : `${Math.max(1, Math.min(r.lap, race.laps))}/${race.laps}${r.item ? ' ' + ITEM_ICONS[r.item] : ''}`);
+        v.el.li.style.order = String(r.place || 99);
+      }
+      return;
+    }
     for (const v of views) {
       const r = v.rr, st = r.state, el = v.el;
       setText(el.place, `${r.place || racers.length}. hely`);
@@ -759,11 +794,34 @@ async function boot() {
       }
       audio.skid(skidLevel);
     }
-    const lay = view.layout(views.length);
     let sx = 0, sy = 0, sz = 0;
     for (const v of views) { sx += v.racer.render.x; sy += v.racer.render.y; sz += v.racer.render.z; }
-    view.updateShadows(sx / views.length, sy / views.length, sz / views.length);
-    views.forEach((v, i) => {
+    sx /= views.length; sy /= views.length; sz /= views.length;
+    view.updateShadows(sx, sy, sz);
+    if (shared) {
+      // A közös kamera a játékosok súlypontja fölül néz, és annyira távolodik, hogy mindenki képben maradjon.
+      let rad = 0;
+      for (const v of views) rad = Math.max(rad, Math.hypot(v.racer.render.x - sx, v.racer.render.z - sz));
+      const C = cfg.CAMERA, d = Math.min(C.sharedMax, C.sharedMin + rad * C.sharedZoom);
+      const k = sharedFirst ? 1 : 1 - Math.exp(-C.sharedFollow * (paused ? 0 : elapsed));
+      sharedFirst = false;
+      sharedLook.x += (sx - sharedLook.x) * k; sharedLook.y += (sy - sharedLook.y) * k; sharedLook.z += (sz - sharedLook.z) * k;
+      tagVec.set(sharedLook.x, sharedLook.y + d, sharedLook.z + d * C.sharedTilt);
+      sharedPos.lerp(tagVec, k);
+      sharedCam.position.copy(sharedPos);
+      sharedCam.lookAt(sharedLook);
+      view.renderView(sharedCam, { x: 0, y: 0, w: 1, h: 1 });
+      sharedCam.updateMatrixWorld();
+      for (const v of views) {
+        const pr = v.racer.render;
+        tagVec.set(pr.x, pr.y + 3.2, pr.z).project(sharedCam);
+        const on = tagVec.z < 1 && Math.abs(tagVec.x) < 1.05 && Math.abs(tagVec.y) < 1.05;
+        v.el.tag.style.display = on ? '' : 'none';
+        if (on) v.el.tag.style.transform = `translate(-50%, -100%) translate(${((tagVec.x + 1) / 2 * innerWidth).toFixed(1)}px, ${((1 - tagVec.y) / 2 * innerHeight).toFixed(1)}px)`;
+      }
+    }
+    const lay = shared ? [] : view.layout(views.length);
+    if (!shared) views.forEach((v, i) => {
       const pr = v.racer.render, st = v.rr.state;
       const ai = (st.hint + Math.round(cfg.CAMERA.trackLook / track.step)) % track.count, as = track.samples[ai];
       camView = v;
@@ -819,7 +877,7 @@ async function boot() {
       for (const e of p.pads) if (e.join) {
         if (padPlayers.has(e.index)) padPlayers.delete(e.index);
         else if (roster().length < cfg.NET.maxPlayers) padPlayers.add(e.index);
-        else toast('Megtelt: legfeljebb 4 játékos.');
+        else toast('Megtelt: legfeljebb 8 játékos.');
         lobbyDirty = true;
       }
     }
@@ -845,6 +903,7 @@ async function boot() {
     const sk = screen === 'play' ? (menus.active ? 'pause' : 'play') : menus.active === 'lobby' ? 'lobby' : 'menu';
     if (sk !== stateKey || now - stateTime > 2000) {
       stateKey = sk; stateTime = now;
+      if (menus.active === 'lobby' || menus.active === 'main') lobbyDirty = true; // a levált telefon eltűnik a listáról
       phones.broadcast({ t: 'state', screen: screen === 'play' ? 'play' : sk, paused: sk === 'pause' });
     }
     if (screen === 'play' && session) {
@@ -858,7 +917,7 @@ async function boot() {
   window.__alkony = {
     get screen() { return screen; }, get paused() { return paused; }, get mode() { return mode; }, get menu() { return menus.active; }, get focus() { return menus.focusKey; },
     get session() { return session; }, get players() { return views.map(v => ({ id: v.rr.id, kind: v.src.kind, name: v.rr.name, place: v.rr.place, lap: v.rr.lap, x: v.rr.state.x, z: v.rr.state.z, speed: v.rr.state.speed })); },
-    get roster() { return roster().map(h => ({ id: h.id, kind: h.kind, name: h.name })); }, get phones() { return { status: phones.status, code: phones.code, n: phones.list.length }; }, get joinUrl() { return joinUrl(); }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
+    get shared() { return shared; }, get roster() { return roster().map(h => ({ id: h.id, kind: h.kind, name: h.name })); }, get phones() { return { status: phones.status, code: phones.code, n: phones.list.length }; }, get joinUrl() { return joinUrl(); }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
     get racerNames() { return racers.map(r => r.rr.name); }, get records() { return records; }, get ghost() { return savedGhost; }, settings, track,
     // vezetési tipp a tesztekhez: merre kell kormányozni és mekkora a kanyartempó
     hint() {

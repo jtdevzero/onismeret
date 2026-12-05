@@ -37,8 +37,12 @@ villanás és a mozgásos effekt (táguló látószög); választható könnyű 
 
 ## Több játékos és telefonok
 
-Főmenü → **Játékosok és telefonok**. Legfeljebb 4 ember versenyezhet egy gépen, osztott képernyőn (2 játékos: fent/lent,
-3–4: negyedek); a mezőnyt gépi ellenfelek egészítik ki négy főre.
+Főmenü → **Játékosok és telefonok**. Legfeljebb 8 ember versenyezhet egy gépen.
+
+- **2–4 játékos:** osztott képernyő (2: fent/lent, 3–4: negyedek), a mezőnyt gépi ellenfelek egészítik ki négy főre.
+- **5–8 játékos:** egy közös, felülről néző kamera, amely annyira távolodik, hogy mindenki képben maradjon; a kartok
+  fölött névcímke, a bal szélen állástábla. Gépi ellenfél ilyenkor nincs. Aki nagyon lemarad, kicsinek látszik –
+  a saját helyezését, körét és tárgyát a telefonja is kiírja.
 
 - **Billentyűzet**: az 1. játékos (a váróban kikapcsolható, ha csak telefonok/kontrollerek játszanak).
 - **Kontroller**: a váróban az Ⓧ gombbal száll be vagy ki külön játékosként. Amelyik nem szállt be, az az 1. játékost vezérli.
@@ -103,10 +107,12 @@ szoftveres GL). A képkockaidők ezért nem a valós gépekre jellemzők; a rajz
   Javított örökölt hibák: tolatás után a gáz nem fogott; a drift íve túl szűk volt a hosszú kanyarhoz.
 - **2026-12-05 (2.)** – Több játékos: osztott képernyő legfeljebb 4 embernek, külön kontrollerek, telefon mint kontroller
   (QR-kódos csatlakozás, döntés vagy csúszka, távirányító a menükhöz), játékosonkénti visszahelyezés, leválás kezelése.
+- **2026-12-05 (3.)** – 8 játékosig bővítve: 4 fő fölött közös kamera névcímkékkel és állástáblával; a levált telefon
+  kikerül a játékoslistából.
 
 ## Checkpoint (ha megszakadna a munka)
 
-- Játszható: mindkét mód, menük, beállítások, mentés, több játékos (billentyűzet, kontrollerek, telefonok) osztott képernyőn.
+- Játszható: mindkét mód, menük, beállítások, mentés, több játékos (billentyűzet, kontrollerek, telefonok): 4-ig osztott képernyő, 8-ig közös kamera.
   Minden módosítás a `claude/optimistic-franklin-svqfq8` ágon van.
 - Folytatás: `cd alkony-ring && node --test tests/*.test.mjs && node tests/browser.cjs && node tests/phone.browser.cjs`,
   majd a „Következő lépések”.

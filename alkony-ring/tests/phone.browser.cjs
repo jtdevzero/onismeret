@@ -106,6 +106,30 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const note = await page.evaluate(() => __alkony.pauseNote);
     check(/telefonja levált/.test(note), 'telefon leválása: szünet egyértelmű üzenettel', note);
     await shot(page, '14-telefon-levalt.png');
+
+    // ---------- 6. Öt telefon: közös kamera, állástábla ----------
+    await page.evaluate(() => { [...document.querySelectorAll('#panel-pause .row')].find(b => b.textContent.includes('Főmenü')).click(); });
+    const many = [];
+    for (let i = 0; i < 5; i++) {
+      const ph = await ctx.newPage();
+      watch(ph, 'telefon' + i);
+      await ph.addInitScript(k => { try { localStorage.setItem('alkony.phone.cid', 'tesztphone' + k); } catch { /* nincs tároló */ } }, i);
+      await ph.goto(url);
+      await ph.fill('#name', 'Játékos ' + (i + 1));
+      await ph.click('#join-btn');
+      await ph.waitForFunction(() => __phone.joined, null, { timeout: 8000 });
+      many.push(ph);
+    }
+    const big = await page.evaluate(() => __alkony.roster);
+    check(big.length === 6, 'öt telefon + billentyűzet a váróban', big.map(r => r.name).join(', '));
+    await rowClick('main', 'Gyors verseny');
+    await page.waitForFunction(() => __alkony.screen === 'play' && __alkony.session.race.phase === 'race', null, { timeout: 20000 });
+    for (const ph of many) await ph.dispatchEvent('[data-in="th"]', 'pointerdown', { pointerId: 1 });
+    await sleep(6000);
+    const sh = await page.evaluate(() => ({ shared: __alkony.shared, n: __alkony.players.length, racers: __alkony.session.race.racers.length, moving: __alkony.players.filter(p => p.speed > 5).length, tags: [...document.querySelectorAll('.tag')].filter(t => t.style.display !== 'none').length, board: document.querySelectorAll('.board li').length }));
+    check(sh.shared && sh.n === 6 && sh.racers === 6 && sh.board === 6, '6 játékos: közös kamera állástáblával, gépi ellenfél nélkül');
+    check(sh.moving >= 5 && sh.tags >= 5, 'mind az öt telefonos kart halad, a névcímkék látszanak', `${sh.moving} halad, ${sh.tags} címke`);
+    await shot(page, '15-kozos-kamera.png');
     check(errors.length === 0, 'nincs konzolhiba', errors.slice(0, 5).join(' | '));
   } catch (e) {
     check(false, 'a teszt megszakadt', e.message);

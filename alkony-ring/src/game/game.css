@@ -101,3 +101,9 @@ table.results td.num { text-align: right; }
 .v-banner { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); background: #0d1830d9; border-radius: 10px; padding: 6px 14px; font-weight: 800; font-size: 18px; opacity: 0; transition: opacity .2s; white-space: nowrap; }
 .v-banner.on { opacity: 1; }
 .v-wrong { position: absolute; left: 50%; top: 56%; transform: translateX(-50%); background: var(--coral); color: #1c1014; font-weight: 800; border-radius: 8px; padding: 4px 12px; }
+/* Közös kamera (5–8 játékos): állástábla és névcímkék */
+.board { position: absolute; left: 8px; top: 8px; margin: 0; padding: 6px; list-style: none; display: flex; flex-direction: column; gap: 3px; background: #0d1830cc; border-radius: 10px; font-size: 14px; min-width: 190px; }
+.board li { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; border-left: 4px solid var(--pc); padding: 2px 6px; }
+.board .b-name { color: var(--pc); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board b { font-weight: 800; }
+.tag { position: absolute; left: 0; top: 0; background: #0d1830d9; color: var(--pc); border-bottom: 3px solid var(--pc); border-radius: 6px; padding: 1px 6px; font: 750 12px system-ui, sans-serif; white-space: nowrap; will-change: transform; }

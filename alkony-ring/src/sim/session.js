@@ -18,7 +18,7 @@ export function createSession(opts) {
   let rs = (seed * 2654435761) >>> 0;
   const rand = () => { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 4294967296; };
 
-  const people = (opts.players || [opts.player]).slice(0, trial ? 1 : 4);
+  const people = (opts.players || [opts.player]).slice(0, trial ? 1 : 8);
   const bots = trial ? [] : (opts.opponents || []);
   const list = [...people, ...bots];
   const slots = gridSlots(track, list.length, cfg);
