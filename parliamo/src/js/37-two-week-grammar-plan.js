@@ -1,6 +1,8 @@
 /* ============ TWO-WEEK GRAMMAR PLAN ============ */
 const planOf=()=>S.plan[lang()];
-function planDay(p){return Math.min(13,Math.max(0,today()-p.start));}
+/* The part to do now: the calendar day of the plan, or an earlier day that was missed, so no part is lost.
+   The fourteen days are counted from the opening test, not from the moment the plan was generated. */
+function planDay(p){const cal=Math.min(13,Math.max(0,today()-p.start)),first=p.days.findIndex(x=>!x.done);return first>=0&&first<cal?first:cal;}
 function planCard(){
   const p=planOf();if(!p)return "";
   const d=planDay(p),doneN=p.days.filter(x=>x.done).length,dayIt=p.days[d];
@@ -15,7 +17,7 @@ function openPlan(back){
   const finishAll=p.days.every(x=>x.done)||planDay(p)>=13&&p.days[13].done;
   if(p.pre==null)return runQuiz({kind:"plan",label:"Kéthetes terv",title:"Kezdő felmérés",items:p.test.map(x=>Object.assign({},x)),backLabel:"Kezdőlap",
     intro:`<p>${esc(p.goal||"")}</p><p class="small muted">${p.test.length} kérdés. Ne izgulj, ez csak a kiindulópont.</p>`,
-    onDone:(ok,n)=>{p.pre=ok;save();planResult(`Kiindulópont: ${ok} / ${n}`,"Holnaptól minden nap egy rövid rész vár a kezdőlapon. Ma már nekiállhatsz az első napnak is.",true);}});
+    onDone:(ok,n)=>{p.pre=ok;p.start=today();save();planResult(`Kiindulópont: ${ok} / ${n}`,"Holnaptól minden nap egy rövid rész vár a kezdőlapon. Ma már nekiállhatsz az első napnak is.",true);}});
   if(finishAll&&p.post==null)return runQuiz({kind:"plan",label:"Kéthetes terv",title:"Zárófelmérés",items:p.test.map(x=>Object.assign({},x)),backLabel:"Kezdőlap",
     onDone:(ok,n)=>{p.post=ok;addXP(30);save();confetti();planResult(`Előtte ${esc(p.pre)} / ${n}, most ${ok} / ${n}`,ok>p.pre?`${ok-p.pre} kérdéssel többet tudtál, mint két hete. Szép munka!`:ok===p.pre?"Ugyanannyi lett, mint az elején. Érdemes a gyenge pontokat újra átnézni.":"Most kevesebb ment. Nézd át a napi magyarázatokat még egyszer.",false);}});
   const d=planDay(p),day=p.days[d];

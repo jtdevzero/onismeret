@@ -51,7 +51,7 @@ function drawChat(){
   if($("#cRetry"))$("#cRetry").onclick=()=>sendChat(T.chatRetry);
   $("#csend").onclick=send;$("#cin").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();send();}};
   if($("#cmic"))$("#cmic").onclick=()=>handsListen(true);
-  if($("#cHands"))$("#cHands").onclick=()=>{T.hands=!T.hands;if(T.hands&&!T.busy)handsListen(true);else{T.listening=false;drawChat();}};
+  if($("#cHands"))$("#cHands").onclick=()=>{T.hands=!T.hands;if(T.hands&&!T.busy)handsListen(true);else{T.listening=false;T.listenToken=(T.listenToken||0)+1;stopListening();drawChat();}};
   if($("#cSum"))$("#cSum").onclick=chatSummary;
   if($("#cSumCancel"))$("#cSumCancel").onclick=()=>{if(T.summaryRequest)T.summaryRequest.cancel();};
   if($("#cSumRetry"))$("#cSumRetry").onclick=chatSummary;
@@ -65,7 +65,7 @@ async function sendChat(text){
   const job=createAIRequest(()=>T===session&&session.sc===scenario&&session.chatToken===token&&session.tab==="chat");
   session.chatRequest=job;session.busy=true;session.chatError=null;session.chatRetry=text;
   const start=text===null,me=start?null:{r:"me",it:text};session.pendingChatMessage=me;if(me)session.msgs.push(me);session.chatDraft=text||"";drawChat();
-  const hist=start?"(még nincs, a jelenet most kezdődik)":session.msgs.map(m=>(m.r==="me"?"Tanuló: ":"Te: ")+m.it).join("\n");
+  const hist=start?"(még nincs, a jelenet most kezdődik)":fitLines(session.msgs.map(m=>(m.r==="me"?"Tanuló: ":"Te: ")+m.it),24000).join("\n");
   const A=LG().adj,AV=LG().adv;
   const prompt=`Egy ${A} nyelvtanuló alkalmazásban szerepjátékot játszol egy magyar anyanyelvű tanulóval.
 A szereped: ${scenario.role}. Maradj a szerepben, légy kedves és természetes.

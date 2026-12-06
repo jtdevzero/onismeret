@@ -38,7 +38,7 @@ function showText(t){
   RD={t,gl:new Map()};t.glossary.forEach(g=>{RD.gl.set(norm(g.w),g);if(!RD.gl.has(norm(g.base)))RD.gl.set(norm(g.base),g);});
   const wrap=p=>esc(p).split(/(\s+)/).map(tok=>/^\s+$/.test(tok)||!tok?tok:`<span class="w" tabindex="0">${tok}</span>`).join("");
   view.innerHTML=`<div class="stack reader"><div class="row"><button class="btn ghost" id="rBack2">← Új szöveg</button></div>
-    <div><span class="label">${esc(t.topic)} · ${t.level}</span><h1>${esc(t.title)}</h1><p class="muted">${esc(t.hu)}</p></div>
+    <div><span class="label">${esc(t.topic)} · ${esc(t.level)}</span><h1>${esc(t.title)}</h1><p class="muted">${esc(t.hu)}</p></div>
     <div class="card stack read-body">${t.paragraphs.map((p,i)=>`<div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:.7rem">${spkBtn(p,"sm")}<p>${wrap(p)}</p></div>`).join("")}</div>
     ${t.questions.length?`<div class="card stack"><h3>Megértetted?</h3>${t.questions.map((q,k)=>`<div class="stack" style="gap:.4rem"><b>${esc(q.q)}</b><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-q="${k}" data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>`:""}
     <div id="wpop" class="wpop" hidden></div></div>`;

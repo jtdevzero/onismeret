@@ -71,6 +71,7 @@ jobs:
           node parliamo/tests/practice-feedback.test.js
           node parliamo/tests/answer-validation.js
           node parliamo/tests/state-offline-reliability.test.js
+          node parliamo/tests/sync-merge-safety.test.js
           node parliamo/tests/ai-lifecycle.js
           node parliamo/tests/learning-continuity.js
           node parliamo/tests/resume-safety.test.js

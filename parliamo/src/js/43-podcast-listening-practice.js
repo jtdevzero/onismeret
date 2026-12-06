@@ -4,17 +4,19 @@ function gapsFor(p){
   p._gaps=p.lines.map(l=>{const ws=l.it.split(" ");let best=-1,len=0;ws.forEach((w,i)=>{const c=w.replace(/[^\p{L}']/gu,"");if(i>0&&c.length>len&&c.length>=4){best=i;len=c.length;}});return best;});
   return p._gaps;
 }
+/* The word inside its punctuation, as one piece: a hyphenated word ("second-hand") stays whole. */
+const gapCore=w=>{const m=w.match(/[\p{L}'](?:[\p{L}'\-]*[\p{L}'])?/u);return m?m[0]:w;};
 function drawGap(){
   const {p}=PD,g=gapsFor(p),chk=PD.gapChk;
-  const line=(l,k)=>{const ws=l.it.split(" ");return ws.map((w,i)=>{if(i!==g[k])return esc(w);const core=w.replace(/[^\p{L}']/gu,""),tail=w.slice(w.indexOf(core)+core.length),head=w.slice(0,w.indexOf(core));
+  const line=(l,k)=>{const ws=l.it.split(" ");return ws.map((w,i)=>{if(i!==g[k])return esc(w);const core=gapCore(w),tail=w.slice(w.indexOf(core)+core.length),head=w.slice(0,w.indexOf(core));
     const v=(PD.gapV||{})[k]||"",ok=chk&&deacc(norm(v))===deacc(norm(core));
     return `${esc(head)}<input class="gapin ${chk?(ok?"ok":"bad"):""}" data-g="${k}" value="${esc(v)}" size="${Math.max(4,core.length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Hiányzó szó, ${k+1}. mondat" ${LA()} ${chk?"readonly":""}>${chk&&!ok?`<b class="fillin">${esc(core)}</b>`:""}${esc(tail)}`;}).join(" ");};
-  const n=g.filter(x=>x>=0).length,okN=chk?p.lines.filter((l,k)=>g[k]>=0&&deacc(norm((PD.gapV||{})[k]||""))===deacc(norm(l.it.split(" ")[g[k]].replace(/[^\p{L}']/gu,"")))).length:0;
+  const n=g.filter(x=>x>=0).length,okN=chk?p.lines.filter((l,k)=>g[k]>=0&&deacc(norm((PD.gapV||{})[k]||""))===deacc(norm(gapCore(l.it.split(" ")[g[k]])))).length:0;
   subShell(["Podcast",()=>{PD.stage="listen";drawPod();}],`Lyukas szöveg · ${p.level}`,esc(p.title),`<p class="muted">Hallgasd meg a mondatokat (koppints a hangszóróra), és írd be a hiányzó szavakat. A végén ellenőrizd.</p>
     <div class="card stack">${p.lines.map((l,k)=>`<div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:.6rem">${spkBtn(l.it,"sm")}<p style="margin:0" ${LA()}><b class="small muted">${esc((p.cast[l.s]||{name:l.s}).name)}:</b> ${line(l,k)}</p></div>`).join("")}</div>
     ${chk?`<div class="feedback ${okN>=n*0.8?"ok":"bad"}" role="status"><b>${okN} / ${n} szó helyes</b><span class="small" style="color:var(--ink)">A pirossal jelölt helyeken a helyes szó mellette áll.</span></div><div class="row"><button class="btn ghost" id="gpAgain">Újra</button><button class="btn" id="gpBack">Vissza a podcasthoz</button></div>`:`<button class="btn block lemon" id="gpChk">Ellenőrzés</button>`}`,chk?`${okN} / ${n}`:null);
   view.querySelectorAll(".gapin").forEach(inp=>inp.oninput=()=>{PD.gapV=PD.gapV||{};PD.gapV[inp.dataset.g]=inp.value;});
-  if($("#gpChk"))$("#gpChk").onclick=()=>{PD.gapChk=true;const g2=gapsFor(p);let ok=0;p.lines.forEach((l,k)=>{if(g2[k]<0)return;const core=l.it.split(" ")[g2[k]].replace(/[^\p{L}']/gu,""),v=(PD.gapV||{})[k]||"";if(deacc(norm(v))===deacc(norm(core)))ok++;else logMiss("listen",l.it,v,core);});addXP(ok);incEv("listen");fx(ok>=n*0.8?"win":"ok");save();drawGap();};
+  if($("#gpChk"))$("#gpChk").onclick=()=>{PD.gapChk=true;const g2=gapsFor(p);let ok=0;p.lines.forEach((l,k)=>{if(g2[k]<0)return;const core=gapCore(l.it.split(" ")[g2[k]]),v=(PD.gapV||{})[k]||"";if(deacc(norm(v))===deacc(norm(core)))ok++;else logMiss("listen",l.it,v,core);});addXP(ok);incEv("listen");fx(ok>=n*0.8?"win":"ok");save();drawGap();};
   if($("#gpAgain"))$("#gpAgain").onclick=()=>{PD.gapChk=false;PD.gapV={};drawGap();};
   if($("#gpBack"))$("#gpBack").onclick=()=>{PD.stage="listen";drawPod();};
 }

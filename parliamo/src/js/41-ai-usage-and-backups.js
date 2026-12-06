@@ -29,14 +29,15 @@ async function bindUsage(){
   draw();
   if($("#sBkNow"))$("#sBkNow").onclick=async e=>{e.preventDefault();try{await cloudSync();await proxyPost("/sync/backup-now");toast("Mentés kész.");draw();}catch(err){toast(pushMsg(err));}};
 }
-/* Restoring replaces the state outright (no merge), so no sync may run in between. */
+/* Restoring replaces the state outright (no merge), so no sync may run in between. It also starts a new
+   generation: another device that still holds the replaced progress cannot merge it back in. */
 async function cloudRestore(state){
   clearTimeout(cloudT);cloudT=null;
   for(let i=0;cloudBusy&&i<100;i++)await new Promise(r=>setTimeout(r,100));
   cloudBusy=true;
   try{
     const keep={};DEVICE_KEYS.forEach(k=>keep[k]=S.settings[k]);
-    const epoch=resetEpoch(S);stopViews();S=migrate(state);S.resetAt=Math.max(epoch,resetEpoch(S));Object.assign(S.settings,keep);S.updatedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
+    const epoch=resetEpoch(S);stopViews();S=migrate(state);S.resetAt=Math.max(Date.now(),epoch+1,resetEpoch(S));Object.assign(S.settings,keep);S.updatedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
     for(let n=0;n<3;n++){const r=await proxyPost("/sync/get");
       try{const w=await proxyPost("/sync/put",{state:cloudCopy(),base:r.rev||0});cloudRev=w.rev;cloudAt=Date.now();break;}catch(e){if(!(e&&e.code==="conflict"))throw e;}}
   }finally{cloudBusy=false;clearTimeout(cloudT);cloudT=null;}

@@ -3,7 +3,8 @@
    builds this week's plan around the weakest skill; the closer the exam, the more full mock exams it asks for. */
 const GOAL_EXAMS={b2f:["B2 First","B2"],c1a:["C1 Advanced","C1"],ielts:["IELTS Academic","C1"]};
 const goalOf=()=>S.goal&&S.goal.date&&GOAL_EXAMS[S.goal.exam]?S.goal:null;
-const goalDays=g=>Math.ceil((new Date(g.date+"T12:00:00")-new Date())/864e5);
+/* Whole calendar days until the exam: 0 on the day itself, negative afterwards, whatever the time of day. */
+const goalDays=g=>dayNum(new Date(g.date+"T12:00:00"))-today();
 /* What was done in the last seven days, from the logs the views already keep. */
 function goalWeek(){
   const since=Date.now()-7*864e5,t=today(),n=(a,f)=>(a||[]).filter(f).length;
@@ -15,7 +16,7 @@ function goalPlan(g){
   const days=goalDays(g),tgt=CEFR.indexOf(GOAL_EXAMS[g.exam][1]),w=goalWeek();
   const est=SKILLS.map(([k,l])=>({k,l,e:skillEst(k)})),gaps=est.map(s=>({...s,gap:s.e?tgt+0.5-s.e.x:1})).sort((a,b)=>b.gap-a.gap);
   const act={read:["Olvasás: egy próbavizsga olvasásrésze vagy a vizsgafelkészítő olvasása","exam","read"],listen:["Hallás: két podcast vagy egy folytatásos fejezet","pod","listen"],
-    write:["Írás: három napló és egy esszé","journal","write"],speak:["Beszéd: egy szóbeli vizsga és két árnyékolás","examiner","speak"]};
+    write:["Írás: három napló és egy esszé","journal","write"],speak:["Beszéd: egy szóbeli vizsga, egy értékelt AI-beszélgetés és egy árnyékolás","examiner","speak"]};
   const items=[];
   items.push([days<=14?"Teljes próbavizsga ezen a héten (időre)":days<=56?"Próbavizsga kéthetente: ha a múlt héten nem volt, most jöhet":"Havonta egy teljes próbavizsga","mock",w.mock?"✓ "+w.mock+" kész a héten":""]);
   gaps.slice(0,2).forEach(s=>{const a=act[s.k];items.push([a[0]+(s.e?` (most kb. ${s.e.lv})`:" (még nincs adat)"),a[1],s.k==="write"&&w.journal?`${w.journal} napló a héten`:s.k==="speak"&&w.spk?`${w.spk} szóbeli a héten`:s.k==="listen"&&w.pods?`${w.pods} podcast a héten`:""]);});

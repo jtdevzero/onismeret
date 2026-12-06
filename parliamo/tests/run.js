@@ -505,7 +505,8 @@ function mockProxy(store) {
   ok(await p.evaluate(() => AUDIO_IDX[XT.mock[0].parts.find(x => x.type === 'listening').lines[0].it] === 'mock-it-celi2'), 'olasz próbavizsga: hallás felvett hanggal');
   await p.evaluate(() => { MK.m.parts.forEach((pt, pi) => (pt.questions || pt.items || []).forEach((q, k) => { MK.ans[pi + '-' + k] = q.o ? q.a : q.a; })); });
   await p.evaluate(() => submitMock(false)); await p.waitForSelector('#mkBack');
-  ok(await p.evaluate(() => /B1: megfelelne/.test($('#mkRes').textContent) && S.mock.celi2 && S.mock.celi2[0].pct === 100), 'olasz próbavizsga: értékelés a B1-es határral');
+  ok(await p.evaluate(() => /B1: megfelelne/.test($('#mkRes').textContent) && S.mock.celi2 && S.mock.celi2[0].parts.filter(x => x.t !== 'writing').every(x => x.pct === 100)), 'olasz próbavizsga: értékelés a B1-es határral');
+  ok(await p.evaluate(() => { const r = S.mock.celi2[0], w = r.parts.find(x => x.t === 'writing'); return w && w.pct === 0 && r.pct === Math.round(r.parts.reduce((a, x) => a + x.pct, 0) / r.parts.length) && r.pct < 100; }), 'próbavizsga: az üresen hagyott írásrész 0%-kal számít az összesítésbe');
   await p.evaluate(() => switchLang('es')); await p.waitForFunction(() => lang() === 'es' && LESSONS.length);
   await p.evaluate(() => go('gyakorlas')); await p.waitForFunction(() => document.querySelector('[data-d]')); await p.waitForTimeout(300); await p.evaluate(() => startDrill('mock')); await p.waitForSelector('[data-mk="dele-b1"]');
   ok(await p.evaluate(() => XT.mock.length === 1 && XT.mock[0].parts.length === 5), 'spanyol DELE B1 jellegű próbavizsga');

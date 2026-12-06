@@ -90,7 +90,7 @@ Csak egy JSON objektumot adj vissza:
   try{const r=await sample.json(prompt,{modelTier:"default"});if(SE!==cur)return;
     r.scores=Object.assign({},r.scores,{pronunciation:null});r.comments=Object.assign({},r.comments,{pronunciation:"Hanganyag nélkül nem értékelhető."});SE.res=r;
     const band=parseFloat(r.band)||0;S.spk=S.spk||[];S.spk.push({at:Date.now(),l:lang(),t:SE.set.t,fmt:cur.cam?"cam":"ielts",band:String(r.band||""),cefr:String(r.cefr||""),basis:"transcript"});if(S.spk.length>60)S.spk.splice(0,S.spk.length-60);
-    (Array.isArray(r.errors)?r.errors:[]).slice(0,8).forEach(e=>logMiss("examiner",e.wrong,e.wrong,e.right+" – "+(e.why||"")));
+    (Array.isArray(r.errors)?r.errors:[]).filter(e=>e&&e.wrong&&e.right).slice(0,8).forEach(e=>logMiss("examiner",e.wrong,e.wrong,e.right+" – "+(e.why||"")));
     /* Transcript feedback does not establish a measured speaking skill level. */
     incEv("drills");drillStat("examiner",cur.cam?(+(r.scores||{}).lexical||0)>=3:band>=6.5);addXP(15);save();
     if($("#seRes"))$("#seRes").innerHTML=seHtml(r,cur.cam);}

@@ -3,7 +3,7 @@ function renderPods(){
   const list=XT.pods;
   view.innerHTML=`<div class="stack"><div class="row"><button class="btn ghost" id="pBack">← Gyakorlás</button></div>
   <div><span class="label">Hallás utáni értés</span><h1>Podcastok</h1><p class="muted">Hosszabb beszélgetések természetes tempóban. Először szöveg nélkül hallgasd meg, aztán válaszolj a kérdésekre. Ha elakadsz, kapcsold be a szöveget vagy a fordítást.</p></div>
-  <div class="lgrid">${list.map(p=>{const d=S.pods[p.id];return `<button class="lcard" data-p="${p.id}"><div class="pic"><img src="img/pod-${p.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="badge">${d?`<span class="pill ok">${d.ok}/${d.n}</span>`:`<span class="pill">${p.level}</span>`}</span></div>
+  <div class="lgrid">${list.map(p=>{const d=S.pods[p.id];return `<button class="lcard" data-p="${p.id}"><div class="pic"><img src="img/pod-${p.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="badge">${d?`<span class="pill ok">${esc(d.ok)}/${esc(d.n)}</span>`:`<span class="pill">${p.level}</span>`}</span></div>
     <div class="body"><b ${LA()}>${esc(p.title)}</b><span class="small muted">${esc(p.hu)} · ${p.level} · ${p.lines.length} mondat</span><span class="small">${esc(p.desc)}</span></div></button>`;}).join("")}</div></div>`;
   $("#pBack").onclick=renderPractice;
   view.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>openPod(b.dataset.p));

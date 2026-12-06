@@ -65,7 +65,7 @@ Angol, olasz és spanyol nyelvtanuló webapp, magyarul tanítva. Telepíthető a
 - **A hibáim:** külön kör az elrontott kifejezésekből, a legtöbbször rontottakkal kezdve.
 - **Kiejtés:** kimondod a mondatot, a böngésző beszédfelismerése ellenőrzi (Chrome-ban és Safariban).
 - **Történetek** felvett hanggal, **napi AI-történet** a saját szavaidból, **AI-tanár** szerepjátékkal és fogalmazásjavítással. **Kéz nélküli mód:** a tanár válasza után az app magától figyel, így hangosan, gépelés nélkül beszélgethetsz; a végén értékelést kérhetsz.
-- **Szinkron eszközök között:** a haladás a saját szervereden is tárolódik, így telefonon és gépen ugyanott tartasz.
+- **Szinkron eszközök között:** a haladás a saját szervereden is tárolódik, így telefonon és gépen ugyanott tartasz. Az eszközök mezőnként fésülik össze a haladást; a törölt saját szó és a levett „nehéz” jelölés a másik eszközről sem jön vissza. A mentés visszaállítása és a fájlból visszatöltés a teljes haladást lecseréli, és ezt egy régebbi állapotú eszköz szinkronja sem keveri vissza. A visszatöltött fájlt az app előbb ellenőrzi; hibás fájl nem írja felül a meglévő haladást.
 - **Statisztika:** megtartási arány, 7 napos előrejelzés, 16 hetes aktivitás.
 - **Felvett hang** minden kifejezéshez (Kokoro neurális hang); az AI szövegeit a böngésző felolvasója mondja.
 - **Adatok:** a böngésződben, és ha bekapcsolod a szinkront, a saját szervereden; a Beállításokban fájlba is menthetők.

@@ -1,7 +1,7 @@
 /* ============ SKILL LEVELS ============ */
 /* A separate level estimate for reading, listening, writing and speaking. Every scored task logs its level and result;
    the estimate is a recency-weighted average of the last eight results on a continuous A1–C2 scale. */
-const SKILLS=[["read","Olvasás","Vizsgaolvasás, próbavizsga, folytatásos történetek"],["listen","Hallás utáni értés","Podcastok, folytatásos történetek, próbavizsga"],["write","Írás","Napló, esszé, próbavizsga"],["speak","Beszéd","Szóbeli vizsgáztató, AI-beszélgetés értékelése"]];
+const SKILLS=[["read","Olvasás","Vizsgaolvasás, próbavizsga, folytatásos történetek"],["listen","Hallás utáni értés","Podcastok, folytatásos történetek, próbavizsga"],["write","Írás","Napló, esszé, próbavizsga"],["speak","Beszéd","AI-beszélgetés értékelése (a szóbeli vizsgáztató átirat alapján nem ad mért szintet)"]];
 const CEFR=["A1","A2","B1","B2","C1","C2"];
 function skillLog(k,lv,pct,src){
   const i=CEFR.indexOf(String(lv||"").toUpperCase().slice(0,2));if(i<0||!isFinite(pct))return;

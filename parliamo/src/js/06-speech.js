@@ -25,7 +25,8 @@ function tts(text,slow,rate,done){
     const u=new SpeechSynthesisUtterance(text);
     u.lang=LG().tts; if(itVoice) u.voice=itVoice;
     u.rate=(S.settings.rate||0.95)*(slow?0.65:1)*(rate||1);
-    if(done){u.onend=done;u.onerror=done;setTimeout(done,1500+text.length*120);}
+    /* The safety timeout allows for slow speech, so a long sentence is not cut off by the next line. */
+    if(done){u.onend=done;u.onerror=done;setTimeout(done,(1500+text.length*120)/Math.min(1,Math.max(0.4,u.rate)));}
     speechSynthesis.speak(u);
   }catch(e){if(done)done();toast("A felolvasás nem érhető el ebben a böngészőben.");}
 }

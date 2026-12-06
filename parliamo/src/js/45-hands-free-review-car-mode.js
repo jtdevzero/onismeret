@@ -14,7 +14,7 @@ function startCar(){
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>{if(CAR)CAR.lock=l;}).catch(()=>{});}catch(e){}
   drawCar();carLoop();
 }
-function stopCar(){if(!CAR)return;CAR.run=false;try{CAR.lock&&CAR.lock.release();}catch(e){}try{player.pause();speechSynthesis.cancel();}catch(e){}if(sayDone)sayDone();}
+function stopCar(){if(!CAR)return;CAR.run=false;stopListening();try{CAR.lock&&CAR.lock.release();}catch(e){}try{player.pause();speechSynthesis.cancel();}catch(e){}if(sayDone)sayDone();}
 function drawCar(){
   const c=CAR.q[CAR.i];
   view.innerHTML=`<div class="player car"><div class="row" style="justify-content:space-between"><button class="btn ghost" id="carStop">Befejezés</button><span class="score tnum">${CAR.i+1} / ${CAR.q.length}</span></div>
@@ -35,8 +35,12 @@ async function carLoop(){
     me.phase="Válasz";drawCar();await say(c.it);if(!me.run)return;
     let g=me.manual;
     if(g==null){me.phase="Értékelés";drawCar();
-      if(canSpeak()){try{const alts=(await listen()).join(" ").toLowerCase();g=/újra|nem tudtam|nem|again|no\b/.test(alts)?0:/könnyű|easy/.test(alts)?3:/tudtam|igen|megvan|jó|yes|ok/.test(alts)?2:null;}catch(e){g=null;}}
-      else{for(let t=0;t<60&&me.run&&me.manual==null;t++)await wait(100);g=me.manual;}}
+      /* Voice and the big buttons both grade, whichever comes first. The commands are Hungarian, so the
+         recogniser listens in Hungarian; without a usable microphone the buttons still have six seconds. */
+      let voice=null;
+      if(canSpeak())listen("hu-HU").then(a=>{const alts=a.join(" ").toLowerCase();voice=/újra|nem tudtam|nem|again|no\b/.test(alts)?0:/könnyű|easy/.test(alts)?3:/tudtam|igen|megvan|jó|yes|ok/.test(alts)?2:null;},()=>{});
+      for(let t=0;t<60&&me.run&&me.manual==null&&voice==null;t++)await wait(100);
+      stopListening();g=me.manual??voice;}
     if(!me.run)return;
     if(g!=null)carGrade(c,g);
     me.i++;

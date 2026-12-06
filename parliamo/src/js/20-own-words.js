@@ -28,7 +28,7 @@ Csak egy JSON objektumot adj vissza:
     }finally{if(job.owns())button.disabled=false;}};
   input.oninput=()=>{if(out.request)out.request.cancel("stale");out.token=(out.token||0)+1;button.disabled=false;out.innerHTML="";};
   $("#ownGo").onclick=go;$("#ownIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go();}};
-  view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const w=ownList().splice(+b.dataset.del,1)[0];if(w){delete S.cards[w.id];delete S.miss[w.id];}save();rebuildOwn();renderCards();});
+  view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const w=ownList().splice(+b.dataset.del,1)[0];if(w){delete S.cards[w.id];delete S.miss[w.id];forget("own:"+w.id);}save();rebuildOwn();renderCards();});
 }
 function addOwn(w){
   const item=Object.assign({id:`${lang()}-own-${Date.now().toString(36)}`,alt:[]},w);

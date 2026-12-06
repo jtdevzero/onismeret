@@ -76,7 +76,7 @@ function nextDrill(){
       <input id="dans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Írd be az alakot" aria-label="Igealak"><div id="dfb"></div><button class="btn block" id="dgo">Ellenőrzés</button>`);
     $("#tense").querySelectorAll("button").forEach(b=>b.onclick=()=>{D.tense=b.dataset.v;nextDrill();});
     $("#vset").querySelectorAll("button").forEach(b=>b.onclick=()=>{D.set=b.dataset.v;nextDrill();});
-    drillCheckUI(()=>{const r=check($("#dans").value,ans,{near:true});D.n++;if(r.ok){D.ok++;addXP(1);}else save();drillStat("conj",r.ok);
+    drillCheckUI(()=>{const r=check($("#dans").value,ans,{type:"grammar"});D.n++;if(r.ok){D.ok++;addXP(1);}else save();drillStat("conj",r.ok);
       const rows=one?tk.map(k=>[esc(TN[k]),v.forms[k][0],k===t]):v.forms[t].map((f,i)=>[esc(rowLabel(i)),f,i===p]);
       const table=`<div class="tbl-wrap"><table><tr><th></th><th>${esc(v.inf)}${one?"":" · "+esc(TN[t])}</th><th></th></tr>${rows.map(([lab,f,em],i)=>`<tr><td class="muted">${lab}</td><td class="${em?"em":""}">${esc(f)}</td><td>${spkBtn(one?f:vbKey(i,f),"sm")}</td></tr>`).join("")}</table></div>`;
       $("#dfb").innerHTML=fbHtml(r.ok,r.ok?null:ans.join(" / "),r.warn?`<span class="small">${r.near?nearHtml(r):esc(r.warn)}</span>`:"",r.near)+table;
@@ -100,7 +100,7 @@ function nextDrill(){
     if(useSent){const s=rnd(PREP_SENT);q=s[0];ans=s[1];hint=s[2];}else{const p=rnd(PREPS),a=rnd(ARTS);q=p+" + "+a;ans=prepArt(p,a);hint=null;}
     drillShell("",`<div class="card" style="text-align:center;padding:2rem 1rem"><span class="label">${useSent?"egészítsd ki · "+esc(hint):"vond össze"}</span><div class="big-q">${useSent?blankify(q):esc(q)+" = ?"}</div></div>
       <input id="dans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pl. nella" aria-label="Válasz"><div id="dfb"></div><button class="btn block" id="dgo">Ellenőrzés</button>`);
-    drillCheckUI(()=>{const r=check($("#dans").value,[ans],{near:true});D.n++;if(r.ok){D.ok++;addXP(1);}else save();drillStat("prep",r.ok);
+    drillCheckUI(()=>{const r=check($("#dans").value,[ans],{type:"grammar"});D.n++;if(r.ok){D.ok++;addXP(1);}else save();drillStat("prep",r.ok);
       const full=useSent?q.replace("___ ",ans.endsWith("'")?ans:ans+" "):null;
       $("#dfb").innerHTML=fbHtml(r.ok,r.ok?null:ans,(r.near?`<span class="small">${nearHtml(r)}</span>`:"")+(full?`<span class="small">${esc(full)}</span>`:""),r.near);$(".score").textContent=D.ok+" / "+D.n;if(full)say(full);});
   }

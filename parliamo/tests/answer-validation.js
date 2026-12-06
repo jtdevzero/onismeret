@@ -55,4 +55,20 @@ assert.equal(answer('en','Can I have a coffee?',["I'd like a coffee."]).ok,false
 rejects('en','   ',['hello']);
 rejects('en','hello',[]);
 assert.doesNotMatch(rejects('en','film',['a film'],'word').hint,/a film/i,'retry hints do not reveal the full answer');
+// One letter off is a typo in a translation, but a different form in a grammar task.
+const near=(l,user,expected,type)=>{ctx.S.settings.lang=l;return run(`check(${JSON.stringify(user)},${JSON.stringify(expected)},${JSON.stringify(Object.assign({near:true},type?{type}:{}))})`);};
+assert.equal(near('it','parla',['parlo'],'grammar').ok,false,'a wrong person is not a typo');count++;
+assert.equal(near('en','begun',['began'],'grammar').ok,false,'a wrong verb form is not a typo');count++;
+assert.equal(near('it','nello',['nella'],'grammar').ok,false,'a wrong article form is not a typo');count++;
+assert.equal(near('it','parlo',['parlo'],'grammar').ok,true);count++;
+assert.equal(near('it','citta',['città'],'grammar').ok,true,'a missing accent is still pointed out, not failed');count++;
+assert.equal(near('en','tommorow',['tomorrow'],'translation').ok,false,'two letters off is not accepted');count++;
+assert.equal(near('en','tomorow',['tomorrow'],'translation').near,true,'a single slip in a translation stays accepted and marked');count++;
+// A hyphenated word in a podcast gap is one word, and the right answer is accepted.
+const podcast=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(root,'src/js/43-podcast-listening-practice.js'),'utf8')+';this.gapCore=gapCore;',podcast);
+assert.equal(podcast.gapCore('second-hand,'),'second-hand');count++;
+assert.equal(podcast.gapCore('"self-deprecating."'),'self-deprecating');count++;
+assert.equal(podcast.gapCore("(don't)"),"don't");count++;
+assert.equal(podcast.gapCore('città!'),'città');count++;
+assert.equal(podcast.gapCore('well-'),'well');count++;
 console.log(`${count} answer-validation checks passed.`);

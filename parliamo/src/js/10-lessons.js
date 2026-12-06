@@ -182,7 +182,11 @@ function renderEx(){
       try{const alts=await listen();if(P!==session||P.st!==state)return;state.heard=alts;h.textContent="Ezt ismerte fel a böngésző: „"+alts[0]+"”";goBtn.disabled=false;}
       catch(err){if(P!==session||P.st!==state)return;h.textContent=err==="no-speech"?"Nem hallottam semmit. Próbáld újra.":"A mikrofon nem érhető el. Engedélyezd a böngészőben, vagy hagyd ki.";}
       if(P===session&&P.st===state)mic.disabled=false;};
-    $("#skipSpeak").onclick=()=>{P.st.done=true;nextEx();};
+    $("#skipSpeak").onclick=()=>{
+      stopListening();
+      /* A scheduled card still needs a result, otherwise it stays due forever: ask it as dictation instead. */
+      if(e.cid&&P.kind!=="speak"){P.queue[P.i]=Object.assign({},e,{t:"dict",ans:[e.ans]});delete P.draft;renderEx();return;}
+      P.st.done=true;nextEx();};
   }
   if(e.t==="mc"||e.t==="listen"){view.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(P.st.done)return;view.querySelectorAll("[data-o]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");P.st.sel=+b.dataset.o;P.draft={sel:P.st.sel};persistExercise();goBtn.disabled=false;if(e.t==="mc"&&!e.say&&e.it)say(e.opts[P.st.sel]);});}
   if(e.t==="type"){const inp=$("#ans");inp.value=draft.text||"";inp.oninput=()=>{goBtn.disabled=!inp.value.trim();P.draft={text:inp.value};persistExercise();};goBtn.disabled=!inp.value.trim();setTimeout(()=>inp.focus(),30);}

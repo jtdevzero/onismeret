@@ -11,7 +11,7 @@ function analysisCard(){
     <div class="small"><b>Legtöbbször elrontva:</b> ${Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([c,n])=>`<span ${LA()}>${esc(c.split(" – ")[0])}</span>${n>1?` (${n}×)`:""}`).join(" · ")}</div>`:`<p class="small muted">Még nincs elég hiba az elemzéshez. Ez jó hír!</p>`}
     ${rep?`<div class="stack" style="gap:.5rem;border-top:1px solid var(--line);padding-top:.7rem"><span class="label">AI-elemzés · ${new Date(rep.at).toLocaleDateString("hu-HU")}</span><p>${esc(rep.summary)}</p>
       ${(rep.patterns||[]).map(p=>`<div><b>${esc(p.title)}</b><p class="small">${esc(p.explain)}</p>${p.examples&&p.examples.length?`<p class="small muted" ${LA()}>${p.examples.map(esc).join(" · ")}</p>`:""}</div>`).join("")}
-      ${rep.drill&&rep.drill.length?`<button class="btn lemon" id="aDrill">Személyre szabott gyakorló (${rep.drill.length} feladat)</button>`:""}</div>`:""}
+      ${Array.isArray(rep.drill)&&rep.drill.length?`<button class="btn lemon" id="aDrill">Személyre szabott gyakorló (${rep.drill.length} feladat)</button>`:""}</div>`:""}
     <div class="row"><button class="btn soft" id="aRun" ${ms.length<5?"disabled":""}>${rep?"Új elemzés":"AI-elemzés készítése"}</button><button class="btn soft" id="aPlan" ${ms.length<5?"disabled":""}>${planOf()&&planOf().post==null?"Új kéthetes terv":"Kéthetes terv készítése"}</button><span class="small muted" id="aMsg" role="status">${ms.length<5?"Legalább 5 hiba kell az elemzéshez.":""}</span></div>
     ${planOf()?planCard():""}
     <p class="small muted" style="border-top:1px solid var(--line);padding-top:.6rem"><b>Ütemezés:</b> cél ${Math.round((S.settings.ret||0.9)*100)}% megtartás · ${Object.keys(S.hard).filter(id=>langOf(id)===lang()).length} nehéznek jelölt kártya · ${mul===1?"az időközök a szokásosak":mul>1?`a vártnál jobban emlékszel, ezért ${Math.round((mul-1)*100)}%-kal ritkábban jönnek a kártyák`:`a vártnál többet felejtesz, ezért ${Math.round((1-mul)*100)}%-kal gyakrabban jönnek a kártyák`}.</p></div>`;
@@ -22,7 +22,7 @@ function bindAnalysis(){
   if($("#aDrill"))$("#aDrill").onclick=()=>{const rep=S.ai["rep-"+lang()];CDRILLS.mx={title:"Személyre szabott gyakorló",desc:"A saját hibáidból",items:rep.drill};route="gyakorlas";render();startChoice("mx");};
   if($("#aRun"))$("#aRun").onclick=async()=>{const m=$("#aMsg"),button=$("#aRun");if(button.disabled)return;const job=createAIRequest(()=>m.isConnected&&button.isConnected&&$("#aRun")===button&&$("#aMsg")===m);
     button.disabled=true;m.innerHTML=`<span class="thinking"><i></i><i></i><i></i></span> Elemzem a hibáidat…`;
-    const ms=monthMisses().slice(-120).map(x=>`[${mkLabel(x.k)}] kérdés: ${x.q} | válasz: ${x.a||"–"} | helyes: ${x.c}`).join("\n");
+    const ms=fitLines(monthMisses().slice(-120).map(x=>`[${mkLabel(x.k)}] kérdés: ${x.q} | válasz: ${x.a||"–"} | helyes: ${x.c}`),28000).join("\n");
     const prompt=`${LG().teacher[0].toUpperCase()+LG().teacher.slice(1)}ként elemezd egy magyar anyanyelvű tanuló elmúlt havi hibáit egy ${LG().adj} nyelvtanuló alkalmazásban. A tanuló szintje: ${defLevel()}.
 A hibák (kategória, feladat, a tanuló válasza, a helyes válasz):
 ${ms}

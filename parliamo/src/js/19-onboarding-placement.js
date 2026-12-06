@@ -124,8 +124,8 @@ function endPlacement(){
   LESSONS.forEach((L,i)=>{
     const prev=ls(i),below=order.indexOf(L.level)<=cut;
     if(prev&&prev.done&&!prev.placed)return;
-    if(below){S.lessons[L.id]=Object.assign({},prev,{done:false,placed:true,day:today()});skipped++;}
-    else if(prev&&prev.placed)delete S.lessons[L.id];
+    if(below){S.lessons[L.id]=Object.assign({},prev,{done:false,placed:true,day:today(),at:Date.now()});skipped++;}
+    else if(prev&&prev.placed){delete S.lessons[L.id];forget("lesson:"+L.id);}
   });
   S.placed=S.placed||{};S.placed[lang()]=lv||"kezdő";
   S.placement=S.placement||{};S.placement[lang()]={at:Date.now(),startLevel,results:result.results,withoutAudio:result.withoutAudio};save();

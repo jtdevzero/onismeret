@@ -7,6 +7,8 @@ const pick=(a,n)=>shuffle(a.slice()).slice(0,n);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const dayNum=(d=new Date())=>Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);
 const norm=s=>String(s).toLowerCase().replace(/[’`´ʼ]/g,"'").replace(/[.,!?¿¡;:"«»()…]/g,"").replace(/'\s+/g,"'").replace(/\s+/g," ").trim();
+/* The newest lines that fit in a character budget, in their original order (the server caps a request at 40 000 characters). */
+const fitLines=(lines,max)=>{let used=0;const kept=[];for(let i=lines.length-1;i>=0&&(used+=lines[i].length+1)<=max;i--)kept.unshift(lines[i]);return kept;};
 const deacc=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 /* Translation alternatives are deliberately narrow and meaning preserving. Grammar and
    dictation never accept a paraphrase or silently remove a required article. */
@@ -54,9 +56,10 @@ function checkCore(user,answers,opts={}){
     if(ar&&ur&&ar===ur)return {ok:true,alternative:true};
     if(ar&&ur&&deacc(ar)===deacc(ur))return {ok:true,alternative:true,warn:"Figyelj az ékezetekre a mintában."};
   }
-  /* Learning exercises (not exams) accept a single slip: one letter, apostrophe, hyphen or space off a word of at least
-     four letters. It counts as right but is shown in yellow with the correct form, and reviews grade it as "hard". */
-  if(opts.near)for(const a of list){const n=deacc(norm(a));
+  /* Learning exercises (not exams) accept a single slip: one letter, apostrophe, hyphen or space off an answer of at least
+     four letters. It counts as right but is shown in yellow with the correct form, and reviews grade it as "hard".
+     Grammar forms are exempt: there one letter is the whole difference (parlo/parla, began/begun). */
+  if(opts.near&&opts.type!=="grammar")for(const a of list){const n=deacc(norm(a));
     if(n.length>=4&&editDist(deacc(u),n)===1)return {ok:true,near:true,answer:a,warn:"Majdnem pontos: egy karakter eltér. Helyesen: "+a};
   }
   const articleMissing=list.some(a=>{const n=norm(a),bare=n.replace(LG().art,"");return bare!==n&&deacc(u)===deacc(bare);});

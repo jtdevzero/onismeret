@@ -21,7 +21,7 @@ function openSerial(id){
   const s=XT.ser.find(x=>x.id===id);if(!s)return;stopViews();prefetch(`ser-${lang()}-${id}`);const d=serOf(id);
   const illustrated=!!(((STORY_ART[lang()]||{}).serial||{})[s.id]);
   subShell(["Történetek",renderSerials],`Folytatásos történet · ${s.level}`,esc(s.title),`<div class="serial-intro">${storyVisual(s,{serial:true})}<div class="stack"><p class="muted">${esc(s.desc)}</p>${illustrated?`<p class="small muted">Ugyanazokkal a szereplőkkel, hat jeleneten át. A következő fejezet az előző kérdései után nyílik meg.</p>`:""}</div></div>
-    <div class="stack serial-chapters" style="gap:.75rem">${s.chapters.map((ch,k)=>{const open=k===0||d[k-1],r=d[k];return `<button class="btn ${r?"soft":open?"":"ghost"} block serial-chapter${illustrated?" has-scene":""}" data-ch="${k}" ${open?"":"disabled"} style="justify-content:space-between;text-align:left">${illustrated?storyVisual(s,{serial:true,chapter:k,card:true,caption:false}):""}<span class="serial-chapter-title"><b>${k+1}. ${esc(ch.title)}</b><span class="small muted">${esc(ch.hu)}</span></span><span class="serial-chapter-status">${r?`✓ ${r.ok}/${r.n}`:open?"→":"🔒"}</span></button>`;}).join("")}</div>`);
+    <div class="stack serial-chapters" style="gap:.75rem">${s.chapters.map((ch,k)=>{const open=k===0||d[k-1],r=d[k];return `<button class="btn ${r?"soft":open?"":"ghost"} block serial-chapter${illustrated?" has-scene":""}" data-ch="${k}" ${open?"":"disabled"} style="justify-content:space-between;text-align:left">${illustrated?storyVisual(s,{serial:true,chapter:k,card:true,caption:false}):""}<span class="serial-chapter-title"><b>${k+1}. ${esc(ch.title)}</b><span class="small muted">${esc(ch.hu)}</span></span><span class="serial-chapter-status">${r?`✓ ${esc(r.ok)}/${esc(r.n)}`:open?"→":"🔒"}</span></button>`;}).join("")}</div>`);
   view.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{SER={s,l:lang(),k:+b.dataset.ch,i:-1,playing:false,showHu:false,ans:{},stage:"read"};drawChapter();});
   bindStoryArt();
 }
@@ -37,7 +37,7 @@ function drawChapter(){
   bindWords(ch.lines.map(l=>l.it),[]);
   bindStoryArt();
   $("#chHu").onclick=()=>{SER.showHu=!SER.showHu;const y=window.scrollY;drawChapter();window.scrollTo(0,y);};
-  $("#chPlay").onclick=()=>{if(SER.playing){SER.playing=false;try{player.pause();speechSynthesis.cancel();}catch(e){}drawChapter();}else serPlay();};
+  $("#chPlay").onclick=()=>{if(SER.playing){SER.playing=false;SER.run=(SER.run||0)+1;try{player.pause();speechSynthesis.cancel();}catch(e){}if(sayDone)sayDone();drawChapter();}else serPlay();};
   view.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{const j=+b.dataset.sq,o=+b.dataset.o,q=qs[j];SER.ans[j]=o;const good=o===q.a;
     if(good){fx("ok");addXP(3);}else{fx("bad");logMiss("serial",q.q,q.o[o],q.o[q.a]);}
     if(qs.every((_,x)=>SER.ans[x]!==undefined)){const n=qs.filter((q,x)=>SER.ans[x]===q.a).length;S.ser=S.ser||{};S.ser[serKey(s.id,SER.l)]=Object.assign({},serOf(s.id,SER.l),{[k]:{ok:n,n:qs.length,d:today()}});
@@ -47,9 +47,10 @@ function drawChapter(){
   if($("#chList"))$("#chList").onclick=renderSerials;
 }
 async function serPlay(){
-  const cur=SER;cur.playing=true;const b=$("#chPlay");if(b)b.textContent="■ Megállítás";
+  /* Each start gets its own number, so a loop that was stopped can never resume next to a newer one. */
+  const cur=SER,run=cur.run=(cur.run||0)+1;cur.playing=true;const b=$("#chPlay");if(b)b.textContent="■ Megállítás";
   const lines=cur.s.chapters[cur.k].lines;
-  for(let j=Math.max(0,cur.i);j<lines.length;j++){if(SER!==cur||!cur.playing)return;cur.i=j;serHl();await say(lines[j].it);await new Promise(r=>setTimeout(r,200));}
-  if(SER===cur){cur.playing=false;cur.i=-1;serHl();const b2=$("#chPlay");if(b2)b2.textContent="▶ Felolvasás";}
+  for(let j=Math.max(0,cur.i);j<lines.length;j++){if(SER!==cur||!cur.playing||cur.run!==run)return;cur.i=j;serHl();await say(lines[j].it);await new Promise(r=>setTimeout(r,200));}
+  if(SER===cur&&cur.run===run){cur.playing=false;cur.i=-1;serHl();const b2=$("#chPlay");if(b2)b2.textContent="▶ Felolvasás";}
 }
 function serHl(){view.querySelectorAll("#chLines [data-k]").forEach(el=>{const on=+el.dataset.k===SER.i;el.style.outline=on?"3px solid var(--lemon)":"";if(on)el.scrollIntoView({block:"nearest",behavior:"smooth"});});}

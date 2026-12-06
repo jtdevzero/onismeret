@@ -44,6 +44,6 @@ function finishStory(){
   const {st,ok,nq}=ST;ST=null;const xp=10+ok*2;
   if(!S.stories[st.id])incEv("stories");S.stories[st.id]={done:true,score:ok+"/"+nq,day:today()};addXP(xp);confetti();
   view.innerHTML=`<div class="player" style="justify-content:center;align-items:center;text-align:center"><span class="label">${esc(st.title)}</span><h1>${rnd(LG().ok)}</h1><p class="muted">${ok} / ${nq} kérdésre válaszoltál helyesen. +${xp} XP</p><div class="row" style="justify-content:center"><button class="btn ghost" id="sAgain">Újra</button><button class="btn" id="sList">Többi történet</button></div></div>`;
-  $("#sAgain").onclick=()=>playStory(st.id);$("#sList").onclick=renderStories;
+  $("#sAgain").onclick=()=>playStoryObj(st);$("#sList").onclick=renderStories;
 }
-document.addEventListener("keydown",e=>{if(ST&&!e.target.matches("input,textarea")&&(e.key===" "||e.key==="Enter")){const n=$("#next");if(n&&!n.disabled){e.preventDefault();n.click();}}});
+document.addEventListener("keydown",e=>{if(ST&&!e.target.closest("input,textarea,button,a,summary,select")&&(e.key===" "||e.key==="Enter")){const n=$("#next");if(n&&!n.disabled){e.preventDefault();n.click();}}});

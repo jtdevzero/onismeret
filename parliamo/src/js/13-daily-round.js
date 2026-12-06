@@ -96,12 +96,17 @@ function finishRound(){
 }
 /* Speech recognition only exists outside the artifact frame (the frame refuses the microphone). */
 const canSpeak=()=>IS_WEB&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);
-function listen(){
+/* One recogniser at a time. Leaving a view or switching hands-free off aborts it, so the microphone is released. */
+let LISTENING=null;
+function stopListening(){const r=LISTENING;LISTENING=null;if(r)try{r.abort();}catch(e){}}
+function listen(language){
   return new Promise((res,rej)=>{
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return rej("unsupported");
-    const r=new SR();r.lang=LG().tts;r.interimResults=false;r.maxAlternatives=4;let got=false;
-    r.onresult=e=>{got=true;res([...e.results[0]].map(a=>a.transcript));};
-    r.onerror=e=>rej(e.error||"error");r.onend=()=>{if(!got)rej("no-speech");};
+    stopListening();
+    const r=new SR();r.lang=language||LG().tts;r.interimResults=false;r.maxAlternatives=4;let got=false;LISTENING=r;
+    const release=()=>{if(LISTENING===r)LISTENING=null;};
+    r.onresult=e=>{got=true;release();res([...e.results[0]].map(a=>a.transcript));};
+    r.onerror=e=>{release();rej(e.error||"error");};r.onend=()=>{release();if(!got)rej("no-speech");};
     try{player.pause();speechSynthesis.cancel();}catch(e){}
     r.start();
   });

@@ -10,8 +10,13 @@ const packMap=()=>PACKMAP||(PACKMAP=IS_WEB?Promise.resolve(null):fetch("audio/pa
 const getJSON=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
 function loadBundle(name){
   if(!name)return Promise.resolve(null);
-  if(!BUNDLES[name])BUNDLES[name]=packMap().then(m=>{const p=m&&m[name];if(!p)return getJSON("audio/"+name+".json");
-    if(!PACKS[p])PACKS[p]=getJSON("audio/"+p+".json");return PACKS[p].then(d=>(d&&d[name])||null);});
+  if(!BUNDLES[name]){
+    const load=BUNDLES[name]=packMap().then(m=>{const p=m&&m[name];if(!p)return getJSON("audio/"+name+".json");
+      if(!PACKS[p]){const pack=PACKS[p]=getJSON("audio/"+p+".json");pack.then(d=>{if(!d&&PACKS[p]===pack)delete PACKS[p];});}
+      return PACKS[p].then(d=>(d&&d[name])||null);});
+    /* A failed download (offline moment) is not remembered: the next sentence tries again. */
+    load.then(d=>{if(!d&&BUNDLES[name]===load)delete BUNDLES[name];});
+  }
   return BUNDLES[name];
 }
 const audioClipKey=(text,l=lang())=>l+":"+text;

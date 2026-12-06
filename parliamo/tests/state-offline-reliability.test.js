@@ -136,15 +136,17 @@ function offlineContext({failed,failedStatus,notStored,noController=false,noCach
   finishPut({rev:2});await pendingSync;
   assert.equal(evaluate('cloudAgain'),false);
   assert.equal(evaluate('cloudT'),1,'the newer reset is scheduled after the in-flight upload ends');
-  // An explicitly restored old backup belongs to the current reset generation.
-  // Otherwise another device carrying the newer reset would erase that restoration.
+  // An explicitly restored old backup starts a newer generation. A device carrying the earlier
+  // reset cannot erase it, and a device still holding the replaced progress cannot merge it back.
   Object.assign(stateContext,{restoreUploads:[],restoreRenders:0,loadCourse:async()=>true,render(){stateContext.restoreRenders++;},
     proxyPost:async(route,body)=>{if(route==='/sync/get')return {rev:2};stateContext.restoreUploads.push(body.state);return {rev:3};}});
   vm.runInContext(src('41-ai-usage-and-backups.js'),stateContext);
   const restoreEpoch=evaluate('S.resetAt');evaluate("S.settings.lang='it';S.settings.pass='device-example';");
   stateContext.oldBackup={resetAt:0,xp:8,cards:{},lessons:{},settings:{lang:'en'}};
   await evaluate('cloudRestore(oldBackup)');
-  assert.equal(evaluate('S.resetAt'),restoreEpoch,'restoration retains the current reset generation');
+  assert.ok(evaluate('S.resetAt')>restoreEpoch,'restoration starts a newer generation');
+  stateContext.replacedDevice={resetAt:restoreEpoch,updatedAt:9999999999999,xp:999999,cards:{},lessons:{},settings:{}};
+  assert.equal(evaluate('mergeState(S,replacedDevice).xp'),8,'a device holding the replaced progress cannot merge it back');
   assert.equal(evaluate('S.xp'),8,'the explicitly selected backup progress is restored');
   assert.equal(evaluate('S.settings.lang'),'it','restoration preserves device language');
   assert.equal(evaluate('S.settings.pass'),'device-example','restoration preserves device credentials locally');

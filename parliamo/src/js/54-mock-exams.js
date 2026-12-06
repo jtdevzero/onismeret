@@ -7,7 +7,7 @@ const mkHist=id=>((S.mock||(S.mock={}))[id]||[]).filter(r=>(r.l||"en")===lang())
 function renderMocks(){stopViews();withExtra("mock",renderMocksNow);}
 function renderMocksNow(){
   subShell(["Gyakorlás",()=>go("gyakorlas")],"Próbavizsga","Teljes, időre mért próbavizsga",`<p class="muted">Egy ülésben, visszaszámlálóval, mint a valódi vizsgán: olvasás, nyelvhelyesség, hallás és írás.${lang()==="en"?"":` A ${lang()==="it"?"CELI 2":"DELE B1"} jellegű vizsga tájékoztató: a 60% körüli eredmény felel meg a sikeres B1-es szintnek.`} A részek között szabadon lépkedhetsz. Ha lejár az idő, a vizsga automatikusan beadódik. Az írást az AI vizsgáztató pontozza.</p>
-    <div class="drills">${XT.mock.map((m,i)=>{const h=mkHist(m.id),last=h[h.length-1];return `<button class="drill" data-mk="${m.id}"><span class="dico c${i%4+1}">${I.star}</span><b>${esc(m.title)}</b><span class="small muted">${m.minutes} perc · ${m.parts.length} rész</span>${last?`<span class="small"><span class="pill ${last.pct>=60?"ok":"bad"}">Legutóbb ${last.pct}% · ${last.scale}</span></span>`:""}</button>`;}).join("")}</div>
+    <div class="drills">${XT.mock.map((m,i)=>{const h=mkHist(m.id),last=h[h.length-1];return `<button class="drill" data-mk="${m.id}"><span class="dico c${i%4+1}">${I.star}</span><b>${esc(m.title)}</b><span class="small muted">${m.minutes} perc · ${m.parts.length} rész</span>${last?`<span class="small"><span class="pill ${last.pct>=60?"ok":"bad"}">Legutóbb ${esc(last.pct)}% · ${esc(last.scale)}</span></span>`:""}</button>`;}).join("")}</div>
     <p class="small muted">Tipp: csendes helyen, fülhallgatóval csináld, és ne nézd meg közben a szótárt.</p>`);
   view.querySelectorAll("[data-mk]").forEach(b=>b.onclick=()=>startMock(b.dataset.mk));
 }
@@ -90,9 +90,11 @@ Minden szemponthoz írj 1–2 mondatos, konkrét magyar indoklást. Sorold fel a
 Csak egy JSON objektumot adj vissza:
 {"scores":{"content":0,"communicative":0,"organisation":0,"language":0},"comments":{"content":"","communicative":"","organisation":"","language":""},"band":"becsült eredmény","summary":"2-3 mondatos összegzés magyarul","errors":[{"wrong":"","right":"","why":""}],"model":"mintaválasz ${LG().adv}"}`,{modelTier:"default"});
       if(!job.current())return;
-      (Array.isArray(wres.errors)?wres.errors:[]).slice(0,8).forEach(e=>logMiss("mock:writing",e.wrong,e.wrong,e.right+" – "+(e.why||"")));}catch(e){if(!job.owns())return;wres={err:e&&e.code==="no_ai"?aiMissing():aiRequestMessage(e)};}}
+      (Array.isArray(wres.errors)?wres.errors:[]).filter(e=>e&&e.wrong&&e.right).slice(0,8).forEach(e=>logMiss("mock:writing",e.wrong,e.wrong,e.right+" – "+(e.why||"")));}catch(e){if(!job.owns())return;wres={err:e&&e.code==="no_ai"?aiMissing():aiRequestMessage(e)};}}
   if(!current())return;
-  if(wp){const w=wres&&wres.scores?Math.round(CRIT.reduce((a,[k])=>a+(Number(wres.scores[k])||0),0)/20*100):0;parts.push({type:"writing",title:wp.title,ok:null,n:null,pct:w,pending:!(wres&&wres.scores)});}
+  /* An empty or too short writing counts as 0%, as it would in the exam. It stays unscored only when the
+     examiner could not be reached or was cancelled. Each criterion is kept within its 0–5 scale. */
+  if(wp){const w=wres&&wres.scores?Math.round(CRIT.reduce((a,[k])=>a+Math.min(5,Math.max(0,Number(wres.scores[k])||0)),0)/20*100):0;parts.push({type:"writing",title:wp.title,ok:null,n:null,pct:w,pending:!!(wres&&!wres.scores)});}
   const scored=parts.filter(p=>!p.pending),pct=scored.length?Math.round(scored.reduce((a,p)=>a+p.pct,0)/scored.length):0,sc=m.ielts?mkBand(pct):m.scheme==="pct"?mkPass(m.level,pct):mkScale(m.level,pct);
   S.mock=S.mock||{};const h=S.mock[m.id]||(S.mock[m.id]=[]);h.push({at:Date.now(),l:language,pct,scale:sc.s,grade:sc.grade,parts:parts.map(p=>({t:p.type,pct:p.pct})),secs:used});if(h.length>10)h.splice(0,h.length-10);
   parts.forEach(p=>{if(p.pending)return;const k=p.type==="reading"?"read":p.type==="listening"?"listen":p.type==="writing"?"write":null;if(k)skillLog(k,m.level,p.pct,"mock");});

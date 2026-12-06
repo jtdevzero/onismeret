@@ -89,7 +89,9 @@ export function validSub(s) {
 
 export async function subscribe(kv, body, user = "main") {
   if (!validSub(body.subscription)) return false;
-  const hour = Math.min(23, Math.max(0, parseInt(body.hour, 10) || 18));
+  /* 0 (éjfél) érvényes óra, ezért nem a hamis értéket, hanem a hiányzót pótoljuk 18-cal. */
+  const h = parseInt(body.hour, 10);
+  const hour = Number.isInteger(h) ? Math.min(23, Math.max(0, h)) : 18;
   const tz = Math.max(-840, Math.min(840, parseInt(body.tz, 10) || 0));
   const lastDay = /^\d{4}-\d{2}-\d{2}$/.test(body.lastDay || "") ? body.lastDay : "";
   await kv.put(await subKey(body.subscription.endpoint), JSON.stringify({ sub: body.subscription, hour, tz, lastDay, user: typeof user === "string" ? user : "main" }));

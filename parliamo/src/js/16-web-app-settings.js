@@ -31,7 +31,7 @@ function webSettings(aiOnly=false){
   return connection+`
   <div class="card stack" style="gap:.6rem"><span class="label">Napi emlékeztető</span>
     <p class="small muted">Értesítést kapsz a telefonodra a választott órában, ha aznap még nem gyakoroltál. iPhone-on előbb add hozzá az appot a kezdőképernyőhöz.</p>
-    <div class="row"><label class="row" style="gap:.4rem"><span class="small">Időpont</span><select id="sRemH" style="width:auto">${Array.from({length:24},(_,h)=>`<option value="${h}" ${(S.settings.remind&&S.settings.remind.hour||18)===h?"selected":""}>${String(h).padStart(2,"0")}:00</option>`).join("")}</select></label>
+    <div class="row"><label class="row" style="gap:.4rem"><span class="small">Időpont</span><select id="sRemH" style="width:auto">${Array.from({length:24},(_,h)=>`<option value="${h}" ${(S.settings.remind?.hour??18)===h?"selected":""}>${String(h).padStart(2,"0")}:00</option>`).join("")}</select></label>
       <button class="btn soft" id="sRemOn">${S.settings.remind&&S.settings.remind.on?"Mentés":"Bekapcsolás"}</button>${S.settings.remind&&S.settings.remind.on?`<button class="btn ghost" id="sRemTest">Próba</button><button class="btn ghost" id="sRemOff">Kikapcsolás</button>`:""}</div>
     <span class="small" id="sRemMsg" role="status">${S.settings.remind&&S.settings.remind.on?"Bekapcsolva: minden nap "+String(S.settings.remind.hour).padStart(2,"0")+":00 körül.":""}</span></div>
   <div class="card stack" style="gap:.6rem"><span class="label">Szinkron eszközök között</span>
@@ -63,7 +63,10 @@ async function pushSync(){
   const sub=await pushSub();await proxyPost("/push/subscribe",{subscription:sub.toJSON(),hour:r.hour,tz:-new Date().getTimezoneOffset(),lastDay:S.days[today()]?localDay():""});
 }
 const pushMsg=e=>({unsupported:"Ez a böngésző nem támogatja az értesítéseket. iPhone-on add hozzá az appot a kezdőképernyőhöz, és onnan nyisd meg.",no_proxy:"Előbb állítsd be az AI-kapcsolatot (szerver címe és belépőkód).",push_unavailable:"A szerveren még nincs bekapcsolva ez a funkció (tároló). Futtasd újra a telepítést (lásd az útmutatót).",too_big:"A haladásod túl nagy a szinkronhoz. Mentsd fájlba a Beállításokban.",denied:"Az értesítések le vannak tiltva a böngészőben. Engedélyezd az oldal beállításaiban."}[e&&e.code]||aiErr(e));
-function refreshWebSettings(){renderHome();const panel=$("#sProxy")&&$("#sProxy").closest("details");if(panel)panel.open=true;}
+function refreshWebSettings(){
+  /* Called after awaits: if the learner has moved on meanwhile, the home screen must not be drawn over that view. */
+  if(!$("#sProxy"))return;
+  renderHome();const panel=$("#sProxy")&&$("#sProxy").closest("details");if(panel)panel.open=true;}
 function refreshAIBadges(){view.querySelectorAll("[data-ai-status]").forEach(el=>{const holder=document.createElement("span");holder.innerHTML=aiAccessBadge();el.replaceWith(holder.firstElementChild);});}
 function bindWebSettings(){
   [$("#sProxy"),$("#sUser"),$("#sPass")].filter(Boolean).forEach(input=>input.oninput=()=>view.querySelectorAll("[data-ai-status]").forEach(el=>{el.textContent="Nem mentett módosítások";el.classList.remove("ok");}));
@@ -87,10 +90,12 @@ function bindWebSettings(){
   if(!$("#sRemOn"))return;
   bindUsage();
   const msg=$("#sRemMsg");
-  $("#sRemOn").onclick=async e=>{e.preventDefault();msg.style.color="";msg.textContent="Beállítom…";
+  $("#sRemOn").onclick=async e=>{e.preventDefault();msg.style.color="";msg.textContent="Beállítom…";const was=S.settings.remind;
     try{if(!("Notification" in window))throw {code:"unsupported"};if(Notification.permission!=="granted"&&(await Notification.requestPermission())!=="granted")throw {code:"denied"};
       S.settings.remind={on:true,hour:+$("#sRemH").value};save();await pushSync();refreshWebSettings();$("#sRemMsg").style.color="var(--ok)";}
-    catch(err){S.settings.remind={on:false,hour:+$("#sRemH").value};save();msg.style.color="var(--bad)";msg.textContent=pushMsg(err);}};
+    catch(err){
+      /* A failed change of hour must not switch an active reminder off locally: the server would keep sending it. */
+      S.settings.remind=was&&was.on?was:{on:false,hour:+$("#sRemH").value};save();msg.style.color="var(--bad)";msg.textContent=pushMsg(err);}};
   if($("#sRemOff"))$("#sRemOff").onclick=async e=>{e.preventDefault();try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){await proxyPost("/push/unsubscribe",{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe();}}catch(err){}
     S.settings.remind={on:false,hour:S.settings.remind.hour};save();refreshWebSettings();};
   if($("#sRemTest"))$("#sRemTest").onclick=async e=>{e.preventDefault();msg.textContent="Küldöm…";try{const sub=await pushSub();const r=await proxyPost("/push/test",{subscription:sub.toJSON()});msg.textContent=r.ok?"Elküldve. Pár másodpercen belül meg kell jelennie.":"A küldés nem sikerült ("+r.status+").";}catch(err){msg.textContent=pushMsg(err);}};
@@ -113,9 +118,16 @@ function bindWebSettings(){
   $("#sExport").onclick=async e=>{e.preventDefault();const out=JSON.parse(JSON.stringify(S));out.settings.pass="";
     if(await saveFile("parliamo-mentes-"+new Date().toISOString().slice(0,10)+".json",new Blob([JSON.stringify(out)],{type:"application/json"})))toast("A mentés letöltve.");};
   $("#sImport").onchange=async e=>{const f=e.target.files[0];if(!f)return;
-    try{const o=JSON.parse(await f.text());if(typeof o!=="object"||!o.cards||typeof o.xp!=="number")throw 0;
-      const keep={proxy:S.settings.proxy,pass:S.settings.pass},epoch=resetEpoch(S);stopViews();S=migrate(o);S.resetAt=Math.max(epoch,resetEpoch(S));Object.assign(S.settings,keep);save();if(!await loadCourse())return;render();toast("Haladás visszatöltve.");}
-    catch(err){toast("Ez a fájl nem Parliamo-mentés.");}};
+    const previous=JSON.stringify(S);
+    try{const o=JSON.parse(await f.text());if(!o||typeof o!=="object"||Array.isArray(o)||!o.cards||typeof o.cards!=="object"||typeof o.xp!=="number")throw 0;
+      /* The file is checked and tried out before it replaces anything. The server connection, sync and
+         reminder stay this device's own (the file may come from another device or learner), and the import
+         starts a new generation so that a sync cannot blend the replaced progress back in. */
+      const keep={},epoch=resetEpoch(S),next=migrate(JSON.parse(JSON.stringify(o)));["proxy","pass","user","cloud","remind"].forEach(k=>{if(k in S.settings)keep[k]=S.settings[k];else delete next.settings[k];});
+      next.resetAt=Math.max(Date.now(),epoch+1,resetEpoch(next));Object.assign(next.settings,keep);
+      stopViews();S=next;renderChips();save();}
+    catch(err){try{S=migrate(JSON.parse(previous));localStorage.setItem(LS,previous);}catch(e){}renderChips();toast("Ez a fájl nem Parliamo-mentés.");e.target.value="";return;}
+    e.target.value="";if(!await loadCourse())return;render();toast("Haladás visszatöltve.");};
 }
 
 

@@ -49,7 +49,7 @@ function drawCard(){
   $("#quit").onclick=()=>{CS=null;renderCards();};
   if(!CS.flip){$("#flip").onclick=()=>{CS.flip=true;drawCard();};if(it.dir==="it")setTimeout(()=>say(c.it),200);}
   else{if(it.dir==="hu")say(c.it);view.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>gradeCard(+b.dataset.g));
-    $("#hardT").onclick=()=>{if(S.hard[c.id])delete S.hard[c.id];else S.hard[c.id]=1;save();drawCard();};}
+    $("#hardT").onclick=()=>{if(S.hard[c.id]){delete S.hard[c.id];forget("hard:"+c.id);}else S.hard[c.id]=Date.now();save();drawCard();};}
 }
 function gradeCard(g){
   const it=CS.q.shift();const t=today();
