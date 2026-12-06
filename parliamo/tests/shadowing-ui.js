@@ -11,7 +11,7 @@ let browser,count=0;const errors=[];function check(v,title){assert.ok(v,title);c
   await ctx.addInitScript(()=>{localStorage.setItem('parliamo.v1',JSON.stringify({onboarded:true,settings:{lang:'en',sound:false}}));window.SpeechRecognition=class {};});
   await p.goto(`http://127.0.0.1:${server.address().port}/`);await p.waitForSelector('#hRound');
   await p.evaluate(()=>{go('gyakorlas');renderShadow();});await p.waitForSelector('#shLevelFilter');
-  check(await p.locator('[data-sh]').count()===51,'all 51 sources appear by default');
+  check(await p.locator('[data-sh]').count()===65,'all 65 sources appear by default');
   check(await p.evaluate(()=>shSources()[0].level)==='A1','beginner sources are first');
   await p.selectOption('#shLevelFilter','A1');
   check(await p.locator('[data-sh]').count()===await p.evaluate(()=>shSources().filter(s=>s.level==='A1').length),'level filter exposes every A1 source');

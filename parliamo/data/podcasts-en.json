@@ -3162,6 +3162,1499 @@
      "hu": "finanszírozás"
     }
    ]
+  },
+  {
+   "id": "en-p26",
+   "level": "B2",
+   "title": "The sales call",
+   "hu": "Az értékesítési hívás",
+   "desc": "Egy értékesítő és egy lehetséges ügyfél egy időpontfoglaló rendszerre szóló ajánlatról tárgyal.",
+   "cast": {
+    "A": {
+     "name": "Daniel",
+     "g": "m",
+     "acc": "uk"
+    },
+    "B": {
+     "name": "Priya",
+     "g": "f",
+     "acc": "uk"
+    }
+   },
+   "lines": [
+    {
+     "s": "A",
+     "it": "Thanks for making time today, Priya. I understand your team is looking for a new booking system for your clinics.",
+     "hu": "Köszönöm, hogy ma időt szakított rám, Priya. Úgy tudom, a csapata új időpontfoglaló rendszert keres a rendelőikbe."
+    },
+    {
+     "s": "B",
+     "it": "That's right. Our current one is slow, and the receptionists waste a lot of time fixing double bookings.",
+     "hu": "Így van. A mostani lassú, és a recepciósok rengeteg időt pazarolnak a dupla foglalások javítására."
+    },
+    {
+     "s": "A",
+     "it": "That's exactly the kind of problem we solve. May I ask how many clinics you run at the moment?",
+     "hu": "Pontosan az ilyen problémákat oldjuk meg. Megkérdezhetem, hány rendelőt üzemeltetnek jelenleg?"
+    },
+    {
+     "s": "B",
+     "it": "We have six clinics now, and we're planning to open two more next year.",
+     "hu": "Most hat rendelőnk van, és jövőre még kettőt tervezünk nyitni."
+    },
+    {
+     "s": "A",
+     "it": "Then our standard package would suit you. It costs ninety pounds per clinic per month, and that includes training and support.",
+     "hu": "Akkor az alapcsomagunk megfelelne Önöknek. Rendelőnként havi kilencven fontba kerül, és ebben benne van a betanítás és a támogatás is."
+    },
+    {
+     "s": "B",
+     "it": "To be honest, that's more than we pay now. What would we get for the extra money?",
+     "hu": "Őszintén szólva ez több, mint amennyit most fizetünk. Mit kapnánk a többletköltségért?"
+    },
+    {
+     "s": "A",
+     "it": "Patients can book online, and the system sends reminders automatically, so far fewer people miss their appointments.",
+     "hu": "A betegek online foglalhatnak, a rendszer pedig automatikusan emlékeztetőt küld, így sokkal kevesebben mulasztják el az időpontjukat."
+    },
+    {
+     "s": "B",
+     "it": "That does sound useful. Still, I'd need a better price before I take this to my director.",
+     "hu": "Ez tényleg hasznosnak hangzik. Ennek ellenére jobb árra lenne szükségem, mielőtt az igazgatóm elé viszem."
+    },
+    {
+     "s": "A",
+     "it": "I can offer you ten per cent off if you sign a two-year contract. Would that work for you?",
+     "hu": "Tíz százalék kedvezményt tudok adni, ha kétéves szerződést írnak alá. Ez megfelelne?"
+    },
+    {
+     "s": "B",
+     "it": "It might. Could we try the system in one clinic first, before we commit to anything?",
+     "hu": "Talán igen. Kipróbálhatnánk előbb a rendszert egy rendelőben, mielőtt bármire elköteleznénk magunkat?"
+    },
+    {
+     "s": "A",
+     "it": "Of course. We offer a free thirty-day trial, and I can set it up for you by Friday.",
+     "hu": "Természetesen. Harmincnapos ingyenes próbaidőszakot kínálunk, és péntekig be is tudom állítani Önöknek."
+    },
+    {
+     "s": "B",
+     "it": "Great. Send me the offer in writing, and I'll get back to you by the end of next week.",
+     "hu": "Remek. Küldje el az ajánlatot írásban, és a jövő hét végéig jelentkezem."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Mi a gond Priyáék jelenlegi rendszerével?",
+     "o": [
+      "Lassú, és sok a dupla foglalás",
+      "Túl drága a havidíja",
+      "A betegek nem tudják használni"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mennyibe kerül az alapcsomag?",
+     "o": [
+      "Rendelőnként havi kilencven fontba",
+      "Összesen havi kilencven fontba",
+      "Rendelőnként évi kilencven fontba"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Milyen feltétellel ad Daniel tíz százalék kedvezményt?",
+     "o": [
+      "Ha kétéves szerződést írnak alá",
+      "Ha nyolc rendelőre fizetnek elő",
+      "Ha péntekig döntenek"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Miben állapodnak meg a hívás végén?",
+     "o": [
+      "Daniel írásban elküldi az ajánlatot, Priya pedig a jövő hét végéig válaszol",
+      "Priya azonnal aláírja a szerződést",
+      "Daniel személyesen bemutatja a rendszert az igazgatónak"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "it": "double booking",
+     "hu": "dupla foglalás"
+    },
+    {
+     "it": "to suit somebody",
+     "hu": "megfelelni valakinek"
+    },
+    {
+     "it": "reminder",
+     "hu": "emlékeztető"
+    },
+    {
+     "it": "to commit to something",
+     "hu": "elköteleződni valami mellett"
+    },
+    {
+     "it": "free trial",
+     "hu": "ingyenes próbaidőszak"
+    }
+   ],
+   "img": "en-b4"
+  },
+  {
+   "id": "en-p27",
+   "level": "B2",
+   "title": "An unhappy customer",
+   "hu": "Egy elégedetlen ügyfél",
+   "desc": "Az ügyfélszolgálat vezetője egy késve érkező szállítmány miatti panaszt kezel.",
+   "cast": {
+    "A": {
+     "name": "Helen",
+     "g": "f",
+     "acc": "uk"
+    },
+    "B": {
+     "name": "Mr Brooks",
+     "g": "m",
+     "acc": "us"
+    }
+   },
+   "lines": [
+    {
+     "s": "A",
+     "it": "Good morning, Mr Brooks. This is Helen, the support team lead. I understand you've had a problem with your order.",
+     "hu": "Jó reggelt, Brooks úr! Helen vagyok, az ügyfélszolgálati csapat vezetője. Úgy tudom, gond volt a rendelésével."
+    },
+    {
+     "s": "B",
+     "it": "A problem is putting it mildly. I ordered twenty office chairs three weeks ago, and they still haven't arrived.",
+     "hu": "A gond enyhe kifejezés. Három hete rendeltem húsz irodai széket, és még mindig nem érkeztek meg."
+    },
+    {
+     "s": "A",
+     "it": "I'm very sorry about that. I completely understand how frustrating this must be.",
+     "hu": "Nagyon sajnálom. Teljesen megértem, mennyire bosszantó lehet ez."
+    },
+    {
+     "s": "B",
+     "it": "We opened our new office on Monday, and my staff have been sitting on folding chairs ever since.",
+     "hu": "Hétfőn nyitottuk meg az új irodánkat, és a munkatársaim azóta összecsukható székeken ülnek."
+    },
+    {
+     "s": "A",
+     "it": "That's clearly not acceptable. Let me tell you what went wrong, and then what we're going to do about it.",
+     "hu": "Ez egyértelműen elfogadhatatlan. Hadd mondjam el, mi romlott el, aztán azt, hogy mit teszünk az ügyben."
+    },
+    {
+     "s": "B",
+     "it": "Go ahead. I was promised delivery within five working days.",
+     "hu": "Hallgatom. Öt munkanapon belüli szállítást ígértek nekem."
+    },
+    {
+     "s": "A",
+     "it": "You were, and we let you down. Our supplier ran out of stock, and nobody informed you, which was our mistake.",
+     "hu": "Valóban, és cserben hagytuk Önt. A beszállítónk készlete elfogyott, és erről senki sem értesítette Önt, ami a mi hibánk volt."
+    },
+    {
+     "s": "B",
+     "it": "So when will I actually get my chairs?",
+     "hu": "És akkor mikor kapom meg végre a székeimet?"
+    },
+    {
+     "s": "A",
+     "it": "They left the warehouse this morning, and they'll be delivered on Thursday before noon. I'll send you the tracking number myself.",
+     "hu": "Ma reggel elhagyták a raktárt, és csütörtökön dél előtt kiszállítják őket. A csomagkövetési számot én magam küldöm el Önnek."
+    },
+    {
+     "s": "B",
+     "it": "Fine, but I think some kind of compensation is in order after all this.",
+     "hu": "Rendben, de úgy gondolom, mindezek után jár valamilyen kártérítés."
+    },
+    {
+     "s": "A",
+     "it": "I agree. We'll refund the delivery charge and take fifteen per cent off the invoice.",
+     "hu": "Egyetértek. Visszatérítjük a szállítási díjat, és tizenöt százalékot elengedünk a számla összegéből."
+    },
+    {
+     "s": "B",
+     "it": "All right, that's fair. I appreciate you dealing with this personally.",
+     "hu": "Rendben, ez korrekt. Nagyra értékelem, hogy személyesen foglalkozik az üggyel."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Mit rendelt Brooks úr?",
+     "o": [
+      "Húsz irodai széket",
+      "Húsz összecsukható széket",
+      "Húsz íróasztalt"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Miért késett a szállítás?",
+     "o": [
+      "A beszállító készlete elfogyott, és erről nem szóltak az ügyfélnek",
+      "Rossz címre küldték a csomagot",
+      "Az ügyfél nem fizette ki a számlát"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mikor érkeznek meg a székek?",
+     "o": [
+      "Csütörtökön dél előtt",
+      "Hétfőn reggel",
+      "Öt munkanap múlva"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Milyen kártérítést ajánl Helen?",
+     "o": [
+      "Visszatérítik a szállítási díjat, és tizenöt százalékot engednek a számlából",
+      "A teljes vételárat visszafizetik",
+      "Ingyen küldenek még öt széket"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "it": "to put it mildly",
+     "hu": "enyhén szólva"
+    },
+    {
+     "it": "to let somebody down",
+     "hu": "cserben hagyni valakit"
+    },
+    {
+     "it": "to run out of stock",
+     "hu": "kifogyni a készletből"
+    },
+    {
+     "it": "tracking number",
+     "hu": "csomagkövetési szám"
+    },
+    {
+     "it": "to refund",
+     "hu": "visszatéríteni"
+    }
+   ],
+   "img": "en-a5"
+  },
+  {
+   "id": "en-p28",
+   "level": "C1",
+   "title": "Month-end close",
+   "hu": "Hó végi zárás",
+   "desc": "Egy pénzügyi kontroller és egy projektvezető arról beszél, miért tart túl sokáig a hó végi zárás.",
+   "cast": {
+    "A": {
+     "name": "Margaret",
+     "g": "f",
+     "acc": "uk"
+    },
+    "B": {
+     "name": "Lucas",
+     "g": "m",
+     "acc": "us"
+    }
+   },
+   "lines": [
+    {
+     "s": "A",
+     "it": "Lucas, I asked for this chat because our month-end close is still taking nine working days, and the board wants it down to five.",
+     "hu": "Lucas, azért kértem ezt a beszélgetést, mert a hó végi zárásunk még mindig kilenc munkanapig tart, az igazgatóság pedig ötre szeretné csökkenteni."
+    },
+    {
+     "s": "B",
+     "it": "I've been mapping the process, and frankly the bottleneck isn't where most people assume it is.",
+     "hu": "Feltérképeztem a folyamatot, és őszintén szólva a szűk keresztmetszet nem ott van, ahol a legtöbben gondolják."
+    },
+    {
+     "s": "A",
+     "it": "Go on. I'd have put my money on the intercompany reconciliations.",
+     "hu": "Folytasd. Én a csoporton belüli egyeztetésekre tettem volna."
+    },
+    {
+     "s": "B",
+     "it": "Those are painful, but the real delay comes earlier. Supplier invoices keep arriving a week after the period has ended.",
+     "hu": "Azok is fájdalmasak, de az igazi késés korábban keletkezik. A szállítói számlák rendszeresen egy héttel az időszak vége után futnak be."
+    },
+    {
+     "s": "A",
+     "it": "So we end up estimating the costs, posting accruals by hand, and then reversing them the following month.",
+     "hu": "Így végül megbecsüljük a költségeket, kézzel könyveljük az elhatárolásokat, aztán a következő hónapban visszaforgatjuk őket."
+    },
+    {
+     "s": "B",
+     "it": "Exactly. Last month the team booked over three hundred manual journals, and each one needs a second pair of eyes.",
+     "hu": "Pontosan. A múlt hónapban a csapat több mint háromszáz kézi könyvelési tételt rögzített, és mindegyiket egy második embernek is át kell néznie."
+    },
+    {
+     "s": "A",
+     "it": "No wonder everyone is working late. What about the subsidiaries? They each seem to follow their own timetable.",
+     "hu": "Nem csoda, hogy mindenki túlórázik. És a leányvállalatok? Úgy tűnik, mindegyik a saját ütemterve szerint halad."
+    },
+    {
+     "s": "B",
+     "it": "They do. There's no shared close calendar, so head office is always chasing somebody for figures.",
+     "hu": "Így van. Nincs közös zárási naptár, ezért a központ folyton hajkurász valakit a számokért."
+    },
+    {
+     "s": "A",
+     "it": "If you had to pick one quick win, what would it be?",
+     "hu": "Ha egyetlen gyors eredményt hozó lépést kellene választanod, mi lenne az?"
+    },
+    {
+     "s": "B",
+     "it": "A hard cut-off date for invoices, combined with automatic accruals based on open purchase orders.",
+     "hu": "Szigorú beérkezési határidő a számlákra, a nyitott beszerzési rendelések alapján képzett automatikus elhatárolásokkal együtt."
+    },
+    {
+     "s": "A",
+     "it": "That would take a great deal of pressure off. But I don't want speed at the expense of accuracy.",
+     "hu": "Ez rengeteg terhet levenne rólunk. De nem szeretnék gyorsaságot a pontosság rovására."
+    },
+    {
+     "s": "B",
+     "it": "Nor do I. I'd suggest we pilot it in two entities for a quarter, and only then roll it out across the group.",
+     "hu": "Én sem. Azt javaslom, hogy egy negyedévig két társaságnál próbáljuk ki, és csak utána vezessük be az egész csoportban."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Mit szeretne elérni az igazgatóság?",
+     "o": [
+      "Hogy a zárás kilenc helyett öt munkanapig tartson",
+      "Hogy a zárás kilenc munkanapig tartson",
+      "Hogy kevesebb leányvállalat legyen"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi Lucas szerint a késés valódi oka?",
+     "o": [
+      "A szállítói számlák későn érkeznek be",
+      "A csoporton belüli egyeztetések",
+      "A könyvelők tapasztalatlansága"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi a gond a leányvállalatokkal?",
+     "o": [
+      "Nincs közös zárási naptár, mindegyik a saját ütemterve szerint dolgozik",
+      "Nem küldenek számlákat a központnak",
+      "Más könyvelési rendszert használnak"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Hogyan vezetnék be a változást?",
+     "o": [
+      "Előbb két társaságnál próbálják ki egy negyedévig",
+      "Azonnal az egész csoportban",
+      "Csak a központban, egy éven át"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "it": "bottleneck",
+     "hu": "szűk keresztmetszet"
+    },
+    {
+     "it": "accrual",
+     "hu": "elhatárolás"
+    },
+    {
+     "it": "subsidiary",
+     "hu": "leányvállalat"
+    },
+    {
+     "it": "cut-off date",
+     "hu": "határnap, beérkezési határidő"
+    },
+    {
+     "it": "at the expense of something",
+     "hu": "valaminek a rovására"
+    }
+   ],
+   "img": "en-b7"
+  },
+  {
+   "id": "en-p29",
+   "level": "C1",
+   "title": "Go-live weekend",
+   "hu": "Az élesítés hétvégéje",
+   "desc": "Két tanácsadó áttekinti egy vállalatirányítási rendszer élesítését és annak tanulságait.",
+   "cast": {
+    "A": {
+     "name": "Nina",
+     "g": "f",
+     "acc": "uk"
+    },
+    "B": {
+     "name": "Greg",
+     "g": "m",
+     "acc": "us"
+    }
+   },
+   "lines": [
+    {
+     "s": "A",
+     "it": "So, the dust has finally settled. How do you feel the go-live weekend went, all things considered?",
+     "hu": "Na, végre elült a por. Mindent egybevéve szerinted hogy sikerült az élesítés hétvégéje?"
+    },
+    {
+     "s": "B",
+     "it": "Better than I'd feared. The cutover finished four hours ahead of schedule, and the data migration reconciled to the penny.",
+     "hu": "Jobban, mint amitől tartottam. Az átállás négy órával a tervezett időpont előtt befejeződött, és az adatmigráció fillérre pontosan egyezett."
+    },
+    {
+     "s": "A",
+     "it": "It did, though I'd argue we were lucky with the opening balances. We only spotted the currency issue in the final rehearsal.",
+     "hu": "Igen, bár szerintem a nyitóegyenlegekkel szerencsénk volt. A devizás hibát csak az utolsó próbán vettük észre."
+    },
+    {
+     "s": "B",
+     "it": "Fair point. If we'd skipped that third dress rehearsal, as the client wanted, Monday would have been a disaster.",
+     "hu": "Jogos. Ha kihagytuk volna azt a harmadik főpróbát, ahogy az ügyfél akarta, a hétfő katasztrófa lett volna."
+    },
+    {
+     "s": "A",
+     "it": "What worried me more was the warehouse. The scanners couldn't print labels until mid-morning on day one.",
+     "hu": "Engem jobban aggasztott a raktár. A szkennerek az első nap délelőttjének közepéig nem tudtak címkét nyomtatni."
+    },
+    {
+     "s": "B",
+     "it": "That one's on us. We tested the process end to end, but never with the actual printers on site.",
+     "hu": "Ez a mi hibánk. A folyamatot elejétől a végéig teszteltük, de soha nem a helyszíni, valódi nyomtatókkal."
+    },
+    {
+     "s": "A",
+     "it": "And the help desk was swamped. Something like two hundred tickets came in within the first forty-eight hours.",
+     "hu": "Az ügyfélszolgálatot pedig elárasztották. Az első negyvennyolc órában nagyjából kétszáz hibajegy érkezett."
+    },
+    {
+     "s": "B",
+     "it": "Most of them were password resets and missing authorisations, though, rather than genuine defects.",
+     "hu": "A többségük viszont jelszó-visszaállítás és hiányzó jogosultság volt, nem valódi hiba."
+    },
+    {
+     "s": "A",
+     "it": "True, which tells me the user training came too early. People had forgotten half of it by the time they logged in.",
+     "hu": "Igaz, ami nekem azt mutatja, hogy a felhasználói oktatás túl korán volt. Mire az emberek beléptek, a felét elfelejtették."
+    },
+    {
+     "s": "B",
+     "it": "So for the next rollout: training closer to the go-live date, and testing on the real hardware.",
+     "hu": "Tehát a következő bevezetésnél: oktatás az élesítés időpontjához közelebb, és tesztelés a valódi eszközökön."
+    },
+    {
+     "s": "A",
+     "it": "I'd add one more. We need a clear rule for who can approve changes during hypercare, because that got chaotic.",
+     "hu": "Én még egyet hozzátennék. Világos szabály kell arra, ki hagyhat jóvá változtatásokat a kiemelt támogatási időszakban, mert az kaotikussá vált."
+    },
+    {
+     "s": "B",
+     "it": "Agreed. I'll write up the lessons learned this week, while it's all still fresh in our minds.",
+     "hu": "Egyetértek. Még a héten összeírom a tanulságokat, amíg minden friss az emlékezetünkben."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Hogyan sikerült az átállás időzítése?",
+     "o": [
+      "Négy órával a tervezett időpont előtt befejeződött",
+      "Négy órát késett",
+      "Hétfő reggelre csúszott"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mikor vették észre a devizás hibát?",
+     "o": [
+      "Az utolsó próbán",
+      "Az élesítés utáni hétfőn",
+      "Az első teszt során"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi okozott gondot a raktárban?",
+     "o": [
+      "A szkennerek az első nap délelőttjéig nem tudtak címkét nyomtatni",
+      "Elvesztek a készletadatok",
+      "A dolgozók nem kaptak jelszót"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mire következtet Nina a sok hibajegyből?",
+     "o": [
+      "Túl korán tartották a felhasználói oktatást",
+      "Túl kevés ember dolgozott az ügyfélszolgálaton",
+      "Hibás volt az adatmigráció"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "it": "cutover",
+     "hu": "átállás"
+    },
+    {
+     "it": "ahead of schedule",
+     "hu": "a tervezett időpont előtt"
+    },
+    {
+     "it": "dress rehearsal",
+     "hu": "főpróba"
+    },
+    {
+     "it": "to be swamped",
+     "hu": "el van árasztva, ki sem látszik a munkából"
+    },
+    {
+     "it": "lessons learned",
+     "hu": "tanulságok"
+    }
+   ],
+   "img": "en-b8"
+  },
+  {
+   "id": "en-p30",
+   "level": "C1",
+   "title": "The performance review",
+   "hu": "A teljesítményértékelés",
+   "desc": "Egy vezető kiegyensúlyozott visszajelzést ad a munkatársának, aki nyitottan reagál rá.",
+   "cast": {
+    "A": {
+     "name": "Claire",
+     "g": "f",
+     "acc": "uk"
+    },
+    "B": {
+     "name": "Owen",
+     "g": "m",
+     "acc": "uk"
+    }
+   },
+   "lines": [
+    {
+     "s": "A",
+     "it": "Thanks for coming in, Owen. I'd like to start with what's gone well this year, and then look at where you could develop further.",
+     "hu": "Köszönöm, hogy bejöttél, Owen. Azzal kezdeném, ami idén jól ment, aztán megnézzük, miben fejlődhetnél még."
+    },
+    {
+     "s": "B",
+     "it": "That sounds good. I'll admit I've been slightly apprehensive about this conversation.",
+     "hu": "Jól hangzik. Bevallom, kicsit tartottam ettől a beszélgetéstől."
+    },
+    {
+     "s": "A",
+     "it": "There's no need. Your work on the client portal was outstanding, and the customer has singled you out for praise twice.",
+     "hu": "Nincs miért. Az ügyfélportálon végzett munkád kiemelkedő volt, és az ügyfél kétszer is név szerint megdicsért."
+    },
+    {
+     "s": "B",
+     "it": "I'm glad to hear it. That project stretched me, but I learned a tremendous amount.",
+     "hu": "Örülök, hogy ezt hallom. Az a projekt próbára tett, de rengeteget tanultam belőle."
+    },
+    {
+     "s": "A",
+     "it": "It showed. Where I'd like to see a change is in how you delegate. You tend to take on too much yourself.",
+     "hu": "Látszott is. Amiben változást szeretnék látni, az a feladatok kiosztása. Hajlamos vagy túl sokat magadra vállalni."
+    },
+    {
+     "s": "B",
+     "it": "I can see that. I suppose I find it quicker to do things myself than to explain them to someone else.",
+     "hu": "Ezt belátom. Azt hiszem, gyorsabbnak érzem, ha magam csinálom meg a dolgokat, mint ha valaki másnak elmagyaráznám."
+    },
+    {
+     "s": "A",
+     "it": "In the short term, perhaps. But in March you were close to burning out, and two deadlines slipped as a result.",
+     "hu": "Rövid távon talán. De márciusban közel álltál a kiégéshez, és emiatt két határidő is elcsúszott."
+    },
+    {
+     "s": "B",
+     "it": "That's a fair observation. I didn't raise the alarm early enough, and I regret that.",
+     "hu": "Ez jogos észrevétel. Nem jeleztem elég korán, hogy baj van, és ezt bánom."
+    },
+    {
+     "s": "A",
+     "it": "I appreciate your honesty. What would help you hand work over with more confidence?",
+     "hu": "Értékelem az őszinteségedet. Mi segítene abban, hogy magabiztosabban add át a munkát?"
+    },
+    {
+     "s": "B",
+     "it": "Probably some coaching, and a clearer picture of what the junior developers are capable of.",
+     "hu": "Valószínűleg némi coaching, és ha tisztábban látnám, mire képesek a junior fejlesztők."
+    },
+    {
+     "s": "A",
+     "it": "Let's arrange both. I'd also like you to mentor one of them, with a view to you leading a small team next year.",
+     "hu": "Szervezzük meg mindkettőt. Azt is szeretném, ha egyiküket mentorálnád, azzal a céllal, hogy jövőre egy kis csapatot vezess."
+    },
+    {
+     "s": "B",
+     "it": "I'd welcome that. Shall we set some concrete goals and review them again in three months?",
+     "hu": "Ennek örülnék. Tűzzünk ki néhány konkrét célt, és nézzük át őket újra három hónap múlva?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Miért dicséri meg Claire Owent?",
+     "o": [
+      "Kiemelkedő munkát végzett az ügyfélportálon",
+      "Mindig betartotta a határidőket",
+      "Sok feladatot adott át a kollégáinak"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Miben kellene Owennek változnia?",
+     "o": [
+      "Többet kellene delegálnia",
+      "Gyorsabban kellene dolgoznia",
+      "Többet kellene beszélnie az ügyféllel"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi történt márciusban?",
+     "o": [
+      "Owen közel került a kiégéshez, és két határidő elcsúszott",
+      "Owen kétszer is dicséretet kapott az ügyféltől",
+      "Owen átvette egy csapat vezetését"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mit tervez Claire Owennel a jövőre nézve?",
+     "o": [
+      "Hogy jövőre egy kis csapatot vezessen",
+      "Hogy másik projektre kerüljön",
+      "Hogy kevesebb felelőssége legyen"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "it": "apprehensive",
+     "hu": "nyugtalan, aggódó"
+    },
+    {
+     "it": "to single somebody out",
+     "hu": "kiemelni valakit"
+    },
+    {
+     "it": "to delegate",
+     "hu": "feladatot átadni, delegálni"
+    },
+    {
+     "it": "to raise the alarm",
+     "hu": "jelezni a bajt, megkongatni a vészharangot"
+    },
+    {
+     "it": "with a view to",
+     "hu": "azzal a céllal, hogy"
+    }
+   ],
+   "img": "en-b9"
+  },
+  {
+   "id": "en-p31",
+   "level": "C1",
+   "title": "Lecture: How habits form",
+   "hu": "Előadás: Hogyan alakulnak ki a szokások",
+   "desc": "Egyetemi előadás arról, mi a szokás, mennyi idő alatt alakul ki, és hogyan lehet megváltoztatni.",
+   "cast": {
+    "A": {
+     "name": "Dr Shah",
+     "g": "f",
+     "acc": "uk"
+    }
+   },
+   "lines": [
+    {
+     "s": "A",
+     "it": "Good morning, everyone. Today's lecture is about how habits form, and why they are so hard to break.",
+     "hu": "Jó reggelt mindenkinek! A mai előadás arról szól, hogyan alakulnak ki a szokások, és miért olyan nehéz leszokni róluk."
+    },
+    {
+     "s": "A",
+     "it": "I'll divide the talk into three parts: first, what a habit actually is, then how long one takes to build, and finally how to change one.",
+     "hu": "Az előadást három részre osztom: először arról lesz szó, mi is valójában a szokás, aztán arról, mennyi idő alatt épül fel, végül pedig arról, hogyan lehet megváltoztatni."
+    },
+    {
+     "s": "A",
+     "it": "Let's begin with a definition. A habit is a behaviour that we repeat so often that it becomes automatic.",
+     "hu": "Kezdjük egy meghatározással. A szokás olyan viselkedés, amelyet annyiszor ismétlünk, hogy automatikussá válik."
+    },
+    {
+     "s": "A",
+     "it": "Research suggests that roughly forty per cent of what we do each day is habit rather than conscious decision.",
+     "hu": "A kutatások szerint annak, amit naponta teszünk, nagyjából a negyven százaléka szokás, nem pedig tudatos döntés."
+    },
+    {
+     "s": "A",
+     "it": "Psychologists usually describe a habit as a loop with three stages: a cue, a routine and a reward.",
+     "hu": "A pszichológusok a szokást általában háromlépcsős körként írják le: jelzés, rutin és jutalom."
+    },
+    {
+     "s": "A",
+     "it": "The cue is the trigger. It might be a time of day, a place, or a feeling such as boredom.",
+     "hu": "A jelzés a kiváltó inger. Lehet egy napszak, egy hely vagy egy érzés, például az unalom."
+    },
+    {
+     "s": "A",
+     "it": "The routine is the behaviour itself, and the reward is the benefit that tells your brain the loop is worth remembering.",
+     "hu": "A rutin maga a viselkedés, a jutalom pedig az a haszon, amely azt üzeni az agynak, hogy a kört érdemes megjegyezni."
+    },
+    {
+     "s": "A",
+     "it": "Take a simple example. You sit down at your desk, you feel tired, you reach for a biscuit, and you get a brief burst of energy.",
+     "hu": "Vegyünk egy egyszerű példát. Leülsz az íróasztalodhoz, fáradtnak érzed magad, a kekszért nyúlsz, és rövid időre feltöltődsz energiával."
+    },
+    {
+     "s": "A",
+     "it": "Repeat that often enough and the desk alone will make you want the biscuit, whether or not you are hungry.",
+     "hu": "Ha ezt elégszer megismétled, már maga az íróasztal is megkívántatja veled a kekszet, akár éhes vagy, akár nem."
+    },
+    {
+     "s": "A",
+     "it": "That brings me to my second point: how long does it take for a habit to form?",
+     "hu": "Ezzel el is érkeztem a második ponthoz: mennyi idő kell ahhoz, hogy egy szokás kialakuljon?"
+    },
+    {
+     "s": "A",
+     "it": "You may have heard that it takes twenty-one days. That figure is a myth, I'm afraid.",
+     "hu": "Talán hallottátok már, hogy huszonegy nap kell hozzá. Ez a szám sajnos tévhit."
+    },
+    {
+     "s": "A",
+     "it": "In one well-known study, ninety-six volunteers each chose a new daily behaviour, such as drinking a glass of water after breakfast.",
+     "hu": "Egy ismert vizsgálatban kilencvenhat önkéntes választott magának egy új napi szokást, például azt, hogy reggeli után megiszik egy pohár vizet."
+    },
+    {
+     "s": "A",
+     "it": "On average, it took sixty-six days for the behaviour to become automatic.",
+     "hu": "Átlagosan hatvanhat nap kellett ahhoz, hogy a viselkedés automatikussá váljon."
+    },
+    {
+     "s": "A",
+     "it": "However, the range was enormous: from eighteen days for the quickest person to two hundred and fifty-four for the slowest.",
+     "hu": "A szórás azonban óriási volt: a leggyorsabb résztvevőnek tizennyolc nap kellett, a leglassabbnak kétszázötvennégy."
+    },
+    {
+     "s": "A",
+     "it": "Interestingly, missing a single day made no real difference, so there is no need to be perfect.",
+     "hu": "Érdekes módon egyetlen kihagyott nap nem számított igazán, tehát nem kell tökéletesnek lenni."
+    },
+    {
+     "s": "A",
+     "it": "What mattered far more was consistency, by which I mean doing the same thing in the same context.",
+     "hu": "Sokkal többet számított a következetesség, vagyis az, hogy ugyanazt tesszük ugyanabban a helyzetben."
+    },
+    {
+     "s": "A",
+     "it": "Now let's turn to the third part: how can we change a habit we don't want?",
+     "hu": "Most térjünk rá a harmadik részre: hogyan változtathatunk meg egy nem kívánt szokást?"
+    },
+    {
+     "s": "A",
+     "it": "The key idea is that old habits are rarely deleted. In practice, they get replaced.",
+     "hu": "A legfontosabb gondolat az, hogy a régi szokások ritkán törlődnek. A gyakorlatban valami más kerül a helyükre."
+    },
+    {
+     "s": "A",
+     "it": "So you keep the cue and the reward, but you swap the routine. Instead of the biscuit, you might take a short walk.",
+     "hu": "Tehát megtartod a jelzést és a jutalmat, de lecseréled a rutint. A keksz helyett például sétálhatsz egy rövidet."
+    },
+    {
+     "s": "A",
+     "it": "It also helps to change your environment. If the biscuits are in a cupboard down the corridor, you will eat fewer of them.",
+     "hu": "Az is segít, ha megváltoztatod a környezetedet. Ha a keksz a folyosó végén van egy szekrényben, kevesebbet eszel belőle."
+    },
+    {
+     "s": "A",
+     "it": "Finally, make a specific plan. Researchers call this an implementation intention, for instance: after I pour my morning coffee, I will read for ten minutes.",
+     "hu": "Végül készíts konkrét tervet. A kutatók ezt megvalósítási szándéknak hívják, például: miután kitöltöttem a reggeli kávémat, tíz percig olvasni fogok."
+    },
+    {
+     "s": "A",
+     "it": "To sum up: habits are loops, they take months rather than weeks to build, and they are best replaced, not fought. Next week we'll look at motivation.",
+     "hu": "Összefoglalva: a szokások körök, a kialakulásukhoz inkább hónapok kellenek, mint hetek, és jobb lecserélni őket, mint harcolni ellenük. Jövő héten a motivációval foglalkozunk."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Mi a szokáskör három lépése?",
+     "o": [
+      "Jelzés, rutin és jutalom",
+      "Döntés, ismétlés és jutalom",
+      "Jelzés, tervezés és ismétlés"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mit mond az előadó a huszonegy napos szabályról?",
+     "o": [
+      "Tévhit",
+      "Kutatások igazolták",
+      "Csak az egyszerű szokásokra igaz"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi történt, ha valaki kihagyott egy napot?",
+     "o": [
+      "Nem számított igazán",
+      "Elölről kellett kezdenie",
+      "Kizárták a vizsgálatból"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi számított a legtöbbet a szokás kialakulásában?",
+     "o": [
+      "A következetesség: ugyanaz a viselkedés ugyanabban a helyzetben",
+      "Az erős akaraterő",
+      "A nagy jutalom"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Hogyan érdemes megváltoztatni egy rossz szokást?",
+     "o": [
+      "A jelzést és a jutalmat megtartjuk, a rutint lecseréljük",
+      "Teljesen kerüljük a jutalmat",
+      "Megpróbáljuk elfelejteni a jelzést"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "it": "cue",
+     "hu": "jelzés, kiváltó inger"
+    },
+    {
+     "it": "reward",
+     "hu": "jutalom"
+    },
+    {
+     "it": "myth",
+     "hu": "tévhit"
+    },
+    {
+     "it": "consistency",
+     "hu": "következetesség"
+    },
+    {
+     "it": "to swap",
+     "hu": "lecserélni, kicserélni"
+    },
+    {
+     "it": "implementation intention",
+     "hu": "megvalósítási szándék"
+    }
+   ],
+   "notes": [
+    {
+     "q": "About ___ per cent of our daily actions are habits.",
+     "a": "40",
+     "accept": [
+      "forty"
+     ]
+    },
+    {
+     "q": "A cue can be a time of day, a place or a feeling such as ___.",
+     "a": "boredom",
+     "accept": []
+    },
+    {
+     "q": "Popular myth: a habit takes ___ days to form.",
+     "a": "21",
+     "accept": [
+      "twenty-one",
+      "twenty one"
+     ]
+    },
+    {
+     "q": "Number of volunteers in the study: ___",
+     "a": "96",
+     "accept": [
+      "ninety-six",
+      "ninety six"
+     ]
+    },
+    {
+     "q": "Average time for a behaviour to become automatic: ___ days",
+     "a": "66",
+     "accept": [
+      "sixty-six",
+      "sixty six"
+     ]
+    },
+    {
+     "q": "The slowest person needed ___ days.",
+     "a": "254",
+     "accept": [
+      "two hundred and fifty-four",
+      "two hundred and fifty four",
+      "two hundred fifty-four"
+     ]
+    },
+    {
+     "q": "To change a habit, keep the cue and the reward but swap the ___.",
+     "a": "routine",
+     "accept": []
+    },
+    {
+     "q": "A specific plan is called an implementation ___.",
+     "a": "intention",
+     "accept": [
+      "intentions"
+     ]
+    }
+   ],
+   "img": "en-c5"
+  },
+  {
+   "id": "en-p32",
+   "level": "C1",
+   "title": "Interview: The four-day week",
+   "hu": "Interjú: A négynapos munkahét",
+   "desc": "Egy rádiós műsorvezető egy közgazdászt kérdez egy négynapos munkahéttel végzett kísérlet eredményeiről.",
+   "cast": {
+    "A": {
+     "name": "Presenter",
+     "g": "m",
+     "acc": "uk"
+    },
+    "B": {
+     "name": "Dr Reid",
+     "g": "f",
+     "acc": "us"
+    }
+   },
+   "lines": [
+    {
+     "s": "A",
+     "it": "Welcome to Working Life. My guest today is the economist Dr Hannah Reid, who has just published the results of a large four-day week trial. Hannah, welcome.",
+     "hu": "Üdvözlöm a hallgatókat a Working Life műsorában. Mai vendégem Dr. Hannah Reid közgazdász, aki nemrég tette közzé egy nagyszabású, négynapos munkahéttel végzett kísérlet eredményeit. Hannah, üdvözlöm!"
+    },
+    {
+     "s": "B",
+     "it": "Thank you. It's a pleasure to be here.",
+     "hu": "Köszönöm. Örülök, hogy itt lehetek."
+    },
+    {
+     "s": "A",
+     "it": "Let's start with the basics. How big was the trial, and how long did it run?",
+     "hu": "Kezdjük az alapokkal. Mekkora volt a kísérlet, és meddig tartott?"
+    },
+    {
+     "s": "B",
+     "it": "It involved fifty-four companies and about three thousand employees, and it ran for six months.",
+     "hu": "Ötvennégy vállalat és mintegy háromezer munkavállaló vett részt benne, és hat hónapig tartott."
+    },
+    {
+     "s": "A",
+     "it": "And just to be clear, people worked fewer hours, not the same hours squeezed into four days?",
+     "hu": "És csak hogy tisztázzuk: az emberek kevesebb órát dolgoztak, nem ugyanannyit négy napba sűrítve?"
+    },
+    {
+     "s": "B",
+     "it": "Exactly. Staff worked thirty-two hours a week instead of forty, and, crucially, there was no cut in pay.",
+     "hu": "Pontosan. A munkatársak heti negyven helyett harminckét órát dolgoztak, és ami a lényeg, a fizetésük nem csökkent."
+    },
+    {
+     "s": "A",
+     "it": "The obvious question from employers is: what happened to output?",
+     "hu": "A munkaadók kézenfekvő kérdése: mi történt a teljesítménnyel?"
+    },
+    {
+     "s": "B",
+     "it": "It held up remarkably well. Across the companies that shared their figures, revenue actually rose slightly during the trial.",
+     "hu": "Meglepően jól tartotta magát. Azoknál a cégeknél, amelyek megosztották a számaikat, a bevétel a kísérlet alatt még enyhén nőtt is."
+    },
+    {
+     "s": "A",
+     "it": "That's surprising. How do you get the same work done in less time?",
+     "hu": "Ez meglepő. Hogyan lehet ugyanazt a munkát kevesebb idő alatt elvégezni?"
+    },
+    {
+     "s": "B",
+     "it": "Mostly by cutting waste. Firms shortened their meetings, and many introduced focus time, when nobody is allowed to interrupt you.",
+     "hu": "Leginkább a felesleges dolgok lefaragásával. A cégek lerövidítették az értekezleteket, és sok helyen bevezették a fókuszidőt, amikor senki sem zavarhatja meg az embert."
+    },
+    {
+     "s": "A",
+     "it": "What about the employees themselves? Did they notice a difference?",
+     "hu": "És maguk a munkavállalók? Éreztek különbséget?"
+    },
+    {
+     "s": "B",
+     "it": "Very much so. Seventy-one per cent reported feeling less burnt out, and sick days fell by about a third.",
+     "hu": "Nagyon is. Hetvenegy százalékuk arról számolt be, hogy kevésbé érzi magát kiégettnek, a betegnapok száma pedig körülbelül a harmadával csökkent."
+    },
+    {
+     "s": "A",
+     "it": "And did that translate into people staying in their jobs?",
+     "hu": "És ez abban is megmutatkozott, hogy az emberek megmaradtak a munkahelyükön?"
+    },
+    {
+     "s": "B",
+     "it": "It did. The number of people resigning dropped by more than half, which saves a fortune in recruitment costs.",
+     "hu": "Igen. A felmondók száma több mint a felével csökkent, ami egy vagyont spórol meg a toborzási költségeken."
+    },
+    {
+     "s": "A",
+     "it": "It can't all be good news. Where did it not work?",
+     "hu": "Nem lehet minden csupa jó hír. Hol nem működött?"
+    },
+    {
+     "s": "B",
+     "it": "You're right. A handful of companies abandoned the experiment early, mainly in customer service, where the phones have to be answered five days a week.",
+     "hu": "Igaza van. Néhány cég idő előtt feladta a kísérletet, főként az ügyfélszolgálat területén, ahol a hét öt napján fel kell venni a telefont."
+    },
+    {
+     "s": "A",
+     "it": "So how did the others cover the fifth day?",
+     "hu": "És a többiek hogyan oldották meg az ötödik napot?"
+    },
+    {
+     "s": "B",
+     "it": "Some closed on Fridays altogether, while others split their staff into two teams with different days off.",
+     "hu": "Egyesek péntekenként teljesen bezártak, mások két csapatra osztották a munkatársaikat, eltérő szabadnapokkal."
+    },
+    {
+     "s": "A",
+     "it": "Critics say six months is too short, and that the initial enthusiasm will wear off.",
+     "hu": "A kritikusok szerint a hat hónap túl rövid, és a kezdeti lelkesedés majd alábbhagy."
+    },
+    {
+     "s": "B",
+     "it": "That's a legitimate concern, which is why we went back after a year. Of the firms that completed the trial, ninety per cent were still on a four-day week.",
+     "hu": "Ez jogos aggály, ezért is tértünk vissza egy év múlva. A kísérletet végigcsináló cégek kilencven százaléka még mindig négynapos munkahétben dolgozott."
+    },
+    {
+     "s": "A",
+     "it": "Finally, what would you say to a manager who is tempted to try this?",
+     "hu": "Végezetül mit mondana annak a vezetőnek, aki kedvet kapott ahhoz, hogy kipróbálja?"
+    },
+    {
+     "s": "B",
+     "it": "Start with a pilot, agree in advance how you will measure success, and involve your staff in redesigning the work. It fails when it's imposed from above.",
+     "hu": "Kezdje egy próbaidőszakkal, előre állapodjanak meg abban, hogyan mérik a sikert, és vonja be a munkatársakat a munka átszervezésébe. Akkor bukik el, ha felülről erőltetik rá az emberekre."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Hogyan változott a résztvevők fizetése?",
+     "o": [
+      "Nem csökkent",
+      "A ledolgozott órákkal arányosan csökkent",
+      "Húsz százalékkal nőtt"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi történt a bevétellel a kísérlet alatt?",
+     "o": [
+      "Enyhén nőtt",
+      "Jelentősen visszaesett",
+      "A harmadával csökkent"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mivel érték el a cégek, hogy kevesebb idő alatt is elkészüljön a munka?",
+     "o": [
+      "Rövidebb értekezletekkel és fókuszidővel",
+      "Több ember felvételével",
+      "Hosszabb munkanapokkal"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Hol nem vált be a négynapos hét?",
+     "o": [
+      "Főként az ügyfélszolgálaton",
+      "A gyártásban",
+      "A toborzás területén"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mit tanácsol Dr. Reid a vezetőknek?",
+     "o": [
+      "Kezdjék próbaidőszakkal, és vonják be a munkatársakat",
+      "Felülről, gyorsan vezessék be",
+      "Várjanak még néhány évet"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "it": "trial",
+     "hu": "kísérlet, próbaidőszak"
+    },
+    {
+     "it": "output",
+     "hu": "teljesítmény, kibocsátás"
+    },
+    {
+     "it": "burnt out",
+     "hu": "kiégett"
+    },
+    {
+     "it": "to resign",
+     "hu": "felmondani"
+    },
+    {
+     "it": "to wear off",
+     "hu": "alábbhagyni, elmúlni"
+    },
+    {
+     "it": "to impose",
+     "hu": "rákényszeríteni"
+    }
+   ],
+   "notes": [
+    {
+     "q": "Number of companies in the trial: ___",
+     "a": "54",
+     "accept": [
+      "fifty-four",
+      "fifty four"
+     ]
+    },
+    {
+     "q": "Length of the trial: ___ months",
+     "a": "6",
+     "accept": [
+      "six"
+     ]
+    },
+    {
+     "q": "Weekly working hours during the trial: ___",
+     "a": "32",
+     "accept": [
+      "thirty-two",
+      "thirty two"
+     ]
+    },
+    {
+     "q": "Many firms introduced ___ time, when nobody may interrupt you.",
+     "a": "focus",
+     "accept": []
+    },
+    {
+     "q": "___ per cent of employees felt less burnt out.",
+     "a": "71",
+     "accept": [
+      "seventy-one",
+      "seventy one"
+     ]
+    },
+    {
+     "q": "Sick days fell by about a ___.",
+     "a": "third",
+     "accept": [
+      "a third",
+      "one third"
+     ]
+    },
+    {
+     "q": "The trial was abandoned mainly in ___.",
+     "a": "customer service",
+     "accept": [
+      "customer services"
+     ]
+    },
+    {
+     "q": "After a year, ___ per cent of firms still had a four-day week.",
+     "a": "90",
+     "accept": [
+      "ninety"
+     ]
+    }
+   ],
+   "img": "en-b2"
+  },
+  {
+   "id": "en-p33",
+   "level": "C1",
+   "title": "Lecture: Why projects run late",
+   "hu": "Előadás: Miért csúsznak a projektek",
+   "desc": "Egyetemi előadás a tervezési tévedésről, a rossz becslések okairól és az ütemterv védelméről.",
+   "cast": {
+    "A": {
+     "name": "Professor Lang",
+     "g": "m",
+     "acc": "us"
+    }
+   },
+   "lines": [
+    {
+     "s": "A",
+     "it": "Good afternoon. Today I want to answer a question that every manager asks sooner or later: why do projects run late?",
+     "hu": "Jó napot kívánok! Ma egy olyan kérdésre szeretnék választ adni, amelyet előbb vagy utóbb minden vezető feltesz: miért csúsznak a projektek?"
+    },
+    {
+     "s": "A",
+     "it": "I'll cover three things: the planning fallacy, the reasons our estimates go wrong, and some practical ways to protect a schedule.",
+     "hu": "Három dologról lesz szó: a tervezési tévedésről, arról, miért rosszak a becsléseink, és néhány gyakorlati módszerről, amellyel megvédhető az ütemterv."
+    },
+    {
+     "s": "A",
+     "it": "Let's start with the planning fallacy. The term was coined by two psychologists in nineteen seventy-nine.",
+     "hu": "Kezdjük a tervezési tévedéssel. A kifejezést két pszichológus alkotta meg ezerkilencszázhetvenkilencben."
+    },
+    {
+     "s": "A",
+     "it": "It describes our tendency to underestimate how long a task will take, even when we know that similar tasks have overrun before.",
+     "hu": "Azt a hajlamunkat írja le, hogy alábecsüljük, mennyi ideig tart egy feladat, még akkor is, ha tudjuk, hogy a hasonló feladatok korábban is elhúzódtak."
+    },
+    {
+     "s": "A",
+     "it": "A classic study illustrates this. Students were asked to predict when they would finish their final thesis.",
+     "hu": "Egy klasszikus vizsgálat jól szemlélteti ezt. Egyetemi hallgatókat kértek meg, hogy jósolják meg, mikorra fejezik be a szakdolgozatukat."
+    },
+    {
+     "s": "A",
+     "it": "On average they predicted thirty-four days. In reality, it took them fifty-five.",
+     "hu": "Átlagosan harmincnégy napot jósoltak. A valóságban ötvenöt napig tartott."
+    },
+    {
+     "s": "A",
+     "it": "What's striking is that fewer than half finished by the date they had described as their worst case.",
+     "hu": "Az a megdöbbentő, hogy kevesebb mint a felük végzett addig a napig, amelyet a legrosszabb esetként adott meg."
+    },
+    {
+     "s": "A",
+     "it": "The most famous example in construction is the Sydney Opera House. It was supposed to take four years and ended up taking fourteen.",
+     "hu": "Az építőipar leghíresebb példája a Sydney-i Operaház. Négy év alatt kellett volna elkészülnie, végül tizennégy lett belőle."
+    },
+    {
+     "s": "A",
+     "it": "The budget tells the same story: an estimate of seven million dollars became a final cost of one hundred and two million.",
+     "hu": "A költségvetés ugyanezt mutatja: a hétmillió dolláros becslésből százkétmilliós végösszeg lett."
+    },
+    {
+     "s": "A",
+     "it": "So why does this keep happening? I'd like to highlight three causes.",
+     "hu": "Miért történik ez meg újra és újra? Három okot szeretnék kiemelni."
+    },
+    {
+     "s": "A",
+     "it": "The first is optimism. We picture the project going smoothly, and we ignore illness, late suppliers and changing requirements.",
+     "hu": "Az első az optimizmus. Úgy képzeljük el a projektet, hogy minden simán megy, és nem számolunk a betegséggel, a késő beszállítókkal és a változó követelményekkel."
+    },
+    {
+     "s": "A",
+     "it": "The second is what we call the inside view. We focus on the details of our own project instead of asking how long projects like it usually take.",
+     "hu": "A második az, amit belső nézőpontnak hívunk. A saját projektünk részleteire figyelünk, ahelyett hogy megkérdeznénk, mennyi ideig szoktak tartani a hasonló projektek."
+    },
+    {
+     "s": "A",
+     "it": "The third cause is pressure. A low estimate wins the contract or pleases the boss, so there is a real incentive to promise too much.",
+     "hu": "A harmadik ok a nyomás. Az alacsony becslés megnyeri a szerződést vagy a főnök kedvére van, így komoly az ösztönzés arra, hogy túl sokat ígérjünk."
+    },
+    {
+     "s": "A",
+     "it": "Now for the remedies. The most reliable one is known as reference class forecasting.",
+     "hu": "És most lássuk a megoldásokat. A legmegbízhatóbbat referenciaosztály-alapú előrejelzésnek nevezik."
+    },
+    {
+     "s": "A",
+     "it": "Put simply, you look at a group of similar past projects and use their actual results as your starting point.",
+     "hu": "Egyszerűen fogalmazva: megnézünk egy csoportnyi hasonló korábbi projektet, és azok tényleges eredményeit vesszük kiindulópontnak."
+    },
+    {
+     "s": "A",
+     "it": "If your last ten software releases overran by an average of thirty per cent, then add thirty per cent to the next plan.",
+     "hu": "Ha a legutóbbi tíz szoftverkiadásunk átlagosan harminc százalékkal lépte túl az időkeretet, akkor adjunk harminc százalékot a következő tervhez."
+    },
+    {
+     "s": "A",
+     "it": "The second remedy concerns buffers. Many teams hide a little safety time inside every single task.",
+     "hu": "A második megoldás a tartalékidőkkel kapcsolatos. Sok csapat minden egyes feladatba elrejt egy kis biztonsági időt."
+    },
+    {
+     "s": "A",
+     "it": "The trouble is that work expands to fill the time available, so those hidden margins simply disappear.",
+     "hu": "A baj az, hogy a munka kitölti a rendelkezésre álló időt, így ezek a rejtett tartalékok egyszerűen eltűnnek."
+    },
+    {
+     "s": "A",
+     "it": "It is far better to remove them and place one shared buffer at the end of the project, where everyone can see it.",
+     "hu": "Sokkal jobb kivenni őket, és egyetlen közös tartalékot tenni a projekt végére, ahol mindenki látja."
+    },
+    {
+     "s": "A",
+     "it": "Third, hold what's called a pre-mortem. Before you start, imagine the project has failed, and ask the team to explain why.",
+     "hu": "Harmadszor, tartsunk úgynevezett előzetes kudarcelemzést. Indulás előtt képzeljük el, hogy a projekt megbukott, és kérjük meg a csapatot, hogy magyarázza meg, miért."
+    },
+    {
+     "s": "A",
+     "it": "That exercise brings risks to the surface while there is still time to deal with them.",
+     "hu": "Ez a gyakorlat akkor hozza felszínre a kockázatokat, amikor még van idő kezelni őket."
+    },
+    {
+     "s": "A",
+     "it": "To conclude: lateness is rarely bad luck. It is a predictable bias, and we can plan for it.",
+     "hu": "Összegzésként: a késés ritkán balszerencse. Kiszámítható torzítás, amellyel előre számolhatunk."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Mit jelent a tervezési tévedés?",
+     "o": [
+      "Alábecsüljük, mennyi ideig tart egy feladat, pedig tudjuk, hogy a hasonlók elhúzódtak",
+      "Túl sok tartalékidőt építünk a tervbe",
+      "Rossz embereket választunk a projektre"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mit mutatott a hallgatókkal végzett vizsgálat?",
+     "o": [
+      "A szakdolgozat jóval tovább tartott, mint amit jósoltak",
+      "A hallgatók a vártnál hamarabb végeztek",
+      "A hallgatók pontosan becsülték meg az időt"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi a belső nézőpont lényege?",
+     "o": [
+      "Csak a saját projektünk részleteire figyelünk, nem a hasonló projektek tapasztalataira",
+      "Csak a csapat belső tagjait kérdezzük meg",
+      "Titokban tartjuk a becslést a megrendelő előtt"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mit javasol az előadó a tartalékidőkkel kapcsolatban?",
+     "o": [
+      "Egyetlen közös tartalék legyen a projekt végén, mindenki számára láthatóan",
+      "Minden feladatba kerüljön egy kis rejtett tartalék",
+      "Egyáltalán ne legyen tartalék a tervben"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mi történik az előzetes kudarcelemzésen?",
+     "o": [
+      "A csapat elképzeli, hogy a projekt megbukott, és megmagyarázza, miért",
+      "A csapat a projekt lezárása után elemzi a hibákat",
+      "A vezető kijelöli, ki felel a késésért"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "it": "planning fallacy",
+     "hu": "tervezési tévedés"
+    },
+    {
+     "it": "to underestimate",
+     "hu": "alábecsülni"
+    },
+    {
+     "it": "to overrun",
+     "hu": "túllépni az idő- vagy költségkeretet"
+    },
+    {
+     "it": "incentive",
+     "hu": "ösztönző"
+    },
+    {
+     "it": "buffer",
+     "hu": "tartalékidő, puffer"
+    },
+    {
+     "it": "bias",
+     "hu": "torzítás, elfogultság"
+    }
+   ],
+   "notes": [
+    {
+     "q": "The term planning fallacy was coined in ___.",
+     "a": "1979",
+     "accept": [
+      "nineteen seventy-nine",
+      "nineteen seventy nine"
+     ]
+    },
+    {
+     "q": "Students predicted 34 days for their thesis, but it actually took ___ days.",
+     "a": "55",
+     "accept": [
+      "fifty-five",
+      "fifty five"
+     ]
+    },
+    {
+     "q": "The Sydney Opera House was planned to take 4 years but took ___ years.",
+     "a": "14",
+     "accept": [
+      "fourteen"
+     ]
+    },
+    {
+     "q": "Final cost of the Opera House: ___ million dollars",
+     "a": "102",
+     "accept": [
+      "one hundred and two",
+      "a hundred and two",
+      "one hundred two"
+     ]
+    },
+    {
+     "q": "Focusing only on the details of our own project is called the ___ view.",
+     "a": "inside",
+     "accept": []
+    },
+    {
+     "q": "Example: the last ten software releases overran by an average of ___ per cent.",
+     "a": "30",
+     "accept": [
+      "thirty"
+     ]
+    },
+    {
+     "q": "Place one shared buffer at the ___ of the project.",
+     "a": "end",
+     "accept": []
+    },
+    {
+     "q": "Before starting, hold a ___ and imagine the project has failed.",
+     "a": "pre-mortem",
+     "accept": [
+      "premortem",
+      "pre mortem"
+     ]
+    }
+   ],
+   "img": "en-b8"
   }
  ]
 }

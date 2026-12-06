@@ -2379,6 +2379,1234 @@
      ]
     }
    ]
+  },
+  {
+   "id": "euro-c1",
+   "title": "Euroexam C1 jellegű próbavizsga (közvetítéssel)",
+   "level": "C1",
+   "minutes": 100,
+   "scheme": "pct",
+   "examiner": "Euroexam C1",
+   "words": "180–220",
+   "parts": [
+    {
+     "type": "reading",
+     "title": "Olvasott szöveg értése",
+     "name": "The repair revival",
+     "text": "On the first Saturday of every month, the community hall in the small market town of Wetherby Cross fills with broken things: toasters that no longer pop, lamps with frayed cables, a child's bicycle with a buckled wheel. Their owners queue patiently for a seat opposite one of a dozen volunteers, who will attempt, free of charge, to bring the objects back to life. Events of this kind, usually known as repair cafés, have multiplied over the past decade, and their appeal is easy to grasp. What is less obvious is how much they can realistically achieve.\n\nThe case for repair rests on a simple calculation. Most of the environmental damage caused by a kettle or a laptop occurs before it ever reaches the shop, during the extraction of raw materials and manufacturing. Keeping a device in use for a few more years therefore spares far more resources than recycling it ever could, since recycling recovers only a fraction of what went into the product. Seen in this light, the volunteer bent over a faulty circuit board is doing something more valuable than the most conscientious sorter of household waste.\n\nYet anyone who has spent a morning at such an event knows that enthusiasm is frequently defeated by design. Casings are glued rather than screwed together, batteries are sealed inside, and spare parts are either unavailable or cost almost as much as a replacement. Organisers in Wetherby Cross estimate that roughly six items in ten leave the hall working again, a figure they are proud of. The rest, however, fail not because the volunteers lack skill but because the product was never meant to be opened.\n\nIt is here that legislation is beginning to matter. Several countries now oblige manufacturers to supply parts and manuals for a set number of years, and some require a repairability score to be displayed alongside the price. Critics argue that such rules push up costs and that consumers, whatever they tell pollsters, will go on choosing the cheapest model. Supporters reply that people can hardly be blamed for ignoring information they have never been given.\n\nWhat tends to be overlooked in this debate is the social side of the phenomenon. Marion Tully, a retired engineer who has volunteered since the Wetherby Cross café opened, insists that the mended toaster is almost beside the point. Visitors are encouraged to sit and watch, to hold the screwdriver themselves, and many leave with a little more confidence, and noticeably less awe of the machines that surround them. For older volunteers in particular, the sessions offer a rare setting in which a lifetime of practical knowledge is sought after rather than politely dismissed.\n\nNone of this means that a few hundred volunteers with soldering irons will reverse the tide of disposable goods. The quantities involved are tiny when set against what is thrown away every day. But repair cafés may matter less for the tonnage they save than for the expectation they nurture: that an object which stops working is a problem to be solved, not simply a purchase to be repeated. If that expectation spreads, manufacturers will eventually have to take notice.",
+     "questions": [
+      {
+       "q": "What does the writer suggest about repair cafés in the first paragraph?",
+       "o": [
+        "It is easier to see why people like them than to judge their real impact.",
+        "They have become less common in recent years.",
+        "They are mainly attended by people who cannot afford new goods.",
+        "Their volunteers are paid a small fee for their work."
+       ],
+       "a": 0,
+       "why": "A szerző szerint a vonzerejük érthető, a hatásuk viszont kérdéses: „their appeal is easy to grasp. What is less obvious is how much they can realistically achieve.”"
+      },
+      {
+       "q": "According to the second paragraph, why is prolonging a product's life preferable to recycling it?",
+       "o": [
+        "Because most of the environmental harm is done before the product is sold.",
+        "Because recycling plants use too much energy.",
+        "Because few households sort their waste properly.",
+        "Because repaired devices work better than new ones."
+       ],
+       "a": 0,
+       "why": "A környezeti kár nagy része a gyártás során keletkezik: „occurs before it ever reaches the shop”, az újrahasznosítás pedig csak a töredékét nyeri vissza: „recovers only a fraction”."
+      },
+      {
+       "q": "What is the main reason why some items cannot be fixed at the events?",
+       "o": [
+        "The way they have been constructed",
+        "The volunteers' lack of expertise",
+        "The owners' impatience",
+        "The shortage of suitable tools in the hall"
+       ],
+       "a": 0,
+       "why": "Nem a szaktudás hiányzik, hanem a termék kialakítása a gond: „not because the volunteers lack skill but because the product was never meant to be opened”."
+      },
+      {
+       "q": "What do supporters of repair legislation say in response to its critics?",
+       "o": [
+        "Shoppers cannot act on information that has been kept from them.",
+        "Prices will fall once the rules are in place.",
+        "Opinion polls prove that consumers want durable goods.",
+        "Manufacturers already publish repairability scores voluntarily."
+       ],
+       "a": 0,
+       "why": "A támogatók érve: „people can hardly be blamed for ignoring information they have never been given”, vagyis a vásárló nem dönthet olyan adat alapján, amelyet nem kap meg."
+      },
+      {
+       "q": "What does Marion Tully regard as the most important aspect of the café?",
+       "o": [
+        "What visitors gain from taking part in the repair",
+        "The number of appliances saved from the bin",
+        "The money that local families save",
+        "The chance for volunteers to learn new techniques"
+       ],
+       "a": 0,
+       "why": "Szerinte a megjavított tárgy szinte mellékes: „the mended toaster is almost beside the point”, a látogatók magabiztosabban távoznak: „many leave with a little more confidence”."
+      },
+      {
+       "q": "What conclusion does the writer reach in the final paragraph?",
+       "o": [
+        "Repair cafés may change attitudes even though their practical effect is small.",
+        "Repair cafés will soon put an end to throwaway culture.",
+        "Repair cafés are a waste of volunteers' time.",
+        "Manufacturers have already responded to pressure from repair cafés."
+       ],
+       "a": 0,
+       "why": "A mennyiség elenyésző („The quantities involved are tiny”), de a szemléletet formálhatják: „for the expectation they nurture”."
+      }
+     ]
+    },
+    {
+     "type": "mc",
+     "title": "Nyelvhelyesség: szókitöltés",
+     "items": [
+      {
+       "q": "The new regulations will come into ___ next January.",
+       "a": "force",
+       "o": [
+        "force",
+        "power",
+        "order",
+        "rule"
+       ],
+       "why": "come into force = hatályba lép (rögzült kifejezés)."
+      },
+      {
+       "q": "It never ___ my mind that he might be lying.",
+       "a": "crossed",
+       "o": [
+        "crossed",
+        "passed",
+        "came",
+        "struck"
+       ],
+       "why": "cross somebody's mind = megfordul a fejében."
+      },
+      {
+       "q": "The latest findings ___ serious doubt on the official version of events.",
+       "a": "cast",
+       "o": [
+        "cast",
+        "put",
+        "set",
+        "drop"
+       ],
+       "why": "cast doubt on something = kétségbe von, megkérdőjelez (kollokáció)."
+      },
+      {
+       "q": "Sales have fallen ___ of expectations this quarter.",
+       "a": "short",
+       "o": [
+        "short",
+        "low",
+        "below",
+        "down"
+       ],
+       "why": "fall short of = elmarad valamitől. A below után nem állhat of."
+      },
+      {
+       "q": "By no ___ is the problem solved.",
+       "a": "means",
+       "o": [
+        "means",
+        "way",
+        "account",
+        "chance"
+       ],
+       "why": "by no means = egyáltalán nem. Mondat elején fordított szórend követi."
+      },
+      {
+       "q": "Her explanation simply doesn't ___ up.",
+       "a": "add",
+       "o": [
+        "add",
+        "make",
+        "count",
+        "sum"
+       ],
+       "why": "add up = összeáll, logikus. A doesn't add up jelentése: valami nem stimmel."
+      },
+      {
+       "q": "I'm afraid the matter is ___ my control.",
+       "a": "beyond",
+       "o": [
+        "beyond",
+        "over",
+        "above",
+        "past"
+       ],
+       "why": "beyond my control = nem áll módomban befolyásolni."
+      },
+      {
+       "q": "The scandal took a heavy ___ on his health.",
+       "a": "toll",
+       "o": [
+        "toll",
+        "cost",
+        "price",
+        "charge"
+       ],
+       "why": "take a heavy toll on = súlyosan megvisel valamit."
+      }
+     ]
+    },
+    {
+     "type": "kwt",
+     "title": "Nyelvhelyesség: mondatátalakítás",
+     "items": [
+      {
+       "q": "I didn't know about the strike, so I went to the station. (KNOWN)",
+       "a": "If I had known about the strike, I would not have gone to the station.",
+       "accept": [
+        "if i had known about the strike, i would not have gone to the station",
+        "if i had known about the strike, i wouldn't have gone to the station",
+        "if i'd known about the strike, i would not have gone to the station",
+        "if i'd known about the strike, i wouldn't have gone to the station",
+        "if i had known about the strike i would not have gone to the station",
+        "if i had known about the strike i wouldn't have gone to the station",
+        "if i'd known about the strike i would not have gone to the station",
+        "if i'd known about the strike i wouldn't have gone to the station",
+        "had i known about the strike, i would not have gone to the station",
+        "had i known about the strike, i wouldn't have gone to the station",
+        "had i known about the strike i would not have gone to the station",
+        "had i known about the strike i wouldn't have gone to the station",
+        "i would not have gone to the station if i had known about the strike",
+        "i wouldn't have gone to the station if i had known about the strike",
+        "i wouldn't have gone to the station if i'd known about the strike",
+        "i would not have gone to the station if i'd known about the strike"
+       ],
+       "why": "Harmadik típusú feltételes mondat: if + past perfect, would have + 3. alak. Múltbeli, meg nem valósult feltételt fejez ki."
+      },
+      {
+       "q": "It was wrong of you not to tell her the truth. (OUGHT)",
+       "a": "You ought to have told her the truth.",
+       "accept": [
+        "you ought to have told her the truth"
+       ],
+       "why": "ought to have + 3. alak: múltbeli elmulasztott kötelesség, a should have megfelelője."
+      },
+      {
+       "q": "As soon as we sat down, the phone rang. (SOONER)",
+       "a": "No sooner had we sat down than the phone rang.",
+       "accept": [
+        "no sooner had we sat down than the phone rang"
+       ],
+       "why": "No sooner + fordított szórend (had we sat) + than: alighogy leültünk, máris."
+      },
+      {
+       "q": "They say the company is losing money. (SAID)",
+       "a": "The company is said to be losing money.",
+       "accept": [
+        "the company is said to be losing money"
+       ],
+       "why": "Személyes szenvedő szerkezet: is said to be + -ing, mert a cselekvés éppen folyamatban van."
+      },
+      {
+       "q": "I'm sure he forgot about the appointment. (MUST)",
+       "a": "He must have forgotten about the appointment.",
+       "accept": [
+        "he must have forgotten about the appointment",
+        "he must've forgotten about the appointment"
+       ],
+       "why": "must have + 3. alak: múltra vonatkozó, biztosra vett következtetés."
+      }
+     ]
+    },
+    {
+     "type": "listening",
+     "title": "Hallott szöveg értése",
+     "name": "Trees in the city",
+     "cast": {
+      "A": {
+       "name": "Presenter",
+       "g": "f",
+       "acc": "uk"
+      },
+      "B": {
+       "name": "Doctor Owen Hale",
+       "g": "m",
+       "acc": "uk"
+      }
+     },
+     "lines": [
+      {
+       "s": "A",
+       "it": "Welcome back. With me is Doctor Owen Hale, who advises city councils on urban trees. Owen, most councils now promise to plant thousands of trees. Is that the good news it sounds like?",
+       "hu": "Üdvözlöm újra a hallgatókat. Vendégem Owen Hale doktor, aki városi önkormányzatoknak ad tanácsot a városi fákkal kapcsolatban. Owen, ma már a legtöbb önkormányzat több ezer fa ültetését ígéri. Tényleg olyan jó hír ez, amilyennek hangzik?"
+      },
+      {
+       "s": "B",
+       "it": "Up to a point. Planting is the easy part, and it makes a lovely photograph. The trouble is that in some cities nearly half of newly planted street trees are dead within five years.",
+       "hu": "Egy bizonyos pontig. Az ültetés a könnyebbik része, és remekül mutat a fényképeken. Az a baj, hogy egyes városokban az újonnan ültetett utcai fák közel fele öt éven belül elpusztul."
+      },
+      {
+       "s": "A",
+       "it": "Half? What on earth goes wrong?",
+       "hu": "A fele? Mégis mi romlik el?"
+      },
+      {
+       "s": "B",
+       "it": "Mostly neglect. A young tree needs watering for at least its first three summers, and that costs money nobody has put in the budget. Councils count the trees they plant, not the trees that survive.",
+       "hu": "Leginkább az elhanyagolás a gond. Egy fiatal fát legalább az első három nyarán öntözni kell, ez pedig pénzbe kerül, amit senki sem tervezett be a költségvetésbe. Az önkormányzatok azt számolják, hány fát ültetnek, nem azt, hogy hány marad életben."
+      },
+      {
+       "s": "A",
+       "it": "So should we simply plant fewer and look after them better?",
+       "hu": "Akkor egyszerűen ültessünk kevesebbet, és gondozzuk őket jobban?"
+      },
+      {
+       "s": "B",
+       "it": "That would be my advice, yes. One mature tree does more to cool a street than twenty saplings, so protecting the old ones we already have ought to come first.",
+       "hu": "Igen, én ezt tanácsolnám. Egyetlen kifejlett fa jobban hűti az utcát, mint húsz facsemete, ezért a meglévő idős fák védelmének kellene az első helyen állnia."
+      },
+      {
+       "s": "A",
+       "it": "And yet mature trees keep being felled. Residents complain about roots lifting pavements and leaves blocking drains.",
+       "hu": "A kifejlett fákat mégis sorra kivágják. A lakók arra panaszkodnak, hogy a gyökerek felnyomják a járdát, a levelek pedig eltömítik a csatornát."
+      },
+      {
+       "s": "B",
+       "it": "They do, and I have some sympathy. But the damage is usually the result of planting the wrong species in too small a pit decades ago. Blaming the tree is rather like blaming a child for outgrowing its shoes.",
+       "hu": "Így van, és valamennyire meg is értem őket. A kár azonban általában abból fakad, hogy évtizedekkel ezelőtt nem megfelelő fajt ültettek túl kicsi gödörbe. A fát hibáztatni olyan, mint egy gyereket okolni azért, mert kinőtte a cipőjét."
+      },
+      {
+       "s": "A",
+       "it": "Is there a city you would hold up as a model?",
+       "hu": "Van olyan város, amelyet példaként állítana a többiek elé?"
+      },
+      {
+       "s": "B",
+       "it": "I was impressed by a scheme in a town called Marlow Heath, where every new tree is adopted by a household on the street. The council delivers a watering can and a short guide, and survival rates have risen to over ninety per cent.",
+       "hu": "Nagy hatással volt rám egy program a Marlow Heath nevű városban, ahol minden új fát örökbe fogad egy háztartás az utcából. Az önkormányzat öntözőkannát és rövid útmutatót visz ki nekik, és a fák túlélési aránya kilencven százalék fölé emelkedett."
+      },
+      {
+       "s": "A",
+       "it": "That sounds remarkably cheap. Why isn't everyone doing it?",
+       "hu": "Ez feltűnően olcsónak hangzik. Miért nem csinálja mindenki így?"
+      },
+      {
+       "s": "B",
+       "it": "Because it depends on trust, and on someone at the town hall being willing to knock on doors. It's not a lack of money that holds most places back, it's a lack of patience.",
+       "hu": "Azért, mert ez a bizalmon múlik, meg azon, hogy a városházán legyen valaki, aki hajlandó becsöngetni az emberekhez. A legtöbb helyen nem a pénz hiánya a visszatartó erő, hanem a türelemé."
+      }
+     ],
+     "questions": [
+      {
+       "q": "How does Doctor Hale react to councils' promises to plant thousands of trees?",
+       "o": [
+        "He welcomes them but thinks they are less impressive than they appear.",
+        "He regards them as a complete waste of public money.",
+        "He believes the targets are far too low.",
+        "He doubts that councils intend to keep them."
+       ],
+       "a": 0,
+       "why": "Fenntartásokkal fogadja: „Up to a point. Planting is the easy part, and it makes a lovely photograph.”"
+      },
+      {
+       "q": "What is the main reason why so many young street trees die?",
+       "o": [
+        "Nobody pays for them to be watered in their early years.",
+        "They are damaged by traffic and vandalism.",
+        "They are planted at the wrong time of year.",
+        "They are attacked by new diseases."
+       ],
+       "a": 0,
+       "why": "Az elhanyagolás az ok: „A young tree needs watering for at least its first three summers, and that costs money nobody has put in the budget.”"
+      },
+      {
+       "q": "What does Doctor Hale think councils should give priority to?",
+       "o": [
+        "Protecting the mature trees that already exist",
+        "Planting as many saplings as possible",
+        "Replacing old trees with younger ones",
+        "Choosing faster-growing species"
+       ],
+       "a": 0,
+       "why": "Szerinte a meglévő idős fák védelme az első: „protecting the old ones we already have ought to come first”."
+      },
+      {
+       "q": "How does he respond to residents' complaints about mature trees?",
+       "o": [
+        "He understands them but blames poor planting decisions in the past.",
+        "He dismisses them as exaggerated.",
+        "He agrees that the trees should be removed.",
+        "He says the council should pay for the repairs."
+       ],
+       "a": 0,
+       "why": "Megérti a lakókat („I have some sympathy”), de a régi hibás ültetést okolja: „planting the wrong species in too small a pit decades ago”."
+      },
+      {
+       "q": "What is special about the scheme in Marlow Heath?",
+       "o": [
+        "Each new tree is looked after by people living nearby.",
+        "The council employs extra gardeners to water the trees.",
+        "Residents pay for the trees planted in their street.",
+        "Only species that need no watering are planted."
+       ],
+       "a": 0,
+       "why": "A fákat a helyiek gondozzák: „every new tree is adopted by a household on the street”."
+      },
+      {
+       "q": "According to Doctor Hale, what stops most towns from copying the scheme?",
+       "o": [
+        "An unwillingness to invest time and effort in it",
+        "The high cost of the equipment",
+        "Opposition from local residents",
+        "A shortage of suitable streets"
+       ],
+       "a": 0,
+       "why": "Nem a pénz, hanem a türelem hiányzik: „It's not a lack of money that holds most places back, it's a lack of patience.”"
+      }
+     ]
+    },
+    {
+     "type": "mediation",
+     "title": "Közvetítés: magyarról angolra",
+     "etype": "Euroexam C1 mediation: a Hungarian text summarised in English for a reader who knows no Hungarian",
+     "source": "Tisztelt Lakók!\n\nÉrtesítjük Önöket, hogy a Kökény utca 14. szám alatti társasház liftjét a közgyűlés határozata alapján teljes egészében felújítjuk. A munkálatok március 3-án, hétfőn kezdődnek, és előreláthatólag három hétig, március 21-ig tartanak. Ez idő alatt a lift egyáltalán nem használható.\n\nKérjük, hogy a nagyobb bevásárlásokat, a bútorszállítást és a költözést lehetőség szerint a felújítás előtti vagy utáni időszakra időzítsék. Az idős, illetve mozgásukban korlátozott lakóknak a gondnok, Bodnár László segít a csomagok felvitelében hétköznapokon 8 és 16 óra között. Segítséget legalább egy nappal korábban, a 06 30 555 0142-es telefonszámon lehet kérni.\n\nA munkavégzés hétköznap 8 és 17 óra között zajlik, ilyenkor a lépcsőházban zajra és porra kell számítani. Hétvégén a szerelők nem dolgoznak. Kérjük, hogy a lépcsőházban és a liftajtók előtt ne tároljanak babakocsit, kerékpárt vagy egyéb tárgyakat, mert ezek akadályozzák a munkát.\n\nA felújítás költségét a társasház a felújítási alapból fedezi, így a lakóknak külön befizetnivalójuk nem lesz, és a közös költség összege sem változik. Az új lift csendesebb és energiatakarékosabb lesz, és a kerekesszékkel közlekedők is kényelmesen elférnek majd benne.\n\nKérdéseikkel a közös képviselőhöz fordulhatnak a fogadóórájában, szerdánként 17 és 19 óra között.\n\nMegértésüket és türelmüket előre is köszönjük!\n\nVargha Ildikó közös képviselő",
+     "task": "Your Irish flatmate has recently moved into your block of flats in Budapest and cannot read Hungarian. He has seen this notice in the hallway and asked you what it says. Write him an email summarising the key information he needs. (90–120 words)",
+     "words": "90–120",
+     "points": [
+      "The lift is being completely renovated and will be out of service for about three weeks, from Monday 3 March to 21 March.",
+      "Residents are asked to avoid large shopping trips, furniture deliveries and moving house during this period; the caretaker helps elderly or less mobile residents carry things upstairs on weekdays if asked a day in advance.",
+      "Work takes place on weekdays between 8 a.m. and 5 p.m., with noise and dust in the stairwell, and there is no work at weekends.",
+      "Nothing such as bicycles or pushchairs may be left in the stairwell or in front of the lift doors, because it would be in the workers' way.",
+      "Residents do not have to pay anything extra and the monthly service charge stays the same, as the cost is covered by the building's renovation fund."
+     ]
+    },
+    {
+     "type": "writing",
+     "title": "Íráskészség",
+     "task": "Some people argue that private cars should be banned from city centres altogether, while others believe that such a ban would harm local businesses and restrict personal freedom. Write an essay in which you discuss both points of view and give your own opinion, supporting it with reasons and examples. (180–220 words)",
+     "etype": "Euroexam C1 discursive essay"
+    }
+   ]
+  },
+  {
+   "id": "ecl-c1",
+   "title": "ECL C1 jellegű próbavizsga (közvetítéssel)",
+   "level": "C1",
+   "minutes": 100,
+   "scheme": "pct",
+   "examiner": "ECL C1",
+   "words": "200–250",
+   "parts": [
+    {
+     "type": "reading",
+     "title": "Olvasott szöveg értése",
+     "name": "The lost art of getting lost",
+     "text": "Not so long ago, finding one's way through an unfamiliar city demanded a certain amount of preparation. A route had to be studied in advance, landmarks committed to memory and, when things went wrong, a stranger approached for directions. Today a calm synthetic voice tells us when to turn, and the entire business of orientation has been handed over to a device in our pocket. Few would wish to give up this convenience. A growing number of researchers, however, are asking what we may be surrendering in exchange.\n\nThe concern centres on the way the brain builds what psychologists call a cognitive map, an internal model of how places relate to one another. Constructing such a map is hard work. It requires us to notice our surroundings, to estimate distances and to correct our mistakes. Turn-by-turn instructions remove the need for any of this. In experiments, people who are guided along a route by a navigation app typically arrive faster than those using a paper map, but when asked afterwards to sketch the area or to find a shortcut, they perform markedly worse. They have travelled through the place without ever really learning it.\n\nWhether this matters in the long run is harder to establish. Some studies hint that habitual reliance on satellite navigation goes hand in hand with poorer spatial memory, yet it is far from clear which is the cause and which the effect. It may simply be that those who have always struggled with directions are the most enthusiastic users of the technology. Researchers in the field are, for the most part, careful not to claim more than their data can support, a restraint not always shared by the headlines written about their work.\n\nThere is, besides, a less measurable loss. To be mildly lost is to be forced into attention: one reads street names, notices an unusual doorway, stumbles on a square that no guidebook mentions. The traveller who follows a blue line on a screen is spared the anxiety but also, quite often, the discovery. The geographer Edwin Marsh, who has spent years interviewing walkers, observes that people's fondest memories of a city are rarely of the moments when everything went according to plan.\n\nNone of this amounts to an argument for throwing the phone into the nearest river. Navigation apps have made travel safer and have given confidence to many who would otherwise have stayed at home, and it would be absurd to pretend otherwise. What Marsh and others recommend is something more modest: looking at the whole route before setting off, switching the voice off on familiar journeys, and now and then deliberately taking the long way round.\n\nSuch habits will not appeal to everyone, and those in a hurry can hardly be expected to adopt them. But they serve as a reminder that efficiency is not the only thing a journey can offer, and that a skill left entirely unused has a way of quietly slipping away.",
+     "questions": [
+      {
+       "q": "What is the writer's attitude to navigation devices in the first paragraph?",
+       "o": [
+        "Accepting of their usefulness but curious about their hidden cost",
+        "Keen for people to stop using them",
+        "Convinced that they are less reliable than asking strangers",
+        "Sure that researchers exaggerate their importance"
+       ],
+       "a": 0,
+       "why": "Elismeri a kényelmet („Few would wish to give up this convenience”), de felveti, mit adunk fel cserébe: „what we may be surrendering in exchange”."
+      },
+      {
+       "q": "Why is building a cognitive map described as hard work?",
+       "o": [
+        "It demands active attention to one's surroundings.",
+        "It takes many years of practice.",
+        "It can only be done with a paper map.",
+        "It depends on an inborn sense of direction."
+       ],
+       "a": 0,
+       "why": "A térkép felépítéséhez figyelni, becsülni és javítani kell: „to notice our surroundings, to estimate distances and to correct our mistakes”."
+      },
+      {
+       "q": "What did the experiments mentioned in the second paragraph show about people guided by an app?",
+       "o": [
+        "They arrived sooner but knew the area less well afterwards.",
+        "They arrived later and remembered less.",
+        "They got lost more often than map users.",
+        "They drew more accurate sketches of the route."
+       ],
+       "a": 0,
+       "why": "Gyorsabban odaértek („typically arrive faster”), de a terület felidézésében gyengébbek voltak: „they perform markedly worse”."
+      },
+      {
+       "q": "What point does the writer make about long-term studies?",
+       "o": [
+        "They cannot yet prove that navigation apps weaken spatial memory.",
+        "They show beyond doubt that apps damage the brain.",
+        "They have been ignored by the press.",
+        "They were carried out on too few people."
+       ],
+       "a": 0,
+       "why": "Az ok és az okozat nem tisztázott: „it is far from clear which is the cause and which the effect”."
+      },
+      {
+       "q": "What have Edwin Marsh's interviews revealed?",
+       "o": [
+        "People treasure memories of unplanned moments most.",
+        "Walkers get lost more often than drivers.",
+        "Most travellers dislike using guidebooks.",
+        "Anxiety spoils people's memories of a city."
+       ],
+       "a": 0,
+       "why": "A legkedvesebb emlékek ritkán a terv szerinti pillanatokhoz kötődnek: „rarely of the moments when everything went according to plan”."
+      },
+      {
+       "q": "What do Marsh and others recommend?",
+       "o": [
+        "Using navigation technology more selectively",
+        "Giving up navigation apps altogether",
+        "Always taking the longest possible route",
+        "Carrying a paper map as a back-up"
+       ],
+       "a": 0,
+       "why": "Mértékletes használatot javasolnak: „looking at the whole route before setting off, switching the voice off on familiar journeys”, nem pedig a telefon eldobását."
+      }
+     ]
+    },
+    {
+     "type": "wf",
+     "title": "Nyelvhelyesség: szóképzés",
+     "items": [
+      {
+       "q": "The witness's account was full of ___, so the police began to doubt it. (CONSISTENT)",
+       "a": "inconsistencies",
+       "why": "consistent → inconsistency: in- fosztóképző és -ency főnévképző. A full of után többes szám kell: inconsistencies = ellentmondások."
+      },
+      {
+       "q": "Her ___ to compromise brought the talks to a standstill. (WILLING)",
+       "a": "unwillingness",
+       "why": "willing → unwillingness: un- fosztóképző és -ness főnévképző. Jelentése: vonakodás, hajlandóság hiánya."
+      },
+      {
+       "q": "The medicine proved ___ against the new strain of the virus. (EFFECT)",
+       "a": "ineffective",
+       "why": "effect → effective → ineffective: -ive melléknévképző és in- fosztóképző. Jelentése: hatástalan."
+      },
+      {
+       "q": "The region is heavily ___ on tourism. (RELY)",
+       "a": "reliant",
+       "why": "rely → reliant: -ant melléknévképző, az y i-re változik. be reliant on = függ valamitől."
+      },
+      {
+       "q": "The documentary was praised for its ___ research. (PAIN)",
+       "a": "painstaking",
+       "why": "pain → painstaking: összetett melléknév, jelentése aprólékos, gondos."
+      },
+      {
+       "q": "There has been a ___ improvement in air quality since the ban. (NOTICE)",
+       "a": "noticeable",
+       "why": "notice → noticeable: -able melléknévképző, az e megmarad. Jelentése: észrevehető."
+      }
+     ]
+    },
+    {
+     "type": "mc",
+     "title": "Nyelvhelyesség: szókitöltés",
+     "items": [
+      {
+       "q": "The committee reached a ___ decision: not a single member voted against.",
+       "a": "unanimous",
+       "o": [
+        "unanimous",
+        "united",
+        "uniform",
+        "universal"
+       ],
+       "why": "a unanimous decision = egyhangú döntés."
+      },
+      {
+       "q": "Prices are expected to rise ___ the board next year.",
+       "a": "across",
+       "o": [
+        "across",
+        "over",
+        "along",
+        "through"
+       ],
+       "why": "across the board = minden területen, általánosan."
+      },
+      {
+       "q": "The firm went to great ___ to keep the deal secret.",
+       "a": "lengths",
+       "o": [
+        "lengths",
+        "distances",
+        "extents",
+        "efforts"
+       ],
+       "why": "go to great lengths = mindent megtesz valamiért."
+      },
+      {
+       "q": "I'd sooner you ___ nothing to her about it.",
+       "a": "said",
+       "o": [
+        "said",
+        "say",
+        "would say",
+        "had said"
+       ],
+       "why": "would sooner + alany + múlt idő: jelenre vagy jövőre vonatkozó kívánság, mint a would rather után."
+      },
+      {
+       "q": "___ had the lecture begun when the fire alarm went off.",
+       "a": "Hardly",
+       "o": [
+        "Hardly",
+        "No sooner",
+        "Only",
+        "Not until"
+       ],
+       "why": "Hardly + fordított szórend + when. A no sooner után than állna, nem when."
+      },
+      {
+       "q": "The new evidence ___ out the possibility of an accident.",
+       "a": "ruled",
+       "o": [
+        "ruled",
+        "crossed",
+        "threw",
+        "struck"
+       ],
+       "why": "rule out = kizár (lehetőséget)."
+      },
+      {
+       "q": "She is widely ___ as the leading authority in her field.",
+       "a": "regarded",
+       "o": [
+        "regarded",
+        "thought",
+        "believed",
+        "supposed"
+       ],
+       "why": "be regarded as = valaminek tartják. A többi ige után nem as, hanem to be állna."
+      },
+      {
+       "q": "It is high time the council ___ something about the traffic.",
+       "a": "did",
+       "o": [
+        "did",
+        "does",
+        "will do",
+        "has done"
+       ],
+       "why": "It is high time + alany + múlt idő: ideje volna, hogy megtörténjen."
+      }
+     ]
+    },
+    {
+     "type": "listening",
+     "title": "Hallott szöveg értése",
+     "name": "Learning the cello at fifty",
+     "cast": {
+      "A": {
+       "name": "Interviewer",
+       "g": "f",
+       "acc": "us"
+      },
+      "B": {
+       "name": "Daniel Frost",
+       "g": "m",
+       "acc": "uk"
+      }
+     },
+     "lines": [
+      {
+       "s": "A",
+       "it": "My guest today is Daniel Frost, a former accountant who took up the cello at the age of fifty and has written a book about the experience. Daniel, what made you start?",
+       "hu": "Mai vendégem Daniel Frost, egykori könyvelő, aki ötvenévesen kezdett csellózni, és könyvet írt az élményeiről. Daniel, mi vitte rá, hogy belevágjon?"
+      },
+      {
+       "s": "B",
+       "it": "A rather undignified reason, really. My daughter gave up her lessons, the cello sat in the hallway for a year, and I couldn't bear to see it gathering dust.",
+       "hu": "Igazából elég prózai ok. A lányom abbahagyta a zeneórákat, a cselló egy évig állt az előszobában, én pedig nem bírtam nézni, ahogy porosodik."
+      },
+      {
+       "s": "A",
+       "it": "Most people assume that adults are simply too old to learn an instrument properly. Were they right in your case?",
+       "hu": "A legtöbben azt gondolják, hogy egy felnőtt már túl öreg ahhoz, hogy rendesen megtanuljon egy hangszeren játszani. Az ön esetében igazuk volt?"
+      },
+      {
+       "s": "B",
+       "it": "Not entirely. Adults are actually quicker to understand what they are supposed to do. What we lack is the child's willingness to sound dreadful in front of other people.",
+       "hu": "Nem teljesen. A felnőttek valójában gyorsabban megértik, mit kellene csinálniuk. Ami hiányzik belőlünk, az a gyerekek hajlandósága arra, hogy mások előtt borzalmasan szóljanak."
+      },
+      {
+       "s": "A",
+       "it": "So the real obstacle is embarrassment rather than ability?",
+       "hu": "Vagyis az igazi akadály nem a képesség, hanem a szégyenérzet?"
+      },
+      {
+       "s": "B",
+       "it": "Very much so. For the first six months I only practised when the house was empty. It was my teacher who pointed out that I was treating every wrong note as a personal failure instead of as information.",
+       "hu": "Nagyon is. Az első fél évben csak akkor gyakoroltam, amikor üres volt a ház. A tanárom mutatott rá, hogy minden hamis hangot személyes kudarcnak tekintek, pedig csak információ."
+      },
+      {
+       "s": "A",
+       "it": "Did you ever come close to giving up?",
+       "hu": "Volt olyan, hogy közel állt a feladáshoz?"
+      },
+      {
+       "s": "B",
+       "it": "In the second year, yes. The early progress is fast and flattering, and then you reach a long flat stretch where nothing seems to improve. I got through it by joining an amateur orchestra, because I didn't want to let the others down.",
+       "hu": "A második évben igen. Az elején gyors és hízelgő a fejlődés, aztán jön egy hosszú, lapos szakasz, amikor úgy tűnik, semmi sem javul. Úgy jutottam túl rajta, hogy beléptem egy amatőr zenekarba, mert nem akartam cserben hagyni a többieket."
+      },
+      {
+       "s": "A",
+       "it": "In the book you interviewed dozens of other late starters. What did they have in common?",
+       "hu": "A könyvhöz több tucat olyan embert kérdezett meg, aki szintén későn kezdte. Mi volt bennük a közös?"
+      },
+      {
+       "s": "B",
+       "it": "Hardly any of them were aiming to become good. They wanted an hour a day when they were not answering messages or being useful to anyone, and the instrument gave them an excuse.",
+       "hu": "Szinte egyikük sem arra törekedett, hogy jó legyen. Napi egy órát akartak, amikor nem üzenetekre válaszolnak, és senkinek sem kell a hasznára lenniük, a hangszer pedig ürügyet adott erre."
+      },
+      {
+       "s": "A",
+       "it": "And what would you say to a listener who is tempted but nervous?",
+       "hu": "És mit mondana annak a hallgatónak, akit csábít a dolog, de izgul?"
+      },
+      {
+       "s": "B",
+       "it": "Find a teacher who enjoys teaching adults, because not all of them do. And practise for ten minutes every day rather than two hours on a Sunday. Little and often is what makes the difference.",
+       "hu": "Keressen olyan tanárt, aki szívesen tanít felnőtteket, mert nem mindegyikük ilyen. És inkább gyakoroljon mindennap tíz percet, mint vasárnap két órát. A kevés, de gyakori gyakorlás hozza meg az eredményt."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Why did Daniel Frost start learning the cello?",
+       "o": [
+        "He disliked seeing an instrument at home go unused.",
+        "He had dreamt of playing since childhood.",
+        "His daughter persuaded him to take lessons with her.",
+        "He needed a new interest after retiring."
+       ],
+       "a": 0,
+       "why": "A lánya csellója használatlanul állt: „I couldn't bear to see it gathering dust.”"
+      },
+      {
+       "q": "What advantage does he say adult learners have?",
+       "o": [
+        "They grasp what is required more quickly.",
+        "They have more free time to practise.",
+        "They are less afraid of making mistakes.",
+        "They can afford better instruments."
+       ],
+       "a": 0,
+       "why": "A felnőttek gyorsabban megértik a feladatot: „Adults are actually quicker to understand what they are supposed to do.”"
+      },
+      {
+       "q": "What did his teacher help him to realise?",
+       "o": [
+        "He had the wrong attitude to his mistakes.",
+        "He was practising for too long each day.",
+        "He should perform in front of his family.",
+        "He had chosen an unsuitable instrument."
+       ],
+       "a": 0,
+       "why": "A tanára szerint a hibákat kudarcként kezelte: „treating every wrong note as a personal failure instead of as information”."
+      },
+      {
+       "q": "What kept him going during the difficult second year?",
+       "o": [
+        "A sense of responsibility towards fellow musicians",
+        "The fast progress he was making",
+        "Encouragement from his teacher",
+        "The deadline for finishing his book"
+       ],
+       "a": 0,
+       "why": "Belépett egy zenekarba, és nem akart csalódást okozni: „I didn't want to let the others down.”"
+      },
+      {
+       "q": "What did most of the late starters he interviewed want from their instrument?",
+       "o": [
+        "Time for themselves away from everyday demands",
+        "The chance to perform in public",
+        "A way of meeting new people",
+        "Proof that they were still able to learn"
+       ],
+       "a": 0,
+       "why": "Nem a tudás volt a cél, hanem egy saját óra: „an hour a day when they were not answering messages or being useful to anyone”."
+      },
+      {
+       "q": "What advice does he give about practising?",
+       "o": [
+        "Short daily sessions work best.",
+        "One long session a week is enough.",
+        "Beginners should practise with a friend.",
+        "It is best to practise only before a lesson."
+       ],
+       "a": 0,
+       "why": "A rövid, rendszeres gyakorlást ajánlja: „practise for ten minutes every day rather than two hours on a Sunday”."
+      }
+     ]
+    },
+    {
+     "type": "mediation",
+     "title": "Közvetítés: magyarról angolra",
+     "etype": "C1 mediation: a Hungarian text summarised in English",
+     "source": "Később kezdődik a tanítás egy győri gimnáziumban\n\nSzeptembertől kísérleti jelleggel nem nyolckor, hanem kilenckor kezdődik az első óra a győri Rónay Jenő Gimnáziumban. Az intézmény vezetése azért döntött a változtatás mellett, mert a tanárok évek óta azt tapasztalják, hogy a diákok az első két órában fáradtak és nehezen figyelnek. Alvásszakértők szerint a kamaszok biológiai órája később jár, mint a felnőtteké, ezért a korai kelés náluk tartós alváshiányhoz vezet.\n\nA kísérlet egy tanéven át tart, és mind a hatszáz diákot érinti. A tanítás így átlagosan egy órával később, fél négy körül ér véget, a szakkörök és az edzések pedig késő délutánra tolódnak. Az iskola reggel 7 órától felügyeletet biztosít azoknak, akiket a szüleik munkába menet csak korábban tudnak bevinni.\n\nA szülők véleménye megoszlik. Egy tavaszi felmérésben a családok kétharmada támogatta az ötletet, sokan azonban attól tartanak, hogy a gyerekek egyszerűen később fekszenek majd le, a vidékről bejáró tanulók pedig a buszmenetrend miatt este hét előtt nem érnek haza.\n\nAz igazgató, Halmos Katalin hangsúlyozta, hogy a döntés nem végleges. A tanév végén összevetik a jegyeket, a hiányzások számát és a diákok visszajelzéseit az előző évi adatokkal, és csak akkor tartják meg az új rendet, ha az eredmények egyértelműen javulnak.",
+     "task": "Your Scottish friend is a secondary-school teacher who is researching school timetables in different countries. She has heard about this article on a Hungarian news site but cannot read Hungarian. Write her an email summarising its main points. (100–130 words)",
+     "words": "100–130",
+     "points": [
+      "From September a secondary school in Győr will start lessons at nine instead of eight, as a one-year trial involving all 600 pupils.",
+      "The reason is that pupils are tired and inattentive in the first two lessons; sleep experts say teenagers' body clocks run later, so early starts cause lasting sleep deprivation.",
+      "The school day will end about an hour later, at around half past three, with clubs and sports training moved to late afternoon, and supervision is offered from 7 a.m. for children whose parents must drop them off early.",
+      "Parents are divided: two thirds supported the idea in a spring survey, but many fear children will just go to bed later and that pupils commuting from outside the city will not get home before 7 p.m.",
+      "The change is not final: at the end of the year grades, absences and pupils' feedback will be compared with the previous year, and the new timetable will be kept only if results clearly improve."
+     ]
+    },
+    {
+     "type": "writing",
+     "title": "Íráskészség",
+     "task": "A British online magazine for young professionals has invited its readers to send in compositions on the topic Working from home: freedom or isolation? Write your composition, covering the following points: how common working from home is among the people you know, what its main advantages are for employees, what problems it can cause for individuals and teams, and what working arrangement you would consider ideal in the future. (200–250 words)",
+     "etype": "ECL C1 composition"
+    }
+   ]
+  },
+  {
+   "id": "biz",
+   "title": "Üzleti angol próbavizsga (BEC Higher jellegű)",
+   "level": "C1",
+   "minutes": 90,
+   "scheme": "pct",
+   "examiner": "Cambridge Business Higher (BEC Higher)",
+   "words": "200–250",
+   "parts": [
+    {
+     "type": "reading",
+     "title": "Olvasott szöveg értése",
+     "name": "The merger illusion",
+     "text": "Few announcements excite a boardroom quite like a merger. Share prices jump, press releases speak of synergies and transformational scale, and executives pose for photographs shaking hands. Yet decades of research point to an uncomfortable conclusion: the majority of large acquisitions fail to deliver the returns promised to shareholders of the acquiring company, and a substantial minority actively destroy value. The question is not whether this happens, but why experienced managers keep walking into the same trap.\n\nThe first culprit is the price. To persuade the target's shareholders to sell, a bidder typically has to offer a premium of thirty per cent or more above the market value. That premium is, in effect, a bet that the combined business will generate savings and extra sales large enough to cover it. When several bidders compete, the bet grows more reckless. The eventual winner is often simply the party that was most optimistic about what the target was worth, a phenomenon economists call the winner's curse.\n\nOverconfidence compounds the problem. Chief executives who have enjoyed a run of success are inclined to believe that they can manage any business better than its incumbent leaders. Advisers, whose fees depend on the transaction being completed, have little incentive to dampen that enthusiasm. Forecasts of cost savings tend to be reasonably accurate, since closing duplicate offices is a matter of arithmetic. Projections of additional revenue, by contrast, are notoriously unreliable, because they depend on customers behaving as the spreadsheet says they should.\n\nEven a fairly priced deal can founder on integration. In the months after completion, managers on both sides are preoccupied with questions of who reports to whom, which IT system survives and whose job is safe. While attention is turned inwards, competitors take the opportunity to poach unsettled customers and, more damagingly, the most talented staff, who are precisely the people with the best options elsewhere. A software company bought for the ingenuity of its engineers is worth very little if those engineers have resigned by the first anniversary.\n\nCulture is the least tangible obstacle and the one most often dismissed during negotiations. A firm in which decisions are taken quickly and informally does not blend easily with one that prizes procedure and consensus. Due diligence teams scrutinise contracts and tax liabilities in exhaustive detail, yet rarely spend more than an afternoon considering how the two workforces actually operate. The resulting friction seldom appears in the accounts, but it shows up later as missed deadlines and quiet departures.\n\nNone of this means that acquisitions should be avoided altogether. The buyers with the best record tend to share certain habits. They make frequent, relatively small purchases in fields they already understand, rather than staking the company on a single spectacular deal. They set a maximum price in advance and walk away when it is exceeded. And they appoint an integration leader before the contract is signed, not after. Their example suggests that the real skill in deal-making lies less in the thrill of the chase than in the unglamorous work that follows it.",
+     "questions": [
+      {
+       "q": "What does the writer find puzzling in the first paragraph?",
+       "o": [
+        "That seasoned managers go on repeating a well-documented mistake.",
+        "That share prices rise when a merger is announced.",
+        "That researchers have reached conflicting conclusions.",
+        "That shareholders are rarely told what returns to expect."
+       ],
+       "a": 0,
+       "why": "A szerző szerint a kérdés az, hogy „why experienced managers keep walking into the same trap”, vagyis miért esnek a tapasztalt vezetők újra meg újra ugyanabba a csapdába."
+      },
+      {
+       "q": "What is meant by 'the winner's curse'?",
+       "o": [
+        "The successful bidder is likely to have overestimated the target's value.",
+        "The winning company is punished by regulators after the deal.",
+        "The target's shareholders regret having sold too cheaply.",
+        "The losing bidders go on to outperform the winner."
+       ],
+       "a": 0,
+       "why": "A szöveg szerint a győztes gyakran az, aki „most optimistic about what the target was worth” volt, tehát túlbecsülte a célpont értékét."
+      },
+      {
+       "q": "According to the third paragraph, why are revenue projections less reliable than cost forecasts?",
+       "o": [
+        "They rest on the reactions of people the company cannot control.",
+        "They are prepared by advisers rather than by managers.",
+        "They are calculated over a much longer period.",
+        "They ignore the expense of closing duplicate offices."
+       ],
+       "a": 0,
+       "why": "A bevételi előrejelzések azért megbízhatatlanok, mert „they depend on customers behaving as the spreadsheet says they should”: a vevők viselkedésén múlnak."
+      },
+      {
+       "q": "Why are the most talented employees particularly likely to leave after a deal?",
+       "o": [
+        "They find it easiest to obtain work elsewhere.",
+        "They are the first to be made redundant.",
+        "They object to the new reporting structure.",
+        "They are offered less pay by the new owner."
+       ],
+       "a": 0,
+       "why": "A legtehetségesebbek „precisely the people with the best options elsewhere”, vagyis nekik van a legjobb lehetőségük máshol."
+      },
+      {
+       "q": "What point does the writer make about culture during due diligence?",
+       "o": [
+        "It receives far less attention than legal and financial matters.",
+        "It is examined in exhaustive detail but then ignored.",
+        "It is impossible to assess before the contract is signed.",
+        "It is recorded in the accounts as a separate liability."
+       ],
+       "a": 0,
+       "why": "Az átvilágító csapatok a szerződéseket és az adókötelezettségeket „in exhaustive detail” vizsgálják, de a kultúrára „rarely spend more than an afternoon”."
+      },
+      {
+       "q": "What do the most successful acquirers have in common?",
+       "o": [
+        "They decide beforehand the point at which they will abandon a deal.",
+        "They wait until completion before planning the integration.",
+        "They prefer one transformational deal to several minor ones.",
+        "They concentrate on buying firms in unfamiliar sectors."
+       ],
+       "a": 0,
+       "why": "A legjobb vevők „set a maximum price in advance and walk away when it is exceeded”: előre meghatározzák a felső határt, és kiszállnak, ha az ár ezt meghaladja."
+      }
+     ]
+    },
+    {
+     "type": "mc",
+     "title": "Nyelvhelyesség: üzleti szókincs",
+     "items": [
+      {
+       "q": "Sales have fallen ___ of our target for the third quarter running.",
+       "a": "short",
+       "o": [
+        "short",
+        "low",
+        "behind",
+        "under"
+       ],
+       "why": "fall short of something: elmarad valamitől. A többi szó után nem állhat „of” ebben a szerkezetben."
+      },
+      {
+       "q": "The board has finally given the ___ to the new investment plan.",
+       "a": "go-ahead",
+       "o": [
+        "go-ahead",
+        "go-between",
+        "run-up",
+        "set-up"
+       ],
+       "why": "give the go-ahead: zöld utat ad, jóváhagy. A go-between közvetítőt, a run-up előkészítő időszakot, a set-up felállást jelent."
+      },
+      {
+       "q": "We need to ___ a balance between cutting costs and maintaining quality.",
+       "a": "strike",
+       "o": [
+        "strike",
+        "hit",
+        "make",
+        "set"
+       ],
+       "why": "strike a balance: megtalálja az egyensúlyt (rögzült kollokáció)."
+      },
+      {
+       "q": "The new plant is expected to break ___ within two years.",
+       "a": "even",
+       "o": [
+        "even",
+        "level",
+        "equal",
+        "flat"
+       ],
+       "why": "break even: nullszaldós lesz, eléri a fedezeti pontot."
+      },
+      {
+       "q": "Two rival firms have ___ a bid for the retail chain.",
+       "a": "launched",
+       "o": [
+        "launched",
+        "pulled",
+        "thrown",
+        "driven"
+       ],
+       "why": "launch a bid: vételi ajánlatot tesz, ajánlattal lép fel. A többi igével ez a kifejezés nem használatos."
+      },
+      {
+       "q": "Staff ___ is alarmingly high in our call centres, where a third of employees leave every year.",
+       "a": "turnover",
+       "o": [
+        "turnover",
+        "takeover",
+        "overturn",
+        "outcome"
+       ],
+       "why": "staff turnover: fluktuáció, a munkaerő cserélődése. A takeover felvásárlást, az outcome eredményt jelent."
+      },
+      {
+       "q": "The supplier failed to ___ the delivery deadline, so we invoked the penalty clause.",
+       "a": "meet",
+       "o": [
+        "meet",
+        "reach",
+        "catch",
+        "hold"
+       ],
+       "why": "meet a deadline: betartja a határidőt (kollokáció)."
+      },
+      {
+       "q": "Our auditors ___ attention to several irregularities in the accounts.",
+       "a": "drew",
+       "o": [
+        "drew",
+        "pulled",
+        "took",
+        "put"
+       ],
+       "why": "draw attention to something: felhívja a figyelmet valamire."
+      }
+     ]
+    },
+    {
+     "type": "wf",
+     "title": "Nyelvhelyesség: szóképzés",
+     "items": [
+      {
+       "q": "Two of our main ___ have recently cut their prices. (COMPETE)",
+       "a": "competitors",
+       "why": "Személyt vagy céget jelölő főnév kell, többes számban: competitor, versenytárs."
+      },
+      {
+       "q": "The company's ___ has improved markedly since the restructuring. (PROFIT)",
+       "a": "profitability",
+       "why": "Elvont főnév kell: profit, profitable, profitability, vagyis jövedelmezőség."
+      },
+      {
+       "q": "Demand for the product proved ___ high, and stock ran out within days. (EXPECT)",
+       "a": "unexpectedly",
+       "why": "A high melléknevet határozószó módosítja, és a jelentés miatt un- fosztóképző kell: váratlanul."
+      },
+      {
+       "q": "The ___ of the two sales teams took far longer than planned. (INTEGRATE)",
+       "a": "integration",
+       "why": "A névelő után főnév áll: -ion képzővel integration, vagyis összevonás, integráció."
+      },
+      {
+       "q": "The finance director described the forecasts as wildly ___. (REAL)",
+       "a": "unrealistic",
+       "why": "Melléknév kell tagadó értelemben: real, realistic, unrealistic, vagyis irreális."
+      },
+      {
+       "q": "All ___ must be informed of the meeting at least three weeks in advance. (SHARE)",
+       "a": "shareholders",
+       "why": "Összetett főnév többes számban: shareholder, részvényes."
+      }
+     ]
+    },
+    {
+     "type": "kwt",
+     "title": "Nyelvhelyesség: mondatátalakítás",
+     "items": [
+      {
+       "q": "The board will only approve the budget if costs are cut. (UNLESS)",
+       "a": "The board will not approve the budget unless costs are cut.",
+       "accept": [
+        "the board will not approve the budget unless costs are cut",
+        "the board won't approve the budget unless costs are cut",
+        "unless costs are cut, the board will not approve the budget",
+        "unless costs are cut, the board won't approve the budget",
+        "unless costs are cut the board will not approve the budget",
+        "unless costs are cut the board won't approve the budget"
+       ],
+       "why": "unless = if not: az „only if” szerkezetet tagadó főmondat és unless váltja fel."
+      },
+      {
+       "q": "We made a mistake when we signed the contract without legal advice. (SHOULD)",
+       "a": "We should not have signed the contract without legal advice.",
+       "accept": [
+        "we should not have signed the contract without legal advice",
+        "we shouldn't have signed the contract without legal advice",
+        "we should never have signed the contract without legal advice"
+       ],
+       "why": "should not have + past participle: múltbeli hiba, megbánás kifejezése."
+      },
+      {
+       "q": "People say that the company is planning to cut five hundred jobs. (SAID)",
+       "a": "The company is said to be planning to cut five hundred jobs.",
+       "accept": [
+        "the company is said to be planning to cut five hundred jobs",
+        "it is said that the company is planning to cut five hundred jobs",
+        "it's said that the company is planning to cut five hundred jobs",
+        "the company is said to be planning to cut 500 jobs",
+        "it is said that the company is planning to cut 500 jobs"
+       ],
+       "why": "Személytelen szenvedő szerkezet: is said to + folyamatos főnévi igenév (to be planning)."
+      },
+      {
+       "q": "The moment the news broke, the share price collapsed. (SOONER)",
+       "a": "No sooner had the news broken than the share price collapsed.",
+       "accept": [
+        "no sooner had the news broken than the share price collapsed"
+       ],
+       "why": "No sooner + fordított szórend (had + alany + past participle) ... than."
+      },
+      {
+       "q": "Profits rose sharply last year. (SHARP)",
+       "a": "There was a sharp rise in profits last year.",
+       "accept": [
+        "there was a sharp rise in profits last year",
+        "there was a sharp increase in profits last year",
+        "last year there was a sharp rise in profits",
+        "last year there was a sharp increase in profits",
+        "last year, there was a sharp rise in profits",
+        "last year, there was a sharp increase in profits",
+        "last year saw a sharp rise in profits",
+        "last year saw a sharp increase in profits",
+        "profits saw a sharp rise last year",
+        "profits saw a sharp increase last year",
+        "profits showed a sharp rise last year",
+        "profits showed a sharp increase last year"
+       ],
+       "why": "Ige + határozószó helyett melléknév + főnév: rose sharply, a sharp rise in."
+      }
+     ]
+    },
+    {
+     "type": "listening",
+     "title": "Hallott szöveg értése",
+     "name": "To outsource or not to outsource",
+     "cast": {
+      "A": {
+       "name": "Priya",
+       "g": "f",
+       "acc": "uk"
+      },
+      "B": {
+       "name": "Marcus",
+       "g": "m",
+       "acc": "us"
+      }
+     },
+     "lines": [
+      {
+       "s": "A",
+       "it": "Marcus, thanks for making time. I'd like us to reach a view on the customer support proposal before Thursday's board meeting.",
+       "hu": "Marcus, köszönöm, hogy időt szakítottál rám. Szeretném, ha a csütörtöki igazgatósági ülés előtt közös álláspontra jutnánk az ügyfélszolgálati javaslatról."
+      },
+      {
+       "s": "B",
+       "it": "Sure. I've been through the numbers. Handing support to an outside provider would cut our costs by roughly a quarter, and that's hard to ignore.",
+       "hu": "Persze. Átnéztem a számokat. Ha az ügyfélszolgálatot külső szolgáltatónak adjuk át, nagyjából a negyedével csökkennek a költségeink, és ezt nehéz figyelmen kívül hagyni."
+      },
+      {
+       "s": "A",
+       "it": "It is, but I'm wary of taking that figure at face value. It doesn't include the cost of managing the contract or of training their agents on our products.",
+       "hu": "Valóban, de óvakodnék attól, hogy ezt a számot készpénznek vegyük. Nincs benne a szerződés kezelésének költsége, sem az, hogy az ő munkatársaikat be kell tanítani a termékeinkre."
+      },
+      {
+       "s": "B",
+       "it": "Fair point. Even so, our own team is stretched. Average waiting times have doubled since spring, and we simply can't recruit fast enough.",
+       "hu": "Jogos. Ennek ellenére a saját csapatunk túlterhelt. Az átlagos várakozási idő tavasz óta megduplázódott, és egyszerűen nem tudunk elég gyorsan új embereket felvenni."
+      },
+      {
+       "s": "A",
+       "it": "I don't dispute that. What worries me most is losing touch with our customers. Half of our product improvements last year came from things the support team picked up on calls.",
+       "hu": "Ezt nem vitatom. Engem az aggaszt a leginkább, hogy elveszítjük a kapcsolatot az ügyfeleinkkel. A tavalyi termékfejlesztéseink fele olyasmiből született, amit az ügyfélszolgálat a hívások során szűrt le."
+      },
+      {
+       "s": "B",
+       "it": "We could write that into the contract. Require a monthly report on recurring complaints, for instance.",
+       "hu": "Ezt beleírhatnánk a szerződésbe. Előírhatnánk például egy havi jelentést a visszatérő panaszokról."
+      },
+      {
+       "s": "A",
+       "it": "A report isn't the same as an engineer walking over to a colleague's desk. And once we've let our people go, there's no easy way back if the quality drops.",
+       "hu": "Egy jelentés nem ugyanaz, mint amikor egy mérnök odasétál a kollégája asztalához. És ha egyszer elengedtük az embereinket, nincs könnyű visszaút, ha romlik a minőség."
+      },
+      {
+       "s": "B",
+       "it": "So what's the alternative? We can't just carry on as we are and hope the backlog clears itself.",
+       "hu": "Akkor mi a másik lehetőség? Nem folytathatjuk úgy, ahogy eddig, abban bízva, hogy a lemaradás magától eltűnik."
+      },
+      {
+       "s": "A",
+       "it": "I'd suggest a halfway house. Outsource the routine queries, password resets and billing questions, and keep the complex technical cases in-house.",
+       "hu": "Én egy köztes megoldást javasolnék. Szervezzük ki a rutinkérdéseket, a jelszó-visszaállítást és a számlázási ügyeket, az összetett műszaki eseteket pedig tartsuk házon belül."
+      },
+      {
+       "s": "B",
+       "it": "That could work. The routine stuff is about sixty per cent of the volume, so we'd still get most of the savings without gutting the team.",
+       "hu": "Ez működhet. A rutinügyek a forgalom nagyjából hatvan százalékát teszik ki, így a megtakarítás nagy részét megkapnánk anélkül, hogy kibeleznénk a csapatot."
+      },
+      {
+       "s": "A",
+       "it": "Exactly. And I'd want a six-month pilot with a break clause, so we can walk away if satisfaction scores fall.",
+       "hu": "Pontosan. És szeretnék egy hat hónapos próbaidőszakot felmondási záradékkal, hogy kiszállhassunk, ha esnek az elégedettségi mutatók."
+      },
+      {
+       "s": "B",
+       "it": "I can live with that. I'll draft the proposal tonight, and you take the board through the risks on Thursday.",
+       "hu": "Ezzel ki tudok békülni. Ma este megírom a javaslat tervezetét, te pedig csütörtökön végigveszed az igazgatósággal a kockázatokat."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Why does Priya want to settle the matter now?",
+       "o": [
+        "A board meeting is coming up.",
+        "The provider's offer is about to expire.",
+        "Customers have threatened to leave.",
+        "Marcus is going away on Thursday."
+       ],
+       "a": 0,
+       "why": "Priya ezt mondja: „before Thursday's board meeting”, tehát az igazgatósági ülés előtt akar dönteni."
+      },
+      {
+       "q": "What is Priya's objection to the savings figure?",
+       "o": [
+        "It leaves out certain related expenses.",
+        "It was calculated by the provider itself.",
+        "It is based on last year's call volumes.",
+        "It is too small to justify the change."
+       ],
+       "a": 0,
+       "why": "Priya szerint a szám „doesn't include the cost of managing the contract or of training their agents”."
+      },
+      {
+       "q": "What does Marcus say about the current support team?",
+       "o": [
+        "It cannot take on new staff quickly enough.",
+        "It has become less skilled since spring.",
+        "It is costing twice as much as before.",
+        "It is opposed to any form of outsourcing."
+       ],
+       "a": 0,
+       "why": "Marcus szavai: „we simply can't recruit fast enough”, vagyis nem tudnak elég gyorsan felvenni embereket."
+      },
+      {
+       "q": "What is Priya's main concern about outsourcing?",
+       "o": [
+        "Valuable customer feedback would no longer reach the company.",
+        "The provider would overcharge for its reports.",
+        "Engineers would have to answer calls themselves.",
+        "Customers would have to wait even longer."
+       ],
+       "a": 0,
+       "why": "Priya: „What worries me most is losing touch with our customers”, hiszen a fejlesztések fele abból jött, amit az ügyfélszolgálat „picked up on calls”."
+      },
+      {
+       "q": "What compromise does Priya put forward?",
+       "o": [
+        "Passing only straightforward enquiries to an outside provider.",
+        "Outsourcing everything for a trial period of one year.",
+        "Hiring temporary staff until the backlog clears.",
+        "Moving technical cases to the provider and keeping billing."
+       ],
+       "a": 0,
+       "why": "Priya javaslata: „Outsource the routine queries” és „keep the complex technical cases in-house”."
+      },
+      {
+       "q": "What do the two speakers agree to do next?",
+       "o": [
+        "Marcus will write the proposal and Priya will present the risks.",
+        "Priya will draft the contract and Marcus will brief the team.",
+        "They will both ask the board for more time.",
+        "Marcus will negotiate the break clause with the provider."
+       ],
+       "a": 0,
+       "why": "Marcus: „I'll draft the proposal tonight, and you take the board through the risks on Thursday.”"
+      }
+     ]
+    },
+    {
+     "type": "writing",
+     "title": "Íráskészség",
+     "task": "Your company is considering allowing all office staff to work remotely for up to three days a week. The managing director has asked you to write a report on the idea. In your report you should: describe the current working arrangements in your department, assess the likely benefits and drawbacks of the proposed change, and recommend how the new policy should be introduced. (200–250 words)",
+     "etype": "Business Higher report"
+    }
+   ]
   }
  ]
 }

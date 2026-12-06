@@ -108,7 +108,7 @@ function mockProxy(store) {
   ok(await p.evaluate(() => document.activeElement === view), 'nézetváltáskor a fókusz a tartalomra kerül');
   ok(await p.locator('h2', { hasText: 'Haladó angol C1' }).count() === 1, 'a C1 ág fejléce látszik');
   const c1 = await p.evaluate(() => LESSONS.findIndex(l => l.id === 'en-c1'));
-  ok(c1 > 0 && await p.evaluate(() => LESSONS.filter(l => l.track === 'c1').length) === 8, '8 C1 lecke', c1);
+  ok(c1 > 0 && await p.evaluate(() => LESSONS.filter(l => l.track === 'c1').length) === 20, '20 C1 lecke', c1);
   await p.click(`[data-l="${c1}"]`); await p.click('#startL'); await answerAll(p);
   ok(await p.evaluate(() => S.lessons['en-c1'] && S.lessons['en-c1'].done), 'C1 lecke végigvihető');
   await p.reload(); await p.waitForFunction(() => LESSONS.length > 0 && !!document.querySelector('#view h1'));
@@ -131,7 +131,7 @@ function mockProxy(store) {
 
   console.log('\n4. Podcastok');
   await p.evaluate(() => { go('gyakorlas'); }); await p.click('[data-d="pod"]');
-  ok(await p.locator('[data-p]').count() === 25, '25 epizód');
+  ok(await p.locator('[data-p]').count() === 33, '33 epizód');
   await p.click('[data-p="en-p1"]');
   ok(await p.evaluate(() => !!document.querySelector('#pdLines [aria-hidden="true"]')), 'a szöveg alapból rejtve');
   await p.click('#pdT'); ok(await p.evaluate(() => !document.querySelector('#pdLines [aria-hidden="true"]')), 'szöveg mutatása');
@@ -231,7 +231,7 @@ function mockProxy(store) {
   const acc = await p.evaluate(() => AC.q.acc); await p.click(`[data-a="${acc}"]`);
   ok(await p.evaluate(() => AC.ok === 1) && await p.locator('#acUk').count() === 1, 'brit/amerikai: pontoz, és mindkét változat meghallgatható');
   ok(await p.evaluate(async () => { const d = await loadBundle('acc-en'); return !!(d && d['uk:' + XT.acc[0].it] && d['us:' + XT.acc[0].it]); }), 'mindkét akcentus fel van véve');
-  await p.evaluate(() => go('kartyak')); ok(await p.locator('[data-pk]').count() === 15, '15 szócsomag a Kártyák oldalon');
+  await p.evaluate(() => go('kartyak')); ok(await p.locator('[data-pk]').count() === 21, '21 szócsomag a Kártyák oldalon');
   await p.click('[data-pk="doctor"]'); const before = await p.evaluate(() => ownList().length); await p.click('#pkAdd');
   ok(await p.evaluate(b => ownList().length === b + 20 && POOL.filter(c => c.own).length === ownList().length, before), 'csomag felvétele: 20 új kártya');
   ok(await p.evaluate(() => AUDIO_IDX['a symptom'] === 'pk-en-doctor'), 'a csomag szavai felvett hangot kapnak');
@@ -316,7 +316,7 @@ function mockProxy(store) {
 
   console.log('\n17. Íráskurzus');
   await p.evaluate(() => go('gyakorlas')); await p.click('[data-d="wcourse"]');
-  ok(await p.locator('[data-wc]').count() === 4, '4 írásmodul');
+  ok(await p.locator('[data-wc]').count() === 13, '13 írásmodul');
   await p.click('[data-wc="complaint"]'); ok(await p.locator('.sugg button').count() >= 9, 'felépítés és fordulatok');
   await p.click('#wcTab [data-v="drill"]'); await p.click('#wcDrill');
   for (let k = 0; k < 5; k++) { const i = await p.evaluate(() => { const it = QZ.items[QZ.i]; return it._o.indexOf(it.a); }); await p.click(`[data-o="${i}"]`); await p.click('#qgo'); }
@@ -340,7 +340,7 @@ function mockProxy(store) {
   await p.evaluate(() => go('ellenorzes')); await p.waitForFunction(() => document.querySelector('#ck-ai') && document.querySelector('#ck-ai').classList.contains('ok'), null, { timeout: 15000 });
   ok(await p.locator('.chkrow').count() >= 8, 'eszközellenőrzés: minden sor, az AI-kapcsolat működik');
   await p.goto(URL0 + '#podcast'); await p.waitForSelector('[data-p]');
-  ok(await p.locator('[data-p]').count() === 25, 'gyorsindítás: #podcast a podcastokat nyitja');
+  ok(await p.locator('[data-p]').count() === 33, 'gyorsindítás: #podcast a podcastokat nyitja');
   const man = await p.evaluate(() => fetch('manifest.webmanifest').then(r => r.json()));
   ok(man.shortcuts && man.shortcuts.length === 4, 'a telepített app ikonján 4 gyorsindító');
 
@@ -349,7 +349,7 @@ function mockProxy(store) {
   ok(await p.evaluate(() => LESSONS.filter(L => L.track === 'gen').length === 40), '40 alapszintű lecke (A1–B1)');
   ok(await p.evaluate(() => CORE === null), 'az alapszókincs csak a Kártyák oldalon töltődik be');
   await p.evaluate(() => go('kartyak')); await p.waitForSelector('[data-core="A1"]');
-  ok(await p.evaluate(() => CORE && CORE.levels.length === 4 && CORE.levels.reduce((a, L) => a + L.words.length, 0) >= 3000), 'alapszókincs: 4 szint, 3000+ szó');
+  ok(await p.evaluate(() => CORE && CORE.levels.length === 5 && CORE.levels.reduce((a, L) => a + L.words.length, 0) >= 4200), 'alapszókincs: 5 szint, 4200+ szó');
   await p.click('[data-core="A1"]');
   ok(await p.evaluate(() => { const c = POOL.filter(x => x.core === 'A1'); return c.length > 400 && AUDIO_IDX[c[0].it] && newAvail().some(x => x.core); }), 'bekapcsolt szint szavai a kártyák között, felvett hanggal');
   await p.click('[data-corel="A1"]'); ok(await p.locator('#clist .dict-row').count() >= 50, 'szintlista kereséssel');
@@ -390,7 +390,7 @@ function mockProxy(store) {
 
   console.log('\n20. Hetedik kör: próbavizsgák, Cambridge-szóbeli, kollokációk, saját szöveg, árnyékolás, javítás-kártyák, vizsgacél, riport, olasz és spanyol');
   await p.evaluate(() => go('gyakorlas')); ok(await p.evaluate(() => XT.colloc === undefined && XT.col.length === 0), 'a kollokációk csak megnyitáskor töltődnek be');
-  await p.click('[data-d="mock"]'); await p.waitForSelector('[data-mk]'); ok(await p.locator('[data-mk]').count() === 7, '7 próbavizsga (köztük IELTS-olvasás)');
+  await p.click('[data-d="mock"]'); await p.waitForSelector('[data-mk]'); ok(await p.locator('[data-mk]').count() === 10, '10 próbavizsga (köztük IELTS-olvasás)');
   await p.click('[data-mk="ielts"]'); ok(await p.locator('[data-mp]').count() === 3, 'IELTS: 3 olvasott szöveg');
   await p.evaluate(() => { MK.m.parts.forEach((pt, pi) => pt.questions.forEach((q, k) => { MK.ans[pi + '-' + k] = q.a; })); MK.pi = 2; drawMock(); });
   await p.click('#mkSubmit'); await p.waitForSelector('#mkRes .stat');

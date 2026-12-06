@@ -182,11 +182,11 @@ async function downloadOfflineLanguages(languages,onProgress=()=>{}){
     const [pack,stories,verbs,pods,packs,serials,mocks,colloc,core,speaking]=await Promise.all([
       read(`data/${l}.json`,true),read(`data/stories-${l}.json`,true),read(`data/verbs-${l}.json`,true),
       ...["podcasts","packs","serials","mock","colloc","core","speaking"].map(name=>read(`data/${name}-${l}.json`))]);
-    (pack&&pack.units||[]).forEach(unit=>{files.add(`audio/${unit.id}.json`);files.add(`img/${unit.id}.webp`);});
+    (pack&&pack.units||[]).forEach(unit=>{files.add(`audio/${unit.id}.json`);files.add(`img/${unit.img||unit.id}.webp`);});
     (stories&&stories.stories||[]).forEach(story=>files.add(`audio/st-${story.id}.json`));
     if(verbs){if(l==="en")files.add("audio/vb-en.json");else(verbs.verbs||[]).forEach(verb=>files.add(`audio/vb-${l==="es"?"es-":""}${verb.inf}.json`));}
     if(declared.has(`data/pron-${l}.json`))files.add(`audio/pron-${l}.json`);
-    (pods&&pods.podcasts||[]).forEach(pod=>{files.add(`audio/pod-${pod.id}.json`);files.add(`img/pod-${pod.id}.webp`);});
+    (pods&&pods.podcasts||[]).forEach(pod=>{files.add(`audio/pod-${pod.id}.json`);files.add(`img/${pod.img||"pod-"+pod.id}.webp`);});
     (packs&&packs.packs||[]).forEach(pack=>files.add(`audio/pk-${l}-${pack.id}.json`));
     (serials&&serials.serials||[]).forEach(story=>{files.add(`audio/ser-${l}-${story.id}.json`);if(story.img)files.add(`img/${story.img}.webp`);});
     (mocks&&mocks.mocks||[]).filter(mock=>(mock.parts||[]).some(part=>part.lines)).forEach(mock=>files.add(`audio/mock-${l}-${mock.id}.json`));

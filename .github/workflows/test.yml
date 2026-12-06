@@ -87,6 +87,7 @@ jobs:
           node parliamo/tests/secondary-ai-lifecycle.js
           node parliamo/tests/ai-remaining-views.js
           node parliamo/tests/audio-language.test.js
+          node parliamo/tests/c1-business.js
       - name: Kanyar kódformázás (Prettier)
         if: ${{ !cancelled() }}
         run: npm run format:kanyar:check

@@ -1268,6 +1268,489 @@
      ]
     }
    ]
+  },
+  {
+   "id": "s4",
+   "level": "C1",
+   "title": "The Takeover",
+   "hu": "A felvásárlás",
+   "img": "en-b4",
+   "desc": "Nora egy budapesti szoftvercég pénzügyi vezetője, amikor kiderül, hogy egy brit cégcsoport fel akarja vásárolni őket. A számok, az alku és a csapata sorsa egyaránt rajta múlik.",
+   "cast": {
+    "N": {
+     "name": "",
+     "g": "f",
+     "acc": "uk"
+    },
+    "A": {
+     "name": "Nora",
+     "g": "f",
+     "acc": "us"
+    },
+    "B": {
+     "name": "James",
+     "g": "m",
+     "acc": "uk"
+    }
+   },
+   "chapters": [
+    {
+     "title": "The Rumour",
+     "hu": "A szóbeszéd",
+     "lines": [
+      {
+       "s": "N",
+       "it": "Nora Varga had been finance lead at Kodex Software for six years, and she knew every number in the company by heart.",
+       "hu": "Varga Nóra hat éve volt a Kodex Software pénzügyi vezetője, és a cég minden számát fejből tudta."
+      },
+      {
+       "s": "N",
+       "it": "On Monday morning the office kitchen was buzzing with a rumour: somebody was about to buy them out.",
+       "hu": "Hétfő reggel a céges konyha egy szóbeszédtől zsongott: valaki fel akarja vásárolni őket."
+      },
+      {
+       "s": "N",
+       "it": "By lunchtime the chief executive had confirmed it behind closed doors, and at two o'clock her phone rang with a London number.",
+       "hu": "Ebédidőre a vezérigazgató zárt ajtók mögött megerősítette a hírt, kettőkor pedig egy londoni szám hívta a telefonján."
+      },
+      {
+       "s": "B",
+       "it": "Good afternoon, Nora. James Whitmore, head of acquisitions at Halden Group. I gather Gábor has put you in the picture.",
+       "hu": "Jó napot, Nora. James Whitmore vagyok, a Halden Group felvásárlási vezetője. Úgy tudom, Gábor már beavatta."
+      },
+      {
+       "s": "A",
+       "it": "He has, about an hour ago. I'll be honest, James, I'm still getting my head around it.",
+       "hu": "Igen, úgy egy órája. Őszinte leszek, James, még mindig próbálom felfogni."
+      },
+      {
+       "s": "B",
+       "it": "Quite understandable. Nothing is set in stone yet, but our board is keen to make a formal offer before the end of the quarter.",
+       "hu": "Teljesen érthető. Még semmi sincs kőbe vésve, de az igazgatóságunk szeretne hivatalos ajánlatot tenni a negyedév vége előtt."
+      },
+      {
+       "s": "A",
+       "it": "And what exactly do you need from me at this stage?",
+       "hu": "És pontosan mire van szüksége tőlem ebben a szakaszban?"
+      },
+      {
+       "s": "B",
+       "it": "Three years of audited accounts, your current forecasts and a list of your major contracts. You'll be my main point of contact.",
+       "hu": "Három év auditált beszámolójára, a jelenlegi előrejelzéseikre és a fontosabb szerződéseik listájára. Ön lesz az elsődleges kapcsolattartóm."
+      },
+      {
+       "s": "A",
+       "it": "Fine, but until there is an announcement, I'd like to keep this strictly between the management team. People here talk.",
+       "hu": "Rendben, de amíg nincs bejelentés, szeretném, ha ez szigorúan a vezetőségen belül maradna. Itt gyorsan terjednek a hírek."
+      },
+      {
+       "s": "N",
+       "it": "She hung up and looked through the glass wall at her team, who had no idea what was coming.",
+       "hu": "Letette a telefont, és az üvegfalon át a csapatára nézett, akik nem is sejtették, mi vár rájuk."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Mit szeretne a Halden Group igazgatósága?",
+       "o": [
+        "Hivatalos ajánlatot tenni még a negyedév vége előtt",
+        "Azonnal leváltani a vezérigazgatót",
+        "Elhalasztani a tárgyalásokat jövő évre"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Mit kér Nora a bejelentésig?",
+       "o": [
+        "Hogy az ügy a vezetőségen belül maradjon",
+        "Hogy James személyesen utazzon Budapestre",
+        "Hogy a csapata is megkapja az iratokat"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "title": "Due Diligence",
+     "hu": "Az átvilágítás",
+     "lines": [
+      {
+       "s": "N",
+       "it": "For the next three weeks Nora practically lived in the virtual data room, uploading contracts, payroll records and tax filings late into the night.",
+       "hu": "A következő három hétben Nora szinte a virtuális adatszobában élt: késő éjszakáig töltötte fel a szerződéseket, a bérnyilvántartásokat és az adóbevallásokat."
+      },
+      {
+       "s": "N",
+       "it": "Every morning a new list of questions from London was waiting in her inbox.",
+       "hu": "Minden reggel újabb londoni kérdéslista várta a postafiókjában."
+      },
+      {
+       "s": "B",
+       "it": "Morning, Nora. Thanks for turning those around so quickly. My analysts are impressed, and they are not easily impressed.",
+       "hu": "Jó reggelt, Nora. Köszönöm, hogy ilyen gyorsan elkészült velük. Az elemzőim le vannak nyűgözve, pedig őket nem könnyű lenyűgözni."
+      },
+      {
+       "s": "A",
+       "it": "I'm glad to hear it. Is there anything outstanding on your side?",
+       "hu": "Ezt örömmel hallom. Van még valami függőben az önök részéről?"
+      },
+      {
+       "s": "B",
+       "it": "A few items. Could you break down your recurring revenue by customer, and flag any contracts due for renewal within twelve months?",
+       "hu": "Néhány tétel. Le tudná bontani a visszatérő bevételt ügyfelenként, és megjelölné azokat a szerződéseket, amelyek tizenkét hónapon belül megújításra várnak?"
+      },
+      {
+       "s": "A",
+       "it": "I can have that with you by Thursday. May I ask why renewals in particular?",
+       "hu": "Csütörtökre el tudom küldeni. Megkérdezhetem, miért éppen a megújítások érdeklik?"
+      },
+      {
+       "s": "B",
+       "it": "Because we're paying for future cash flows, not past glories. If a third of your income could walk out of the door next year, the valuation changes.",
+       "hu": "Mert a jövőbeli pénzáramlásért fizetünk, nem a múlt dicsőségéért. Ha a bevételük harmada jövőre kisétálhat az ajtón, az megváltoztatja az értékelést."
+      },
+      {
+       "s": "A",
+       "it": "That's fair. Our churn rate is under four per cent, though, so I doubt you'll find anything alarming.",
+       "hu": "Ez jogos. A lemorzsolódási arányunk viszont négy százalék alatt van, úgyhogy kétlem, hogy bármi aggasztót találnának."
+      },
+      {
+       "s": "B",
+       "it": "I hope you're right. In my experience, there's always something lurking in the small print.",
+       "hu": "Remélem, igaza van. A tapasztalatom szerint az apró betűs részben mindig megbújik valami."
+      },
+      {
+       "s": "N",
+       "it": "Nora laughed it off, but his words stayed with her as she opened the contract register that evening.",
+       "hu": "Nora nevetve elhárította a megjegyzést, de a szavak ott motoszkáltak a fejében, amikor este megnyitotta a szerződésnyilvántartást."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Miért érdeklik Jamest a megújítás előtt álló szerződések?",
+       "o": [
+        "Mert a jövőbeli pénzáramlásért fizetnek",
+        "Mert fel akarja mondani őket",
+        "Mert az ügyfelek panaszt tettek"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Mit állít Nora a lemorzsolódásról?",
+       "o": [
+        "Hogy négy százalék alatt van",
+        "Hogy tavaly megduplázódott",
+        "Hogy az ügyfelek harmadát érinti"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "title": "The Gap",
+     "hu": "Az eltérés",
+     "lines": [
+      {
+       "s": "N",
+       "it": "It was nearly midnight when Nora noticed that two figures which should have matched did not.",
+       "hu": "Majdnem éjfél volt, amikor Nora észrevette, hogy két szám, amelynek egyeznie kellett volna, nem egyezik."
+      },
+      {
+       "s": "N",
+       "it": "The revenue reported for last year was a hundred and eighty million forints higher than the invoices in the contract register could explain.",
+       "hu": "A tavalyi évre kimutatott árbevétel száznyolcvanmillió forinttal magasabb volt annál, mint amit a szerződésnyilvántartásban szereplő számlák indokoltak."
+      },
+      {
+       "s": "N",
+       "it": "She traced it to a single three-year licence deal with a logistics company, booked in full in the first year instead of being spread across the term.",
+       "hu": "Egyetlen, egy logisztikai céggel kötött hároméves licencszerződésig vezette vissza: a teljes összeget az első évre könyvelték, ahelyett hogy elosztották volna a futamidőre."
+      },
+      {
+       "s": "N",
+       "it": "It had been signed off by the sales director while she was on leave, and whether it was a mistake or wishful thinking hardly mattered now.",
+       "hu": "Az értékesítési igazgató hagyta jóvá, amíg ő szabadságon volt, és az, hogy tévedés volt-e vagy vágyvezérelt gondolkodás, most már alig számított."
+      },
+      {
+       "s": "N",
+       "it": "The next morning, before she had decided what to do, James called.",
+       "hu": "Másnap reggel, még mielőtt eldöntötte volna, mit tegyen, James telefonált."
+      },
+      {
+       "s": "B",
+       "it": "Nora, my team can't reconcile last year's licence income with the underlying contracts. We're roughly a hundred and eighty million adrift. Can you shed any light on that?",
+       "hu": "Nora, a csapatom nem tudja egyeztetni a tavalyi licencbevételt a mögötte álló szerződésekkel. Nagyjából száznyolcvanmillió az eltérés. Tudna erre valami magyarázatot adni?"
+      },
+      {
+       "s": "A",
+       "it": "I can, as it happens. I found the same gap last night. A multi-year contract was recognised upfront, which overstated last year's profit.",
+       "hu": "Ami azt illeti, tudok. Tegnap éjjel én is megtaláltam ugyanezt az eltérést. Egy többéves szerződést előre, egy összegben számoltak el, ami túl magasnak mutatta a tavalyi nyereséget."
+      },
+      {
+       "s": "B",
+       "it": "I see. I appreciate your candour, but you'll understand this puts us in an awkward position.",
+       "hu": "Értem. Nagyra értékelem az őszinteségét, de bizonyára megérti, hogy ez kínos helyzetbe hoz minket."
+      },
+      {
+       "s": "A",
+       "it": "I do. I'll send you restated figures by tomorrow, and I'd rather you heard it from me than dug it up yourselves.",
+       "hu": "Megértem. Holnapig elküldöm a helyesbített számokat, és jobb szeretem, ha tőlem hallja, mint ha maguk ásnák elő."
+      },
+      {
+       "s": "N",
+       "it": "James said only that he would have to take it back to his board, and the line went dead.",
+       "hu": "James csak annyit mondott, hogy ezt az igazgatóság elé kell vinnie, aztán megszakadt a vonal."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Mi okozta az eltérést a számokban?",
+       "o": [
+        "Egy hároméves szerződés teljes összegét az első évre könyvelték",
+        "Egy ügyfél nem fizette ki a számláit",
+        "Nora hibásan töltötte fel az adatokat"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Hogyan reagál Nora James kérdésére?",
+       "o": [
+        "Nyíltan elmondja, mit talált",
+        "Letagadja az eltérést",
+        "Az értékesítési igazgatóhoz irányítja"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "title": "Hard Bargaining",
+     "hu": "Kemény alku",
+     "lines": [
+      {
+       "s": "N",
+       "it": "A week later both sides met in a hotel conference room overlooking the Danube. Gábor had asked Nora to lead on the numbers.",
+       "hu": "Egy héttel később a két fél egy Dunára néző szállodai tárgyalóban találkozott. Gábor arra kérte Norát, hogy a számokról ő tárgyaljon."
+      },
+      {
+       "s": "B",
+       "it": "Let me cut to the chase. In light of the restated accounts, we're lowering our offer by fifteen per cent.",
+       "hu": "Hadd térjek a lényegre. A helyesbített beszámoló fényében tizenöt százalékkal csökkentjük az ajánlatunkat."
+      },
+      {
+       "s": "A",
+       "it": "With respect, James, that's out of all proportion. The restatement moves profit from one year to the next, and the cash hasn't gone anywhere.",
+       "hu": "Minden tiszteletem mellett, James, ez teljesen aránytalan. A helyesbítés csak egyik évről a másikra teszi át a nyereséget, a pénz nem tűnt el sehová."
+      },
+      {
+       "s": "B",
+       "it": "Perhaps, but it raises questions about your internal controls. My board wants to be compensated for that risk.",
+       "hu": "Lehet, de kérdéseket vet fel a belső ellenőrzésükkel kapcsolatban. Az igazgatóságom ellentételezést vár ezért a kockázatért."
+      },
+      {
+       "s": "A",
+       "it": "Then let's put a price on the risk itself, not on a headline. The error affects one contract out of two hundred and twelve.",
+       "hu": "Akkor magát a kockázatot árazzuk be, ne egy hangzatos számot. A hiba kétszáztizenkét szerződésből egyet érint."
+      },
+      {
+       "s": "B",
+       "it": "What do you propose?",
+       "hu": "Mit javasol?"
+      },
+      {
+       "s": "A",
+       "it": "A reduction of five per cent, plus a warranty on the accounts. If anything else comes to light within eighteen months, you can claw back part of the price.",
+       "hu": "Öt százalékos csökkentést, plusz szavatosságot a beszámolóra. Ha tizennyolc hónapon belül bármi más kiderül, a vételár egy részét visszakövetelhetik."
+      },
+      {
+       "s": "B",
+       "it": "Seven per cent, the warranty, and part of the payment deferred until next year's targets are met.",
+       "hu": "Hét százalék, a szavatosság, és a kifizetés egy részét elhalasztjuk, amíg a jövő évi célok nem teljesülnek."
+      },
+      {
+       "s": "A",
+       "it": "I can take seven to our shareholders, provided the deferred portion is capped at ten per cent of the total.",
+       "hu": "A hetet a tulajdonosaink elé tudom vinni, feltéve, hogy a halasztott rész legfeljebb a teljes összeg tíz százaléka."
+      },
+      {
+       "s": "N",
+       "it": "James studied her for a long moment, then closed his folder and said they had the outline of a deal.",
+       "hu": "James hosszan fürkészte, aztán becsukta a mappáját, és azt mondta, megvan a megállapodás váza."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Mennyivel akarja James először csökkenteni az ajánlatot?",
+       "o": [
+        "Tizenöt százalékkal",
+        "Öt százalékkal",
+        "Hét százalékkal"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Milyen feltétellel fogadja el Nora a hét százalékot?",
+       "o": [
+        "Ha a halasztott rész legfeljebb tíz százalék",
+        "Ha a szavatosság kimarad a szerződésből",
+        "Ha a vételárat azonnal, egy összegben kifizetik"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "title": "The Offer Behind the Offer",
+     "hu": "Ajánlat az ajánlat mögött",
+     "lines": [
+      {
+       "s": "N",
+       "it": "That evening James asked Nora to stay behind for a drink in the hotel bar.",
+       "hu": "Aznap este James megkérte Norát, hogy maradjon még egy italra a szálloda bárjában."
+      },
+      {
+       "s": "B",
+       "it": "I'll be frank. You've handled this better than most finance directors I've sat opposite. We'd like you to run finance for the whole of Central Europe.",
+       "hu": "Őszinte leszek. Jobban kezelte ezt az ügyet, mint a legtöbb pénzügyi igazgató, akivel valaha szemben ültem. Szeretnénk, ha ön vezetné egész Közép-Európa pénzügyeit."
+      },
+      {
+       "s": "A",
+       "it": "That's very flattering. I assume there's a catch.",
+       "hu": "Ez nagyon hízelgő. Gondolom, van benne valami csapda."
+      },
+      {
+       "s": "B",
+       "it": "There's a condition. Under our integration plan, bookkeeping and payroll move to our shared service centre in Leeds. Your team of eight would be made redundant within a year.",
+       "hu": "Van egy feltétel. Az integrációs tervünk szerint a könyvelés és a bérszámfejtés a leedsi szolgáltatóközpontunkba kerül. A nyolcfős csapatát egy éven belül leépítenénk."
+      },
+      {
+       "s": "A",
+       "it": "And you'd expect me to keep that to myself until the contracts are signed.",
+       "hu": "És azt várná, hogy ezt tartsam magamban, amíg alá nem írják a szerződéseket."
+      },
+      {
+       "s": "B",
+       "it": "I'd expect discretion, yes. It's a generous package, Nora. Opportunities like this don't come along twice.",
+       "hu": "Diszkréciót várnék, igen. Nagyvonalú csomagról van szó, Nora. Ilyen lehetőség nem adódik kétszer."
+      },
+      {
+       "s": "N",
+       "it": "She thought of Zsófi, who had just taken out a mortgage, and of Péter, who had trained half the department.",
+       "hu": "Zsófira gondolt, aki épp most vett fel lakáshitelt, és Péterre, aki a fél osztályt betanította."
+      },
+      {
+       "s": "A",
+       "it": "Then my answer is no. I won't build my career on eight people who trusted me, and I won't recommend this deal to our shareholders without a guarantee for them.",
+       "hu": "Akkor a válaszom nem. Nem fogom nyolc olyan ember kárára építeni a karrieremet, aki megbízott bennem, és garancia nélkül nem ajánlom ezt az ügyletet a tulajdonosainknak."
+      },
+      {
+       "s": "B",
+       "it": "You realise you may be talking yourself out of a job, and us out of a transaction.",
+       "hu": "Ugye tudja, hogy ezzel talán önmagát egy állástól, minket pedig egy ügylettől foszt meg?"
+      },
+      {
+       "s": "A",
+       "it": "I do. But you said yourself that you're buying future cash flows. Those eight people are the reason your analysts were impressed.",
+       "hu": "Tudom. De ön mondta, hogy jövőbeli pénzáramlást vásárolnak. Az a nyolc ember az oka annak, hogy az elemzői le voltak nyűgözve."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Milyen feltétellel járna James állásajánlata?",
+       "o": [
+        "Nora csapatát egy éven belül leépítenék",
+        "Norának Leedsbe kellene költöznie",
+        "Norának le kellene mondania a fizetése egy részéről"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Hogyan dönt Nora?",
+       "o": [
+        "Visszautasítja az ajánlatot, és garanciát követel a csapatának",
+        "Gondolkodási időt kér",
+        "Elfogadja, de titokban figyelmezteti a kollégáit"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "title": "Signed and Sealed",
+     "hu": "Aláírva, lepecsételve",
+     "lines": [
+      {
+       "s": "N",
+       "it": "For four days there was no word from London, and Nora began drafting her letter of resignation, just in case.",
+       "hu": "Négy napig semmi hír nem jött Londonból, és Nora biztos, ami biztos, fogalmazni kezdte a felmondólevelét."
+      },
+      {
+       "s": "N",
+       "it": "On the fifth morning an email from James appeared, and she read it aloud to the empty office.",
+       "hu": "Az ötödik reggelen megérkezett James e-mailje, és Nora hangosan felolvasta az üres irodának."
+      },
+      {
+       "s": "B",
+       "it": "Dear Nora, I put your objection to the board, expecting to be overruled. Instead, they asked me why we would dismantle a team that closes its books in three days.",
+       "hu": "Kedves Nora! Az igazgatóság elé vittem a kifogását, és arra számítottam, hogy leszavaznak. Ehelyett azt kérdezték tőlem, miért szedne szét bárki egy olyan csapatot, amely három nap alatt lezárja a könyveit."
+      },
+      {
+       "s": "B",
+       "it": "We are therefore proposing to make Budapest our finance hub for the region, with all eight positions guaranteed for two years. The offer to you stands.",
+       "hu": "Ezért azt javasoljuk, hogy Budapest legyen a régiós pénzügyi központunk, és mind a nyolc munkahelyet két évre garantáljuk. Az önnek tett ajánlat továbbra is érvényes."
+      },
+      {
+       "s": "N",
+       "it": "She called him before she had even finished her coffee.",
+       "hu": "Még a kávéját sem itta meg, már hívta is."
+      },
+      {
+       "s": "A",
+       "it": "James, I've read it twice to make sure I wasn't imagining things. What changed their minds?",
+       "hu": "James, kétszer is elolvastam, hogy biztosan nem képzelődöm-e. Mitől gondolták meg magukat?"
+      },
+      {
+       "s": "B",
+       "it": "You did. A finance lead who discloses her own company's mistake and turns down a promotion on principle is a rare asset. The chairman's words, not mine.",
+       "hu": "Öntől. Ritka kincs az olyan pénzügyi vezető, aki feltárja a saját cége hibáját, és elvi okból visszautasít egy előléptetést. Ezt az elnök mondta, nem én."
+      },
+      {
+       "s": "A",
+       "it": "Then I accept, on one condition: I tell my team myself, today, before they hear it in the corridor.",
+       "hu": "Akkor elfogadom, egy feltétellel: én magam mondom el a csapatomnak, még ma, mielőtt a folyosón hallanák."
+      },
+      {
+       "s": "B",
+       "it": "Agreed. I'll see you at the signing on Friday. And Nora, do bring the good pen.",
+       "hu": "Rendben. Pénteken találkozunk az aláíráson. És Nora, hozza a jobbik tollát."
+      },
+      {
+       "s": "N",
+       "it": "That afternoon she gathered the eight of them around the long table and, for the first time in two months, told them everything.",
+       "hu": "Aznap délután mind a nyolcukat a hosszú asztal köré hívta, és két hónap óta először mindent elmondott nekik."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Mit javasol végül az igazgatóság?",
+       "o": [
+        "Budapest legyen a régiós pénzügyi központ, garantált munkahelyekkel",
+        "A felvásárlás elhalasztását",
+        "A csapat áthelyezését Leedsbe"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Mi Nora egyetlen feltétele?",
+       "o": [
+        "Hogy ő maga mondhassa el a hírt a csapatának még aznap",
+        "Hogy magasabb fizetést kapjon",
+        "Hogy az aláírás Budapesten legyen"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

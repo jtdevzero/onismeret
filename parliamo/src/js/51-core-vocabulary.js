@@ -15,7 +15,7 @@ function rebuildCore(){
 }
 function coreSuggest(){
   const v=(S.vsize||[]).slice(-1)[0];
-  if(v&&lang()==="en")return v.size<900?"A1":v.size<1800?"A2":v.size<2800?"B1":"B2";
+  if(v&&lang()==="en")return v.size<900?"A1":v.size<1800?"A2":v.size<2800?"B1":v.size<4200||!CORE||!CORE.levels.some(L=>L.level==="C1")?"B2":"C1";
   const d=defLevel(),lv=CORE?CORE.levels.map(L=>L.level):["A1"];return lv.includes(d)?d:lv[lv.length-1];
 }
 function coreStats(L){let seen=0,ok=0;L.words.forEach(w=>{const c=S.cards[w.id];if(c){seen++;if(c.ivl>=21)ok++;}});return {seen,ok};}

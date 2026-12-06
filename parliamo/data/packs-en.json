@@ -1904,6 +1904,912 @@
      "exhu": "Tudom, mit érzel, én is jártam így."
     }
    ]
+  },
+  {
+   "id": "finance",
+   "title": "Pénzügy és kontrolling",
+   "desc": "Zárás, riportok, mutatók, elemzés.",
+   "items": [
+    {
+     "it": "working capital",
+     "hu": "forgótőke",
+     "ex": "We need to free up working capital by collecting payments faster.",
+     "exhu": "Fel kell szabadítanunk forgótőkét azzal, hogy gyorsabban szedjük be a kintlévőségeket."
+    },
+    {
+     "it": "variance analysis",
+     "hu": "eltéréselemzés",
+     "ex": "The variance analysis shows that material costs were ten per cent over plan.",
+     "exhu": "Az eltéréselemzés szerint az anyagköltség tíz százalékkal haladta meg a tervet."
+    },
+    {
+     "it": "a cost centre",
+     "hu": "költséghely",
+     "ex": "Please book the training fees to the correct cost centre.",
+     "exhu": "Kérlek, a képzési díjakat a megfelelő költséghelyre könyveld."
+    },
+    {
+     "it": "EBITDA margin",
+     "hu": "EBITDA-ráta",
+     "ex": "Our EBITDA margin improved by two percentage points last year.",
+     "exhu": "Az EBITDA-rátánk tavaly két százalékponttal javult."
+    },
+    {
+     "it": "forecast accuracy",
+     "hu": "előrejelzési pontosság",
+     "ex": "Forecast accuracy has been poor since we changed the planning tool.",
+     "exhu": "Az előrejelzési pontosság gyenge, amióta lecseréltük a tervezőeszközt."
+    },
+    {
+     "it": "an accrual",
+     "hu": "időbeli elhatárolás",
+     "ex": "We posted an accrual for the consulting fees that haven't been billed yet.",
+     "exhu": "Elhatárolást könyveltünk a még ki nem számlázott tanácsadói díjakra."
+    },
+    {
+     "it": "accounts payable",
+     "hu": "szállítói kötelezettségek",
+     "ex": "Accounts payable will settle the supplier's bill by the end of the week.",
+     "exhu": "A szállítói könyvelés a hét végéig kiegyenlíti a beszállító számláját."
+    },
+    {
+     "it": "accounts receivable",
+     "hu": "vevőkövetelések",
+     "ex": "Accounts receivable went up because two big customers paid late.",
+     "exhu": "A vevőkövetelések azért nőttek, mert két nagy ügyfél késve fizetett."
+    },
+    {
+     "it": "the general ledger",
+     "hu": "főkönyv",
+     "ex": "Every transaction ends up in the general ledger.",
+     "exhu": "Minden tranzakció a főkönyvben köt ki."
+    },
+    {
+     "it": "month-end close",
+     "hu": "hó végi zárás",
+     "ex": "We're aiming to finish the month-end close in four working days.",
+     "exhu": "Az a célunk, hogy a hó végi zárást négy munkanap alatt befejezzük."
+    },
+    {
+     "it": "to reconcile",
+     "hu": "egyeztetni",
+     "ex": "I still have to reconcile the bank statement with our records.",
+     "exhu": "Még egyeztetnem kell a bankkivonatot a nyilvántartásunkkal."
+    },
+    {
+     "it": "depreciation",
+     "hu": "értékcsökkenés",
+     "ex": "Depreciation on the new machines starts in January.",
+     "exhu": "Az új gépek értékcsökkenése januárban indul."
+    },
+    {
+     "it": "a write-off",
+     "hu": "leírás",
+     "ex": "The damaged stock led to a write-off of fifty thousand euros.",
+     "exhu": "A sérült készlet ötvenezer eurós leírást eredményezett."
+    },
+    {
+     "it": "a provision",
+     "hu": "céltartalék",
+     "ex": "We set up a provision for the pending legal case.",
+     "exhu": "Céltartalékot képeztünk a folyamatban lévő peres ügyre."
+    },
+    {
+     "it": "the balance sheet",
+     "hu": "mérleg",
+     "ex": "The loan appears as a liability on the balance sheet.",
+     "exhu": "A hitel kötelezettségként jelenik meg a mérlegben."
+    },
+    {
+     "it": "the income statement",
+     "hu": "eredménykimutatás",
+     "ex": "The income statement shows a small loss for the first half of the year.",
+     "exhu": "Az eredménykimutatás kis veszteséget mutat az első fél évre."
+    },
+    {
+     "it": "capital expenditure",
+     "hu": "beruházási kiadás",
+     "ex": "Capital expenditure above one hundred thousand euros needs board approval.",
+     "exhu": "A százezer euró feletti beruházási kiadáshoz igazgatósági jóváhagyás kell."
+    },
+    {
+     "it": "operating expenses",
+     "hu": "működési költségek",
+     "ex": "We managed to cut operating expenses without losing any staff.",
+     "exhu": "Sikerült csökkentenünk a működési költségeket anélkül, hogy bárkit elveszítettünk volna."
+    },
+    {
+     "it": "the break-even point",
+     "hu": "fedezeti pont",
+     "ex": "The new product line should reach the break-even point within eighteen months.",
+     "exhu": "Az új termékcsaládnak tizennyolc hónapon belül el kell érnie a fedezeti pontot."
+    },
+    {
+     "it": "liquidity",
+     "hu": "likviditás",
+     "ex": "Liquidity is tight this month, so let's delay that purchase.",
+     "exhu": "Ebben a hónapban szűkös a likviditás, úgyhogy halasszuk el azt a beszerzést."
+    },
+    {
+     "it": "a rolling forecast",
+     "hu": "gördülő előrejelzés",
+     "ex": "We update our rolling forecast every month for the next twelve months.",
+     "exhu": "A gördülő előrejelzésünket havonta frissítjük a következő tizenkét hónapra."
+    },
+    {
+     "it": "actuals",
+     "hu": "tényadatok",
+     "ex": "Could you compare the actuals with the plan for each department?",
+     "exhu": "Össze tudnád vetni a tényadatokat a tervvel osztályonként?"
+    },
+    {
+     "it": "to post an entry",
+     "hu": "tételt könyvelni",
+     "ex": "You can't post an entry to a period that has already been closed.",
+     "exhu": "Már lezárt időszakra nem tudsz tételt könyvelni."
+    },
+    {
+     "it": "an audit trail",
+     "hu": "ellenőrzési nyomvonal",
+     "ex": "The system keeps an audit trail of every change to the payment data.",
+     "exhu": "A rendszer ellenőrzési nyomvonalat vezet a fizetési adatok minden módosításáról."
+    }
+   ]
+  },
+  {
+   "id": "erp",
+   "title": "ERP- és IT-projekt",
+   "desc": "Bevezetés, tesztelés, átállás, támogatás.",
+   "items": [
+    {
+     "it": "go-live",
+     "hu": "éles indulás",
+     "ex": "Go-live has been moved to the first weekend of March.",
+     "exhu": "Az éles indulás március első hétvégéjére került át."
+    },
+    {
+     "it": "cutover",
+     "hu": "átállás",
+     "ex": "The cutover plan lists every task hour by hour.",
+     "exhu": "Az átállási terv óráról órára felsorol minden feladatot."
+    },
+    {
+     "it": "master data",
+     "hu": "törzsadat",
+     "ex": "Half of the errors come from incomplete master data.",
+     "exhu": "A hibák fele a hiányos törzsadatokból ered."
+    },
+    {
+     "it": "user acceptance testing",
+     "hu": "felhasználói átvételi teszt",
+     "ex": "User acceptance testing starts on Monday with the finance team.",
+     "exhu": "A felhasználói átvételi teszt hétfőn indul a pénzügyi csapattal."
+    },
+    {
+     "it": "a change request",
+     "hu": "változáskérés",
+     "ex": "Any new report now has to go through a change request.",
+     "exhu": "Minden új riporthoz mostantól változáskérést kell benyújtani."
+    },
+    {
+     "it": "data migration",
+     "hu": "adatmigráció",
+     "ex": "Data migration took longer than expected because of duplicate records.",
+     "exhu": "Az adatmigráció a duplikált rekordok miatt tovább tartott a vártnál."
+    },
+    {
+     "it": "a rollback",
+     "hu": "visszaállítás",
+     "ex": "If the import fails, we'll do a rollback to last night's version.",
+     "exhu": "Ha az importálás elakad, visszaállítjuk a tegnap esti verziót."
+    },
+    {
+     "it": "a test environment",
+     "hu": "tesztkörnyezet",
+     "ex": "Try the new settings in a test environment first.",
+     "exhu": "Az új beállításokat először tesztkörnyezetben próbáld ki."
+    },
+    {
+     "it": "the production system",
+     "hu": "éles rendszer",
+     "ex": "Nobody should change settings directly in the production system.",
+     "exhu": "Senki ne módosítson beállításokat közvetlenül az éles rendszerben."
+    },
+    {
+     "it": "a legacy system",
+     "hu": "régi, örökölt rendszer",
+     "ex": "We'll keep a legacy system running for six months for reference.",
+     "exhu": "Az egyik régi rendszert még hat hónapig futtatjuk, hogy vissza lehessen keresni benne."
+    },
+    {
+     "it": "an interface",
+     "hu": "interfész",
+     "ex": "There's an interface between the webshop and the stock module.",
+     "exhu": "A webshop és a készletmodul között van egy interfész."
+    },
+    {
+     "it": "to customise",
+     "hu": "testre szabni",
+     "ex": "We decided not to customise the standard process.",
+     "exhu": "Úgy döntöttünk, hogy nem szabjuk testre a standard folyamatot."
+    },
+    {
+     "it": "a gap analysis",
+     "hu": "réselemzés",
+     "ex": "The gap analysis showed that the software doesn't cover our pricing rules.",
+     "exhu": "A réselemzés kimutatta, hogy a szoftver nem fedi le az árképzési szabályainkat."
+    },
+    {
+     "it": "a key user",
+     "hu": "kulcsfelhasználó",
+     "ex": "Each department has a key user who trains their colleagues.",
+     "exhu": "Minden osztályon van egy kulcsfelhasználó, aki betanítja a kollégáit."
+    },
+    {
+     "it": "the steering committee",
+     "hu": "irányító bizottság",
+     "ex": "The steering committee will decide on the extra budget next week.",
+     "exhu": "Az irányító bizottság jövő héten dönt a pótköltségvetésről."
+    },
+    {
+     "it": "sign-off",
+     "hu": "jóváhagyás, átvétel",
+     "ex": "We can't start development without sign-off from the business.",
+     "exhu": "Az üzleti oldal jóváhagyása nélkül nem kezdhetjük el a fejlesztést."
+    },
+    {
+     "it": "hypercare",
+     "hu": "indulás utáni kiemelt támogatás",
+     "ex": "During hypercare, the consultants will stay on site for four weeks.",
+     "exhu": "Az indulás utáni kiemelt támogatás idején a tanácsadók négy hétig a helyszínen maradnak."
+    },
+    {
+     "it": "an authorisation role",
+     "hu": "jogosultsági szerepkör",
+     "ex": "You need an authorisation role to see the salary data.",
+     "exhu": "Jogosultsági szerepkör kell ahhoz, hogy lásd a béradatokat."
+    },
+    {
+     "it": "a functional specification",
+     "hu": "funkcionális specifikáció",
+     "ex": "The consultant is writing a functional specification for the new report.",
+     "exhu": "A tanácsadó funkcionális specifikációt ír az új riporthoz."
+    },
+    {
+     "it": "a support ticket",
+     "hu": "hibajegy",
+     "ex": "Please raise a support ticket and attach a screenshot.",
+     "exhu": "Kérlek, nyiss egy hibajegyet, és csatolj hozzá képernyőképet."
+    },
+    {
+     "it": "downtime",
+     "hu": "leállás, állásidő",
+     "ex": "We're planning six hours of downtime on Saturday night.",
+     "exhu": "Szombat éjjelre hatórás leállást tervezünk."
+    },
+    {
+     "it": "to roll out",
+     "hu": "fokozatosan bevezetni",
+     "ex": "We'll roll out the system to the Polish site next year.",
+     "exhu": "Jövőre vezetjük be a rendszert a lengyel telephelyen."
+    },
+    {
+     "it": "a system integrator",
+     "hu": "rendszerintegrátor",
+     "ex": "We chose a system integrator with experience in manufacturing.",
+     "exhu": "Olyan rendszerintegrátort választottunk, akinek van gyártási tapasztalata."
+    },
+    {
+     "it": "a dry run",
+     "hu": "főpróba",
+     "ex": "We'll do a dry run of the whole changeover two weeks before the real one.",
+     "exhu": "Az egész átállásról főpróbát tartunk két héttel az éles előtt."
+    }
+   ]
+  },
+  {
+   "id": "hr",
+   "title": "HR és munkaügy",
+   "desc": "Felvétel, bér, szabadság, kilépés.",
+   "items": [
+    {
+     "it": "headcount",
+     "hu": "létszám",
+     "ex": "We can't increase headcount until the budget is approved.",
+     "exhu": "Nem növelhetjük a létszámot, amíg nincs jóváhagyva a költségvetés."
+    },
+    {
+     "it": "onboarding",
+     "hu": "beillesztés",
+     "ex": "Good onboarding helps new hires feel at home quickly.",
+     "exhu": "A jó beillesztés segít, hogy az új belépők gyorsan otthon érezzék magukat."
+    },
+    {
+     "it": "a probation period",
+     "hu": "próbaidő",
+     "ex": "There's a probation period of three months for all new staff.",
+     "exhu": "Minden új munkatársnak három hónap próbaidője van."
+    },
+    {
+     "it": "an appraisal",
+     "hu": "teljesítményértékelés",
+     "ex": "My annual appraisal is next Thursday.",
+     "exhu": "Jövő csütörtökön lesz az éves teljesítményértékelésem."
+    },
+    {
+     "it": "redundancy",
+     "hu": "létszámleépítés miatti elbocsátás",
+     "ex": "The merger put about forty people at risk of redundancy.",
+     "exhu": "Az összeolvadás miatt nagyjából negyven embert fenyeget leépítés."
+    },
+    {
+     "it": "payroll",
+     "hu": "bérszámfejtés",
+     "ex": "Payroll needs your new bank details by the tenth.",
+     "exhu": "A bérszámfejtésnek tizedikéig kellenek az új bankszámlaadataid."
+    },
+    {
+     "it": "an employment contract",
+     "hu": "munkaszerződés",
+     "ex": "Read your employment contract carefully before you sign it.",
+     "exhu": "Olvasd el figyelmesen a munkaszerződésedet, mielőtt aláírod."
+    },
+    {
+     "it": "a job description",
+     "hu": "munkaköri leírás",
+     "ex": "That task isn't in my job description, but I'm happy to help.",
+     "exhu": "Ez a feladat nincs benne a munkaköri leírásomban, de szívesen segítek."
+    },
+    {
+     "it": "to recruit",
+     "hu": "toborozni, felvenni",
+     "ex": "We're planning to recruit two more engineers this spring.",
+     "exhu": "Idén tavasszal még két mérnököt tervezünk felvenni."
+    },
+    {
+     "it": "staff turnover",
+     "hu": "fluktuáció",
+     "ex": "Staff turnover in the call centre is far too high.",
+     "exhu": "A telefonos ügyfélszolgálaton túl magas a fluktuáció."
+    },
+    {
+     "it": "annual leave",
+     "hu": "éves szabadság",
+     "ex": "I've still got eight days of annual leave to take.",
+     "exhu": "Még nyolc nap éves szabadságom van, amit ki kell vennem."
+    },
+    {
+     "it": "sick leave",
+     "hu": "betegszabadság",
+     "ex": "She's been on sick leave since the beginning of the month.",
+     "exhu": "A hónap eleje óta betegszabadságon van."
+    },
+    {
+     "it": "maternity leave",
+     "hu": "szülési szabadság",
+     "ex": "Júlia is going on maternity leave in June.",
+     "exhu": "Júlia júniusban megy szülési szabadságra."
+    },
+    {
+     "it": "overtime",
+     "hu": "túlóra",
+     "ex": "We had to work overtime to finish the stock count.",
+     "exhu": "Túlóráznunk kellett, hogy befejezzük a leltárt."
+    },
+    {
+     "it": "gross salary",
+     "hu": "bruttó bér",
+     "ex": "The offer is a gross salary of nine hundred thousand forints a month.",
+     "exhu": "Az ajánlat havi bruttó kilencszázezer forintos bér."
+    },
+    {
+     "it": "a fringe benefit",
+     "hu": "béren kívüli juttatás",
+     "ex": "A company car is a popular fringe benefit for the sales team.",
+     "exhu": "A céges autó népszerű béren kívüli juttatás az értékesítőknél."
+    },
+    {
+     "it": "a pay rise",
+     "hu": "béremelés",
+     "ex": "Everyone got a pay rise of five per cent in April.",
+     "exhu": "Áprilisban mindenki ötszázalékos béremelést kapott."
+    },
+    {
+     "it": "severance pay",
+     "hu": "végkielégítés",
+     "ex": "He received six months of severance pay when the plant closed.",
+     "exhu": "Hathavi végkielégítést kapott, amikor bezárt az üzem."
+    },
+    {
+     "it": "to dismiss",
+     "hu": "elbocsátani",
+     "ex": "The company dismissed him for repeatedly breaking safety rules.",
+     "exhu": "A cég elbocsátotta, mert többször megszegte a biztonsági szabályokat."
+    },
+    {
+     "it": "to resign",
+     "hu": "felmondani",
+     "ex": "Our team leader resigned last week to join a start-up.",
+     "exhu": "A csoportvezetőnk múlt héten felmondott, hogy egy induló cégnél folytassa."
+    },
+    {
+     "it": "the works council",
+     "hu": "üzemi tanács",
+     "ex": "Management must consult the works council before changing shift patterns.",
+     "exhu": "A vezetésnek egyeztetnie kell az üzemi tanáccsal, mielőtt megváltoztatja a műszakrendet."
+    },
+    {
+     "it": "a line manager",
+     "hu": "közvetlen felettes",
+     "ex": "Ask your line manager to approve the holiday request.",
+     "exhu": "Kérd meg a közvetlen felettesedet, hogy hagyja jóvá a szabadságkérelmet."
+    },
+    {
+     "it": "a vacancy",
+     "hu": "megüresedett állás",
+     "ex": "We have a vacancy for a controller in the Győr office.",
+     "exhu": "Van egy betöltetlen kontrolleri állásunk a győri irodában."
+    },
+    {
+     "it": "succession planning",
+     "hu": "utódlástervezés",
+     "ex": "Succession planning matters because three directors retire next year.",
+     "exhu": "Az utódlástervezés azért fontos, mert jövőre három igazgató megy nyugdíjba."
+    }
+   ]
+  },
+  {
+   "id": "legal",
+   "title": "Jog és szerződések",
+   "desc": "Záradékok, felelősség, felmondás, viták.",
+   "items": [
+    {
+     "it": "an indemnity",
+     "hu": "kártalanítás",
+     "ex": "The supplier gives an indemnity against claims from third parties.",
+     "exhu": "A beszállító kártalanítást vállal a harmadik felek követeléseivel szemben."
+    },
+    {
+     "it": "force majeure",
+     "hu": "vis maior",
+     "ex": "The flood counts as force majeure under the agreement.",
+     "exhu": "Az árvíz a megállapodás értelmében vis maiornak számít."
+    },
+    {
+     "it": "governing law",
+     "hu": "irányadó jog",
+     "ex": "The governing law of this agreement is Hungarian law.",
+     "exhu": "A megállapodás irányadó joga a magyar jog."
+    },
+    {
+     "it": "confidentiality",
+     "hu": "titoktartás",
+     "ex": "Confidentiality still applies for five years after the project ends.",
+     "exhu": "A titoktartás a projekt vége után még öt évig érvényes."
+    },
+    {
+     "it": "an amendment",
+     "hu": "szerződésmódosítás",
+     "ex": "We need a written amendment to extend the service period.",
+     "exhu": "Írásos szerződésmódosítás kell ahhoz, hogy meghosszabbítsuk a szolgáltatási időszakot."
+    },
+    {
+     "it": "to waive",
+     "hu": "lemondani valamiről",
+     "ex": "The client agreed to waive the late delivery charge.",
+     "exhu": "Az ügyfél beleegyezett, hogy lemond a késedelmes szállítás miatti díjról."
+    },
+    {
+     "it": "liability",
+     "hu": "felelősség",
+     "ex": "Our liability is limited to the value of the order.",
+     "exhu": "A felelősségünk a megrendelés értékéig korlátozódik."
+    },
+    {
+     "it": "a breach of contract",
+     "hu": "szerződésszegés",
+     "ex": "Sharing the price list with a competitor would be a breach of contract.",
+     "exhu": "Szerződésszegés lenne, ha megosztanánk az árlistát egy versenytárssal."
+    },
+    {
+     "it": "to terminate",
+     "hu": "megszüntetni, felmondani",
+     "ex": "Either side may terminate the agreement with ninety days' written warning.",
+     "exhu": "Bármelyik fél felmondhatja a megállapodást kilencven napos írásbeli értesítéssel."
+    },
+    {
+     "it": "a clause",
+     "hu": "szerződési pont, kikötés",
+     "ex": "Could you look at the clause on payment conditions again?",
+     "exhu": "Megnéznéd még egyszer a fizetési feltételekről szóló pontot?"
+    },
+    {
+     "it": "a penalty",
+     "hu": "kötbér",
+     "ex": "There's a penalty for every week of delay.",
+     "exhu": "A késedelem minden hete után kötbér jár."
+    },
+    {
+     "it": "damages",
+     "hu": "kártérítés",
+     "ex": "They are claiming damages for the lost production.",
+     "exhu": "Kártérítést követelnek a kiesett termelésért."
+    },
+    {
+     "it": "jurisdiction",
+     "hu": "joghatóság",
+     "ex": "The courts of Budapest have jurisdiction over any claim.",
+     "exhu": "Minden követelés ügyében a budapesti bíróságoknak van joghatóságuk."
+    },
+    {
+     "it": "a non-disclosure agreement",
+     "hu": "titoktartási megállapodás",
+     "ex": "Please sign a non-disclosure agreement before we send you the drawings.",
+     "exhu": "Kérlek, írj alá egy titoktartási megállapodást, mielőtt elküldjük a rajzokat."
+    },
+    {
+     "it": "binding",
+     "hu": "kötelező erejű",
+     "ex": "This letter of intent is not legally binding.",
+     "exhu": "Ez a szándéknyilatkozat jogilag nem kötelező erejű."
+    },
+    {
+     "it": "null and void",
+     "hu": "semmis",
+     "ex": "If that condition isn't met, the agreement becomes null and void.",
+     "exhu": "Ha ez a feltétel nem teljesül, a megállapodás semmissé válik."
+    },
+    {
+     "it": "a contracting party",
+     "hu": "szerződő fél",
+     "ex": "Each contracting party keeps one original copy.",
+     "exhu": "Minden szerződő fél megtart egy eredeti példányt."
+    },
+    {
+     "it": "to assign",
+     "hu": "átruházni, engedményezni",
+     "ex": "You may not assign your rights to another company without our consent.",
+     "exhu": "A jogaidat a hozzájárulásunk nélkül nem ruházhatod át másik cégre."
+    },
+    {
+     "it": "a warranty",
+     "hu": "jótállás, szavatosság",
+     "ex": "The machine comes with a warranty of two years.",
+     "exhu": "A géphez két év jótállás jár."
+    },
+    {
+     "it": "intellectual property",
+     "hu": "szellemi tulajdon",
+     "ex": "All intellectual property in the software stays with the developer.",
+     "exhu": "A szoftverhez fűződő minden szellemi tulajdon a fejlesztőnél marad."
+    },
+    {
+     "it": "due diligence",
+     "hu": "átvilágítás",
+     "ex": "The buyer's lawyers found several risks during due diligence.",
+     "exhu": "A vevő ügyvédei több kockázatot találtak az átvilágítás során."
+    },
+    {
+     "it": "to enforce",
+     "hu": "érvényesíteni, kikényszeríteni",
+     "ex": "It would be hard to enforce that rule abroad.",
+     "exhu": "Külföldön nehéz lenne érvényt szerezni ennek a szabálynak."
+    },
+    {
+     "it": "a dispute",
+     "hu": "jogvita",
+     "ex": "We'd rather settle the dispute out of court.",
+     "exhu": "Inkább peren kívül rendeznénk a jogvitát."
+    },
+    {
+     "it": "to come into force",
+     "hu": "hatályba lépni",
+     "ex": "The new terms come into force on the first of January.",
+     "exhu": "Az új feltételek január elsején lépnek hatályba."
+    }
+   ]
+  },
+  {
+   "id": "logistics",
+   "title": "Logisztika és beszerzés",
+   "desc": "Rendelés, készlet, szállítás, vám.",
+   "items": [
+    {
+     "it": "lead time",
+     "hu": "átfutási idő",
+     "ex": "The lead time for these parts is six weeks.",
+     "exhu": "Ezeknek az alkatrészeknek hat hét az átfutási ideje."
+    },
+    {
+     "it": "a backorder",
+     "hu": "hátralékos rendelés",
+     "ex": "The missing items are on a backorder and will follow next week.",
+     "exhu": "A hiányzó tételek hátralékos rendelésben vannak, jövő héten érkeznek."
+    },
+    {
+     "it": "freight",
+     "hu": "fuvar, szállított áru",
+     "ex": "Who pays for the freight, the buyer or the seller?",
+     "exhu": "Ki fizeti a fuvart, a vevő vagy az eladó?"
+    },
+    {
+     "it": "customs clearance",
+     "hu": "vámkezelés",
+     "ex": "The container is still waiting for customs clearance in Hamburg.",
+     "exhu": "A konténer még mindig vámkezelésre vár Hamburgban."
+    },
+    {
+     "it": "safety stock",
+     "hu": "biztonsági készlet",
+     "ex": "We keep two weeks of safety stock for our fastest-selling products.",
+     "exhu": "A legkelendőbb termékeinkből kéthétnyi biztonsági készletet tartunk."
+    },
+    {
+     "it": "a warehouse",
+     "hu": "raktár",
+     "ex": "The goods are stored in a warehouse just outside Tatabánya.",
+     "exhu": "Az árut egy Tatabánya melletti raktárban tárolják."
+    },
+    {
+     "it": "a purchase order",
+     "hu": "beszerzési megrendelés",
+     "ex": "I can't pay the bill without a purchase order number.",
+     "exhu": "Megrendelésszám nélkül nem tudom kifizetni a számlát."
+    },
+    {
+     "it": "a supplier",
+     "hu": "beszállító",
+     "ex": "We're looking for a second supplier to reduce our risk.",
+     "exhu": "Második beszállítót keresünk, hogy csökkentsük a kockázatunkat."
+    },
+    {
+     "it": "a shipment",
+     "hu": "szállítmány",
+     "ex": "Part of the shipment was damaged on the way.",
+     "exhu": "A szállítmány egy része megsérült útközben."
+    },
+    {
+     "it": "a delivery note",
+     "hu": "szállítólevél",
+     "ex": "The driver asked me to sign a delivery note.",
+     "exhu": "A sofőr megkért, hogy írjam alá a szállítólevelet."
+    },
+    {
+     "it": "a pallet",
+     "hu": "raklap",
+     "ex": "The boxes arrived on a pallet wrapped in plastic film.",
+     "exhu": "A dobozok fóliába csomagolt raklapon érkeztek."
+    },
+    {
+     "it": "inventory",
+     "hu": "készlet",
+     "ex": "Our inventory levels are too high at the end of the year.",
+     "exhu": "Év végén túl magas a készletszintünk."
+    },
+    {
+     "it": "a stocktake",
+     "hu": "leltár",
+     "ex": "The shop is closed on Friday for a stocktake.",
+     "exhu": "Az üzlet pénteken leltár miatt zárva tart."
+    },
+    {
+     "it": "to source",
+     "hu": "beszerezni",
+     "ex": "We source most of our packaging from local companies.",
+     "exhu": "A csomagolóanyagaink nagy részét helyi cégektől szerezzük be."
+    },
+    {
+     "it": "a tender",
+     "hu": "pályázat, tender",
+     "ex": "Five companies took part in a tender for the transport contract.",
+     "exhu": "Öt cég indult a szállítási szerződésre kiírt tenderen."
+    },
+    {
+     "it": "a request for quotation",
+     "hu": "árajánlatkérés",
+     "ex": "We sent a request for quotation to three steel producers.",
+     "exhu": "Három acélgyártónak küldtünk árajánlatkérést."
+    },
+    {
+     "it": "a freight forwarder",
+     "hu": "szállítmányozó",
+     "ex": "Our freight forwarder takes care of all the paperwork.",
+     "exhu": "A szállítmányozónk intézi az összes papírmunkát."
+    },
+    {
+     "it": "a carrier",
+     "hu": "fuvarozó",
+     "ex": "We switched to a carrier with better tracking.",
+     "exhu": "Olyan fuvarozóra váltottunk, akinél jobb a nyomon követés."
+    },
+    {
+     "it": "to dispatch",
+     "hu": "feladni, kiszállítani",
+     "ex": "Orders placed before noon are dispatched the same day.",
+     "exhu": "A dél előtt leadott rendeléseket még aznap feladjuk."
+    },
+    {
+     "it": "goods receipt",
+     "hu": "áruátvétel",
+     "ex": "Quality checks happen straight after goods receipt.",
+     "exhu": "A minőségellenőrzés közvetlenül az áruátvétel után történik."
+    },
+    {
+     "it": "a bill of lading",
+     "hu": "hajóraklevél",
+     "ex": "The bank needs a bill of lading before it pays the exporter.",
+     "exhu": "A banknak hajóraklevél kell, mielőtt fizet az exportőrnek."
+    },
+    {
+     "it": "a minimum order quantity",
+     "hu": "minimális rendelési mennyiség",
+     "ex": "Their factory has a minimum order quantity of five hundred pieces.",
+     "exhu": "A gyáruknál ötszáz darab a minimális rendelési mennyiség."
+    },
+    {
+     "it": "a stockout",
+     "hu": "készlethiány",
+     "ex": "A stockout before Christmas would cost us a lot of sales.",
+     "exhu": "Egy karácsony előtti készlethiány sok eladásunkba kerülne."
+    },
+    {
+     "it": "a framework agreement",
+     "hu": "keretszerződés",
+     "ex": "We signed a framework agreement for three years with fixed prices.",
+     "exhu": "Három évre szóló, rögzített áras keretszerződést írtunk alá."
+    }
+   ]
+  },
+  {
+   "id": "sales",
+   "title": "Értékesítés és ügyfélkapcsolat",
+   "desc": "Érdeklődők, ajánlatok, ügyfelek megtartása.",
+   "items": [
+    {
+     "it": "the sales pipeline",
+     "hu": "folyamatban lévő üzleti lehetőségek",
+     "ex": "The sales pipeline looks healthy for the next three months.",
+     "exhu": "A folyamatban lévő üzleti lehetőségek alapján jól áll a következő három hónap."
+    },
+    {
+     "it": "a lead",
+     "hu": "érdeklődő",
+     "ex": "We got a promising lead from the trade fair in Munich.",
+     "exhu": "Ígéretes érdeklődőt szereztünk a müncheni szakvásáron."
+    },
+    {
+     "it": "churn",
+     "hu": "lemorzsolódás",
+     "ex": "Churn went down after we improved our support.",
+     "exhu": "A lemorzsolódás csökkent, miután javítottunk a támogatásunkon."
+    },
+    {
+     "it": "a renewal",
+     "hu": "megújítás, hosszabbítás",
+     "ex": "Their contract is up for a renewal in September.",
+     "exhu": "A szerződésük szeptemberben esedékes megújításra."
+    },
+    {
+     "it": "a key account",
+     "hu": "kiemelt ügyfél",
+     "ex": "As a key account, they have their own contact person.",
+     "exhu": "Kiemelt ügyfélként saját kapcsolattartójuk van."
+    },
+    {
+     "it": "to close a deal",
+     "hu": "üzletet megkötni",
+     "ex": "We hope to close a deal with the hospital group by Friday.",
+     "exhu": "Reméljük, péntekig megkötjük az üzletet a kórházcsoporttal."
+    },
+    {
+     "it": "a prospect",
+     "hu": "potenciális ügyfél",
+     "ex": "I'm meeting a prospect from the car industry this afternoon.",
+     "exhu": "Ma délután egy autóipari potenciális ügyféllel találkozom."
+    },
+    {
+     "it": "a quote",
+     "hu": "árajánlat",
+     "ex": "Could you send me a quote for two hundred licences?",
+     "exhu": "Küldenél egy árajánlatot kétszáz licencre?"
+    },
+    {
+     "it": "to upsell",
+     "hu": "nagyobb csomagot eladni",
+     "ex": "The team tries to upsell existing customers to the premium plan.",
+     "exhu": "A csapat igyekszik a meglévő ügyfeleknek a prémium csomagot eladni."
+    },
+    {
+     "it": "cross-selling",
+     "hu": "keresztértékesítés",
+     "ex": "Cross-selling works well when you really know what the client needs.",
+     "exhu": "A keresztértékesítés akkor működik jól, ha tényleg tudod, mire van szüksége az ügyfélnek."
+    },
+    {
+     "it": "a sales target",
+     "hu": "értékesítési célszám",
+     "ex": "She beat her sales target for the third month running.",
+     "exhu": "Sorozatban harmadik hónapja teljesítette túl az értékesítési célszámát."
+    },
+    {
+     "it": "commission",
+     "hu": "jutalék",
+     "ex": "Our reps earn commission on every new contract.",
+     "exhu": "Az üzletkötőink minden új szerződés után jutalékot kapnak."
+    },
+    {
+     "it": "customer retention",
+     "hu": "ügyfélmegtartás",
+     "ex": "Customer retention is cheaper than finding new buyers.",
+     "exhu": "Az ügyfélmegtartás olcsóbb, mint új vevőket találni."
+    },
+    {
+     "it": "a cold call",
+     "hu": "hideghívás",
+     "ex": "Hardly anyone answers a cold call these days.",
+     "exhu": "Manapság alig veszi fel valaki a hideghívást."
+    },
+    {
+     "it": "a decision-maker",
+     "hu": "döntéshozó",
+     "ex": "Make sure a decision-maker is in the room for the demo.",
+     "exhu": "Gondoskodj róla, hogy a bemutatón legyen ott egy döntéshozó."
+    },
+    {
+     "it": "a pain point",
+     "hu": "fájdalompont, fő probléma",
+     "ex": "Slow reporting is a pain point for most finance teams.",
+     "exhu": "A lassú riportkészítés a legtöbb pénzügyi csapat fájdalompontja."
+    },
+    {
+     "it": "a pitch",
+     "hu": "ajánlatbemutató",
+     "ex": "Our pitch to the retail chain lasted only twenty minutes.",
+     "exhu": "Az ajánlatbemutatónk a kiskereskedelmi láncnál csak húsz percig tartott."
+    },
+    {
+     "it": "to win back",
+     "hu": "visszaszerezni",
+     "ex": "We want to win back the customers we lost last year.",
+     "exhu": "Vissza akarjuk szerezni a tavaly elvesztett ügyfeleket."
+    },
+    {
+     "it": "an account manager",
+     "hu": "ügyfélmenedzser",
+     "ex": "Your account manager will call you once a quarter.",
+     "exhu": "Az ügyfélmenedzsered negyedévente egyszer felhív."
+    },
+    {
+     "it": "a conversion rate",
+     "hu": "konverziós arány",
+     "ex": "Our website has a conversion rate of about three per cent.",
+     "exhu": "A weboldalunk konverziós aránya nagyjából három százalék."
+    },
+    {
+     "it": "a referral",
+     "hu": "ajánlás",
+     "ex": "Most of our new clients come through a referral.",
+     "exhu": "Az új ügyfeleink többsége ajánlás útján érkezik."
+    },
+    {
+     "it": "customer satisfaction",
+     "hu": "ügyfél-elégedettség",
+     "ex": "We measure customer satisfaction after every support call.",
+     "exhu": "Minden támogatási hívás után mérjük az ügyfél-elégedettséget."
+    },
+    {
+     "it": "a service level agreement",
+     "hu": "szolgáltatásiszint-megállapodás",
+     "ex": "Under our service level agreement, we must reply within four hours.",
+     "exhu": "A szolgáltatásiszint-megállapodásunk szerint négy órán belül válaszolnunk kell."
+    },
+    {
+     "it": "to handle an objection",
+     "hu": "kifogást kezelni",
+     "ex": "The training taught us to handle an objection about price calmly.",
+     "exhu": "A képzésen megtanultuk, hogyan kezeljük nyugodtan az árral kapcsolatos kifogást."
+    }
+   ]
   }
  ]
 }

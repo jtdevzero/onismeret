@@ -284,6 +284,187 @@
      "a": 0
     }
    ]
+  },
+  {
+   "id": "r7",
+   "level": "C2",
+   "title": "The ethics of memory",
+   "hu": "Az emlékezés etikája",
+   "text": "We tend to think of memory as a private archive, a store of impressions to which we alone hold the key. Yet remembering is seldom a solitary act. What a family, a town or a nation chooses to commemorate, and what it quietly allows to lapse into oblivion, is the outcome of countless small decisions, few of them innocent. To ask what we ought to remember is therefore to ask a moral question, not merely a psychological one.\n\nConsider the obligations we feel towards the dead. Most of us would regard it as shabby to forget a grandparent who raised us, even though the grandparent can no longer be harmed by our negligence. The duty, if it is one, seems to be owed less to the departed than to the relationship itself: to let it fade is to concede that it never mattered much. Philosophers sometimes distinguish here between thick relations, which bind us to kin and friends, and thin ones, which bind us to humanity at large. Memory, on this view, is the cement of the thick kind.\n\nMatters grow thornier when memory is collective. A community that dwells incessantly on past grievances may find that remembrance curdles into resentment, and that each anniversary reopens a wound rather than healing it. Conversely, a society that hastens to draw a line under its misdeeds invites the suspicion that forgetting is simply convenient for those who profited. Neither amnesia nor obsession, then, has much to recommend it.\n\nThere is, moreover, the awkward fact that memory is unreliable. Each act of recollection is a reconstruction, subtly coloured by present needs; we embellish, we omit, we borrow details from photographs and from the stories of others. If so, an ethics of memory cannot demand perfect fidelity, which is beyond us. What it can demand is a certain humility: a willingness to have our cherished version challenged, and to revise it when the evidence requires.\n\nPerhaps the most defensible position is that forgiving and forgetting are not the same thing, and that the former does not presuppose the latter. To forgive is to remember without rancour: to keep the record intact while declining to let it dictate the future. That is a demanding standard, and few individuals, let alone nations, meet it consistently. It remains, nonetheless, a better aspiration than either of the alternatives on offer.",
+   "gloss": {
+    "commemorate": "megemlékezni valamiről",
+    "oblivion": "feledés",
+    "shabby": "hitvány, méltatlan",
+    "negligence": "hanyagság, mulasztás",
+    "kin": "rokonság, vérrokonok",
+    "thornier": "kényesebb, bonyolultabb",
+    "grievances": "sérelmek",
+    "curdles": "megsavanyodik, megromlik",
+    "amnesia": "emlékezetvesztés",
+    "embellish": "kiszínezni",
+    "fidelity": "hűség, pontosság",
+    "humility": "alázat",
+    "presuppose": "előfeltételezni",
+    "rancour": "harag, neheztelés"
+   },
+   "questions": [
+    {
+     "q": "Why does the writer call remembering a moral question?",
+     "o": [
+      "Because what is remembered or forgotten results from choices",
+      "Because memory is stored privately in each mind",
+      "Because psychologists have failed to explain it"
+     ],
+     "a": 0
+    },
+    {
+     "q": "According to the text, to whom is the duty to remember a grandparent mainly owed?",
+     "o": [
+      "To the relationship itself",
+      "To the grandparent, who would otherwise suffer",
+      "To humanity at large"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What risk does the writer see in a society that quickly draws a line under its past?",
+     "o": [
+      "Forgetting may simply suit those who benefited",
+      "Anniversaries will reopen old wounds",
+      "People will dwell on their grievances"
+     ],
+     "a": 0
+    },
+    {
+     "q": "How does the writer define forgiving?",
+     "o": [
+      "Remembering without bitterness",
+      "Erasing the record of what happened",
+      "Letting the past decide the future"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "r8",
+   "level": "C2",
+   "title": "Why we trust experts",
+   "hu": "Miért bízunk a szakértőkben",
+   "text": "Nobody can check everything for themselves. I have never verified that the Earth orbits the Sun, tested the safety of the bridge I cross each morning, or analysed the tablets my doctor prescribes. Like everyone else, I take an enormous amount on trust, and I would be paralysed if I did not. Far from being a lapse in rationality, this dependence on others is the very condition of knowing much at all.\n\nWhy, though, should we defer to one voice rather than another? The lazy answer is credentials: a title, a white coat, a university chair. Credentials are a useful shorthand, but they are only a proxy. What actually warrants trust is the system that stands behind the individual: years of training, colleagues who scrutinise each claim, journals that reject shoddy work, and a reputation that can be forfeited. An expert is credible not because she is cleverer than the rest of us, but because she is answerable to people equipped to catch her out.\n\nThis explains why trust is so fragile. When a profession closes ranks to shield its own, or when forecasts are delivered with a certainty the evidence cannot bear, the public is entitled to feel misled. Nor is it unreasonable for laypeople to notice that specialists occasionally stray beyond their field, pronouncing on questions of value as though they were questions of fact. An epidemiologist can tell us how a virus spreads; whether schools should close is a matter on which her opinion carries no special weight.\n\nThe opposite error, however, is at least as corrosive. To conclude that since experts are sometimes wrong, one's own hunch is every bit as good, is to mistake fallibility for worthlessness. The sceptic who spends an evening online and emerges convinced that he has outwitted an entire discipline has not become independent; he has merely transferred his trust to less accountable sources.\n\nWhat we need, then, is neither deference nor defiance but discrimination. We should ask whether a claim falls within the speaker's competence, whether her peers broadly concur, and whether she has anything to gain from our believing her. Such questions do not require a doctorate, nor do they guarantee that we shall always back the right side. They require only the patience to judge the judges, which is, after all, what citizens of a complicated world have always had to do.",
+   "gloss": {
+    "paralysed": "megbénult, cselekvésképtelen",
+    "defer": "meghajolni valaki véleménye előtt",
+    "credentials": "képesítés, szakmai rang",
+    "proxy": "közvetett jelző, helyettesítő",
+    "warrants": "indokolttá tesz, megalapoz",
+    "scrutinise": "alaposan megvizsgálni",
+    "shoddy": "silány, hanyag",
+    "forfeited": "eljátszott, elveszített",
+    "laypeople": "laikusok",
+    "corrosive": "romboló, maró",
+    "hunch": "megérzés",
+    "fallibility": "esendőség, tévedhetőség",
+    "outwitted": "túljárt az eszén",
+    "concur": "egyetérteni"
+   },
+   "questions": [
+    {
+     "q": "What does the writer say about relying on other people's knowledge?",
+     "o": [
+      "It is what makes knowing a great deal possible",
+      "It is a regrettable failure of reason",
+      "It should be limited to medical matters"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What, in the writer's view, really justifies trusting an expert?",
+     "o": [
+      "The system of scrutiny that holds the expert to account",
+      "The expert's superior intelligence",
+      "The expert's title and position"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Why is the epidemiologist mentioned?",
+     "o": [
+      "To show that expertise on facts does not settle questions of value",
+      "To prove that scientists often misread the evidence",
+      "To argue that schools should never be closed"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What has the online sceptic actually done, according to the text?",
+     "o": [
+      "Shifted his trust to sources that are less accountable",
+      "Become a genuinely independent thinker",
+      "Shown that a whole discipline was mistaken"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "r9",
+   "level": "C1",
+   "title": "Why change programmes fail",
+   "hu": "Miért buknak el a vállalati változásprogramok",
+   "text": "Every few years, a new chief executive arrives, announces a bold transformation and promises that this time things will be different. Consultants are hired, slogans are printed on posters, and staff are summoned to workshops. Eighteen months later, the initiative has quietly disappeared, and the organisation looks much as it did before. Ask managers privately, and many will admit that this is the rule rather than the exception.\n\nThe first reason is that change is usually designed at the top and imposed on everyone else. Senior leaders spend months debating the plan, so by the launch they are fully convinced. Employees, by contrast, hear about it in a single presentation and are expected to embrace it overnight. Unsurprisingly, they respond with scepticism, particularly if they have lived through several earlier programmes that came to nothing.\n\nA second problem is that companies announce new priorities without altering the incentives that shape daily behaviour. If a sales team is told to cooperate across departments but bonuses still reward individual targets, people will follow the money. Imagine a retailer that urges its branch managers to focus on customer satisfaction, yet goes on ranking them purely by weekly revenue. Nothing will change, because nothing that matters to the managers has changed.\n\nFinally, leaders tend to underestimate how long real change takes. Early enthusiasm fades, urgent operational issues compete for attention, and the board starts asking for results before new habits have taken root. The programme loses momentum and is either declared complete or simply dropped.\n\nSuccessful organisations approach the task differently. They involve frontline staff early, test ideas on a small scale, and adjust rewards so that the desired behaviour pays off. Above all, their executives stay visibly committed long after the launch event, since employees judge a programme not by its slogans but by what their bosses actually do.",
+   "gloss": {
+    "summoned": "berendelték, összehívták",
+    "initiative": "kezdeményezés",
+    "imposed": "rákényszerítették",
+    "embrace": "magáévá tenni, elfogadni",
+    "scepticism": "kétkedés, szkepszis",
+    "incentives": "ösztönzők",
+    "bonuses": "jutalmak, prémiumok",
+    "revenue": "árbevétel",
+    "underestimate": "alábecsülni",
+    "momentum": "lendület",
+    "frontline": "az ügyfelekkel közvetlenül dolgozó (munkatársak)",
+    "committed": "elkötelezett"
+   },
+   "questions": [
+    {
+     "q": "Why are employees often sceptical about a new programme?",
+     "o": [
+      "They hear about it suddenly and have seen earlier ones fail",
+      "They were involved in planning it for months",
+      "They are afraid of losing their bonuses"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What does the retailer example illustrate?",
+     "o": [
+      "Stated priorities fail when rewards still measure something else",
+      "Customer satisfaction matters less than revenue",
+      "Branch managers refuse to cooperate with head office"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What typically happens when the board asks for results too early?",
+     "o": [
+      "The programme loses momentum and is dropped or declared finished",
+      "New habits take root more quickly",
+      "Leaders become more enthusiastic"
+     ],
+     "a": 0
+    },
+    {
+     "q": "According to the text, how do employees judge a change programme?",
+     "o": [
+      "By what their bosses actually do",
+      "By the quality of its slogans",
+      "By the consultants who designed it"
+     ],
+     "a": 0
+    }
+   ]
   }
  ],
  "dialogs": [

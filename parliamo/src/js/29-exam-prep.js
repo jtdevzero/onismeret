@@ -2,14 +2,18 @@
 function renderExam(){
   const X=XT.exam;if(!X){toast("A vizsgafeladatok nem töltődtek be.");return;}
   const st=k=>{const s=examResult(k);return s&&s.n?`<span class="small"><span class="pill ${s.ok/s.n>=.75?"ok":""}">${Math.round(s.ok/s.n*100)}% · ${s.n} feladat</span></span>`:"";};
-  const items=[X.mc&&["mc",X.mc.title,X.mc.desc,I.leckek],X.wf&&["wf",X.wf.title,X.wf.desc,I.nyelvtan],X.kwt&&["kwt",X.kwt.title,X.kwt.desc,I.gyakorlas],["read","Olvasott szöveg értése",`AI-szöveg ${examLevels().join(" vagy ")} szinten, öt feleletválasztós kérdéssel és magyar magyarázattal.`,I.kartyak],["write","Esszé és e-mail",`${lang()==="en"?"B2 First és IELTS Task 2":EXN[lang()]} jellegű írásfeladatok. Az AI gyakorlási visszajelzést és mintaválaszt ad.`,I.tanar]];
+  const setIcon={mc:I.leckek,oc:I.kartyak,wf:I.nyelvtan,kwt:I.gyakorlas};
+  const items=[...EXAM_SETS.map(k=>X[k]&&[k,X[k].title,X[k].desc+" · "+X[k].items.length+" feladat",setIcon[examKind(k)]]),["read","Olvasott szöveg értése",`AI-szöveg ${examLevels().join(" vagy ")} szinten, öt feleletválasztós kérdéssel és magyar magyarázattal.`,I.kartyak],["write","Esszé és e-mail",`${lang()==="en"?"B2 First, C1 Advanced, IELTS Task 2 és üzleti":EXN[lang()]} jellegű írásfeladatok. Az AI gyakorlási visszajelzést és mintaválaszt ad.`,I.tanar]];
   view.innerHTML=`<div class="stack"><div class="row"><button class="btn ghost" id="xBack">← Gyakorlás</button></div>
   <div><span class="label">${EXN[lang()]}</span><h1>Vizsgafelkészítő</h1><p class="muted">A nyelvvizsgák jellegzetes feladattípusai. A nyelvhelyességi részek azonnal javítanak, az olvasás és az írás az AI-tanárral működik.</p></div>
   <div class="drills">${items.filter(Boolean).map(([k,t,d,ic],i)=>`<button class="drill" data-x="${k}"><span class="dico c${i%4+1}">${ic}</span><b>${esc(t)}</b><span class="small muted">${esc(d)}</span>${st(k)}</button>`).join("")}</div></div>`;
   $("#xBack").onclick=renderPractice;
   view.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>startExam(b.dataset.x));
 }
-const EXN={en:"B2 First · IELTS",it:"CILS · CELI · PLIDA",es:"DELE · SIELE"};
+/* Use of English sets: the B2 ones, then the C1 ones (c1 prefix). The kind after the prefix decides how a set is played:
+   mc = multiple choice, oc = open cloze (one missing word), wf = word formation, kwt = key word transformation. */
+const EXAM_SETS=["mc","wf","kwt","c1mc","c1oc","c1wf","c1kwt"],examKind=k=>k.replace(/^c1/,"");
+const EXN={en:"B2 First · C1 Advanced · IELTS",it:"CILS · CELI · PLIDA",es:"DELE · SIELE"};
 const examLevels=()=>lang()==="en"?["B2","C1"]:["B1","B2"];
 const examKey=k=>lang()+":"+k;
 /* Old shared counters have no language attribution. Keep them in backups, without
@@ -18,26 +22,28 @@ const examResult=k=>(S.exam||{})[examKey(k)];
 function examStat(k,ok,countDrill=true){S.exam=S.exam||{};const key=examKey(k),s=S.exam[key]||{ok:0,n:0};s.n++;if(ok)s.ok++;S.exam[key]=s;if(countDrill)incEv("drills");incEv("exam");}
 function startExam(k){
   const X=XT.exam;
-  if(k==="mc"){CDRILLS["exam-mc"]={title:X.mc.title,desc:X.mc.desc,items:X.mc.items};return startChoice("exam-mc");}
-  if(k==="wf"||k==="kwt"){EX={k,queue:shuffle(X[k].items.slice()),pos:0,ok:0,n:0,done:false};return drawTyped();}
+  if(!EXAM_SETS.includes(k)&&k!=="read"&&k!=="write")return;
+  if(examKind(k)==="mc"&&X[k]){CDRILLS["exam-"+k]={title:X[k].title,desc:X[k].desc,items:X[k].items};return startChoice("exam-"+k);}
+  if(EXAM_SETS.includes(k)&&X[k]){EX={k,queue:shuffle(X[k].items.slice()),pos:0,ok:0,n:0,done:false};return drawTyped();}
   if(k==="read"){const levels=examLevels(),level=defLevel();EX={k,level:levels.includes(level)?level:levels[0],data:null,ans:{}};return drawReading();}
   if(k==="write"){EX={k,ti:today()%X.essays.length,text:"",res:null};return drawEssay();}
 }
 function kwtOk(v,it){const u=deacc(norm(v));return u===deacc(norm(it.a))||(it.accept||[]).some(a=>{const x=deacc(norm(a));return u===x||u.startsWith(x);});}
 function drawTyped(){
   const X=XT.exam,set=X[EX.k];if(EX.pos>=EX.queue.length){EX.queue=shuffle(EX.queue);EX.pos=0;}
-  const it=EX.queue[EX.pos];EX.done=false;
+  const it=EX.queue[EX.pos],kind=examKind(EX.k);EX.done=false;
   const m=it.q.match(/^(.*)\(([A-ZÁÉÍÓÖŐÚÜŰ]+)\)\s*$/);const sent=m?m[1].trim():it.q,key=m?m[2]:"";
-  subShell(["Vizsgafelkészítő",renderExam],set.title,"",`<div class="card stack" style="padding:1.4rem 1.1rem"><span class="label">${EX.k==="wf"?"Képezd a megfelelő alakot a nagybetűs szóból":"Írd át a mondatot úgy, hogy a jelentése ne változzon. Használd a megadott szót."}</span>
-    <div class="big-q" style="font-size:1.4rem" ${LA()}>${EX.k==="wf"?blankify(sent):esc(sent)}</div>${key?`<div><span class="pill now" style="font-size:.95rem">${esc(key)}</span></div>`:""}</div>
-    <input id="xans" autocomplete="off" autocapitalize="off" spellcheck="false" ${LA()} placeholder="${EX.k==="wf"?"A szó helyes alakja":"Az átírt mondat"}" aria-label="Válasz">
+  subShell(["Vizsgafelkészítő",renderExam],set.title,"",`<div class="card stack" style="padding:1.4rem 1.1rem"><span class="label">${kind==="wf"?"Képezd a megfelelő alakot a nagybetűs szóból":kind==="oc"?"Egyetlen szó hiányzik. Melyik?":"Írd át a mondatot úgy, hogy a jelentése ne változzon. Használd a megadott szót."}</span>
+    <div class="big-q" style="font-size:1.4rem" ${LA()}>${kind==="kwt"?esc(sent):blankify(sent)}</div>${key?`<div><span class="pill now" style="font-size:.95rem">${esc(key)}</span></div>`:""}</div>
+    <input id="xans" autocomplete="off" autocapitalize="off" spellcheck="false" ${LA()} placeholder="${kind==="wf"?"A szó helyes alakja":kind==="oc"?"A hiányzó szó":"Az átírt mondat"}" aria-label="Válasz">
     <div id="xfb"></div><button class="btn block" id="xgo">Ellenőrzés</button>`,`${EX.ok} / ${EX.n}`);
   const inp=$("#xans"),btn=$("#xgo");setTimeout(()=>inp.focus(),30);
   const act=()=>{if(EX.done){EX.pos++;return drawTyped();}const v=inp.value.trim();if(!v)return;
-    const ok=EX.k==="wf"?check(v,[it.a]).ok:kwtOk(v,it);EX.done=true;EX.n++;inp.readOnly=true;examStat(EX.k,ok);
+    /* Word formation and open cloze need the exact word: no near-miss tolerance. */
+    const ok=kind==="kwt"?kwtOk(v,it):check(v,[it.a,...(it.accept||[])],{type:"grammar"}).ok;EX.done=true;EX.n++;inp.readOnly=true;examStat(EX.k,ok);
     if(ok){EX.ok++;addXP(2);fx("ok");}else{fx("bad");logMiss("exam:"+EX.k,it.q,v,it.a);save();}
     $("#xfb").innerHTML=fbHtml(ok,ok?"":it.a,`<span class="small" style="color:var(--ink)">${esc(it.why)}</span>`);$(".score").textContent=EX.ok+" / "+EX.n;
-    say(EX.k==="wf"?sent.replace("___",it.a):it.a);btn.textContent="Következő";btn.focus();};
+    say(kind==="kwt"?it.a:sent.replace("___",it.a));btn.textContent="Következő";btn.focus();};
   btn.onclick=act;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();act();}};
 }
 async function drawReading(){
@@ -84,15 +90,16 @@ function drawEssay(){
     const job=createAIRequest(()=>EX===current&&current.writeRequest===job);current.writeRequest=job;
     const send=$("#xsend"),result=$("#xres");send.disabled=true;ta.readOnly=true;result.innerHTML=aiRequestBusy("A vizsgáztató értékel…","xWriteCancel");$("#xWriteCancel").onclick=()=>job.cancel();
     const ielts=/IELTS/.test(t.type);
-    const taskLevel=(t.type.match(/\b[ABC][12]\b/)||[])[0]||"B2";
-    const exn=lang()==="en"?(ielts?"IELTS":"Cambridge B2 First"):EXN[lang()];
+    const taskLevel=(t.type.match(/\b[ABC][12]\b/)||[])[0]||(/^Business/.test(t.type)?"C1":"B2");
+    const business=/^Business/.test(t.type),c1=/\bC1\b/.test(t.type);
+    const exn=lang()==="en"?(ielts?"IELTS":business?"Cambridge Business Higher":c1?"Cambridge C1 Advanced":"Cambridge B2 First"):EXN[lang()];
     const prompt=`Tapasztalt ${exn} vizsgáztatóként értékeld egy magyar anyanyelvű vizsgázó írásbeli munkáját.
 Feladattípus: ${t.type}
 Feladat: ${t.task}
 A vizsgázó szövege:
 """${text}"""
 
-Pontozd ${lang()==="en"?"a Cambridge B2 First írásbeli":"az európai nyelvvizsgák (KER) írásbeli értékelésének"} négy szempontja szerint, mindegyiket 0–5 skálán: Content, Communicative Achievement, Organisation, Language. ${ielts?"Adj becsült IELTS Writing band értéket is (pl. 6.0).":`Adj becsült eredményt is a feladat ${taskLevel} célszintjéhez viszonyítva.`}
+Pontozd ${lang()==="en"?"a Cambridge-vizsgák írásbeli":"az európai nyelvvizsgák (KER) írásbeli értékelésének"} négy szempontja szerint, mindegyiket 0–5 skálán: Content, Communicative Achievement, Organisation, Language. ${ielts?"Adj becsült IELTS Writing band értéket is (pl. 6.0).":`Adj becsült eredményt is a feladat ${taskLevel} célszintjéhez viszonyítva.`}
 Minden szemponthoz írj 1–2 mondatos, konkrét magyar indoklást. Sorold fel a legfontosabb nyelvi hibákat (legfeljebb 8). Végül írj egy mintaválaszt ugyanerre a feladatra a célszinten, a feladat szóhatárán belül.
 Csak egy JSON objektumot adj vissza:
 {"scores":{"content":0,"communicative":0,"organisation":0,"language":0},"comments":{"content":"","communicative":"","organisation":"","language":""},"band":"becsült eredmény","summary":"2-3 mondatos összegzés magyarul","errors":[{"wrong":"","right":"","why":""}],"model":"mintaválasz ${LG().adv}"}`;
