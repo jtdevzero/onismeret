@@ -293,6 +293,31 @@ export async function preloadModels(characters, base) {
     }, undefined, () => resolve());
   })));
 }
+// Saját (helyi fájlból betöltött) modell felvétele a gyorsítótárba; a kulcs a karakter `driver` mezőjébe kerül.
+let blankUrl = '';
+export function registerModel(key, buffer) {
+  // Egyetlen helyi fájlból nem érhető el külső textúra: ilyenkor üres képet adunk (hálózati kérés nélkül), és jelezzük.
+  let missing = 0;
+  const manager = new THREE.LoadingManager();
+  manager.setURLModifier(url => {
+    if (/^(blob:|data:)/.test(url)) return url;
+    missing++;
+    if (!blankUrl) blankUrl = URL.createObjectURL(new Blob([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0))], { type: 'image/png' }));
+    return blankUrl;
+  });
+  return new Promise((resolve, reject) => {
+    new GLTFLoader(manager).parse(buffer, '', gl => {
+      gl.scene.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(gl.scene);
+      if (box.isEmpty()) { reject(new Error('üres modell')); return; }
+      let triangles = 0;
+      gl.scene.traverse(o => { if (o.isMesh && o.geometry) triangles += (o.geometry.index ? o.geometry.index.count : (o.geometry.attributes.position ? o.geometry.attributes.position.count : 0)) / 3; });
+      glbCache.set(key, { scene: gl.scene, animations: gl.animations || [], box });
+      resolve({ triangles: Math.round(triangles), missingTextures: missing });
+    }, err => reject(err || new Error('hibás modell')));
+  });
+}
+export function unregisterModel(key) { glbCache.delete(key); }
 export const modelReady = ch => (!ch.model || glbCache.has(ch.model)) && (!ch.driver || glbCache.has(ch.driver));
 
 // Animált sofőr (Quaternius-figura) beültetése a kartba
@@ -301,9 +326,13 @@ function addDriver(body, character) {
   const fig = cloneSkinned(src.scene);
   const size = new THREE.Vector3();
   src.box.getSize(size);
-  const scale = 1.45 / Math.max(size.y, 0.01);
+  // a saját modellek aránya ismeretlen: a magasság mellett a szélesség is korlát, hogy ne lógjon ki a kartból
+  const scale = character.custom ? Math.min(1.45 / Math.max(size.y, 0.01), 1.5 / Math.max(size.x, size.z, 0.01)) : 1.45 / Math.max(size.y, 0.01);
   fig.scale.setScalar(scale);
-  fig.position.set(0, 0.68 - src.box.min.y * scale, -0.48);
+  const cx = character.custom ? (src.box.min.x + src.box.max.x) / 2 * scale : 0, cz = character.custom ? (src.box.min.z + src.box.max.z) / 2 * scale : 0;
+  const yaw = (character.driverYaw || 0) * Math.PI / 180, cs = Math.cos(yaw), sn = Math.sin(yaw);
+  fig.rotation.y = yaw;
+  fig.position.set(-(cx * cs + cz * sn), 0.68 - src.box.min.y * scale, -0.48 - (-cx * sn + cz * cs));
   fig.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
   body.add(fig);
   const mixer = new THREE.AnimationMixer(fig);

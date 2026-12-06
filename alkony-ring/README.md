@@ -62,6 +62,22 @@ Amit tudni kell a telefonos kapcsolatról:
 - A `localhost` cím a telefonról nem érhető el: telefonos próbához a játéknak a hálózaton elérhető HTTPS-címen kell futnia.
 - `?net=local` a címben: internet nélküli tesztmód, a „telefon” ugyanannak a böngészőnek egy másik lapja.
 
+## Saját skinek (helyi fájlból)
+
+Főmenü → **Saját skinek** → „Skin betöltése fájlból (.glb)”. A betöltött modell a kartban ülő figura helyére kerül;
+a méretét a játék igazítja, a „Forgatás” sorral 90 fokonként elfordítható, ha rossz irányba néz.
+
+- A fájlok **a böngészőben maradnak** (IndexedDB, eszközönként és böngészőnként külön). A játék sehová nem tölti fel őket,
+  és a repóba sem kerülnek. Törlés: „A kiválasztott skin törlése”, vagy a böngésző webhelyadatainak törlése.
+- Csak **.glb** (bináris glTF) tölthető be, fájlonként legfeljebb 25 MB, összesen 40 darab. Más formátumot (FBX, OBJ, DAE)
+  előbb GLB-be kell alakítani, például Blenderrel, beágyazott textúrákkal – a külső textúrafájlra hivatkozó modell
+  szürkén jelenik meg, és a játék ezt jelzi.
+- Nagyon részletes modellnél (60 ezer háromszög fölött) a játék figyelmeztet, mert lassíthat.
+- Az első játékos a kiválasztott skint kapja; „A többi játékos is skint kap” bekapcsolásával a többiek sorban a többi
+  betöltött skint. A statok és a kart az alapkarakteré maradnak.
+- **Csak olyan modellt tölts be, amelynek a használatához jogod van.** A repóba és a nyilvános oldalra kizárólag saját vagy
+  CC0 asset kerülhet; a helyben betöltött fájlokért az felel, aki betölti.
+
 ## Szabályok
 
 - A kör csak akkor számít, ha a 8 ellenőrzőpontot sorrendben érintetted. Visszafelé áthaladás és pályavágás nem ad kört.
@@ -77,7 +93,7 @@ Amit tudni kell a telefonos kapcsolatról:
 
 A böngészőteszt gamepadje **emulált** (felülírt `navigator.getGamepads`); fizikai kontrollerrel nem volt próba.
 
-Több játékos és telefon: `node tests/phone.browser.cjs` (gép + „telefon” lap helyi átvitellel, emulált kontroller).
+Saját skinek: `node tests/skins.browser.cjs`. Több játékos és telefon: `node tests/phone.browser.cjs` (gép + „telefon” lap helyi átvitellel, emulált kontroller).
 
 ## Mért állapot (2026-12-05)
 
@@ -109,6 +125,7 @@ szoftveres GL). A képkockaidők ezért nem a valós gépekre jellemzők; a rajz
   (QR-kódos csatlakozás, döntés vagy csúszka, távirányító a menükhöz), játékosonkénti visszahelyezés, leválás kezelése.
 - **2026-12-05 (3.)** – 8 játékosig bővítve: 4 fő fölött közös kamera névcímkékkel és állástáblával; a levált telefon
   kikerül a játékoslistából.
+- **2026-12-06** – Saját skinek helyi GLB-fájlból (a böngészőben tárolva, feltöltés nélkül), forgatással és törléssel.
 
 ## Checkpoint (ha megszakadna a munka)
 

@@ -15,7 +15,8 @@ import { createSession } from '../sim/session.js';
 import { createStepper } from '../sim/stepper.js';
 import { createRenderer, createChaseCamera } from '../view/render.js';
 import { buildTrackMeshes } from '../view/track.js';
-import { createKartModel, preloadModels } from '../view/kart.js';
+import { createKartModel, preloadModels, registerModel, unregisterModel } from '../view/kart.js';
+import { createSkinStore, YAWS, SKIN_LIMITS } from './skins.js';
 import { createEffects } from '../view/effects.js';
 import { createAudio } from '../view/audio.js';
 import { createSkidMarks } from '../view/skid.js';
@@ -124,6 +125,38 @@ async function boot() {
     onAction: (cid, a) => phoneActs.push({ cid, a }),
   });
   const PLAYER_COLORS = ['#ffcd69', '#7ff5e2', '#ff9d8a', '#c9a0ff', '#9be37a', '#6fb6ff', '#ff8fd0', '#ffffff'];
+  // ---------- Saját skinek (helyi fájlból; a böngészőben maradnak) ----------
+  const skins = createSkinStore({ register: registerModel, unregister: unregisterModel });
+  let skinPref = { id: '', all: false };
+  try { const raw = JSON.parse(rawStorage.getItem('alkony.v1.skin') || 'null'); if (raw && typeof raw === 'object') skinPref = { id: typeof raw.id === 'string' ? raw.id : '', all: raw.all === true }; } catch { /* hibás mentés: alapértékek */ }
+  const saveSkinPref = () => { try { rawStorage.setItem('alkony.v1.skin', JSON.stringify(skinPref)); } catch { /* nincs tároló */ } };
+  await skins.loadAll();
+  if (!skins.byId(skinPref.id)) skinPref.id = '';
+  const skinOptions = [];
+  const refreshSkinOptions = () => { skinOptions.length = 0; skinOptions.push({ value: '', label: 'nincs' }, ...skins.list.map(s => ({ value: s.id, label: s.name }))); };
+  refreshSkinOptions();
+  // Egy alapkarakter külseje saját skinnel: a statok és a kart színei maradnak, a figura a betöltött modell.
+  const withSkin = (c, skin) => (skin ? { ...c, model: undefined, driver: skins.key(skin.id), driverYaw: skin.yaw, custom: true, skinName: skin.name } : c);
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file'; fileInput.accept = '.glb,model/gltf-binary'; fileInput.multiple = true; fileInput.hidden = true; fileInput.id = 'skin-file';
+  document.body.append(fileInput);
+  fileInput.addEventListener('change', async () => {
+    const files = fileInput.files;
+    if (!files || !files.length) return;
+    toast('Skinek betöltése…');
+    const res = await skins.addFiles(files);
+    fileInput.value = '';
+    refreshSkinOptions();
+    if (res.added.length && !skinPref.id) { skinPref.id = res.added[0].id; saveSkinPref(); }
+    const heavy = res.added.filter(s => s.triangles > SKIN_LIMITS.warnTriangles);
+    const parts = [];
+    if (res.added.length) parts.push(`${res.added.length} skin betöltve`);
+    if (heavy.length) parts.push(`${heavy.map(s => s.name).join(', ')}: nagyon részletes modell, lassíthat`);
+    if (res.problems.length) parts.push(res.problems.slice(0, 3).join(' · '));
+    toast(parts.join(' · ') || 'Nem volt betölthető fájl.', 6000);
+    if (menus.active) menus.render();
+  });
+
   // A futam emberi résztvevői, legfeljebb négyen. Ha senki más nincs, a billentyűzetes játékos mindig indul.
   function roster() {
     const out = [], used = new Set();
@@ -132,7 +165,15 @@ async function boot() {
     if (localOn || (!ph.length && !padPlayers.size)) { const c = take(settings.character); out.push({ id: 'p1', kind: 'local', name: c.name, char: c.id, stats: c.stats, via: 'billentyűzet' }); }
     for (const idx of padPlayers) { const c = take(null); out.push({ id: 'pad' + idx, kind: 'pad', pad: idx, name: c.name, char: c.id, stats: c.stats, via: `${idx + 1}. kontroller` }); }
     for (const x of ph) { const c = take(x.char); out.push({ id: 'ph-' + x.cid, kind: 'phone', cid: x.cid, name: x.name, char: c.id, stats: c.stats, via: 'telefon' }); }
-    return out.slice(0, cfg.NET.maxPlayers);
+    const people = out.slice(0, cfg.NET.maxPlayers);
+    // saját skin: az első játékos a kiválasztottat kapja; kérésre a többiek sorban a többi betöltött skint
+    const mine = skins.byId(skinPref.id), rest = skins.list.filter(s => s !== mine);
+    people.forEach((h, i) => {
+      const skin = i === 0 ? mine : (skinPref.all && mine ? rest[i - 1] : null);
+      h.look = withSkin(characterById(h.char), skin);
+      if (skin && h.kind !== 'phone') h.name = skin.name;
+    });
+    return people;
   }
   function joinUrl() {
     const u = new URL('play/', location.href);
@@ -188,8 +229,9 @@ async function boot() {
       img.alt = '';
       img.src = new URL(`../../assets/portraits/${encodeURIComponent(ch.id)}.webp`, import.meta.url).href;
       const txt = document.createElement('div');
-      const b = document.createElement('b'); b.textContent = ch.name;
-      const sp = document.createElement('span'); sp.textContent = `${ch.tagline} · ${ch.weightClass}`;
+      const mySkin = skins.byId(skinPref.id);
+      const b = document.createElement('b'); b.textContent = mySkin ? mySkin.name : ch.name;
+      const sp = document.createElement('span'); sp.textContent = mySkin ? `saját skin · ${ch.name} kartjában` : `${ch.tagline} · ${ch.weightClass}`;
       txt.append(b, sp);
       card.append(img, txt);
       el.append(card);
@@ -202,7 +244,20 @@ async function boot() {
       rng('laps', 'Körök száma', 1, 5, 1, v => `${v}`),
       tog('items', 'Tárgydobozok'),
       { kind: 'button', key: 'lobby', label: 'Játékosok és telefonok', value: () => `${roster().length} játékos`, action: () => menus.show('lobby') },
+      { kind: 'button', key: 'skins', label: 'Saját skinek', value: () => (skins.list.length ? `${skins.list.length} betöltve` : 'betöltés fájlból'), action: () => menus.show('skins') },
       { kind: 'button', key: 'settings', label: 'Beállítások', action: () => { settingsBack = 'main'; menus.show('settings'); } },
+    ],
+  });
+  menus.define({
+    id: 'skins', title: 'Saját skinek',
+    note: () => `GLB-modellt tölthetsz be a saját gépedről (legfeljebb ${SKIN_LIMITS.maxFiles} darab). A fájlok a böngésződben maradnak, a játék sehová nem tölti fel őket. Csak olyan modellt használj, amelyhez jogod van.`,
+    rows: [
+      { kind: 'button', key: 'load', label: 'Skin betöltése fájlból (.glb)', action: () => fileInput.click() },
+      { kind: 'option', key: 'skin', label: 'Az én skinem', options: skinOptions, hidden: () => !skins.list.length, get: () => skinPref.id, set: v => { skinPref.id = v; saveSkinPref(); } },
+      { kind: 'option', key: 'yaw', label: 'Forgatás (ha rossz irányba néz)', options: YAWS.map(y => ({ value: y, label: `${y}°` })), hidden: () => !skins.byId(skinPref.id), get: () => (skins.byId(skinPref.id) || { yaw: 0 }).yaw, set: v => { skins.setYaw(skinPref.id, v); } },
+      { kind: 'toggle', key: 'all', label: 'A többi játékos is skint kap', hidden: () => skins.list.length < 2, get: () => skinPref.all, set: v => { skinPref.all = v; saveSkinPref(); } },
+      { kind: 'button', key: 'delete', label: 'A kiválasztott skin törlése', hidden: () => !skins.byId(skinPref.id), value: () => (skins.byId(skinPref.id) || { name: '' }).name, action: async () => { await skins.remove(skinPref.id); skinPref.id = ''; saveSkinPref(); refreshSkinOptions(); menus.show('skins'); toast('A skin törölve erről a gépről.'); } },
+      { kind: 'button', key: 'back', label: 'Vissza', action: () => menus.show('main', 'skins') },
     ],
   });
   menus.define({
@@ -370,7 +425,7 @@ async function boot() {
     });
     for (const rr of session.race.racers) {
       const hi = session.humans.indexOf(rr);
-      const model = createKartModel(characterById(rr.char), hi >= 0 ? PLAYER_COLORS[hi] : null);
+      const model = createKartModel(hi >= 0 && people[hi].look ? people[hi].look : characterById(rr.char), hi >= 0 ? PLAYER_COLORS[hi] : null);
       kartGroup.add(model.root);
       const st = rr.state;
       racers.push({ rr, model, prev: { x: st.x, y: st.y, z: st.z, h: st.h }, render: { x: st.x, y: st.y, z: st.z, h: st.h }, wasBoost: false, shield: null });
@@ -892,6 +947,7 @@ async function boot() {
       if (menus.active === 'pause' && (back || p.pause)) resume();
       else if (menus.active === 'settings' && back) menus.show(settingsBack, 'settings');
       else if (menus.active === 'lobby' && back) menus.show('main', 'lobby');
+      else if (menus.active === 'skins' && back) menus.show('main', 'skins');
       else if (menus.active === 'results' && p.restart) start('race');
     } else if (screen === 'play') {
       if (p.pause) pause();
@@ -917,7 +973,7 @@ async function boot() {
   window.__alkony = {
     get screen() { return screen; }, get paused() { return paused; }, get mode() { return mode; }, get menu() { return menus.active; }, get focus() { return menus.focusKey; },
     get session() { return session; }, get players() { return views.map(v => ({ id: v.rr.id, kind: v.src.kind, name: v.rr.name, place: v.rr.place, lap: v.rr.lap, x: v.rr.state.x, z: v.rr.state.z, speed: v.rr.state.speed })); },
-    get shared() { return shared; }, get roster() { return roster().map(h => ({ id: h.id, kind: h.kind, name: h.name })); }, get phones() { return { status: phones.status, code: phones.code, n: phones.list.length }; }, get joinUrl() { return joinUrl(); }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
+    get shared() { return shared; }, get skins() { return { list: skins.list.map(s => ({ ...s })), selected: skinPref.id, all: skinPref.all }; }, get looks() { return roster().map(h => ({ custom: !!h.look.custom, driver: h.look.driver || '', name: h.name })); }, get roster() { return roster().map(h => ({ id: h.id, kind: h.kind, name: h.name })); }, get phones() { return { status: phones.status, code: phones.code, n: phones.list.length }; }, get joinUrl() { return joinUrl(); }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
     get racerNames() { return racers.map(r => r.rr.name); }, get records() { return records; }, get ghost() { return savedGhost; }, settings, track,
     // vezetési tipp a tesztekhez: merre kell kormányozni és mekkora a kanyartempó
     hint() {

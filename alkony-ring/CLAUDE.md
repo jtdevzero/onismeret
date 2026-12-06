@@ -8,6 +8,7 @@
 - Tesztek: `cd alkony-ring && node --test tests/*.test.mjs` (szabályok), `node tests/browser.cjs` (böngészős végigjátszás, Playwright), `node tests/phone.browser.cjs` (több játékos, telefon).
 - Több játékos: src/net/ (PeerJS-kapcsolat, telefonok kezelése a gép oldalán), play/ + src/phone/ (a telefon oldala). A telefon csak bemenetet küld; minden beérkező üzenetet ellenőrizni kell (src/net/phones.js). Teszt: `node tests/phone.browser.cjs` (`?net=local` átvitellel).
 - A vendor/ mappa (three, peerjs, qrcode) vendorolt, ne módosítsd. A CSP-t ne lazítsd: a telefonos kapcsolathoz csak a 0.peerjs.com van engedélyezve.
+- Saját skinek: src/game/skins.js (helyi GLB → IndexedDB, feltöltés nincs). A betöltő általános; a tesztek a repó CC0 modelljét használják. Felhasználói modellfájl soha nem kerülhet a repóba. Teszt: `node tests/skins.browser.cjs`.
 - Csak saját vagy CC0 asset használható (Kenney, Quaternius – licencfájl a mappájukban). Semmilyen Nintendo-név, -karakter, -modell, -pálya vagy -hang nem kerülhet bele.
 - Mentés: localStorage `alkony.v1.*` kulcsok, mindig védett olvasással (src/game/storage.js). Formátumváltásnál új verziószám.
 - A repó gyökerében lévő AGENTS.md szabályai itt is érvényesek.
