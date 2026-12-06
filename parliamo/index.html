@@ -672,6 +672,27 @@ section[aria-labelledby="practiceRecommended"]>.drills{grid-template-columns:rep
 
 .fc .cloze{font-family:var(--display);font-size:1.45rem;line-height:1.35}
 .gapbox{display:inline-block;min-width:4.5rem;color:var(--cobalt);letter-spacing:.05em}
+
+/* ===== Egységes nézetfejléc, listacsempe és kiemelés ===== */
+/* Az alnézetek címe ugyanakkora, mint a fő nézeteké: címke, serif cím, halvány bevezető. */
+.player h1.label+h2{font-size:2.15rem;letter-spacing:-.035em;line-height:1.15;margin-top:.25rem}
+.player h1.label+h2+p{margin-top:.5rem}
+/* Hiányzó szavas kártya: a megfejtés színnel kiemelve, nem vastagított díszbetűvel. */
+.fc .cloze b{font-weight:400;color:var(--cobalt);background:var(--cobalt-soft);border-radius:.3em;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (max-width:640px){
+  .player h1.label+h2{font-size:1.6rem}
+  /* Ikonos csempék telefonon: ikon balra, szöveg mellette, így egy képernyőn több lehetőség látszik. */
+  .drill:has(>.dico){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.9rem;row-gap:.2rem;align-items:start;padding:1rem 1.1rem}
+  .drill:has(>.dico)>.dico{grid-row:1 / span 5}
+  .drill:has(>.dico)>:not(.dico){grid-column:2}
+}
+/* Szűrők: a két választó telefonon is egymás mellett marad, a címkék a többi űrlapcímkével egyeznek. */
+.card>.grid2:has(>label>select){grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.card>.grid2>label:has(>select),.card>label[for="lSearch"]{display:flex;flex-direction:column;gap:.3rem;color:var(--muted);font-size:.78rem;font-weight:600;min-width:0}
+.card.stack:has(>label[for="lSearch"]){gap:.55rem}
+/* A fő nézetek fejléce ugyanazzal a térközzel: címke, cím, bevezető. */
+.label+h1{margin-top:.3rem}
+h1+p.muted{margin-top:.45rem}
 </style>
 
 <a class="skip" href="#view">Ugrás a tartalomhoz</a>
@@ -5173,7 +5194,7 @@ function renderStats() {
   <div class="row"><button class="btn ghost" data-go="ma">← Kezdőlap</button></div>
   <div class="row" style="justify-content:space-between;align-items:flex-end"><div><span class="label">${LG().name} · haladás</span><h1>Statisztika</h1></div><button class="btn soft" data-go="utlevel">Útlevél · ${LESSONS.filter((_, i) => ls(i) && ls(i).done).length} pecsét</button></div><h2 class="sr-only">Áttekintés</h2>
   <div class="card"><div class="stats">
-    <div class="stat"><span class="label">Megtartás · összes nyelv (30 nap)</span><b class="tnum">${ret === null ? "–" : ret + "%"}</b><span class="small muted">${n} ismétlésből</span></div>
+    <div class="stat"><span class="label">Megtartás (30 nap)</span><b class="tnum">${ret === null ? "–" : ret + "%"}</b><span class="small muted">${n} ismétlésből, minden nyelv</span></div>
     <div class="stat"><span class="label">Ezen a héten</span><b class="tnum">${w1} XP</b><span class="small ${w1 >= w0 ? "" : "muted"}" style="color:var(--${w1 >= w0 ? "ok" : "muted"})">${w0 ? (w1 >= w0 ? "+" : "") + Math.round(((w1 - w0) / w0) * 100) + "% a múlt héthez" : "első hét"}</span></div>
     <div class="stat"><span class="label">Leckék</span><b class="tnum">${ld} / ${LESSONS.length}</b></div>
     <div class="stat"><span class="label">Történetek</span><b class="tnum">${sd} / ${STORIES.length}</b></div>
