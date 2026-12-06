@@ -17,6 +17,7 @@ import { createRenderer, createChaseCamera } from '../view/render.js';
 import { buildTrackMeshes } from '../view/track.js';
 import { createKartModel, preloadModels, registerModel, unregisterModel } from '../view/kart.js';
 import { createSkinStore, YAWS, SKIN_LIMITS, packEntries } from './skins.js';
+import { sourceEntries, convertSource } from './source-pack.js';
 import { readZipIndex, extractEntry } from './zip.js';
 import { createEffects } from '../view/effects.js';
 import { createAudio } from '../view/audio.js';
@@ -170,16 +171,18 @@ async function boot() {
     zipInput.value = '';
     if (!f) return;
     try {
-      const list = packEntries(await readZipIndex(f));
-      if (!list.length) { pack = null; toast('Ebben a csomagban nincs .glb modell. A játék csak GLB-fájlt tud betölteni.', 6000); }
-      else {
-        pack = { blob: f, name: String(f.name || 'csomag').slice(0, 40), list };
-        packSel = 0;
-        packOptions.length = 0;
-        list.forEach((e, i) => packOptions.push({ value: i, label: e.label }));
-        toast(`Csomag megnyitva: ${list.length} modell. Válassz egyet, majd töltsd be.`, 5000);
-      }
-    } catch (e) { pack = null; toast(`A csomag nem nyitható meg: ${e.message}.`, 6000); }
+      if (f.size > 128 * 1024 * 1024) throw Error('A ZIP legfeljebb 128 MB lehet');
+      const index = await readZipIndex(f);
+      const entries = [...packEntries(index), ...sourceEntries(index, SKIN_LIMITS.maxBytes)];
+      if (!entries.length) throw Error('nincs .glb, .dae vagy .obj modell');
+      const newItems = entries.map(it => ({ ...it, blob: f }));
+      const list = [...(pack?.list || []), ...newItems];
+      packSel = list.length - newItems.length;
+      pack = { name: String(f.name).slice(0, 40), list };
+      packOptions.length = 0;
+      list.forEach((it, value) => packOptions.push({ value, label: it.label }));
+      toast(`Csomag hozzáadva: ${newItems.length} modell.`, 5000);
+    } catch (e) { toast(`A csomag nem nyitható meg: ${e.message}.`, 6000); }
     if (menus.active) menus.show('skins', pack ? 'packItem' : 'pack');
   });
   async function loadFromPack() {
@@ -188,8 +191,8 @@ async function boot() {
     if (!it) return;
     toast('Betöltés a csomagból…');
     try {
-      const data = await extractEntry(pack.blob, it.entry, SKIN_LIMITS.maxBytes);
-      const res = await skins.addFiles([{ name: it.entry.name, size: data.byteLength, arrayBuffer: async () => data }]);
+      const data = it.parts ? await convertSource(it.blob, it, SKIN_LIMITS.maxBytes) : await extractEntry(it.blob, it.entry, SKIN_LIMITS.maxBytes);
+      const res = await skins.addFiles([{ name: it.parts ? it.label + ".glb" : it.entry.name, size: data.byteLength, arrayBuffer: async () => data }]);
       refreshSkinOptions();
       if (res.added.length) { skinPref.id = res.added[0].id; saveSkinPref(); }
       toast([res.added.length ? `${res.added[0].name} betöltve és kiválasztva` : '', ...res.problems.slice(0, 2)].filter(Boolean).join(' · '), 6000);
@@ -290,7 +293,7 @@ async function boot() {
   });
   menus.define({
     id: 'skins', title: 'Saját skinek',
-    note: () => `GLB-modellt tölthetsz be a saját gépedről (legfeljebb ${SKIN_LIMITS.maxFiles} darab). A fájlok a böngésződben maradnak, a játék sehová nem tölti fel őket. Csak olyan modellt használj, amelyhez jogod van.`,
+    note: () => `GLB-fájlt vagy GLB/DAE/OBJ modelleket tartalmazó ZIP-et nyithatsz meg a saját gépedről (legfeljebb ${SKIN_LIMITS.maxFiles} darab). A fájlok a böngésződben maradnak, a játék sehová nem tölti fel őket. Csak olyan modellt használj, amelyhez jogod van.`,
     rows: [
       { kind: 'button', key: 'load', label: 'Skin betöltése fájlból (.glb)', action: () => fileInput.click() },
       { kind: 'button', key: 'pack', label: 'Helyi skincsomag megnyitása (.zip)', value: () => (pack ? `${pack.list.length} modell` : ''), action: () => zipInput.click() },

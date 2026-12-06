@@ -41,7 +41,10 @@ export async function extractEntry(blob, entry, maxBytes = 64 * 1024 * 1024) {
   if (u32(head, 0) !== 0x04034b50) throw new Error('sérült csomag');
   const start = entry.offset + 30 + u16(head, 26) + u16(head, 28);
   const raw = blob.slice(start, start + entry.compSize);
-  if (entry.method === 0) return raw.arrayBuffer();
+  if (entry.method === 0) {
+    if (raw.size !== entry.size || raw.size > maxBytes) throw new Error('hibás tárolt fájlméret');
+    return raw.arrayBuffer();
+  }
   const reader = raw.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
   const chunks = [];
   let len = 0;
@@ -52,6 +55,7 @@ export async function extractEntry(blob, entry, maxBytes = 64 * 1024 * 1024) {
     if (len > maxBytes) { reader.cancel(); throw new Error('túl nagy fájl'); }
     chunks.push(value);
   }
+  if (len !== entry.size) throw new Error('hibás kicsomagolt méret');
   const buf = new Uint8Array(len);
   let o = 0;
   for (const c of chunks) { buf.set(c, o); o += c.byteLength; }

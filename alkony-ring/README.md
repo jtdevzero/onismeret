@@ -67,14 +67,13 @@ Amit tudni kell a telefonos kapcsolatról:
 Főmenü → **Saját skinek** → „Skin betöltése fájlból (.glb)”. A betöltött modell a kartban ülő figura helyére kerül;
 a méretét a játék igazítja, a „Forgatás” sorral 90 fokonként elfordítható, ha rossz irányba néz.
 
-- **Helyi skincsomag megnyitása (.zip):** a böngésző helyben olvassa be a ZIP tartalomjegyzékét, a benne lévő .glb
-  modellek név szerint választhatók, és csak a kiválasztott csomagolódik ki és töltődik be. A csomag más fájljai
-  (más formátumú modellek, képek, szöveg) kimaradnak; titkosított és 4 GB-nál nagyobb (ZIP64) csomagot nem olvas.
+- **Helyi skincsomag megnyitása (.zip):** több ZIP is megnyitható egymás után. A kiválasztott GLB közvetlenül betöltődik,
+  a DAE vagy OBJ modell a csomaghoz tartozó helyi anyagokkal és képekkel együtt a böngészőben alakul GLB-vé.
+  [Csomagolás, használat és méretkorlátok](SKIN-IMPORT.md).
 - A fájlok **a böngészőben maradnak** (IndexedDB, eszközönként és böngészőnként külön). A játék sehová nem tölti fel őket,
   és a repóba sem kerülnek. Törlés: „A kiválasztott skin törlése”, vagy a böngésző webhelyadatainak törlése.
-- Csak **.glb** (bináris glTF) tölthető be, fájlonként legfeljebb 25 MB, összesen 40 darab. Más formátumot (FBX, OBJ, DAE)
-  előbb GLB-be kell alakítani, például Blenderrel, beágyazott textúrákkal – a külső textúrafájlra hivatkozó modell
-  szürkén jelenik meg, és a játék ezt jelzi.
+- Önálló fájlként GLB nyitható meg. A tárolt modell legfeljebb 25 MiB, a helyi gyűjtemény legfeljebb 40 pilóta.
+  FBX-et előzetesen exportálj GLB-be beágyazott textúrákkal.
 - Nagyon részletes modellnél (60 ezer háromszög fölött) a játék figyelmeztet, mert lassíthat.
 - Az első játékos a kiválasztott skint kapja; „A többi játékos is skint kap” bekapcsolásával a többiek sorban a többi
   betöltött skint. A statok és a kart az alapkarakteré maradnak.

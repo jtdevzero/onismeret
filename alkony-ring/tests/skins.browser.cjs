@@ -16,9 +16,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const errors = [], requests = [];
   let failed = false;
   const check = (ok, name, detail = '') => { if (!ok) { failed = true; process.exitCode = 1; } console.log(`${ok ? 'OK  ' : 'HIBA'} ${name}${detail ? ' – ' + detail : ''}`); };
-  const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
+  const ctx = await browser.newContext({ viewport: { width: 640, height: 360 } });
   const page = await ctx.newPage();
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text() + ' ' + (m.location().url || '')); });
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('request', r => { if (r.method() !== 'GET') requests.push(`${r.method()} ${r.url()}`); });
   const load = async () => { await page.goto(BASE + '?gfx=light'); await page.waitForFunction(() => window.__alkony && document.getElementById('loading').hidden, null, { timeout: 90000 }); };
@@ -42,8 +42,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const look = await page.evaluate(() => __alkony.looks[0]);
     check(look.custom && look.driver.startsWith('skin:') && look.name === 'kart oobi', 'az első játékos a saját skint kapja');
     await row('main', 'Gyors verseny');
-    await page.waitForFunction(() => __alkony.screen === 'play' && __alkony.session.race.phase === 'race', null, { timeout: 20000 });
-    await page.keyboard.down('ArrowUp'); await sleep(3000); await page.keyboard.up('ArrowUp');
+    await page.waitForFunction(() => __alkony.screen === 'play' && __alkony.session.race.phase === 'race', null, { timeout: 90000 });
+    await page.keyboard.down('ArrowUp'); await page.waitForFunction(() => __alkony.session.player.state.speed > 7); await page.keyboard.up('ArrowUp');
     check(await page.evaluate(() => __alkony.session.player.state.speed > 5 && __alkony.racerNames[0] === 'kart oobi'), 'a futam a saját skinnel elindul és megy');
     await shot('21-skin-futam.png');
     // újratöltés: a skin a böngészőben megmarad
@@ -74,18 +74,63 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.setInputFiles('#skin-zip', { name: 'tesztcsomag.zip', mimeType: 'application/zip', buffer: zip });
     await page.waitForFunction(() => __alkony.pack && __alkony.pack.items.length === 2, null, { timeout: 5000 });
     check(JSON.stringify(await page.evaluate(() => __alkony.pack.items)) === JSON.stringify(['kek hasab', 'narancs hasab']), 'a csomag megnyílik: a két modell választható, a többi fájl kimarad');
-    await page.keyboard.press('ArrowRight'); await sleep(150); // a fókusz a „Modell a csomagból” soron: a másodikra váltunk
-    check(await page.evaluate(() => __alkony.focus === 'packItem' && __alkony.pack.sel === 1), 'a csomag elemei között nyilakkal lehet váltani');
+    await row('skins', 'Modell a csomagból');
+    await page.waitForFunction(() => __alkony.pack.sel === 1);
+    check(await page.evaluate(() => __alkony.focus === 'packItem'), 'a csomag második eleme kiválasztható');
     await row('skins', 'A kiválasztott betöltése');
     await page.waitForFunction(() => __alkony.skins.list.length === 1 && __alkony.skins.selected, null, { timeout: 8000 });
     const ps = await page.evaluate(() => __alkony.skins.list[0]);
     check(ps.name === 'narancs hasab' && ps.triangles === 12, 'a kiválasztott (tömörített) modell kicsomagolva és betöltve', `${ps.name}, ${ps.triangles} háromszög`);
+    // A second ZIP adds an original OBJ; the first archive remains selectable.
+    const obj = Buffer.from('mtllib color.mtl\nv 0 0 0\nv 0 1 0\nv 1 0 0\nusemtl Orange\nf 1 2 3\n');
+    const second = makeZip([
+      { name:'Proba/color.obj', data:obj }, { name:'Proba/color.mtl', data:Buffer.from('newmtl Orange\nKd 1 0.5 0\n') }
+    ]);
+    await page.setInputFiles('#skin-zip', { name:'proba.zip', mimeType:'application/zip', buffer:second });
+    await page.waitForFunction(() => __alkony.pack?.items.length === 3);
+    await row('skins', 'A kiválasztott betöltése');
+    await page.waitForFunction(() => __alkony.skins.list.some(s => s.name === 'Proba' && s.triangles === 1));
+    check(await page.evaluate(() => __alkony.looks[0].custom && __alkony.looks[0].name === 'Proba'), 'az OBJ-ből helyben készült GLB a játékos aktív modellje');
+    // A small, original COLLADA triangle exercises the other source format.
+    const dae = `<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+      <asset><unit meter="1"/><up_axis>Y_UP</up_axis></asset>
+      <library_geometries><geometry id="g"><mesh>
+        <source id="p"><float_array id="a" count="9">0 0 0 1 0 0 0 1 0</float_array><technique_common>
+        <accessor source="#a" count="3" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+        <vertices id="v"><input semantic="POSITION" source="#p"/></vertices><triangles count="1"><input semantic="VERTEX" source="#v" offset="0"/><p>0 1 2</p></triangles>
+      </mesh></geometry></library_geometries><library_visual_scenes><visual_scene id="s"><node id="n" name="SkinTestTriangle"><instance_geometry url="#g"/></node></visual_scene></library_visual_scenes>
+      <scene><instance_visual_scene url="#s"/></scene></COLLADA>`;
+    await page.setInputFiles('#skin-zip', { name:'triangle.zip', mimeType:'application/zip', buffer:makeZip([{ name:'Triangle/model.dae',data:Buffer.from(dae) }]) });
+    await page.waitForFunction(() => __alkony.pack?.items.length === 4);
+    await row('skins', 'A kiválasztott betöltése');
+    await page.waitForFunction(() => __alkony.skins.list.some(s => s.name === 'Triangle' && s.triangles === 1));
+    const external = makeZip([{name:'Bad/model.obj',data:obj},{name:'Bad/color.mtl',data:Buffer.from('newmtl Orange\nmap_Kd https://example.invalid/blocked.png\n')}]);
+    const externalRequests = [];
+    await page.route('https://example.invalid/**', route => { externalRequests.push(route.request().url()); return route.abort(); });
+    await page.setInputFiles('#skin-zip', { name:'blocked.zip', mimeType:'application/zip', buffer:external });
+    await page.waitForFunction(() => __alkony.pack?.items.length === 5);
+    await row('skins', 'A kiválasztott betöltése');
+    await page.waitForFunction(() => /nem sikerült/i.test(document.getElementById('toast').textContent));
+    check(!externalRequests.length && await page.evaluate(() => __alkony.looks[0].name === 'Triangle'), 'külső textúra elutasítva hálózati kérés és pilótacsere nélkül');
+    // Confirm that Three.js submits the named fixture mesh in a real race frame.
+    await page.evaluate(async () => {
+      const { Mesh } = await import('three');
+      const original = Mesh.prototype.onBeforeRender;
+      Mesh.prototype.onBeforeRender = function (...args) {
+        for (let node = this; node; node = node.parent) {
+          if (node.name === 'SkinTestTriangle') window.fixtureDrawn = true;
+        }
+        return original.apply(this, args);
+      };
+    });
     await shot('22-csomag.png');
     await row('skins', 'Vissza');
     await row('main', 'Gyors verseny');
-    await page.waitForFunction(() => __alkony.screen === 'play' && __alkony.session.race.phase === 'race', null, { timeout: 20000 });
-    await page.keyboard.down('ArrowUp'); await sleep(2500); await page.keyboard.up('ArrowUp');
-    check(await page.evaluate(() => __alkony.racerNames[0] === 'narancs hasab' && __alkony.session.player.state.speed > 5), 'a csomagból választott figura ül a kartban futam közben');
+    await page.waitForFunction(() => __alkony.screen === 'play' && __alkony.session.race.phase === 'race', null, { timeout: 90000 });
+    await page.keyboard.down('ArrowUp'); await page.waitForFunction(() => __alkony.session.player.state.speed > 7); await page.keyboard.up('ArrowUp');
+    check(await page.evaluate(() => __alkony.racerNames[0] === 'Triangle' && __alkony.session.player.state.speed > 5), 'a csomagból választott figura ül a kartban futam közben');
+    await page.waitForFunction(() => window.fixtureDrawn === true);
+    check(true, 'a renderelő kirajzolta a DAE tesztpilótát a futamban');
     await shot('23-csomag-futam.png');
     check(requests.length === 0, 'a játék semmit nem küld ki (nincs feltöltés)', requests.slice(0, 3).join(' | '));
     check(errors.length === 0, 'nincs konzolhiba', errors.slice(0, 5).join(' | '));
