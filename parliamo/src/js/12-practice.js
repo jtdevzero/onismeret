@@ -194,6 +194,7 @@ function renderPractice() {
     .filter(k => available.has(k))
     .slice(0, 3);
   const assigned = new Set(PRACTICE_GROUPS.flatMap(g => g[3]));
+  /** @type {any[][]} */
   const groups = PRACTICE_GROUPS.map(g => g.slice());
   const extra = items.filter(d => !assigned.has(d[0])).map(d => d[0]);
   if (extra.length) groups[4] = [...groups[4].slice(0, 3), [...groups[4][3], ...extra]];
@@ -474,7 +475,7 @@ function nextDrill() {
       `<div class="listen">${spkBtn(c.it, "big")}<button class="icon-btn" data-say="${esc(c.it)}" data-slow aria-label="Lassan">${I.slow}</button><span class="small muted">Annyiszor hallgasd meg, ahányszor kell.</span></div>
       <input id="dans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Írd le ${LG().adv}…" aria-label="Diktált mondat"><div id="dfb"></div><button class="btn block" id="dgo">Ellenőrzés</button>`
     );
-    setTimeout(() => say(c.it), 300);
+    sayLater(c.it, 300);
     drillCheckUI(() => {
       const user = $("#dans").value;
       const r = check(user, [c.it], { near: true });
@@ -515,7 +516,7 @@ function nextDrill() {
             nextDrill();
           })
       );
-    if (listen) setTimeout(() => say(w), 300);
+    if (listen) sayLater(w, 300);
     drillCheckUI(() => {
       const r = listen ? { ok: $("#dans").value.trim() === String(n) } : check($("#dans").value, [w]);
       D.n++;
@@ -573,6 +574,7 @@ function dictDiff(target, user, userWords) {
       const key = deacc(norm(w));
       if (userWords.has(key)) return `<span class="hit">${esc(w)}</span>`;
       /* Only guesses that are not already a correct word of the sentence can be a misspelling of this one. */
+      /** @type {number | null} */
       let best = null,
         bd = 99;
       guesses.forEach((g, gi) => {

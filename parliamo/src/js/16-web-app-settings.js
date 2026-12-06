@@ -484,6 +484,7 @@ async function cacheOfflineAsset(file, targets) {
   if (!stored || !stored.ok) throw { code: "offline_asset" };
   return stored;
 }
+/** @param {string[]} languages @param {(done: number, total: number) => void} [onProgress] */
 async function downloadOfflineLanguages(languages, onProgress = () => {}) {
   const selected = [...new Set(languages)].filter(l => Object.prototype.hasOwnProperty.call(LANGS, l));
   if (!selected.length) throw { code: "offline_asset" };

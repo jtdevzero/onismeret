@@ -91,6 +91,9 @@ jobs:
       - name: Kanyar kódformázás (Prettier)
         if: ${{ !cancelled() }}
         run: npm run format:kanyar:check && npx prettier --check "parliamo/src/js/*.js"
+      - name: Parliamo típusellenőrzés (TypeScript, checkJs)
+        if: ${{ !cancelled() }}
+        run: npm run typecheck:parliamo
       - name: Kanyar elemzőmag, tartalom és build
         if: ${{ !cancelled() }}
         run: node --test kanyar/tests/*.test.mjs

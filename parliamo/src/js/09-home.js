@@ -80,6 +80,7 @@ function renderHome() {
     };
   if (IS_WEB) bindWebSettings();
   bindAISetup(view);
+  /** @type {[string, string, (v: string) => any][]} */
   const segs = [
     ["#sTheme", "theme", String],
     ["#sFs", "fs", String],

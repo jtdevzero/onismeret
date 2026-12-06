@@ -39,6 +39,7 @@ function applyLanguageWorld() {
     key = typeof lang === "function" ? lang() : "en",
     l = Object.prototype.hasOwnProperty.call(worlds, key) ? key : "en";
   document.documentElement.dataset.learnLang = l;
+  /** @type {HTMLMetaElement | null} */
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = worlds[l].colour;
 }

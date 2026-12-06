@@ -128,7 +128,10 @@ function drawCard() {
       CS.flip = true;
       drawCard();
     };
-    if (it.dir === "it") setTimeout(() => say(c.it), 200);
+    if (it.dir === "it") {
+      const session = CS;
+      sayLater(c.it, 200, () => CS === session && CS.q[0] === it);
+    }
   } else {
     if (it.dir === "hu") say(c.it);
     view.querySelectorAll("[data-g]").forEach(b => (b.onclick = () => gradeCard(+b.dataset.g)));
