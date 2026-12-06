@@ -58,7 +58,7 @@ function drawChat(){
   if(!T.busy)$("#cin").focus({preventScroll:true});
   const last=$("#chat").lastElementChild;if(last)last.scrollIntoView({block:"nearest"});
 }
-const LVL={A1:"A1: nagyon rövid, egyszerű mondatok, csak jelen idő, gyakori szavak",A2:"A2: egyszerű mondatok, jelen és múlt idő, mindennapi szókincs",B1:"B1: természetes, de világos beszéd, többféle igeidő",B2:"B2: természetes, üzleti helyzetekben is magabiztos nyelvhasználat",C1:"C1: árnyalt, idiomatikus, profi üzleti nyelv"};
+const LVL={A1:"A1: nagyon rövid, egyszerű mondatok, csak jelen idő, gyakori szavak",A2:"A2: egyszerű mondatok, jelen és múlt idő, mindennapi szókincs",B1:"B1: természetes, de világos beszéd, többféle igeidő",B2:"B2: természetes, üzleti helyzetekben is magabiztos nyelvhasználat",C1:"C1: árnyalt, idiomatikus, profi üzleti nyelv",C2:"C2: anyanyelvi szintű, választékos, árnyalatokra és stílusra érzékeny nyelvhasználat"};
 async function sendChat(text){
   const session=T,scenario=session.sc;if(!scenario||session.busy||session.summaryBusy)return;
   const token=session.chatToken=(session.chatToken||0)+1;

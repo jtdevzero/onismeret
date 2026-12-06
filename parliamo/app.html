@@ -2765,7 +2765,7 @@ function drawChat(){
   if(!T.busy)$("#cin").focus({preventScroll:true});
   const last=$("#chat").lastElementChild;if(last)last.scrollIntoView({block:"nearest"});
 }
-const LVL={A1:"A1: nagyon rövid, egyszerű mondatok, csak jelen idő, gyakori szavak",A2:"A2: egyszerű mondatok, jelen és múlt idő, mindennapi szókincs",B1:"B1: természetes, de világos beszéd, többféle igeidő",B2:"B2: természetes, üzleti helyzetekben is magabiztos nyelvhasználat",C1:"C1: árnyalt, idiomatikus, profi üzleti nyelv"};
+const LVL={A1:"A1: nagyon rövid, egyszerű mondatok, csak jelen idő, gyakori szavak",A2:"A2: egyszerű mondatok, jelen és múlt idő, mindennapi szókincs",B1:"B1: természetes, de világos beszéd, többféle igeidő",B2:"B2: természetes, üzleti helyzetekben is magabiztos nyelvhasználat",C1:"C1: árnyalt, idiomatikus, profi üzleti nyelv",C2:"C2: anyanyelvi szintű, választékos, árnyalatokra és stílusra érzékeny nyelvhasználat"};
 async function sendChat(text){
   const session=T,scenario=session.sc;if(!scenario||session.busy||session.summaryBusy)return;
   const token=session.chatToken=(session.chatToken||0)+1;
@@ -4182,7 +4182,7 @@ const seSteps=set=>set.pics?[...set.p1.map(q=>({part:1,q})),{part:2,q:set.pics.q
   :[...set.p1.map(q=>({part:1,q})),{part:2,q:set.cue.q,say:set.cue.say},...set.p3.map(q=>({part:3,q}))];
 function renderExaminer(){stopViews();withExtra("speaking",renderExaminerNow);}
 function renderExaminerNow(){
-  const hist=(S.spk||[]).filter(x=>x.l===lang()).slice(-5).reverse(),D=XT.speak||{ielts:[],cam:[]},cam=SE_FMT==="cam",sets=cam?D.cam:D.ielts;
+  const hist=(S.spk||[]).filter(x=>x.l===lang()&&x.fmt!=="pres").slice(-5).reverse(),D=XT.speak||{ielts:[],cam:[]},cam=SE_FMT==="cam",sets=cam?D.cam:D.ielts;
   subShell(["Gyakorlás",()=>go("gyakorlas")],"Szóbeli vizsgáztató",cam?"Cambridge-jellegű szóbeli vizsga":"IELTS-jellegű szóbeli vizsga",`<span class="seg" id="seFmt"><button data-v="ielts" aria-pressed="${!cam}">IELTS</button><button data-v="cam" aria-pressed="${cam}">B2 First / C1 Advanced</button></span>
     <p class="muted">${cam?"Négyrészes, Cambridge-jellegű gyakorlás: rövid interjú, két kép összehasonlítása, páros feladat (a vizsgázótársat az AI játssza), végül vita.":"Háromrészes, IELTS-jellegű gyakorlás: rövid interjú, kétperces önálló beszéd egy témakártyáról, végül vita."} ${canSpeak()?"Mondd a válaszaidat a mikrofonba, vagy írd be őket.":"Ebben a böngészőben nincs beszédfelismerés, ezért írd be a válaszaidat úgy, ahogy mondanád."} A végén az AI az átirat szókincséről, nyelvtanáról és gondolatmenetéről ad gyakorlási visszajelzést és mintaválaszokat.</p>
     <div class="card stack"><h3>Válassz témát</h3><div class="drills">${sets.map((s,i)=>`<button class="drill" data-se="${i}">${s.pics?`<div class="row" style="gap:.3rem;flex-wrap:nowrap">${["a","b"].map(k=>`<img src="img/${s.pics[k]}.webp" alt="" loading="lazy" style="width:50%;border-radius:8px;aspect-ratio:4/3;object-fit:cover">`).join("")}</div>`:""}<b>${esc(s.t)}</b><span class="small muted">${s.pics?s.level+" · "+esc(s.collab.q):esc(s.cue.q)}</span></button>`).join("")}</div></div>
