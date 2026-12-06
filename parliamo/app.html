@@ -13891,7 +13891,8 @@ function goalRun(act) {
   }
   startDrill(act.drill);
 }
-/* The compact card at the top of the home page: only when a goal is set. */
+/* The compact card on the home page, only when a goal is set. It continues the daily route above it, so the review
+   cards (already the first step of that route) are not listed again. */
 function goalTodayCard() {
   if (lang() !== "en") return "";
   const g = goalOf();
@@ -13899,10 +13900,10 @@ function goalTodayCard() {
   const tasks = goalToday(g),
     P = goalProgress(g),
     days = goalDays(g);
-  return `<section class="card stack" id="goalToday" aria-labelledby="goalTodayTitle"><div class="row" style="justify-content:space-between"><span class="label" id="goalTodayTitle">Mai terv a célodhoz · kb. ${goalMins(g)} perc</span><span class="pill ${days <= 14 ? "bad" : "now"} tnum">${days ? days + " nap" : "ma"}</span></div>
+  return `<section class="card stack" id="goalToday" aria-labelledby="goalTodayTitle"><div class="row" style="justify-content:space-between"><span class="label" id="goalTodayTitle">A mai kör után · a célodhoz</span><span class="pill ${days <= 14 ? "bad" : "now"} tnum">${days ? days + " nap" : "ma"}</span></div>
     <h3>${esc(GOAL_EXAMS[g.exam][0])}</h3>
     <div class="meter" role="img" aria-label="Út a célig: ${P.pct} százalék"><i style="width:${P.pct}%"></i></div><p class="small muted">Út a célig: kb. ${P.pct}% (leckék, készségek, próbavizsgák alapján; tájékoztató becslés)</p>
-    <ul class="stack" style="gap:.45rem;padding-left:0;list-style:none">${tasks.map((x, i) => `<li class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:.5rem"><span class="small">${i + 1}. ${esc(x.label)}${x.opened ? ' <span class="pill ok">megnyitva</span>' : ""}</span><button class="btn ${x.opened ? "ghost" : "soft"}" data-gt="${i}" style="padding:.35rem .7rem;font-size:.85rem;flex:none">${x.opened ? "Újra" : "Indítás"}</button></li>`).join("")}</ul></section>`;
+    <ul class="stack" style="gap:.45rem;padding-left:0;list-style:none">${tasks.map((x, i) => (x.act.cards ? "" : `<li class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:.5rem"><span class="small">${esc(x.label)}${x.opened ? ' <span class="pill ok">megnyitva</span>' : ""}</span><button class="btn ${x.opened ? "ghost" : "soft"}" data-gt="${i}" style="padding:.35rem .7rem;font-size:.85rem;flex:none">${x.opened ? "Újra" : "Indítás"}</button></li>`)).join("")}</ul></section>`;
 }
 const goalOf = () => (S.goal && S.goal.date && GOAL_EXAMS[S.goal.exam] ? S.goal : null);
 /* Whole calendar days until the exam: 0 on the day itself, negative afterwards, whatever the time of day. */

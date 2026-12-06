@@ -1,7 +1,7 @@
 /* Parliamo service worker. GENERÁLT FÁJL (parliamo/build.py), ne szerkeszd kézzel.
    Az app váza és a tananyag telepítéskor a gyorsítótárba kerül; a hangok és képek az első használatkor
    (vagy a Beállítások „Letöltés offline használatra” gombjával). Az AI-kérések nem mennek át rajta. */
-const SHELL = 'parliamo-shell-c3da3d7fa1';
+const SHELL = 'parliamo-shell-604c0efdb0';
 /* A hang- és képgyorsítótár neve állandó; fájlonkénti ujjlenyomat dönti el, mit kell újra letölteni,
    így egy új hangcsomag miatt nem vész el a már letöltött többi. */
 const MEDIA = 'parliamo-media-v2';

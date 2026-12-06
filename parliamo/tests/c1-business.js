@@ -122,12 +122,12 @@ check(data('offline-en.json').reads.filter(r=>r.level==='C2').length===2,'two C2
   /* Learning path: goal, daily plan sized by minutes, progress and task launch. */
   const date=new Date(Date.now()+60*864e5).toISOString().slice(0,10);
   await p.evaluate(d=>{S.goal={exam:'biz',date:d,target:'',mins:10,at:Date.now()};go('home');},date);await p.waitForSelector('#goalToday');
-  check(await p.locator('#goalToday [data-gt]').count()===2,'ten minutes a day gives two tasks on the home page');
+  check(await p.locator('#goalToday [data-gt]').count()===1&&await p.evaluate(()=>goalToday(S.goal).length===2&&!document.querySelector('#goalToday').textContent.includes('Kártyák')),'ten minutes a day gives two tasks; the home card lists the one the daily route does not already cover');
   check(await p.evaluate(()=>{S.goal.mins=40;const a=goalToday(S.goal),b=goalToday(S.goal);return a.length===4&&JSON.stringify(a)===JSON.stringify(b)&&new Set(a.map(x=>x.label)).size===4&&a[0].act.cards===1;}),'forty minutes gives four distinct tasks, stable within the day');
   check(await p.evaluate(()=>{const P=goalProgress(S.goal);return P.pct>=0&&P.pct<=100&&P.parts.length===3&&goalTracks(S.goal).join()==='biz';}),'the path progress of a business goal counts the business track');
   check(await p.evaluate(()=>{const g={exam:'c1a',date:S.goal.date,mins:20};return goalToday(g).length===3&&goalTracks(g).join()==='adv,c1'&&goalMock({exam:'euro'}).join()==='euro-c1';}),'exam goals use the B2 and C1 tracks and their own mocks');
-  await p.evaluate(()=>{go('home');});await p.click('#goalToday [data-gt="0"]');
-  check(await p.evaluate(()=>route==='kartyak'&&S.goal.did.day===today()&&S.goal.did.keys.length===1),'starting a task opens it and marks it for today');
+  await p.evaluate(()=>{go('home');});await p.click('#goalToday [data-gt]');
+  check(await p.evaluate(()=>route!=='home'&&S.goal.did.day===today()&&S.goal.did.keys.length===1),'starting a task opens it and marks it for today');
   await p.evaluate(()=>{S.goal.date='2020-01-01';go('home');});
   check(await p.locator('#goalToday').count()===0,'a past goal date shows no daily plan');
   await p.evaluate(()=>{S.goal=null;});
