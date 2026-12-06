@@ -135,13 +135,11 @@ A patterns 2–5 elem legyen.`;
         S.ai["rep-" + job.language] = {
           at: Date.now(),
           summary: String(r.summary || ""),
-          patterns: (Array.isArray(r.patterns) ? r.patterns : [])
-            .slice(0, 5)
-            .map(p => ({
-              title: String(p.title || ""),
-              explain: String(p.explain || ""),
-              examples: (Array.isArray(p.examples) ? p.examples : []).slice(0, 2).map(String)
-            })),
+          patterns: (Array.isArray(r.patterns) ? r.patterns : []).slice(0, 5).map(p => ({
+            title: String(p.title || ""),
+            explain: String(p.explain || ""),
+            examples: (Array.isArray(p.examples) ? p.examples : []).slice(0, 2).map(String)
+          })),
           drill
         };
         save();

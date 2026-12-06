@@ -22,9 +22,11 @@ const LANGS = {
     hero: "hero-en",
     drills: [
       "mock",
+      "lvl",
       "examiner",
       "present",
       "journal",
+      "mywork",
       "serial",
       "colloc",
       "import",

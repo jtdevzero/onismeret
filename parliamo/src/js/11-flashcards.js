@@ -110,12 +110,14 @@ function drawCard() {
     c = it.c,
     front = it.dir === "it" ? c.it : c.hu,
     back = it.dir === "it" ? c.hu : c.it,
-    prev = S.cards[c.id];
+    prev = S.cards[c.id],
+    cloze = it.dir === "hu" && c.ex && c.gap;
   view.innerHTML = `<div class="player">
     <div class="pbar"><button class="close" id="quit" aria-label="Kilépés">×</button><div class="track"><div class="fill" style="width:${(CS.done / (CS.done + CS.q.length)) * 100}%"></div></div><span class="small muted tnum">${CS.q.length} hátra</span></div>
-    <div class="card fc">${it.isNew ? `<span class="pill now">Új</span>` : ""}<span class="label">${it.dir === "it" ? "Mit jelent?" : "Hogy mondod " + LG().adv + "?"}</span>
-      <div class="front" ${it.dir === "it" ? LA() : ""}>${esc(front)}</div>${it.dir === "it" ? spkBtn(c.it) : ""}
-      ${CS.flip ? `<hr style="width:60%;border:0;border-top:1px solid var(--line)"><div class="back" ${it.dir === "hu" ? LA() : ""}>${esc(back)}</div>${it.dir === "hu" ? spkBtn(c.it) : ""}<button class="btn ghost" id="hardT" aria-pressed="${!!S.hard[c.id]}" style="font-size:.85rem">${S.hard[c.id] ? "★ Nehéz kártya (gyakrabban jön)" : "☆ Megjelölés nehéznek"}</button>` : ""}</div>
+    <div class="card fc">${it.isNew ? `<span class="pill now">Új</span>` : ""}<span class="label">${it.dir === "it" ? "Mit jelent?" : cloze ? "Melyik szó hiányzik?" : "Hogy mondod " + LG().adv + "?"}</span>
+      ${cloze ? `<div class="cloze" ${LA()}>${ctxSentence(c, !CS.flip)}</div><div class="small muted">${esc(front)}</div>` : `<div class="front" ${it.dir === "it" ? LA() : ""}>${esc(front)}</div>`}${it.dir === "it" ? spkBtn(c.it) : ""}
+      ${it.dir === "it" && c.ex && !CS.flip ? `<div class="small" ${LA()}>${ctxSentence(c)}</div>` : ""}
+      ${CS.flip ? `<hr style="width:60%;border:0;border-top:1px solid var(--line)"><div class="back" ${it.dir === "hu" ? LA() : ""}>${esc(back)}</div>${it.dir === "hu" ? spkBtn(c.it) : ""}${cloze ? `<div class="small muted">${esc(c.exhu)}</div>${(c.col || []).length ? `<div class="small" ${LA()}>${c.col.map(esc).join(" · ")}</div>` : ""}` : `<div style="text-align:left">${ctxHtml(c)}</div>`}<button class="btn ghost" id="hardT" aria-pressed="${!!S.hard[c.id]}" style="font-size:.85rem">${S.hard[c.id] ? "★ Nehéz kártya (gyakrabban jön)" : "☆ Megjelölés nehéznek"}</button>` : ""}</div>
     <div class="pfoot">${CS.flip ? `<div class="grades">${["Újra", "Nehéz", "Jó", "Könnyű"].map((l, g) => `<button class="g${g}" data-g="${g}">${l}<small>${ivlLabel(sched(prev, g, c.id))}</small></button>`).join("")}</div><p class="small muted" style="text-align:center">Billentyűk: 1–4</p>` : `<button class="btn block" id="flip">Megfordítás <span class="small" style="opacity:.7">(szóköz)</span></button>`}</div></div>`;
   $("#quit").onclick = () => {
     CS = null;

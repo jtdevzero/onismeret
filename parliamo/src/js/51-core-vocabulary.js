@@ -25,11 +25,31 @@ function rebuildCore() {
         const n = norm(w.it);
         if (have.has(n)) return;
         have.add(n);
-        POOL.push({ id: w.id, it: w.it, hu: w.hu, alt: [], li: OWN_LI(), core: L.level });
+        const card = { id: w.id, it: w.it, hu: w.hu, alt: [], li: OWN_LI(), core: L.level };
+        if (w.ex && w.gap) Object.assign(card, { ex: w.ex, gap: w.gap, exhu: w.exhu || "", col: w.col || [] });
+        POOL.push(card);
       });
     });
   }
   WORDS = POOL.filter(c => !c.ph);
+}
+/* Context for a word: example sentence (the word in bold), its translation and two collocations. */
+function ctxSentence(c, blank) {
+  const i = c.ex.indexOf(c.gap);
+  if (i < 0) return esc(c.ex);
+  return (
+    esc(c.ex.slice(0, i)) +
+    (blank ? '<span class="gapbox" aria-label="hiányzó szó">_____</span>' : `<b>${esc(c.gap)}</b>`) +
+    esc(c.ex.slice(i + c.gap.length))
+  );
+}
+function ctxHtml(c) {
+  if (!c.ex || !c.gap) return "";
+  return `<div class="small" style="margin-top:.2rem" ${LA()}>${ctxSentence(c)}</div><div class="small muted">${esc(c.exhu || "")}</div>${
+    (c.col || []).length
+      ? `<div class="small" style="margin-top:.15rem"><span class="muted">Szókapcsolatok:</span> <span ${LA()}>${c.col.map(esc).join(" · ")}</span></div>`
+      : ""
+  }`;
 }
 function coreSuggest() {
   const v = (S.vsize || []).slice(-1)[0];
@@ -120,7 +140,7 @@ function openCoreList(lv) {
       ? rows
           .map(w => {
             const s = S.cards[w.id];
-            return `<div class="dict-row">${spkBtn(w.it)}<div style="min-width:0"><div class="it" ${LA()}>${esc(w.it)}</div><div class="small muted">${esc(w.hu)}</div></div>${s ? (s.ivl >= 21 ? '<span class="pill ok">megy</span>' : s.due <= t ? '<span class="pill now">esedékes</span>' : '<span class="pill">tanulva</span>') : ""}</div>`;
+            return `<div class="dict-row">${spkBtn(w.it)}<div style="min-width:0"><div class="it" ${LA()}>${esc(w.it)}</div><div class="small muted">${esc(w.hu)}</div>${ctxHtml(w)}</div>${s ? (s.ivl >= 21 ? '<span class="pill ok">megy</span>' : s.due <= t ? '<span class="pill now">esedékes</span>' : '<span class="pill">tanulva</span>') : ""}</div>`;
           })
           .join("") +
         (rows.length === 300 ? `<p class="small muted">Az első 300 találat. Keress rá a többire.</p>` : "")

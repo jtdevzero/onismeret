@@ -47,6 +47,16 @@ const DRILLS = [
     "Kétperces üzleti előadás egy háromdiás vázlatból. Elmondod vagy beírod, az AI a felépítést, a fordulatokat és a hangnemet értékeli, és mintaelőadást ad."
   ],
   [
+    "mywork",
+    "Saját munkám angolul",
+    "Megadod a szakmádat: olvasmány és szerepjáték a saját területedről, és az AI kijavítja a saját e-mailedet vagy előadásszövegedet."
+  ],
+  [
+    "lvl",
+    "Havi szintmérés",
+    "Havonta egy pontozott feladat olvasásból, hallásból, írásból és beszédből, a szintedhez igazítva, „ezt tudod már” leírással."
+  ],
+  [
     "acc",
     "Brit vagy amerikai?",
     "Ugyanaz a mondat két akcentussal: hallás alapján döntsd el, melyiket hallod, és tanuld meg a különbségeket."
@@ -95,7 +105,7 @@ const PRACTICE_GROUPS = [
     "write",
     "Olvasás és írás",
     "Olvasmányok, saját mondatok és szövegek.",
-    ["journal", "import", "wcourse", "read", "ai"]
+    ["journal", "mywork", "import", "wcourse", "read", "ai"]
   ],
   [
     "grammar",
@@ -117,11 +127,11 @@ const PRACTICE_GROUPS = [
       "porpara"
     ]
   ],
-  ["exam", "Vizsga", "Vizsgatípusú gyakorlás, tájékoztató visszajelzéssel.", ["mock", "exam"]]
+  ["exam", "Vizsga", "Vizsgatípusú gyakorlás, tájékoztató visszajelzéssel.", ["lvl", "mock", "exam"]]
 ];
 function practiceAccess(k) {
   const needsAI =
-    ["examiner", "present", "journal", "ai", "import"].includes(k) || (k === "read" && !XT.off.reads.length);
+    ["examiner", "present", "journal", "ai", "import", "mywork"].includes(k) || (k === "read" && !XT.off.reads.length);
   if (needsAI)
     return typeof aiAccessBadge === "function"
       ? aiAccessBadge()
@@ -151,6 +161,8 @@ function practiceTile(item, i, recommended = false) {
       mock: I.star,
       examiner: I.mic,
       present: I.mic,
+      mywork: I.tanar,
+      lvl: I.star,
       journal: I.tanar,
       serial: I.spk,
       colloc: I.kartyak,
@@ -238,6 +250,8 @@ function startDrill(k) {
   if (k === "mock") return renderMocks();
   if (k === "examiner") return renderExaminer();
   if (k === "present") return renderPresent();
+  if (k === "mywork") return renderMyWork();
+  if (k === "lvl") return renderLevelCheck();
   if (k === "journal") return renderJournal();
   if (k === "serial") return renderSerials();
   if (k === "wcourse") return renderWCourse();

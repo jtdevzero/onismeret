@@ -19,7 +19,7 @@ function renderHome() {
     <div class="row"><button class="btn lemon" id="hRound">${finished ? "Mai kör áttekintése" : started ? "Mai gyakorlás folytatása" : "Mai gyakorlás indítása"} →</button><span class="small">Bármikor megállhatsz, innen folytatjuk.</span></div>
   </section>
   <div class="home-summary"><div><b class="tnum">${streak()} nap</b><span>tanulási sorozat</span></div><div><b class="tnum">${doneCount()}</b><span>elvégzett lecke</span></div><div><b class="tnum">${dueList().length}</b><span>esedékes ismétlés</span></div><div><b class="tnum">${S.days[today()] || 0} / ${S.settings.goal}</b><span>mai XP</span></div></div>
-  ${goalTodayCard()}
+  ${goalTodayCard()}${levelCheckCard()}
   <div class="home-secondary">
     ${milestonesCard()}
     <section class="card stack"><span class="label">${L ? "A mai leckéd" : "Leckék"}</span><h3>${esc(L ? L.hu : "Vedd elő, amit gyakorolnál")}</h3><p class="small muted">${esc(L ? L.goal : "A már elvégzett és átugrott leckéket is bármikor újra megnyithatod.")}</p><div><button class="btn ghost" id="hLesson">Lecke megnyitása →</button></div></section>
@@ -72,6 +72,7 @@ function renderHome() {
   bindPlan();
   bindWeek();
   bindGoal(renderHome);
+  bindLevelCheck();
   if ($("#hMiss"))
     $("#hMiss").onclick = () => {
       dailyActive = false;
