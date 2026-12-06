@@ -16,7 +16,8 @@ import { createStepper } from '../sim/stepper.js';
 import { createRenderer, createChaseCamera } from '../view/render.js';
 import { buildTrackMeshes } from '../view/track.js';
 import { createKartModel, preloadModels, registerModel, unregisterModel } from '../view/kart.js';
-import { createSkinStore, YAWS, SKIN_LIMITS } from './skins.js';
+import { createSkinStore, YAWS, SKIN_LIMITS, packEntries } from './skins.js';
+import { readZipIndex, extractEntry } from './zip.js';
 import { createEffects } from '../view/effects.js';
 import { createAudio } from '../view/audio.js';
 import { createSkidMarks } from '../view/skid.js';
@@ -157,6 +158,45 @@ async function boot() {
     if (menus.active) menus.render();
   });
 
+  // Helyi skincsomag (ZIP): a böngésző helyben olvassa be; a kiválasztott modellt csomagolja ki és tölti be.
+  let pack = null;                 // { blob, name, list: [{ entry, label }] }
+  let packSel = 0;
+  const packOptions = [];
+  const zipInput = document.createElement('input');
+  zipInput.type = 'file'; zipInput.accept = '.zip,application/zip'; zipInput.hidden = true; zipInput.id = 'skin-zip';
+  document.body.append(zipInput);
+  zipInput.addEventListener('change', async () => {
+    const f = zipInput.files && zipInput.files[0];
+    zipInput.value = '';
+    if (!f) return;
+    try {
+      const list = packEntries(await readZipIndex(f));
+      if (!list.length) { pack = null; toast('Ebben a csomagban nincs .glb modell. A játék csak GLB-fájlt tud betölteni.', 6000); }
+      else {
+        pack = { blob: f, name: String(f.name || 'csomag').slice(0, 40), list };
+        packSel = 0;
+        packOptions.length = 0;
+        list.forEach((e, i) => packOptions.push({ value: i, label: e.label }));
+        toast(`Csomag megnyitva: ${list.length} modell. Válassz egyet, majd töltsd be.`, 5000);
+      }
+    } catch (e) { pack = null; toast(`A csomag nem nyitható meg: ${e.message}.`, 6000); }
+    if (menus.active) menus.show('skins', pack ? 'packItem' : 'pack');
+  });
+  async function loadFromPack() {
+    if (!pack) return;
+    const it = pack.list[packSel];
+    if (!it) return;
+    toast('Betöltés a csomagból…');
+    try {
+      const data = await extractEntry(pack.blob, it.entry, SKIN_LIMITS.maxBytes);
+      const res = await skins.addFiles([{ name: it.entry.name, size: data.byteLength, arrayBuffer: async () => data }]);
+      refreshSkinOptions();
+      if (res.added.length) { skinPref.id = res.added[0].id; saveSkinPref(); }
+      toast([res.added.length ? `${res.added[0].name} betöltve és kiválasztva` : '', ...res.problems.slice(0, 2)].filter(Boolean).join(' · '), 6000);
+    } catch (e) { toast(`Nem sikerült betölteni: ${e.message}.`, 6000); }
+    if (menus.active) menus.render();
+  }
+
   // A futam emberi résztvevői, legfeljebb négyen. Ha senki más nincs, a billentyűzetes játékos mindig indul.
   function roster() {
     const out = [], used = new Set();
@@ -253,6 +293,9 @@ async function boot() {
     note: () => `GLB-modellt tölthetsz be a saját gépedről (legfeljebb ${SKIN_LIMITS.maxFiles} darab). A fájlok a böngésződben maradnak, a játék sehová nem tölti fel őket. Csak olyan modellt használj, amelyhez jogod van.`,
     rows: [
       { kind: 'button', key: 'load', label: 'Skin betöltése fájlból (.glb)', action: () => fileInput.click() },
+      { kind: 'button', key: 'pack', label: 'Helyi skincsomag megnyitása (.zip)', value: () => (pack ? `${pack.list.length} modell` : ''), action: () => zipInput.click() },
+      { kind: 'option', key: 'packItem', label: 'Modell a csomagból', options: packOptions, hidden: () => !pack, get: () => packSel, set: v => { packSel = v; } },
+      { kind: 'button', key: 'packLoad', label: 'A kiválasztott betöltése a csomagból', hidden: () => !pack, value: () => (pack && pack.list[packSel] ? pack.list[packSel].label : ''), action: () => { loadFromPack(); } },
       { kind: 'option', key: 'skin', label: 'Az én skinem', options: skinOptions, hidden: () => !skins.list.length, get: () => skinPref.id, set: v => { skinPref.id = v; saveSkinPref(); } },
       { kind: 'option', key: 'yaw', label: 'Forgatás (ha rossz irányba néz)', options: YAWS.map(y => ({ value: y, label: `${y}°` })), hidden: () => !skins.byId(skinPref.id), get: () => (skins.byId(skinPref.id) || { yaw: 0 }).yaw, set: v => { skins.setYaw(skinPref.id, v); } },
       { kind: 'toggle', key: 'all', label: 'A többi játékos is skint kap', hidden: () => skins.list.length < 2, get: () => skinPref.all, set: v => { skinPref.all = v; saveSkinPref(); } },
@@ -973,7 +1016,7 @@ async function boot() {
   window.__alkony = {
     get screen() { return screen; }, get paused() { return paused; }, get mode() { return mode; }, get menu() { return menus.active; }, get focus() { return menus.focusKey; },
     get session() { return session; }, get players() { return views.map(v => ({ id: v.rr.id, kind: v.src.kind, name: v.rr.name, place: v.rr.place, lap: v.rr.lap, x: v.rr.state.x, z: v.rr.state.z, speed: v.rr.state.speed })); },
-    get shared() { return shared; }, get skins() { return { list: skins.list.map(s => ({ ...s })), selected: skinPref.id, all: skinPref.all }; }, get looks() { return roster().map(h => ({ custom: !!h.look.custom, driver: h.look.driver || '', name: h.name })); }, get roster() { return roster().map(h => ({ id: h.id, kind: h.kind, name: h.name })); }, get phones() { return { status: phones.status, code: phones.code, n: phones.list.length }; }, get joinUrl() { return joinUrl(); }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
+    get shared() { return shared; }, get pack() { return pack ? { name: pack.name, items: pack.list.map(e => e.label), sel: packSel } : null; }, get skins() { return { list: skins.list.map(s => ({ ...s })), selected: skinPref.id, all: skinPref.all }; }, get looks() { return roster().map(h => ({ custom: !!h.look.custom, driver: h.look.driver || '', name: h.name })); }, get roster() { return roster().map(h => ({ id: h.id, kind: h.kind, name: h.name })); }, get phones() { return { status: phones.status, code: phones.code, n: phones.list.length }; }, get joinUrl() { return joinUrl(); }, get ghostVisible() { return !!(ghostModel && ghostModel.root.visible); }, get pauseNote() { return pauseNote; },
     get racerNames() { return racers.map(r => r.rr.name); }, get records() { return records; }, get ghost() { return savedGhost; }, settings, track,
     // vezetési tipp a tesztekhez: merre kell kormányozni és mekkora a kanyartempó
     hint() {

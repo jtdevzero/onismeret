@@ -67,6 +67,9 @@ Amit tudni kell a telefonos kapcsolatról:
 Főmenü → **Saját skinek** → „Skin betöltése fájlból (.glb)”. A betöltött modell a kartban ülő figura helyére kerül;
 a méretét a játék igazítja, a „Forgatás” sorral 90 fokonként elfordítható, ha rossz irányba néz.
 
+- **Helyi skincsomag megnyitása (.zip):** a böngésző helyben olvassa be a ZIP tartalomjegyzékét, a benne lévő .glb
+  modellek név szerint választhatók, és csak a kiválasztott csomagolódik ki és töltődik be. A csomag más fájljai
+  (más formátumú modellek, képek, szöveg) kimaradnak; titkosított és 4 GB-nál nagyobb (ZIP64) csomagot nem olvas.
 - A fájlok **a böngészőben maradnak** (IndexedDB, eszközönként és böngészőnként külön). A játék sehová nem tölti fel őket,
   és a repóba sem kerülnek. Törlés: „A kiválasztott skin törlése”, vagy a böngésző webhelyadatainak törlése.
 - Csak **.glb** (bináris glTF) tölthető be, fájlonként legfeljebb 25 MB, összesen 40 darab. Más formátumot (FBX, OBJ, DAE)
@@ -126,6 +129,7 @@ szoftveres GL). A képkockaidők ezért nem a valós gépekre jellemzők; a rajz
 - **2026-12-05 (3.)** – 8 játékosig bővítve: 4 fő fölött közös kamera névcímkékkel és állástáblával; a levált telefon
   kikerül a játékoslistából.
 - **2026-12-06** – Saját skinek helyi GLB-fájlból (a böngészőben tárolva, feltöltés nélkül), forgatással és törléssel.
+- **2026-12-06 (2.)** – Helyi skincsomag (ZIP) megnyitása saját, függőség nélküli ZIP-olvasóval; teszt kódból előállított modellel.
 
 ## Checkpoint (ha megszakadna a munka)
 

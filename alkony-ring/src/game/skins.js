@@ -26,6 +26,13 @@ export function looksLikeGlb(buffer) {
   return v.getUint32(0, true) === 0x46546c67 && v.getUint32(4, true) === 2 && v.getUint32(8, true) <= buffer.byteLength;
 }
 
+// Egy megnyitott csomag (ZIP) választható elemei: csak a .glb fájlok, olvasható névvel, név szerint rendezve.
+export function packEntries(index, limits = SKIN_LIMITS) {
+  return index.filter(e => /\.glb$/i.test(e.name) && e.size > 0 && e.size <= limits.maxBytes)
+    .map(e => ({ entry: e, label: skinName(e.name) }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'hu'));
+}
+
 export const YAWS = [0, 90, 180, 270];
 const cleanYaw = y => (YAWS.includes(y) ? y : 0);
 

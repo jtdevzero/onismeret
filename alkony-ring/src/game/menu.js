@@ -52,7 +52,7 @@ export function createMenus(root, { onChange, sound }) {
       const v = row.el.querySelector('.row-value');
       if (row.kind === 'button') v.textContent = row.value ? row.value() : '';
       else if (row.kind === 'toggle') v.textContent = row.get() ? 'Be' : 'Ki';
-      else if (row.kind === 'option') { const o = row.options.find(x => x.value === row.get()) || row.options[0]; v.textContent = `◀ ${o.label} ▶`; }
+      else if (row.kind === 'option') { const o = row.options.find(x => x.value === row.get()) || row.options[0]; v.textContent = o ? `◀ ${o.label} ▶` : ''; }
       else if (row.kind === 'range') { const val = row.get(); v.innerHTML = `<span class="bar"><span style="width:${Math.round((val - row.min) / (row.max - row.min) * 100)}%"></span></span> ${esc(row.format ? row.format(val) : Math.round(val * 100) + '%')}`; }
       row.el.classList.toggle('focus', i === focus);
       row.el.setAttribute('aria-current', i === focus ? 'true' : 'false');
@@ -87,6 +87,7 @@ export function createMenus(root, { onChange, sound }) {
     const row = p.def.rows[focus];
     if (row.kind === 'toggle') row.set(!row.get());
     else if (row.kind === 'option') {
+      if (!row.options.length) return;
       const i = Math.max(0, row.options.findIndex(x => x.value === row.get()));
       row.set(row.options[(i + d + row.options.length) % row.options.length].value);
     } else if (row.kind === 'range') {

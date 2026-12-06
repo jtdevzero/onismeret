@@ -55,6 +55,38 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.waitForFunction(() => __alkony.skins.list.length === 0, null, { timeout: 5000 });
     await load();
     check(await page.evaluate(() => __alkony.skins.list.length === 0 && !__alkony.looks[0].custom), 'törlés után újratöltve sincs meg');
+
+    // ---------- Helyi skincsomag (ZIP) saját, kódból előállított tesztmodellel ----------
+    const { makeTestGlb, makeZip } = require('./testmodel.cjs');
+    const zip = makeZip([
+      { name: 'csomag/', data: Buffer.alloc(0) },
+      { name: 'csomag/narancs hasab.glb', data: makeTestGlb([1, 0.45, 0.1, 1]), deflate: true },
+      { name: 'csomag/kek hasab.glb', data: makeTestGlb([0.1, 0.3, 1, 1]) },
+      { name: 'csomag/leiras.txt', data: Buffer.from('nem modell') },
+    ]);
+    await row('main', 'Saját skinek');
+    await page.setInputFiles('#skin-zip', { name: 'ures.zip', mimeType: 'application/zip', buffer: makeZip([{ name: 'a.txt', data: Buffer.from('x') }]) });
+    await sleep(500);
+    check(await page.evaluate(() => __alkony.pack === null && /nincs \.glb/.test(document.getElementById('toast').textContent)), 'modell nélküli csomag: érthető üzenet');
+    await page.setInputFiles('#skin-zip', { name: 'nem-zip.zip', mimeType: 'application/zip', buffer: Buffer.from('ez nem csomag, csak szöveg, de elég hosszú') });
+    await sleep(500);
+    check(await page.evaluate(() => __alkony.pack === null && /nem nyitható meg/.test(document.getElementById('toast').textContent)), 'hibás csomag: elutasítva, a játék fut tovább');
+    await page.setInputFiles('#skin-zip', { name: 'tesztcsomag.zip', mimeType: 'application/zip', buffer: zip });
+    await page.waitForFunction(() => __alkony.pack && __alkony.pack.items.length === 2, null, { timeout: 5000 });
+    check(JSON.stringify(await page.evaluate(() => __alkony.pack.items)) === JSON.stringify(['kek hasab', 'narancs hasab']), 'a csomag megnyílik: a két modell választható, a többi fájl kimarad');
+    await page.keyboard.press('ArrowRight'); await sleep(150); // a fókusz a „Modell a csomagból” soron: a másodikra váltunk
+    check(await page.evaluate(() => __alkony.focus === 'packItem' && __alkony.pack.sel === 1), 'a csomag elemei között nyilakkal lehet váltani');
+    await row('skins', 'A kiválasztott betöltése');
+    await page.waitForFunction(() => __alkony.skins.list.length === 1 && __alkony.skins.selected, null, { timeout: 8000 });
+    const ps = await page.evaluate(() => __alkony.skins.list[0]);
+    check(ps.name === 'narancs hasab' && ps.triangles === 12, 'a kiválasztott (tömörített) modell kicsomagolva és betöltve', `${ps.name}, ${ps.triangles} háromszög`);
+    await shot('22-csomag.png');
+    await row('skins', 'Vissza');
+    await row('main', 'Gyors verseny');
+    await page.waitForFunction(() => __alkony.screen === 'play' && __alkony.session.race.phase === 'race', null, { timeout: 20000 });
+    await page.keyboard.down('ArrowUp'); await sleep(2500); await page.keyboard.up('ArrowUp');
+    check(await page.evaluate(() => __alkony.racerNames[0] === 'narancs hasab' && __alkony.session.player.state.speed > 5), 'a csomagból választott figura ül a kartban futam közben');
+    await shot('23-csomag-futam.png');
     check(requests.length === 0, 'a játék semmit nem küld ki (nincs feltöltés)', requests.slice(0, 3).join(' | '));
     check(errors.length === 0, 'nincs konzolhiba', errors.slice(0, 5).join(' | '));
   } catch (e) {
