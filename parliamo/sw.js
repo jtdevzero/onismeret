@@ -1,7 +1,7 @@
 /* Parliamo service worker. GENERÁLT FÁJL (parliamo/build.py), ne szerkeszd kézzel.
    Az app váza és a tananyag telepítéskor a gyorsítótárba kerül; a hangok és képek az első használatkor
    (vagy a Beállítások „Letöltés offline használatra” gombjával). Az AI-kérések nem mennek át rajta. */
-const SHELL = 'parliamo-shell-a4fdbca2ec';
+const SHELL = 'parliamo-shell-0f91e8d0b9';
 const MEDIA = 'parliamo-media-d34c45caee';
 const PRECACHE = [
 "./",

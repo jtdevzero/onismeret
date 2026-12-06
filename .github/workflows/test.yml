@@ -90,7 +90,7 @@ jobs:
           node parliamo/tests/c1-business.js
       - name: Kanyar kódformázás (Prettier)
         if: ${{ !cancelled() }}
-        run: npm run format:kanyar:check
+        run: npm run format:kanyar:check && npx prettier --check "parliamo/src/js/*.js"
       - name: Kanyar elemzőmag, tartalom és build
         if: ${{ !cancelled() }}
         run: node --test kanyar/tests/*.test.mjs
