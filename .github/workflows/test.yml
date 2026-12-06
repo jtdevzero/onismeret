@@ -71,6 +71,7 @@ jobs:
           node parliamo/tests/practice-feedback.test.js
           node parliamo/tests/answer-validation.js
           node parliamo/tests/state-offline-reliability.test.js
+          node parliamo/tests/sync-merge-safety.test.js
           node parliamo/tests/ai-lifecycle.js
           node parliamo/tests/learning-continuity.js
           node parliamo/tests/resume-safety.test.js
@@ -86,9 +87,10 @@ jobs:
           node parliamo/tests/secondary-ai-lifecycle.js
           node parliamo/tests/ai-remaining-views.js
           node parliamo/tests/audio-language.test.js
+          node parliamo/tests/c1-business.js
       - name: Kanyar kódformázás (Prettier)
         if: ${{ !cancelled() }}
-        run: npm run format:kanyar:check
+        run: npm run format:kanyar:check && npx prettier --check "parliamo/src/js/*.js"
       - name: Kanyar elemzőmag, tartalom és build
         if: ${{ !cancelled() }}
         run: node --test kanyar/tests/*.test.mjs

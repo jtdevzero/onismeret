@@ -644,3 +644,27 @@ section[aria-labelledby="practiceRecommended"]>.drills{grid-template-columns:rep
   body{background:#fff!important;color:#000!important}
   .report .card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
 }
+
+.fc .cloze{font-family:var(--display);font-size:1.45rem;line-height:1.35}
+.gapbox{display:inline-block;min-width:4.5rem;color:var(--cobalt);letter-spacing:.05em}
+
+/* ===== Egységes nézetfejléc, listacsempe és kiemelés ===== */
+/* Az alnézetek címe ugyanakkora, mint a fő nézeteké: címke, serif cím, halvány bevezető. */
+.player h1.label+h2{font-size:2.15rem;letter-spacing:-.035em;line-height:1.15;margin-top:.25rem}
+.player h1.label+h2+p{margin-top:.5rem}
+/* Hiányzó szavas kártya: a megfejtés színnel kiemelve, nem vastagított díszbetűvel. */
+.fc .cloze b{font-weight:400;color:var(--cobalt);background:var(--cobalt-soft);border-radius:.3em;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (max-width:640px){
+  .player h1.label+h2{font-size:1.6rem}
+  /* Ikonos csempék telefonon: ikon balra, szöveg mellette, így egy képernyőn több lehetőség látszik. */
+  .drill:has(>.dico){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.9rem;row-gap:.2rem;align-items:start;padding:1rem 1.1rem}
+  .drill:has(>.dico)>.dico{grid-row:1 / span 5}
+  .drill:has(>.dico)>:not(.dico){grid-column:2}
+}
+/* Szűrők: a két választó telefonon is egymás mellett marad, a címkék a többi űrlapcímkével egyeznek. */
+.card>.grid2:has(>label>select){grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.card>.grid2>label:has(>select),.card>label[for="lSearch"]{display:flex;flex-direction:column;gap:.3rem;color:var(--muted);font-size:.78rem;font-weight:600;min-width:0}
+.card.stack:has(>label[for="lSearch"]){gap:.55rem}
+/* A fő nézetek fejléce ugyanazzal a térközzel: címke, cím, bevezető. */
+.label+h1{margin-top:.3rem}
+h1+p.muted{margin-top:.45rem}

@@ -142,3 +142,12 @@ test("emlékeztető: minden feliratkozás a saját tanulója állapotát kapja",
   finally { globalThis.fetch = realFetch; }
   assert.deepEqual(asked.sort(), ["main", "u:anna"]);
 });
+
+test("emlékeztető: az éjféli (0 órás) időpont megmarad, a hiányzó vagy hibás óra 18 lesz", async () => {
+  const store = kv();
+  const sub = (id, hour) => ({ subscription: { endpoint: "https://fcm.googleapis.com/fcm/send/" + id, keys: { p256dh: "x", auth: "y" } }, hour, tz: 0 });
+  for (const [id, hour] of [["midnight", 0], ["text", "0"], ["missing", undefined], ["bad", "x"], ["late", 40]]) await subscribe(store, sub(id, hour));
+  const hours = {};
+  for (const { name } of (await store.list({ prefix: "sub:" })).keys) { const rec = await store.get(name, "json"); hours[rec.sub.endpoint.split("/").pop()] = rec.hour; }
+  assert.deepEqual(hours, { midnight: 0, text: 0, missing: 18, bad: 18, late: 23 });
+});

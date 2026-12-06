@@ -8,7 +8,8 @@
   "gen": "Általános angol A1–B1",
   "adv": "Haladó angol B2",
   "c1": "Haladó angol C1",
-  "biz": "Üzleti angol B2–C1"
+  "biz": "Üzleti angol B2–C1",
+  "c2": "Mesterfok C2 (ízelítő)"
  },
  "units": [
   {
@@ -7636,6 +7637,1602 @@
    ]
   },
   {
+   "id": "en-c9",
+   "title": "Advanced passive and causative",
+   "hu": "Haladó szenvedő és műveltető szerkezet",
+   "level": "C1",
+   "track": "c1",
+   "role": "A szomszédoddal beszélgetsz a házfelújításodról és a környéken terjedő hírekről",
+   "grammar": [
+    {
+     "h": "Műveltetés: have és get",
+     "p": "Ha mással végeztetsz el valamit: have vagy get + tárgy + harmadik alak. I had my car serviced. We're getting the roof repaired. A get kötetlenebb. Kellemetlen eseményre is használjuk: She had her phone stolen."
+    },
+    {
+     "h": "Azt mondják róla, hogy…",
+     "p": "A magyar „azt mondják, hogy” angolul gyakran személyes szenvedő szerkezet: He is said to be very rich. Ugyanígy működik a believe, think, report, allege és rumour is: She is believed to live abroad."
+    },
+    {
+     "h": "Múltra utalás: to have + harmadik alak",
+     "p": "Ha a hír korábbi eseményről szól, befejezett főnévi igenév kell: He is thought to have left the country. Szenvedőben: The painting is thought to have been stolen. Személytelen változat: It is reported that…"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c9-w1",
+     "k": "w",
+     "it": "to have something done",
+     "hu": "elvégeztetni valamit"
+    },
+    {
+     "id": "en-c9-w2",
+     "k": "w",
+     "it": "to get something fixed",
+     "hu": "megjavíttatni valamit"
+    },
+    {
+     "id": "en-c9-w3",
+     "k": "w",
+     "it": "to be said to",
+     "hu": "azt mondják róla, hogy"
+    },
+    {
+     "id": "en-c9-w4",
+     "k": "w",
+     "it": "to be rumoured to",
+     "hu": "az a hír járja róla, hogy"
+    },
+    {
+     "id": "en-c9-w5",
+     "k": "w",
+     "it": "to be alleged to",
+     "hu": "azt állítják róla, hogy"
+    },
+    {
+     "id": "en-c9-w6",
+     "k": "w",
+     "it": "reportedly",
+     "hu": "a hírek szerint, állítólag"
+    },
+    {
+     "id": "en-c9-w7",
+     "k": "w",
+     "it": "to be believed to",
+     "hu": "úgy vélik róla, hogy"
+    },
+    {
+     "id": "en-c9-w8",
+     "k": "w",
+     "it": "to commission",
+     "hu": "megrendelni, megbízást adni rá"
+    },
+    {
+     "id": "en-c9-w9",
+     "k": "w",
+     "it": "to service",
+     "hu": "szervizelni, átvizsgálni"
+    },
+    {
+     "id": "en-c9-w10",
+     "k": "w",
+     "it": "to redecorate",
+     "hu": "újrafesteni, kifestetni"
+    },
+    {
+     "id": "en-c9-w11",
+     "k": "w",
+     "it": "a contractor",
+     "hu": "kivitelező, vállalkozó"
+    },
+    {
+     "id": "en-c9-w12",
+     "k": "w",
+     "it": "to be held responsible",
+     "hu": "felelősnek tartják, felelősségre vonják"
+    },
+    {
+     "id": "en-c9-s1",
+     "k": "s",
+     "it": "I had my car serviced before the long journey.",
+     "hu": "A hosszú út előtt átnézettem az autómat."
+    },
+    {
+     "id": "en-c9-s2",
+     "k": "s",
+     "it": "We are getting the kitchen redecorated next month.",
+     "hu": "Jövő hónapban kifestetjük a konyhát."
+    },
+    {
+     "id": "en-c9-s3",
+     "k": "s",
+     "it": "The owner is said to be one of the richest men in the region.",
+     "hu": "A tulajdonosról azt mondják, hogy a környék egyik leggazdagabb embere."
+    },
+    {
+     "id": "en-c9-s4",
+     "k": "s",
+     "it": "The painting is thought to have been stolen during the night.",
+     "hu": "Úgy gondolják, hogy a festményt az éjszaka folyamán lopták el."
+    },
+    {
+     "id": "en-c9-s5",
+     "k": "s",
+     "it": "It is reported that two hundred jobs will be lost.",
+     "hu": "A hírek szerint kétszáz munkahely szűnik meg."
+    },
+    {
+     "id": "en-c9-s6",
+     "k": "s",
+     "it": "She had her bag stolen on the underground.",
+     "hu": "Ellopták a táskáját a metrón."
+    }
+   ],
+   "img": "en-c1"
+  },
+  {
+   "id": "en-c10",
+   "title": "The subjunctive and formal should",
+   "hu": "Kötőmód és a hivatalos should",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy igazgatósági ülésen hivatalos javaslatokat és ajánlásokat fogalmazol meg",
+   "grammar": [
+    {
+     "h": "A kötőmód: ragozatlan ige",
+     "p": "Javaslat, követelés vagy ajánlás után (suggest, recommend, insist, demand, propose) a that-mondatban az ige ragozatlan marad, harmadik személyben is: I suggest that he be present. They insisted that she sign today. Tagadva: that he not be told."
+    },
+    {
+     "h": "It is essential that…",
+     "p": "Ugyanez áll néhány melléknév után: It is essential, vital, crucial vagy imperative that everyone arrive on time. A brit angolban gyakori a should is: It is vital that he should attend."
+    },
+    {
+     "h": "Were to és Should you…",
+     "p": "Hivatalos, kevéssé valószínű feltétel: If the deal were to fail, we would lose everything. If nélkül, fordított szórenddel: Were the deal to fail, … és Should you need any help, please call us."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c10-w1",
+     "k": "w",
+     "it": "imperative",
+     "hu": "elengedhetetlen, feltétlenül szükséges"
+    },
+    {
+     "id": "en-c10-w2",
+     "k": "w",
+     "it": "vital",
+     "hu": "létfontosságú"
+    },
+    {
+     "id": "en-c10-w3",
+     "k": "w",
+     "it": "to insist",
+     "hu": "ragaszkodni hozzá, kitartani mellette"
+    },
+    {
+     "id": "en-c10-w4",
+     "k": "w",
+     "it": "to propose",
+     "hu": "javasolni, indítványozni"
+    },
+    {
+     "id": "en-c10-w5",
+     "k": "w",
+     "it": "to stipulate",
+     "hu": "kikötni, előírni"
+    },
+    {
+     "id": "en-c10-w6",
+     "k": "w",
+     "it": "to urge",
+     "hu": "sürgetni, nyomatékosan kérni"
+    },
+    {
+     "id": "en-c10-w7",
+     "k": "w",
+     "it": "to demand",
+     "hu": "követelni"
+    },
+    {
+     "id": "en-c10-w8",
+     "k": "w",
+     "it": "desirable",
+     "hu": "kívánatos"
+    },
+    {
+     "id": "en-c10-w9",
+     "k": "w",
+     "it": "mandatory",
+     "hu": "kötelező"
+    },
+    {
+     "id": "en-c10-w10",
+     "k": "w",
+     "it": "should the need arise",
+     "hu": "ha szükség lenne rá"
+    },
+    {
+     "id": "en-c10-w11",
+     "k": "w",
+     "it": "if need be",
+     "hu": "ha kell, szükség esetén"
+    },
+    {
+     "id": "en-c10-w12",
+     "k": "w",
+     "it": "to comply with",
+     "hu": "eleget tenni neki, betartani"
+    },
+    {
+     "id": "en-c10-s1",
+     "k": "s",
+     "it": "I suggest that he be given more time to prepare.",
+     "hu": "Azt javaslom, hogy kapjon több időt a felkészülésre."
+    },
+    {
+     "id": "en-c10-s2",
+     "k": "s",
+     "it": "It is essential that every member attend the meeting.",
+     "hu": "Elengedhetetlen, hogy minden tag részt vegyen az ülésen."
+    },
+    {
+     "id": "en-c10-s3",
+     "k": "s",
+     "it": "The board insisted that the report not be published.",
+     "hu": "Az igazgatóság ragaszkodott hozzá, hogy a jelentést ne hozzák nyilvánosságra."
+    },
+    {
+     "id": "en-c10-s4",
+     "k": "s",
+     "it": "Should you need any further information, please contact my assistant.",
+     "hu": "Ha további információra lenne szükséged, fordulj az asszisztensemhez."
+    },
+    {
+     "id": "en-c10-s5",
+     "k": "s",
+     "it": "If the talks were to break down, we would have to start again.",
+     "hu": "Ha a tárgyalások megszakadnának, elölről kellene kezdenünk."
+    },
+    {
+     "id": "en-c10-s6",
+     "k": "s",
+     "it": "We recommend that the contract be signed by Friday.",
+     "hu": "Azt ajánljuk, hogy a szerződést péntekig írják alá."
+    }
+   ],
+   "img": "en-c2"
+  },
+  {
+   "id": "en-c11",
+   "title": "Ellipsis and substitution",
+   "hu": "Kihagyás és helyettesítés",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy kollégáddal ebédelsz, és rövid, természetes válaszokkal reagálsz arra, amit mond",
+   "grammar": [
+    {
+     "h": "So do I, neither do I",
+     "p": "Egyetértésnél nem ismételjük meg a mondatot: so vagy neither + segédige + alany. I love jazz. So do I. I can't swim. Neither can I. A segédige az eredeti mondat igeidejét követi: I've finished. So have I."
+    },
+    {
+     "h": "So és not mint helyettesítő",
+     "p": "A think, hope, suppose, expect és be afraid után a so egy egész mondatot pótol: Is it open? I think so. Tagadva: I hope not, I'm afraid not. Hasonló az if so és az if not, hivatalosabb a do so: Please do so by Friday."
+    },
+    {
+     "h": "Szavak elhagyása",
+     "p": "Segédige vagy to után az ige elmaradhat: She can come, but I can't. He asked me to stay, but I didn't want to. Kötetlen beszédben a mondat eleje is lemaradhat: Seen my keys? Sounds good."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c11-w1",
+     "k": "w",
+     "it": "so do I",
+     "hu": "én is"
+    },
+    {
+     "id": "en-c11-w2",
+     "k": "w",
+     "it": "neither do I",
+     "hu": "én sem"
+    },
+    {
+     "id": "en-c11-w3",
+     "k": "w",
+     "it": "I suppose so",
+     "hu": "gondolom, igen"
+    },
+    {
+     "id": "en-c11-w4",
+     "k": "w",
+     "it": "I hope not",
+     "hu": "remélem, nem"
+    },
+    {
+     "id": "en-c11-w5",
+     "k": "w",
+     "it": "I'm afraid not",
+     "hu": "sajnos nem"
+    },
+    {
+     "id": "en-c11-w6",
+     "k": "w",
+     "it": "if so",
+     "hu": "ha igen"
+    },
+    {
+     "id": "en-c11-w7",
+     "k": "w",
+     "it": "to do so",
+     "hu": "így tenni, megtenni"
+    },
+    {
+     "id": "en-c11-w8",
+     "k": "w",
+     "it": "if not",
+     "hu": "ha nem"
+    },
+    {
+     "id": "en-c11-w9",
+     "k": "w",
+     "it": "the same goes for",
+     "hu": "ugyanez vonatkozik rá is"
+    },
+    {
+     "id": "en-c11-w10",
+     "k": "w",
+     "it": "vice versa",
+     "hu": "és fordítva"
+    },
+    {
+     "id": "en-c11-w11",
+     "k": "w",
+     "it": "not necessarily",
+     "hu": "nem feltétlenül"
+    },
+    {
+     "id": "en-c11-w12",
+     "k": "w",
+     "it": "I expect so",
+     "hu": "valószínűleg igen"
+    },
+    {
+     "id": "en-c11-s1",
+     "k": "s",
+     "it": "I have never been to Scotland, and neither has my brother.",
+     "hu": "Én még sosem jártam Skóciában, és a bátyám sem."
+    },
+    {
+     "id": "en-c11-s2",
+     "k": "s",
+     "it": "Are you free on Thursday? If so, we could have lunch together.",
+     "hu": "Ráérsz csütörtökön? Ha igen, ebédelhetnénk együtt."
+    },
+    {
+     "id": "en-c11-s3",
+     "k": "s",
+     "it": "She asked me to join the committee, but I did not want to.",
+     "hu": "Megkért, hogy lépjek be a bizottságba, de nem akartam."
+    },
+    {
+     "id": "en-c11-s4",
+     "k": "s",
+     "it": "Will the shop be open on Sunday? I do not think so.",
+     "hu": "Nyitva lesz a bolt vasárnap? Nem hiszem."
+    },
+    {
+     "id": "en-c11-s5",
+     "k": "s",
+     "it": "Anyone wishing to leave early should do so quietly.",
+     "hu": "Aki korábban szeretne távozni, csendben tegye."
+    },
+    {
+     "id": "en-c11-s6",
+     "k": "s",
+     "it": "My sister loves spicy food, and so do I.",
+     "hu": "A húgom imádja a csípős ételeket, és én is."
+    }
+   ],
+   "img": "en-c3"
+  },
+  {
+   "id": "en-c12",
+   "title": "Discourse markers",
+   "hu": "Diskurzusjelölők beszédben és írásban",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy baráti vacsorán egy közös ismerősötök új vállalkozásáról mondod el a véleményedet",
+   "grammar": [
+    {
+     "h": "Mire valók?",
+     "p": "A diskurzusjelölők nem a tartalmat, hanem a hozzáállásodat és a gondolatmenetet jelzik: by and large (nagyjából), as a matter of fact (ami azt illeti), at any rate (mindenesetre). Ettől lesz a beszéded folyékony és természetes."
+    },
+    {
+     "h": "Utógondolat és ellenpont",
+     "p": "A mind you utólagos megszorítást vezet be: He is always late. Mind you, he lives far away. Hasonlóan működik a that said és a having said that. A come to think of it hirtelen eszedbe jutott gondolatot jelez."
+    },
+    {
+     "h": "Távolságtartás és enyhítés",
+     "p": "As it were és so to speak: jelzed, hogy a kifejezést nem szó szerint érted. To put it mildly: valójában sokkal erősebben gondolod. Beszédben rövid szünet, írásban vessző választja el őket."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c12-w1",
+     "k": "w",
+     "it": "mind you",
+     "hu": "igaz, persze, bár"
+    },
+    {
+     "id": "en-c12-w2",
+     "k": "w",
+     "it": "as it were",
+     "hu": "úgymond"
+    },
+    {
+     "id": "en-c12-w3",
+     "k": "w",
+     "it": "to put it mildly",
+     "hu": "enyhén szólva"
+    },
+    {
+     "id": "en-c12-w4",
+     "k": "w",
+     "it": "as a matter of fact",
+     "hu": "ami azt illeti"
+    },
+    {
+     "id": "en-c12-w5",
+     "k": "w",
+     "it": "come to think of it",
+     "hu": "most, hogy belegondolok"
+    },
+    {
+     "id": "en-c12-w6",
+     "k": "w",
+     "it": "at any rate",
+     "hu": "mindenesetre"
+    },
+    {
+     "id": "en-c12-w7",
+     "k": "w",
+     "it": "for what it's worth",
+     "hu": "ha számít valamit"
+    },
+    {
+     "id": "en-c12-w8",
+     "k": "w",
+     "it": "so to speak",
+     "hu": "hogy úgy mondjam"
+    },
+    {
+     "id": "en-c12-w9",
+     "k": "w",
+     "it": "incidentally",
+     "hu": "mellesleg, apropó"
+    },
+    {
+     "id": "en-c12-w10",
+     "k": "w",
+     "it": "having said that",
+     "hu": "mindezek ellenére, ezzel együtt"
+    },
+    {
+     "id": "en-c12-w11",
+     "k": "w",
+     "it": "needless to say",
+     "hu": "mondanom sem kell"
+    },
+    {
+     "id": "en-c12-w12",
+     "k": "w",
+     "it": "all the same",
+     "hu": "mégis, ennek ellenére"
+    },
+    {
+     "id": "en-c12-s1",
+     "k": "s",
+     "it": "The hotel was lovely. Mind you, it was not exactly cheap.",
+     "hu": "A szálloda gyönyörű volt. Igaz, nem volt éppen olcsó."
+    },
+    {
+     "id": "en-c12-s2",
+     "k": "s",
+     "it": "He was, as it were, the heart of the whole team.",
+     "hu": "Ő volt, úgymond, az egész csapat szíve."
+    },
+    {
+     "id": "en-c12-s3",
+     "k": "s",
+     "it": "The meeting was a disappointment, to put it mildly.",
+     "hu": "A megbeszélés enyhén szólva csalódás volt."
+    },
+    {
+     "id": "en-c12-s4",
+     "k": "s",
+     "it": "Come to think of it, I have not seen her since the spring.",
+     "hu": "Most, hogy belegondolok, tavasz óta nem láttam."
+    },
+    {
+     "id": "en-c12-s5",
+     "k": "s",
+     "it": "For what it is worth, I thought your speech was excellent.",
+     "hu": "Ha számít valamit, szerintem kiváló volt a beszéded."
+    },
+    {
+     "id": "en-c12-s6",
+     "k": "s",
+     "it": "Needless to say, nobody volunteered to work at the weekend.",
+     "hu": "Mondanom sem kell, senki sem jelentkezett hétvégi munkára."
+    }
+   ],
+   "img": "en-c4"
+  },
+  {
+   "id": "en-c13",
+   "title": "Advanced phrasal verbs",
+   "hu": "Haladó többszavas igék",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy projektzáró megbeszélésen elmeséled, milyen akadályokba ütköztetek, és hogyan oldottátok meg őket",
+   "grammar": [
+    {
+     "h": "Háromrészes igék",
+     "p": "Ige + határozószó + elöljáró: come up against, get round to, look down on. Ezek nem választhatók szét, a tárgy mindig a végére kerül: We came up against a problem. Elöljáró után az ige -ing alakban áll: I never got round to calling her."
+    },
+    {
+     "h": "Elvont jelentés",
+     "p": "A jelentés ritkán található ki a részekből: boil down to (a lényege az, hogy), play down (bagatellizál), make up for (kárpótol). Érdemes egész mondatokban megtanulni őket."
+    },
+    {
+     "h": "Stílus",
+     "p": "A többszavas ige kötetlenebb, a latin eredetű megfelelője hivatalosabb: put up with és tolerate, come up with és devise, do away with és abolish. C1-en mindkettőt ismerned kell, és a helyzethez illőt választanod."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c13-w1",
+     "k": "w",
+     "it": "to come up against",
+     "hu": "beleütközni, szembekerülni vele"
+    },
+    {
+     "id": "en-c13-w2",
+     "k": "w",
+     "it": "to get round to",
+     "hu": "sort keríteni rá"
+    },
+    {
+     "id": "en-c13-w3",
+     "k": "w",
+     "it": "to boil down to",
+     "hu": "a lényege az, arra fut ki"
+    },
+    {
+     "id": "en-c13-w4",
+     "k": "w",
+     "it": "to play down",
+     "hu": "bagatellizálni, kisebbíteni"
+    },
+    {
+     "id": "en-c13-w5",
+     "k": "w",
+     "it": "to do away with",
+     "hu": "megszüntetni, eltörölni"
+    },
+    {
+     "id": "en-c13-w6",
+     "k": "w",
+     "it": "to live up to",
+     "hu": "megfelelni neki, beváltani"
+    },
+    {
+     "id": "en-c13-w7",
+     "k": "w",
+     "it": "to face up to",
+     "hu": "szembenézni vele"
+    },
+    {
+     "id": "en-c13-w8",
+     "k": "w",
+     "it": "to fall back on",
+     "hu": "végső esetben támaszkodni rá"
+    },
+    {
+     "id": "en-c13-w9",
+     "k": "w",
+     "it": "to brush aside",
+     "hu": "félresöpörni, figyelmen kívül hagyni"
+    },
+    {
+     "id": "en-c13-w10",
+     "k": "w",
+     "it": "to make up for",
+     "hu": "kárpótolni érte, ellensúlyozni"
+    },
+    {
+     "id": "en-c13-w11",
+     "k": "w",
+     "it": "to cut back on",
+     "hu": "visszafogni, csökkenteni"
+    },
+    {
+     "id": "en-c13-w12",
+     "k": "w",
+     "it": "to stand up for",
+     "hu": "kiállni mellette"
+    },
+    {
+     "id": "en-c13-s1",
+     "k": "s",
+     "it": "We came up against a number of legal obstacles.",
+     "hu": "Számos jogi akadályba ütköztünk."
+    },
+    {
+     "id": "en-c13-s2",
+     "k": "s",
+     "it": "I never got round to answering his letter.",
+     "hu": "Sosem kerítettem sort arra, hogy válaszoljak a levelére."
+    },
+    {
+     "id": "en-c13-s3",
+     "k": "s",
+     "it": "It all boils down to a lack of trust.",
+     "hu": "Az egész a bizalom hiányára vezethető vissza."
+    },
+    {
+     "id": "en-c13-s4",
+     "k": "s",
+     "it": "The minister tried to play down the seriousness of the crisis.",
+     "hu": "A miniszter igyekezett kisebbíteni a válság súlyosságát."
+    },
+    {
+     "id": "en-c13-s5",
+     "k": "s",
+     "it": "The film did not live up to our expectations.",
+     "hu": "A film nem váltotta be a hozzá fűzött reményeinket."
+    },
+    {
+     "id": "en-c13-s6",
+     "k": "s",
+     "it": "Sooner or later you will have to face up to the truth.",
+     "hu": "Előbb-utóbb szembe kell nézned az igazsággal."
+    }
+   ],
+   "img": "en-c5"
+  },
+  {
+   "id": "en-c14",
+   "title": "Word formation",
+   "hu": "Szóképzés: előtagok és utótagok",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy vezetői értékelésen egy rosszul sikerült projekt tanulságait elemzed",
+   "grammar": [
+    {
+     "h": "Előtagok",
+     "p": "over- (túl sok): overestimate, overcrowded. under- (túl kevés): underestimate, underpaid. out- (felülmúl): outperform, outnumber. mis- (rosszul, tévesen): misjudge, misleading."
+    },
+    {
+     "h": "Igeképzők: -ify, -ise, -en",
+     "p": "Melléknévből vagy főnévből igét képeznek: simple és simplify, clear és clarify, priority és prioritise, wide és widen. A brit helyesírás többnyire -ise, az amerikai -ize."
+    },
+    {
+     "h": "Szócsaládok",
+     "p": "Egy tőből több szófaj is születik: likely, likelihood, unlikely; child, childhood, childish; broad, breadth, broaden. Főnévképzők: -hood, -ship, -ness, -ity. Ha megtanulsz egy szót, tanuld meg a családját is."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c14-w1",
+     "k": "w",
+     "it": "to overestimate",
+     "hu": "túlbecsülni"
+    },
+    {
+     "id": "en-c14-w2",
+     "k": "w",
+     "it": "to underestimate",
+     "hu": "alábecsülni"
+    },
+    {
+     "id": "en-c14-w3",
+     "k": "w",
+     "it": "to outperform",
+     "hu": "jobban teljesíteni nála"
+    },
+    {
+     "id": "en-c14-w4",
+     "k": "w",
+     "it": "to outnumber",
+     "hu": "számbeli fölényben lenni vele szemben"
+    },
+    {
+     "id": "en-c14-w5",
+     "k": "w",
+     "it": "to misjudge",
+     "hu": "rosszul megítélni"
+    },
+    {
+     "id": "en-c14-w6",
+     "k": "w",
+     "it": "misleading",
+     "hu": "félrevezető"
+    },
+    {
+     "id": "en-c14-w7",
+     "k": "w",
+     "it": "to simplify",
+     "hu": "egyszerűsíteni"
+    },
+    {
+     "id": "en-c14-w8",
+     "k": "w",
+     "it": "to intensify",
+     "hu": "fokozni, fokozódni"
+    },
+    {
+     "id": "en-c14-w9",
+     "k": "w",
+     "it": "adulthood",
+     "hu": "felnőttkor"
+    },
+    {
+     "id": "en-c14-w10",
+     "k": "w",
+     "it": "likelihood",
+     "hu": "valószínűség"
+    },
+    {
+     "id": "en-c14-w11",
+     "k": "w",
+     "it": "a misconception",
+     "hu": "tévhit"
+    },
+    {
+     "id": "en-c14-w12",
+     "k": "w",
+     "it": "to broaden",
+     "hu": "szélesíteni, bővíteni"
+    },
+    {
+     "id": "en-c14-s1",
+     "k": "s",
+     "it": "We seriously underestimated the cost of the project.",
+     "hu": "Súlyosan alábecsültük a projekt költségét."
+    },
+    {
+     "id": "en-c14-s2",
+     "k": "s",
+     "it": "The smaller firm outperformed all of its rivals last year.",
+     "hu": "A kisebb cég tavaly minden vetélytársánál jobban teljesített."
+    },
+    {
+     "id": "en-c14-s3",
+     "k": "s",
+     "it": "The advertisement was misleading, so it had to be withdrawn.",
+     "hu": "A hirdetés félrevezető volt, ezért vissza kellett vonni."
+    },
+    {
+     "id": "en-c14-s4",
+     "k": "s",
+     "it": "The storm is expected to intensify overnight.",
+     "hu": "A vihar várhatóan felerősödik az éjszaka folyamán."
+    },
+    {
+     "id": "en-c14-s5",
+     "k": "s",
+     "it": "There is little likelihood of the law being changed.",
+     "hu": "Kevés a valószínűsége annak, hogy megváltoztatják a törvényt."
+    },
+    {
+     "id": "en-c14-s6",
+     "k": "s",
+     "it": "We need to simplify the process and broaden our customer base.",
+     "hu": "Egyszerűsítenünk kell a folyamatot, és bővítenünk kell az ügyfélkörünket."
+    }
+   ],
+   "img": "en-c6"
+  },
+  {
+   "id": "en-c15",
+   "title": "Shifting register",
+   "hu": "Regiszterváltás: hivatalos, semleges, laza",
+   "level": "C1",
+   "track": "c1",
+   "role": "Ugyanazt a kérést előbb a főnöködnek, aztán egy közeli kollégádnak mondod el",
+   "grammar": [
+    {
+     "h": "Három szint",
+     "p": "Ugyanaz a tartalom háromféleképpen hangzik: hivatalosan We regret to inform you that…, semlegesen I'm sorry, but…, lazán Bad news, I'm afraid… A helyzet és a hallgató dönti el, melyik illik."
+    },
+    {
+     "h": "Hogyan lesz hivatalosabb?",
+     "p": "Latin eredetű ige a vonzatos helyett (request, nem ask for; notify, nem let know), teljes alakok összevonás helyett, és személytelen szerkezet: It would be appreciated if…"
+    },
+    {
+     "h": "Tompítás és lazítás",
+     "p": "Tompítani múlt idővel és feltételes móddal lehet: I was wondering if…, Would you mind…? Lazán rövidebb a mondat és több a vonzatos ige: Fancy a coffee? Give me a shout."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c15-w1",
+     "k": "w",
+     "it": "to request",
+     "hu": "kérni, kérvényezni (hivatalos)"
+    },
+    {
+     "id": "en-c15-w2",
+     "k": "w",
+     "it": "to notify",
+     "hu": "értesíteni (hivatalos)"
+    },
+    {
+     "id": "en-c15-w3",
+     "k": "w",
+     "it": "to hold off",
+     "hu": "várni valamivel, halasztani (laza)"
+    },
+    {
+     "id": "en-c15-w4",
+     "k": "w",
+     "it": "to defer",
+     "hu": "elhalasztani, későbbre tenni (hivatalos)"
+    },
+    {
+     "id": "en-c15-w5",
+     "k": "w",
+     "it": "to get in touch",
+     "hu": "jelentkezni, felvenni a kapcsolatot"
+    },
+    {
+     "id": "en-c15-w6",
+     "k": "w",
+     "it": "to tone down",
+     "hu": "tompítani, visszafogni"
+    },
+    {
+     "id": "en-c15-w7",
+     "k": "w",
+     "it": "blunt",
+     "hu": "nyers, szókimondó"
+    },
+    {
+     "id": "en-c15-w8",
+     "k": "w",
+     "it": "colloquial",
+     "hu": "köznyelvi, társalgási"
+    },
+    {
+     "id": "en-c15-w9",
+     "k": "w",
+     "it": "without delay",
+     "hu": "haladéktalanul (hivatalos)"
+    },
+    {
+     "id": "en-c15-w10",
+     "k": "w",
+     "it": "to give someone a shout",
+     "hu": "szólni valakinek (laza)"
+    },
+    {
+     "id": "en-c15-w11",
+     "k": "w",
+     "it": "to be swamped",
+     "hu": "ki sem látszani a munkából (laza)"
+    },
+    {
+     "id": "en-c15-w12",
+     "k": "w",
+     "it": "regrettably",
+     "hu": "sajnálatos módon"
+    },
+    {
+     "id": "en-c15-s1",
+     "k": "s",
+     "it": "We regret to inform you that the position has been filled.",
+     "hu": "Sajnálattal értesítünk, hogy az állást betöltötték."
+    },
+    {
+     "id": "en-c15-s2",
+     "k": "s",
+     "it": "I was wondering if you could send me the figures by Friday.",
+     "hu": "Azon gondolkodtam, el tudnád-e küldeni péntekig a számokat."
+    },
+    {
+     "id": "en-c15-s3",
+     "k": "s",
+     "it": "Give me a shout when you are free and we will sort it out.",
+     "hu": "Szólj, amikor ráérsz, és elintézzük."
+    },
+    {
+     "id": "en-c15-s4",
+     "k": "s",
+     "it": "It would be appreciated if you could notify us without delay.",
+     "hu": "Hálásak lennénk, ha haladéktalanul értesítenél minket."
+    },
+    {
+     "id": "en-c15-s5",
+     "k": "s",
+     "it": "Sorry, I am completely swamped, so can we hold off until Monday?",
+     "hu": "Bocs, ki sem látszom a munkából, szóval várhatunk vele hétfőig?"
+    },
+    {
+     "id": "en-c15-s6",
+     "k": "s",
+     "it": "That email sounds rather blunt, so you might want to tone it down.",
+     "hu": "Az az e-mail elég nyersen hangzik, érdemes lenne tompítanod rajta."
+    }
+   ],
+   "img": "en-c7"
+  },
+  {
+   "id": "en-c16",
+   "title": "Mixed and advanced conditionals",
+   "hu": "Vegyes és haladó feltételes mondatok",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy barátoddal arról beszélgetsz, hogyan alakult volna az életed, ha máshogy döntesz",
+   "grammar": [
+    {
+     "h": "Vegyes idősíkok",
+     "p": "Múltbeli feltétel, jelenbeli következmény: If I had taken that job, I would be living in Leeds now. Fordítva is megy: If she were more careful, she wouldn't have lost the keys."
+    },
+    {
+     "h": "but for és had it not been for",
+     "p": "Mindkettő azt jelenti: ha nem lett volna. But for your help, I would have given up. Had it not been for the rain, we would have walked. Hivatalos, írott stílusú szerkezetek."
+    },
+    {
+     "h": "Más kötőszavak if helyett",
+     "p": "provided that és as long as feltételt szab, supposing elképzelt helyzetet vet fel, otherwise pedig a különben megfelelője: Supposing you won, what would you do?"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c16-w1",
+     "k": "w",
+     "it": "but for",
+     "hu": "ha nem lett volna, valami nélkül"
+    },
+    {
+     "id": "en-c16-w2",
+     "k": "w",
+     "it": "had it not been for",
+     "hu": "ha nem lett volna"
+    },
+    {
+     "id": "en-c16-w3",
+     "k": "w",
+     "it": "provided that",
+     "hu": "feltéve, hogy"
+    },
+    {
+     "id": "en-c16-w4",
+     "k": "w",
+     "it": "supposing",
+     "hu": "tegyük fel, hogy"
+    },
+    {
+     "id": "en-c16-w5",
+     "k": "w",
+     "it": "on condition that",
+     "hu": "azzal a feltétellel, hogy"
+    },
+    {
+     "id": "en-c16-w6",
+     "k": "w",
+     "it": "in the event of",
+     "hu": "valami esetén, ha bekövetkezik"
+    },
+    {
+     "id": "en-c16-w7",
+     "k": "w",
+     "it": "hypothetical",
+     "hu": "feltételezett, elméleti"
+    },
+    {
+     "id": "en-c16-w8",
+     "k": "w",
+     "it": "hindsight",
+     "hu": "utólagos bölcsesség"
+    },
+    {
+     "id": "en-c16-w9",
+     "k": "w",
+     "it": "to turn out",
+     "hu": "alakulni, kiderülni"
+    },
+    {
+     "id": "en-c16-w10",
+     "k": "w",
+     "it": "a turning point",
+     "hu": "fordulópont"
+    },
+    {
+     "id": "en-c16-w11",
+     "k": "w",
+     "it": "to be better off",
+     "hu": "jobban járni, jobb helyzetben lenni"
+    },
+    {
+     "id": "en-c16-w12",
+     "k": "w",
+     "it": "to take for granted",
+     "hu": "természetesnek venni"
+    },
+    {
+     "id": "en-c16-s1",
+     "k": "s",
+     "it": "If I had studied medicine, I would be a doctor by now.",
+     "hu": "Ha orvosit végeztem volna, mostanra orvos lennék."
+    },
+    {
+     "id": "en-c16-s2",
+     "k": "s",
+     "it": "But for your advice, I would have made a terrible mistake.",
+     "hu": "A tanácsod nélkül szörnyű hibát követtem volna el."
+    },
+    {
+     "id": "en-c16-s3",
+     "k": "s",
+     "it": "Had it not been for the delay, we would never have met.",
+     "hu": "Ha nincs az a késés, soha nem találkoztunk volna."
+    },
+    {
+     "id": "en-c16-s4",
+     "k": "s",
+     "it": "You can borrow the car provided that you bring it back by six.",
+     "hu": "Elviheted az autót, feltéve, hogy hatra visszahozod."
+    },
+    {
+     "id": "en-c16-s5",
+     "k": "s",
+     "it": "Supposing they offered you the post, would you move abroad?",
+     "hu": "Tegyük fel, hogy felajánlják az állást: külföldre költöznél?"
+    },
+    {
+     "id": "en-c16-s6",
+     "k": "s",
+     "it": "If she were less stubborn, she would have apologised long ago.",
+     "hu": "Ha kevésbé lenne makacs, már rég bocsánatot kért volna."
+    }
+   ],
+   "img": "en-c8"
+  },
+  {
+   "id": "en-c17",
+   "title": "Participle clauses",
+   "hu": "Igeneves szerkezetek és rövidített mellékmondatok",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy értekezlet után írásos összefoglalót készítesz, és tömören, választékosan fogalmazol",
+   "grammar": [
+    {
+     "h": "Jelen és befejezett igenév",
+     "p": "Az -ing alak egyidejű cselekvést vagy okot fejez ki: Not knowing the answer, I kept quiet. A having és a harmadik alak korábbi cselekvést jelöl: Having read the report, she called a meeting."
+    },
+    {
+     "h": "Szenvedő igenév",
+     "p": "A harmadik alak szenvedő jelentésű: Faced with rising costs, the firm cut jobs. Written in haste, the letter was full of errors. Az igenév alanya mindig azonos a főmondatéval."
+    },
+    {
+     "h": "Rövidített vonatkozó mellékmondat",
+     "p": "A which were és a who is elhagyható: the issues raised yesterday, anyone wishing to attend, the people concerned. Így tömörebb és írottabb a szöveg."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c17-w1",
+     "k": "w",
+     "it": "having finished",
+     "hu": "miután befejezte"
+    },
+    {
+     "id": "en-c17-w2",
+     "k": "w",
+     "it": "faced with",
+     "hu": "szembesülve valamivel"
+    },
+    {
+     "id": "en-c17-w3",
+     "k": "w",
+     "it": "given that",
+     "hu": "tekintve, hogy"
+    },
+    {
+     "id": "en-c17-w4",
+     "k": "w",
+     "it": "bearing in mind",
+     "hu": "szem előtt tartva"
+    },
+    {
+     "id": "en-c17-w5",
+     "k": "w",
+     "it": "generally speaking",
+     "hu": "általánosságban szólva"
+    },
+    {
+     "id": "en-c17-w6",
+     "k": "w",
+     "it": "judging by",
+     "hu": "valamiből ítélve"
+    },
+    {
+     "id": "en-c17-w7",
+     "k": "w",
+     "it": "the issues raised",
+     "hu": "a felvetett kérdések"
+    },
+    {
+     "id": "en-c17-w8",
+     "k": "w",
+     "it": "the people concerned",
+     "hu": "az érintettek"
+    },
+    {
+     "id": "en-c17-w9",
+     "k": "w",
+     "it": "compared with",
+     "hu": "valamihez képest"
+    },
+    {
+     "id": "en-c17-w10",
+     "k": "w",
+     "it": "weather permitting",
+     "hu": "ha az időjárás engedi"
+    },
+    {
+     "id": "en-c17-w11",
+     "k": "w",
+     "it": "to compile",
+     "hu": "összeállítani"
+    },
+    {
+     "id": "en-c17-w12",
+     "k": "w",
+     "it": "concise",
+     "hu": "tömör, lényegre törő"
+    },
+    {
+     "id": "en-c17-s1",
+     "k": "s",
+     "it": "Having finished the draft, she sent it to the whole team.",
+     "hu": "Miután befejezte a vázlatot, elküldte az egész csapatnak."
+    },
+    {
+     "id": "en-c17-s2",
+     "k": "s",
+     "it": "Faced with so much criticism, the minister resigned.",
+     "hu": "A sok kritikával szembesülve a miniszter lemondott."
+    },
+    {
+     "id": "en-c17-s3",
+     "k": "s",
+     "it": "Not wanting to offend anyone, he chose his words carefully.",
+     "hu": "Mivel senkit sem akart megbántani, gondosan megválogatta a szavait."
+    },
+    {
+     "id": "en-c17-s4",
+     "k": "s",
+     "it": "The issues raised at the meeting will be discussed next week.",
+     "hu": "Az értekezleten felvetett kérdéseket jövő héten beszéljük meg."
+    },
+    {
+     "id": "en-c17-s5",
+     "k": "s",
+     "it": "Judging by her expression, the interview went rather well.",
+     "hu": "Az arckifejezéséből ítélve elég jól sikerült az interjú."
+    },
+    {
+     "id": "en-c17-s6",
+     "k": "s",
+     "it": "Anyone wishing to attend should register before the end of May.",
+     "hu": "Aki részt szeretne venni, május vége előtt regisztráljon."
+    }
+   ],
+   "img": "en-c1"
+  },
+  {
+   "id": "en-c18",
+   "title": "Describing data, cause and effect",
+   "hu": "Tudományos nyelv: adatok, ok és okozat",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy egyetemi szemináriumon ismerteted a kutatásod adatait, és megmagyarázod az okokat",
+   "grammar": [
+    {
+     "h": "Változás leírása",
+     "p": "Melléknév és főnév, vagy ige és határozó: a sharp rise, a steady decline, a slight dip; rose sharply, fell steadily. Az elöljárók: a rise of ten per cent, a rise in unemployment."
+    },
+    {
+     "h": "Ok és okozat",
+     "p": "Az okra mutat: stem from, be attributed to, owing to. A következményre: lead to, result in, give rise to. Vigyázz az irányra: Stress results in illness, illness results from stress."
+    },
+    {
+     "h": "Arány és összefüggés",
+     "p": "account for a rész arányát vagy magyarázatát adja: Exports account for a third of income. A correlate with együttjárást jelent, nem okságot, ezért óvatosan fogalmazz: The data suggest that…"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c18-w1",
+     "k": "w",
+     "it": "to account for",
+     "hu": "kitenni valamennyit, megmagyarázni"
+    },
+    {
+     "id": "en-c18-w2",
+     "k": "w",
+     "it": "to stem from",
+     "hu": "eredni, fakadni valamiből"
+    },
+    {
+     "id": "en-c18-w3",
+     "k": "w",
+     "it": "to correlate with",
+     "hu": "összefüggni, együtt járni valamivel"
+    },
+    {
+     "id": "en-c18-w4",
+     "k": "w",
+     "it": "a sharp rise",
+     "hu": "meredek emelkedés"
+    },
+    {
+     "id": "en-c18-w5",
+     "k": "w",
+     "it": "a steady decline",
+     "hu": "egyenletes csökkenés"
+    },
+    {
+     "id": "en-c18-w6",
+     "k": "w",
+     "it": "to fluctuate",
+     "hu": "ingadozni"
+    },
+    {
+     "id": "en-c18-w7",
+     "k": "w",
+     "it": "to plateau",
+     "hu": "megállapodni egy szinten, stagnálni"
+    },
+    {
+     "id": "en-c18-w8",
+     "k": "w",
+     "it": "to peak",
+     "hu": "tetőzni, csúcspontot elérni"
+    },
+    {
+     "id": "en-c18-w9",
+     "k": "w",
+     "it": "to be attributed to",
+     "hu": "valaminek tulajdonítható"
+    },
+    {
+     "id": "en-c18-w10",
+     "k": "w",
+     "it": "to give rise to",
+     "hu": "előidézni, kiváltani"
+    },
+    {
+     "id": "en-c18-w11",
+     "k": "w",
+     "it": "a contributing factor",
+     "hu": "hozzájáruló tényező"
+    },
+    {
+     "id": "en-c18-w12",
+     "k": "w",
+     "it": "negligible",
+     "hu": "elhanyagolható"
+    },
+    {
+     "id": "en-c18-s1",
+     "k": "s",
+     "it": "Young adults account for almost half of all users.",
+     "hu": "A fiatal felnőttek teszik ki az összes felhasználó csaknem felét."
+    },
+    {
+     "id": "en-c18-s2",
+     "k": "s",
+     "it": "The problem stems from a lack of investment in training.",
+     "hu": "A probléma a képzésbe való befektetés hiányából fakad."
+    },
+    {
+     "id": "en-c18-s3",
+     "k": "s",
+     "it": "There was a sharp rise in energy prices over the winter.",
+     "hu": "A tél folyamán meredeken emelkedtek az energiaárak."
+    },
+    {
+     "id": "en-c18-s4",
+     "k": "s",
+     "it": "Sleep quality correlates closely with academic performance.",
+     "hu": "Az alvás minősége szorosan összefügg a tanulmányi teljesítménnyel."
+    },
+    {
+     "id": "en-c18-s5",
+     "k": "s",
+     "it": "The decline can be attributed to changes in consumer habits.",
+     "hu": "A csökkenés a fogyasztói szokások változásának tulajdonítható."
+    },
+    {
+     "id": "en-c18-s6",
+     "k": "s",
+     "it": "Demand peaked in July and then plateaued in the autumn.",
+     "hu": "A kereslet júliusban tetőzött, majd ősszel megállapodott egy szinten."
+    }
+   ],
+   "img": "en-b22"
+  },
+  {
+   "id": "en-c19",
+   "title": "Disagreeing diplomatically",
+   "hu": "Vita és udvarias ellentmondás",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy vitaesten az ellenfeled álláspontjával szállsz szembe, de végig udvarias maradsz",
+   "grammar": [
+    {
+     "h": "Előbb elismerés, aztán ellenérv",
+     "p": "A diplomatikus ellentmondás két lépés: I take your point, but…, I see where you're coming from, however… Előbb jelzed, hogy meghallgattad a másikat, csak utána jön a saját érved."
+    },
+    {
+     "h": "Udvarias bevezetők",
+     "p": "With respect, …, I'm not sure I'd go along with that, I beg to differ. Vigyázz: a With all due respect után gyakran éles kritika jön, ezért a hangsúlyon sok múlik."
+    },
+    {
+     "h": "A vita terelése",
+     "p": "Visszakérdezés: Wouldn't you agree that…? Pontosítás: That's not quite what I meant. Lezárás, ha nem juttok közös nevezőre: Let's agree to disagree."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c19-w1",
+     "k": "w",
+     "it": "I take your point",
+     "hu": "értem, amit mondasz, van benne igazság"
+    },
+    {
+     "id": "en-c19-w2",
+     "k": "w",
+     "it": "with respect",
+     "hu": "tisztelettel, már megbocsáss"
+    },
+    {
+     "id": "en-c19-w3",
+     "k": "w",
+     "it": "to concede",
+     "hu": "elismerni, engedni"
+    },
+    {
+     "id": "en-c19-w4",
+     "k": "w",
+     "it": "to counter",
+     "hu": "ellenérvvel válaszolni, cáfolni"
+    },
+    {
+     "id": "en-c19-w5",
+     "k": "w",
+     "it": "to beg to differ",
+     "hu": "más véleményen lenni (udvariasan)"
+    },
+    {
+     "id": "en-c19-w6",
+     "k": "w",
+     "it": "a valid point",
+     "hu": "jogos felvetés"
+    },
+    {
+     "id": "en-c19-w7",
+     "k": "w",
+     "it": "to play devil's advocate",
+     "hu": "az ördög ügyvédjét játszani"
+    },
+    {
+     "id": "en-c19-w8",
+     "k": "w",
+     "it": "common ground",
+     "hu": "közös nevező"
+    },
+    {
+     "id": "en-c19-w9",
+     "k": "w",
+     "it": "to agree to disagree",
+     "hu": "megegyezni abban, hogy nem értünk egyet"
+    },
+    {
+     "id": "en-c19-w10",
+     "k": "w",
+     "it": "to miss the point",
+     "hu": "félreérteni a lényeget"
+    },
+    {
+     "id": "en-c19-w11",
+     "k": "w",
+     "it": "a sweeping statement",
+     "hu": "elnagyolt általánosítás"
+    },
+    {
+     "id": "en-c19-w12",
+     "k": "w",
+     "it": "to refute",
+     "hu": "megcáfolni"
+    },
+    {
+     "id": "en-c19-s1",
+     "k": "s",
+     "it": "I take your point, but I think you are overlooking the cost.",
+     "hu": "Értem, amit mondasz, de szerintem figyelmen kívül hagyod a költségeket."
+    },
+    {
+     "id": "en-c19-s2",
+     "k": "s",
+     "it": "With respect, that is not quite what the figures show.",
+     "hu": "Már megbocsáss, de a számok nem egészen ezt mutatják."
+    },
+    {
+     "id": "en-c19-s3",
+     "k": "s",
+     "it": "I see where you are coming from, but I beg to differ.",
+     "hu": "Értem, honnan közelítesz, de más véleményen vagyok."
+    },
+    {
+     "id": "en-c19-s4",
+     "k": "s",
+     "it": "That is a valid point, although it does not apply in every case.",
+     "hu": "Ez jogos felvetés, bár nem minden esetben érvényes."
+    },
+    {
+     "id": "en-c19-s5",
+     "k": "s",
+     "it": "Let me play devil's advocate for a moment.",
+     "hu": "Hadd játsszam egy pillanatra az ördög ügyvédjét."
+    },
+    {
+     "id": "en-c19-s6",
+     "k": "s",
+     "it": "We will have to agree to disagree on this one.",
+     "hu": "Ebben a kérdésben nem fogunk egyetérteni, hagyjuk ennyiben."
+    }
+   ],
+   "img": "en-c3"
+  },
+  {
+   "id": "en-c20",
+   "title": "Nuances of future and time",
+   "hu": "A jövő idő árnyalatai",
+   "level": "C1",
+   "track": "c1",
+   "role": "Egy projekt ütemtervéről egyeztetsz, és megbecsülöd, mi mikorra készül el",
+   "grammar": [
+    {
+     "h": "Közeli és ütemezett jövő",
+     "p": "be about to: mindjárt megtörténik (The film is about to start). be due to: menetrend vagy terv szerint esedékes (The train is due to arrive at noon). be to: hivatalos bejelentés (The minister is to visit Cardiff)."
+    },
+    {
+     "h": "Bizonyosság és valószínűség",
+     "p": "be bound to: szinte biztosan bekövetkezik (She is bound to notice). be likely to: valószínű. be on the verge of és be on the brink of: a küszöbén áll valaminek, sokszor drámai helyzetben."
+    },
+    {
+     "h": "Folyamatos befejezett jövő",
+     "p": "will have been és -ing: azt mondja meg, mióta fog tartani valami egy jövőbeli időpontban. By June, I will have been working here for ten years. Szinte mindig by vagy for áll mellette."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-c20-w1",
+     "k": "w",
+     "it": "to be about to",
+     "hu": "éppen készülni valamire, mindjárt megtenni"
+    },
+    {
+     "id": "en-c20-w2",
+     "k": "w",
+     "it": "to be due to",
+     "hu": "esedékes, a terv szerint megtörténik"
+    },
+    {
+     "id": "en-c20-w3",
+     "k": "w",
+     "it": "to be bound to",
+     "hu": "szinte biztosan megtörténik"
+    },
+    {
+     "id": "en-c20-w4",
+     "k": "w",
+     "it": "on the verge of",
+     "hu": "valaminek a küszöbén, határán"
+    },
+    {
+     "id": "en-c20-w5",
+     "k": "w",
+     "it": "on the brink of",
+     "hu": "valaminek a szélén, küszöbén"
+    },
+    {
+     "id": "en-c20-w6",
+     "k": "w",
+     "it": "imminent",
+     "hu": "küszöbön álló, közelgő"
+    },
+    {
+     "id": "en-c20-w7",
+     "k": "w",
+     "it": "forthcoming",
+     "hu": "közelgő, hamarosan megjelenő"
+    },
+    {
+     "id": "en-c20-w8",
+     "k": "w",
+     "it": "in the foreseeable future",
+     "hu": "belátható időn belül"
+    },
+    {
+     "id": "en-c20-w9",
+     "k": "w",
+     "it": "sooner or later",
+     "hu": "előbb-utóbb"
+    },
+    {
+     "id": "en-c20-w10",
+     "k": "w",
+     "it": "in due course",
+     "hu": "a maga idejében, idővel"
+    },
+    {
+     "id": "en-c20-w11",
+     "k": "w",
+     "it": "to be set to",
+     "hu": "várhatóan megtesz valamit"
+    },
+    {
+     "id": "en-c20-w12",
+     "k": "w",
+     "it": "for the time being",
+     "hu": "egyelőre"
+    },
+    {
+     "id": "en-c20-s1",
+     "k": "s",
+     "it": "Hurry up, the meeting is about to begin.",
+     "hu": "Siess, mindjárt kezdődik a megbeszélés."
+    },
+    {
+     "id": "en-c20-s2",
+     "k": "s",
+     "it": "The new bridge is due to open next spring.",
+     "hu": "Az új hidat a tervek szerint jövő tavasszal adják át."
+    },
+    {
+     "id": "en-c20-s3",
+     "k": "s",
+     "it": "He is bound to find out the truth sooner or later.",
+     "hu": "Előbb-utóbb szinte biztosan megtudja az igazságot."
+    },
+    {
+     "id": "en-c20-s4",
+     "k": "s",
+     "it": "By the end of this year, I will have been teaching for two decades.",
+     "hu": "Az év végére már két évtizede fogok tanítani."
+    },
+    {
+     "id": "en-c20-s5",
+     "k": "s",
+     "it": "The two companies are on the verge of signing a deal.",
+     "hu": "A két cég a megállapodás aláírásának küszöbén áll."
+    },
+    {
+     "id": "en-c20-s6",
+     "k": "s",
+     "it": "I was about to call you when your message arrived.",
+     "hu": "Éppen hívni akartalak, amikor megjött az üzeneted."
+    }
+   ],
+   "img": "en-c4"
+  },
+  {
    "id": "en-b1",
    "level": "B2",
    "track": "biz",
@@ -9026,6 +10623,2432 @@
      "hu": "Mára fejezzük be."
     }
    ]
+  },
+  {
+   "id": "en-b11",
+   "title": "Sales & offers",
+   "hu": "Értékesítés és ajánlatok",
+   "level": "B2",
+   "track": "biz",
+   "role": "Árajánlatot mutatsz be egy érdeklődő ügyfélnek, aki drágának találja a csomagot",
+   "grammar": [
+    {
+     "h": "Igényfelmérő kérdések",
+     "p": "Először kérdezz, csak utána ajánlj. Nyitott kérdésekkel indíts: What are you hoping to achieve? · How do you handle this at the moment? · What would the ideal solution look like?"
+    },
+    {
+     "h": "Ajánlat feltételes móddal",
+     "p": "Az engedményt mindig feltételhez kösd: If you sign for two years, we can offer ten per cent off. · We could include training, provided that you order by Friday. A would és a could udvariasabb, mint a will és a can."
+    },
+    {
+     "h": "A lezárás nyelve",
+     "p": "Ne erőltesd, hanem kérdezz rá a következő lépésre: How does that sound? · Shall I send over the paperwork? · What would it take to move forward?"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b11-w1",
+     "k": "w",
+     "it": "a quote",
+     "hu": "árajánlat"
+    },
+    {
+     "id": "en-b11-w2",
+     "k": "w",
+     "it": "a prospect",
+     "hu": "potenciális ügyfél"
+    },
+    {
+     "id": "en-b11-w3",
+     "k": "w",
+     "it": "a sales pitch",
+     "hu": "értékesítési bemutató"
+    },
+    {
+     "id": "en-b11-w4",
+     "k": "w",
+     "it": "to tailor",
+     "hu": "testre szabni"
+    },
+    {
+     "id": "en-b11-w5",
+     "k": "w",
+     "it": "a volume discount",
+     "hu": "mennyiségi kedvezmény"
+    },
+    {
+     "id": "en-b11-w6",
+     "k": "w",
+     "it": "to upsell",
+     "hu": "drágább vagy bővebb csomagot eladni"
+    },
+    {
+     "id": "en-b11-w7",
+     "k": "w",
+     "it": "a decision-maker",
+     "hu": "döntéshozó"
+    },
+    {
+     "id": "en-b11-w8",
+     "k": "w",
+     "it": "payment terms",
+     "hu": "fizetési feltételek"
+    },
+    {
+     "id": "en-b11-w9",
+     "k": "w",
+     "it": "to close a deal",
+     "hu": "üzletet megkötni"
+    },
+    {
+     "id": "en-b11-w10",
+     "k": "w",
+     "it": "the sales pipeline",
+     "hu": "értékesítési tölcsér; a folyamatban lévő üzletek"
+    },
+    {
+     "id": "en-b11-w11",
+     "k": "w",
+     "it": "to sign off on",
+     "hu": "jóváhagyni"
+    },
+    {
+     "id": "en-b11-w12",
+     "k": "w",
+     "it": "a renewal",
+     "hu": "megújítás; hosszabbítás"
+    },
+    {
+     "id": "en-b11-s1",
+     "k": "s",
+     "it": "I'll send you a detailed quote by the end of the week.",
+     "hu": "A hét végéig küldök egy részletes árajánlatot."
+    },
+    {
+     "id": "en-b11-s2",
+     "k": "s",
+     "it": "The quote is valid for thirty days.",
+     "hu": "Az árajánlat harminc napig érvényes."
+    },
+    {
+     "id": "en-b11-s3",
+     "k": "s",
+     "it": "We can offer a volume discount if you order more than fifty licences.",
+     "hu": "Mennyiségi kedvezményt tudunk adni, ha ötvennél több licencet rendeltek."
+    },
+    {
+     "id": "en-b11-s4",
+     "k": "s",
+     "it": "Who else is involved in the decision on your side?",
+     "hu": "Ki vesz még részt a döntésben a ti oldalatokon?"
+    },
+    {
+     "id": "en-b11-s5",
+     "k": "s",
+     "it": "Many of our clients add the support package at this stage.",
+     "hu": "Sok ügyfelünk ezen a ponton kéri hozzá a támogatási csomagot is."
+    },
+    {
+     "id": "en-b11-s6",
+     "k": "s",
+     "it": "What would it take to close the deal this month?",
+     "hu": "Mi kellene ahhoz, hogy még ebben a hónapban megkössük az üzletet?"
+    }
+   ],
+   "img": "pod-en-p26"
+  },
+  {
+   "id": "en-b12",
+   "title": "Handling complaints",
+   "hu": "Ügyfélpanaszok kezelése",
+   "level": "B2",
+   "track": "biz",
+   "role": "Egy feldúlt ügyfél hív, mert a rendszer két napja nem működik, neked kell megnyugtatnod és megoldást ajánlanod",
+   "grammar": [
+    {
+     "h": "Bocsánatkérés és felelősségvállalás",
+     "p": "Kérj elnézést konkrétan, kifogások nélkül: I'm really sorry about the delay. · You're absolutely right, this should not have happened. · I apologise on behalf of the team. Kerüld a but szót a bocsánatkérés után."
+    },
+    {
+     "h": "Megoldás felajánlása",
+     "p": "Mondd meg, mit teszel és mikorra: What I can do is… · Let me look into this and call you back within the hour. · As a goodwill gesture, we would like to… A határidő megnyugtatja az ügyfelet."
+    },
+    {
+     "h": "Eszkaláció udvariasan",
+     "p": "Ha nem te döntesz, ne háríts, hanem vidd tovább: I'll escalate this to my manager straight away. · I'll stay on this personally. Soha ne mondd: That's not my job."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b12-w1",
+     "k": "w",
+     "it": "to apologise",
+     "hu": "elnézést kérni"
+    },
+    {
+     "id": "en-b12-w2",
+     "k": "w",
+     "it": "an inconvenience",
+     "hu": "kellemetlenség"
+    },
+    {
+     "id": "en-b12-w3",
+     "k": "w",
+     "it": "to look into",
+     "hu": "utánanézni; kivizsgálni"
+    },
+    {
+     "id": "en-b12-w4",
+     "k": "w",
+     "it": "to resolve",
+     "hu": "megoldani; rendezni"
+    },
+    {
+     "id": "en-b12-w5",
+     "k": "w",
+     "it": "to escalate",
+     "hu": "eszkalálni; magasabb szintre vinni"
+    },
+    {
+     "id": "en-b12-w6",
+     "k": "w",
+     "it": "a goodwill gesture",
+     "hu": "jóindulatú gesztus; méltányossági engedmény"
+    },
+    {
+     "id": "en-b12-w7",
+     "k": "w",
+     "it": "to compensate",
+     "hu": "kártalanítani"
+    },
+    {
+     "id": "en-b12-w8",
+     "k": "w",
+     "it": "the root cause",
+     "hu": "a kiváltó ok"
+    },
+    {
+     "id": "en-b12-w9",
+     "k": "w",
+     "it": "to bear with someone",
+     "hu": "türelemmel lenni valaki iránt"
+    },
+    {
+     "id": "en-b12-w10",
+     "k": "w",
+     "it": "a workaround",
+     "hu": "áthidaló megoldás"
+    },
+    {
+     "id": "en-b12-w11",
+     "k": "w",
+     "it": "to reassure",
+     "hu": "megnyugtatni"
+    },
+    {
+     "id": "en-b12-w12",
+     "k": "w",
+     "it": "to waive",
+     "hu": "elengedni (díjat)"
+    },
+    {
+     "id": "en-b12-s1",
+     "k": "s",
+     "it": "I'm really sorry about the inconvenience this has caused.",
+     "hu": "Nagyon sajnálom a kellemetlenséget, amit ez okozott."
+    },
+    {
+     "id": "en-b12-s2",
+     "k": "s",
+     "it": "You're absolutely right, this should not have happened.",
+     "hu": "Teljesen igazad van, ennek nem lett volna szabad megtörténnie."
+    },
+    {
+     "id": "en-b12-s3",
+     "k": "s",
+     "it": "Let me look into this and call you back within the hour.",
+     "hu": "Hadd nézzek utána, és egy órán belül visszahívlak."
+    },
+    {
+     "id": "en-b12-s4",
+     "k": "s",
+     "it": "As a goodwill gesture, we would like to waive this month's fee.",
+     "hu": "Jóindulatunk jeléül szeretnénk elengedni az e havi díjat."
+    },
+    {
+     "id": "en-b12-s5",
+     "k": "s",
+     "it": "I'll escalate this to our technical lead straight away.",
+     "hu": "Azonnal továbbítom ezt a műszaki vezetőnknek."
+    },
+    {
+     "id": "en-b12-s6",
+     "k": "s",
+     "it": "In the meantime, here is a workaround you can use.",
+     "hu": "Addig is mutatok egy áthidaló megoldást, amit használhatsz."
+    }
+   ],
+   "img": "pod-en-p27"
+  },
+  {
+   "id": "en-b13",
+   "title": "Recruitment & interviews",
+   "hu": "Toborzás és állásinterjú",
+   "level": "B2",
+   "track": "biz",
+   "role": "Te vagy az interjúztató, és egy jelöltet hallgatsz meg egy projektmenedzseri pozícióra",
+   "grammar": [
+    {
+     "h": "Kompetenciaalapú kérdések",
+     "p": "Múltbeli, konkrét helyzetre kérdezz: Tell me about a time when… · Can you give me an example of…? · Describe a situation where you had to… A válaszban a helyzetet, a tettet és az eredményt keresd."
+    },
+    {
+     "h": "Visszakérdezés",
+     "p": "Ha a válasz általános, kérdezz tovább: What was your role in that, specifically? · What was the outcome? · What would you do differently now? A specifically szó udvariasan jelzi, hogy részleteket vársz."
+    },
+    {
+     "h": "Gyakorlati tudnivalók tisztázása",
+     "p": "Semleges, udvarias kérdések: How long is your notice period? · What are your salary expectations? · When would you be able to start? A zárás: Do you have any questions for us?"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b13-w1",
+     "k": "w",
+     "it": "a vacancy",
+     "hu": "üres álláshely"
+    },
+    {
+     "id": "en-b13-w2",
+     "k": "w",
+     "it": "a job description",
+     "hu": "munkaköri leírás"
+    },
+    {
+     "id": "en-b13-w3",
+     "k": "w",
+     "it": "to shortlist",
+     "hu": "szűkített listára tenni"
+    },
+    {
+     "id": "en-b13-w4",
+     "k": "w",
+     "it": "a candidate",
+     "hu": "jelölt"
+    },
+    {
+     "id": "en-b13-w5",
+     "k": "w",
+     "it": "a hiring manager",
+     "hu": "a felvételről döntő vezető"
+    },
+    {
+     "id": "en-b13-w6",
+     "k": "w",
+     "it": "a track record",
+     "hu": "eddigi eredmények; szakmai múlt"
+    },
+    {
+     "id": "en-b13-w7",
+     "k": "w",
+     "it": "a notice period",
+     "hu": "felmondási idő"
+    },
+    {
+     "id": "en-b13-w8",
+     "k": "w",
+     "it": "salary expectations",
+     "hu": "fizetési igény"
+    },
+    {
+     "id": "en-b13-w9",
+     "k": "w",
+     "it": "a probation period",
+     "hu": "próbaidő"
+    },
+    {
+     "id": "en-b13-w10",
+     "k": "w",
+     "it": "to onboard",
+     "hu": "betanítani; beilleszteni (új munkatársat)"
+    },
+    {
+     "id": "en-b13-w11",
+     "k": "w",
+     "it": "transferable skills",
+     "hu": "más területen is hasznosítható készségek"
+    },
+    {
+     "id": "en-b13-w12",
+     "k": "w",
+     "it": "to make an offer",
+     "hu": "ajánlatot tenni"
+    },
+    {
+     "id": "en-b13-s1",
+     "k": "s",
+     "it": "We have shortlisted five candidates for the second round.",
+     "hu": "Öt jelöltet választottunk ki a második körre."
+    },
+    {
+     "id": "en-b13-s2",
+     "k": "s",
+     "it": "Tell me about a time when you had to deal with a difficult client.",
+     "hu": "Mesélj egy olyan esetről, amikor nehéz ügyféllel kellett bánnod."
+    },
+    {
+     "id": "en-b13-s3",
+     "k": "s",
+     "it": "What was your role in that, specifically?",
+     "hu": "Egészen pontosan mi volt ebben a te szereped?"
+    },
+    {
+     "id": "en-b13-s4",
+     "k": "s",
+     "it": "How long is your notice period?",
+     "hu": "Mennyi a felmondási időd?"
+    },
+    {
+     "id": "en-b13-s5",
+     "k": "s",
+     "it": "What are your salary expectations?",
+     "hu": "Mekkora a fizetési igényed?"
+    },
+    {
+     "id": "en-b13-s6",
+     "k": "s",
+     "it": "We are hoping to make an offer by the end of next week.",
+     "hu": "Reményeink szerint a jövő hét végéig ajánlatot teszünk."
+    }
+   ]
+  },
+  {
+   "id": "en-b14",
+   "title": "Contracts & legal basics",
+   "hu": "Szerződések és jogi alapok",
+   "level": "C1",
+   "track": "biz",
+   "role": "Egy szállítói szerződés tervezetét egyezteted az ügyfél jogászával, és két pontot módosítani szeretnél",
+   "grammar": [
+    {
+     "h": "Shall és may a szerződésben",
+     "p": "A jogi angolban a shall kötelezettséget jelent, a may jogosultságot: The Supplier shall deliver the goods within thirty days. · Either party may terminate the agreement. Beszédben ugyanezt így mondod: The supplier has to… · Either side can…"
+    },
+    {
+     "h": "Formális kötőszavak",
+     "p": "A szerződések kedvelt fordulatai: in the event of (ha bekövetkezik) · subject to (valamitől függően) · unless otherwise agreed (eltérő megállapodás hiányában) · notwithstanding (valami ellenére). Érdemes felismerni őket, de e-mailben az egyszerűbb if és unless is megfelel."
+    },
+    {
+     "h": "Módosítás kérése udvariasan",
+     "p": "Ne követelj, hanem javasolj: We would be more comfortable if the liability were capped. · Could we add an amendment to cover this? · We have some reservations about clause seven."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b14-w1",
+     "k": "w",
+     "it": "a clause",
+     "hu": "szerződési pont; kikötés"
+    },
+    {
+     "id": "en-b14-w2",
+     "k": "w",
+     "it": "liability",
+     "hu": "felelősség (jogi, anyagi)"
+    },
+    {
+     "id": "en-b14-w3",
+     "k": "w",
+     "it": "to terminate",
+     "hu": "felmondani; megszüntetni"
+    },
+    {
+     "id": "en-b14-w4",
+     "k": "w",
+     "it": "legally binding",
+     "hu": "jogilag kötelező erejű"
+    },
+    {
+     "id": "en-b14-w5",
+     "k": "w",
+     "it": "a non-disclosure agreement",
+     "hu": "titoktartási megállapodás"
+    },
+    {
+     "id": "en-b14-w6",
+     "k": "w",
+     "it": "a breach of contract",
+     "hu": "szerződésszegés"
+    },
+    {
+     "id": "en-b14-w7",
+     "k": "w",
+     "it": "to be liable for",
+     "hu": "felelősséggel tartozni valamiért"
+    },
+    {
+     "id": "en-b14-w8",
+     "k": "w",
+     "it": "an amendment",
+     "hu": "szerződésmódosítás"
+    },
+    {
+     "id": "en-b14-w9",
+     "k": "w",
+     "it": "to indemnify",
+     "hu": "kártalanítani; mentesíteni"
+    },
+    {
+     "id": "en-b14-w10",
+     "k": "w",
+     "it": "a penalty",
+     "hu": "kötbér; bírság"
+    },
+    {
+     "id": "en-b14-w11",
+     "k": "w",
+     "it": "to take effect",
+     "hu": "hatályba lépni"
+    },
+    {
+     "id": "en-b14-w12",
+     "k": "w",
+     "it": "to enforce",
+     "hu": "érvényesíteni; kikényszeríteni"
+    },
+    {
+     "id": "en-b14-s1",
+     "k": "s",
+     "it": "Either side may terminate the agreement with ninety days' written notice.",
+     "hu": "Bármelyik fél kilencven napos írásbeli felmondással megszüntetheti a megállapodást."
+    },
+    {
+     "id": "en-b14-s2",
+     "k": "s",
+     "it": "This clause limits our liability to the total value of the contract.",
+     "hu": "Ez a pont a szerződés teljes értékére korlátozza a felelősségünket."
+    },
+    {
+     "id": "en-b14-s3",
+     "k": "s",
+     "it": "I'd like our legal team to review the draft before we sign.",
+     "hu": "Szeretném, ha a jogi csapatunk átnézné a tervezetet, mielőtt aláírjuk."
+    },
+    {
+     "id": "en-b14-s4",
+     "k": "s",
+     "it": "Failure to deliver on time would constitute a breach of contract.",
+     "hu": "A határidő elmulasztása szerződésszegésnek minősülne."
+    },
+    {
+     "id": "en-b14-s5",
+     "k": "s",
+     "it": "The agreement is not legally binding until both sides have signed it.",
+     "hu": "A megállapodás addig nem kötelező erejű, amíg mindkét fél alá nem írta."
+    },
+    {
+     "id": "en-b14-s6",
+     "k": "s",
+     "it": "Could we add an amendment to cover the change in scope?",
+     "hu": "Felvehetnénk egy módosítást, amely a terjedelem változását rendezi?"
+    }
+   ]
+  },
+  {
+   "id": "en-b15",
+   "title": "Marketing & brand",
+   "hu": "Marketing és márka",
+   "level": "C1",
+   "track": "biz",
+   "role": "Egy új kampány tervét vitatod meg a marketingvezetővel, és a célcsoportról meg az üzenetről kell megegyeznetek",
+   "grammar": [
+    {
+     "h": "Eredmények bemutatása",
+     "p": "Az okot és a hatást igével kösd össze: The campaign drove a twenty per cent increase in sign-ups. · The redesign led to higher conversion. · This resulted in more qualified leads. A drive, lead to és result in a marketinges riportok alapigéi."
+    },
+    {
+     "h": "Összehasonlítás és megkülönböztetés",
+     "p": "Így mondod el, miben vagy más: What sets us apart is… · Unlike our competitors, we… · Compared with last year, awareness is far higher. A far, slightly és significantly szavakkal árnyalhatod a különbséget."
+    },
+    {
+     "h": "Javaslat óvatosan",
+     "p": "Kreatív vitában a lágy megfogalmazás a szokás: I'm not sure this will resonate with our audience. · What if we tried a simpler message? · It might be worth testing both versions."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b15-w1",
+     "k": "w",
+     "it": "brand awareness",
+     "hu": "márkaismertség"
+    },
+    {
+     "id": "en-b15-w2",
+     "k": "w",
+     "it": "a target audience",
+     "hu": "célcsoport; célközönség"
+    },
+    {
+     "id": "en-b15-w3",
+     "k": "w",
+     "it": "positioning",
+     "hu": "pozicionálás"
+    },
+    {
+     "id": "en-b15-w4",
+     "k": "w",
+     "it": "a campaign",
+     "hu": "kampány"
+    },
+    {
+     "id": "en-b15-w5",
+     "k": "w",
+     "it": "a conversion rate",
+     "hu": "konverziós arány"
+    },
+    {
+     "id": "en-b15-w6",
+     "k": "w",
+     "it": "to launch",
+     "hu": "piacra dobni; elindítani"
+    },
+    {
+     "id": "en-b15-w7",
+     "k": "w",
+     "it": "a unique selling point",
+     "hu": "egyedi értékajánlat; fő megkülönböztető előny"
+    },
+    {
+     "id": "en-b15-w8",
+     "k": "w",
+     "it": "a landing page",
+     "hu": "érkezőoldal"
+    },
+    {
+     "id": "en-b15-w9",
+     "k": "w",
+     "it": "brand loyalty",
+     "hu": "márkahűség"
+    },
+    {
+     "id": "en-b15-w10",
+     "k": "w",
+     "it": "a call to action",
+     "hu": "cselekvésre ösztönző felhívás"
+    },
+    {
+     "id": "en-b15-w11",
+     "k": "w",
+     "it": "to resonate with",
+     "hu": "megszólítani; visszhangra találni valakinél"
+    },
+    {
+     "id": "en-b15-w12",
+     "k": "w",
+     "it": "a tagline",
+     "hu": "szlogen; jelmondat"
+    },
+    {
+     "id": "en-b15-s1",
+     "k": "s",
+     "it": "Who exactly is our target audience for this campaign?",
+     "hu": "Pontosan ki a célcsoportunk ebben a kampányban?"
+    },
+    {
+     "id": "en-b15-s2",
+     "k": "s",
+     "it": "The campaign raised brand awareness, but it did not translate into sales.",
+     "hu": "A kampány növelte a márkaismertséget, de ez nem jelent meg az eladásokban."
+    },
+    {
+     "id": "en-b15-s3",
+     "k": "s",
+     "it": "We need to position ourselves as the premium option in this market.",
+     "hu": "Prémium választásként kell pozicionálnunk magunkat ezen a piacon."
+    },
+    {
+     "id": "en-b15-s4",
+     "k": "s",
+     "it": "The conversion rate on the landing page has doubled since the redesign.",
+     "hu": "Az érkezőoldal konverziós aránya megduplázódott az áttervezés óta."
+    },
+    {
+     "id": "en-b15-s5",
+     "k": "s",
+     "it": "What sets us apart from the competition?",
+     "hu": "Mi különböztet meg minket a versenytársaktól?"
+    },
+    {
+     "id": "en-b15-s6",
+     "k": "s",
+     "it": "The message simply does not resonate with younger customers.",
+     "hu": "Az üzenet egyszerűen nem szólítja meg a fiatalabb vásárlókat."
+    }
+   ],
+   "img": "en-b3"
+  },
+  {
+   "id": "en-b16",
+   "title": "Procurement & logistics",
+   "hu": "Beszerzés és logisztika",
+   "level": "C1",
+   "track": "biz",
+   "role": "Beszerzőként egy beszállítóval tárgyalsz, mert késik egy fontos szállítmány, és gyorsabb teljesítést kell elérned",
+   "grammar": [
+    {
+     "h": "Szenvedő szerkezet a folyamatokban",
+     "p": "A logisztikában az számít, mi történik az áruval, nem az, hogy ki csinálja: The goods were dispatched on Monday. · The shipment is being held at customs. · The order has not been confirmed yet."
+    },
+    {
+     "h": "Határidők és elöljárók",
+     "p": "by Friday = legkésőbb péntekig · within five working days = öt munkanapon belül · in two weeks' time = két hét múlva · on arrival = megérkezéskor. A by és az until nem cserélhető: a by határidőt, az until időtartamot jelöl."
+    },
+    {
+     "h": "Sürgetés udvariasan",
+     "p": "Nyomást gyakorolhatsz úgy is, hogy udvarias maradsz: Is there any way you could expedite the delivery? · We would really appreciate it if you could prioritise this order. · When can we realistically expect it?"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b16-w1",
+     "k": "w",
+     "it": "procurement",
+     "hu": "beszerzés"
+    },
+    {
+     "id": "en-b16-w2",
+     "k": "w",
+     "it": "a tender",
+     "hu": "tender; pályázat"
+    },
+    {
+     "id": "en-b16-w3",
+     "k": "w",
+     "it": "a supplier",
+     "hu": "beszállító"
+    },
+    {
+     "id": "en-b16-w4",
+     "k": "w",
+     "it": "lead time",
+     "hu": "átfutási idő"
+    },
+    {
+     "id": "en-b16-w5",
+     "k": "w",
+     "it": "a purchase order",
+     "hu": "megrendelés"
+    },
+    {
+     "id": "en-b16-w6",
+     "k": "w",
+     "it": "inventory",
+     "hu": "készlet"
+    },
+    {
+     "id": "en-b16-w7",
+     "k": "w",
+     "it": "a shipment",
+     "hu": "szállítmány"
+    },
+    {
+     "id": "en-b16-w8",
+     "k": "w",
+     "it": "to source",
+     "hu": "beszerezni; forrást találni valamire"
+    },
+    {
+     "id": "en-b16-w9",
+     "k": "w",
+     "it": "a warehouse",
+     "hu": "raktár"
+    },
+    {
+     "id": "en-b16-w10",
+     "k": "w",
+     "it": "to dispatch",
+     "hu": "feladni; kiszállításra átadni"
+    },
+    {
+     "id": "en-b16-w11",
+     "k": "w",
+     "it": "customs clearance",
+     "hu": "vámkezelés"
+    },
+    {
+     "id": "en-b16-w12",
+     "k": "w",
+     "it": "to expedite",
+     "hu": "felgyorsítani; meggyorsítani"
+    },
+    {
+     "id": "en-b16-s1",
+     "k": "s",
+     "it": "We are putting the contract out to tender next month.",
+     "hu": "Jövő hónapban tenderre bocsátjuk a szerződést."
+    },
+    {
+     "id": "en-b16-s2",
+     "k": "s",
+     "it": "What is your current lead time for this item?",
+     "hu": "Mennyi most az átfutási idő erre a tételre?"
+    },
+    {
+     "id": "en-b16-s3",
+     "k": "s",
+     "it": "Please quote the purchase order number on every invoice.",
+     "hu": "Kérlek, minden számlán tüntesd fel a megrendelés számát."
+    },
+    {
+     "id": "en-b16-s4",
+     "k": "s",
+     "it": "The shipment is being held at customs.",
+     "hu": "A szállítmányt a vámon tartják vissza."
+    },
+    {
+     "id": "en-b16-s5",
+     "k": "s",
+     "it": "We are running low on inventory, so we need to reorder this week.",
+     "hu": "Fogytán a készlet, ezért még ezen a héten újra kell rendelnünk."
+    },
+    {
+     "id": "en-b16-s6",
+     "k": "s",
+     "it": "Is there any way you could expedite the delivery?",
+     "hu": "Van rá bármilyen mód, hogy felgyorsítsd a kiszállítást?"
+    }
+   ]
+  },
+  {
+   "id": "en-b17",
+   "title": "Accounting & month-end close",
+   "hu": "Könyvelés és hóvégi zárás",
+   "level": "C1",
+   "track": "biz",
+   "role": "Kontrollerként a hóvégi zárás állását egyezteted a könyvelés vezetőjével, és néhány nyitott tételt kell tisztáznotok",
+   "grammar": [
+    {
+     "h": "Állapot és határidő",
+     "p": "A zárás nyelve a befejezett jelen és a still, yet, already hármasa: We have already posted the accruals. · The bank accounts have not been reconciled yet. · We are still waiting for two invoices."
+    },
+    {
+     "h": "Eltérések magyarázata",
+     "p": "Így indokolsz egy különbséget: The variance is due to a timing difference. · The gap is driven by higher freight costs. · This relates to an invoice booked in the wrong period. A due to, driven by és relates to után főnév áll."
+    },
+    {
+     "h": "Kérés határidővel",
+     "p": "Zárás idején a pontos, de udvarias kérés a szokás: Could you send me the supporting documents by noon? · Would you mind double-checking this entry? · I need this signed off before we close the books."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b17-w1",
+     "k": "w",
+     "it": "an accrual",
+     "hu": "elhatárolás"
+    },
+    {
+     "id": "en-b17-w2",
+     "k": "w",
+     "it": "the general ledger",
+     "hu": "főkönyv"
+    },
+    {
+     "id": "en-b17-w3",
+     "k": "w",
+     "it": "to reconcile",
+     "hu": "egyeztetni (számlákat, egyenlegeket)"
+    },
+    {
+     "id": "en-b17-w4",
+     "k": "w",
+     "it": "an invoice",
+     "hu": "számla"
+    },
+    {
+     "id": "en-b17-w5",
+     "k": "w",
+     "it": "a write-off",
+     "hu": "leírás (követelésé, eszközé)"
+    },
+    {
+     "id": "en-b17-w6",
+     "k": "w",
+     "it": "an audit",
+     "hu": "könyvvizsgálat; audit"
+    },
+    {
+     "id": "en-b17-w7",
+     "k": "w",
+     "it": "accounts payable",
+     "hu": "szállítói kötelezettségek; szállítói állomány"
+    },
+    {
+     "id": "en-b17-w8",
+     "k": "w",
+     "it": "accounts receivable",
+     "hu": "vevőkövetelések; vevőállomány"
+    },
+    {
+     "id": "en-b17-w9",
+     "k": "w",
+     "it": "a journal entry",
+     "hu": "könyvelési tétel"
+    },
+    {
+     "id": "en-b17-w10",
+     "k": "w",
+     "it": "the balance sheet",
+     "hu": "mérleg"
+    },
+    {
+     "id": "en-b17-w11",
+     "k": "w",
+     "it": "a discrepancy",
+     "hu": "eltérés"
+    },
+    {
+     "id": "en-b17-w12",
+     "k": "w",
+     "it": "to close the books",
+     "hu": "lezárni a könyveket"
+    },
+    {
+     "id": "en-b17-s1",
+     "k": "s",
+     "it": "We need to close the books by the fifth working day.",
+     "hu": "Az ötödik munkanapig le kell zárnunk a könyveket."
+    },
+    {
+     "id": "en-b17-s2",
+     "k": "s",
+     "it": "These two accounts still do not reconcile.",
+     "hu": "Ez a két számla még mindig nem egyezik."
+    },
+    {
+     "id": "en-b17-s3",
+     "k": "s",
+     "it": "Could you post an accrual for the unbilled consulting fees?",
+     "hu": "Le tudnál könyvelni egy elhatárolást a még ki nem számlázott tanácsadási díjakra?"
+    },
+    {
+     "id": "en-b17-s4",
+     "k": "s",
+     "it": "The invoice is sixty days overdue, so I have chased the customer.",
+     "hu": "A számla hatvan napja lejárt, ezért megsürgettem a vevőt."
+    },
+    {
+     "id": "en-b17-s5",
+     "k": "s",
+     "it": "We will have to write off this receivable as a bad debt.",
+     "hu": "Ezt a követelést behajthatatlanként le kell írnunk."
+    },
+    {
+     "id": "en-b17-s6",
+     "k": "s",
+     "it": "The auditors have asked for supporting documents for these entries.",
+     "hu": "A könyvvizsgálók alátámasztó dokumentumokat kértek ezekhez a tételekhez."
+    }
+   ],
+   "img": "pod-en-p28"
+  },
+  {
+   "id": "en-b18",
+   "title": "Change management",
+   "hu": "Változásmenedzsment",
+   "level": "C1",
+   "track": "biz",
+   "role": "Projektvezetőként meggyőzöl egy szkeptikus osztályvezetőt, hogy támogassa az új vállalatirányítási rendszer bevezetését",
+   "grammar": [
+    {
+     "h": "Az ellenállás elismerése",
+     "p": "Előbb ismerd el az aggodalmat, csak utána érvelj: I understand why this feels like a lot. · I can see where you're coming from. Aki úgy érzi, meghallgatták, könnyebben áll a változás mellé."
+    },
+    {
+     "h": "Mi lesz és mikor: jövő idők",
+     "p": "Rögzített ütemtervnél will be + -ing vagy be due to: We'll be migrating the data in May. · Training is due to start next week. Határidőre elkészülő dolognál: By June, everyone will have been trained."
+    },
+    {
+     "h": "Közös nyelv: we és kérdések",
+     "p": "Utasítás helyett vond be a másikat: What would make this easier for your team? · How can we make this work? A we és az our azt jelzi, hogy a változás közös ügy, nem felülről jövő parancs."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b18-w1",
+     "k": "w",
+     "it": "buy-in",
+     "hu": "támogatás, elköteleződés (az érintettek részéről)"
+    },
+    {
+     "id": "en-b18-w2",
+     "k": "w",
+     "it": "resistance to change",
+     "hu": "a változással szembeni ellenállás"
+    },
+    {
+     "id": "en-b18-w3",
+     "k": "w",
+     "it": "to roll out",
+     "hu": "fokozatosan bevezetni"
+    },
+    {
+     "id": "en-b18-w4",
+     "k": "w",
+     "it": "the go-live",
+     "hu": "élesítés, éles indulás"
+    },
+    {
+     "id": "en-b18-w5",
+     "k": "w",
+     "it": "user adoption",
+     "hu": "felhasználói elfogadás, tényleges használat"
+    },
+    {
+     "id": "en-b18-w6",
+     "k": "w",
+     "it": "to get someone on board",
+     "hu": "megnyerni valakit az ügynek"
+    },
+    {
+     "id": "en-b18-w7",
+     "k": "w",
+     "it": "pushback",
+     "hu": "ellenkezés, visszautasítás"
+    },
+    {
+     "id": "en-b18-w8",
+     "k": "w",
+     "it": "a pilot",
+     "hu": "próbabevezetés, kísérleti projekt"
+    },
+    {
+     "id": "en-b18-w9",
+     "k": "w",
+     "it": "to phase in",
+     "hu": "lépcsőzetesen bevezetni"
+    },
+    {
+     "id": "en-b18-w10",
+     "k": "w",
+     "it": "the cutover",
+     "hu": "átállás (a régi rendszerről az újra)"
+    },
+    {
+     "id": "en-b18-w11",
+     "k": "w",
+     "it": "a quick win",
+     "hu": "gyors, látványos eredmény"
+    },
+    {
+     "id": "en-b18-w12",
+     "k": "w",
+     "it": "a legacy system",
+     "hu": "örökölt, elavult rendszer"
+    },
+    {
+     "id": "en-b18-s1",
+     "k": "s",
+     "it": "We need buy-in from the finance team before we roll this out.",
+     "hu": "Szükségünk van a pénzügyi csapat támogatására, mielőtt ezt bevezetjük."
+    },
+    {
+     "id": "en-b18-s2",
+     "k": "s",
+     "it": "We're expecting some pushback from the warehouse staff.",
+     "hu": "Némi ellenkezésre számítunk a raktári dolgozók részéről.",
+     "alt": [
+      "We are expecting some pushback from the warehouse staff."
+     ]
+    },
+    {
+     "id": "en-b18-s3",
+     "k": "s",
+     "it": "The go-live has been moved to the first of March.",
+     "hu": "Az élesítést március elsejére tették át."
+    },
+    {
+     "id": "en-b18-s4",
+     "k": "s",
+     "it": "I'd suggest we run a pilot in one country first.",
+     "hu": "Azt javaslom, előbb egy országban csináljunk próbabevezetést.",
+     "alt": [
+      "I would suggest we run a pilot in one country first."
+     ]
+    },
+    {
+     "id": "en-b18-s5",
+     "k": "s",
+     "it": "User adoption is still lower than we had hoped.",
+     "hu": "A felhasználói elfogadás még mindig alacsonyabb, mint reméltük."
+    },
+    {
+     "id": "en-b18-s6",
+     "k": "s",
+     "it": "What would it take to get your team on board?",
+     "hu": "Mi kellene ahhoz, hogy a csapatod mellénk álljon?"
+    }
+   ],
+   "img": "pod-en-p29"
+  },
+  {
+   "id": "en-b19",
+   "title": "Strategy & planning",
+   "hu": "Stratégia és üzleti tervezés",
+   "level": "C1",
+   "track": "biz",
+   "role": "Bemutatod a vezetőségnek a következő három év stratégiai tervét, és válaszolsz a kritikus kérdéseikre",
+   "grammar": [
+    {
+     "h": "Célok megfogalmazása",
+     "p": "We aim to… · Our goal is to… · We are looking to… Mindig tegyél mellé határidőt: within three years, by the end of next year. Az ígéretnél óvatosabb: We expect to reach…"
+    },
+    {
+     "h": "Feltételes forgatókönyvek",
+     "p": "Reális eset: If we enter the German market, we will need a local partner. Elméleti eset: If we were to raise prices, we would lose some customers. A were to forma udvarias és hivatalos."
+    },
+    {
+     "h": "Érvelés és indoklás",
+     "p": "This would allow us to… · The rationale behind this is… · Given that the market is shrinking, … Az állítás mellé mindig kell egy ok, különben csak vélemény marad."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b19-w1",
+     "k": "w",
+     "it": "a competitive advantage",
+     "hu": "versenyelőny"
+    },
+    {
+     "id": "en-b19-w2",
+     "k": "w",
+     "it": "a roadmap",
+     "hu": "ütemterv, fejlesztési útiterv"
+    },
+    {
+     "id": "en-b19-w3",
+     "k": "w",
+     "it": "a key performance indicator",
+     "hu": "kulcsfontosságú teljesítménymutató",
+     "alt": [
+      "a KPI"
+     ]
+    },
+    {
+     "id": "en-b19-w4",
+     "k": "w",
+     "it": "market share",
+     "hu": "piaci részesedés"
+    },
+    {
+     "id": "en-b19-w5",
+     "k": "w",
+     "it": "to scale up",
+     "hu": "felfuttatni, nagyobb léptékre bővíteni"
+    },
+    {
+     "id": "en-b19-w6",
+     "k": "w",
+     "it": "the core business",
+     "hu": "fő tevékenység, alaptevékenység"
+    },
+    {
+     "id": "en-b19-w7",
+     "k": "w",
+     "it": "to outperform",
+     "hu": "jobban teljesíteni (valakinél, valaminél)"
+    },
+    {
+     "id": "en-b19-w8",
+     "k": "w",
+     "it": "to diversify",
+     "hu": "több lábon állni, bővíteni a kínálatot"
+    },
+    {
+     "id": "en-b19-w9",
+     "k": "w",
+     "it": "to gain traction",
+     "hu": "lendületet venni, teret nyerni"
+    },
+    {
+     "id": "en-b19-w10",
+     "k": "w",
+     "it": "a strategic priority",
+     "hu": "stratégiai prioritás"
+    },
+    {
+     "id": "en-b19-w11",
+     "k": "w",
+     "it": "a target market",
+     "hu": "célpiac"
+    },
+    {
+     "id": "en-b19-w12",
+     "k": "w",
+     "it": "to align with",
+     "hu": "összhangban lenni valamivel"
+    },
+    {
+     "id": "en-b19-s1",
+     "k": "s",
+     "it": "Our main competitive advantage is the speed of our implementation.",
+     "hu": "A fő versenyelőnyünk a bevezetésünk gyorsasága."
+    },
+    {
+     "id": "en-b19-s2",
+     "k": "s",
+     "it": "We aim to double our market share within three years.",
+     "hu": "Három éven belül meg akarjuk duplázni a piaci részesedésünket."
+    },
+    {
+     "id": "en-b19-s3",
+     "k": "s",
+     "it": "How does this initiative align with our strategic priorities?",
+     "hu": "Hogyan illeszkedik ez a kezdeményezés a stratégiai prioritásainkhoz?"
+    },
+    {
+     "id": "en-b19-s4",
+     "k": "s",
+     "it": "The new service is starting to gain traction with mid-sized clients.",
+     "hu": "Az új szolgáltatás kezd teret nyerni a közepes méretű ügyfeleknél."
+    },
+    {
+     "id": "en-b19-s5",
+     "k": "s",
+     "it": "We should strengthen the core business before we diversify.",
+     "hu": "Előbb az alaptevékenységet kellene megerősítenünk, és csak utána bővíteni a kínálatot."
+    },
+    {
+     "id": "en-b19-s6",
+     "k": "s",
+     "it": "If we were to scale up now, we would need more senior people.",
+     "hu": "Ha most bővítenénk, több tapasztalt emberre lenne szükségünk."
+    }
+   ],
+   "img": "en-b3"
+  },
+  {
+   "id": "en-b20",
+   "title": "Performance reviews",
+   "hu": "Teljesítményértékelés és nehéz beszélgetések",
+   "level": "C1",
+   "track": "biz",
+   "role": "Éves értékelő beszélgetést tartasz egy beosztottadnak, aki az utóbbi fél évben a várt szint alatt teljesített",
+   "grammar": [
+    {
+     "h": "Tény, hatás, kérés",
+     "p": "Három lépésben építsd fel: tény (You missed three deadlines this quarter.), hatás (This meant the client had to wait.), kérés (Going forward, I need you to flag delays earlier.). Így a viselkedésről beszélsz, nem a személyről."
+    },
+    {
+     "h": "Tompítás, de nem elhallgatás",
+     "p": "I've noticed a tendency to… · There have been a few occasions when… · It can come across as… A somewhat, a little, at times szavak lágyítanak, de az üzenet maradjon egyértelmű."
+    },
+    {
+     "h": "Ha a másik védekezik",
+     "p": "I hear what you're saying. · That's a fair point. · Let me put it another way. Ne vitatkozz az érzéseivel, térj vissza a tényekhez: What I'd like us to focus on is…"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b20-w1",
+     "k": "w",
+     "it": "a performance review",
+     "hu": "teljesítményértékelés",
+     "alt": [
+      "an appraisal"
+     ]
+    },
+    {
+     "id": "en-b20-w2",
+     "k": "w",
+     "it": "constructive criticism",
+     "hu": "építő kritika"
+    },
+    {
+     "id": "en-b20-w3",
+     "k": "w",
+     "it": "to underperform",
+     "hu": "alulteljesíteni"
+    },
+    {
+     "id": "en-b20-w4",
+     "k": "w",
+     "it": "a development plan",
+     "hu": "fejlődési terv"
+    },
+    {
+     "id": "en-b20-w5",
+     "k": "w",
+     "it": "an area for improvement",
+     "hu": "fejlesztendő terület"
+    },
+    {
+     "id": "en-b20-w6",
+     "k": "w",
+     "it": "a self-assessment",
+     "hu": "önértékelés"
+    },
+    {
+     "id": "en-b20-w7",
+     "k": "w",
+     "it": "to take something on board",
+     "hu": "megfogadni, figyelembe venni"
+    },
+    {
+     "id": "en-b20-w8",
+     "k": "w",
+     "it": "a promotion",
+     "hu": "előléptetés"
+    },
+    {
+     "id": "en-b20-w9",
+     "k": "w",
+     "it": "a pay rise",
+     "hu": "fizetésemelés"
+    },
+    {
+     "id": "en-b20-w10",
+     "k": "w",
+     "it": "to set objectives",
+     "hu": "célokat kitűzni"
+    },
+    {
+     "id": "en-b20-w11",
+     "k": "w",
+     "it": "to address an issue",
+     "hu": "kezelni egy problémát"
+    },
+    {
+     "id": "en-b20-w12",
+     "k": "w",
+     "it": "to come across as",
+     "hu": "valamilyennek tűnni, valamilyen benyomást kelteni"
+    },
+    {
+     "id": "en-b20-s1",
+     "k": "s",
+     "it": "Overall, you have had a strong year.",
+     "hu": "Összességében erős éved volt.",
+     "alt": [
+      "Overall, you've had a strong year."
+     ]
+    },
+    {
+     "id": "en-b20-s2",
+     "k": "s",
+     "it": "There is one area for improvement I'd like to talk about.",
+     "hu": "Van egy fejlesztendő terület, amiről szeretnék beszélni.",
+     "alt": [
+      "There is one area for improvement I would like to talk about."
+     ]
+    },
+    {
+     "id": "en-b20-s3",
+     "k": "s",
+     "it": "How do you see your own performance over the last six months?",
+     "hu": "Te hogyan látod a saját teljesítményedet az elmúlt fél évben?"
+    },
+    {
+     "id": "en-b20-s4",
+     "k": "s",
+     "it": "I don't mean this as criticism of you personally.",
+     "hu": "Ezt nem a személyed elleni kritikának szánom.",
+     "alt": [
+      "I do not mean this as criticism of you personally."
+     ]
+    },
+    {
+     "id": "en-b20-s5",
+     "k": "s",
+     "it": "Let's agree on a development plan with clear objectives.",
+     "hu": "Állapodjunk meg egy fejlődési tervben, világos célokkal."
+    },
+    {
+     "id": "en-b20-s6",
+     "k": "s",
+     "it": "That's a fair point, and I'll take it on board.",
+     "hu": "Ez jogos észrevétel, megfogadom.",
+     "alt": [
+      "That is a fair point, and I will take it on board."
+     ]
+    }
+   ],
+   "img": "pod-en-p30"
+  },
+  {
+   "id": "en-b21",
+   "title": "Consulting & clients",
+   "hu": "Tanácsadás és ügyfélkezelés",
+   "level": "C1",
+   "track": "biz",
+   "role": "Tanácsadóként elmagyarázod az ügyfélnek, hogy az új kérése kívül esik a szerződésen, és megoldást ajánlasz",
+   "grammar": [
+    {
+     "h": "Udvarias nemet mondás",
+     "p": "Ne mondj kerek nemet, adj alternatívát: That falls outside the current agreement, but we could… · We'd be happy to look at that as a separate piece of work. A nem után mindig jöjjön egy but és egy lehetőség."
+    },
+    {
+     "h": "Elvárások kezelése",
+     "p": "To be transparent, … · Realistically, we are looking at six weeks. · I wouldn't want to overpromise. Jobb előre kimondani a rossz hírt, mint később magyarázkodni."
+    },
+    {
+     "h": "Tanácsadói javaslat",
+     "p": "Our recommendation would be to… · In our experience, … · One option would be to… A would távolságot tart: a döntés az ügyfélé, te csak tanácsot adsz."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b21-w1",
+     "k": "w",
+     "it": "a statement of work",
+     "hu": "munkaleírás, feladatmeghatározás (szerződéses dokumentum)"
+    },
+    {
+     "id": "en-b21-w2",
+     "k": "w",
+     "it": "out of scope",
+     "hu": "a megbízás keretein kívül eső"
+    },
+    {
+     "id": "en-b21-w3",
+     "k": "w",
+     "it": "a steering committee",
+     "hu": "irányító bizottság"
+    },
+    {
+     "id": "en-b21-w4",
+     "k": "w",
+     "it": "an engagement",
+     "hu": "megbízás, tanácsadói projekt"
+    },
+    {
+     "id": "en-b21-w5",
+     "k": "w",
+     "it": "a change request",
+     "hu": "változtatási kérelem"
+    },
+    {
+     "id": "en-b21-w6",
+     "k": "w",
+     "it": "billable hours",
+     "hu": "kiszámlázható órák"
+    },
+    {
+     "id": "en-b21-w7",
+     "k": "w",
+     "it": "a daily rate",
+     "hu": "napidíj"
+    },
+    {
+     "id": "en-b21-w8",
+     "k": "w",
+     "it": "a kick-off meeting",
+     "hu": "projektindító megbeszélés"
+    },
+    {
+     "id": "en-b21-w9",
+     "k": "w",
+     "it": "acceptance criteria",
+     "hu": "átvételi feltételek"
+    },
+    {
+     "id": "en-b21-w10",
+     "k": "w",
+     "it": "to manage expectations",
+     "hu": "kezelni az elvárásokat"
+    },
+    {
+     "id": "en-b21-w11",
+     "k": "w",
+     "it": "a fixed fee",
+     "hu": "fix díj, átalánydíj"
+    },
+    {
+     "id": "en-b21-w12",
+     "k": "w",
+     "it": "to overpromise",
+     "hu": "túl sokat ígérni"
+    },
+    {
+     "id": "en-b21-s1",
+     "k": "s",
+     "it": "That is out of scope for this phase, I'm afraid.",
+     "hu": "Sajnos ez ebben a fázisban kívül esik a megbízás keretein.",
+     "alt": [
+      "That is out of scope for this phase, I am afraid."
+     ]
+    },
+    {
+     "id": "en-b21-s2",
+     "k": "s",
+     "it": "We would need to raise a change request for that.",
+     "hu": "Ehhez változtatási kérelmet kellene benyújtanunk."
+    },
+    {
+     "id": "en-b21-s3",
+     "k": "s",
+     "it": "This is exactly the kind of scope creep we wanted to avoid.",
+     "hu": "Pontosan ez az a fajta feladatbővülés, amit el akartunk kerülni."
+    },
+    {
+     "id": "en-b21-s4",
+     "k": "s",
+     "it": "The deliverables are set out in the statement of work.",
+     "hu": "A leszállítandó eredményeket a munkaleírás rögzíti."
+    },
+    {
+     "id": "en-b21-s5",
+     "k": "s",
+     "it": "I'll take this to the steering committee on Thursday.",
+     "hu": "Csütörtökön az irányító bizottság elé viszem.",
+     "alt": [
+      "I will take this to the steering committee on Thursday."
+     ]
+    },
+    {
+     "id": "en-b21-s6",
+     "k": "s",
+     "it": "We're happy to do it, but it will affect both the timeline and the cost.",
+     "hu": "Szívesen megcsináljuk, de ez az ütemtervet és a költséget is érinti.",
+     "alt": [
+      "We are happy to do it, but it will affect both the timeline and the cost."
+     ]
+    }
+   ],
+   "img": "en-b2"
+  },
+  {
+   "id": "en-b22",
+   "title": "Data & trends",
+   "hu": "Adatok, dashboardok és trendek",
+   "level": "C1",
+   "track": "biz",
+   "role": "Elemzőként végigvezeted a pénzügyi igazgatót a havi értékesítési dashboardon, és megmagyarázod a szokatlan számokat",
+   "grammar": [
+    {
+     "h": "Változás leírása: ige és főnév",
+     "p": "Ugyanaz kétféleképp: Sales rose slightly. · There was a slight rise in sales. Elöljárók: up by five per cent (mennyivel), a rise of five per cent (mekkora), up to two million (meddig), at two million (hol áll)."
+    },
+    {
+     "h": "Igeidők az adatokhoz",
+     "p": "Lezárt időszak: Sales fell in March. Máig tartó folyamat: Sales have been falling since March. Korábbi állapothoz mérve: By June, costs had doubled. A since és az over the past year mellé present perfect kell."
+    },
+    {
+     "h": "Óvatos értelmezés",
+     "p": "This suggests that… · This is likely to be driven by… · It appears that… · This may be due to seasonality. Az adat tény, az ok viszont gyakran csak feltevés, és ezt a megfogalmazásnak is jeleznie kell."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b22-w1",
+     "k": "w",
+     "it": "a dashboard",
+     "hu": "dashboard, vezetői kimutatás"
+    },
+    {
+     "id": "en-b22-w2",
+     "k": "w",
+     "it": "an outlier",
+     "hu": "kiugró érték"
+    },
+    {
+     "id": "en-b22-w3",
+     "k": "w",
+     "it": "a breakdown",
+     "hu": "bontás, részletezés"
+    },
+    {
+     "id": "en-b22-w4",
+     "k": "w",
+     "it": "to drill down",
+     "hu": "lefúrni (az adatok részleteibe)"
+    },
+    {
+     "id": "en-b22-w5",
+     "k": "w",
+     "it": "to bottom out",
+     "hu": "elérni a mélypontot"
+    },
+    {
+     "id": "en-b22-w6",
+     "k": "w",
+     "it": "a spike",
+     "hu": "hirtelen kiugrás"
+    },
+    {
+     "id": "en-b22-w7",
+     "k": "w",
+     "it": "a dip",
+     "hu": "átmeneti visszaesés"
+    },
+    {
+     "id": "en-b22-w8",
+     "k": "w",
+     "it": "month on month",
+     "hu": "előző hónaphoz képest"
+    },
+    {
+     "id": "en-b22-w9",
+     "k": "w",
+     "it": "a baseline",
+     "hu": "kiindulási érték, bázisérték"
+    },
+    {
+     "id": "en-b22-w10",
+     "k": "w",
+     "it": "to skew",
+     "hu": "torzítani"
+    },
+    {
+     "id": "en-b22-w11",
+     "k": "w",
+     "it": "the underlying trend",
+     "hu": "az alapvető tendencia"
+    },
+    {
+     "id": "en-b22-w12",
+     "k": "w",
+     "it": "a data point",
+     "hu": "adatpont, egyedi mért érték"
+    },
+    {
+     "id": "en-b22-s1",
+     "k": "s",
+     "it": "Sales are up eight per cent year on year.",
+     "hu": "Az értékesítés nyolc százalékkal nőtt az előző évhez képest."
+    },
+    {
+     "id": "en-b22-s2",
+     "k": "s",
+     "it": "If we drill down into the data, the picture looks rather different.",
+     "hu": "Ha lefúrunk az adatokba, egészen más kép rajzolódik ki."
+    },
+    {
+     "id": "en-b22-s3",
+     "k": "s",
+     "it": "Can you give me a breakdown by region?",
+     "hu": "Tudsz adni egy régiónkénti bontást?"
+    },
+    {
+     "id": "en-b22-s4",
+     "k": "s",
+     "it": "That number is an outlier, and it skews the average.",
+     "hu": "Az a szám kiugró érték, és torzítja az átlagot."
+    },
+    {
+     "id": "en-b22-s5",
+     "k": "s",
+     "it": "The spike in April was driven by a single large order.",
+     "hu": "Az áprilisi kiugrást egyetlen nagy megrendelés okozta."
+    },
+    {
+     "id": "en-b22-s6",
+     "k": "s",
+     "it": "Volumes dipped over the summer, but the underlying trend is still upwards.",
+     "hu": "A volumen nyáron átmenetileg visszaesett, de az alapvető tendencia továbbra is növekvő."
+    }
+   ]
+  },
+  {
+   "id": "en-b23",
+   "title": "Risk & compliance",
+   "hu": "Kockázat, megfelelés és auditmegállapítások",
+   "level": "C1",
+   "track": "biz",
+   "role": "Belső ellenőrként ismerteted a vezetővel az audit megállapításait, és megegyeztek a javító intézkedésekben",
+   "grammar": [
+    {
+     "h": "Személytelen megfogalmazás",
+     "p": "Az auditnyelv szenvedő szerkezetet használ, hogy ne egy embert hibáztasson: It was noted that invoices were approved without review. · No evidence was provided. A folyamat a téma, nem a kolléga."
+    },
+    {
+     "h": "Kockázat és valószínűség",
+     "p": "Fokozatok: could, may, is likely to, will. This could lead to… · There is a risk that… · This exposes the company to… Válaszd azt, amelyik a kockázat valódi súlyát tükrözi, ne riogass és ne bagatellizálj."
+    },
+    {
+     "h": "Ajánlások nyelve",
+     "p": "We recommend that access rights be reviewed quarterly. · Management should ensure that… · It is essential that… A recommend that után az ige alapalakban áll, ez a hivatalos, írott stílus."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b23-w1",
+     "k": "w",
+     "it": "exposure",
+     "hu": "kitettség"
+    },
+    {
+     "id": "en-b23-w2",
+     "k": "w",
+     "it": "an internal control",
+     "hu": "belső kontroll"
+    },
+    {
+     "id": "en-b23-w3",
+     "k": "w",
+     "it": "non-compliance",
+     "hu": "meg nem felelés, szabályszegés"
+    },
+    {
+     "id": "en-b23-w4",
+     "k": "w",
+     "it": "due diligence",
+     "hu": "átvilágítás"
+    },
+    {
+     "id": "en-b23-w5",
+     "k": "w",
+     "it": "an audit finding",
+     "hu": "auditmegállapítás"
+    },
+    {
+     "id": "en-b23-w6",
+     "k": "w",
+     "it": "to comply with",
+     "hu": "megfelelni (előírásnak), betartani"
+    },
+    {
+     "id": "en-b23-w7",
+     "k": "w",
+     "it": "a remediation plan",
+     "hu": "javító intézkedési terv"
+    },
+    {
+     "id": "en-b23-w8",
+     "k": "w",
+     "it": "a breach",
+     "hu": "megsértés, szabálysértés; incidens"
+    },
+    {
+     "id": "en-b23-w9",
+     "k": "w",
+     "it": "segregation of duties",
+     "hu": "feladatkörök szétválasztása"
+    },
+    {
+     "id": "en-b23-w10",
+     "k": "w",
+     "it": "a risk register",
+     "hu": "kockázati nyilvántartás"
+    },
+    {
+     "id": "en-b23-w11",
+     "k": "w",
+     "it": "an audit trail",
+     "hu": "ellenőrzési nyomvonal"
+    },
+    {
+     "id": "en-b23-w12",
+     "k": "w",
+     "it": "to flag",
+     "hu": "jelezni, megjelölni (problémát)"
+    },
+    {
+     "id": "en-b23-s1",
+     "k": "s",
+     "it": "The audit identified three high-risk findings.",
+     "hu": "Az audit három magas kockázatú megállapítást tárt fel."
+    },
+    {
+     "id": "en-b23-s2",
+     "k": "s",
+     "it": "We need to reduce our exposure to currency risk.",
+     "hu": "Csökkentenünk kell az árfolyamkockázati kitettségünket."
+    },
+    {
+     "id": "en-b23-s3",
+     "k": "s",
+     "it": "What steps have been taken to mitigate this risk?",
+     "hu": "Milyen lépések történtek a kockázat mérséklésére?"
+    },
+    {
+     "id": "en-b23-s4",
+     "k": "s",
+     "it": "There is no proper segregation of duties in the payment process.",
+     "hu": "A fizetési folyamatban nincs megfelelően szétválasztva a feladatkör."
+    },
+    {
+     "id": "en-b23-s5",
+     "k": "s",
+     "it": "Non-compliance could result in a significant fine.",
+     "hu": "A szabályok megszegése jelentős bírságot vonhat maga után."
+    },
+    {
+     "id": "en-b23-s6",
+     "k": "s",
+     "it": "We recommend that access rights be reviewed every quarter.",
+     "hu": "Azt javasoljuk, hogy a hozzáférési jogokat negyedévente vizsgálják felül."
+    }
+   ],
+   "img": "en-b14"
+  },
+  {
+   "id": "en-b24",
+   "title": "Investment & business case",
+   "hu": "Beruházás, költségvetés és üzleti indoklás",
+   "level": "C1",
+   "track": "biz",
+   "role": "Bemutatod a pénzügyi igazgatónak egy új rendszer beruházási javaslatát, és megpróbálod megszerezni a jóváhagyását",
+   "grammar": [
+    {
+     "h": "Költség és haszon szembeállítása",
+     "p": "While the initial outlay is high, the savings are substantial. · Although it costs more upfront, it pays for itself within two years. A while és az although egy mondatban mutatja meg az árat és az ellenértéket."
+    },
+    {
+     "h": "Feltevések és becslések",
+     "p": "Assuming a five per cent growth rate, … · Based on current prices, … · We estimate that… · roughly, around, in the region of. Egy üzleti indoklás annyit ér, amennyire világosak a mögötte álló feltevések."
+    },
+    {
+     "h": "Jóváhagyás kérése",
+     "p": "We are seeking approval for… · We would like the board to sign off the first phase. · Subject to your approval, we could start in May. A subject to azt jelenti: valaminek a függvényében."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-b24-w1",
+     "k": "w",
+     "it": "a business case",
+     "hu": "üzleti indoklás, megtérülési számítás"
+    },
+    {
+     "id": "en-b24-w2",
+     "k": "w",
+     "it": "return on investment",
+     "hu": "a befektetés megtérülése"
+    },
+    {
+     "id": "en-b24-w3",
+     "k": "w",
+     "it": "the payback period",
+     "hu": "megtérülési idő"
+    },
+    {
+     "id": "en-b24-w4",
+     "k": "w",
+     "it": "capital expenditure",
+     "hu": "beruházási kiadás",
+     "alt": [
+      "capex"
+     ]
+    },
+    {
+     "id": "en-b24-w5",
+     "k": "w",
+     "it": "running costs",
+     "hu": "üzemeltetési költségek"
+    },
+    {
+     "id": "en-b24-w6",
+     "k": "w",
+     "it": "to break even",
+     "hu": "nullszaldót elérni, megtérülni"
+    },
+    {
+     "id": "en-b24-w7",
+     "k": "w",
+     "it": "to sign off",
+     "hu": "jóváhagyni, ellenjegyezni"
+    },
+    {
+     "id": "en-b24-w8",
+     "k": "w",
+     "it": "upfront costs",
+     "hu": "induló költségek"
+    },
+    {
+     "id": "en-b24-w9",
+     "k": "w",
+     "it": "to allocate",
+     "hu": "elkülöníteni, hozzárendelni (forrást)"
+    },
+    {
+     "id": "en-b24-w10",
+     "k": "w",
+     "it": "a contingency",
+     "hu": "tartalékkeret"
+    },
+    {
+     "id": "en-b24-w11",
+     "k": "w",
+     "it": "cost savings",
+     "hu": "költségmegtakarítás"
+    },
+    {
+     "id": "en-b24-w12",
+     "k": "w",
+     "it": "to go over budget",
+     "hu": "túllépni a költségkeretet"
+    },
+    {
+     "id": "en-b24-s1",
+     "k": "s",
+     "it": "The payback period is just under two years.",
+     "hu": "A megtérülési idő valamivel kevesebb mint két év."
+    },
+    {
+     "id": "en-b24-s2",
+     "k": "s",
+     "it": "We expect to break even in the third year.",
+     "hu": "A harmadik évben várjuk a megtérülést."
+    },
+    {
+     "id": "en-b24-s3",
+     "k": "s",
+     "it": "The business case needs to be signed off by the board.",
+     "hu": "Az üzleti indoklást az igazgatóságnak kell jóváhagynia."
+    },
+    {
+     "id": "en-b24-s4",
+     "k": "s",
+     "it": "The upfront costs are high, but the running costs are much lower.",
+     "hu": "Az induló költségek magasak, az üzemeltetési költségek viszont jóval alacsonyabbak."
+    },
+    {
+     "id": "en-b24-s5",
+     "k": "s",
+     "it": "Have we built in a contingency for unexpected costs?",
+     "hu": "Beépítettünk tartalékkeretet a váratlan költségekre?"
+    },
+    {
+     "id": "en-b24-s6",
+     "k": "s",
+     "it": "What return on investment can we realistically expect?",
+     "hu": "Reálisan mekkora megtérülésre számíthatunk?"
+    }
+   ],
+   "img": "en-b22"
+  },
+  {
+   "id": "en-d1",
+   "title": "Shades of meaning",
+   "hu": "Jelentésárnyalatok és konnotáció",
+   "level": "C2",
+   "track": "c2",
+   "role": "Egy regény kéziratát szerkeszted a szerzővel, és minden jelzőnél megvitatod vele, melyik rokon értelmű szó illik igazán a szereplőhöz",
+   "grammar": [
+    {
+     "h": "Konnotáció: ugyanaz a tény, más ítélet",
+     "p": "A rokon értelmű szavak ritkán cserélhetők fel, mert értékítéletet hordoznak. Slim és slender dicséret, skinny enyhén rosszalló, gaunt pedig már betegesen beesett arcot idéz. Ugyanígy: resolute elismerő, stubborn bíráló, thrifty erény, miserly jellemhiba."
+    },
+    {
+     "h": "Fokozatok és a mozgás módja",
+     "p": "Az angol ige gyakran magában hordozza a hogyant is. To stroll: ráérősen, kedvtelésből sétálni, to trudge: fáradtan, nehéz léptekkel vánszorogni. To gaze: hosszan, elmerülten nézni, to glare: dühösen meredni. Külön határozó ilyenkor felesleges: he trudged home, nem pedig he walked home tiredly."
+    },
+    {
+     "h": "Hogyan válassz?",
+     "p": "Kérdezd meg magadtól, hogy a beszélő rokonszenvez-e azzal, akiről szól. Jó próba a hármas sor: I am resolute, you are stubborn, he is pig-headed. A fine line between szerkezettel a két árnyalat határát jelölheted: There is a fine line between being curious and being nosy."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-d1-w1",
+     "k": "w",
+     "it": "slender",
+     "hu": "karcsú, kecses (elismerő)"
+    },
+    {
+     "id": "en-d1-w2",
+     "k": "w",
+     "it": "skinny",
+     "hu": "girhes, vézna (enyhén rosszalló)"
+    },
+    {
+     "id": "en-d1-w3",
+     "k": "w",
+     "it": "gaunt",
+     "hu": "beesett arcú, csontsovány"
+    },
+    {
+     "id": "en-d1-w4",
+     "k": "w",
+     "it": "stubborn",
+     "hu": "makacs, önfejű"
+    },
+    {
+     "id": "en-d1-w5",
+     "k": "w",
+     "it": "resolute",
+     "hu": "eltökélt, rendíthetetlen"
+    },
+    {
+     "id": "en-d1-w6",
+     "k": "w",
+     "it": "to stroll",
+     "hu": "sétálgatni, andalogni"
+    },
+    {
+     "id": "en-d1-w7",
+     "k": "w",
+     "it": "to trudge",
+     "hu": "vánszorogni, cammogni"
+    },
+    {
+     "id": "en-d1-w8",
+     "k": "w",
+     "it": "thrifty",
+     "hu": "takarékos, beosztó"
+    },
+    {
+     "id": "en-d1-w9",
+     "k": "w",
+     "it": "miserly",
+     "hu": "zsugori, fösvény"
+    },
+    {
+     "id": "en-d1-w10",
+     "k": "w",
+     "it": "to gaze",
+     "hu": "elmerülten nézni, bámulni"
+    },
+    {
+     "id": "en-d1-w11",
+     "k": "w",
+     "it": "to glare",
+     "hu": "dühösen meredni valakire"
+    },
+    {
+     "id": "en-d1-w12",
+     "k": "w",
+     "it": "nosy",
+     "hu": "kotnyeles, kíváncsiskodó"
+    },
+    {
+     "id": "en-d1-s1",
+     "k": "s",
+     "it": "She used to be slender, but after the illness she looked positively gaunt.",
+     "hu": "Régen karcsú volt, de a betegség után kifejezetten csontsoványnak tűnt."
+    },
+    {
+     "id": "en-d1-s2",
+     "k": "s",
+     "it": "What you dismiss as stubborn, I would describe as resolute.",
+     "hu": "Amit te makacsságnak bélyegzel, azt én eltökéltségnek nevezném."
+    },
+    {
+     "id": "en-d1-s3",
+     "k": "s",
+     "it": "We strolled along the river while the soldiers trudged back through the mud.",
+     "hu": "Mi a folyóparton sétálgattunk, miközben a katonák a sárban vánszorogtak vissza."
+    },
+    {
+     "id": "en-d1-s4",
+     "k": "s",
+     "it": "Being thrifty is a virtue, yet nobody warms to a miserly host.",
+     "hu": "Takarékosnak lenni erény, a zsugori házigazdát mégsem kedveli senki."
+    },
+    {
+     "id": "en-d1-s5",
+     "k": "s",
+     "it": "He glared at me as though I had insulted his entire family.",
+     "hu": "Úgy meredt rám, mintha az egész családját megsértettem volna."
+    },
+    {
+     "id": "en-d1-s6",
+     "k": "s",
+     "it": "There is a fine line between being curious and being nosy.",
+     "hu": "Hajszál választja el a kíváncsiságot a kotnyelességtől."
+    }
+   ],
+   "img": "en-c2"
+  },
+  {
+   "id": "en-d2",
+   "title": "Idiomatic sophistication",
+   "hu": "Választékos szólások és ikerkifejezések",
+   "level": "C2",
+   "track": "c2",
+   "role": "Egy brit hetilap szerkesztőségi értekezletén ülsz, és a kollégáddal a heti politikai botrányról szóló vezércikk hangvételén vitatkozol",
+   "grammar": [
+    {
+     "h": "Ikerkifejezések kötött sorrenddel",
+     "p": "A binomiálisokban két szó áll and vagy or kötőszóval, és a sorrend nem fordítható meg: by hook or by crook, part and parcel, to all intents and purposes. Ha felcseréled őket, azonnal idegenül hangzik. Egészben tanuld meg őket, a hangsúllyal együtt."
+    },
+    {
+     "h": "Újságírói és irodalmi szólások",
+     "p": "Vezércikkekben gyakori: a moot point (vitatható, eldöntetlen kérdés), a foregone conclusion (előre lefutott ügy), the thin end of the wedge (egy veszélyes folyamat első, ártalmatlannak látszó lépése). Ezek tömören minősítenek: The result was a foregone conclusion."
+    },
+    {
+     "h": "Nyelvtani viselkedés",
+     "p": "A szólás igéje ragozható, a többi része változatlan: they are at loggerheads, they were at loggerheads over the budget. Az elöljáró kötött: at loggerheads with somebody over something, to pay lip service to something. Élő beszédben egy, legfeljebb két szólás elég egy gondolatmenetben, különben modorosnak hat."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-d2-w1",
+     "k": "w",
+     "it": "by hook or by crook",
+     "hu": "mindenáron, ha törik, ha szakad"
+    },
+    {
+     "id": "en-d2-w2",
+     "k": "w",
+     "it": "a moot point",
+     "hu": "vitatható, eldöntetlen kérdés"
+    },
+    {
+     "id": "en-d2-w3",
+     "k": "w",
+     "it": "to be at loggerheads",
+     "hu": "hadilábon állni, élesen szemben állni"
+    },
+    {
+     "id": "en-d2-w4",
+     "k": "w",
+     "it": "part and parcel",
+     "hu": "szerves része valaminek"
+    },
+    {
+     "id": "en-d2-w5",
+     "k": "w",
+     "it": "to all intents and purposes",
+     "hu": "gyakorlatilag, lényegében"
+    },
+    {
+     "id": "en-d2-w6",
+     "k": "w",
+     "it": "a foregone conclusion",
+     "hu": "előre lefutott ügy, borítékolható eredmény"
+    },
+    {
+     "id": "en-d2-w7",
+     "k": "w",
+     "it": "a bone of contention",
+     "hu": "a vita tárgya, Erisz almája"
+    },
+    {
+     "id": "en-d2-w8",
+     "k": "w",
+     "it": "to hedge one's bets",
+     "hu": "több vasat tartani a tűzben, bebiztosítani magát"
+    },
+    {
+     "id": "en-d2-w9",
+     "k": "w",
+     "it": "to sit on the fence",
+     "hu": "nem foglalni állást, kivárni"
+    },
+    {
+     "id": "en-d2-w10",
+     "k": "w",
+     "it": "the thin end of the wedge",
+     "hu": "a kezdet, amelyből nagyobb baj lesz"
+    },
+    {
+     "id": "en-d2-w11",
+     "k": "w",
+     "it": "a storm in a teacup",
+     "hu": "vihar egy pohár vízben"
+    },
+    {
+     "id": "en-d2-w12",
+     "k": "w",
+     "it": "to pay lip service to",
+     "hu": "csak szavakban támogatni valamit"
+    },
+    {
+     "id": "en-d2-s1",
+     "k": "s",
+     "it": "She was determined to finish the manuscript by hook or by crook.",
+     "hu": "Eltökélte, hogy ha törik, ha szakad, befejezi a kéziratot."
+    },
+    {
+     "id": "en-d2-s2",
+     "k": "s",
+     "it": "Whether the reform would have worked is now a moot point.",
+     "hu": "Hogy a reform bevált volna-e, az ma már eldönthetetlen kérdés."
+    },
+    {
+     "id": "en-d2-s3",
+     "k": "s",
+     "it": "The two ministers have been at loggerheads over funding for months.",
+     "hu": "A két miniszter hónapok óta hadilábon áll egymással a finanszírozás miatt."
+    },
+    {
+     "id": "en-d2-s4",
+     "k": "s",
+     "it": "Criticism is part and parcel of public life.",
+     "hu": "A bírálat a közélet szerves része."
+    },
+    {
+     "id": "en-d2-s5",
+     "k": "s",
+     "it": "Most politicians pay lip service to transparency and then carry on as before.",
+     "hu": "A legtöbb politikus szavakban támogatja az átláthatóságot, aztán minden megy tovább a régiben."
+    },
+    {
+     "id": "en-d2-s6",
+     "k": "s",
+     "it": "Critics fear the new charge is the thin end of the wedge.",
+     "hu": "A bírálók attól tartanak, hogy az új díj csak a kezdet, és jön a többi."
+    }
+   ],
+   "img": "en-c5"
+  },
+  {
+   "id": "en-d3",
+   "title": "Advanced inversion and fronting",
+   "hu": "Haladó fordított szórend és kiemelés",
+   "level": "C2",
+   "track": "c2",
+   "role": "Irodalmi esten veszel részt, ahol egy családi legendát kell hatásosan, választékos fordulatokkal elmesélned a közönségnek",
+   "grammar": [
+    {
+     "h": "Little és such mondat elején",
+     "p": "Ha tagadó vagy korlátozó értelmű szó kerül előre, a segédige megelőzi az alanyt: Little did she know that… (Mit sem sejtett arról, hogy…). A Such was és So nagy fokot emel ki, utána that következik: Such was the uproar that the minister resigned. A Gone are the days when… szerkezetben az állítmány áll elöl."
+    },
+    {
+     "h": "Megengedés: Try as he might",
+     "p": "Az although választékos megfelelője, amikor az ige vagy a melléknév kerül előre, utána as vagy though áll: Try as he might, he could not recall her name. Strange as it may seem, I enjoyed the delay. Jelentése: bármennyire is, akárhogy is."
+    },
+    {
+     "h": "Megkövült kötőmódú fordulatok",
+     "p": "Néhány régies alak állandósult kifejezésként él tovább: Be that as it may (akárhogy is van), Come what may (bármi történjék), Suffice it to say (legyen elég annyi), Far be it from me to… (távol álljon tőlem, hogy…). Nem ragozhatók, szórendjük kötött, és érvelésben elegáns átvezetést adnak."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-d3-w1",
+     "k": "w",
+     "it": "be that as it may",
+     "hu": "akárhogy is van, mindenesetre"
+    },
+    {
+     "id": "en-d3-w2",
+     "k": "w",
+     "it": "come what may",
+     "hu": "bármi történjék is"
+    },
+    {
+     "id": "en-d3-w3",
+     "k": "w",
+     "it": "suffice it to say",
+     "hu": "legyen elég annyi, hogy"
+    },
+    {
+     "id": "en-d3-w4",
+     "k": "w",
+     "it": "far be it from me",
+     "hu": "távol álljon tőlem"
+    },
+    {
+     "id": "en-d3-w5",
+     "k": "w",
+     "it": "so be it",
+     "hu": "hát legyen, ám legyen"
+    },
+    {
+     "id": "en-d3-w6",
+     "k": "w",
+     "it": "to no avail",
+     "hu": "hiába, eredménytelenül"
+    },
+    {
+     "id": "en-d3-w7",
+     "k": "w",
+     "it": "albeit",
+     "hu": "jóllehet, habár"
+    },
+    {
+     "id": "en-d3-w8",
+     "k": "w",
+     "it": "lest",
+     "hu": "nehogy"
+    },
+    {
+     "id": "en-d3-w9",
+     "k": "w",
+     "it": "to dawn on",
+     "hu": "megvilágosodni valaki előtt, ráébredni"
+    },
+    {
+     "id": "en-d3-w10",
+     "k": "w",
+     "it": "to foresee",
+     "hu": "előre látni"
+    },
+    {
+     "id": "en-d3-w11",
+     "k": "w",
+     "it": "to prevail",
+     "hu": "felülkerekedni, győzedelmeskedni"
+    },
+    {
+     "id": "en-d3-w12",
+     "k": "w",
+     "it": "uproar",
+     "hu": "felzúdulás, felháborodás"
+    },
+    {
+     "id": "en-d3-s1",
+     "k": "s",
+     "it": "Little did she know that the letter would alter the course of her life.",
+     "hu": "Mit sem sejtett arról, hogy a levél megváltoztatja az élete alakulását."
+    },
+    {
+     "id": "en-d3-s2",
+     "k": "s",
+     "it": "Such was the uproar that the minister resigned within a week.",
+     "hu": "Akkora volt a felzúdulás, hogy a miniszter egy héten belül lemondott."
+    },
+    {
+     "id": "en-d3-s3",
+     "k": "s",
+     "it": "Try as he might, he could not recall her name.",
+     "hu": "Bárhogy igyekezett is, nem tudta felidézni a nő nevét."
+    },
+    {
+     "id": "en-d3-s4",
+     "k": "s",
+     "it": "Be that as it may, we are still bound by the agreement.",
+     "hu": "Akárhogy is van, a megállapodás továbbra is köt minket."
+    },
+    {
+     "id": "en-d3-s5",
+     "k": "s",
+     "it": "Gone are the days when a handshake was enough to seal a deal.",
+     "hu": "Elmúltak azok az idők, amikor egy kézfogás elég volt egy üzlet megpecsételéséhez."
+    },
+    {
+     "id": "en-d3-s6",
+     "k": "s",
+     "it": "Strange as it may seem, I rather enjoyed the delay.",
+     "hu": "Bármilyen furcsán hangzik is, a késést kifejezetten élveztem."
+    }
+   ],
+   "img": "en-c4"
+  },
+  {
+   "id": "en-d4",
+   "title": "Understatement, irony and tone",
+   "hu": "Visszafogottság, irónia és hangnem",
+   "level": "C2",
+   "track": "c2",
+   "role": "Brit kollégáddal ebédelsz egy csúfosan félresikerült prezentáció után, és udvarias, visszafogott megjegyzéseiből kell kihámoznod, mit gondol valójában",
+   "grammar": [
+    {
+     "h": "Litotész: állítás kettős tagadással",
+     "p": "A litotész az ellentét tagadásával állít, ezért óvatosabb és választékosabb: not uncommon (elég gyakori), not unreasonable (jogos), hardly ideal (messze nem ideális), not exactly cheap (bizony drága). It is not uncommon for trains to be late. A hatás tárgyilagos, néha finoman gunyoros."
+    },
+    {
+     "h": "Brit visszafogottság",
+     "p": "A brit beszélő a bajt kicsinyíti, a dicséretet tompítja. A slight problem akár katasztrófát is jelenthet, a not bad pedig komoly elismerés. Gyakori tompítók: a tad, rather, somewhat, to say the least, to put it mildly. I was a tad disappointed valójában azt jelenti: nagyon csalódott voltam."
+    },
+    {
+     "h": "Olvass a sorok között",
+     "p": "Az udvarias formula sokszor az ellenkezőjét üzeni. That is a brave proposal: szerintem őrültség. With all due respect: nem értek egyet. I will bear it in mind: nem fogom megtenni. Figyeld a hangsúlyt és a helyzetet, és ne a szó szerinti jelentésre válaszolj."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-d4-w1",
+     "k": "w",
+     "it": "not uncommon",
+     "hu": "nem ritka, elég gyakori"
+    },
+    {
+     "id": "en-d4-w2",
+     "k": "w",
+     "it": "hardly ideal",
+     "hu": "messze nem ideális"
+    },
+    {
+     "id": "en-d4-w3",
+     "k": "w",
+     "it": "to say the least",
+     "hu": "enyhén szólva"
+    },
+    {
+     "id": "en-d4-w4",
+     "k": "w",
+     "it": "to put it mildly",
+     "hu": "finoman fogalmazva"
+    },
+    {
+     "id": "en-d4-w5",
+     "k": "w",
+     "it": "a tad",
+     "hu": "egy csöppet, egy hangyányit"
+    },
+    {
+     "id": "en-d4-w6",
+     "k": "w",
+     "it": "to make light of",
+     "hu": "félvállról venni, bagatellizálni"
+    },
+    {
+     "id": "en-d4-w7",
+     "k": "w",
+     "it": "tongue-in-cheek",
+     "hu": "félig tréfás, nem komolyan gondolt"
+    },
+    {
+     "id": "en-d4-w8",
+     "k": "w",
+     "it": "deadpan",
+     "hu": "fapofával előadott, rezzenéstelen"
+    },
+    {
+     "id": "en-d4-w9",
+     "k": "w",
+     "it": "wry",
+     "hu": "fanyar, kesernyésen gunyoros"
+    },
+    {
+     "id": "en-d4-w10",
+     "k": "w",
+     "it": "to read between the lines",
+     "hu": "a sorok között olvasni"
+    },
+    {
+     "id": "en-d4-w11",
+     "k": "w",
+     "it": "a backhanded compliment",
+     "hu": "kétélű bók"
+    },
+    {
+     "id": "en-d4-w12",
+     "k": "w",
+     "it": "to damn with faint praise",
+     "hu": "lagymatag dicsérettel lehúzni"
+    },
+    {
+     "id": "en-d4-s1",
+     "k": "s",
+     "it": "It is not uncommon for the first draft to be rejected.",
+     "hu": "Nem ritka, hogy az első változatot elutasítják."
+    },
+    {
+     "id": "en-d4-s2",
+     "k": "s",
+     "it": "The timing is hardly ideal, but we shall manage.",
+     "hu": "Az időzítés messze nem ideális, de megoldjuk."
+    },
+    {
+     "id": "en-d4-s3",
+     "k": "s",
+     "it": "He is not exactly famous for his punctuality.",
+     "hu": "Nem éppen a pontosságáról híres."
+    },
+    {
+     "id": "en-d4-s4",
+     "k": "s",
+     "it": "With all due respect, that is a rather brave proposal.",
+     "hu": "Minden tiszteletem mellett ez elég merész javaslat."
+    },
+    {
+     "id": "en-d4-s5",
+     "k": "s",
+     "it": "If you read between the lines, she is turning the offer down.",
+     "hu": "Ha a sorok között olvasol, valójában visszautasítja az ajánlatot."
+    },
+    {
+     "id": "en-d4-s6",
+     "k": "s",
+     "it": "We appear to have a slight problem, since the kitchen is on fire.",
+     "hu": "Úgy tűnik, akadt egy kisebb gondunk, ugyanis ég a konyha."
+    }
+   ],
+   "img": "en-c1"
   }
  ]
 }

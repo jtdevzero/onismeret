@@ -10,6 +10,7 @@ Ez a szkript összerakja belőlük:
 Futtatás: python3 parliamo/build.py
 """
 import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -53,7 +54,19 @@ SW = """/* Parliamo service worker. GENERÁLT FÁJL (parliamo/build.py), ne szer
    Az app váza és a tananyag telepítéskor a gyorsítótárba kerül; a hangok és képek az első használatkor
    (vagy a Beállítások „Letöltés offline használatra” gombjával). Az AI-kérések nem mennek át rajta. */
 const SHELL = 'parliamo-shell-__SHELL__';
-const MEDIA = 'parliamo-media-__MEDIA__';
+/* A hang- és képgyorsítótár neve állandó; fájlonkénti ujjlenyomat dönti el, mit kell újra letölteni,
+   így egy új hangcsomag miatt nem vész el a már letöltött többi. */
+const MEDIA = 'parliamo-media-v2';
+const MEDIA_VER = __MEDIA__;
+const VER_KEY = '__media-versions';
+function pruneMedia() {
+  return caches.open(MEDIA).then(c => c.match(VER_KEY).then(r => (r ? r.json() : {})).catch(() => ({})).then(old =>
+    c.keys().then(keys => Promise.all(keys.map(req => {
+      const rel = req.url.slice(self.registration.scope.length).split('?')[0];
+      if (rel === VER_KEY) return null;
+      return old[rel] && old[rel] === MEDIA_VER[rel] ? null : c.delete(req);
+    }))).then(() => c.put(VER_KEY, new Response(JSON.stringify(MEDIA_VER), { headers: { 'Content-Type': 'application/json' } })))));
+}
 const PRECACHE = __LIST__;
 self.addEventListener('message', e => {
   if (e.data && e.data.type === 'parliamo-offline-manifest' && e.ports && e.ports[0]) {
@@ -65,7 +78,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('parliamo-') && k !== SHELL && k !== MEDIA).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+    .then(pruneMedia).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
@@ -134,7 +147,7 @@ def main():
     shell_files = [HERE / 'index.html'] + [HERE / s for s in shell if s not in ('./', 'index.html')]
     media_files = sorted((HERE / 'audio').glob('*.json')) + sorted((HERE / 'img').glob('*.webp'))
     sw = (SW.replace('__SHELL__', digest(shell_files))
-            .replace('__MEDIA__', digest(media_files))
+            .replace('__MEDIA__', json.dumps({p.relative_to(HERE).as_posix(): digest([p]) for p in media_files}, separators=(',', ':')))
             .replace('__LIST__', '[\n' + ',\n'.join(f'"{s}"' for s in shell) + '\n]'))
     (HERE / 'sw.js').write_text(sw, encoding='utf-8')
     print('app.html, index.html és sw.js kész')

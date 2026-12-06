@@ -390,6 +390,1006 @@
     }
    ],
    "task": "Your company wants to improve its office. Write a report based on a staff survey: what works, what does not, and your recommendations. (180–220 words)"
+  },
+  {
+   "id": "proposal",
+   "title": "Proposal",
+   "hu": "Javaslat",
+   "level": "C1",
+   "cat": "c1",
+   "intro": "A javaslat célja, hogy meggyőzz egy döntéshozót (bizottságot, igazgatót, önkormányzatot) arról, hogy érdemes megvalósítani az ötletedet. A beszámolóval szemben nem a múltat értékeli, hanem a jövőre néz: mit kellene tenni, és miért éri meg. Címsorokkal tagold: bevezetés, a jelenlegi helyzet és a javaslataid, végül meggyőző zárás. A hangnem hivatalos, de meggyőző, ezért használj feltételes szerkezeteket és erős ajánló igéket.",
+   "parts": [
+    {
+     "name": "Bevezetés",
+     "tip": "Egy-két mondatban mondd meg, mit javasolsz, kinek, és mire alapozod. Adj címet és címsort is.",
+     "phrases": [
+      "The purpose of this proposal is to…",
+      "This proposal outlines…",
+      "It is based on conversations with…",
+      "The proposal also considers the likely costs."
+     ]
+    },
+    {
+     "name": "Helyzet és javaslatok",
+     "tip": "Előbb mutasd be röviden a problémát, aztán jöjjenek a konkrét javaslatok külön címsor alatt. Minden javaslat mellé írd oda, milyen haszonnal jár.",
+     "phrases": [
+      "At present,",
+      "I would strongly recommend…",
+      "Were the college to… (fordított szórend, hivatalos)",
+      "This would enable students to…",
+      "A further advantage would be that…"
+     ]
+    },
+    {
+     "name": "Zárás",
+     "tip": "Foglald össze a várható hasznot, és kérd határozottan, de udvariasan a javaslat elfogadását.",
+     "phrases": [
+      "If these recommendations were implemented,",
+      "I am confident that…",
+      "I therefore urge the committee to…",
+      "I hope this proposal will be given serious consideration."
+     ]
+    }
+   ],
+   "model": "Proposal: A study space for evening students\n\nIntroduction\nThe purpose of this proposal is to suggest how the unused storeroom on the second floor of Marlow College could be converted into a quiet study space. It is based on conversations with over forty evening students and outlines the benefits such a change would bring.\n\nCurrent situation\nAt present, the library closes at six o'clock, which means that students who attend evening classes have nowhere to work before or after lessons. Many of them come straight from their jobs and are forced to revise in the canteen, where the noise makes concentration almost impossible. Unsurprisingly, a number of students have said they are considering leaving their courses.\n\nRecommendations\nI would strongly recommend turning the storeroom into a study room with space for around twenty people. The room would need desks, sockets for laptops and reliable wireless internet. Were the college to keep it open until ten o'clock, evening students would gain up to three extra hours of study time each day. In addition, a small shelf of reference books could be provided at very little cost, as the library has plenty of duplicate copies.\n\nCosts\nThe furniture could be bought second-hand for approximately £1,500. Supervision would not require additional staff, given that the caretaker is already on duty in the evenings.\n\nConclusion\nIf these recommendations were implemented, evening students would be far more likely to complete their courses, and the college would make better use of an empty room. I therefore urge the committee to give this proposal serious consideration.",
+   "drill": [
+    {
+     "q": "The purpose of this proposal is to ___ ways of improving the canteen.",
+     "a": "outline",
+     "o": [
+      "outline",
+      "tell",
+      "speak",
+      "say about"
+     ],
+     "why": "outline = felvázol; ez a javaslat bevezetőjének tipikus igéje."
+    },
+    {
+     "q": "I would strongly recommend ___ the opening hours.",
+     "a": "extending",
+     "o": [
+      "extending",
+      "to extend",
+      "extend",
+      "that extending"
+     ],
+     "why": "recommend + -ing: a recommend után nem állhat to + főnévi igenév."
+    },
+    {
+     "q": "___ the college to invest in new equipment, student numbers would rise.",
+     "a": "Were",
+     "o": [
+      "Were",
+      "If",
+      "Should",
+      "Had"
+     ],
+     "why": "Were + alany + to + ige: hivatalos, fordított szórendű feltételes mondat (= If the college invested)."
+    },
+    {
+     "q": "If these recommendations were ___, the club would attract far more members.",
+     "a": "implemented",
+     "o": [
+      "implemented",
+      "installed",
+      "committed",
+      "practised"
+     ],
+     "why": "implement recommendations = megvalósítja a javaslatokat."
+    },
+    {
+     "q": "This would ___ students to study in a quiet environment.",
+     "a": "enable",
+     "o": [
+      "enable",
+      "let",
+      "make",
+      "allow for"
+     ],
+     "why": "enable somebody to do something. A let és a make után nincs to."
+    },
+    {
+     "q": "I therefore ___ the committee to approve the plan.",
+     "a": "urge",
+     "o": [
+      "urge",
+      "suggest",
+      "propose",
+      "demand"
+     ],
+     "why": "urge somebody to do something = nyomatékosan kér. A suggest, propose és demand után nem állhat személy + to."
+    }
+   ],
+   "task": "Your local council has money to spend on one project for young people in your town. Write a proposal to the council explaining what is needed, making recommendations and saying how young people would benefit. (220–260 words)"
+  },
+  {
+   "id": "review",
+   "title": "Review",
+   "hu": "Kritika, ismertető",
+   "level": "C1",
+   "cat": "c1",
+   "intro": "A kritika egy könyvet, filmet, tanfolyamot vagy helyszínt mutat be és értékel, hogy az olvasó eldönthesse, érdemes-e rászánnia az idejét. Három része van: figyelemfelkeltő bevezetés, leírás és értékelés, végül egyértelmű ajánlás. A hangnem lehet személyesebb és élénkebb, mint egy beszámolóé, de a véleményedet mindig indokold. Ne meséld el a teljes cselekményt, és használj változatos, pontos mellékneveket.",
+   "parts": [
+    {
+     "name": "Bevezetés",
+     "tip": "Kelts érdeklődést (például egy kérdéssel), és mondd meg, miről írsz: cím, szerző vagy rendező, műfaj.",
+     "phrases": [
+      "Have you ever…?",
+      "Set in a remote fishing village, the novel tells the story of…",
+      "…, the second book by Helen Marsh,",
+      "I picked it up with rather low expectations."
+     ]
+    },
+    {
+     "name": "Leírás és értékelés",
+     "tip": "Röviden mutasd be, miről szól, aztán értékeld az erősségeit és a gyengéit külön bekezdésben. Minden állításhoz adj példát.",
+     "phrases": [
+      "The plot unfolds slowly at first, yet…",
+      "What makes the book stand out is…",
+      "The characters are drawn with remarkable subtlety.",
+      "My only real criticism concerns…",
+      "It fails to live up to expectations. (nem váltja be a reményeket)"
+     ]
+    },
+    {
+     "name": "Ajánlás",
+     "tip": "Foglald össze a véleményed egy mondatban, és mondd meg, kinek ajánlod, kinek nem.",
+     "phrases": [
+      "Despite this flaw,",
+      "I would thoroughly recommend it to anyone who…",
+      "It is well worth reading.",
+      "Those looking for fast-paced action would be well advised to look elsewhere."
+     ]
+    }
+   ],
+   "model": "The Salt Road: a journey worth taking\n\nHave you ever finished a novel and immediately wanted to start it again? That was my reaction to The Salt Road, the second book by Helen Marsh, which I picked up with rather low expectations after her disappointing debut.\n\nSet in a remote fishing village in the 1950s, the novel tells the story of Agnes, a young teacher who arrives to run the local school and gradually uncovers why her predecessor left so suddenly. The plot unfolds slowly at first, yet Marsh handles the tension so skilfully that I found myself reading late into the night.\n\nWhat makes the book stand out is its characters. Agnes is no conventional heroine: she is stubborn, often wrong and entirely convincing. The villagers, too, are drawn with remarkable subtlety, so that even the minor figures feel like people you might have met. The descriptions of the coastline are equally impressive, although one or two of them go on for rather longer than necessary.\n\nMy only real criticism concerns the ending. After three hundred pages of careful storytelling, the final chapter feels rushed, and one important question is left unanswered. Some readers may find this intriguing, whereas I found it mildly frustrating.\n\nDespite this flaw, The Salt Road is a gripping and beautifully written novel. I would thoroughly recommend it to anyone who enjoys character-driven fiction with a strong sense of place. Those looking for fast-paced action, however, would be well advised to look elsewhere.",
+   "drill": [
+    {
+     "q": "___ in Victorian London, the film follows a young detective.",
+     "a": "Set",
+     "o": [
+      "Set",
+      "Put",
+      "Laid",
+      "Fixed"
+     ],
+     "why": "set in = valahol, valamikor játszódik."
+    },
+    {
+     "q": "The plot ___ slowly, but it is well worth the wait.",
+     "a": "unfolds",
+     "o": [
+      "unfolds",
+      "unwraps",
+      "unpacks",
+      "uncovers"
+     ],
+     "why": "the plot unfolds = a cselekmény kibontakozik."
+    },
+    {
+     "q": "What makes the course stand ___ is the quality of the teaching.",
+     "a": "out",
+     "o": [
+      "out",
+      "up",
+      "off",
+      "over"
+     ],
+     "why": "stand out = kiemelkedik a többi közül."
+    },
+    {
+     "q": "I would ___ recommend this exhibition to anyone interested in photography.",
+     "a": "thoroughly",
+     "o": [
+      "thoroughly",
+      "utterly",
+      "deeply",
+      "very"
+     ],
+     "why": "thoroughly recommend: állandó szókapcsolat (mint a highly recommend)."
+    },
+    {
+     "q": "The acting is superb; the script, ___, is rather predictable.",
+     "a": "however",
+     "o": [
+      "however",
+      "although",
+      "despite",
+      "whereas"
+     ],
+     "why": "A however állhat a mondat közepén, vesszők között. A többi kötőszó, illetve elöljáró, így itt nem állhat."
+    },
+    {
+     "q": "The film fails to live ___ to the expectations created by its trailer.",
+     "a": "up",
+     "o": [
+      "up",
+      "on",
+      "out",
+      "through"
+     ],
+     "why": "live up to expectations = megfelel a várakozásoknak."
+    }
+   ],
+   "task": "A website for students has asked for reviews of a book, film or online course that taught you something useful. Write a review describing it, evaluating its strengths and weaknesses, and saying who you would recommend it to. (220–260 words)"
+  },
+  {
+   "id": "formal-letter",
+   "title": "Formal letter",
+   "hu": "Hivatalos levél",
+   "level": "C1",
+   "cat": "c1",
+   "intro": "A C1-es hivatalos levelet többnyire egy szerkesztőnek, önkormányzatnak vagy intézménynek írod, hogy reagálj valamire, érvelj, és javaslatot tegyél. Három része van: megszólítás és a levél célja, az érvek és javaslatok kifejtése, végül udvarias, de határozott zárás. A hangnem végig hivatalos: nincsenek összevont alakok, a kritikát pedig tapintatosan, engedményes szerkezetekkel fogalmazod meg. A cél az, hogy a címzett komolyan vegyen, ne az, hogy megbántsd.",
+   "parts": [
+    {
+     "name": "Megszólítás és cél",
+     "tip": "Az első bekezdésben mondd meg, mire reagálsz, és milyen minőségben írsz (lakosként, olvasóként, szülőként).",
+     "phrases": [
+      "Dear Councillor Whitfield,",
+      "I am writing in response to…",
+      "As a resident who has used the library for over a decade,",
+      "I feel compelled to express my concern about…"
+     ]
+    },
+    {
+     "name": "Érvek és javaslatok",
+     "tip": "Ismerd el a másik fél szempontját, aztán fejtsd ki az érveidet, és tegyél konkrét javaslatokat. Egy bekezdés, egy gondolat.",
+     "phrases": [
+      "While I fully appreciate that…,",
+      "It is not merely… (nem pusztán)",
+      "Were it to close,",
+      "I would therefore urge the council to consider…",
+      "One possibility would be to…"
+     ]
+    },
+    {
+     "name": "Zárás",
+     "tip": "Mondd meg, milyen lépést vársz, és köszönj el a megszólításhoz illően.",
+     "phrases": [
+      "I would welcome the opportunity to discuss…",
+      "I trust that the views of local people will be taken into account.",
+      "I look forward to your reply.",
+      "Yours sincerely, (ha névvel szólítottad meg)",
+      "Yours faithfully, (Dear Sir or Madam után)"
+     ]
+    }
+   ],
+   "model": "Dear Councillor Whitfield,\n\nI am writing in response to the council's recent announcement that Elm Street Library is to close at the end of the year. As a resident who has used the library for over a decade, I feel compelled to express my concern about this decision.\n\nWhile I fully appreciate that the council is under considerable financial pressure, I believe the closure would do far more harm than the savings could justify. The library is not merely a place to borrow books. It provides free internet access for those who cannot afford it at home, a warm space for elderly residents and a weekly homework club attended by around thirty children. Were it to close, the nearest alternative would be a forty-minute bus journey away, which is hardly realistic for the people who depend on it most.\n\nI would therefore urge the council to consider other options before a final decision is taken. One possibility would be to reduce the opening hours rather than close the building altogether. Another would be to invite local volunteers to help run the service, as has been done successfully in neighbouring towns. I am confident that many residents, myself included, would be willing to give up their time.\n\nI would welcome the opportunity to discuss these suggestions at the next public meeting, and I trust that the views of local people will be taken into account.\n\nI look forward to your reply.\n\nYours sincerely,\nDaniel Hargreaves",
+   "drill": [
+    {
+     "q": "I am writing ___ response to your article of 3 May.",
+     "a": "in",
+     "o": [
+      "in",
+      "on",
+      "as",
+      "by"
+     ],
+     "why": "in response to = válaszul valamire."
+    },
+    {
+     "q": "I feel ___ to express my concern about the proposed changes.",
+     "a": "compelled",
+     "o": [
+      "compelled",
+      "demanded",
+      "insisted",
+      "caused"
+     ],
+     "why": "feel compelled to = úgy érzi, muszáj megtennie. Hivatalos, de nem támadó."
+    },
+    {
+     "q": "___ I appreciate the need to save money, I believe this decision is mistaken.",
+     "a": "While",
+     "o": [
+      "While",
+      "Despite",
+      "However",
+      "Nevertheless"
+     ],
+     "why": "While + mellékmondat: engedmény (bár, noha). A despite után főnév kell, a however és a nevertheless nem köt össze két tagmondatot."
+    },
+    {
+     "q": "I would urge the council ___ the plan.",
+     "a": "to reconsider",
+     "o": [
+      "to reconsider",
+      "reconsidering",
+      "reconsider",
+      "that reconsiders"
+     ],
+     "why": "urge somebody to do something."
+    },
+    {
+     "q": "I trust that residents' views will be taken into ___.",
+     "a": "account",
+     "o": [
+      "account",
+      "mind",
+      "regard",
+      "attention"
+     ],
+     "why": "take into account = figyelembe vesz."
+    },
+    {
+     "q": "The library is ___ merely a place to borrow books; it is the heart of the community.",
+     "a": "not",
+     "o": [
+      "not",
+      "no",
+      "none",
+      "neither"
+     ],
+     "why": "not merely = nem pusztán. Hivatalos nyomatékosítás."
+    }
+   ],
+   "task": "A local newspaper has published an article claiming that young people are no longer interested in their community. Write a letter to the editor responding to the article, giving examples and suggesting what the town could do. (220–260 words)"
+  },
+  {
+   "id": "summary",
+   "title": "Summary",
+   "hu": "Összefoglaló",
+   "level": "C1",
+   "cat": "c1",
+   "intro": "Az összefoglalóban két rövid szöveg fő gondolatait adod vissza a saját szavaiddal, majd röviden értékeled őket. Három része van: bevezetés (mi a közös téma, miben tér el a két szöveg), a két szöveg lényege egy-egy bekezdésben, végül összegzés a saját véleményeddel. Ne másolj ki mondatokat: fogalmazd át őket szinonimákkal és más szerkezettel, a részleteket és a példákat pedig hagyd el. A hangnem semleges és tárgyilagos, a szerzők gondolatait függő beszéddel add vissza.",
+   "parts": [
+    {
+     "name": "Bevezetés",
+     "tip": "Egy-két mondatban nevezd meg a közös témát, és jelezd, miben különbözik a két szöveg nézőpontja.",
+     "phrases": [
+      "Both texts deal with…",
+      "The two texts approach the issue from opposite directions.",
+      "The first focuses on…, whereas the second is concerned with…",
+      "While the first text…, the second…"
+     ]
+    },
+    {
+     "name": "A két szöveg lényege",
+     "tip": "Szövegenként egy bekezdés, csak a fő állításokkal. Változatos idéző igékkel jelezd, hogy a szerző véleményét közlöd, nem a sajátodat.",
+     "phrases": [
+      "According to the first text,",
+      "The writer points out that…",
+      "The author maintains that…",
+      "The second text takes a far more sceptical view.",
+      "In other words,"
+     ]
+    },
+    {
+     "name": "Összegzés és értékelés",
+     "tip": "Vond össze a két nézőpontot, és mondd meg röviden, melyiket tartod meggyőzőbbnek, és miért.",
+     "phrases": [
+      "Taken together, the two texts suggest that…",
+      "In my view, both writers make a valid point, although…",
+      "The first underestimates…, while the second ignores…",
+      "A sensible compromise would therefore seem to be…"
+     ]
+    }
+   ],
+   "model": "Both texts deal with the growing habit of working from home, but they approach it from opposite directions. The first focuses on what employees gain, whereas the second is concerned with what organisations may lose.\n\nAccording to the first text, the main advantage of home working is that it gives people control over their own time. The writer points out that the hours once spent commuting can now be devoted to family, exercise or rest, and argues that staff who feel trusted tend to work harder as a result. In other words, flexibility is presented as something that benefits employers as much as their workforce.\n\nThe second text takes a far more sceptical view. Its author maintains that new ideas rarely emerge from scheduled video calls and that they depend instead on chance conversations in corridors and kitchens. The writer also suggests that younger employees are at a particular disadvantage, since they can no longer learn simply by watching experienced colleagues at work.\n\nTaken together, the two texts suggest that the question is not whether home working is good or bad, but who pays the price for it. In my view, both writers make a valid point, although each overlooks the other's. The first underestimates how much is learnt informally, while the second ignores the fact that an exhausting journey does little for anyone's creativity. A sensible compromise would therefore seem to be a mixed arrangement, in which teams meet in person on certain days and work remotely on others.",
+   "drill": [
+    {
+     "q": "Both texts ___ with the impact of tourism on small towns.",
+     "a": "deal",
+     "o": [
+      "deal",
+      "treat",
+      "handle",
+      "talk"
+     ],
+     "why": "deal with = foglalkozik valamivel. A treat és a handle után nincs with."
+    },
+    {
+     "q": "The first writer ___ out that prices have risen sharply.",
+     "a": "points",
+     "o": [
+      "points",
+      "shows",
+      "brings",
+      "takes"
+     ],
+     "why": "point out that = rámutat arra, hogy."
+    },
+    {
+     "q": "The first text praises the scheme, ___ the second is far more critical.",
+     "a": "whereas",
+     "o": [
+      "whereas",
+      "however",
+      "despite",
+      "nevertheless"
+     ],
+     "why": "whereas = míg, ezzel szemben. Két tagmondatot köt össze, vessző után."
+    },
+    {
+     "q": "___ to the second text, the benefits have been exaggerated.",
+     "a": "According",
+     "o": [
+      "According",
+      "Regarding",
+      "Following",
+      "Depending"
+     ],
+     "why": "according to = valami vagy valaki szerint."
+    },
+    {
+     "q": "In other ___, the scheme helps companies more than their staff.",
+     "a": "words",
+     "o": [
+      "words",
+      "terms",
+      "ways",
+      "means"
+     ],
+     "why": "in other words = más szóval. Átfogalmazásnál hasznos."
+    },
+    {
+     "q": "The author ___ that the plan is unrealistic.",
+     "a": "maintains",
+     "o": [
+      "maintains",
+      "tells",
+      "speaks",
+      "discusses"
+     ],
+     "why": "maintain that = állítja, kitart amellett. A tell után személy kell, a discuss után nem állhat that."
+    }
+   ],
+   "task": "Read the two texts below. Summarise the key points of both in your own words and briefly say which view you find more convincing.\n\nText 1: City centres should be closed to private cars. Wherever traffic has been removed, the air has become cleaner, the streets quieter and people walk more. Shops often fear losing customers, yet pedestrians tend to stay longer and spend more than drivers who are hurrying back to a parking space.\n\nText 2: Banning cars from city centres sounds attractive, but it punishes those with the fewest alternatives. Elderly people, parents of small children and tradespeople carrying tools cannot simply switch to a bicycle. Unless public transport is improved first, a ban merely moves the traffic, and the pollution, to the surrounding districts. (220–260 words)"
+  },
+  {
+   "id": "biz-offer",
+   "title": "Business proposal",
+   "hu": "Üzleti ajánlat",
+   "level": "B2–C1",
+   "cat": "biz",
+   "intro": "Az üzleti ajánlat célja, hogy az ügyfél pontosan lássa, mit kap, mennyiért és mikorra, és könnyen igent mondhasson. Három része van: hivatkozás az előzményekre, a munka terjedelme az árral és a határidővel, végül a következő lépések. Írd le azt is, mi nincs benne az árban, mert ezzel sok későbbi vitát megelőzöl. A hangnem udvarias, magabiztos és tömör: rövid bekezdések, konkrét számok, semmi ködösítés.",
+   "parts": [
+    {
+     "name": "Bevezetés és hivatkozás",
+     "tip": "Köszönd meg a megbeszélést vagy az érdeklődést, és mondd meg egy mondatban, mire vonatkozik az ajánlat.",
+     "phrases": [
+      "Thank you for taking the time to speak with us on Tuesday.",
+      "As agreed, please find below our proposal for…",
+      "Following our call,",
+      "Based on our discussion, we propose to…"
+     ]
+    },
+    {
+     "name": "Terjedelem, határidő és ár",
+     "tip": "Sorold fel, mit tartalmaz az ajánlat, és mit nem. Az árat, a fizetési ütemezést és az ajánlat érvényességét pontosan add meg.",
+     "phrases": [
+      "The proposal covers the following:",
+      "… is not included in this proposal.",
+      "The total fee is €9,600 plus VAT. (plusz áfa)",
+      "…, payable in two instalments.",
+      "This offer is valid until 30 June."
+     ]
+    },
+    {
+     "name": "Következő lépések",
+     "tip": "Mondd meg, mit kell tennie az ügyfélnek, ha elfogadja az ajánlatot, és ajánlj fel egy rövid egyeztetést.",
+     "phrases": [
+      "If you would like to go ahead, simply confirm by email.",
+      "We will then send you the contract.",
+      "Should you have any questions,",
+      "I would be glad to arrange a short call this week."
+     ]
+    }
+   ],
+   "model": "Subject: Proposal for redesigning the Greenfold online shop\n\nDear Ms Novak,\n\nThank you for taking the time to speak with us on Tuesday. As agreed, please find below our proposal for redesigning the Greenfold online shop.\n\nBased on our discussion, we propose to deliver a new mobile-friendly design for the home page, the product pages and the checkout. The proposal also covers moving your existing 400 products to the new platform and two training sessions for your team. Content writing and product photography are not included, but we would be happy to quote for them separately.\n\nThe project would take eight weeks from the date of your approval. The total fee is €9,600 plus VAT, payable in two instalments: 50% on signing and 50% on delivery. This offer is valid until 30 June.\n\nIf you would like to go ahead, simply confirm by email and we will send you the contract. Should you have any questions, I would be glad to arrange a short call this week.\n\nKind regards,\nTom Becker\nBrightline Digital",
+   "drill": [
+    {
+     "q": "As agreed, please ___ below our proposal for the project.",
+     "a": "find",
+     "o": [
+      "find",
+      "look",
+      "watch",
+      "search"
+     ],
+     "why": "please find below / attached = alább, illetve mellékelve küldöm. Állandó üzleti fordulat."
+    },
+    {
+     "q": "Product photography is not ___ in this proposal.",
+     "a": "included",
+     "o": [
+      "included",
+      "consisted",
+      "belonged",
+      "counted"
+     ],
+     "why": "be included in = benne van, része valaminek."
+    },
+    {
+     "q": "The total fee is €4,800 ___ VAT.",
+     "a": "plus",
+     "o": [
+      "plus",
+      "and more",
+      "with adding",
+      "over"
+     ],
+     "why": "plus VAT = plusz áfa, vagyis nettó árat adtál meg."
+    },
+    {
+     "q": "This offer is ___ until 31 March.",
+     "a": "valid",
+     "o": [
+      "valid",
+      "true",
+      "right",
+      "lasting"
+     ],
+     "why": "valid until = eddig érvényes."
+    },
+    {
+     "q": "If you would like to go ___, simply confirm by email.",
+     "a": "ahead",
+     "o": [
+      "ahead",
+      "off",
+      "over",
+      "up"
+     ],
+     "why": "go ahead = belevág, továbblép."
+    },
+    {
+     "q": "___ you have any questions, please do not hesitate to contact me.",
+     "a": "Should",
+     "o": [
+      "Should",
+      "Would",
+      "Could",
+      "Shall"
+     ],
+     "why": "Should you have = If you have, csak hivatalosabban."
+    }
+   ],
+   "task": "A client has asked your company to organise a two-day team-building event for 30 people. Write an offer by email: what is included, what is not, the price, the timeline and the next steps. (150–200 words)"
+  },
+  {
+   "id": "minutes",
+   "title": "Meeting minutes",
+   "hu": "Emlékeztető",
+   "level": "B2–C1",
+   "cat": "biz",
+   "intro": "Az emlékeztető rögzíti, kik voltak jelen a megbeszélésen, miben döntöttetek, és kinek mi a feladata. Három része van: fejléc a résztvevőkkel, a napirendi pontok a döntésekkel, végül a teendők felelőssel és határidővel. Nem kell mindent leírni, ami elhangzott: csak az eredmény számít. A stílus tömör és személytelen, múlt idővel és szenvedő szerkezettel.",
+   "parts": [
+    {
+     "name": "Fejléc és résztvevők",
+     "tip": "Add meg a megbeszélés nevét, időpontját, a jelenlévőket és a kimentésüket kérőket.",
+     "phrases": [
+      "Minutes of the weekly project meeting",
+      "Present: Sara Lind (chair), …",
+      "Apologies: Nina Roth (kimentését kérte)",
+      "The minutes of the previous meeting were approved."
+     ]
+    },
+    {
+     "name": "Napirendi pontok és döntések",
+     "tip": "Pontonként egy-két mondat: ki mit jelentett, és mi lett a döntés. A vitát ne részletezd.",
+     "phrases": [
+      "Marco reported that…",
+      "After some discussion, it was agreed that…",
+      "It was decided that…",
+      "Ben raised the issue of…",
+      "The item was carried over to the next meeting."
+     ]
+    },
+    {
+     "name": "Teendők és következő alkalom",
+     "tip": "Minden teendőhöz írj felelőst és határidőt, a végén pedig a következő megbeszélés időpontját.",
+     "phrases": [
+      "Action items",
+      "Sara Lind: inform the client, by 6 March.",
+      "Marco to hire two testers by 11 March.",
+      "Next meeting: Monday 11 March at 10.00."
+     ]
+    }
+   ],
+   "model": "Minutes of the weekly project meeting\n\nDate: Monday 4 March, 10.00 to 10.45\nPresent: Sara Lind (chair), Marco Ferri, Julia Weiss, Ben Carter\nApologies: Nina Roth\n\n1. Minutes of the previous meeting\nThe minutes of 26 February were approved without changes.\n\n2. Launch date\nMarco reported that testing is two weeks behind schedule owing to a shortage of testers. After some discussion, it was agreed that the launch would be postponed from 2 April to 16 April.\n\n3. Marketing materials\nJulia presented two versions of the brochure. The team preferred the second version, but asked for the prices to be shown more clearly. It was decided that the final version would be sent to the printer by 15 March.\n\n4. Any other business\nBen raised the issue of the support mailbox, which is not checked at weekends. The item was carried over to the next meeting.\n\nAction items\nSara Lind: inform the client of the new launch date, by 6 March.\nMarco Ferri: hire two temporary testers, by 11 March.\nJulia Weiss: revise the brochure and send it to the printer, by 15 March.\n\nNext meeting: Monday 11 March at 10.00.",
+   "drill": [
+    {
+     "q": "___: Nina Roth (on leave)",
+     "a": "Apologies",
+     "o": [
+      "Apologies",
+      "Sorries",
+      "Excuses",
+      "Missing"
+     ],
+     "why": "Apologies: itt azok szerepelnek, akik kimentésüket kérték."
+    },
+    {
+     "q": "The minutes of the previous meeting were ___ without changes.",
+     "a": "approved",
+     "o": [
+      "approved",
+      "allowed",
+      "admitted",
+      "permitted"
+     ],
+     "why": "approve the minutes = jóváhagyja az emlékeztetőt."
+    },
+    {
+     "q": "Ben ___ the issue of weekend support.",
+     "a": "raised",
+     "o": [
+      "raised",
+      "rose",
+      "lifted",
+      "arose"
+     ],
+     "why": "raise an issue = felvet egy kérdést. A rise és az arise tárgyatlan ige."
+    },
+    {
+     "q": "The item was carried ___ to the next meeting.",
+     "a": "over",
+     "o": [
+      "over",
+      "out",
+      "off",
+      "up"
+     ],
+     "why": "carry over = átvisz a következő alkalomra. A carry out jelentése: végrehajt."
+    },
+    {
+     "q": "Marco to hire two testers ___ 11 March.",
+     "a": "by",
+     "o": [
+      "by",
+      "until",
+      "till",
+      "to"
+     ],
+     "why": "by = legkésőbb addig (határidő). Az until folyamatos állapotot jelöl."
+    },
+    {
+     "q": "Testing is two weeks ___ schedule.",
+     "a": "behind",
+     "o": [
+      "behind",
+      "after",
+      "under",
+      "below"
+     ],
+     "why": "behind schedule = késésben van az ütemtervhez képest."
+    }
+   ],
+   "task": "Write the minutes of a team meeting about organising the company's summer party. Include the attendees, three agenda items with decisions, and at least three action items with owners and deadlines. (150–200 words)"
+  },
+  {
+   "id": "exec-summary",
+   "title": "Executive summary",
+   "hu": "Vezetői összefoglaló",
+   "level": "B2–C1",
+   "cat": "biz",
+   "intro": "A vezetői összefoglaló egy hosszabb elemzés lényegét adja át olyan döntéshozóknak, akiknek nincs idejük a teljes anyagra. Három része van: a helyzet, a legfontosabb megállapítások, végül egyetlen világos ajánlás. Úgy írd meg, hogy önmagában is érthető legyen, és a végére az olvasó tudja, miről kell döntenie. A stílus tárgyilagos és tömör: számok, tények, rövid mondatok, jelzőhalmozás nélkül.",
+   "parts": [
+    {
+     "name": "Helyzet",
+     "tip": "Két-három mondatban: mi a probléma, mióta tart, és mekkora. Számokkal dolgozz.",
+     "phrases": [
+      "Over the past twelve months,",
+      "… has risen by 40%.",
+      "As a result,",
+      "… has fallen from 86% to 71%."
+     ]
+    },
+    {
+     "name": "Megállapítások",
+     "tip": "Csak a két-három legfontosabb megállapítást írd le, azokat, amelyek az ajánlást megalapozzák.",
+     "phrases": [
+      "Our review of 2,000 requests shows that…",
+      "… account for only 15% of requests.",
+      "By contrast,",
+      "This is largely owing to… (főként emiatt)"
+     ]
+    },
+    {
+     "name": "Ajánlás",
+     "tip": "Mondd ki, mit javasolsz, mennyibe kerül, mit hoz, és milyen döntést kérsz. Egy mondatban említsd meg az elvetett alternatívát is.",
+     "phrases": [
+      "We recommend introducing…",
+      "…, at an estimated cost of €45,000.",
+      "This is expected to pay for itself within a year.",
+      "Hiring additional staff was also considered, but…",
+      "We therefore ask the board to approve…"
+     ]
+    }
+   ],
+   "model": "Executive summary: Customer support review\n\nSituation\nOver the past twelve months, the number of support requests at Norvale Software has risen by 40%, while the size of the support team has remained unchanged. As a result, the average response time has increased from four hours to eleven, and customer satisfaction has fallen from 86% to 71%.\n\nKey findings\nOur review of 2,000 requests shows that almost half concern three simple issues: password resets, invoice copies and delivery status. These could be resolved without human involvement. By contrast, complex technical cases account for only 15% of requests but take up half of the team's time. Staff turnover in the team has also doubled, largely owing to the workload.\n\nRecommendation\nWe recommend introducing a self-service help centre for the three most common issues, at an estimated cost of €45,000. This is expected to reduce the volume of requests by a third within six months and to pay for itself within a year. Hiring additional staff was also considered, but would cost roughly twice as much annually. We therefore ask the board to approve the investment at its June meeting.",
+   "drill": [
+    {
+     "q": "Support requests have risen ___ 40% over the past year.",
+     "a": "by",
+     "o": [
+      "by",
+      "with",
+      "on",
+      "for"
+     ],
+     "why": "rise by 40% = 40 százalékkal nő. A változás mértékét a by jelöli."
+    },
+    {
+     "q": "Complex cases ___ for only 15% of all requests.",
+     "a": "account",
+     "o": [
+      "account",
+      "count",
+      "stand",
+      "make"
+     ],
+     "why": "account for = kitesz valamennyit, valamekkora részt képvisel."
+    },
+    {
+     "q": "As a ___, response times have almost tripled.",
+     "a": "result",
+     "o": [
+      "result",
+      "reason",
+      "cause",
+      "effect"
+     ],
+     "why": "As a result = ennek következtében."
+    },
+    {
+     "q": "The investment is expected to pay for ___ within a year.",
+     "a": "itself",
+     "o": [
+      "itself",
+      "it",
+      "its own",
+      "oneself"
+     ],
+     "why": "pay for itself = megtérül."
+    },
+    {
+     "q": "Simple issues are resolved quickly. By ___, technical cases take up half of the team's time.",
+     "a": "contrast",
+     "o": [
+      "contrast",
+      "contrary",
+      "opposite",
+      "difference"
+     ],
+     "why": "By contrast = ezzel szemben. Az on the contrary mást jelent: éppen ellenkezőleg."
+    },
+    {
+     "q": "We therefore ask the board to ___ the investment.",
+     "a": "approve",
+     "o": [
+      "approve",
+      "consent",
+      "admit",
+      "assent"
+     ],
+     "why": "approve something = jóváhagy valamit. A consent és az assent után to kellene."
+    }
+   ],
+   "task": "Your company is losing staff: one in four new employees leaves within a year. Write an executive summary for the management board with the situation, your key findings and one clear recommendation. (150–200 words)"
+  },
+  {
+   "id": "decline-escalate",
+   "title": "Declining and escalating by email",
+   "hu": "Elutasító és eszkalációs e-mail",
+   "level": "B2–C1",
+   "cat": "biz",
+   "intro": "Két kényes helyzet a munkahelyi levelezésben: nemet mondani egy kérésre, és egy elakadt ügyet a vezetőd elé vinni. Az elutasítás felépítése: köszönet és világos nem, rövid indok, végül egy alternatíva. Az eszkaláció felépítése: mi akadt el és mióta, mit tettél eddig, mi a kockázat, és pontosan mit kérsz. A hangnem mindkettőben udvarias, de egyenes: ne mentegetőzz hosszan, és ne hibáztass senkit, a tényekre szorítkozz.",
+   "parts": [
+    {
+     "name": "Udvarias elutasítás",
+     "tip": "Köszönd meg a megkeresést, mondj világosan nemet, és adj egy rövid, szakmai indokot.",
+     "phrases": [
+      "Thank you for thinking of me for…",
+      "Unfortunately, I am unable to take it on.",
+      "I am afraid I will not be able to…",
+      "I am fully committed to… until the end of May.",
+      "I would not be able to give it the attention it deserves."
+     ]
+    },
+    {
+     "name": "Alternatíva felajánlása",
+     "tip": "Ajánlj fel valamit, amit meg tudsz tenni: kisebb segítséget, későbbi időpontot vagy egy másik embert.",
+     "phrases": [
+      "If it helps, I could…",
+      "I would be happy to review… instead.",
+      "I could recommend Maria Sanz, who…",
+      "I would be able to help from June onwards."
+     ]
+    },
+    {
+     "name": "Eszkaláció a vezetőnek",
+     "tip": "Tények időrendben, a kockázat határidővel, és egy konkrét kérés. Jelezd, hogy a magad szintjén már mindent megtettél.",
+     "phrases": [
+      "I am writing to bring a blocked issue to your attention.",
+      "Despite three reminders, the request is still pending.",
+      "I have been unable to resolve it at my level.",
+      "Unless we receive access by Friday, the go-live will be at risk.",
+      "Could you please raise this with…?"
+     ]
+    }
+   ],
+   "model": "Email 1: declining a request\n\nDear Paul,\n\nThank you for thinking of me for the Lisbon workshop. Unfortunately, I am unable to take it on, as I am fully committed to the Arden rollout until the end of May and would not be able to give it the attention it deserves.\n\nIf it helps, I could review the agenda next week, or I could recommend Maria Sanz, who ran a similar session last year.\n\nBest regards,\nEva\n\nEmail 2: escalating a blocked issue\n\nDear Helen,\n\nI am writing to bring a blocked issue to your attention. We have been waiting for access to the client's test system since 2 May. Despite three reminders to the IT desk, the request is still pending, and I have been unable to resolve it at my level.\n\nUnless we receive access by Friday, the go-live on 20 May will be at risk. Could you please raise this with the Head of IT, or let me know who has the authority to approve it? I would be happy to provide the full email history.\n\nThank you for your support.\n\nKind regards,\nEva",
+   "drill": [
+    {
+     "q": "Unfortunately, I am ___ to take this on at the moment.",
+     "a": "unable",
+     "o": [
+      "unable",
+      "impossible",
+      "incapable",
+      "not possible"
+     ],
+     "why": "be unable to do something. Az incapable után of + -ing áll, az impossible nem vonatkozhat személyre."
+    },
+    {
+     "q": "I am fully ___ to another project until the end of May.",
+     "a": "committed",
+     "o": [
+      "committed",
+      "occupied",
+      "busy",
+      "involved"
+     ],
+     "why": "be committed to = elkötelezte magát valami mellett, le van kötve. A busy és az occupied után with, az involved után in áll."
+    },
+    {
+     "q": "I am ___ I will not be able to attend.",
+     "a": "afraid",
+     "o": [
+      "afraid",
+      "sorry for",
+      "regret",
+      "unfortunately"
+     ],
+     "why": "I am afraid (that)… = sajnos. Udvarias bevezetés rossz hírhez."
+    },
+    {
+     "q": "I am writing to bring this issue to your ___.",
+     "a": "attention",
+     "o": [
+      "attention",
+      "mind",
+      "sight",
+      "interest"
+     ],
+     "why": "bring something to somebody's attention = felhívja rá a figyelmét."
+    },
+    {
+     "q": "___ we receive access by Friday, the go-live will be at risk.",
+     "a": "Unless",
+     "o": [
+      "Unless",
+      "If not",
+      "Except",
+      "Without"
+     ],
+     "why": "unless = hacsak nem. Határozott, mégsem fenyegető."
+    },
+    {
+     "q": "Could you please ___ this with the Head of IT?",
+     "a": "raise",
+     "o": [
+      "raise",
+      "speak",
+      "tell",
+      "mention"
+     ],
+     "why": "raise something with somebody = felveti valakinél. A mention után to állna."
+    }
+   ],
+   "task": "Write two short emails. In the first, politely decline a colleague's request to join a new project and offer an alternative. In the second, escalate to your manager an invoice that a supplier has not corrected for three weeks. (150–200 words)"
+  },
+  {
+   "id": "linkedin",
+   "title": "LinkedIn message",
+   "hu": "LinkedIn-üzenet",
+   "level": "B2–C1",
+   "cat": "biz",
+   "intro": "A LinkedIn-üzenet rövid szakmai megkeresés valakinek, akit nem ismersz személyesen. Három része van: megszólítás és kapcsolódási pont (honnan ismered a munkáját), miért éppen neki írsz, végül egy kicsi, konkrét kérés. A hangnem barátságos és közvetlen, de tisztelettudó: keresztnéven szólítod meg, mégsem haverkodsz. Minél rövidebb, annál jobb, és mindig hagyj lehetőséget arra, hogy udvariasan nemet mondhasson.",
+   "parts": [
+    {
+     "name": "Megszólítás és kapcsolódási pont",
+     "tip": "Szólítsd meg keresztnéven, és rögtön mondd meg, hol találkoztál a munkájával. Legyél konkrét, az általános dicséret nem hat.",
+     "phrases": [
+      "Hi Laura,",
+      "I came across your talk on…",
+      "I found your point about… particularly useful.",
+      "I noticed that we share a connection, Mark Ellis."
+     ]
+    },
+    {
+     "name": "Miért írsz",
+     "tip": "Egy-két mondatban mutatkozz be, és kösd össze a saját helyzetedet az ő tapasztalatával.",
+     "phrases": [
+      "I lead a small product team at…",
+      "We are currently rethinking our…",
+      "I am reaching out because…",
+      "I would love to hear how you approached…"
+     ]
+    },
+    {
+     "name": "Kérés és zárás",
+     "tip": "Kérj egyetlen kis dolgot (rövid hívást, egy tanácsot), és jelezd, hogy megérted, ha nem ér rá.",
+     "phrases": [
+      "Would you be open to a 15-minute call?",
+      "…sometime in the next couple of weeks?",
+      "I completely understand if you are too busy.",
+      "Thanks in advance,"
+     ]
+    }
+   ],
+   "model": "Hi Laura,\n\nI came across your talk on pricing for subscription products at the Vienna Product Forum and found your point about annual plans particularly useful.\n\nI lead a small product team at a language-learning start-up, and we are currently rethinking our own pricing. I would love to hear how you approached testing with existing customers.\n\nWould you be open to a 15-minute call sometime in the next couple of weeks? I completely understand if you are too busy.\n\nThanks in advance,\nPeter Varga",
+   "drill": [
+    {
+     "q": "I came ___ your article on remote onboarding last week.",
+     "a": "across",
+     "o": [
+      "across",
+      "over",
+      "along",
+      "through"
+     ],
+     "why": "come across = rábukkan, véletlenül rátalál."
+    },
+    {
+     "q": "Would you be ___ to a short call next week?",
+     "a": "open",
+     "o": [
+      "open",
+      "free",
+      "willing",
+      "glad"
+     ],
+     "why": "be open to something = nyitott valamire. A willing és a glad után ige állna, nem főnév."
+    },
+    {
+     "q": "I am reaching ___ because we both work in fintech.",
+     "a": "out",
+     "o": [
+      "out",
+      "up",
+      "over",
+      "for"
+     ],
+     "why": "reach out = megkeres valakit, felveszi vele a kapcsolatot."
+    },
+    {
+     "q": "I would love to ___ your brain about moving into product management.",
+     "a": "pick",
+     "o": [
+      "pick",
+      "take",
+      "choose",
+      "borrow"
+     ],
+     "why": "pick somebody's brain = kikéri a tanácsát. Közvetlen, de elfogadott fordulat."
+    },
+    {
+     "q": "I noticed that we ___ a connection, Mark Ellis.",
+     "a": "share",
+     "o": [
+      "share",
+      "divide",
+      "part",
+      "split"
+     ],
+     "why": "share a connection = van közös ismerősötök."
+    },
+    {
+     "q": "Thanks in ___ for your time.",
+     "a": "advance",
+     "o": [
+      "advance",
+      "before",
+      "forward",
+      "front"
+     ],
+     "why": "Thanks in advance = előre is köszönöm."
+    }
+   ],
+   "task": "You want to move into data analysis. Write a LinkedIn message to a senior analyst you do not know, whose article you have read. Mention the article, introduce yourself briefly and ask for one small, specific thing. (60–100 words)"
   }
  ]
 }

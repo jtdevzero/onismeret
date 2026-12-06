@@ -63,7 +63,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: parliamo/worker
-          wranglerVersion: "4.152.0"
+          wranglerVersion: "4.171.0"
       - name: Titkok feltöltése a szerverre (csak a megadottak)
         working-directory: parliamo/worker
         env:

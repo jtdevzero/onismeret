@@ -13,6 +13,8 @@ let browser,count=0;const errors=[];function check(v,title){assert.ok(v,title);c
   check(cachedWorlds.every(Boolean),'the real controlling worker precaches all three homepage illustrations');
   const download=await page.evaluate(()=>downloadOfflineLanguages(['en']));
   check(download.ok&&download.missing.length===0&&download.total>100,'the English course and media are verified in actual CacheStorage');
+  const versions=await page.evaluate(async()=>{const t=await offlineCacheTargets(),c=t.media,r=await c.match(new URL('__media-versions',t.base).href);const v=r?await r.json():null;await c.put(new URL('audio/removed-bundle.json',t.base).href,new Response('{}'));return v;});
+  check(versions&&Object.keys(versions).length>100&&/^[0-9a-f]{10}$/.test(versions['audio/en-u1.json']),'the media cache keeps a per-file version list, so one new recording does not discard the rest');
   await context.setOffline(true);await page.reload();await page.waitForSelector('#hRound');
   for(const l of ['en','it','es']){
     if(l!=='en'){await page.click('#langBtn');await page.click(`[data-lang="${l}"]`);}

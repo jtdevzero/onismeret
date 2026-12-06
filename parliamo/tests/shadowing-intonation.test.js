@@ -12,11 +12,11 @@ const ctx=vm.createContext({console,Float32Array,Uint8Array,Uint16Array,Number,M
 for(const name of ['61-shadowing.js','65-intonation.js'])vm.runInContext(fs.readFileSync(path.join(root,'src/js',name),'utf8'),ctx,{filename:name});
 const run=code=>vm.runInContext(code,ctx);
 const all=run('shSources()');
-assert.equal(all.length,51,'all 51 English sources must remain available');
+assert.equal(all.length,65,'all 65 English sources must remain available');
 assert.equal(all[0].level,'A1','beginners see A1 first');
 assert.ok(all.some(s=>s.type==='story'&&s.level==='A1'),'short beginner stories are not hidden behind a 40-item truncation');
 const ids=new Set(all.map(s=>s.id));
-assert.equal(ids.size,51);
+assert.equal(ids.size,65);
 for(const type of ['story','pod','serial']){
   const filtered=run(`shFilteredSources(shSources(),'all','${type}')`);
   assert.ok(filtered.length>0&&filtered.every(s=>s.type===type));
@@ -26,7 +26,7 @@ for(const lv of ['A1','A2','B1','B2','C1']){
   const filtered=run(`shFilteredSources(shSources(),'${lv}','all')`);
   assert.ok(filtered.every(s=>s.level===lv));byLevel+=filtered.length;
 }
-assert.equal(byLevel,51,'level filters collectively expose every source');
+assert.equal(byLevel,65,'level filters collectively expose every source');
 level='B1';assert.equal(run('shSources()[0].level'),'B1','recommended level affects order, not availability');
 assert.equal(run('shFilteredSources(shSources(),"A1","story").length'),all.filter(s=>s.type==='story'&&s.level==='A1').length);
 const opposing=run(`(()=>{const a=Array.from({length:60},(_,i)=>i<45?3*Math.sin(i*Math.PI*2/45):0),b=a.map(v=>-v);return {model:a,me:b,modelS:contourStats(a),meS:contourStats(b),sim:contourSim(a,b)};})()`);

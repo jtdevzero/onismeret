@@ -11,7 +11,7 @@
     "@anthropic-ai/sdk": "0.132.0"
   },
   "devDependencies": {
-    "wrangler": "4.152.0"
+    "wrangler": "4.171.0"
   },
   "overrides": {
     "undici": "7.30.1"
