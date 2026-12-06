@@ -13,11 +13,13 @@
     "test:hp": "node --test tarsas/harry-potter/tests/*.test.cjs",
     "test:fogadas": "node --test fogadas/tests/core.test.cjs && node fogadas/tests/browser.cjs",
     "format:kanyar": "prettier --write --ignore-path kanyar/.prettierignore kanyar",
-    "format:kanyar:check": "prettier --check --ignore-path kanyar/.prettierignore kanyar"
+    "format:kanyar:check": "prettier --check --ignore-path kanyar/.prettierignore kanyar",
+    "typecheck:parliamo": "tsc -p parliamo/tsconfig.json"
   },
   "devDependencies": {
     "axe-core": "4.10.2",
     "playwright": "1.63.0",
-    "prettier": "3.10.1"
+    "prettier": "3.10.1",
+    "typescript": "5.9.3"
   }
 }

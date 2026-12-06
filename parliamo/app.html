@@ -2437,6 +2437,14 @@ function toast(msg) {
   clearTimeout(toastT);
   toastT = setTimeout(() => (t.hidden = true), 2600);
 }
+/* Speak shortly after a screen is drawn, but only if that screen is still the one on display: leaving the exercise
+   within the delay must not play the sentence over the next view. */
+function sayLater(text, ms, valid) {
+  const node = view.firstElementChild;
+  setTimeout(() => {
+    if (valid ? valid() : !!node && node.isConnected) say(text);
+  }, ms);
+}
 /* ============ STATE ============ */
 const LS = "parliamo.v1";
 function fresh() {
@@ -3117,6 +3125,7 @@ function renderHome() {
     };
   if (IS_WEB) bindWebSettings();
   bindAISetup(view);
+  /** @type {[string, string, (v: string) => any][]} */
   const segs = [
     ["#sTheme", "theme", String],
     ["#sFs", "fs", String],
@@ -3698,7 +3707,7 @@ function renderEx() {
     goBtn.disabled = false;
     goBtn.textContent = "Megvan, tovább";
     P.st.done = true;
-    setTimeout(() => say(e.c.it), 250);
+    sayLater(e.c.it, 250);
   }
   if (e.t === "dict") {
     const inp = $("#ans");
@@ -3812,7 +3821,7 @@ function renderEx() {
         })
     );
   }
-  if (e.t === "listen") setTimeout(() => say(e.ans), 250);
+  if (e.t === "listen") sayLater(e.ans, 250);
   if (e.t === "match") {
     (e.matchDone || []).forEach(i =>
       view.querySelectorAll(`[data-ml="${i}"],[data-mr="${i}"]`).forEach(b => b.classList.add("right", "gone"))
@@ -4205,7 +4214,10 @@ function drawCard() {
       CS.flip = true;
       drawCard();
     };
-    if (it.dir === "it") setTimeout(() => say(c.it), 200);
+    if (it.dir === "it") {
+      const session = CS;
+      sayLater(c.it, 200, () => CS === session && CS.q[0] === it);
+    }
   } else {
     if (it.dir === "hu") say(c.it);
     view.querySelectorAll("[data-g]").forEach(b => (b.onclick = () => gradeCard(+b.dataset.g)));
@@ -4467,6 +4479,7 @@ function renderPractice() {
     .filter(k => available.has(k))
     .slice(0, 3);
   const assigned = new Set(PRACTICE_GROUPS.flatMap(g => g[3]));
+  /** @type {any[][]} */
   const groups = PRACTICE_GROUPS.map(g => g.slice());
   const extra = items.filter(d => !assigned.has(d[0])).map(d => d[0]);
   if (extra.length) groups[4] = [...groups[4].slice(0, 3), [...groups[4][3], ...extra]];
@@ -4747,7 +4760,7 @@ function nextDrill() {
       `<div class="listen">${spkBtn(c.it, "big")}<button class="icon-btn" data-say="${esc(c.it)}" data-slow aria-label="Lassan">${I.slow}</button><span class="small muted">Annyiszor hallgasd meg, ahányszor kell.</span></div>
       <input id="dans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Írd le ${LG().adv}…" aria-label="Diktált mondat"><div id="dfb"></div><button class="btn block" id="dgo">Ellenőrzés</button>`
     );
-    setTimeout(() => say(c.it), 300);
+    sayLater(c.it, 300);
     drillCheckUI(() => {
       const user = $("#dans").value;
       const r = check(user, [c.it], { near: true });
@@ -4788,7 +4801,7 @@ function nextDrill() {
             nextDrill();
           })
       );
-    if (listen) setTimeout(() => say(w), 300);
+    if (listen) sayLater(w, 300);
     drillCheckUI(() => {
       const r = listen ? { ok: $("#dans").value.trim() === String(n) } : check($("#dans").value, [w]);
       D.n++;
@@ -4846,6 +4859,7 @@ function dictDiff(target, user, userWords) {
       const key = deacc(norm(w));
       if (userWords.has(key)) return `<span class="hit">${esc(w)}</span>`;
       /* Only guesses that are not already a correct word of the sentence can be a misspelling of this one. */
+      /** @type {number | null} */
       let best = null,
         bd = 99;
       guesses.forEach((g, gi) => {
@@ -4935,7 +4949,11 @@ function exFor(c, st) {
 function easier(e) {
   const c = e.cid && POOL.find(x => x.id === e.cid);
   if (c && e.t !== "mc") return Object.assign(exFor(c, 1), { retry: true });
-  return Object.assign({}, e, { retry: true, opts: e.opts ? shuffle(e.opts.slice()) : undefined });
+  const copy = Object.assign({}, e, { retry: true, opts: e.opts ? shuffle(e.opts.slice()) : undefined });
+  /* A repeated matching task starts from scratch: the progress of the first attempt must not come along. */
+  delete copy.matchDone;
+  delete copy.matchMiss;
+  return copy;
 }
 function itemResult(e, ok, warn, fast) {
   const id = e.cid;
@@ -5763,6 +5781,7 @@ async function cacheOfflineAsset(file, targets) {
   if (!stored || !stored.ok) throw { code: "offline_asset" };
   return stored;
 }
+/** @param {string[]} languages @param {(done: number, total: number) => void} [onProgress] */
 async function downloadOfflineLanguages(languages, onProgress = () => {}) {
   const selected = [...new Set(languages)].filter(l => Object.prototype.hasOwnProperty.call(LANGS, l));
   if (!selected.length) throw { code: "offline_asset" };
@@ -7079,7 +7098,7 @@ function drawScenarios() {
           if (T.sc.open) {
             T.msgs = [{ r: "ai", it: T.sc.open[0], hu: T.sc.open[1], sugg: [] }];
             drawChat();
-            setTimeout(() => say(T.sc.open[0]), 200);
+            sayLater(T.sc.open[0], 200);
           } else {
             T.msgs = [];
             sendChat(null);
@@ -13801,6 +13820,7 @@ function goalProgress(g) {
     skillPart = skills.reduce((a, e) => a + (e ? Math.min(1, e.x / (tgt + 0.5)) : 0), 0) / SKILLS.length;
   const passed = goalMock(g).filter(id => mkHist(id).some(r => r.pct >= 60)).length,
     mockPart = Math.min(1, passed / Math.min(2, goalMock(g).length));
+  /** @type {[string, number, string][]} */
   const parts = [
     ["Leckék", idx.length ? done / idx.length : 0, `${done} / ${idx.length}`],
     ["Készségek a célszinthez", skillPart, skills.filter(Boolean).length ? "" : "még nincs adat"],
@@ -14456,6 +14476,7 @@ function applyLanguageWorld() {
     key = typeof lang === "function" ? lang() : "en",
     l = Object.prototype.hasOwnProperty.call(worlds, key) ? key : "en";
   document.documentElement.dataset.learnLang = l;
+  /** @type {HTMLMetaElement | null} */
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = worlds[l].colour;
 }
@@ -14474,7 +14495,8 @@ function worldHeroHtml() {
 /* Function-owned storage avoids initialization-order coupling: boot starts before this
    module, but these helpers are hoisted and initialize themselves on first use. */
 function aiRequestRegistry() {
-  return aiRequestRegistry.items || (aiRequestRegistry.items = new Set());
+  const self = /** @type {{ items?: Set<any> }} */ (/** @type {unknown} */ (aiRequestRegistry));
+  return self.items || (self.items = new Set());
 }
 function createAIRequest(valid, options = {}) {
   const language = lang(),

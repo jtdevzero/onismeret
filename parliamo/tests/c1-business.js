@@ -180,6 +180,24 @@ check(data('offline-en.json').reads.filter(r=>r.level==='C2').length===2,'two C2
   check(await p.locator('#mwRes img').count()===0&&!await p.evaluate(()=>window.__unsafe),'the correction is rendered as plain text');
   await p.fill('#mwText','too short');await p.click('#mwSend');
   check(await p.evaluate(n=>window.__aiCalls.length===n&&document.querySelector('#mwRes').textContent.includes('legalább'),mwF+1),'a very short text is not sent');
+
+  /* Regressions: a repeated matching task starts clean; delayed speech does not follow the learner out of a view. */
+  check(await p.evaluate(()=>{const r=easier({t:'match',pairs:[{it:'a',hu:'b'},{it:'c',hu:'d'}],matchDone:[0,1],matchMiss:3});return r.retry&&r.matchDone===undefined&&r.matchMiss===undefined&&r.pairs.length===2;}),'a repeated matching task does not inherit the finished pairs');
+  check(await p.evaluate(async()=>{const said=[],old=say;say=async t=>{said.push(t);};go('kartyak');sayLater('stays',30);await new Promise(r=>setTimeout(r,80));sayLater('leaves',30);go('home');await new Promise(r=>setTimeout(r,80));say=old;return said.join()==='stays';}),'speech scheduled for a screen is dropped when the learner leaves it');
+  /* Car mode: spoken Hungarian commands grade the card; silence leaves it for next time. */
+  const car=await p.evaluate(async()=>{
+    const keep={sayHu,say,listen,stopListening,sr:window.SpeechRecognition},cards=POOL.filter(c=>!c.core).slice(0,4),heard=['tudtam','nem tudtam','ez könnyű volt',null];let n=0;
+    cards.forEach(c=>{S.cards[c.id]={ivl:1,due:today()-1,ease:2.5,reps:1};});
+    const before=cards.map(c=>JSON.stringify(S.cards[c.id])),reviews=()=>Object.values(S.rev||{}).length;
+    sayHu=async()=>{};say=async()=>{};window.SpeechRecognition=function(){};stopListening=()=>{};
+    listen=lang=>{const w=heard[n++];window.__carLang=lang;return w?Promise.resolve([w]):new Promise(()=>{});};
+    go('kartyak');startCar();const q=CAR.q.slice(0,4).map(c=>c.id);CAR.q=CAR.q.slice(0,4);
+    await new Promise(r=>{const t=setInterval(()=>{if(!CAR){clearInterval(t);r();}},100);});
+    sayHu=keep.sayHu;say=keep.say;listen=keep.listen;stopListening=keep.stopListening;window.SpeechRecognition=keep.sr;
+    return {lang:window.__carLang,changed:q.map(id=>{const i=cards.findIndex(c=>c.id===id);return i<0?null:JSON.stringify(S.cards[id])!==before[i];}),miss:q.map(id=>S.miss[id]||0),ivl:q.map(id=>S.cards[id].ivl)};
+  });
+  check(car.lang==='hu-HU'&&car.changed.slice(0,3).every(Boolean)&&car.changed[3]===false,'car mode listens in Hungarian, grades the spoken answers and leaves a silent card untouched');
+  check(car.miss[0]===0&&car.miss[1]===1&&car.miss[2]===0&&car.ivl[2]>=car.ivl[0],'"tudtam" passes, "nem tudtam" fails, "könnyű" schedules at least as far as a pass');
   await p.evaluate(()=>{stopViews();go('home');});
   check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'new views fit the mobile viewport');check(uploads.length===0,'all AI responses are mocked without external requests');check(errors.length===0,'no uncaught errors: '+errors.join('; '));
   await ctx.close();console.log(`\n${count} C1 and business checks passed.`);

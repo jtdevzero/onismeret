@@ -2,7 +2,8 @@
 /* Function-owned storage avoids initialization-order coupling: boot starts before this
    module, but these helpers are hoisted and initialize themselves on first use. */
 function aiRequestRegistry() {
-  return aiRequestRegistry.items || (aiRequestRegistry.items = new Set());
+  const self = /** @type {{ items?: Set<any> }} */ (/** @type {unknown} */ (aiRequestRegistry));
+  return self.items || (self.items = new Set());
 }
 function createAIRequest(valid, options = {}) {
   const language = lang(),

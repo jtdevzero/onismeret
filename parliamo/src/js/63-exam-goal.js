@@ -30,6 +30,7 @@ function goalProgress(g) {
     skillPart = skills.reduce((a, e) => a + (e ? Math.min(1, e.x / (tgt + 0.5)) : 0), 0) / SKILLS.length;
   const passed = goalMock(g).filter(id => mkHist(id).some(r => r.pct >= 60)).length,
     mockPart = Math.min(1, passed / Math.min(2, goalMock(g).length));
+  /** @type {[string, number, string][]} */
   const parts = [
     ["Leckék", idx.length ? done / idx.length : 0, `${done} / ${idx.length}`],
     ["Készségek a célszinthez", skillPart, skills.filter(Boolean).length ? "" : "még nincs adat"],

@@ -535,7 +535,7 @@ function renderEx() {
     goBtn.disabled = false;
     goBtn.textContent = "Megvan, tovább";
     P.st.done = true;
-    setTimeout(() => say(e.c.it), 250);
+    sayLater(e.c.it, 250);
   }
   if (e.t === "dict") {
     const inp = $("#ans");
@@ -649,7 +649,7 @@ function renderEx() {
         })
     );
   }
-  if (e.t === "listen") setTimeout(() => say(e.ans), 250);
+  if (e.t === "listen") sayLater(e.ans, 250);
   if (e.t === "match") {
     (e.matchDone || []).forEach(i =>
       view.querySelectorAll(`[data-ml="${i}"],[data-mr="${i}"]`).forEach(b => b.classList.add("right", "gone"))

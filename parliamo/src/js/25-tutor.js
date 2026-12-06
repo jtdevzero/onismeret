@@ -91,7 +91,7 @@ function drawScenarios() {
           if (T.sc.open) {
             T.msgs = [{ r: "ai", it: T.sc.open[0], hu: T.sc.open[1], sugg: [] }];
             drawChat();
-            setTimeout(() => say(T.sc.open[0]), 200);
+            sayLater(T.sc.open[0], 200);
           } else {
             T.msgs = [];
             sendChat(null);

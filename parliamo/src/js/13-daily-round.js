@@ -69,7 +69,11 @@ function exFor(c, st) {
 function easier(e) {
   const c = e.cid && POOL.find(x => x.id === e.cid);
   if (c && e.t !== "mc") return Object.assign(exFor(c, 1), { retry: true });
-  return Object.assign({}, e, { retry: true, opts: e.opts ? shuffle(e.opts.slice()) : undefined });
+  const copy = Object.assign({}, e, { retry: true, opts: e.opts ? shuffle(e.opts.slice()) : undefined });
+  /* A repeated matching task starts from scratch: the progress of the first attempt must not come along. */
+  delete copy.matchDone;
+  delete copy.matchMiss;
+  return copy;
 }
 function itemResult(e, ok, warn, fast) {
   const id = e.cid;

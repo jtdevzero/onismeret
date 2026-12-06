@@ -117,3 +117,11 @@ function toast(msg) {
   clearTimeout(toastT);
   toastT = setTimeout(() => (t.hidden = true), 2600);
 }
+/* Speak shortly after a screen is drawn, but only if that screen is still the one on display: leaving the exercise
+   within the delay must not play the sentence over the next view. */
+function sayLater(text, ms, valid) {
+  const node = view.firstElementChild;
+  setTimeout(() => {
+    if (valid ? valid() : !!node && node.isConnected) say(text);
+  }, ms);
+}
