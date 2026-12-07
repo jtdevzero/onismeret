@@ -1,0 +1,127 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { macrosOf, energySplit, targetsFor, fmtAmount } from '../js/core/nutrition.js';
+import { violations, allowed, pantryMatch, emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../js/core/filters.js';
+import { autoPlan, emptyPlan, dayMacros, portions, SLOTS } from '../js/core/plan.js';
+import { shoppingList, splitList, sources, listText, CATS } from '../js/core/shopping.js';
+
+const dir = new URL('../', import.meta.url);
+const load = (f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
+const ingredients = load('data/ingredients.json');
+const recipes = load('data/recipes.json');
+const ing = Object.fromEntries(ingredients.map((i) => [i.id, i]));
+const byId = Object.fromEntries(recipes.map((r) => [r.id, r]));
+
+test('adatok: minden recept létező alapanyagokra hivatkozik, a mezők teljesek', () => {
+  assert.equal(new Set(ingredients.map((i) => i.id)).size, ingredients.length);
+  assert.equal(new Set(recipes.map((r) => r.id)).size, recipes.length);
+  for (const i of ingredients) {
+    assert.ok(CATS[i.cat], i.id);
+    for (const a of i.allergens) assert.ok(ALLERGENS[a], `${i.id}: ${a}`);
+    assert.ok(i.pack.g > 0 && i.pack.label, i.id);
+    // a megadott kalória nem térhet el nagyon a makrókból számolttól (elírás elleni védelem)
+    const calc = i.p * 4 + i.c * 4 + i.f * 9 + i.fiber * 2;
+    if (i.kcal > 40) assert.ok(Math.abs(calc - i.kcal) / i.kcal < 0.2, `${i.id}: ${i.kcal} kcal, számolt ${Math.round(calc)}`);
+  }
+  for (const r of recipes) {
+    assert.ok(r.items.length >= 2 && r.steps.length >= 2 && r.time > 0, r.id);
+    assert.ok(r.meals.every((m) => SLOTS.includes(m)), r.id);
+    for (const [id, g] of r.items) assert.ok(ing[id] && g > 0, `${r.id}: ${id}`);
+  }
+});
+
+test('adatok: a kép és a videó mezői érvényesek, a képfájl létezik', () => {
+  for (const r of recipes) {
+    if (r.img) {
+      assert.ok(existsSync(new URL('assets/img/' + r.img.file, dir)), r.id);
+      assert.ok(r.img.license && r.img.author && r.img.source.startsWith('https://commons.wikimedia.org/'), r.id);
+    }
+    if (r.video) assert.match(r.video.url, /^https:\/\/www\.youtube\.com\/(watch\?v=[\w-]{11}|results\?search_query=)/, r.id);
+  }
+});
+
+test('a receptek magas fehérjetartalmúak és alacsony szénhidráttartalmúak', () => {
+  for (const r of recipes) {
+    const m = macrosOf(r.items, ing);
+    assert.ok(m.c <= 45, `${r.id}: ${m.c} g szénhidrát`);
+    if (!r.meals.includes('snack')) assert.ok(m.p >= 17, `${r.id}: ${m.p} g fehérje`);
+  }
+});
+
+test('makrószámítás és energiamegoszlás', () => {
+  const m = macrosOf([['csirkemell', 200], ['olivaolaj', 10]], ing);
+  assert.equal(Math.round(m.p), 46);
+  assert.equal(Math.round(m.kcal), 308);
+  const s = energySplit({ p: 25, c: 25, f: 0 });
+  assert.equal(s.p, 50);
+  assert.throws(() => macrosOf([['nincs-ilyen', 10]], ing));
+  assert.deepEqual(targetsFor({ weight: 80, kcal: 2000 }), { kcal: 2000, p: 160, c: 100, f: 107 });
+  assert.equal(fmtAmount(110, ing.tojas), '2 db (110 g)');
+  assert.equal(fmtAmount(1500), '1,50 kg');
+});
+
+test('kizárások: allergén, étrend, állapot, saját tiltás', () => {
+  const p = emptyProfile();
+  assert.equal(violations(byId['spenotos-omlett'], p, ing).length, 0);
+  assert.ok(violations(byId['spenotos-omlett'], { ...p, allergens: ['tojas'] }, ing).length);
+  assert.ok(violations(byId['csirke-brokkoli'], { ...p, diets: ['vegetarianus'] }, ing).length);
+  assert.equal(violations(byId['tofu-wok'], { ...p, diets: ['vegan'] }, ing).length, 0);
+  assert.ok(violations(byId['lencse-dhal'], { ...p, conditions: ['cukor'] }, ing).length);
+  assert.ok(violations(byId['csirkemaj'], { ...p, conditions: ['koszveny'] }, ing).length);
+  assert.ok(violations(byId['csirke-brokkoli'], { ...p, banned: ['brokkoli'] }, ing).length);
+  for (const d of Object.keys(DIETS)) assert.ok(allowed(recipes, { ...p, diets: [d] }, ing).length >= 3, d);
+  for (const c of Object.keys(CONDITIONS)) assert.ok(allowed(recipes, { ...p, conditions: [c] }, ing).length >= 10, c);
+  for (const r of allowed(recipes, { ...p, allergens: ['tej'] }, ing)) for (const [id] of r.items) assert.ok(!ing[id].allergens.includes('tej'));
+});
+
+test('kamra: az alapkészlet nem számít hiánynak', () => {
+  const m = pantryMatch(byId['csirke-brokkoli'], new Set(['csirkemell', 'brokkoli', 'fokhagyma']), ing);
+  assert.deepEqual(m.missing, ['citromle']);
+  assert.equal(m.have.length, 3);
+});
+
+test('automatikus heti terv: kitölt, tiszteli a kizárásokat és a meglévő választást, ismételhető', () => {
+  const targets = { kcal: 1600, p: 128, c: 80, f: 85 }; // egy alapadagra vetített cél
+  const ok = allowed(recipes, { ...emptyProfile(), allergens: ['hal'] }, ing);
+  const start = emptyPlan();
+  start[0].ebed = 'tofu-wok';
+  const plan = autoPlan({ recipes: ok, ing, targets, plan: start, seed: 7 });
+  assert.equal(plan[0].ebed, 'tofu-wok');
+  const okIds = new Set(ok.map((r) => r.id));
+  for (const d of plan) {
+    for (const s of SLOTS) { assert.ok(d[s], 'üres hely'); assert.ok(okIds.has(d[s])); assert.ok(byId[d[s]].meals.includes(s) || d[s] === 'tofu-wok'); }
+    assert.equal(new Set(SLOTS.map((s) => d[s])).size, 4);
+    const m = dayMacros(d, byId, ing);
+    assert.ok(m.p >= 100 && m.c <= 100 && Math.abs(m.kcal - 1600) < 350, JSON.stringify(m));
+  }
+  assert.deepEqual(autoPlan({ recipes: ok, ing, targets, plan: start, seed: 7 }), plan);
+  assert.deepEqual(autoPlan({ recipes: [], ing, targets, seed: 1 }), emptyPlan());
+});
+
+test('bevásárlólista: összesít, főre skáláz, kiszerelésre kerekít, levonja a kamrát', () => {
+  const plan = emptyPlan();
+  plan[0].ebed = 'csirke-brokkoli';
+  plan[1].vacsora = 'csirke-brokkoli';
+  plan[2].ebed = 'caprese-csirke';
+  const n = portions([{ share: 1 }, { share: 1 }, { share: 0.5 }]);
+  assert.equal(n, 2.5);
+  const list = shoppingList(plan, byId, ing, n, new Set(['brokkoli']));
+  const cs = list.find((i) => i.id === 'csirkemell');
+  assert.equal(cs.grams, (180 + 180 + 170) * 2.5);
+  assert.equal(cs.packs, 3);
+  assert.equal(cs.uses.length, 2);
+  const { buy, check, home } = splitList(list);
+  assert.ok(home.some((i) => i.id === 'brokkoli') && !buy.some((i) => i.id === 'brokkoli'));
+  assert.ok(check.some((i) => i.id === 'olivaolaj'));
+  assert.match(listText(list), /Csirkemellfilé: 1325 g \(3 × 500 g tálca\)/);
+  assert.equal(shoppingList(emptyPlan(), byId, ing, 2).length, 0);
+});
+
+test('beszerzés: minden alapanyaghoz van online és bolti lehetőség', () => {
+  for (const i of ingredients) {
+    const s = sources(i);
+    assert.ok(s.online.length && s.offline.length, i.id);
+    for (const o of s.online) assert.ok(o.url.startsWith('https://') && !/[ ()]/.test(o.url), o.url);
+  }
+});

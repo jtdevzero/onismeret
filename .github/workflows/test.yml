@@ -27,8 +27,9 @@ jobs:
           python3 parliamo/build.py
           python3 kanyar/build.py
           python3 forma/build.py
+          python3 etrend/build.py
           if ! git diff --quiet; then
-            echo "A build után generálatlan módosítás maradt. Futtasd helyben: python3 tools/build.py, python3 parliamo/build.py, python3 kanyar/build.py és python3 forma/build.py"
+            echo "A build után generálatlan módosítás maradt. Futtasd helyben: python3 tools/build.py, python3 parliamo/build.py, python3 kanyar/build.py, python3 forma/build.py és python3 etrend/build.py"
             git diff --stat
             exit 1
           fi
@@ -120,3 +121,8 @@ jobs:
           node forma/tests/focus.cjs
           node forma/tests/browser.cjs
           node forma/tests/pose-smoke.cjs
+      - name: Étrend számítások, adatok és böngészős végpontteszt
+        if: ${{ !cancelled() }}
+        run: |
+          node --test etrend/tests/*.test.mjs
+          node etrend/tests/browser.cjs

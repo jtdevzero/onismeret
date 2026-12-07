@@ -1,0 +1,82 @@
+// Bevásárlólista a heti tervből. Tiszta függvények.
+import { SLOTS } from './plan.js';
+
+export const CATS = {
+  hus: 'Hús', hal: 'Hal, tenger gyümölcsei', tej: 'Tojás, tejtermék', novenyi: 'Növényi fehérje', zoldseg: 'Zöldség',
+  gyumolcs: 'Gyümölcs', mag: 'Mag, olajos mag', zsir: 'Olaj, zsiradék', kamra: 'Tartós élelmiszer', fuszer: 'Fűszer, ízesítő',
+};
+
+/**
+ * Összesíti a hét összes alapanyagát.
+ * portions: hány adag fogy étkezésenként. pantry: az otthon meglévő alapanyagok halmaza.
+ * Visszaad kategóriánként rendezett tételeket: { id, name, cat, grams, packs, packLabel, have, staple, uses }.
+ */
+export function shoppingList(plan, byId, ing, portions, pantry = new Set()) {
+  const need = new Map();
+  for (const day of plan) {
+    for (const s of SLOTS) {
+      const r = day[s] && byId[day[s]];
+      if (!r) continue;
+      for (const [id, g] of r.items) {
+        const e = need.get(id) || { grams: 0, uses: new Set() };
+        e.grams += g * portions;
+        e.uses.add(r.name);
+        need.set(id, e);
+      }
+    }
+  }
+  const items = [];
+  for (const [id, e] of need) {
+    const i = ing[id];
+    if (!i) throw new Error('Ismeretlen alapanyag: ' + id);
+    items.push({
+      id, name: i.name, cat: i.cat, grams: e.grams,
+      packs: Math.max(1, Math.ceil(e.grams / i.pack.g - 1e-9)), packLabel: i.pack.label,
+      have: pantry.has(id), staple: !!i.staple, uses: [...e.uses],
+    });
+  }
+  const order = Object.keys(CATS);
+  items.sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || a.name.localeCompare(b.name, 'hu'));
+  return items;
+}
+
+/** Vásárolni kell / alapkészlet, amit ellenőrizni érdemes / megvan otthon. */
+export function splitList(items) {
+  return {
+    buy: items.filter((i) => !i.have && !i.staple),
+    check: items.filter((i) => !i.have && i.staple),
+    home: items.filter((i) => i.have),
+  };
+}
+
+/** Beszerzési lehetőségek egy alapanyaghoz: online keresőlinkek és bolti opciók. */
+export function sources(ingr) {
+  const q = encodeURIComponent(ingr.name.replace(/\s*\(.*?\)/g, ''));
+  const online = [
+    { name: 'Kifli.hu', url: `https://www.kifli.hu/kereses/${q}` },
+    { name: 'Tesco Online', url: `https://bevasarlas.tesco.hu/groceries/hu-HU/search?query=${q}` },
+    { name: 'Auchan Online', url: `https://auchan.hu/shop/search?q%5B%5D=${q}` },
+  ];
+  const offline = {
+    hus: ['hentes', 'piac', 'szupermarket húspultja'], hal: ['halbolt', 'piac', 'szupermarket fagyasztott pultja'],
+    tej: ['szupermarket', 'diszkont', 'termelői piac'], novenyi: ['szupermarket', 'bioboltok', 'drogéria'],
+    zoldseg: ['piac', 'zöldséges', 'diszkont'], gyumolcs: ['piac', 'zöldséges', 'fagyasztott pult'],
+    mag: ['diszkont', 'drogéria', 'bioboltok'], zsir: ['szupermarket', 'diszkont'],
+    kamra: ['szupermarket', 'diszkont', 'drogéria'], fuszer: ['szupermarket', 'fűszerbolt'],
+  }[ingr.cat] || ['szupermarket'];
+  if (ingr.id === 'feherjepor') return { online: [{ name: 'Keresés a weben', url: `https://www.google.com/search?q=${q}+rendelés` }], offline: ['sporttáplálék-bolt', 'drogéria'] };
+  return { online, offline };
+}
+
+/** A lista egyszerű szövegként, megosztáshoz vagy másoláshoz. */
+export function listText(items) {
+  const { buy, check } = splitList(items);
+  const lines = [];
+  let cat = null;
+  for (const i of buy) {
+    if (i.cat !== cat) { cat = i.cat; lines.push('', CATS[cat].toUpperCase()); }
+    lines.push(`- ${i.name}: ${Math.round(i.grams)} g (${i.packs} × ${i.packLabel})`);
+  }
+  if (check.length) lines.push('', 'ALAPKÉSZLET (ellenőrizd)', ...check.map((i) => `- ${i.name}`));
+  return lines.join('\n').trim();
+}
