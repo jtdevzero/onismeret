@@ -12,12 +12,12 @@ export function defaults() {
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {},
+    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
   };
 }
 
 /** Bármilyen bemenetből (mentés, importált fájl) érvényes állapotot készít; az ismeretlen részeket eldobja. */
-export function sanitize(raw, ingIds, recipeIds) {
+export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set()) {
   const d = defaults();
   if (!raw || typeof raw !== 'object') return d;
   const numIn = (v, lo, hi, def) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : def);
@@ -50,6 +50,8 @@ export function sanitize(raw, ingIds, recipeIds) {
     })).filter((c) => /^sajat-\d+$/.test(c.id) && c.items.length && c.meals.length);
   }
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
+  d.favoriteRecipes = strs(raw.favoriteRecipes, (id) => ok.has(id));
+  d.favoriteDrinks = strs(raw.favoriteDrinks, (id) => drinkIds.has(id));
   if (Array.isArray(raw.plan) && raw.plan.length === DAYS.length) {
     d.plan = raw.plan.map((day) => Object.fromEntries(SLOTS.map((s) => [s, ok.has(day?.[s]) ? day[s] : null])));
   }
@@ -73,9 +75,9 @@ export function sanitize(raw, ingIds, recipeIds) {
   return d;
 }
 
-export function load(ingIds, recipeIds) {
+export function load(ingIds, recipeIds, drinkIds) {
   try {
-    return sanitize(JSON.parse(localStorage.getItem(KEY)), ingIds, recipeIds);
+    return sanitize(JSON.parse(localStorage.getItem(KEY)), ingIds, recipeIds, drinkIds);
   } catch {
     return defaults();
   }

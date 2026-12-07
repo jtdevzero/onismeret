@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#047857">
+<meta name="theme-color" content="#fffbf3">
 <meta name="description" content="Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel: makrók, kizárások, kamra és bevásárlólista tetszőleges létszámra. Az adataid a készülékeden maradnak.">
 <title>Étrend</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -19,31 +19,39 @@
 <link rel="modulepreload" href="js/core/filters.js">
 <link rel="modulepreload" href="js/core/log.js">
 <link rel="modulepreload" href="js/core/nutrition.js">
+<link rel="modulepreload" href="js/core/offers.js">
 <link rel="modulepreload" href="js/core/party.js">
 <link rel="modulepreload" href="js/core/plan.js">
 <link rel="modulepreload" href="js/core/shopping.js">
 <link rel="modulepreload" href="js/ui/app.js">
 <link rel="modulepreload" href="js/ui/charts.js">
 <link rel="modulepreload" href="js/ui/dom.js">
+<link rel="modulepreload" href="js/ui/drink-photos.js">
 <link rel="modulepreload" href="js/ui/store.js">
 <script type="module" src="js/ui/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Ugrás a tartalomra</a>
 <header class="top"><div class="top-in">
-  <a class="brand" href="#/">Étrend <small>világkonyha · sok fehérje</small></a>
+  <a class="brand" href="#/">Étrend<span aria-hidden="true">.</span></a>
   <nav id="nav" aria-label="Fő menü" hidden>
     <a href="#/" data-tab=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg><span>Terv</span></a>
-    <a href="#/naplo" data-tab="naplo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Napló</span></a>
     <a href="#/receptek" data-tab="receptek"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 7 0 9v9"/></svg><span>Receptek</span></a>
     <a href="#/bar" data-tab="bar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v8M8 20h8M15 4l2-2"/></svg><span>Bár</span></a>
-    <a href="#/kamra" data-tab="kamra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM5 10h14M9 6v1M9 13v3"/></svg><span>Kamra</span></a>
-    <a href="#/lista" data-tab="lista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l1.5 1.5L9 5M5 12l1.5 1.5L9 11M5 18l1.5 1.5L9 17M12 6h8M12 12h8M12 18h8"/></svg><span>Lista</span></a>
-    <a href="#/profil" data-tab="profil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Profil</span></a>
+    <details id="nav-more">
+      <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Menü</span></summary>
+      <div class="nav-panel">
+        <a href="#/naplo" data-tab="naplo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Napló</span></a>
+        <a href="#/kamra" data-tab="kamra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM5 10h14M9 6v1M9 13v3"/></svg><span>Kamra</span></a>
+        <a href="#/lista" data-tab="lista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l1.5 1.5L9 5M5 12l1.5 1.5L9 11M5 18l1.5 1.5L9 17M12 6h8M12 12h8M12 18h8"/></svg><span>Bevásárlólista</span></a>
+        <a href="#/profil" data-tab="profil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Profil</span></a>
+      </div>
+    </details>
   </nav>
 </div></header>
 <main id="main" tabindex="-1"><div class="page"><h1>Étrend</h1><p>Betöltés…</p></div></main>
-<dialog id="dlg" aria-label="Recept választása"></dialog>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<dialog id="photo-dlg" aria-labelledby="photo-title"></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <noscript><p>Az Étrend működéséhez JavaScript szükséges.</p></noscript>
 </body>

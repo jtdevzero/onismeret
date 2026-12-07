@@ -207,14 +207,55 @@ test('italok és buli: az adatok teljesek, a szűrés és a bulikalkulátor műk
   assert.ok(filterDrinks(drinks, 'mentes').every((d) => d.strength === 0));
   assert.ok(filterDrinks(drinks, 'light').length >= 5);
   assert.equal(filterDrinks(drinks, '').length, drinks.length);
+  assert.deepEqual(filterDrinks(drinks, 'mentes', 'grepfrut rozmaring').map((drink) => drink.id), ['rozmaringos-grepfrut-szoda']);
+  assert.deepEqual(filterDrinks(drinks, 'koktel', 'grepfrut rozmaring'), []);
   assert.ok('light' in DRINK_KINDS);
   const p = partyPlan(6, 4);
   assert.equal(p.drinks, 30);
   assert.equal(p.bottles, 3);
+  const mixed = partyPlan(6, 4, .25);
+  assert.equal(mixed.cocktails + mixed.alcoholFree, p.drinks);
+  assert.equal(mixed.bottles, 1);
+  assert.equal(partyPlan(6, 4, 0).alcoholFree, p.drinks);
+  assert.equal(partyPlan(6, 4, 0).bottles, 0);
   assert.ok(partyPlan(12, 4).drinks > p.drinks && partyPlan(6, 6).bites > partyPlan(6, 2).bites);
   for (const r of recipes) for (const t of r.tags || []) assert.ok(['desszert', 'buli'].includes(t), `${r.id}: ${t}`);
   assert.ok(recipes.filter((r) => r.tags?.includes('desszert')).length >= 6);
   assert.ok(recipes.filter((r) => r.tags?.includes('buli')).length >= 6);
+});
+
+test('kedvencek: régi mentés beolvasása és a meglévő receptek, italok megőrzése', async () => {
+  const { sanitize } = await import('../js/ui/store.js');
+  const ids = [new Set(ingredients.map(({ id }) => id)), new Set(recipes.map(({ id }) => id)), new Set(drinks.map(({ id }) => id))];
+  const old = sanitize({ v: 1, kcal: 2150 }, ...ids);
+  assert.equal(old.kcal, 2150);
+  assert.deepEqual(old.favoriteRecipes, []);
+  assert.deepEqual(old.favoriteDrinks, []);
+  const current = sanitize({ v: 1, favoriteRecipes: ['csirke-brokkoli', 'csirke-brokkoli', 'torolt'], favoriteDrinks: ['mojito', 2, 'torolt'] }, ...ids);
+  assert.deepEqual(current.favoriteRecipes, ['csirke-brokkoli']);
+  assert.deepEqual(current.favoriteDrinks, ['mojito']);
+});
+
+test('mai ajánlat: szezon, kamra és kedvencek szerint válogat', async () => {
+  const { dailyOffers } = await import('../js/core/offers.js');
+  const sample = [
+    { id: 'hideg-tal', meals: ['vacsora'], items: [['uborka', 100], ['csirkemell', 150]] },
+    { id: 'meleg-tal', meals: ['ebed'], items: [['kaposzta', 140], ['csirkemell', 150]] },
+    { id: 'kedvenc-leves', meals: ['ebed'], items: [['sargarepa', 140], ['csirkemell', 150]] },
+  ];
+  const options = { pantry: new Set(['uborka', 'kaposzta', 'csirkemell']), ingredients: ing, favorites: ['kedvenc-leves'] };
+  assert.deepEqual(dailyOffers(sample, { ...options, date: '2026-12-07' }).map((o) => o.recipe.id), ['meleg-tal', 'kedvenc-leves']);
+  assert.equal(dailyOffers(sample, { ...options, date: '2026-07-07' })[0].recipe.id, 'hideg-tal');
+  options.pantry.add('sargarepa');
+  assert.equal(dailyOffers(sample, { ...options, date: '2026-12-07' })[0].recipe.id, 'kedvenc-leves');
+});
+
+test('étel–ital párosítás: a Bár létező italaira mutat', async () => {
+  const { catalogPairings } = await import('../js/core/drinks.js');
+  const fish = byId['gambas-al-ajillo'] || recipes.find((r) => r.items.some(([id]) => id === 'garnela') && r.meals.includes('ebed'));
+  assert.deepEqual(catalogPairings(fish, ing, drinks).map((drink) => drink.kind), ['mentes', 'koktel']);
+  assert.deepEqual(catalogPairings({ ...fish, meals: ['reggeli'] }, ing, drinks).map((drink) => drink.kind), ['mentes']);
+  assert.deepEqual(catalogPairings(fish, ing, []), []);
 });
 
 test('a fitness-tervező az étkezéshez alkalmazza a küszöböket', () => {

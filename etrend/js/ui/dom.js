@@ -27,6 +27,8 @@ const ICONS = {
   video: '<path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   plusz: '<path d="M12 5v14M5 12h14"/>',
+  kep: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 4-5 5 6"/>',
+  sziv: '<path d="M20.8 8.6c0 3.9-4.9 7.2-8.8 10.4-3.9-3.2-8.8-6.5-8.8-10.4a4.4 4.4 0 0 1 8.8 0 4.4 4.4 0 0 1 8.8 0Z"/>',
   kulso: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
 };
 export const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n] || ''}</svg>`;
