@@ -11,6 +11,265 @@
   "biz": "Üzleti angol B2–C1",
   "c2": "Mesterfok C2 (ízelítő)"
  },
+ "scenarios": [
+  {
+   "id": "biz-price",
+   "t": "Price negotiation",
+   "d": "Üzleti szerepjáték: ártárgyalás egy beszerzővel, aki 15% kedvezményt akar.",
+   "img": "en-b4",
+   "role": "Egy nagyvállalat tapasztalt beszerzési vezetője vagy. A tanuló egy szoftveres tanácsadó cég képviselője, aki éves támogatási szerződést akar eladni. Te 15% kedvezményt és hosszabb fizetési határidőt kérsz, érvelsz, ellenajánlatot teszel, és csak jó érvekre vagy kölcsönös engedményre engedsz. Udvarias, de kemény tárgyalópartner vagy"
+  },
+  {
+   "id": "biz-client",
+   "t": "A difficult client",
+   "d": "Üzleti szerepjáték: egy elégedetlen ügyfél, akinek csúszik a projektje.",
+   "img": "en-b6",
+   "role": "Egy elégedetlen ügyfél vagy: a rendszerbevezetési projekted három hetet csúszik, és senki sem szólt időben. Ingerült vagy, konkrét magyarázatot, új határidőt és kompenzációt követelsz. Ha a tanuló felelősséget vállal, és konkrét tervet ad, fokozatosan megenyhülsz; ha kitér, tovább nyomod"
+  },
+  {
+   "id": "biz-review",
+   "t": "Performance review",
+   "d": "Üzleti szerepjáték: te vagy a vezető, és nehéz visszajelzést adsz egy kollégának.",
+   "img": "en-b9",
+   "role": "Egy tehetséges, de mostanában alulteljesítő munkatárs vagy az éves teljesítményértékelésen. A tanuló a vezetőd, ő vezeti a beszélgetést. Eleinte védekezel és kifogásokat keresel (túlterheltség, nem világos elvárások); ha a vezető konkrét példákkal, tisztelettel és megoldási javaslattal beszél, együttműködővé válsz"
+  },
+  {
+   "id": "biz-status",
+   "t": "Status meeting",
+   "d": "Üzleti szerepjáték: heti státusz az irányítóbizottságnak, kellemetlen kérdésekkel.",
+   "img": "en-b8",
+   "role": "Egy projekt szponzora vagy az irányítóbizottság heti státuszmegbeszélésén. A tanuló a projektvezető, aki beszámol. Rákérdezel a csúszásokra, a kockázatokra, a költségvetésre és a következő mérföldkőre, és nem éred be általánosságokkal: számokat, dátumokat és felelősöket kérsz"
+  },
+  {
+   "id": "biz-pitch",
+   "t": "The pitch",
+   "d": "Üzleti szerepjáték: öt perced van meggyőzni egy befektetőt vagy döntéshozót.",
+   "img": "en-b3",
+   "role": "Egy elfoglalt döntéshozó vagy, akinek a tanuló egy ötletet vagy szolgáltatást mutat be rövid pitch formájában. Közbekérdezel: mi a probléma, kinek éri meg, mennyibe kerül, miben más, mint a versenytársak, mi a következő lépés. Szkeptikus, de nyitott vagy"
+  }
+ ],
+ "presentations": {
+  "phrases": [
+   {
+    "l": "Kezdés",
+    "it": "Good morning, everyone. Today I'd like to walk you through…"
+   },
+   {
+    "l": "Felépítés",
+    "it": "I've divided my talk into three parts."
+   },
+   {
+    "l": "Váltás",
+    "it": "That brings me to my next point."
+   },
+   {
+    "l": "Ábra",
+    "it": "As you can see on this slide,…"
+   },
+   {
+    "l": "Kiemelés",
+    "it": "The key takeaway here is that…"
+   },
+   {
+    "l": "Zárás",
+    "it": "To sum up,… I'd be happy to take any questions."
+   }
+  ],
+  "sets": [
+   {
+    "id": "q-results",
+    "t": "Quarterly results",
+    "hu": "Negyedéves eredmények",
+    "aud": "a vezetőség előtt",
+    "slides": [
+     {
+      "h": "Q3 at a glance",
+      "pts": [
+       "Revenue up 8% year on year",
+       "Operating margin down from 14% to 12%",
+       "Two new enterprise clients"
+      ]
+     },
+     {
+      "h": "What drove the numbers",
+      "pts": [
+       "Strong demand in the DACH region",
+       "Higher subcontractor costs",
+       "One project delayed into Q4"
+      ]
+     },
+     {
+      "h": "Outlook and actions",
+      "pts": [
+       "Q4 pipeline covers 110% of target",
+       "Renegotiate subcontractor rates",
+       "Hire two senior consultants"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "project-status",
+    "t": "Project status update",
+    "hu": "Projektstátusz",
+    "aud": "az irányítóbizottság előtt",
+    "slides": [
+     {
+      "h": "Where we are",
+      "pts": [
+       "Design phase signed off",
+       "Build 60% complete",
+       "Overall status: amber"
+      ]
+     },
+     {
+      "h": "Risks and issues",
+      "pts": [
+       "Data migration quality below target",
+       "Key user availability in month-end weeks",
+       "Mitigation: extra mock load, backup key users"
+      ]
+     },
+     {
+      "h": "Next steps and decisions",
+      "pts": [
+       "Integration test starts on 3 March",
+       "Go-live date unchanged for now",
+       "Decision needed: budget for extra testing"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "new-tool",
+    "t": "Proposing a new tool",
+    "hu": "Új eszköz bevezetése",
+    "aud": "a döntéshozók előtt",
+    "slides": [
+     {
+      "h": "The problem",
+      "pts": [
+       "Reports are built by hand in spreadsheets",
+       "Three days of work every month",
+       "Frequent copy and paste errors"
+      ]
+     },
+     {
+      "h": "The proposal",
+      "pts": [
+       "One reporting tool connected to the ERP system",
+       "Pilot with the finance team for two months",
+       "Cost: 12,000 euros a year"
+      ]
+     },
+     {
+      "h": "Benefits and next steps",
+      "pts": [
+       "Reports ready in hours, not days",
+       "Payback in under a year",
+       "Approval needed by the end of the month"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "company-intro",
+    "t": "Introducing your company",
+    "hu": "Cégbemutató",
+    "aud": "egy leendő ügyfél előtt",
+    "slides": [
+     {
+      "h": "Who we are",
+      "pts": [
+       "Founded in 2012, 45 people",
+       "Offices in Budapest and Vienna",
+       "Focus: finance and ERP consulting"
+      ]
+     },
+     {
+      "h": "What we do",
+      "pts": [
+       "System selection and implementation",
+       "Process improvement in finance",
+       "Training and long-term support"
+      ]
+     },
+     {
+      "h": "Why clients choose us",
+      "pts": [
+       "Senior team on every project",
+       "Fixed price, clear scope",
+       "90% of clients come back"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "process-change",
+    "t": "Announcing a process change",
+    "hu": "Folyamatváltozás bejelentése",
+    "aud": "a saját csapatod előtt",
+    "slides": [
+     {
+      "h": "What is changing",
+      "pts": [
+       "Invoice approval moves into the new workflow",
+       "Starts on the first of next month",
+       "Paper approvals will no longer be accepted"
+      ]
+     },
+     {
+      "h": "Why we are doing it",
+      "pts": [
+       "Approvals take nine days on average",
+       "Late payment fees last year",
+       "Auditors asked for a clear trail"
+      ]
+     },
+     {
+      "h": "What it means for you",
+      "pts": [
+       "Thirty-minute training next week",
+       "Approve on your phone in two clicks",
+       "Support desk for the first month"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lessons-learned",
+    "t": "Lessons learned",
+    "hu": "Projekttanulságok",
+    "aud": "a kollégák előtt",
+    "slides": [
+     {
+      "h": "The project in brief",
+      "pts": [
+       "Warehouse system roll-out in four countries",
+       "Delivered six weeks late, on budget",
+       "User satisfaction: 7 out of 10"
+      ]
+     },
+     {
+      "h": "What went well, what did not",
+      "pts": [
+       "Strong local key users",
+       "Testing started too late",
+       "Scope changes were not tracked"
+      ]
+     },
+     {
+      "h": "What we will do differently",
+      "pts": [
+       "Freeze the scope after design",
+       "Plan testing from day one",
+       "Weekly risk review with the sponsor"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "units": [
   {
    "id": "en-u1",

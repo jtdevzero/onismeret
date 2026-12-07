@@ -3,161 +3,8 @@
    the AI comments on the transcript: structure, signposting, language and register. Pronunciation and delivery
    are not assessed, because no audio is sent. Results go to the speaking history (S.spk, fmt "pres"). */
 let PT = null;
-const PRES_SIGN = [
-  ["Kezdés", "Good morning, everyone. Today I'd like to walk you through…"],
-  ["Felépítés", "I've divided my talk into three parts."],
-  ["Váltás", "That brings me to my next point."],
-  ["Ábra", "As you can see on this slide,…"],
-  ["Kiemelés", "The key takeaway here is that…"],
-  ["Zárás", "To sum up,… I'd be happy to take any questions."]
-];
-const PRES_SETS = [
-  {
-    id: "q-results",
-    t: "Quarterly results",
-    hu: "Negyedéves eredmények",
-    aud: "a vezetőség előtt",
-    slides: [
-      {
-        h: "Q3 at a glance",
-        pts: ["Revenue up 8% year on year", "Operating margin down from 14% to 12%", "Two new enterprise clients"]
-      },
-      {
-        h: "What drove the numbers",
-        pts: ["Strong demand in the DACH region", "Higher subcontractor costs", "One project delayed into Q4"]
-      },
-      {
-        h: "Outlook and actions",
-        pts: ["Q4 pipeline covers 110% of target", "Renegotiate subcontractor rates", "Hire two senior consultants"]
-      }
-    ]
-  },
-  {
-    id: "project-status",
-    t: "Project status update",
-    hu: "Projektstátusz",
-    aud: "az irányítóbizottság előtt",
-    slides: [
-      { h: "Where we are", pts: ["Design phase signed off", "Build 60% complete", "Overall status: amber"] },
-      {
-        h: "Risks and issues",
-        pts: [
-          "Data migration quality below target",
-          "Key user availability in month-end weeks",
-          "Mitigation: extra mock load, backup key users"
-        ]
-      },
-      {
-        h: "Next steps and decisions",
-        pts: [
-          "Integration test starts on 3 March",
-          "Go-live date unchanged for now",
-          "Decision needed: budget for extra testing"
-        ]
-      }
-    ]
-  },
-  {
-    id: "new-tool",
-    t: "Proposing a new tool",
-    hu: "Új eszköz bevezetése",
-    aud: "a döntéshozók előtt",
-    slides: [
-      {
-        h: "The problem",
-        pts: [
-          "Reports are built by hand in spreadsheets",
-          "Three days of work every month",
-          "Frequent copy and paste errors"
-        ]
-      },
-      {
-        h: "The proposal",
-        pts: [
-          "One reporting tool connected to the ERP system",
-          "Pilot with the finance team for two months",
-          "Cost: 12,000 euros a year"
-        ]
-      },
-      {
-        h: "Benefits and next steps",
-        pts: ["Reports ready in hours, not days", "Payback in under a year", "Approval needed by the end of the month"]
-      }
-    ]
-  },
-  {
-    id: "company-intro",
-    t: "Introducing your company",
-    hu: "Cégbemutató",
-    aud: "egy leendő ügyfél előtt",
-    slides: [
-      {
-        h: "Who we are",
-        pts: ["Founded in 2012, 45 people", "Offices in Budapest and Vienna", "Focus: finance and ERP consulting"]
-      },
-      {
-        h: "What we do",
-        pts: ["System selection and implementation", "Process improvement in finance", "Training and long-term support"]
-      },
-      {
-        h: "Why clients choose us",
-        pts: ["Senior team on every project", "Fixed price, clear scope", "90% of clients come back"]
-      }
-    ]
-  },
-  {
-    id: "process-change",
-    t: "Announcing a process change",
-    hu: "Folyamatváltozás bejelentése",
-    aud: "a saját csapatod előtt",
-    slides: [
-      {
-        h: "What is changing",
-        pts: [
-          "Invoice approval moves into the new workflow",
-          "Starts on the first of next month",
-          "Paper approvals will no longer be accepted"
-        ]
-      },
-      {
-        h: "Why we are doing it",
-        pts: ["Approvals take nine days on average", "Late payment fees last year", "Auditors asked for a clear trail"]
-      },
-      {
-        h: "What it means for you",
-        pts: [
-          "Thirty-minute training next week",
-          "Approve on your phone in two clicks",
-          "Support desk for the first month"
-        ]
-      }
-    ]
-  },
-  {
-    id: "lessons-learned",
-    t: "Lessons learned",
-    hu: "Projekttanulságok",
-    aud: "a kollégák előtt",
-    slides: [
-      {
-        h: "The project in brief",
-        pts: [
-          "Warehouse system roll-out in four countries",
-          "Delivered six weeks late, on budget",
-          "User satisfaction: 7 out of 10"
-        ]
-      },
-      {
-        h: "What went well, what did not",
-        pts: ["Strong local key users", "Testing started too late", "Scope changes were not tracked"]
-      },
-      {
-        h: "What we will do differently",
-        pts: ["Freeze the scope after design", "Plan testing from day one", "Weekly risk review with the sponsor"]
-      }
-    ]
-  }
-];
+/* The outlines and the signposting phrases live in the course file (presentations). */
+const presData = () => XT.pres || { phrases: [], sets: [] };
 function renderPresent() {
   stopViews();
   renderPresentNow();
@@ -172,15 +19,25 @@ function renderPresentNow() {
     "Üzleti angol · B2–C1",
     "Prezentációgyakorló",
     `<p class="muted">Kétperces előadás egy háromdiás vázlatból. ${canSpeak() ? "Mondd el a mikrofonba, vagy írd be úgy, ahogy mondanád." : "Ebben a böngészőben nincs beszédfelismerés, ezért írd be úgy, ahogy mondanád."} Az AI az átirat felépítését, az átvezető fordulatokat, a nyelvhasználatot és a hangnemet értékeli, és mintaelőadást ad. A kiejtést hang nélkül nem tudja megítélni.</p>
-    <div class="card stack"><h3>Hasznos fordulatok</h3><div class="phr">${PRES_SIGN.map(([l, x]) => `<div>${spkBtn(x)}<div style="min-width:0;flex:1"><div class="small muted">${l}</div><div class="it" ${LA()}>${esc(x)}</div></div></div>`).join("")}</div></div>
-    <div class="card stack"><h3>Válassz témát</h3><div class="drills">${PRES_SETS.map((s, i) => `<button class="drill" data-pt="${s.id}"><span class="dico c${(i % 4) + 1}">${I.mic}</span><b ${LA()}>${esc(s.t)}</b><span class="small muted">${esc(s.hu)} · ${esc(s.aud)}</span></button>`).join("")}</div></div>
+    <div class="card stack"><h3>Hasznos fordulatok</h3><div class="phr">${presData()
+      .phrases.map(
+        ({ l, it: x }) =>
+          `<div>${spkBtn(x)}<div style="min-width:0;flex:1"><div class="small muted">${l}</div><div class="it" ${LA()}>${esc(x)}</div></div></div>`
+      )
+      .join("")}</div></div>
+    <div class="card stack"><h3>Válassz témát</h3><div class="drills">${presData()
+      .sets.map(
+        (s, i) =>
+          `<button class="drill" data-pt="${s.id}"><span class="dico c${(i % 4) + 1}">${I.mic}</span><b ${LA()}>${esc(s.t)}</b><span class="small muted">${esc(s.hu)} · ${esc(s.aud)}</span></button>`
+      )
+      .join("")}</div></div>
     ${hist.length ? `<div class="card stack"><h3>Legutóbbi előadásaid</h3>${hist.map(x => `<div class="row" style="justify-content:space-between"><span ${LA()}>${esc(x.t)}</span><span class="pill">${esc(x.band)}${x.cefr ? " · " + esc(x.cefr) : ""}</span></div>`).join("")}</div>` : ""}`
   );
   view.querySelectorAll("[data-pt]").forEach(
     b =>
       (b.onclick = () => {
         PT = {
-          set: PRES_SETS.find(s => s.id === b.dataset.pt),
+          set: presData().sets.find(s => s.id === b.dataset.pt),
           text: "",
           secs: 0,
           rec: null,

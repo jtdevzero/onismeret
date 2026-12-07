@@ -148,52 +148,16 @@ const LANGS = {
     free: ["Conversación libre", "Lucía, egy kedves madridi spanyoltanár, aki kötetlenül beszélget a tanulóval"]
   }
 };
-/* Business role-plays for the AI tutor (English). The partner pushes back like a real counterpart, and the closing
-   evaluation also marks register and politeness (biz flag, see chatSummary). */
-const BIZ_SCEN = [
-  {
-    id: "biz-price",
-    t: "Price negotiation",
-    d: "Üzleti szerepjáték: ártárgyalás egy beszerzővel, aki 15% kedvezményt akar.",
-    img: "en-b4",
-    role: "Egy nagyvállalat tapasztalt beszerzési vezetője vagy. A tanuló egy szoftveres tanácsadó cég képviselője, aki éves támogatási szerződést akar eladni. Te 15% kedvezményt és hosszabb fizetési határidőt kérsz, érvelsz, ellenajánlatot teszel, és csak jó érvekre vagy kölcsönös engedményre engedsz. Udvarias, de kemény tárgyalópartner vagy"
-  },
-  {
-    id: "biz-client",
-    t: "A difficult client",
-    d: "Üzleti szerepjáték: egy elégedetlen ügyfél, akinek csúszik a projektje.",
-    img: "en-b6",
-    role: "Egy elégedetlen ügyfél vagy: a rendszerbevezetési projekted három hetet csúszik, és senki sem szólt időben. Ingerült vagy, konkrét magyarázatot, új határidőt és kompenzációt követelsz. Ha a tanuló felelősséget vállal, és konkrét tervet ad, fokozatosan megenyhülsz; ha kitér, tovább nyomod"
-  },
-  {
-    id: "biz-review",
-    t: "Performance review",
-    d: "Üzleti szerepjáték: te vagy a vezető, és nehéz visszajelzést adsz egy kollégának.",
-    img: "en-b9",
-    role: "Egy tehetséges, de mostanában alulteljesítő munkatárs vagy az éves teljesítményértékelésen. A tanuló a vezetőd, ő vezeti a beszélgetést. Eleinte védekezel és kifogásokat keresel (túlterheltség, nem világos elvárások); ha a vezető konkrét példákkal, tisztelettel és megoldási javaslattal beszél, együttműködővé válsz"
-  },
-  {
-    id: "biz-status",
-    t: "Status meeting",
-    d: "Üzleti szerepjáték: heti státusz az irányítóbizottságnak, kellemetlen kérdésekkel.",
-    img: "en-b8",
-    role: "Egy projekt szponzora vagy az irányítóbizottság heti státuszmegbeszélésén. A tanuló a projektvezető, aki beszámol. Rákérdezel a csúszásokra, a kockázatokra, a költségvetésre és a következő mérföldkőre, és nem éred be általánosságokkal: számokat, dátumokat és felelősöket kérsz"
-  },
-  {
-    id: "biz-pitch",
-    t: "The pitch",
-    d: "Üzleti szerepjáték: öt perced van meggyőzni egy befektetőt vagy döntéshozót.",
-    img: "en-b3",
-    role: "Egy elfoglalt döntéshozó vagy, akinek a tanuló egy ötletet vagy szolgáltatást mutat be rövid pitch formájában. Közbekérdezel: mi a probléma, kinek éri meg, mennyibe kerül, miben más, mint a versenytársak, mi a következő lépés. Szkeptikus, de nyitott vagy"
-  }
-].map(s =>
-  Object.assign(s, {
-    av: s.img,
-    biz: true,
-    role:
-      s.role + ". Te játszod az angolul beszélő másik felet; üzleti helyzethez illő, természetes angolsággal beszélj"
-  })
-);
+/* Business role-plays come from the course file (scenarios); here they get their avatar and the shared stage direction. */
+const bizScenario = s => ({
+  id: String(s.id),
+  t: String(s.t),
+  d: String(s.d),
+  img: String(s.img),
+  av: String(s.img),
+  biz: true,
+  role: s.role + ". Te játszod az angolul beszélő másik felet; üzleti helyzethez illő, természetes angolsággal beszélj"
+});
 /* English is the default for new learners; the switcher offers every language in LANGS. */
 const lang = () => (LANGS[S.settings.lang] ? S.settings.lang : "en");
 const langOf = id => (id.startsWith("en-") ? "en" : id.startsWith("es-") ? "es" : "it");
@@ -211,7 +175,8 @@ let XT = {
     mock: [],
     ser: [],
     speak: null,
-    col: []
+    col: [],
+    pres: null
   },
   CORE = null,
   LESSONS = [],
@@ -283,7 +248,8 @@ async function loadCourse() {
         mock: [],
         ser: [],
         speak: null,
-        col: []
+        col: [],
+        pres: pack.presentations && Array.isArray(pack.presentations.sets) ? pack.presentations : null
       };
     const nextLessons = pack.units.map(u => {
       const w = u.items.filter(i => i.k === "w"),
@@ -345,7 +311,7 @@ async function loadCourse() {
               img: L.img,
               av: L.img
             }))
-            .concat(l === "en" ? BIZ_SCEN : [], [
+            .concat((Array.isArray(pack.scenarios) ? pack.scenarios : []).map(bizScenario), [
               {
                 id: "free",
                 t: LANGS[l].free[0],

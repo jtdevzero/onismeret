@@ -199,6 +199,31 @@ for (const l of LANGS) {
         allCardIds.push(w.id);
       });
     });
+  /* role-plays and presentation outlines that live in the course file */
+  if (course.scenarios !== undefined) {
+    if (!Array.isArray(course.scenarios) || !course.scenarios.length) bad(l + ".json", "scenarios is empty");
+    dupes((course.scenarios || []).map(x => x.id)).forEach(id => bad(l + ".json", "duplicate scenario " + id));
+    (course.scenarios || []).forEach(x => {
+      if (!x.id || !x.t || !x.d || !x.role) bad(l + ".json", "incomplete scenario " + (x.id || x.t));
+      if (!pic(x.img)) bad(l + ".json", `scenario ${x.id} picture`);
+    });
+  }
+  if (course.presentations !== undefined) {
+    const pr = course.presentations;
+    if (!Array.isArray(pr.phrases) || !pr.phrases.length || pr.phrases.some(x => !x.l || !x.it))
+      bad(l + ".json", "presentation phrases");
+    if (!Array.isArray(pr.sets) || !pr.sets.length) bad(l + ".json", "presentation outlines are missing");
+    dupes((pr.sets || []).map(x => x.id)).forEach(id => bad(l + ".json", "duplicate presentation " + id));
+    (pr.sets || []).forEach(x => {
+      if (!x.id || !x.t || !x.hu || !x.aud) bad(l + ".json", "incomplete presentation " + (x.id || x.t));
+      if (
+        !Array.isArray(x.slides) ||
+        x.slides.length < 3 ||
+        x.slides.some(sl => !sl || (typeof sl === "object" && !Object.keys(sl).length))
+      )
+        bad(l + ".json", `presentation ${x.id} slides`);
+    });
+  }
   /* dialogues with a cast: podcasts, serial chapters, mock listening parts */
   const castOk = (file, id, cast, lines) => {
     if (!cast || !Array.isArray(lines) || !lines.length) return bad(file, id + " has no lines");
