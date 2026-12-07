@@ -14,7 +14,8 @@
     "test:fogadas": "node --test fogadas/tests/core.test.cjs && node fogadas/tests/browser.cjs",
     "format:kanyar": "prettier --write --ignore-path kanyar/.prettierignore kanyar",
     "format:kanyar:check": "prettier --check --ignore-path kanyar/.prettierignore kanyar",
-    "typecheck:parliamo": "tsc -p parliamo/tsconfig.json"
+    "typecheck:parliamo": "tsc -p parliamo/tsconfig.json",
+    "check:parliamo": "prettier --check \"parliamo/src/js/*.js\" && tsc -p parliamo/tsconfig.json && node parliamo/tests/structure.test.js && node parliamo/tests/smoke-all-views.js"
   },
   "devDependencies": {
     "axe-core": "4.10.2",

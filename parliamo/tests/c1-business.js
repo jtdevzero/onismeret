@@ -198,6 +198,33 @@ check(data('offline-en.json').reads.filter(r=>r.level==='C2').length===2,'two C2
   });
   check(car.lang==='hu-HU'&&car.changed.slice(0,3).every(Boolean)&&car.changed[3]===false,'car mode listens in Hungarian, grades the spoken answers and leaves a silent card untouched');
   check(car.miss[0]===0&&car.miss[1]===1&&car.miss[2]===0&&car.ivl[2]>=car.ivl[0],'"tudtam" passes, "nem tudtam" fails, "könnyű" schedules at least as far as a pass');
+  /* the weekly plan follows the goal: weakest skill gets two days, the card says what the goal needs */
+  const wk=await p.evaluate(()=>{
+    stopViews();const keep={goal:S.goal,wplan:S.settings.wplan,sk:S.sk};
+    const d=new Date(Date.now()+60*864e5).toISOString().slice(0,10);
+    S.goal={exam:Object.keys(GOAL_EXAMS)[0],date:d,mins:20};delete S.settings.wplan;
+    S.sk={read:[],listen:[],write:[],speak:[]};
+    for(let i=0;i<4;i++){skillLog('read','C1',95,'t');skillLog('write','B2',90,'t');skillLog('speak','B2',85,'t');skillLog('listen','A2',30,'t');}
+    go('ma');const offer=!!document.querySelector('#wAuto');
+    document.querySelector('#wAuto').click();
+    const w=S.settings.wplan,line=(document.querySelector('#wGoal')||{}).textContent||'';
+    const pods=Object.values(w).filter(k=>k==='pod').length;
+    document.querySelector('#wEdit').click();
+    view.querySelectorAll('[data-wd]').forEach(el=>el.value='round');
+    document.querySelector('#wSug').click();
+    const sel={};view.querySelectorAll('[data-wd]').forEach(el=>sel[el.dataset.wd]=el.value);
+    document.querySelector('#wSave').click();
+    const same=JSON.stringify(S.settings.wplan)===JSON.stringify(w);
+    S.settings.wplan={1:'read',2:'read',3:'round',4:'read',5:'read',6:'read',0:'free'};go('ma');
+    const warn=(document.querySelector('#wGoal')||{}).textContent||'';
+    const it=(()=>{const g=S.goal;S.goal=null;go('ma');const r=!document.querySelector('#wGoal');S.goal=g;return r;})();
+    S.goal=keep.goal;S.sk=keep.sk;if(keep.wplan)S.settings.wplan=keep.wplan;else delete S.settings.wplan;save();
+    return {offer,keys:Object.keys(w).length,pods,free:w[0],known:Object.values(w).every(k=>WACT.some(a=>a[0]===k)),line,same,selPods:Object.values(sel).filter(k=>k==='pod').length,warn,it};
+  });
+  check(wk.offer&&wk.keys===7&&wk.pods===2&&wk.free==='free'&&wk.known,'with a goal the home page builds a week: the weakest skill gets two days, one day is rest');
+  check(/Hallás/.test(wk.line)&&/van rá nap/.test(wk.line)&&/még \d+ nap/.test(wk.line),'the weekly card names the goal, the days left and the skill that needs the most time');
+  check(wk.selPods===2&&wk.same,'the editor can realign an existing week with the goal');
+  check(/nincs rá nap/.test(wk.warn)&&wk.it,'the card says when the plan has no day for the weakest skill, and stays silent without a goal');
   await p.evaluate(()=>{stopViews();go('home');});
   check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'new views fit the mobile viewport');check(uploads.length===0,'all AI responses are mocked without external requests');check(errors.length===0,'no uncaught errors: '+errors.join('; '));
   await ctx.close();console.log(`\n${count} C1 and business checks passed.`);

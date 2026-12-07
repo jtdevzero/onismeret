@@ -1548,52 +1548,16 @@ const LANGS = {
     free: ["Conversación libre", "Lucía, egy kedves madridi spanyoltanár, aki kötetlenül beszélget a tanulóval"]
   }
 };
-/* Business role-plays for the AI tutor (English). The partner pushes back like a real counterpart, and the closing
-   evaluation also marks register and politeness (biz flag, see chatSummary). */
-const BIZ_SCEN = [
-  {
-    id: "biz-price",
-    t: "Price negotiation",
-    d: "Üzleti szerepjáték: ártárgyalás egy beszerzővel, aki 15% kedvezményt akar.",
-    img: "en-b4",
-    role: "Egy nagyvállalat tapasztalt beszerzési vezetője vagy. A tanuló egy szoftveres tanácsadó cég képviselője, aki éves támogatási szerződést akar eladni. Te 15% kedvezményt és hosszabb fizetési határidőt kérsz, érvelsz, ellenajánlatot teszel, és csak jó érvekre vagy kölcsönös engedményre engedsz. Udvarias, de kemény tárgyalópartner vagy"
-  },
-  {
-    id: "biz-client",
-    t: "A difficult client",
-    d: "Üzleti szerepjáték: egy elégedetlen ügyfél, akinek csúszik a projektje.",
-    img: "en-b6",
-    role: "Egy elégedetlen ügyfél vagy: a rendszerbevezetési projekted három hetet csúszik, és senki sem szólt időben. Ingerült vagy, konkrét magyarázatot, új határidőt és kompenzációt követelsz. Ha a tanuló felelősséget vállal, és konkrét tervet ad, fokozatosan megenyhülsz; ha kitér, tovább nyomod"
-  },
-  {
-    id: "biz-review",
-    t: "Performance review",
-    d: "Üzleti szerepjáték: te vagy a vezető, és nehéz visszajelzést adsz egy kollégának.",
-    img: "en-b9",
-    role: "Egy tehetséges, de mostanában alulteljesítő munkatárs vagy az éves teljesítményértékelésen. A tanuló a vezetőd, ő vezeti a beszélgetést. Eleinte védekezel és kifogásokat keresel (túlterheltség, nem világos elvárások); ha a vezető konkrét példákkal, tisztelettel és megoldási javaslattal beszél, együttműködővé válsz"
-  },
-  {
-    id: "biz-status",
-    t: "Status meeting",
-    d: "Üzleti szerepjáték: heti státusz az irányítóbizottságnak, kellemetlen kérdésekkel.",
-    img: "en-b8",
-    role: "Egy projekt szponzora vagy az irányítóbizottság heti státuszmegbeszélésén. A tanuló a projektvezető, aki beszámol. Rákérdezel a csúszásokra, a kockázatokra, a költségvetésre és a következő mérföldkőre, és nem éred be általánosságokkal: számokat, dátumokat és felelősöket kérsz"
-  },
-  {
-    id: "biz-pitch",
-    t: "The pitch",
-    d: "Üzleti szerepjáték: öt perced van meggyőzni egy befektetőt vagy döntéshozót.",
-    img: "en-b3",
-    role: "Egy elfoglalt döntéshozó vagy, akinek a tanuló egy ötletet vagy szolgáltatást mutat be rövid pitch formájában. Közbekérdezel: mi a probléma, kinek éri meg, mennyibe kerül, miben más, mint a versenytársak, mi a következő lépés. Szkeptikus, de nyitott vagy"
-  }
-].map(s =>
-  Object.assign(s, {
-    av: s.img,
-    biz: true,
-    role:
-      s.role + ". Te játszod az angolul beszélő másik felet; üzleti helyzethez illő, természetes angolsággal beszélj"
-  })
-);
+/* Business role-plays come from the course file (scenarios); here they get their avatar and the shared stage direction. */
+const bizScenario = s => ({
+  id: String(s.id),
+  t: String(s.t),
+  d: String(s.d),
+  img: String(s.img),
+  av: String(s.img),
+  biz: true,
+  role: s.role + ". Te játszod az angolul beszélő másik felet; üzleti helyzethez illő, természetes angolsággal beszélj"
+});
 /* English is the default for new learners; the switcher offers every language in LANGS. */
 const lang = () => (LANGS[S.settings.lang] ? S.settings.lang : "en");
 const langOf = id => (id.startsWith("en-") ? "en" : id.startsWith("es-") ? "es" : "it");
@@ -1611,7 +1575,8 @@ let XT = {
     mock: [],
     ser: [],
     speak: null,
-    col: []
+    col: [],
+    pres: null
   },
   CORE = null,
   LESSONS = [],
@@ -1683,7 +1648,8 @@ async function loadCourse() {
         mock: [],
         ser: [],
         speak: null,
-        col: []
+        col: [],
+        pres: pack.presentations && Array.isArray(pack.presentations.sets) ? pack.presentations : null
       };
     const nextLessons = pack.units.map(u => {
       const w = u.items.filter(i => i.k === "w"),
@@ -1745,7 +1711,7 @@ async function loadCourse() {
               img: L.img,
               av: L.img
             }))
-            .concat(l === "en" ? BIZ_SCEN : [], [
+            .concat((Array.isArray(pack.scenarios) ? pack.scenarios : []).map(bizScenario), [
               {
                 id: "free",
                 t: LANGS[l].free[0],
@@ -9734,8 +9700,27 @@ function wDone(d) {
   const a = WACT.find(x => x[0] === k);
   return !!(a && (S.ev[d] || {})[a[2]]);
 }
+/* The weekly plan and the learning goal meet here: the weakest skills (from the goal's weekly plan) get the most days. */
+const WFOR = { read: "read", listen: "pod", write: "exam", speak: "chat" };
+const weekGoal = () => (lang() === "en" ? goalOf() : null);
+function weekSuggest(g) {
+  const P = goalPlan(g),
+    a = P.gaps.map(s => WFOR[s.k]);
+  return { 1: a[0], 2: a[1], 3: "round", 4: a[0], 5: a[2], 6: P.days <= 28 ? "exam" : a[3], 0: "free" };
+}
+/* One line under the week: what the goal needs most, and whether the plan gives it a day. */
+function weekGoalLine(w) {
+  const g = weekGoal();
+  if (!g) return "";
+  const P = goalPlan(g),
+    weak = P.gaps[0],
+    has = Object.values(w).includes(WFOR[weak.k]);
+  return `<p class="small muted" id="wGoal">Célod: ${esc(GOAL_EXAMS[g.exam][0])}${P.days > 0 ? " · még " + P.days + " nap" : ""}. Most erre érdemes a legtöbb időt szánni: <b>${esc(weak.l)}</b>${has ? "; a heti tervedben van rá nap." : "; a heti tervedben nincs rá nap. A Szerkesztésnél egy gombbal a célodhoz igazíthatod."}</p>`;
+}
 function weekCard() {
   const w = wplan();
+  if (!Object.keys(w).length && weekGoal())
+    return `<div class="card next"><div><span class="label">Heti terv</span><h3>Heti terv a célodhoz</h3><p class="small muted">Az app a készségszintjeidből összeállít egy hetet: a leggyengébb készséged két napot kap, egy nap pihenő. Később bármelyik napot átírhatod.</p></div><span class="row" style="gap:.4rem"><button class="btn lemon" id="wAuto">Összeállítás</button><button class="btn ghost" id="wEdit">Magam tervezem</button></span></div>`;
   if (!Object.keys(w).length)
     return `<div class="card next"><div><span class="label">Heti terv</span><h3>Tervezd meg a heted</h3><p class="small muted">Minden napra egy fő feladat: hétfő podcast, kedd vizsgafeladat… Az app követi, mi teljesült.</p></div><button class="btn soft" id="wEdit">Tervezés</button></div>`;
   const t = today(),
@@ -9755,10 +9740,19 @@ function weekCard() {
   }
   const tk = w[(t + 4) % 7],
     ta = WACT.find(x => x[0] === tk);
-  return `<div class="card stack"><div class="row" style="justify-content:space-between"><div><span class="label">Heti terv · ${done}/${planned} teljesítve</span><h3>${ta && tk !== "free" ? "Ma: " + esc(ta[1]) + (wDone(t) ? " ✓" : "") : "Ma pihenőnap"}</h3></div><span class="row" style="gap:.4rem">${ta && tk !== "free" && !wDone(t) ? `<button class="btn lemon" id="wGo">Indítás</button>` : ""}<button class="btn ghost" id="wEdit">Szerkesztés</button></span></div><div class="wgrid">${cells}</div></div>`;
+  return `<div class="card stack"><div class="row" style="justify-content:space-between"><div><span class="label">Heti terv · ${done}/${planned} teljesítve</span><h3>${ta && tk !== "free" ? "Ma: " + esc(ta[1]) + (wDone(t) ? " ✓" : "") : "Ma pihenőnap"}</h3></div><span class="row" style="gap:.4rem">${ta && tk !== "free" && !wDone(t) ? `<button class="btn lemon" id="wGo">Indítás</button>` : ""}<button class="btn ghost" id="wEdit">Szerkesztés</button></span></div><div class="wgrid">${cells}</div>${weekGoalLine(w)}</div>`;
 }
 function bindWeek() {
   if ($("#wEdit")) $("#wEdit").onclick = editWeek;
+  if ($("#wAuto"))
+    $("#wAuto").onclick = () => {
+      const g = weekGoal();
+      if (!g) return;
+      S.settings.wplan = weekSuggest(g);
+      save();
+      toast("Kész a heti terved a célodhoz.");
+      go("ma");
+    };
   if ($("#wGo"))
     $("#wGo").onclick = () => {
       const k = wplan()[(today() + 4) % 7];
@@ -9810,8 +9804,18 @@ function editWeek() {
     "Heti terv",
     "Melyik nap mi legyen a fő feladat?",
     `<div class="card stack">${[1, 2, 3, 4, 5, 6, 0].map(d => `<label class="row" style="justify-content:space-between"><b>${["Vasárnap", "Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat"][d]}</b><select data-wd="${d}" style="width:auto">${acts.map(a => `<option value="${a[0]}" ${w[d] === a[0] ? "selected" : ""}>${a[1]}</option>`).join("")}</select></label>`).join("")}</div>
-    <p class="small muted">A napi kör mellett ez a nap fő feladata. Ha a szinkron és az emlékeztető be van kapcsolva, az értesítés is a napi tervet mondja, vasárnap pedig heti összefoglalót kapsz.</p><button class="btn block lemon" id="wSave">Mentés</button>`
+    <p class="small muted">A napi kör mellett ez a nap fő feladata. Ha a szinkron és az emlékeztető be van kapcsolva, az értesítés is a napi tervet mondja, vasárnap pedig heti összefoglalót kapsz.</p>${weekGoal() ? `<button class="btn block soft" id="wSug">Igazítás a célomhoz</button>` : ""}<button class="btn block lemon" id="wSave">Mentés</button>`
   );
+  if ($("#wSug"))
+    $("#wSug").onclick = () => {
+      const g = weekGoal();
+      if (!g) return;
+      const o = weekSuggest(g);
+      view.querySelectorAll("[data-wd]").forEach(el => {
+        if (el instanceof HTMLSelectElement) el.value = o[el.dataset.wd];
+      });
+      toast("A leggyengébb készségeid kapták a legtöbb napot. Nézd át, és mentsd el.");
+    };
   $("#wSave").onclick = () => {
     const o = {};
     view.querySelectorAll("[data-wd]").forEach(s => (o[s.dataset.wd] = s.value));
@@ -12018,7 +12022,8 @@ function renderMocksNow() {
 function startMock(id) {
   const m = XT.mock.find(x => x.id === id);
   if (!m) return;
-  prefetch(`mock-${lang()}-${id}`);
+  /* Only exams with a listening part have recorded audio. */
+  if (m.parts.some(p => p.lines)) prefetch(`mock-${lang()}-${id}`);
   /* Answer options are shuffled once per sitting (the data keeps the right answer first). */
   const ord = {};
   m.parts.forEach((p, pi) =>
@@ -15245,161 +15250,8 @@ function startTimelineQuiz() {
    the AI comments on the transcript: structure, signposting, language and register. Pronunciation and delivery
    are not assessed, because no audio is sent. Results go to the speaking history (S.spk, fmt "pres"). */
 let PT = null;
-const PRES_SIGN = [
-  ["Kezdés", "Good morning, everyone. Today I'd like to walk you through…"],
-  ["Felépítés", "I've divided my talk into three parts."],
-  ["Váltás", "That brings me to my next point."],
-  ["Ábra", "As you can see on this slide,…"],
-  ["Kiemelés", "The key takeaway here is that…"],
-  ["Zárás", "To sum up,… I'd be happy to take any questions."]
-];
-const PRES_SETS = [
-  {
-    id: "q-results",
-    t: "Quarterly results",
-    hu: "Negyedéves eredmények",
-    aud: "a vezetőség előtt",
-    slides: [
-      {
-        h: "Q3 at a glance",
-        pts: ["Revenue up 8% year on year", "Operating margin down from 14% to 12%", "Two new enterprise clients"]
-      },
-      {
-        h: "What drove the numbers",
-        pts: ["Strong demand in the DACH region", "Higher subcontractor costs", "One project delayed into Q4"]
-      },
-      {
-        h: "Outlook and actions",
-        pts: ["Q4 pipeline covers 110% of target", "Renegotiate subcontractor rates", "Hire two senior consultants"]
-      }
-    ]
-  },
-  {
-    id: "project-status",
-    t: "Project status update",
-    hu: "Projektstátusz",
-    aud: "az irányítóbizottság előtt",
-    slides: [
-      { h: "Where we are", pts: ["Design phase signed off", "Build 60% complete", "Overall status: amber"] },
-      {
-        h: "Risks and issues",
-        pts: [
-          "Data migration quality below target",
-          "Key user availability in month-end weeks",
-          "Mitigation: extra mock load, backup key users"
-        ]
-      },
-      {
-        h: "Next steps and decisions",
-        pts: [
-          "Integration test starts on 3 March",
-          "Go-live date unchanged for now",
-          "Decision needed: budget for extra testing"
-        ]
-      }
-    ]
-  },
-  {
-    id: "new-tool",
-    t: "Proposing a new tool",
-    hu: "Új eszköz bevezetése",
-    aud: "a döntéshozók előtt",
-    slides: [
-      {
-        h: "The problem",
-        pts: [
-          "Reports are built by hand in spreadsheets",
-          "Three days of work every month",
-          "Frequent copy and paste errors"
-        ]
-      },
-      {
-        h: "The proposal",
-        pts: [
-          "One reporting tool connected to the ERP system",
-          "Pilot with the finance team for two months",
-          "Cost: 12,000 euros a year"
-        ]
-      },
-      {
-        h: "Benefits and next steps",
-        pts: ["Reports ready in hours, not days", "Payback in under a year", "Approval needed by the end of the month"]
-      }
-    ]
-  },
-  {
-    id: "company-intro",
-    t: "Introducing your company",
-    hu: "Cégbemutató",
-    aud: "egy leendő ügyfél előtt",
-    slides: [
-      {
-        h: "Who we are",
-        pts: ["Founded in 2012, 45 people", "Offices in Budapest and Vienna", "Focus: finance and ERP consulting"]
-      },
-      {
-        h: "What we do",
-        pts: ["System selection and implementation", "Process improvement in finance", "Training and long-term support"]
-      },
-      {
-        h: "Why clients choose us",
-        pts: ["Senior team on every project", "Fixed price, clear scope", "90% of clients come back"]
-      }
-    ]
-  },
-  {
-    id: "process-change",
-    t: "Announcing a process change",
-    hu: "Folyamatváltozás bejelentése",
-    aud: "a saját csapatod előtt",
-    slides: [
-      {
-        h: "What is changing",
-        pts: [
-          "Invoice approval moves into the new workflow",
-          "Starts on the first of next month",
-          "Paper approvals will no longer be accepted"
-        ]
-      },
-      {
-        h: "Why we are doing it",
-        pts: ["Approvals take nine days on average", "Late payment fees last year", "Auditors asked for a clear trail"]
-      },
-      {
-        h: "What it means for you",
-        pts: [
-          "Thirty-minute training next week",
-          "Approve on your phone in two clicks",
-          "Support desk for the first month"
-        ]
-      }
-    ]
-  },
-  {
-    id: "lessons-learned",
-    t: "Lessons learned",
-    hu: "Projekttanulságok",
-    aud: "a kollégák előtt",
-    slides: [
-      {
-        h: "The project in brief",
-        pts: [
-          "Warehouse system roll-out in four countries",
-          "Delivered six weeks late, on budget",
-          "User satisfaction: 7 out of 10"
-        ]
-      },
-      {
-        h: "What went well, what did not",
-        pts: ["Strong local key users", "Testing started too late", "Scope changes were not tracked"]
-      },
-      {
-        h: "What we will do differently",
-        pts: ["Freeze the scope after design", "Plan testing from day one", "Weekly risk review with the sponsor"]
-      }
-    ]
-  }
-];
+/* The outlines and the signposting phrases live in the course file (presentations). */
+const presData = () => XT.pres || { phrases: [], sets: [] };
 function renderPresent() {
   stopViews();
   renderPresentNow();
@@ -15414,15 +15266,25 @@ function renderPresentNow() {
     "Üzleti angol · B2–C1",
     "Prezentációgyakorló",
     `<p class="muted">Kétperces előadás egy háromdiás vázlatból. ${canSpeak() ? "Mondd el a mikrofonba, vagy írd be úgy, ahogy mondanád." : "Ebben a böngészőben nincs beszédfelismerés, ezért írd be úgy, ahogy mondanád."} Az AI az átirat felépítését, az átvezető fordulatokat, a nyelvhasználatot és a hangnemet értékeli, és mintaelőadást ad. A kiejtést hang nélkül nem tudja megítélni.</p>
-    <div class="card stack"><h3>Hasznos fordulatok</h3><div class="phr">${PRES_SIGN.map(([l, x]) => `<div>${spkBtn(x)}<div style="min-width:0;flex:1"><div class="small muted">${l}</div><div class="it" ${LA()}>${esc(x)}</div></div></div>`).join("")}</div></div>
-    <div class="card stack"><h3>Válassz témát</h3><div class="drills">${PRES_SETS.map((s, i) => `<button class="drill" data-pt="${s.id}"><span class="dico c${(i % 4) + 1}">${I.mic}</span><b ${LA()}>${esc(s.t)}</b><span class="small muted">${esc(s.hu)} · ${esc(s.aud)}</span></button>`).join("")}</div></div>
+    <div class="card stack"><h3>Hasznos fordulatok</h3><div class="phr">${presData()
+      .phrases.map(
+        ({ l, it: x }) =>
+          `<div>${spkBtn(x)}<div style="min-width:0;flex:1"><div class="small muted">${l}</div><div class="it" ${LA()}>${esc(x)}</div></div></div>`
+      )
+      .join("")}</div></div>
+    <div class="card stack"><h3>Válassz témát</h3><div class="drills">${presData()
+      .sets.map(
+        (s, i) =>
+          `<button class="drill" data-pt="${s.id}"><span class="dico c${(i % 4) + 1}">${I.mic}</span><b ${LA()}>${esc(s.t)}</b><span class="small muted">${esc(s.hu)} · ${esc(s.aud)}</span></button>`
+      )
+      .join("")}</div></div>
     ${hist.length ? `<div class="card stack"><h3>Legutóbbi előadásaid</h3>${hist.map(x => `<div class="row" style="justify-content:space-between"><span ${LA()}>${esc(x.t)}</span><span class="pill">${esc(x.band)}${x.cefr ? " · " + esc(x.cefr) : ""}</span></div>`).join("")}</div>` : ""}`
   );
   view.querySelectorAll("[data-pt]").forEach(
     b =>
       (b.onclick = () => {
         PT = {
-          set: PRES_SETS.find(s => s.id === b.dataset.pt),
+          set: presData().sets.find(s => s.id === b.dataset.pt),
           text: "",
           secs: 0,
           rec: null,

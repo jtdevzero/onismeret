@@ -88,6 +88,8 @@ jobs:
           node parliamo/tests/ai-remaining-views.js
           node parliamo/tests/audio-language.test.js
           node parliamo/tests/c1-business.js
+          node parliamo/tests/structure.test.js
+          node parliamo/tests/smoke-all-views.js
       - name: Kanyar kódformázás (Prettier)
         if: ${{ !cancelled() }}
         run: npm run format:kanyar:check && npx prettier --check "parliamo/src/js/*.js"
