@@ -1,7 +1,7 @@
 /* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-da2408808c';
-const IMG = 'etrend-img-214e887ef6';
+const SHELL = 'etrend-shell-3762f6ae8c';
+const IMG = 'etrend-img-76333011e6';
 const PRECACHE = [
 "./",
 "index.html",
