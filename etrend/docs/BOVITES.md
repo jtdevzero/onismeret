@@ -100,3 +100,16 @@ Kötött szabályok:
 
 A végén írd le: hány recept került be, melyikhez nincs kép, és milyen alapanyag hiányzott.
 ```
+
+## Történeti források előszűrése
+
+A Whitehouse Cookbook 1887-es kiadásának címsorai külön SQLite-munkatáblába importálhatók.
+A forrás és a sorszám együtt azonosítja a jelöltet. Újrafuttatáskor az ellenőrzési státusz megmarad.
+
+```bash
+curl -fL https://www.gutenberg.org/cache/epub/13923/pg13923.txt -o /tmp/etrend-book.txt
+python3 etrend/tools/import_book.py /tmp/etrend-book.txt /tmp/etrend-candidates.sqlite
+```
+
+A program a rögzített kiadás ellenőrzőösszegét vizsgálja. A kiválasztott címsorok között fejezetcímek és hasonló ételek is szerepelhetnek.
+Egy jelölt csak magyar szerkesztés, korszerű ételbiztonsági ellenőrzés, alapanyag-egyeztetés és képjog-ellenőrzés után kerülhet az alkalmazásba.
