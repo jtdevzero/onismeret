@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Étrend webapp build.
+
+A forrás:  src/shell.html (az oldal váza), styles.css, js/ (ES-modulok), data/ (alapanyagok, receptek), assets/, icons/.
+Ez a szkript állítja elő:
+  index.html  a teljes dokumentum: szigorú CSP, manifest, a váz és a belépési pont
+  sw.js       offline működés; a gyorsítótár neve a fájlok tartalmából számolt hash
+Futtatás: python3 etrend/build.py
+"""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+# Nincs beágyazott szkript és stílus, nincs külső kérés: minden adat a készüléken marad.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
+       "manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'")
+
+HEAD = f"""<!doctype html>
+<!-- GENERÁLT FÁJL: az etrend/build.py rakja össze a src/shell.html-ből. Ne szerkeszd kézzel. -->
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#047857">
+<meta name="description" content="Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel: makrók, kizárások, kamra és bevásárlólista tetszőleges létszámra. Az adataid a készülékeden maradnak.">
+<title>Étrend</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Étrend">
+<link rel="stylesheet" href="styles.css">
+__PRELOAD__<script type="module" src="js/ui/app.js"></script>
+</head>
+<body>
+"""
+FOOT = "</body>\n</html>\n"
+
+SW = """/* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
+   A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
+const SHELL = 'etrend-shell-__SHELL__';
+const IMG = 'etrend-img-__IMG__';
+const PRECACHE = __LIST__;
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('etrend-') && k !== SHELL && k !== IMG).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/assets/img/')) {
+    e.respondWith(caches.open(IMG).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    return;
+  }
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() => (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+});
+"""
+
+
+def digest(paths):
+    h = hashlib.sha1()
+    for p in paths:
+        h.update(p.relative_to(HERE).as_posix().encode())
+        h.update(p.read_bytes())
+    return h.hexdigest()[:10]
+
+
+def rel(paths):
+    return sorted(p.relative_to(HERE).as_posix() for p in paths)
+
+
+def static_closure(start):
+    seen, todo = [], [start]
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.append(f)
+        for m in re.findall(r"^import [^;]*? from '(\.{1,2}/[^']+\.js)';", f.read_text(encoding='utf-8'), re.M):
+            todo.append((f.parent / m).resolve())
+    return sorted(p.relative_to(HERE).as_posix() for p in seen)
+
+
+def main():
+    shell_html = (HERE / 'src' / 'shell.html').read_text(encoding='utf-8')
+    preload = ''.join(f'<link rel="modulepreload" href="{m}">\n' for m in static_closure(HERE / 'js' / 'ui' / 'app.js'))
+    (HERE / 'index.html').write_text(HEAD.replace('__PRELOAD__', preload) + shell_html.rstrip() + '\n' + FOOT, encoding='utf-8')
+
+    shell = ['index.html', 'styles.css', 'manifest.webmanifest']
+    shell += rel((HERE / 'icons').glob('*.*'))
+    shell += rel((HERE / 'assets' / 'fonts').glob('*.woff2'))
+    shell += rel((HERE / 'js').rglob('*.js'))
+    shell += rel((HERE / 'data').glob('*.json'))
+    sw = (SW.replace('__SHELL__', digest([HERE / s for s in shell]))
+            .replace('__IMG__', digest(sorted((HERE / 'assets' / 'img').glob('*.webp'))))
+            .replace('__LIST__', json.dumps(['./'] + shell, indent=0, ensure_ascii=False)))
+    (HERE / 'sw.js').write_text(sw, encoding='utf-8')
+    print('etrend: index.html és sw.js kész')
+
+
+if __name__ == '__main__':
+    main()

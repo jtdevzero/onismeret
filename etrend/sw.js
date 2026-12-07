@@ -1,0 +1,43 @@
+/* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
+   A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
+const SHELL = 'etrend-shell-d570f77053';
+const IMG = 'etrend-img-da39a3ee5e';
+const PRECACHE = [
+"./",
+"index.html",
+"styles.css",
+"manifest.webmanifest",
+"icons/icon.svg",
+"assets/fonts/cardo-latin-400-normal.woff2",
+"assets/fonts/cardo-latin-700-normal.woff2",
+"assets/fonts/cardo-latin-ext-400-normal.woff2",
+"assets/fonts/cardo-latin-ext-700-normal.woff2",
+"assets/fonts/inter-latin-ext-wght-normal.woff2",
+"assets/fonts/inter-latin-wght-normal.woff2",
+"js/core/filters.js",
+"js/core/nutrition.js",
+"js/core/plan.js",
+"js/core/shopping.js",
+"js/ui/app.js",
+"js/ui/charts.js",
+"js/ui/dom.js",
+"js/ui/store.js",
+"data/ingredients.json",
+"data/recipes.json"
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('etrend-') && k !== SHELL && k !== IMG).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/assets/img/')) {
+    e.respondWith(caches.open(IMG).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    return;
+  }
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() => (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+});

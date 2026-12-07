@@ -1,0 +1,67 @@
+// Állapot a böngészőben (localStorage). Semmi nem hagyja el a készüléket.
+import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
+import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
+
+const KEY = 'etrend.v1';
+
+export function defaults() {
+  return {
+    v: 1,
+    people: [{ name: 'Én', share: 1.25 }, { name: 'Társam', share: 1 }],
+    weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
+    profile: emptyProfile(),
+    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1,
+  };
+}
+
+/** Bármilyen bemenetből (mentés, importált fájl) érvényes állapotot készít; az ismeretlen részeket eldobja. */
+export function sanitize(raw, ingIds, recipeIds) {
+  const d = defaults();
+  if (!raw || typeof raw !== 'object') return d;
+  const numIn = (v, lo, hi, def) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : def);
+  const strs = (a, ok) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === 'string' && ok(x)))] : []);
+  if (Array.isArray(raw.people) && raw.people.length) {
+    d.people = raw.people.slice(0, 8).map((p, i) => ({ name: String(p?.name ?? `${i + 1}. fő`).slice(0, 30), share: numIn(p?.share, 0.25, 3, 1) }));
+  }
+  d.weight = numIn(raw.weight, 30, 250, d.weight);
+  d.kcal = numIn(raw.kcal, 1000, 5000, d.kcal);
+  d.proteinPerKg = numIn(raw.proteinPerKg, 0.8, 3, d.proteinPerKg);
+  d.carbMax = numIn(raw.carbMax, 20, 300, d.carbMax);
+  const p = raw.profile || {};
+  d.profile = {
+    allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),
+    conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
+  };
+  d.pantry = strs(raw.pantry, (x) => ingIds.has(x));
+  d.checked = strs(raw.checked, (x) => ingIds.has(x));
+  d.seed = numIn(raw.seed, 1, 1e9, 1);
+  if (Array.isArray(raw.custom)) {
+    d.custom = raw.custom.slice(0, 100).map((c) => ({
+      id: String(c?.id ?? ''), name: String(c?.name ?? 'Saját étel').slice(0, 60), custom: true, time: 0, steps: [],
+      meals: strs(c?.meals, (x) => SLOTS.includes(x)),
+      items: (Array.isArray(c?.items) ? c.items : []).filter((it) => Array.isArray(it) && ingIds.has(it[0]) && +it[1] > 0 && +it[1] <= 5000).map((it) => [it[0], +it[1]]),
+    })).filter((c) => /^sajat-\d+$/.test(c.id) && c.items.length && c.meals.length);
+  }
+  const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
+  if (Array.isArray(raw.plan) && raw.plan.length === DAYS.length) {
+    d.plan = raw.plan.map((day) => Object.fromEntries(SLOTS.map((s) => [s, ok.has(day?.[s]) ? day[s] : null])));
+  }
+  return d;
+}
+
+export function load(ingIds, recipeIds) {
+  try {
+    return sanitize(JSON.parse(localStorage.getItem(KEY)), ingIds, recipeIds);
+  } catch {
+    return defaults();
+  }
+}
+
+export function save(state) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}
