@@ -75,6 +75,26 @@ const server = http.createServer((req, res) => {
     assert.ok(await page.locator('.card').count() < total);
     await noOverflow('profil');
 
+    // „Amit nem szeretek”: egy alapanyag, majd egy egész kategória kizárása szűkíti a recepteket, és visszavonható
+    await page.goto(base + '#/profil/izles');
+    await page.waitForSelector('#izles');
+    await page.check('#ban-lazac');
+    await page.waitForSelector('#izles .tag-no');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'ban-lazac');
+    await page.click('[data-act=bancat][data-c=hus]');
+    assert.ok(await page.isChecked('#ban-csirkemell'));
+    await page.click('#nav a[data-tab=receptek]');
+    await page.waitForSelector('.filters');
+    const afterBan = await page.locator('.card').count();
+    assert.ok(afterBan > 0 && afterBan < total - 15, `kizárás után ${afterBan} recept`);
+    await page.fill('#q', 'csirke');
+    await page.waitForFunction(() => document.querySelectorAll('.card').length === 0);
+    await page.goto(base + '#/profil/izles');
+    await page.waitForSelector('#izles');
+    await noOverflow('ízlés');
+    await page.click('[data-act=banclear]');
+    assert.equal(await page.locator('#izles input:checked').count(), 0);
+
     // kamra és tányér
     await page.click('#nav a[data-tab=kamra]');
     await page.waitForSelector('.cats');

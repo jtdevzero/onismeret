@@ -218,6 +218,10 @@ details summary { cursor: pointer; font-size: .82rem; color: var(--sapphire); pa
 .chip small { display: block; font-weight: 400; color: var(--text-3); font-size: .78rem; }
 .chip:has(input:checked) { border-color: var(--burgundy); background: #fef2f2; }
 .chip:has(input:checked) input { accent-color: var(--burgundy); }
+.dislike { border: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; margin: 0; min-width: 0; display: grid; gap: .7rem; justify-items: start; }
+.dislike legend { font: 700 1.15rem var(--serif); padding: 0 .6rem 0 0; }
+.tag-no { background: #fee2e2; color: var(--burgundy); vertical-align: middle; }
+.chip-no:has(input:checked) span { text-decoration: line-through; color: var(--burgundy); }
 .saveplate { display: grid; gap: .9rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
 /* Párbeszédablak, értesítés */

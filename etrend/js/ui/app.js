@@ -136,8 +136,7 @@ function viewPantry() {
   const cats = Object.keys(CATS).map((c) => {
     const items = INGS.filter((i) => i.cat === c && (!q || i.name.toLocaleLowerCase('hu').includes(q)));
     if (!items.length) return '';
-    return `<fieldset class="cat"><legend>${CATS[c]}</legend><ul>${items.map((i) => `<li><label class="check"><input type="checkbox" data-act="pantry" data-id="${i.id}"${p.has(i.id) ? ' checked' : ''}> ${esc(i.name)}</label>
-      <button class="ban" data-act="ban" data-id="${i.id}" aria-pressed="${S.profile.banned.includes(i.id)}" title="Ezt nem eszem: a receptjei kimaradnak">nem eszem</button></li>`).join('')}</ul></fieldset>`;
+    return `<fieldset class="cat"><legend>${CATS[c]}</legend><ul>${items.map((i) => `<li><label class="check"><input type="checkbox" data-act="pantry" data-id="${i.id}"${p.has(i.id) ? ' checked' : ''}> ${esc(i.name)}</label></li>`).join('')}</ul></fieldset>`;
   }).join('');
   return `<header class="head">${banner('kamra')}<div><p class="eyebrow">Kamra</p><h1>Mi van otthon?</h1><p class="lead">Jelöld be, ami megvan. A receptek ehhez igazodva rangsorolódnak, a bevásárlólistáról pedig lekerül, amit nem kell megvenni. A fűszerek és az olívaolaj alapkészletnek számítanak.</p></div>
       <div class="acts"><button class="btn btn-quiet" data-act="clearpantry">Kamra ürítése</button></div></header>
@@ -187,7 +186,7 @@ function viewProfile() {
   const t = targets(), pr = S.profile;
   const group = (key, defs, note) => `<fieldset class="chipset"><legend>${note}</legend>${Object.entries(defs).map(([k, v]) => { const name = typeof v === 'string' ? v : v.name; return `<label class="chip"><input type="checkbox" data-act="prof" data-k="${key}" data-v="${k}"${pr[key].includes(k) ? ' checked' : ''}><span>${esc(name)}${v.note ? `<small>${esc(v.note)}</small>` : ''}</span></label>`; }).join('')}</fieldset>`;
   const left = okRecipes().length;
-  return `<header class="head">${banner('profil')}<div><p class="eyebrow">Profil</p><h1>Háztartás, célok, kizárások</h1><p class="lead">Minden adat ezen a készüléken marad, a böngésző tárhelyén.</p></div></header>
+  return `<header class="head">${banner('profil')}<div><p class="eyebrow">Profil</p><h1>Háztartás, célok, kizárások</h1><p class="lead">Minden adat ezen a készüléken marad, a böngésző tárhelyén.</p></div><div class="acts"><a class="btn btn-primary" href="#/profil/izles">Amit nem szeretek</a></div></header>
     <div class="cols"><section class="panel"><h2>Kik esznek?</h2><p class="muted">Az adagszorzó mutatja, ki mennyit eszik egy alapadaghoz képest (például gyerek 0,5×, nagy étvágy 1,5×). A bevásárlólista ezek összegével számol.</p>
         <ul class="people">${S.people.map((p, i) => `<li><label class="field grow"><span>Név</span><input value="${esc(p.name)}" maxlength="30" data-act="pname" data-i="${i}"></label>
           <div class="stepper" role="group" aria-label="${esc(p.name)} adagszorzója"><button data-act="pshare" data-i="${i}" data-v="-0.25" aria-label="Kisebb adag">−</button><output>${num(p.share, 2)}×</output><button data-act="pshare" data-i="${i}" data-v="0.25" aria-label="Nagyobb adag">+</button></div>
@@ -202,8 +201,14 @@ function viewProfile() {
         <button class="btn" data-act="fitshare">Adagom igazítása a kalóriacélhoz</button><p class="muted">A megtervezett napok átlagából számolja ki, mekkora adagszorzóval éred el a napi energiacélt.</p></section></div>
     <section class="panel"><h2>Kizárások</h2><p class="muted">A bejelölt szempontoknak nem megfelelő receptek eltűnnek a recepttárból és az automatikus tervezésből. Jelenleg <b>${left}</b> recept választható a ${all().length}-ből.</p>
       ${group('allergens', ALLERGENS, 'Allergia, intolerancia')}${group('diets', DIETS, 'Étrend')}${group('conditions', CONDITIONS, 'Egészségi állapot')}
-      ${pr.banned.length ? `<p>Nem eszem: ${pr.banned.map((id) => `<button class="tag tag-x" data-act="ban" data-id="${id}" aria-label="${esc(ING[id].name)} visszaengedése">${esc(ING[id].name)} ×</button>`).join(' ')}</p>` : '<p class="muted">Egyes alapanyagokat a Kamra oldalon zárhatsz ki („nem eszem”).</p>'}
+      <p class="muted">Az egyes alapanyagokat lejjebb, az „Amit nem szeretek” listán zárhatod ki.</p>
       <div class="alert" role="note"><strong>Tájékoztató jellegű szűrés, nem orvosi tanács.</strong> Az allergénadatok az alapanyagok jellemző összetételén alapulnak; a konkrét termék címkéjét mindig olvasd el, mert nyomokban mást is tartalmazhat. Betegség, gyógyszerszedés, várandósság esetén az étrendet egyeztesd orvossal vagy dietetikussal.</div></section>
+    <section class="panel" id="izles"><div class="panel-h"><div><h2>Amit nem szeretek</h2><p class="muted">Jelöld be, amit nem eszel meg. Az ilyen alapanyagot tartalmazó receptek kimaradnak a recepttárból és a heti tervből. ${pr.banned.length ? `<b>${pr.banned.length}</b> alapanyag kizárva, <b>${left}</b> recept maradt.` : 'Még semmit nem zártál ki.'}</p></div>
+        ${pr.banned.length ? '<button class="btn btn-quiet" data-act="banclear">Mindent visszaengedek</button>' : ''}</div>
+      ${Object.keys(CATS).map((c) => { const items = INGS.filter((i) => i.cat === c), n = items.filter((i) => pr.banned.includes(i.id)).length, allOff = n === items.length;
+        return `<fieldset class="dislike"><legend>${CATS[c]}${n ? ` <span class="tag tag-no">${n} kizárva</span>` : ''}</legend>
+          <button class="ban" data-act="bancat" data-c="${c}" aria-pressed="${allOff}">${allOff ? 'Az egész kategória visszaengedése' : 'Az egész kategória kizárása'}</button>
+          <div class="chipset">${items.map((i) => `<label class="chip chip-no"><input type="checkbox" id="ban-${i.id}" data-act="dislike" data-id="${i.id}"${pr.banned.includes(i.id) ? ' checked' : ''}><span>${esc(i.name)}</span></label>`).join('')}</div></fieldset>`; }).join('')}</section>
     <section class="panel"><h2>Mentés és visszaállítás</h2><p class="muted">A terved, a kamrád és a saját ételeid fájlba menthetők, és másik készüléken visszatölthetők.</p>
       <div class="acts"><button class="btn" data-act="export">Mentés fájlba</button><label class="btn">Visszatöltés fájlból<input type="file" id="import" accept="application/json,.json" class="sr"></label><button class="btn btn-quiet" data-act="reset">Minden adat törlése</button></div></section>`;
 }
@@ -223,6 +228,7 @@ function render({ keepFocus = false } = {}) {
   const route = location.hash;
   if (route !== lastRoute) {
     if (lastRoute !== null) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
+    if (tab === 'profil' && arg === 'izles') document.getElementById('izles')?.scrollIntoView();
     if (tab !== 'recept') ui.servings = null;
     lastRoute = route;
   } else scrollTo(0, y);
@@ -232,6 +238,8 @@ function render({ keepFocus = false } = {}) {
 // ---------- Események ----------
 const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 const prunePlan = () => { const ok = new Set(okRecipes().map((r) => r.id)); let n = 0; for (const d of S.plan) for (const s of SLOTS) if (d[s] && !ok.has(d[s])) { d[s] = null; n++; } return n; };
+
+const pruned = () => { const n = prunePlan(); if (n) toast(`${n} étel kikerült a heti tervből, mert már nem fér bele a profilodba.`); };
 
 const ACTIONS = {
   person: (d) => { ui.person = +d.i; },
@@ -244,8 +252,9 @@ const ACTIONS = {
   set: (d) => { ui[d.k] = d.k === 'time' ? +d.v : d.v; },
   serv: (d) => { ui.servings = Math.min(20, Math.max(0.25, (ui.servings ?? nPortions()) + +d.v)); },
   delcustom: (d) => { if (!confirm('Törlöd ezt a saját ételt? A heti tervből is kikerül.')) return false; S.custom = S.custom.filter((c) => c.id !== d.id); for (const day of S.plan) for (const s of SLOTS) if (day[s] === d.id) day[s] = null; location.hash = '#/receptek'; },
-  ban: (d) => { S.profile.banned = toggleIn(S.profile.banned, d.id); const n = prunePlan(); if (n) toast(`${n} étel kikerült a heti tervből, mert már nem fér bele a profilodba.`); },
   clearpantry: () => { S.pantry = []; },
+  banclear: () => { S.profile.banned = []; },
+  bancat: (d) => { const ids = INGS.filter((i) => i.cat === d.c).map((i) => i.id), all = ids.every((id) => S.profile.banned.includes(id)); S.profile.banned = all ? S.profile.banned.filter((id) => !ids.includes(id)) : [...new Set([...S.profile.banned, ...ids])]; pruned(); },
   platedel: (d) => { ui.plate.splice(+d.i, 1); },
   share: async () => { const text = listText(shoppingList(S.plan, byId(), ING, nPortions(), pantry())); if (!text) return toast('A lista üres.'), false; try { if (navigator.share) await navigator.share({ title: 'Bevásárlólista', text }); else { await navigator.clipboard.writeText(text); toast('A lista a vágólapra került.'); } } catch { /* a megosztást megszakították */ } return false; },
   copy: async () => { const text = listText(shoppingList(S.plan, byId(), ING, nPortions(), pantry())); try { await navigator.clipboard.writeText(text); toast(text ? 'A lista a vágólapra került.' : 'A lista üres.'); } catch { toast('A másolás nem sikerült; próbáld a nyomtatást.'); } return false; },
@@ -278,13 +287,14 @@ document.addEventListener('change', (e) => {
   else if (d.act === 'toggle') ui[d.k] = el.checked;
   else if (d.act === 'pantry') S.pantry = toggleIn(S.pantry, d.id);
   else if (d.act === 'check') S.checked = toggleIn(S.checked, d.id);
-  else if (d.act === 'prof') { S.profile[d.k] = toggleIn(S.profile[d.k], d.v); const n = prunePlan(); if (n) toast(`${n} étel kikerült a heti tervből, mert már nem fér bele a profilodba.`); }
+  else if (d.act === 'prof') { S.profile[d.k] = toggleIn(S.profile[d.k], d.v); pruned(); }
+  else if (d.act === 'dislike') { S.profile.banned = toggleIn(S.profile.banned, d.id); pruned(); }
   else if (d.act === 'goal') { const v = +el.value; if (!(v >= +el.min && v <= +el.max)) return toast(`Ide ${el.min} és ${el.max} közötti szám írható.`), render(); S[d.k] = v; }
   else if (d.act === 'pname') S.people[+d.i].name = el.value.trim().slice(0, 30) || `${+d.i + 1}. fő`;
   else if (d.act === 'plateg') { const v = +el.value; if (v >= 1 && v <= 2000) ui.plate[+d.i][1] = v; }
   else return;
   commit();
-  render();
+  render({ keepFocus: true });
 });
 
 document.addEventListener('input', (e) => {
