@@ -100,7 +100,7 @@ const server = http.createServer((req, res) => {
     await page.waitForSelector('.cuis');
     await page.fill('#q', '');
     const allCards = await page.locator('.card').count();
-    await page.click('.cuis [data-v=mexikoi]');
+    await page.selectOption('#cuisine', 'mexikoi');
     await page.waitForFunction((n) => document.querySelectorAll('.card').length < n, allCards);
     assert.match(await page.locator('.head h1').innerText(), /Mexikói konyha/);
     assert.ok(await page.locator('.card').count() >= 5);

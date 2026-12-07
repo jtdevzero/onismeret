@@ -36,7 +36,7 @@ const today = () => dayKey(new Date());
 const scale = (m, k) => { const o = zero(); return add(o, m, k); };
 
 function thumb(r, cls = 'ph') {
-  if (r.img) return `<img class="${cls}" src="assets/img/${esc(r.img.file)}" alt="" loading="lazy" width="640" height="427">`;
+  if (r.img) return `<img class="${cls}" src="assets/img/${esc(r.img.file)}" alt="" loading="${cls === 'hero-ph' ? 'eager' : 'lazy'}" width="640" height="427">`;
   return `<div class="${cls} ph-none" aria-hidden="true"><span>${esc(r.name[0])}</span></div>`;
 }
 
@@ -134,13 +134,14 @@ function viewRecipes() {
   list.sort(sorts[ui.sort] || sorts.p);
   const cl = cuisineList(RECIPES), cur = cl.find((c) => c.id === ui.cuisine);
   if (cur) list = list.filter((x) => x.r.cuisine === cur.id);
-  const strip = `<div class="cuis" role="group" aria-label="Konyha">
-    <button data-act="set" data-k="cuisine" data-v="" aria-pressed="${!cur}"><span class="cuis-ph"><span class="cuis-all" aria-hidden="true">🌍</span></span>Mind<small>${RECIPES.length}</small></button>
-    ${cl.map((c) => `<button data-act="set" data-k="cuisine" data-v="${c.id}" aria-pressed="${c.id === ui.cuisine}"><span class="cuis-ph">${c.cover ? `<img src="assets/img/${esc(c.cover.img.file)}" alt="" loading="lazy" width="96" height="96">` : '<span class="cuis-all"></span>'}<span class="cuis-f" aria-hidden="true">${c.flag}</span></span>${c.name}<small>${c.count}</small></button>`).join('')}</div>`;
+  const strip = `<label class="cuis field"><span>Konyha</span><select id="cuisine">
+    <option value="">Minden konyha (${RECIPES.length} recept)</option>
+    ${cl.map((c) => `<option value="${esc(c.id)}"${cur?.id === c.id ? ' selected' : ''}>${esc(c.flag)} ${esc(c.name)} (${c.count})</option>`).join('')}
+  </select></label>`;
   const seg = (name, val, opts) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([v, l]) => `<button data-act="set" data-k="${name}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${l}</button>`).join('')}</div>`;
   return `<header class="head">${banner('receptek', cur?.cover?.id)}<div><p class="eyebrow">${cur ? 'Világkonyha' : 'Recepttár'}</p><h1>${cur ? `${em(cur.flag)} ${cur.name} konyha` : 'Receptek a világ körül'}</h1><p class="lead">${cur ? `${cur.count} recept ebből a konyhából, a magas fehérje- és alacsony szénhidráttartalomhoz igazítva.` : `${all().length} recept ${cl.length} konyhából, mind magas fehérjetartalmú és alacsony szénhidráttartalmú. Az értékek egy adagra vonatkoznak.`}</p></div><div class="acts"><a class="btn btn-primary" href="#/tanyer">${em('🍽️')} Saját étel összerakása</a></div></header>
-    ${strip}
     <section class="filters" aria-label="Szűrők">
+      ${strip}
       <label class="field grow"><span>Keresés névre vagy alapanyagra</span><input type="search" id="q" value="${esc(ui.q)}" placeholder="például lazac" autocomplete="off"></label>
       <label class="field"><span>Rendezés</span><select id="sort">${[['p', 'Legtöbb fehérje'], ['ratio', 'Fehérje / kalória arány'], ['c', 'Legkevesebb szénhidrát'], ['kcal', 'Legkevesebb kalória'], ['ft', 'Legolcsóbb'], ['time', 'Leggyorsabb'], ['pantry', 'Legtöbb megvan otthon']].map(([v, l]) => `<option value="${v}"${ui.sort === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       ${seg('meal', ui.meal, [['', 'Mind'], ...SLOTS.map((s) => [s, `${SLOT_EMOJI[s]} ${SLOT_NAMES[s]}`])])}
@@ -203,7 +204,7 @@ function viewBar() {
   const snacks = okRecipes().filter((r) => r.tags?.includes('buli'));
   const stat = (e, label, value, note) => `<div class="stat"><span class="stat-e" aria-hidden="true">${e}</span><dt>${label}</dt><dd>${value}</dd><p>${note}</p></div>`;
   const step = (k, label, v, unit) => `<div class="pp-s"><span>${label}</span><div class="stepper" role="group" aria-label="${label}"><button data-act="party" data-k="${k}" data-v="-1" aria-label="Kevesebb">−</button><output>${v} ${unit}</output><button data-act="party" data-k="${k}" data-v="1" aria-label="Több">+</button></div></div>`;
-  return `<header class="head head-party">${cover ? `<img class="head-bg" src="assets/img/${esc(cover.img.file)}" alt="" width="1280" height="853">` : ''}<div><p class="eyebrow">Bár · buli</p><h1>Koktélok, amikhez nem kell csalónap</h1>
+  return `<header class="head head-party">${cover ? `<img class="head-bg" src="assets/img/${esc(cover.img.file)}" alt="" width="1280" height="853">` : ''}<div><p class="eyebrow">Bár · buli</p><h1>Koktélok és frissítők</h1>
       <p class="lead">${DRINKS.length} ital kalóriával és szénhidráttal, mindegyikhez könnyített változat. Amit megiszol, egy koppintással a naplóba kerül.</p></div>
       <div class="acts"><button class="btn btn-primary" data-act="randdrink">${em('🎲')} Lepj meg egy itallal</button></div></header>
     <div class="seg" role="group" aria-label="Italfajta">${Object.entries(DRINK_KINDS).map(([v, l]) => `<button data-act="set" data-k="barKind" data-v="${v}" aria-pressed="${ui.barKind === v}">${l}</button>`).join('')}</div>
@@ -400,7 +401,8 @@ document.addEventListener('click', async (e) => {
 
 document.addEventListener('change', (e) => {
   const el = e.target, d = el.dataset;
-  if (el.id === 'sort') ui.sort = el.value;
+  if (el.id === 'cuisine') ui.cuisine = el.value;
+  else if (el.id === 'sort') ui.sort = el.value;
   else if (el.id === 'import') return importFile(el.files[0]);
   else if (d.act === 'toggle') ui[d.k] = el.checked;
   else if (d.act === 'pantry') S.pantry = toggleIn(S.pantry, d.id);

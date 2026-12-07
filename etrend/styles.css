@@ -165,15 +165,7 @@ button, input, select { font: inherit; color: inherit; }
 .ph-none { background: linear-gradient(135deg, var(--emerald), var(--sapphire)); display: grid; place-items: center; color: #fff; font: 700 1.4rem var(--serif); }
 
 /* Konyhaválasztó */
-.cuis { display: flex; gap: .5rem; overflow-x: auto; padding: .6rem .3rem 1rem; scroll-snap-type: x proximity; scrollbar-width: thin; }
-.cuis button { flex: none; width: 5.9rem; display: grid; justify-items: center; gap: .3rem; border: 0; background: none; padding: .25rem 0; cursor: pointer; font-size: .82rem; font-weight: 600; color: var(--text-2); scroll-snap-align: start; border-radius: 14px; }
-.cuis small { font-weight: 500; color: var(--text-3); font-size: .72rem; margin-top: -.3rem; }
-.cuis-ph { position: relative; width: 4.9rem; height: 4.9rem; border-radius: 50%; padding: 3px; background: var(--line-2); transition: transform .2s; }
-.cuis-ph img, .cuis-all { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--card); display: grid; place-items: center; background: var(--ink); font-size: 2rem; }
-.cuis-f { position: absolute; right: -.35rem; bottom: -.25rem; font-size: 1.35rem; line-height: 1; background: var(--card); border-radius: 999px; padding: .2rem .25rem; box-shadow: 0 2px 6px rgb(0 0 0 / .25); font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
-.cuis button:hover .cuis-ph { transform: translateY(-3px); }
-.cuis button[aria-pressed='true'] { color: var(--text); }
-.cuis button[aria-pressed='true'] .cuis-ph { background: linear-gradient(135deg, var(--gold-l), var(--burgundy)); box-shadow: 0 6px 18px rgb(184 134 11 / .45); }
+.cuis { min-width: min(100%, 12rem); }
 
 /* Napló */
 .water { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
@@ -335,4 +327,24 @@ dialog::backdrop { background: rgb(15 23 42 / .5); }
   .top, #nav, .no-print, #toast, details, .head-bg, .head::before { display: none !important; }
   .head:has(.head-bg), .head:has(.head-bg) h1, .head:has(.head-bg) .lead { color: #000; background: none; text-shadow: none; box-shadow: none; }
   body { background: #fff; } .page { padding: 0; } .lgroup, .panel { box-shadow: none; }
+}
+
+/* Éttermi étlapot idéző receptlap és kereső. */
+.filters { align-items: end; border-top: 3px solid var(--ink-2); }
+.seg button, .ban, details summary, #nav a { min-height: 44px; }
+details summary { padding-block: .65rem; }
+.card:focus-within { outline: 3px solid var(--emerald-d); outline-offset: 3px; }
+.recipe .hero { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; gap: 0; }
+.hero .hero-ph { border-radius: 0; box-shadow: none; }
+.hero-t { padding: clamp(1.25rem, 3vw, 3rem); }
+.recipe .steps li { padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.recipe .steps li:last-child { border-bottom: none; }
+@media (min-width: 860px) {
+  .recipe .hero { grid-template-columns: 1.05fr 1fr; }
+  .hero .hero-ph { height: 100%; min-height: 28rem; }
+}
+@media print {
+  .recipe .acts, .recipe .addplan, .recipe .stepper button, .recipe .back, .recipe .vid, .recipe .insp, .recipe .btn { display: none; }
+  .recipe .hero { display: block; border: 0; }
+  .recipe .hero-ph { max-height: 9rem; width: auto; }
 }
