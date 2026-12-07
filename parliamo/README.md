@@ -137,6 +137,8 @@ npx wrangler deploy
 
 ## Fejlesztés
 
+**Védőháló minden bővítéshez:** `npm run check:parliamo` (a repó gyökeréből). Négy dolgot futtat: formázás, típusellenőrzés, szerkezeti teszt (`tests/structure.test.js`: modulok számozása és egyedi nevei, a generált fájlok és a biztonsági szabályok, a service worker fájllistája, az adatfájlok hivatkozásai), és a teljes appot bejáró böngészős teszt (`tests/smoke-all-views.js`: mindhárom nyelven minden nézet, gyakorló, lecke és feladat, podcast, próbavizsga-rész, olvasmány; hibát jelez, ha valami kivételt dob, üres, „undefined”-et ír ki, kilóg a képernyőről, hiányzó fájlt kér, vagy egy felvett szöveg nincs a hangcsomagjában).
+
 A forrás a `src/` mappában van, részekre bontva: `head.html`, `styles.css`, `shell.html`, `tail.html` és a `js/` mappa számozott moduljai (betöltési sorrendben). A `build.py` ezekből rakja össze az egyfájlos `app.html`-t, ez fut claude.ai artifactként is (ott a fiókos AI és a szinkron érhető el), valamint a webapp `index.html`-jét; a webapp felismeri, hogy önállóan fut, és a saját AI-szervert, a helyi tárolást és a beszédfelismerést használja.
 
 ```bash

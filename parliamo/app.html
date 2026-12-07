@@ -11999,7 +11999,8 @@ function renderMocksNow() {
 function startMock(id) {
   const m = XT.mock.find(x => x.id === id);
   if (!m) return;
-  prefetch(`mock-${lang()}-${id}`);
+  /* Only exams with a listening part have recorded audio. */
+  if (m.parts.some(p => p.lines)) prefetch(`mock-${lang()}-${id}`);
   /* Answer options are shuffled once per sitting (the data keeps the right answer first). */
   const ord = {};
   m.parts.forEach((p, pi) =>
