@@ -32,18 +32,18 @@ export function sanitize(raw, ingIds, recipeIds) {
   d.age = numIn(raw.age, 14, 100, d.age);
   d.height = numIn(raw.height, 120, 230, d.height);
   if (raw.sex === 'no' || raw.sex === 'ferfi') d.sex = raw.sex;
-  if (raw.activity in ACTIVITY) d.activity = raw.activity;
-  if (raw.goal in GOALS) d.goal = raw.goal;
+  if (Object.hasOwn(ACTIVITY, raw.activity)) d.activity = raw.activity;
+  if (Object.hasOwn(GOALS, raw.goal)) d.goal = raw.goal;
   const p = raw.profile || {};
   d.profile = {
-    allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),
-    conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
+    allergens: strs(p.allergens, (x) => Object.hasOwn(ALLERGENS, x)), diets: strs(p.diets, (x) => Object.hasOwn(DIETS, x)),
+    conditions: strs(p.conditions, (x) => Object.hasOwn(CONDITIONS, x)), banned: strs(p.banned, (x) => ingIds.has(x)),
   };
   d.pantry = strs(raw.pantry, (x) => ingIds.has(x));
   d.checked = strs(raw.checked, (x) => ingIds.has(x));
   d.seed = numIn(raw.seed, 1, 1e9, 1);
   if (Array.isArray(raw.custom)) {
-    d.custom = raw.custom.slice(0, 100).map((c) => ({
+    d.custom = raw.custom.map((c) => ({
       id: String(c?.id ?? ''), name: String(c?.name ?? 'Saját étel').slice(0, 60), custom: true, time: 0, steps: [],
       meals: strs(c?.meals, (x) => SLOTS.includes(x)),
       items: (Array.isArray(c?.items) ? c.items : []).filter((it) => Array.isArray(it) && ingIds.has(it[0]) && +it[1] > 0 && +it[1] <= 5000).map((it) => [it[0], +it[1]]),
@@ -62,13 +62,13 @@ export function sanitize(raw, ingIds, recipeIds) {
     return null;
   };
   if (raw.log && typeof raw.log === 'object') {
-    for (const k of Object.keys(raw.log).filter(isDay).sort().slice(-120)) {
-      const list = (Array.isArray(raw.log[k]) ? raw.log[k] : []).slice(0, 40).map(entry).filter(Boolean);
+    for (const k of Object.keys(raw.log).filter(isDay)) {
+      const list = (Array.isArray(raw.log[k]) ? raw.log[k] : []).map(entry).filter(Boolean);
       if (list.length) d.log[k] = list;
     }
   }
   if (raw.water && typeof raw.water === 'object') {
-    for (const k of Object.keys(raw.water).filter(isDay).sort().slice(-120)) { const n = numIn(raw.water[k], 1, 30, 0); if (n) d.water[k] = Math.round(n); }
+    for (const k of Object.keys(raw.water).filter(isDay)) { const n = numIn(raw.water[k], 1, 30, 0); if (n) d.water[k] = Math.round(n); }
   }
   return d;
 }

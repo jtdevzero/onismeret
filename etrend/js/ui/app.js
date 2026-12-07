@@ -162,7 +162,8 @@ function card({ r, m, w, pm }) {
 }
 
 function viewRecipe(id) {
-  const r = byId()[id];
+  const map = byId();
+  const r = Object.hasOwn(map, id) ? map[id] : null;
   if (!r) return `<header class="head"><div><h1>Nincs ilyen recept</h1><p class="lead"><a href="#/receptek">Vissza a receptekhez</a></p></div></header>`;
   const m = mac(r), w = why(r), p = pantry(), n = ui.servings ?? nPortions();
   const rows = r.items.map(([iid, g]) => {
@@ -326,12 +327,14 @@ const TITLES = { '': 'Heti terv', naplo: 'Napló', bar: 'Bár', receptek: 'Recep
 let lastRoute = null;
 
 function render({ keepFocus = false } = {}) {
-  const [, tab = '', arg] = location.hash.replace(/^#/, '').split('/');
+  const [, tab = '', encodedId] = location.hash.replace(/^#/, '').split('/');
+  let arg = '';
+  try { arg = decodeURIComponent(encodedId || ''); } catch { /* Hibás link: nincs találat. */ }
   const active = keepFocus && document.activeElement?.id ? { id: document.activeElement.id, pos: document.activeElement.selectionStart } : null;
   const y = scrollY;
-  main.innerHTML = `<div class="page">${tab === 'recept' ? viewRecipe(decodeURIComponent(arg || '')) : (ROUTES[tab] || viewPlan)()}</div>`;
+  main.innerHTML = `<div class="page">${tab === 'recept' ? viewRecipe(arg) : (Object.hasOwn(ROUTES, tab) ? ROUTES[tab] : viewPlan)()}</div>`;
   $$('#nav a').forEach((a) => (a.getAttribute('data-tab') === (tab === 'recept' || tab === 'tanyer' ? 'receptek' : tab) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  document.title = `${tab === 'recept' ? byId()[decodeURIComponent(arg || '')]?.name || 'Recept' : TITLES[tab] || 'Heti terv'} – Étrend`;
+  document.title = `${tab === 'recept' ? byId()[arg]?.name || 'Recept' : TITLES[tab] || 'Heti terv'} – Étrend`;
   const route = location.hash;
   if (route !== lastRoute) {
     if (lastRoute !== null) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
@@ -384,7 +387,7 @@ const ACTIONS = {
   export: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = 'etrend-mentes.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return false; },
   reset: () => { if (!confirm('Minden adat törlődik erről a készülékről: terv, kamra, saját ételek, beállítások. Biztosan?')) return false; S = defaults(); ui.plate = []; },
 };
-const logAdd = (key, e) => { (S.log[key] ||= []).push(e); if (S.log[key].length > 40) S.log[key].shift(); };
+const logAdd = (key, e) => { (S.log[key] ||= []).push(e);  };
 // A terv egy alapadagra készül, ezért a tervező a célt az első fő adagszorzójával osztva kapja meg.
 function scaled() { const t = targets(), k = S.people[0].share || 1; return { kcal: t.kcal / k, p: t.p / k, c: t.c / k, f: t.f / k }; }
 

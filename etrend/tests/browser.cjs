@@ -188,6 +188,8 @@ const server = http.createServer((req, res) => {
     await page.reload();
     await page.waitForSelector('.shop');
     assert.equal(await page.locator('.shop .is-done').count(), 1);
+    await page.goto(base + '#/recept/%');
+    await page.getByRole('heading', { name: 'Nincs ilyen recept' }).waitFor();
     await ctx.close();
   }
   await browser.close();
