@@ -153,3 +153,39 @@ test('árak: receptár és kosárérték', () => {
   assert.match(listText(list), /Becsült kosárérték: kb\. \d+ Ft/);
   assert.deepEqual(costSummary([], 0, 2), { basket: 0, staples: 0, used: 0, perServing: 0, perPortionWeek: 0 });
 });
+
+test('konyhák: minden recepthez létező konyha tartozik, az italajánló mindig ad alkoholmentes javaslatot', async () => {
+  const { CUISINES, cuisineList } = await import('../js/core/cuisines.js');
+  const { drinkFor } = await import('../js/core/drinks.js');
+  for (const r of recipes) {
+    assert.ok(CUISINES[r.cuisine], `${r.id}: ${r.cuisine}`);
+    const d = drinkFor(r, ing);
+    assert.ok(d.na && d.note, r.id);
+    if (r.meals.every((m) => m === 'reggeli' || m === 'snack')) assert.equal(d.alc, null, r.id);
+  }
+  const list = cuisineList(recipes);
+  assert.ok(list.length >= 20);
+  assert.equal(list.reduce((n, c) => n + c.count, 0), recipes.length);
+  assert.ok(list[0].count >= list.at(-1).count);
+});
+
+test('napló: bejegyzések tápértéke, napi összeg, utolsó napok, sorozat', async () => {
+  const { dayKey, shiftDay, weekdayOf, entryMacros, dayTotal, lastDays, streak, slotByHour } = await import('../js/core/log.js');
+  assert.equal(dayKey(new Date(2026, 11, 7)), '2026-12-07');
+  assert.equal(shiftDay('2026-12-31', 1), '2027-01-01');
+  assert.equal(shiftDay('2026-03-01', -1), '2026-02-28');
+  assert.equal(weekdayOf('2026-12-07'), 0);
+  const one = macrosOf(byId['csirke-brokkoli'].items, ing);
+  assert.equal(Math.round(entryMacros({ t: 'r', id: 'csirke-brokkoli', n: 1.5 }, byId, ing).kcal), Math.round(one.kcal * 1.5));
+  assert.equal(Math.round(entryMacros({ t: 'i', id: 'csirkemell', g: 200 }, byId, ing).p), 46);
+  assert.equal(entryMacros({ t: 'r', id: 'torolt', n: 1 }, byId, ing).kcal, 0);
+  const log = { '2026-12-07': [{ t: 'q', name: 'x', kcal: 500, p: 30, c: 20, f: 10 }, { t: 'i', id: 'csirkemell', g: 100 }], '2026-12-06': [{ t: 'q', name: 'y', kcal: 100, p: 0, c: 0, f: 0 }] };
+  assert.equal(dayTotal(log['2026-12-07'], byId, ing).kcal, 610);
+  const days = lastDays(log, '2026-12-07', 7, byId, ing);
+  assert.equal(days.length, 7);
+  assert.deepEqual(days.slice(-2).map((d) => d.kcal), [100, 610]);
+  assert.equal(streak(log, '2026-12-07'), 2);
+  assert.equal(streak(log, '2026-12-08'), 0);
+  assert.equal(slotByHour(8), 'reggeli');
+  assert.equal(slotByHour(19), 'vacsora');
+});

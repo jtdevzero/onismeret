@@ -87,13 +87,51 @@ const server = http.createServer((req, res) => {
     await page.waitForSelector('.filters');
     const afterBan = await page.locator('.card').count();
     assert.ok(afterBan > 0 && afterBan < total - 15, `kizárás után ${afterBan} recept`);
-    await page.fill('#q', 'csirke');
+    await page.fill('#q', 'csirkemell');
     await page.waitForFunction(() => document.querySelectorAll('.card').length === 0);
     await page.goto(base + '#/profil/izles');
     await page.waitForSelector('#izles');
     await noOverflow('ízlés');
     await page.click('[data-act=banclear]');
     assert.equal(await page.locator('#izles input:checked').count(), 0);
+
+    // konyhaválasztó: egy konyha szűkíti a listát, és a fejléc a konyha nevét mutatja
+    await page.click('#nav a[data-tab=receptek]');
+    await page.waitForSelector('.cuis');
+    await page.fill('#q', '');
+    const allCards = await page.locator('.card').count();
+    await page.click('.cuis [data-v=mexikoi]');
+    await page.waitForFunction((n) => document.querySelectorAll('.card').length < n, allCards);
+    assert.match(await page.locator('.head h1').innerText(), /Mexikói konyha/);
+    assert.ok(await page.locator('.card').count() >= 5);
+    await noOverflow('konyha');
+    await page.locator('.card a').first().click();
+    await page.waitForSelector('.drink');
+    await page.click('.drink summary');
+    assert.ok((await page.locator('.drink dd').first().innerText()).length > 3);
+    await page.click('[data-act=eat]');
+
+    // napló: a recept oldaláról naplózott étel megjelenik, gyors bevitel és víz hozzáadható, törölhető
+    await page.click('#nav a[data-tab=naplo]');
+    await page.waitForSelector('.weekbars');
+    assert.equal(await page.locator('.lgroups .shop li').count(), 1);
+    await page.click('[data-k=logTab][data-v=q]');
+    await page.fill('[data-form=logquick] input[name=name]', '<i>Éttermi</i> ebéd');
+    await page.fill('[data-form=logquick] input[name=kcal]', '650');
+    await page.fill('[data-form=logquick] input[name=p]', '40');
+    await page.click('[data-form=logquick] button');
+    await page.waitForFunction(() => document.querySelectorAll('.lgroups .shop li').length === 2);
+    assert.equal(await page.locator('.lgroups i').count(), 0);
+    await page.click('[data-act=water][data-v="1"]');
+    assert.match(await page.locator('.water output').innerText(), /^1 \//);
+    await noOverflow('napló');
+    await page.reload();
+    await page.waitForSelector('.weekbars');
+    assert.equal(await page.locator('.lgroups .shop li').count(), 2);
+    await page.locator('[data-act=logdel]').first().click();
+    assert.equal(await page.locator('.lgroups .shop li').count(), 1);
+    await page.click('[data-act=logday][data-v="-1"]');
+    assert.equal(await page.locator('.lgroups .shop li').count(), 0);
 
     // kamra és tányér
     await page.click('#nav a[data-tab=kamra]');

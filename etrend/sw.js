@@ -1,7 +1,7 @@
 /* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-d654d33043';
-const IMG = 'etrend-img-097c52db78';
+const SHELL = 'etrend-shell-b763114f39';
+const IMG = 'etrend-img-1a45ef543e';
 const PRECACHE = [
 "./",
 "index.html",
@@ -16,7 +16,10 @@ const PRECACHE = [
 "assets/fonts/cardo-latin-ext-700-normal.woff2",
 "assets/fonts/inter-latin-ext-wght-normal.woff2",
 "assets/fonts/inter-latin-wght-normal.woff2",
+"js/core/cuisines.js",
+"js/core/drinks.js",
 "js/core/filters.js",
+"js/core/log.js",
 "js/core/nutrition.js",
 "js/core/plan.js",
 "js/core/shopping.js",

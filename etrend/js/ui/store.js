@@ -12,7 +12,7 @@ export function defaults() {
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1,
+    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {},
   };
 }
 
@@ -52,6 +52,23 @@ export function sanitize(raw, ingIds, recipeIds) {
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
   if (Array.isArray(raw.plan) && raw.plan.length === DAYS.length) {
     d.plan = raw.plan.map((day) => Object.fromEntries(SLOTS.map((s) => [s, ok.has(day?.[s]) ? day[s] : null])));
+  }
+  const isDay = (k) => /^\d{4}-\d\d-\d\d$/.test(k);
+  const entry = (e) => {
+    const s = SLOTS.includes(e?.s) ? e.s : 'snack';
+    if (e?.t === 'r' && ok.has(e.id)) return { t: 'r', id: e.id, n: numIn(e.n, 0.25, 10, 1), s };
+    if (e?.t === 'i' && ingIds.has(e.id)) return { t: 'i', id: e.id, g: numIn(e.g, 1, 5000, 100), s };
+    if (e?.t === 'q') return { t: 'q', name: String(e.name ?? 'Egyéb').slice(0, 40) || 'Egyéb', kcal: numIn(e.kcal, 0, 5000, 0), p: numIn(e.p, 0, 500, 0), c: numIn(e.c, 0, 500, 0), f: numIn(e.f, 0, 500, 0), s };
+    return null;
+  };
+  if (raw.log && typeof raw.log === 'object') {
+    for (const k of Object.keys(raw.log).filter(isDay).sort().slice(-120)) {
+      const list = (Array.isArray(raw.log[k]) ? raw.log[k] : []).slice(0, 40).map(entry).filter(Boolean);
+      if (list.length) d.log[k] = list;
+    }
+  }
+  if (raw.water && typeof raw.water === 'object') {
+    for (const k of Object.keys(raw.water).filter(isDay).sort().slice(-120)) { const n = numIn(raw.water[k], 1, 30, 0); if (n) d.water[k] = Math.round(n); }
   }
   return d;
 }

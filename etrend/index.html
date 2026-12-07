@@ -14,7 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Étrend">
 <link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="js/core/cuisines.js">
+<link rel="modulepreload" href="js/core/drinks.js">
 <link rel="modulepreload" href="js/core/filters.js">
+<link rel="modulepreload" href="js/core/log.js">
 <link rel="modulepreload" href="js/core/nutrition.js">
 <link rel="modulepreload" href="js/core/plan.js">
 <link rel="modulepreload" href="js/core/shopping.js">
@@ -27,9 +30,10 @@
 <body>
 <a class="skip" href="#main">Ugrás a tartalomra</a>
 <header class="top"><div class="top-in">
-  <a class="brand" href="#/">Étrend <small>sok fehérje · kevés szénhidrát</small></a>
+  <a class="brand" href="#/">Étrend <small>világkonyha · sok fehérje</small></a>
   <nav id="nav" aria-label="Fő menü" hidden>
-    <a href="#/" data-tab=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg><span>Heti terv</span></a>
+    <a href="#/" data-tab=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg><span>Terv</span></a>
+    <a href="#/naplo" data-tab="naplo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Napló</span></a>
     <a href="#/receptek" data-tab="receptek"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 7 0 9v9"/></svg><span>Receptek</span></a>
     <a href="#/kamra" data-tab="kamra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM5 10h14M9 6v1M9 13v3"/></svg><span>Kamra</span></a>
     <a href="#/tanyer" data-tab="tanyer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg><span>Tányér</span></a>
