@@ -31,7 +31,8 @@ export function shoppingList(plan, byId, ing, portions, pantry = new Set()) {
     if (!i) throw new Error('Ismeretlen alapanyag: ' + id);
     items.push({
       id, name: i.name, cat: i.cat, grams: e.grams,
-      packs: Math.max(1, Math.ceil(e.grams / i.pack.g - 1e-9)), packLabel: i.pack.label,
+      packs: Math.max(1, Math.ceil(e.grams / i.pack.g - 1e-9)), packLabel: i.pack.label, emoji: i.emoji,
+      ft: Math.max(1, Math.ceil(e.grams / i.pack.g - 1e-9)) * i.pack.ft, usedFt: (e.grams / i.pack.g) * i.pack.ft,
       have: pantry.has(id), staple: !!i.staple, uses: [...e.uses],
     });
   }
@@ -47,6 +48,19 @@ export function splitList(items) {
     check: items.filter((i) => !i.have && i.staple),
     home: items.filter((i) => i.have),
   };
+}
+
+/**
+ * Becsült költség: a kosár értéke (egész csomagok ára abból, amit venni kell) és a ténylegesen elfogyasztott érték
+ * (a felhasznált mennyiség arányos ára, az otthon meglévőt is beleszámítva).
+ */
+export function costSummary(items, meals, portions) {
+  const { buy, check } = splitList(items);
+  const basket = buy.reduce((s, i) => s + i.ft, 0);
+  const staples = check.reduce((s, i) => s + i.ft, 0);
+  const used = items.reduce((s, i) => s + i.usedFt, 0);
+  const servings = meals * portions;
+  return { basket, staples, used, perServing: servings ? used / servings : 0, perPortionWeek: portions ? used / portions : 0 };
 }
 
 /** Beszerzési lehetőségek egy alapanyaghoz: online keresőlinkek és bolti opciók. */
@@ -76,6 +90,9 @@ export function listText(items) {
   for (const i of buy) {
     if (i.cat !== cat) { cat = i.cat; lines.push('', CATS[cat].toUpperCase()); }
     lines.push(`- ${i.name}: ${Math.round(i.grams)} g (${i.packs} × ${i.packLabel})`);
+  }
+  if (buy.length) {
+    lines.push('', `Becsült kosárérték: kb. ${Math.round(buy.reduce((s, i) => s + i.ft, 0) / 100) * 100} Ft`);
   }
   if (check.length) lines.push('', 'ALAPKÉSZLET (ellenőrizd)', ...check.map((i) => `- ${i.name}`));
   return lines.join('\n').trim();

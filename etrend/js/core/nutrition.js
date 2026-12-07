@@ -47,3 +47,34 @@ export function fmtAmount(g, ingr) {
   }
   return grams;
 }
+
+export const ACTIVITY = {
+  ulo: { name: 'Ülőmunka, kevés mozgás', k: 1.2 },
+  konnyu: { name: 'Heti 1–3 edzés', k: 1.375 },
+  kozepes: { name: 'Heti 3–5 edzés', k: 1.55 },
+  aktiv: { name: 'Heti 6–7 edzés vagy fizikai munka', k: 1.725 },
+};
+export const GOALS = {
+  fogyas: { name: 'Fogyás', k: 0.8, note: '20% hiány' },
+  szinten: { name: 'Szinten tartás', k: 1, note: '' },
+  tomeg: { name: 'Izomépítés', k: 1.1, note: '10% többlet' },
+};
+
+/** Napi energiaszükséglet becslése a Mifflin–St Jeor képlettel: alapanyagcsere × aktivitás × cél. */
+export function energyNeed({ sex, age, height, weight, activity, goal }) {
+  const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'no' ? -161 : 5);
+  const tdee = bmr * (ACTIVITY[activity] || ACTIVITY.ulo).k;
+  const kcal = Math.round((tdee * (GOALS[goal] || GOALS.szinten).k) / 50) * 50;
+  return { bmr: Math.round(bmr), tdee: Math.round(tdee), kcal };
+}
+
+/** Tételek becsült ára forintban: a felhasznált mennyiség arányos része a kiszerelés árából. */
+export function costOf(items, ing) {
+  let ft = 0;
+  for (const [id, g] of items) {
+    const i = ing[id];
+    if (!i) throw new Error('Ismeretlen alapanyag: ' + id);
+    ft += (g / i.pack.g) * i.pack.ft;
+  }
+  return ft;
+}

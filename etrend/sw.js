@@ -1,28 +1,37 @@
 /* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-ee978e39e2';
-const IMG = 'etrend-img-097c52db78';
+const SHELL = 'etrend-shell-da2408808c';
+const IMG = 'etrend-img-214e887ef6';
 const PRECACHE = [
 "./",
 "index.html",
 "styles.css",
 "manifest.webmanifest",
 "icons/icon.svg",
+"assets/fonts/cardo-latin-400-italic.woff2",
 "assets/fonts/cardo-latin-400-normal.woff2",
 "assets/fonts/cardo-latin-700-normal.woff2",
+"assets/fonts/cardo-latin-ext-400-italic.woff2",
 "assets/fonts/cardo-latin-ext-400-normal.woff2",
 "assets/fonts/cardo-latin-ext-700-normal.woff2",
 "assets/fonts/inter-latin-ext-wght-normal.woff2",
 "assets/fonts/inter-latin-wght-normal.woff2",
+"js/core/cuisines.js",
+"js/core/drinks.js",
 "js/core/filters.js",
+"js/core/log.js",
 "js/core/nutrition.js",
+"js/core/party.js",
 "js/core/plan.js",
 "js/core/shopping.js",
 "js/ui/app.js",
 "js/ui/charts.js",
 "js/ui/dom.js",
 "js/ui/store.js",
+"data/drinks-extra.json",
+"data/drinks.json",
 "data/ingredients.json",
+"data/recipes-extra.json",
 "data/recipes.json"
 ];
 self.addEventListener('install', e => {

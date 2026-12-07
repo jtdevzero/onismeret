@@ -1,15 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { macrosOf, energySplit, targetsFor, fmtAmount } from '../js/core/nutrition.js';
+import { macrosOf, energySplit, targetsFor, fmtAmount, energyNeed, costOf, ACTIVITY, GOALS } from '../js/core/nutrition.js';
 import { violations, allowed, pantryMatch, emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../js/core/filters.js';
 import { autoPlan, emptyPlan, dayMacros, portions, SLOTS } from '../js/core/plan.js';
-import { shoppingList, splitList, sources, listText, CATS } from '../js/core/shopping.js';
+import { shoppingList, splitList, sources, listText, costSummary, CATS } from '../js/core/shopping.js';
 
 const dir = new URL('../', import.meta.url);
 const load = (f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
 const ingredients = load('data/ingredients.json');
-const recipes = load('data/recipes.json');
+const recipes = [...load('data/recipes.json'), ...load('data/recipes-extra.json')];
+const drinks = [...load('data/drinks.json'), ...load('data/drinks-extra.json')];
 const ing = Object.fromEntries(ingredients.map((i) => [i.id, i]));
 const byId = Object.fromEntries(recipes.map((r) => [r.id, r]));
 
@@ -19,7 +20,7 @@ test('adatok: minden recept létező alapanyagokra hivatkozik, a mezők teljesek
   for (const i of ingredients) {
     assert.ok(CATS[i.cat], i.id);
     for (const a of i.allergens) assert.ok(ALLERGENS[a], `${i.id}: ${a}`);
-    assert.ok(i.pack.g > 0 && i.pack.label, i.id);
+    assert.ok(i.pack.g > 0 && i.pack.label && i.pack.ft >= 100 && i.emoji, i.id);
     // a megadott kalória nem térhet el nagyon a makrókból számolttól (elírás elleni védelem)
     const calc = i.p * 4 + i.c * 4 + i.f * 9 + i.fiber * 2;
     if (i.kcal > 40) assert.ok(Math.abs(calc - i.kcal) / i.kcal < 0.2, `${i.id}: ${i.kcal} kcal, számolt ${Math.round(calc)}`);
@@ -124,4 +125,94 @@ test('beszerzés: minden alapanyaghoz van online és bolti lehetőség', () => {
     assert.ok(s.online.length && s.offline.length, i.id);
     for (const o of s.online) assert.ok(o.url.startsWith('https://') && !/[ ()]/.test(o.url), o.url);
   }
+});
+
+test('makrókalkulátor: Mifflin–St Jeor, aktivitás és cél', () => {
+  const m = energyNeed({ sex: 'ferfi', age: 35, height: 180, weight: 80, activity: 'kozepes', goal: 'szinten' });
+  assert.equal(m.bmr, 1755);
+  assert.equal(m.tdee, 2720);
+  assert.equal(m.kcal, 2700);
+  const w = energyNeed({ sex: 'no', age: 35, height: 165, weight: 65, activity: 'ulo', goal: 'fogyas' });
+  assert.equal(w.bmr, 1345);
+  assert.equal(w.kcal, 1300);
+  assert.ok(Object.keys(ACTIVITY).length === 4 && Object.keys(GOALS).length === 3);
+});
+
+test('árak: receptár és kosárérték', () => {
+  assert.equal(Math.round(costOf([['csirkemell', 250], ['tojas', 55]], ing)), 840);
+  for (const r of recipes) { const ft = costOf(r.items, ing); assert.ok(ft > 150 && ft < 4500, `${r.id}: ${Math.round(ft)} Ft`); }
+  const plan = emptyPlan();
+  plan[0].ebed = 'csirke-brokkoli';
+  plan[1].ebed = 'csirke-brokkoli';
+  const list = shoppingList(plan, byId, ing, 2, new Set(['brokkoli']));
+  const c = costSummary(list, 2, 2);
+  const cs = list.find((i) => i.id === 'csirkemell');
+  assert.equal(cs.ft, 2 * 1500);
+  assert.ok(c.basket >= cs.ft && c.staples > 0);
+  assert.ok(Math.abs(c.used - 4 * costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
+  assert.ok(Math.abs(c.perServing - costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
+  assert.match(listText(list), /Becsült kosárérték: kb\. \d+ Ft/);
+  assert.deepEqual(costSummary([], 0, 2), { basket: 0, staples: 0, used: 0, perServing: 0, perPortionWeek: 0 });
+});
+
+test('konyhák: minden recepthez létező konyha tartozik, az italajánló mindig ad alkoholmentes javaslatot', async () => {
+  const { CUISINES, cuisineList } = await import('../js/core/cuisines.js');
+  const { drinkFor } = await import('../js/core/drinks.js');
+  for (const r of recipes) {
+    assert.ok(CUISINES[r.cuisine], `${r.id}: ${r.cuisine}`);
+    const d = drinkFor(r, ing);
+    assert.ok(d.na && d.note, r.id);
+    if (r.meals.every((m) => m === 'reggeli' || m === 'snack')) assert.equal(d.alc, null, r.id);
+  }
+  const list = cuisineList(recipes);
+  assert.ok(list.length >= 20);
+  assert.equal(list.reduce((n, c) => n + c.count, 0), recipes.length);
+  assert.ok(list[0].count >= list.at(-1).count);
+});
+
+test('napló: bejegyzések tápértéke, napi összeg, utolsó napok, sorozat', async () => {
+  const { dayKey, shiftDay, weekdayOf, entryMacros, dayTotal, lastDays, streak, slotByHour } = await import('../js/core/log.js');
+  assert.equal(dayKey(new Date(2026, 11, 7)), '2026-12-07');
+  assert.equal(shiftDay('2026-12-31', 1), '2027-01-01');
+  assert.equal(shiftDay('2026-03-01', -1), '2026-02-28');
+  assert.equal(weekdayOf('2026-12-07'), 0);
+  const one = macrosOf(byId['csirke-brokkoli'].items, ing);
+  assert.equal(Math.round(entryMacros({ t: 'r', id: 'csirke-brokkoli', n: 1.5 }, byId, ing).kcal), Math.round(one.kcal * 1.5));
+  assert.equal(Math.round(entryMacros({ t: 'i', id: 'csirkemell', g: 200 }, byId, ing).p), 46);
+  assert.equal(entryMacros({ t: 'r', id: 'torolt', n: 1 }, byId, ing).kcal, 0);
+  const log = { '2026-12-07': [{ t: 'q', name: 'x', kcal: 500, p: 30, c: 20, f: 10 }, { t: 'i', id: 'csirkemell', g: 100 }], '2026-12-06': [{ t: 'q', name: 'y', kcal: 100, p: 0, c: 0, f: 0 }] };
+  assert.equal(dayTotal(log['2026-12-07'], byId, ing).kcal, 610);
+  const days = lastDays(log, '2026-12-07', 7, byId, ing);
+  assert.equal(days.length, 7);
+  assert.deepEqual(days.slice(-2).map((d) => d.kcal), [100, 610]);
+  assert.equal(streak(log, '2026-12-07'), 2);
+  assert.equal(streak(log, '2026-12-08'), 0);
+  assert.equal(slotByHour(8), 'reggeli');
+  assert.equal(slotByHour(19), 'vacsora');
+});
+
+test('italok és buli: az adatok teljesek, a szűrés és a bulikalkulátor működik', async () => {
+  const { filterDrinks, partyPlan, DRINK_KINDS } = await import('../js/core/party.js');
+  assert.equal(new Set(drinks.map((d) => d.id)).size, drinks.length);
+  for (const d of drinks) {
+    assert.ok(d.name && d.base && d.vibe && d.items.length >= 2 && d.steps.length >= 2, d.id);
+    assert.ok(['koktel', 'mentes'].includes(d.kind) && d.strength >= 0 && d.strength <= 3, d.id);
+    assert.equal(d.kind === 'mentes', d.strength === 0, d.id);
+    assert.ok(d.kcal >= 0 && d.kcal <= 400 && d.c >= 0 && d.light.tip && d.light.kcal <= d.kcal && d.light.c <= d.c, d.id);
+    if (d.img) {
+      assert.ok(existsSync(new URL('assets/img/' + d.img.file, dir)), d.id);
+      assert.ok(d.img.license && d.img.author && d.img.source.startsWith('https://commons.wikimedia.org/'), d.id);
+    }
+  }
+  assert.ok(filterDrinks(drinks, 'mentes').every((d) => d.strength === 0));
+  assert.ok(filterDrinks(drinks, 'light').length >= 5);
+  assert.equal(filterDrinks(drinks, '').length, drinks.length);
+  assert.ok('light' in DRINK_KINDS);
+  const p = partyPlan(6, 4);
+  assert.equal(p.drinks, 30);
+  assert.equal(p.bottles, 3);
+  assert.ok(partyPlan(12, 4).drinks > p.drinks && partyPlan(6, 6).bites > partyPlan(6, 2).bites);
+  for (const r of recipes) for (const t of r.tags || []) assert.ok(['desszert', 'buli'].includes(t), `${r.id}: ${t}`);
+  assert.ok(recipes.filter((r) => r.tags?.includes('desszert')).length >= 6);
+  assert.ok(recipes.filter((r) => r.tags?.includes('buli')).length >= 6);
 });

@@ -1,6 +1,7 @@
 // Állapot a böngészőben (localStorage). Semmi nem hagyja el a készüléket.
 import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
+import { ACTIVITY, GOALS } from '../core/nutrition.js';
 
 const KEY = 'etrend.v1';
 
@@ -9,8 +10,9 @@ export function defaults() {
     v: 1,
     people: [{ name: 'Én', share: 1.25 }, { name: 'Társam', share: 1 }],
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
+    sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1,
+    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {},
   };
 }
 
@@ -27,6 +29,11 @@ export function sanitize(raw, ingIds, recipeIds) {
   d.kcal = numIn(raw.kcal, 1000, 5000, d.kcal);
   d.proteinPerKg = numIn(raw.proteinPerKg, 0.8, 3, d.proteinPerKg);
   d.carbMax = numIn(raw.carbMax, 20, 300, d.carbMax);
+  d.age = numIn(raw.age, 14, 100, d.age);
+  d.height = numIn(raw.height, 120, 230, d.height);
+  if (raw.sex === 'no' || raw.sex === 'ferfi') d.sex = raw.sex;
+  if (raw.activity in ACTIVITY) d.activity = raw.activity;
+  if (raw.goal in GOALS) d.goal = raw.goal;
   const p = raw.profile || {};
   d.profile = {
     allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),
@@ -45,6 +52,23 @@ export function sanitize(raw, ingIds, recipeIds) {
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
   if (Array.isArray(raw.plan) && raw.plan.length === DAYS.length) {
     d.plan = raw.plan.map((day) => Object.fromEntries(SLOTS.map((s) => [s, ok.has(day?.[s]) ? day[s] : null])));
+  }
+  const isDay = (k) => /^\d{4}-\d\d-\d\d$/.test(k);
+  const entry = (e) => {
+    const s = SLOTS.includes(e?.s) ? e.s : 'snack';
+    if (e?.t === 'r' && ok.has(e.id)) return { t: 'r', id: e.id, n: numIn(e.n, 0.25, 10, 1), s };
+    if (e?.t === 'i' && ingIds.has(e.id)) return { t: 'i', id: e.id, g: numIn(e.g, 1, 5000, 100), s };
+    if (e?.t === 'q') return { t: 'q', name: String(e.name ?? 'Egyéb').slice(0, 40) || 'Egyéb', kcal: numIn(e.kcal, 0, 5000, 0), p: numIn(e.p, 0, 500, 0), c: numIn(e.c, 0, 500, 0), f: numIn(e.f, 0, 500, 0), s };
+    return null;
+  };
+  if (raw.log && typeof raw.log === 'object') {
+    for (const k of Object.keys(raw.log).filter(isDay).sort().slice(-120)) {
+      const list = (Array.isArray(raw.log[k]) ? raw.log[k] : []).slice(0, 40).map(entry).filter(Boolean);
+      if (list.length) d.log[k] = list;
+    }
+  }
+  if (raw.water && typeof raw.water === 'object') {
+    for (const k of Object.keys(raw.water).filter(isDay).sort().slice(-120)) { const n = numIn(raw.water[k], 1, 30, 0); if (n) d.water[k] = Math.round(n); }
   }
   return d;
 }
