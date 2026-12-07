@@ -100,3 +100,7 @@ Kötött szabályok:
 
 A végén írd le: hány recept került be, melyikhez nincs kép, és milyen alapanyag hiányzott.
 ```
+
+## Az általános katalógus és a fitness-terv
+
+A bővítésekben hagyományos fogások is szerepelhetnek. A 45 g-os szénhidrátplafon és a főétkezésenkénti 17 g-os fehérjeminimum az automatikus fitness-tervre érvényes. A snackhez csak a szénhidrátplafont alkalmazzuk. A többféle étkezéshez sorolt fogást minden tervhelyen az adott étkezés szerint értékeljük.

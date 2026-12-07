@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { macrosOf, energySplit, targetsFor, fmtAmount, energyNeed, costOf, ACTIVITY, GOALS } from '../js/core/nutrition.js';
 import { violations, allowed, pantryMatch, emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../js/core/filters.js';
-import { autoPlan, emptyPlan, dayMacros, portions, SLOTS } from '../js/core/plan.js';
+import { autoPlan, fitnessMeal, emptyPlan, dayMacros, portions, SLOTS } from '../js/core/plan.js';
 import { shoppingList, splitList, sources, listText, costSummary, CATS } from '../js/core/shopping.js';
 
 const dir = new URL('../', import.meta.url);
@@ -42,8 +42,8 @@ test('adatok: a kép és a videó mezői érvényesek, a képfájl létezik', ()
   }
 });
 
-test('a receptek magas fehérjetartalmúak és alacsony szénhidráttartalmúak', () => {
-  for (const r of recipes) {
+test('a meglévő fitness-gyűjtemény megőrzi a tápanyaghatárokat', () => {
+  for (const r of load('data/recipes.json')) {
     const m = macrosOf(r.items, ing);
     assert.ok(m.c <= 45, `${r.id}: ${m.c} g szénhidrát`);
     if (!r.meals.includes('snack')) assert.ok(m.p >= 17, `${r.id}: ${m.p} g fehérje`);
@@ -215,4 +215,14 @@ test('italok és buli: az adatok teljesek, a szűrés és a bulikalkulátor műk
   for (const r of recipes) for (const t of r.tags || []) assert.ok(['desszert', 'buli'].includes(t), `${r.id}: ${t}`);
   assert.ok(recipes.filter((r) => r.tags?.includes('desszert')).length >= 6);
   assert.ok(recipes.filter((r) => r.tags?.includes('buli')).length >= 6);
+});
+
+test('a fitness-tervező az étkezéshez alkalmazza a küszöböket', () => {
+  assert.ok(fitnessMeal({ p: 17, c: 45 }, 'ebed'));
+  assert.ok(!fitnessMeal({ p: 16.9, c: 45 }, 'ebed'));
+  assert.ok(fitnessMeal({ p: 3, c: 12 }, 'snack'));
+  assert.ok(!fitnessMeal({ p: 25, c: 46 }, 'snack'));
+  const r = { id: 'tojas-falat', items: [['tojas', 30]], meals: ['ebed', 'snack'] };
+  const plan = autoPlan({ recipes: [r], ing, targets: { p: 100, c: 100, kcal: 2000 } });
+  assert.ok(plan.every((day) => day.ebed === null && day.snack === r.id));
 });
