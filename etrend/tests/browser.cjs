@@ -64,6 +64,13 @@ const server = http.createServer((req, res) => {
     await page.click('[data-act=serv][data-v="0.25"]');
     await page.click('[data-form=addplan] button');
     await noOverflow('recept');
+    await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base.slice(0, -1) });
+    await page.click('[data-act=shareRecipe]');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
+    await page.emulateMedia({ media: 'print' });
+    assert.ok(await page.locator('.recipe-tools').isHidden());
+    assert.ok(await page.locator('.steps').isVisible());
+    await page.emulateMedia({ media: 'screen' });
 
     // profil: allergén kizárása csökkenti a választható recepteket, és a tervből is kivesz
     await page.click('#nav a[data-tab=profil]');

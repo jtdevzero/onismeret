@@ -336,3 +336,13 @@ dialog::backdrop { background: rgb(15 23 42 / .5); }
   .head:has(.head-bg), .head:has(.head-bg) h1, .head:has(.head-bg) .lead { color: #000; background: none; text-shadow: none; box-shadow: none; }
   body { background: #fff; } .page { padding: 0; } .lgroup, .panel { box-shadow: none; }
 }
+
+@media print {
+  .recipe-tools, .recipe .back, .recipe .addplan, .recipe .stepper button,
+  .recipe .btn, .recipe .insp, .recipe .vid, .recipe details, .skip { display: none; }
+  .recipe, .recipe .hero, .recipe .cols { display: block; }
+  .recipe .hero-ph { max-height: 5cm; width: auto; margin-bottom: .5cm; }
+  .recipe .panel { margin-top: .5cm; border: 0; padding: 0; }
+  .recipe .ings li, .recipe .steps li { break-inside: avoid; }
+  .recipe h2 { break-after: avoid; }
+}

@@ -174,6 +174,7 @@ function viewRecipe(id) {
   const drink = dr ? `<details class="drink"><summary>${em('🍷')} Mit igyunk hozzá?</summary><dl><dt>${em('💧')} Alkoholmentesen</dt><dd>${esc(dr.na)}</dd>${dr.alc ? `<dt>${em('🍷')} Ha belefér egy pohár</dt><dd>${esc(dr.alc)}</dd>` : ''}</dl><p class="muted">${esc(dr.note)}</p></details>` : '';
   const video = r.video ? `<a class="btn" href="${esc(r.video.url)}" target="_blank" rel="noopener noreferrer">${icon('video')} ${r.video.title ? 'Elkészítési videó a YouTube-on' : 'Videók keresése a YouTube-on'}</a><p class="src insp"><span class="muted">Inspiráció:</span> <a href="https://www.tiktok.com/search?q=${encodeURIComponent(r.name)}" target="_blank" rel="noopener noreferrer">TikTok ${icon('kulso')}</a><a href="https://www.pinterest.com/search/pins/?q=${encodeURIComponent(r.name)}" target="_blank" rel="noopener noreferrer">Pinterest ${icon('kulso')}</a></p>${r.video.title ? `<p class="muted vid">„${esc(r.video.title)}” – ${esc(r.video.channel)}</p>` : ''}` : '';
   return `<article class="recipe"><p class="back"><a href="#/receptek">← Receptek</a></p>
+    <div class="acts recipe-tools">${r.custom ? '' : '<button class="btn" data-act="shareRecipe">Receptlink másolása</button>'}<button class="btn" data-act="print">Receptlap nyomtatása</button></div>
     <div class="hero">${thumb(r, 'hero-ph')}<div class="hero-t"><p class="eyebrow">${CUISINES[r.cuisine] ? `${CUISINES[r.cuisine].flag} ${CUISINES[r.cuisine].name} · ` : ''}${r.meals.map((s) => `${SLOT_EMOJI[s]} ${SLOT_NAMES[s]}`).join(' · ')}${r.time ? ` · ⏱ ${r.time} perc` : ''}</p><h1>${esc(r.name)}</h1>
       ${w.length ? `<div class="alert" role="note"><strong>Nem fér bele a profilodba.</strong><ul>${w.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="macro">${donut(m)}${legend(m)}</div><p class="muted">Tápérték egy adagra. ${num((m.p / m.kcal) * 100, 1)} g fehérje 100 kalóriánként.</p>
@@ -366,6 +367,22 @@ const ACTIONS = {
   platedel: (d) => { ui.plate.splice(+d.i, 1); },
   share: async () => { const text = listText(shoppingList(S.plan, byId(), ING, nPortions(), pantry())); if (!text) return toast('A lista üres.'), false; try { if (navigator.share) await navigator.share({ title: 'Bevásárlólista', text }); else { await navigator.clipboard.writeText(text); toast('A lista a vágólapra került.'); } } catch { /* a megosztást megszakították */ } return false; },
   copy: async () => { const text = listText(shoppingList(S.plan, byId(), ING, nPortions(), pantry())); try { await navigator.clipboard.writeText(text); toast(text ? 'A lista a vágólapra került.' : 'A lista üres.'); } catch { toast('A másolás nem sikerült; próbáld a nyomtatást.'); } return false; },
+  shareRecipe: async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast('A recept hivatkozása a vágólapra került.');
+    } catch {
+      const field = document.createElement('input');
+      field.readOnly = true;
+      field.value = location.href;
+      field.setAttribute('aria-label', 'Másolható receptlink');
+      const controls = main.querySelector('.recipe-tools');
+      controls.querySelector('input')?.remove();
+      controls.append(field);
+      field.select();
+    }
+    return false;
+  },
   print: () => { print(); return false; },
   uncheck: () => { S.checked = []; },
   party: (d) => { const lim = d.k === 'guests' ? [1, 60] : [1, 12]; ui[d.k] = Math.min(lim[1], Math.max(lim[0], ui[d.k] + +d.v)); },
