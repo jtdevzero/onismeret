@@ -132,6 +132,33 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('.lgroups .shop li').count(), 1);
     await page.click('[data-act=logday][data-v="-1"]');
     assert.equal(await page.locator('.lgroups .shop li').count(), 0);
+    await page.click('[data-act=logday][data-v="0"]');
+    assert.equal(await page.locator('.lgroups .shop li').count(), 1);
+
+    // bár: szűrés, véletlen ital, ital naplózása, bulikalkulátor, bulisnackek
+    await page.click('#nav a[data-tab=bar]');
+    await page.waitForSelector('.drinkc');
+    const allDrinks = await page.locator('.drinkc').count();
+    assert.ok(allDrinks >= 20);
+    await page.click('[data-k=barKind][data-v=mentes]');
+    await page.waitForFunction((n) => document.querySelectorAll('.drinkc').length < n, allDrinks);
+    await page.click('[data-act=randdrink]');
+    await page.waitForSelector('#dlg[open] .drinkc');
+    await page.click('#dlg .dlg-h button');
+    await page.click('[data-k=barKind][data-v=""]');
+    const before = await page.locator('.party .stat dd').first().innerText();
+    await page.click('[data-act=party][data-k=guests][data-v="1"]');
+    assert.notEqual(await page.locator('.party .stat dd').first().innerText(), before);
+    await page.locator('.drinkc [data-act=drank]').first().click();
+    assert.ok(await page.locator('.cooklist li').count() >= 2);
+    await noOverflow('bár');
+    await page.click('[data-act=partytag]');
+    await page.waitForSelector('.cuis');
+    assert.ok(await page.locator('.card').count() >= 2);
+    await page.click('[data-k=tag][data-v=""]');
+    await page.click('#nav a[data-tab=naplo]');
+    await page.waitForSelector('.weekbars');
+    assert.equal(await page.locator('.lgroups .shop li').count(), 2);
 
     // kamra és tányér
     await page.click('#nav a[data-tab=kamra]');
@@ -140,7 +167,7 @@ const server = http.createServer((req, res) => {
     await page.check('[data-act=pantry][data-id=brokkoli]');
     assert.ok(await page.locator('.cooklist li').count() >= 1);
     await noOverflow('kamra');
-    await page.click('#nav a[data-tab=tanyer]');
+    await page.goto(base + '#/tanyer');
     await page.waitForSelector('[data-form=plateadd]');
     await page.selectOption('[data-form=plateadd] select', 'csirkemell');
     await page.fill('[data-form=plateadd] input[name=g]', '200');

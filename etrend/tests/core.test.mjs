@@ -9,7 +9,8 @@ import { shoppingList, splitList, sources, listText, costSummary, CATS } from '.
 const dir = new URL('../', import.meta.url);
 const load = (f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
 const ingredients = load('data/ingredients.json');
-const recipes = load('data/recipes.json');
+const recipes = [...load('data/recipes.json'), ...load('data/recipes-extra.json')];
+const drinks = [...load('data/drinks.json'), ...load('data/drinks-extra.json')];
 const ing = Object.fromEntries(ingredients.map((i) => [i.id, i]));
 const byId = Object.fromEntries(recipes.map((r) => [r.id, r]));
 
@@ -188,4 +189,30 @@ test('napló: bejegyzések tápértéke, napi összeg, utolsó napok, sorozat', 
   assert.equal(streak(log, '2026-12-08'), 0);
   assert.equal(slotByHour(8), 'reggeli');
   assert.equal(slotByHour(19), 'vacsora');
+});
+
+test('italok és buli: az adatok teljesek, a szűrés és a bulikalkulátor működik', async () => {
+  const { filterDrinks, partyPlan, DRINK_KINDS } = await import('../js/core/party.js');
+  assert.equal(new Set(drinks.map((d) => d.id)).size, drinks.length);
+  for (const d of drinks) {
+    assert.ok(d.name && d.base && d.vibe && d.items.length >= 2 && d.steps.length >= 2, d.id);
+    assert.ok(['koktel', 'mentes'].includes(d.kind) && d.strength >= 0 && d.strength <= 3, d.id);
+    assert.equal(d.kind === 'mentes', d.strength === 0, d.id);
+    assert.ok(d.kcal >= 0 && d.kcal <= 400 && d.c >= 0 && d.light.tip && d.light.kcal <= d.kcal && d.light.c <= d.c, d.id);
+    if (d.img) {
+      assert.ok(existsSync(new URL('assets/img/' + d.img.file, dir)), d.id);
+      assert.ok(d.img.license && d.img.author && d.img.source.startsWith('https://commons.wikimedia.org/'), d.id);
+    }
+  }
+  assert.ok(filterDrinks(drinks, 'mentes').every((d) => d.strength === 0));
+  assert.ok(filterDrinks(drinks, 'light').length >= 5);
+  assert.equal(filterDrinks(drinks, '').length, drinks.length);
+  assert.ok('light' in DRINK_KINDS);
+  const p = partyPlan(6, 4);
+  assert.equal(p.drinks, 30);
+  assert.equal(p.bottles, 3);
+  assert.ok(partyPlan(12, 4).drinks > p.drinks && partyPlan(6, 6).bites > partyPlan(6, 2).bites);
+  for (const r of recipes) for (const t of r.tags || []) assert.ok(['desszert', 'buli'].includes(t), `${r.id}: ${t}`);
+  assert.ok(recipes.filter((r) => r.tags?.includes('desszert')).length >= 6);
+  assert.ok(recipes.filter((r) => r.tags?.includes('buli')).length >= 6);
 });

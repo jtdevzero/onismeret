@@ -187,6 +187,22 @@ button, input, select { font: inherit; color: inherit; }
 .drink dt { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-top: .5rem; }
 .drink dd { margin: 0; font: italic 400 1.15rem/1.4 var(--serif); }
 
+/* Bár és buli */
+.head-party::before { background: linear-gradient(100deg, rgb(74 10 32 / .95) 0%, rgb(60 12 60 / .78) 45%, rgb(30 20 90 / .15) 100%) !important; }
+.head-party { background: #3a0a24 !important; }
+.ph-bar { background: linear-gradient(135deg, #7f1d1d, #6b21a8 60%, #1e40af); }
+.drinkc { border-top: 3px solid var(--burgundy); }
+.drinkc .card-b .acts { margin-top: .3rem; }
+.drinkc .card-meta { color: var(--burgundy); }
+.dr-items { list-style: disc; padding-left: 1.2rem; font-size: .92rem; display: grid; gap: .15rem; margin: .3rem 0 .6rem; }
+.dr-steps { list-style: decimal; padding-left: 1.2rem; font-size: .92rem; display: grid; gap: .3rem; margin-bottom: .7rem; color: var(--text-2); }
+.party { background: linear-gradient(135deg, #fff7ed, #fdf2f8 55%, #eff6ff); border-color: #f3d9c4; }
+.party .stat { background: rgb(255 255 255 / .75); border-top-color: var(--burgundy); }
+.pp { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.pp-s { display: flex; align-items: center; gap: .8rem; font-weight: 600; }
+.cards-1 { grid-template-columns: 1fr; }
+.insp { margin-top: -.3rem; align-items: baseline; }
+
 /* Receptkártyák */
 .filters { display: flex; flex-wrap: wrap; gap: .9rem 1.25rem; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1.25rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1.5rem; }

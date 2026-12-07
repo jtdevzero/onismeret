@@ -1,7 +1,7 @@
 /* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-b763114f39';
-const IMG = 'etrend-img-1a45ef543e';
+const SHELL = 'etrend-shell-da2408808c';
+const IMG = 'etrend-img-214e887ef6';
 const PRECACHE = [
 "./",
 "index.html",
@@ -21,13 +21,17 @@ const PRECACHE = [
 "js/core/filters.js",
 "js/core/log.js",
 "js/core/nutrition.js",
+"js/core/party.js",
 "js/core/plan.js",
 "js/core/shopping.js",
 "js/ui/app.js",
 "js/ui/charts.js",
 "js/ui/dom.js",
 "js/ui/store.js",
+"data/drinks-extra.json",
+"data/drinks.json",
 "data/ingredients.json",
+"data/recipes-extra.json",
 "data/recipes.json"
 ];
 self.addEventListener('install', e => {
