@@ -40,3 +40,9 @@ export function legend(m) {
     <div class="lg lg-f"><dt>Zsír</dt><dd><b>${num(m.f)} g</b><span>${num(s.f)}%</span></dd></div>
     <div class="lg lg-r"><dt>Rost</dt><dd><b>${num(m.fiber)} g</b><span></span></dd></div></dl>`;
 }
+
+/** Vékony, osztott sáv a kalóriák megoszlásáról (kártyákra). */
+export function splitBar(m) {
+  const s = energySplit(m);
+  return `<svg class="split" viewBox="0 0 100 3" preserveAspectRatio="none" role="img" aria-label="Energiamegoszlás: fehérje ${num(s.p)}%, szénhidrát ${num(s.c)}%, zsír ${num(s.f)}%"><rect class="arc-pf" width="${s.p.toFixed(1)}" height="3"/><rect class="arc-cf" x="${s.p.toFixed(1)}" width="${s.c.toFixed(1)}" height="3"/><rect class="arc-ff" x="${(s.p + s.c).toFixed(1)}" width="${s.f.toFixed(1)}" height="3"/></svg>`;
+}

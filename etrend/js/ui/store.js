@@ -1,6 +1,7 @@
 // Állapot a böngészőben (localStorage). Semmi nem hagyja el a készüléket.
 import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
+import { ACTIVITY, GOALS } from '../core/nutrition.js';
 
 const KEY = 'etrend.v1';
 
@@ -9,6 +10,7 @@ export function defaults() {
     v: 1,
     people: [{ name: 'Én', share: 1.25 }, { name: 'Társam', share: 1 }],
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
+    sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1,
   };
@@ -27,6 +29,11 @@ export function sanitize(raw, ingIds, recipeIds) {
   d.kcal = numIn(raw.kcal, 1000, 5000, d.kcal);
   d.proteinPerKg = numIn(raw.proteinPerKg, 0.8, 3, d.proteinPerKg);
   d.carbMax = numIn(raw.carbMax, 20, 300, d.carbMax);
+  d.age = numIn(raw.age, 14, 100, d.age);
+  d.height = numIn(raw.height, 120, 230, d.height);
+  if (raw.sex === 'no' || raw.sex === 'ferfi') d.sex = raw.sex;
+  if (raw.activity in ACTIVITY) d.activity = raw.activity;
+  if (raw.goal in GOALS) d.goal = raw.goal;
   const p = raw.profile || {};
   d.profile = {
     allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),

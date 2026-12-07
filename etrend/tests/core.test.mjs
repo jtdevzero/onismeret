@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { macrosOf, energySplit, targetsFor, fmtAmount } from '../js/core/nutrition.js';
+import { macrosOf, energySplit, targetsFor, fmtAmount, energyNeed, costOf, ACTIVITY, GOALS } from '../js/core/nutrition.js';
 import { violations, allowed, pantryMatch, emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../js/core/filters.js';
 import { autoPlan, emptyPlan, dayMacros, portions, SLOTS } from '../js/core/plan.js';
-import { shoppingList, splitList, sources, listText, CATS } from '../js/core/shopping.js';
+import { shoppingList, splitList, sources, listText, costSummary, CATS } from '../js/core/shopping.js';
 
 const dir = new URL('../', import.meta.url);
 const load = (f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
@@ -19,7 +19,7 @@ test('adatok: minden recept létező alapanyagokra hivatkozik, a mezők teljesek
   for (const i of ingredients) {
     assert.ok(CATS[i.cat], i.id);
     for (const a of i.allergens) assert.ok(ALLERGENS[a], `${i.id}: ${a}`);
-    assert.ok(i.pack.g > 0 && i.pack.label, i.id);
+    assert.ok(i.pack.g > 0 && i.pack.label && i.pack.ft >= 100 && i.emoji, i.id);
     // a megadott kalória nem térhet el nagyon a makrókból számolttól (elírás elleni védelem)
     const calc = i.p * 4 + i.c * 4 + i.f * 9 + i.fiber * 2;
     if (i.kcal > 40) assert.ok(Math.abs(calc - i.kcal) / i.kcal < 0.2, `${i.id}: ${i.kcal} kcal, számolt ${Math.round(calc)}`);
@@ -124,4 +124,32 @@ test('beszerzés: minden alapanyaghoz van online és bolti lehetőség', () => {
     assert.ok(s.online.length && s.offline.length, i.id);
     for (const o of s.online) assert.ok(o.url.startsWith('https://') && !/[ ()]/.test(o.url), o.url);
   }
+});
+
+test('makrókalkulátor: Mifflin–St Jeor, aktivitás és cél', () => {
+  const m = energyNeed({ sex: 'ferfi', age: 35, height: 180, weight: 80, activity: 'kozepes', goal: 'szinten' });
+  assert.equal(m.bmr, 1755);
+  assert.equal(m.tdee, 2720);
+  assert.equal(m.kcal, 2700);
+  const w = energyNeed({ sex: 'no', age: 35, height: 165, weight: 65, activity: 'ulo', goal: 'fogyas' });
+  assert.equal(w.bmr, 1345);
+  assert.equal(w.kcal, 1300);
+  assert.ok(Object.keys(ACTIVITY).length === 4 && Object.keys(GOALS).length === 3);
+});
+
+test('árak: receptár és kosárérték', () => {
+  assert.equal(Math.round(costOf([['csirkemell', 250], ['tojas', 55]], ing)), 840);
+  for (const r of recipes) { const ft = costOf(r.items, ing); assert.ok(ft > 150 && ft < 4500, `${r.id}: ${Math.round(ft)} Ft`); }
+  const plan = emptyPlan();
+  plan[0].ebed = 'csirke-brokkoli';
+  plan[1].ebed = 'csirke-brokkoli';
+  const list = shoppingList(plan, byId, ing, 2, new Set(['brokkoli']));
+  const c = costSummary(list, 2, 2);
+  const cs = list.find((i) => i.id === 'csirkemell');
+  assert.equal(cs.ft, 2 * 1500);
+  assert.ok(c.basket >= cs.ft && c.staples > 0);
+  assert.ok(Math.abs(c.used - 4 * costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
+  assert.ok(Math.abs(c.perServing - costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
+  assert.match(listText(list), /Becsült kosárérték: kb\. \d+ Ft/);
+  assert.deepEqual(costSummary([], 0, 2), { basket: 0, staples: 0, used: 0, perServing: 0, perPortionWeek: 0 });
 });

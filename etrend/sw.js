@@ -1,6 +1,6 @@
 /* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-9f46dff4f6';
+const SHELL = 'etrend-shell-d654d33043';
 const IMG = 'etrend-img-097c52db78';
 const PRECACHE = [
 "./",
@@ -8,8 +8,10 @@ const PRECACHE = [
 "styles.css",
 "manifest.webmanifest",
 "icons/icon.svg",
+"assets/fonts/cardo-latin-400-italic.woff2",
 "assets/fonts/cardo-latin-400-normal.woff2",
 "assets/fonts/cardo-latin-700-normal.woff2",
+"assets/fonts/cardo-latin-ext-400-italic.woff2",
 "assets/fonts/cardo-latin-ext-400-normal.woff2",
 "assets/fonts/cardo-latin-ext-700-normal.woff2",
 "assets/fonts/inter-latin-ext-wght-normal.woff2",
