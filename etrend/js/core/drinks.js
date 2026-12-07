@@ -32,3 +32,24 @@ export function drinkFor(recipe, ing) {
   }
   return { na: NA[c], alc, note: 'Egy deci száraz bor kb. 70–85 kcal és 1–2 g szénhidrát; az alkohol kalóriája a napi keretbe számít.' };
 }
+
+/** Konkrét italreceptek a Bárból. A régi, szöveges ajánló továbbra is használható. */
+export function catalogPairings(recipe, ing, drinks) {
+  const morning = recipe.meals.every((meal) => meal === 'reggeli' || meal === 'snack');
+  const items = recipe.items.map(([id]) => id);
+  const flags = new Set(items.flatMap((id) => ing[id]?.flags || []));
+  const spicy = flags.has('spicy') || items.includes('curry');
+  const bright = flags.has('fish') || items.includes('garnela') || items.includes('citromle') || items.includes('limele');
+  const catalogue = new Map(drinks.map((drink) => [drink.id, drink]));
+  const pick = (kind, preferred) => preferred.map((id) => catalogue.get(id)).find((drink) => drink?.kind === kind) || drinks.find((drink) => drink.kind === kind);
+  const nonAlcoholic = recipe.tags?.includes('desszert') ? ['barackos-jeges-tea', 'hibiszkuszos-fizz']
+    : morning && recipe.meals.includes('reggeli') ? ['jeges-proteinkave', 'barackos-jeges-tea']
+      : spicy ? ['uborkas-kapros-tonik', 'virgin-mojito']
+        : bright ? ['gyomberes-szoda', 'rozmaringos-grepfrut-szoda']
+          : ['hibiszkuszos-fizz', 'uborkas-limonade'];
+  const withAlcohol = spicy ? ['paloma', 'hugo']
+    : bright ? ['tom-collins', 'gin-tonic']
+      : flags.has('redmeat') ? ['americano', 'negroni']
+        : ['frocs', 'aperol-spritz'];
+  return [pick('mentes', nonAlcoholic), morning ? null : pick('koktel', withAlcohol)].filter(Boolean);
+}

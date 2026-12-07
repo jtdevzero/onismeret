@@ -35,11 +35,11 @@ Egy recept egy sor a JSON-tömbben:
 - `video` (elhagyható): YouTube-videó (`https://www.youtube.com/watch?v=...`, ekkor `title` és `channel` is kell) vagy YouTube-keresés.
 - `img` (elhagyható, de ajánlott): lásd lent.
 
-### Szabályok, amiket a teszt is ellenőriz
+### Adagár és automatikus tervezés
 
-- legfeljebb **45 g szénhidrát** adagonként;
-- főétkezésnél (ami nem `snack`) legalább **17 g fehérje** adagonként;
-- az alapanyagár adagonként 150 és 4500 Ft közé essen (ezt az alapanyagok ára adja ki).
+Az alapanyagokból számolt adagár legyen 150 Ft fölött és 4500 Ft alatt.
+
+A recepttár hagyományos fogásokkal is bővíthető. Az automatikus heti tervező olyan adagot választhat, amelyben legfeljebb **45 g szénhidrát** van. Reggelinél, ebédnél és vacsoránál legalább **17 g fehérje** is szükséges. Ha egy fogás ebédként és snackként is szerepel, a fehérjeminimum csak az ebédhez számít. A receptet a profilod kizárásain belül kézzel is beteheted a tervbe.
 
 ## Ital formátuma
 
@@ -87,8 +87,9 @@ Kötött szabályok:
    Minden más fájl tilos, mert azokon egy másik fejlesztő párhuzamosan dolgozik.
 2. Receptben csak az etrend/data/ingredients.json-ban létező alapanyag-azonosítót használj, grammban,
    egy adagra. Ha egy ételhez hiányzik alapanyag, válassz másik ételt, és a végén sorold fel, mi hiányzott.
-3. Adagonként legfeljebb 45 g szénhidrát; főétkezésnél legalább 17 g fehérje. A makrókat ne írd be:
-   az app számolja.
+3. Az adagár legyen 150 Ft fölött és 4500 Ft alatt. Ha a fogást az automatikus heti tervbe is szánod,
+   adagonként legfeljebb 45 g szénhidrátot tervezz, reggelihez, ebédhez és vacsorához pedig legalább
+   17 g fehérjét. A makrókat az app számolja az alapanyagokból.
 4. Az id legyen egyedi: előbb nézd meg az etrend/data/recipes.json és a recipes-extra.json azonosítóit.
 5. Kép csak Wikimedia Commonsról jöhet, szabad licenccel, szerzővel, licenccel és forráscímmel az img mezőben;
    WebP, 960 képpont széles, etrend/assets/img/<id>.webp néven. TikTok-, Pinterest-, Google- vagy éttermi kép

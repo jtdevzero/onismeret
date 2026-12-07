@@ -27,11 +27,6 @@ export function bar(label, value, target, kind, unit = 'g', mode = 'min') {
     <svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" width="100" height="4" rx="2"/><rect class="bar-fg" width="${pct.toFixed(1)}" height="4" rx="2"/></svg></div>`;
 }
 
-/** Tömör makrósor kártyákra. */
-export function chips(m) {
-  return `<span class="mc mc-k"><b>${num(m.kcal)}</b> kcal</span><span class="mc mc-p"><b>${num(m.p)}</b> g fehérje</span><span class="mc mc-c"><b>${num(m.c)}</b> g szénh.</span><span class="mc mc-f"><b>${num(m.f)}</b> g zsír</span>`;
-}
-
 export function legend(m) {
   const s = energySplit(m);
   return `<dl class="legend">
@@ -39,12 +34,6 @@ export function legend(m) {
     <div class="lg lg-c"><dt>Szénhidrát</dt><dd><b>${num(m.c)} g</b><span>${num(s.c)}%</span></dd></div>
     <div class="lg lg-f"><dt>Zsír</dt><dd><b>${num(m.f)} g</b><span>${num(s.f)}%</span></dd></div>
     <div class="lg lg-r"><dt>Rost</dt><dd><b>${num(m.fiber)} g</b><span></span></dd></div></dl>`;
-}
-
-/** Vékony, osztott sáv a kalóriák megoszlásáról (kártyákra). */
-export function splitBar(m) {
-  const s = energySplit(m);
-  return `<svg class="split" viewBox="0 0 100 3" preserveAspectRatio="none" role="img" aria-label="Energiamegoszlás: fehérje ${num(s.p)}%, szénhidrát ${num(s.c)}%, zsír ${num(s.f)}%"><rect class="arc-pf" width="${s.p.toFixed(1)}" height="3"/><rect class="arc-cf" x="${s.p.toFixed(1)}" width="${s.c.toFixed(1)}" height="3"/><rect class="arc-ff" x="${(s.p + s.c).toFixed(1)}" width="${s.f.toFixed(1)}" height="3"/></svg>`;
 }
 
 /** Napi kalóriák oszlopdiagramja célvonallal. days: [{label, kcal, on}] */

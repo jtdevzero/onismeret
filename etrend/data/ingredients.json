@@ -95,5 +95,11 @@
 {"id": "halloumi", "name": "Halloumi sajt", "cat": "tej", "kcal": 320, "p": 22, "c": 2, "f": 25, "fiber": 0, "allergens": ["tej", "laktoz"], "flags": ["animal", "sodium"], "pack": {"g": 225, "label": "225 g csomag", "ft": 1500}, "emoji": "🧀"},
 {"id": "tahini", "name": "Tahini (szezámkrém)", "cat": "mag", "kcal": 595, "p": 17, "c": 12, "f": 54, "fiber": 9, "allergens": ["szezam"], "flags": [], "pack": {"g": 300, "label": "300 g üveg", "ft": 1800}, "emoji": "🥜"},
 {"id": "pesto", "name": "Bazsalikomos pesto", "cat": "kamra", "kcal": 450, "p": 5, "c": 5, "f": 45, "fiber": 2, "allergens": ["tej", "dio"], "flags": ["animal"], "pack": {"g": 190, "label": "190 g üveg", "ft": 900}, "emoji": "🌿"},
-{"id": "szezamolaj", "name": "Szezámolaj", "cat": "zsir", "kcal": 884, "p": 0, "c": 0, "f": 100, "fiber": 0, "allergens": ["szezam"], "flags": [], "pack": {"g": 250, "label": "250 ml üveg", "ft": 1500}, "emoji": "🫒"}
+{"id": "szezamolaj", "name": "Szezámolaj", "cat": "zsir", "kcal": 884, "p": 0, "c": 0, "f": 100, "fiber": 0, "allergens": ["szezam"], "flags": [], "pack": {"g": 250, "label": "250 ml üveg", "ft": 1500}, "emoji": "🫒"},
+{"id":"bazsalikom","name":"Friss bazsalikom","cat":"fuszer","kcal":23,"p":3.2,"c":1.1,"f":0.6,"fiber":1.6,"allergens":[],"flags":[],"pack":{"g":20,"label":"20 g csomag","ft":650},"emoji":"🌿"},
+{"id":"kapor","name":"Friss kapor","cat":"fuszer","kcal":43,"p":3.5,"c":4.9,"f":1.1,"fiber":2.1,"allergens":[],"flags":[],"pack":{"g":20,"label":"20 g csomag","ft":500},"emoji":"🌿"},
+{"id":"frisskoriander","name":"Friss koriander","cat":"fuszer","kcal":23,"p":2.1,"c":1.3,"f":0.5,"fiber":2.8,"allergens":[],"flags":[],"pack":{"g":20,"label":"20 g csomag","ft":650},"emoji":"🌿"},
+{"id":"limele","name":"Friss limelé","cat":"fuszer","kcal":25,"p":0.4,"c":7.8,"f":0.1,"fiber":0.4,"allergens":[],"flags":[],"pack":{"g":25,"label":"1 lime leve","ft":230},"emoji":"🍋"},
+{"id":"halszosz","name":"Halszósz","cat":"fuszer","kcal":35,"p":5,"c":3,"f":0,"fiber":0,"allergens":["hal"],"flags":["fish","animal","sodium"],"pack":{"g":200,"label":"200 ml üveg","ft":1790},"emoji":"🐟"},
+{"id":"gochujang","name":"Gochujang paprikapaszta","cat":"fuszer","kcal":210,"p":5,"c":42,"f":2,"fiber":2,"allergens":["szoja","gluten"],"flags":["sodium","spicy"],"pack":{"g":200,"label":"200 g doboz","ft":1590},"emoji":"🌶️"}
 ]

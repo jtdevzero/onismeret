@@ -43,6 +43,12 @@ export function rng(seed) {
   };
 }
 
+/** Fitness-ajánláshoz egy adag tápértékét vizsgálja, étkezésenként. */
+export function fitnessMeal(macros, slot) {
+  return Number.isFinite(macros.c) && Number.isFinite(macros.p)
+    && macros.c <= 45 && (slot === 'snack' || macros.p >= 17);
+}
+
 /**
  * Automatikus kitöltés: naponként sok véletlen kombinációból azt választja, amelyik a legközelebb van a célhoz.
  * A már kitöltött helyeket meghagyja (keep), és egy héten belül kerüli az ismétlést.
@@ -52,7 +58,10 @@ export function autoPlan({ recipes, ing, targets, plan = emptyPlan(), keep = tru
   const rand = rng(seed);
   const out = plan.map((d) => ({ ...d }));
   const pool = {};
-  for (const s of SLOTS) pool[s] = recipes.filter((r) => r.meals.includes(s));
+  const nutrition = new Map(recipes.map((r) => [r.id, macrosOf(r.items, ing)]));
+  for (const s of SLOTS) {
+    pool[s] = recipes.filter((r) => r.meals.includes(s) && fitnessMeal(nutrition.get(r.id), s));
+  }
   const byId = Object.fromEntries(recipes.map((r) => [r.id, r]));
   const used = new Map();
   for (const d of out) for (const s of SLOTS) if (keep && d[s]) used.set(d[s], (used.get(d[s]) || 0) + 1);
