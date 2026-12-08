@@ -2,8 +2,11 @@
 import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { ACTIVITY, GOALS } from '../core/nutrition.js';
+import { validCountryMenu } from '../core/menus.js';
 
 const KEY = 'etrend.v1';
+export const THEMES = { light: 'Világos', dark: 'Esti bisztró', system: 'Rendszer szerint' };
+export const emptyPlateDraft = () => ({ items: [], name: '', meals: ['ebed', 'vacsora'] });
 
 export function defaults() {
   return {
@@ -13,11 +16,12 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
+    theme: 'light', countryMenus: {}, plateDraft: emptyPlateDraft(),
   };
 }
 
 /** Bármilyen bemenetből (mentés, importált fájl) érvényes állapotot készít; az ismeretlen részeket eldobja. */
-export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set()) {
+export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRecipes = new Map()) {
   const d = defaults();
   if (!raw || typeof raw !== 'object') return d;
   const numIn = (v, lo, hi, def) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : def);
@@ -52,6 +56,21 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set()) {
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
   d.favoriteRecipes = strs(raw.favoriteRecipes, (id) => ok.has(id));
   d.favoriteDrinks = strs(raw.favoriteDrinks, (id) => drinkIds.has(id));
+  if (typeof raw.theme === 'string' && Object.hasOwn(THEMES, raw.theme)) d.theme = raw.theme;
+  for (const [country, eligible] of countryRecipes) {
+    const ids = raw.countryMenus?.[country];
+    if (validCountryMenu(ids, eligible)) d.countryMenus[country] = [...ids];
+  }
+  if (raw.plateDraft && typeof raw.plateDraft === 'object') {
+    const draft = raw.plateDraft;
+    const items = new Map();
+    for (const row of Array.isArray(draft.items) ? draft.items : []) {
+      if (!Array.isArray(row) || !ingIds.has(row[0])) continue;
+      const grams = numIn(row[1], 1, 2000, 0);
+      if (grams) items.set(row[0], Math.min(2000, (items.get(row[0]) || 0) + grams));
+    }
+    d.plateDraft = { items: [...items], name: typeof draft.name === 'string' ? draft.name.slice(0, 60) : '', meals: Array.isArray(draft.meals) ? strs(draft.meals, (slot) => SLOTS.includes(slot)) : d.plateDraft.meals };
+  }
   if (Array.isArray(raw.plan) && raw.plan.length === DAYS.length) {
     d.plan = raw.plan.map((day) => Object.fromEntries(SLOTS.map((s) => [s, ok.has(day?.[s]) ? day[s] : null])));
   }
@@ -75,9 +94,9 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set()) {
   return d;
 }
 
-export function load(ingIds, recipeIds, drinkIds) {
+export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
   try {
-    return sanitize(JSON.parse(localStorage.getItem(KEY)), ingIds, recipeIds, drinkIds);
+    return sanitize(JSON.parse(localStorage.getItem(KEY)), ingIds, recipeIds, drinkIds, countryRecipes);
   } catch {
     return defaults();
   }

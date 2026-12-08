@@ -6,8 +6,9 @@ Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú r
 
 - **Heti terv:** 7 nap × 4 étkezés, napi és heti makrók a célhoz mérve, automatikus kitöltés a kizárások és a célok szerint. A Mai ajánlat a közép-európai szezonalitást, a kamrát és a kedvenceket veszi figyelembe, és üres ebéd- vagy vacsorahelyre adható.
 - **Napló:** kalóriaszámláló; a tervből egy koppintással, receptből, alapanyagból vagy kézzel beírva naplózható az étel, napi összesítővel, vízfogyasztással és 7 napos diagrammal.
-- **Recepttár:** 158 recept, 22 ország és egy fitneszválogatás. Az ország vagy konyha külön kiválasztható és linkelhető. A receptlapon adagonkénti tápérték, elkészítési lépések és a Bárból megnyitható alkoholmentes vagy alkoholos párosítás látható.
-- **Bár:** 40 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. Alapitalra és hozzávalóra is kereshetsz, a szűrt listából véletlen italt kérhetsz. Az italok a Bárból naplózhatók. A bulikalkulátor az alkoholmentes italok megadott arányával számol.
+- **Ma.** A naplózott energia, a makrók, a víz és a mai terv egy nézetben. Innen a tervezett étkezést és egy pohár vizet is közvetlenül naplózhatsz.
+- **Recepttár.** 200 recept 22 országból és a Fitnesz válogatás. Az ékezetfüggetlen keresés a fogás nevét, a konyhát és az alapanyagokat is figyeli. A Főzőmód egyenként mutatja a lépéseket, a kiválasztott adaghoz igazított mennyiségekkel.
+- **Bár.** 40 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. A Bárkóstoló ízvilág szerint mutat egy alkoholos és egy alkoholmentes italt egymás mellett. Az italok naplózhatók, a bulikalkulátor az alkoholmentes italok megadott arányával számol.
 - **Kamra:** az otthon lévő alapanyagok bejelölése; a receptek aszerint rangsorolódnak, mennyi hiányzik hozzájuk.
 - **Tányér:** saját étel összerakása alapanyagokból, élő makróösszesítéssel; a mentett étel a tervbe is betehető.
 - **Bevásárlólista:** a heti tervből összesítve, a háztartás létszámára skálázva, bolti kiszerelésre kerekítve, a kamra levonásával; megosztható, másolható, nyomtatható.
@@ -28,6 +29,8 @@ Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú r
 | `build.py` | ebből készül az `index.html` és az `sw.js` (ezeket ne szerkeszd kézzel) |
 
 A dizájnötletek és a kapcsolódó pull requestek az [Étrend tervei](docs/TERVEK.md) oldalon találhatók.
+
+Az **Országmenük** a Recepttárból érhetők el. Országonként egy háromfogásos menüt menthetsz, a főfogáshoz ajánlott italok a Bárból nyithatók meg. Az esti témát a Menüben kapcsolhatod, a Profilban a rendszer témáját is követheted. A receptlap nyomtatható, a katalógusrecept linkje közvetlenül másolható. A félbehagyott Tányér újratöltés után is folytatható.
 
 ```bash
 python3 etrend/build.py              # index.html és sw.js újragenerálása

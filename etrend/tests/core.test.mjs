@@ -236,6 +236,29 @@ test('kedvencek: régi mentés beolvasása és a meglévő receptek, italok meg�
   assert.deepEqual(current.favoriteDrinks, ['mojito']);
 });
 
+test('országmenük: három különböző fogás, desszerttel, ha van', async () => {
+  const { suggestCountryMenu, validCountryMenu } = await import('../js/core/menus.js');
+  const menu = suggestCountryMenu([
+    { id: 'csirke', meals: ['ebed'], name: 'Sült csirke' },
+    { id: 'salata', meals: ['ebed'], name: 'Zöldsaláta' },
+    { id: 'torta', meals: ['snack'], tags: ['desszert'], name: 'Torta' },
+  ]);
+  assert.deepEqual(menu, ['salata', 'csirke', 'torta']);
+  assert.ok(validCountryMenu(menu, new Set(menu)));
+  assert.equal(validCountryMenu(['salata', 'csirke', 'salata'], new Set(menu)), false);
+});
+
+test('megjelenés, országmenü és Tányérpiszkozat visszatöltése', async () => {
+  const { sanitize } = await import('../js/ui/store.js');
+  const result = sanitize({
+    v: 1, theme: 'dark', countryMenus: { olasz: ['a', 'b', 'c'], magyar: ['a', 'b', 'c'] },
+    plateDraft: { name: 'Vacsora', items: [['csirkemell', 120], ['csirkemell', 30], ['torolt', 100]], meals: ['snack', 'torolt'] },
+  }, new Set(['csirkemell']), new Set(), new Set(), new Map([['olasz', new Set(['a', 'b', 'c'])], ['magyar', new Set(['x'])]]));
+  assert.equal(result.theme, 'dark');
+  assert.deepEqual(result.countryMenus, { olasz: ['a', 'b', 'c'] });
+  assert.deepEqual(result.plateDraft, { name: 'Vacsora', meals: ['snack'], items: [['csirkemell', 150]] });
+});
+
 test('mai ajánlat: szezon, kamra és kedvencek szerint válogat', async () => {
   const { dailyOffers } = await import('../js/core/offers.js');
   const sample = [
