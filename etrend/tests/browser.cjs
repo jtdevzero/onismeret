@@ -41,8 +41,22 @@ async function openTab(page, tab) {
 
     await page.goto(base);
     await page.waitForSelector('.week');
+    await page.getByRole('heading', { name: 'Ma az asztalon.' }).waitFor();
+    const recipeResults = async () => Number.parseInt(await page.locator('.library-results .count').innerText(), 10);
     assert.equal(await page.locator('.day').count(), 7);
     assert.equal(await page.locator('.slot-empty').count(), 28);
+    assert.equal(await page.locator('.today-hero').getAttribute('href'), '#/recept/nizzai-salata');
+    await openTab(page, 'profil');
+    await page.check('[data-k=allergens][data-v=hal]');
+    await openTab(page, '');
+    await page.waitForSelector('.today-hero');
+    assert.notEqual(await page.locator('.today-hero').getAttribute('href'), '#/recept/nizzai-salata');
+    await openTab(page, 'profil');
+    await page.uncheck('[data-k=allergens][data-v=hal]');
+    await openTab(page, '');
+    await page.click('[data-act=todaypick]');
+    await page.locator('#dlg[open] [data-act=choose]').first().waitFor();
+    await page.locator('#dlg .dlg-h button').click();
     const firstOffer = await page.locator('.offer-link').getAttribute('href');
     await page.click('#next-offer');
     const secondOffer = await page.locator('.offer-link').getAttribute('href');
@@ -50,6 +64,20 @@ async function openTab(page, tab) {
     await page.click('#add-offer');
     assert.equal(await page.locator('.slot-empty').count(), 27);
     assert.equal(await page.locator(`.day .slot a[href="${secondOffer}"]`).count(), 1);
+    await page.locator('.today-meals [data-act=logplan]').click();
+    await page.locator('.today-meals .today-done').waitFor();
+    assert.ok(Number.parseInt(await page.locator('.today-ring b').innerText(), 10) > 0);
+    await page.click('#today-water');
+    assert.match(await page.locator('.today-water b').innerText(), /0,25 l/);
+    await page.locator('.today-log-link').click();
+    await page.waitForSelector('.lgroups .shop li');
+    assert.equal(await page.locator('.lgroups .shop li').count(), 1);
+    assert.match(await page.locator('.water output').innerText(), /^1 \//);
+    await page.click('[data-act=water][data-v="-1"]');
+    await page.click('[data-act=logdel]');
+    await openTab(page, '');
+    await page.waitForSelector('.today-ring');
+    assert.equal(await page.locator('.today-ring b').innerText(), '0');
     const todayCard = await page.locator('[data-act=today]').getAttribute('aria-controls');
     await page.click('[data-act=today]');
     assert.equal(await page.evaluate(() => document.activeElement.id), todayCard);
@@ -68,13 +96,51 @@ async function openTab(page, tab) {
     assert.equal(await page.locator('.slot-empty').count(), 0);
     await noOverflow('kitöltött terv');
 
+    // Országmenük: országváltás, fogáscsere, párosítás és mentés.
+    await openTab(page, 'receptek');
+    await page.getByRole('link', { name: 'Országmenük' }).click();
+    await page.selectOption('#menu-country', 'olasz');
+    await page.getByRole('heading', { name: 'Olasz menü' }).waitFor();
+    const menuSelects = page.locator('[data-form=countrymenu] select');
+    const originalCourses = await menuSelects.evaluateAll((inputs) => inputs.map((input) => input.value));
+    assert.equal(new Set(originalCourses).size, 3);
+    await page.selectOption('#menu-starter', originalCourses[1]);
+    const swapped = [originalCourses[1], originalCourses[0], originalCourses[2]];
+    assert.deepEqual(await menuSelects.evaluateAll((inputs) => inputs.map((input) => input.value)), swapped);
+    await page.getByRole('button', { name: 'Menü mentése' }).click();
+    await page.getByText('Mentett menü', { exact: true }).waitFor();
+    await page.locator('#nav-more > summary').click();
+    await page.click('#theme-switch');
+    await page.locator('html[data-theme=dark]').waitFor();
+    await page.reload();
+    await page.getByText('Mentett menü', { exact: true }).waitFor();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    assert.deepEqual(await menuSelects.evaluateAll((inputs) => inputs.map((input) => input.value)), swapped);
+    await page.locator('.menu-pairings [data-act=drinkopen]').first().click();
+    assert.equal(await page.locator('#dlg[open] [data-act=drank]').first().count(), 1);
+    await page.locator('#dlg .dlg-h button').click();
+    await noOverflow('esti országmenü');
+    await page.locator('#nav-more > summary').click();
+    await page.click('#theme-switch');
+    await page.locator('html[data-theme=light]').waitFor();
+
     // receptek: keresés, szűrés, részletek, hozzáadás
     await openTab(page, 'receptek');
     await page.waitForSelector('.filters');
-    const total = await page.locator('.card').count();
-    assert.ok(total >= 40);
+    const total = await recipeResults(), initialVisible = await page.locator('.card').count();
+    assert.ok(total >= 196 && total > initialVisible);
+    await page.click('#recipes-more');
+    assert.equal(await page.locator('.card').count(), 2 * initialVisible);
+    await page.click('#collection-gyors');
+    assert.ok((await recipeResults()) < total);
+    assert.ok((await page.locator('.card .recipe-tile-origin').allTextContents()).every((v) => +v.match(/(\d+) perc$/)?.[1] <= 20));
+    await page.click('#collection-all');
+    await page.fill('#q', 'cilbir');
+    await page.locator('.card a[href="#/recept/cilbir-tojas"]').waitFor();
+    await page.fill('#q', 'citromos kapros tokehal');
+    await page.locator('.card a[href="#/recept/citromos-kaporos-tokehal"]').waitFor();
     await page.fill('#q', 'lazac');
-    await page.waitForFunction((n) => document.querySelectorAll('.card').length < n, total);
+    assert.ok((await recipeResults()) < total);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'q');
     await noOverflow('receptek');
     const favoriteRecipe = await page.locator('.card a').first().getAttribute('href');
@@ -85,6 +151,30 @@ async function openTab(page, tab) {
     await page.click('[data-act=serv][data-v="0.25"]');
     await page.click('[data-form=addplan] button');
     await noOverflow('recept');
+    await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base.slice(0, -1) });
+    await page.click('[data-act=shareRecipe]');
+    await page.getByText('A receptlink a vágólapra került.', { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }));
+    await page.click('[data-act=shareRecipe]');
+    assert.equal(await page.locator('#recipe-link').inputValue(), page.url());
+    assert.equal(await page.locator('#recipe-link').getAttribute('readonly'), '');
+    await page.evaluate(() => delete navigator.clipboard);
+    await page.emulateMedia({ media: 'print' });
+    assert.ok(await page.locator('.recipe-actions').isHidden());
+    assert.ok(await page.locator('.recipe .ings').isVisible());
+    assert.ok(await page.locator('.recipe .steps').isVisible());
+    await page.emulateMedia({ media: 'screen' });
+    const servings = await page.locator('.recipe .stepper output').innerText();
+    await page.getByRole('button', { name: 'Főzőmód' }).click();
+    assert.equal(await page.locator('.cook-mode progress').getAttribute('value'), '1');
+    await page.locator('.cook-mode summary').click();
+    assert.ok((await page.locator('.cook-mode summary').innerText()).includes(servings));
+    await page.getByRole('button', { name: 'Következő lépés' }).click();
+    assert.equal(await page.locator('.cook-mode progress').getAttribute('value'), '2');
+    await page.getByRole('button', { name: 'Előző lépés' }).click();
+    assert.equal(await page.locator('.cook-mode progress').getAttribute('value'), '1');
+    await page.keyboard.press('Escape');
     await page.click('#recipe-favorite');
     assert.equal(await page.locator('#recipe-favorite').getAttribute('aria-pressed'), 'true');
     await page.reload();
@@ -97,11 +187,17 @@ async function openTab(page, tab) {
     // profil: allergén kizárása csökkenti a választható recepteket, és a tervből is kivesz
     await openTab(page, 'profil');
     await page.waitForSelector('.people');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.selectOption('#appearance-theme', 'system');
+    await page.locator('html[data-theme=dark]').waitFor();
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.locator('html[data-theme=light]').waitFor();
+    await page.selectOption('#appearance-theme', 'light');
     await page.check('[data-k=allergens][data-v=tej]');
     await openTab(page, 'receptek');
     await page.waitForSelector('.filters');
     await page.fill('#q', '');
-    assert.ok(await page.locator('.card').count() < total);
+    assert.ok((await recipeResults()) < total);
     await noOverflow('profil');
 
     // „Amit nem szeretek”: egy alapanyag, majd egy egész kategória kizárása szűkíti a recepteket, és visszavonható
@@ -114,7 +210,7 @@ async function openTab(page, tab) {
     assert.ok(await page.isChecked('#ban-csirkemell'));
     await openTab(page, 'receptek');
     await page.waitForSelector('.filters');
-    const afterBan = await page.locator('.card').count();
+    const afterBan = await recipeResults();
     assert.ok(afterBan > 0 && afterBan < total - 15, `kizárás után ${afterBan} recept`);
     await page.fill('#q', 'csirkemell');
     await page.waitForFunction(() => document.querySelectorAll('.card').length === 0);
@@ -126,12 +222,13 @@ async function openTab(page, tab) {
 
     // konyhaválasztó: egy konyha szűkíti a listát, és a fejléc a konyha nevét mutatja
     await openTab(page, 'receptek');
-    await page.waitForSelector('.cuis');
+    await page.waitForSelector('#recipe-country');
     await page.fill('#q', '');
     const allCards = await page.locator('.card').count();
-    await page.click('.cuis [data-v=mexikoi]');
+    if (vp.width > 620) await page.click('.cuis [data-v=mexikoi]');
+    else await page.selectOption('#recipe-country', 'mexikoi');
     await page.waitForFunction((n) => document.querySelectorAll('.card').length < n, allCards);
-    assert.match(await page.locator('.head h1').innerText(), /Mexikói konyha/);
+    assert.match(await page.locator('.library-hero h1').innerText(), /Mexikói konyha/);
     assert.match(page.url(), /#\/receptek\/mexikoi$/);
     await page.selectOption('#recipe-country', 'nemet');
     assert.match(page.url(), /#\/receptek\/nemet$/);
@@ -180,6 +277,11 @@ async function openTab(page, tab) {
     await openTab(page, 'bar');
     await page.waitForSelector('.drinkc');
     assert.equal(await page.locator('#nav > a, #nav-more > summary').count(), 4);
+    await page.click('#tasting-gyomber');
+    assert.deepEqual(await page.locator('.tasting-drink strong').allTextContents(), ['Moscow Mule', 'Gyömbéres-lime-os szóda']);
+    await page.locator('.tasting-drink').last().click();
+    await page.getByRole('dialog', { name: 'Gyömbéres-lime-os szóda' }).waitFor();
+    await page.locator('#dlg .dlg-h button').click();
     assert.ok(await page.locator('.drink-cards .drinkc').count() >= 40);
     await page.selectOption('#bar-sort', 'kcal');
     const calories = await page.locator('.drink-cards .drink-tile-meta').allTextContents();
@@ -240,7 +342,7 @@ async function openTab(page, tab) {
     assert.ok(await page.locator('.cooklist li').count() >= 2);
     await noOverflow('bár');
     await page.click('[data-act=partytag]');
-    await page.waitForSelector('.cuis');
+    await page.waitForSelector('#recipe-country');
     assert.ok(await page.locator('.card').count() >= 2);
     await page.locator('.recipe-refine > summary').click();
     await page.click('[data-k=tag][data-v=""]');
@@ -262,9 +364,17 @@ async function openTab(page, tab) {
     await page.fill('[data-form=plateadd] input[name=g]', '200');
     await page.click('[data-form=plateadd] button');
     await page.fill('[data-form=platesave] input[name=name]', 'Teszt <b>tányér</b>');
+    await page.check('[data-form=platesave] input[value=snack]');
+    await page.reload();
+    await page.waitForSelector('[data-form=platesave]');
+    assert.equal(await page.locator('[data-form=platesave] input[name=name]').inputValue(), 'Teszt <b>tányér</b>');
+    assert.equal(await page.locator('[data-act=plateg]').inputValue(), '200');
+    assert.ok(await page.isChecked('[data-form=platesave] input[value=snack]'));
     await page.click('[data-form=platesave] button');
     await page.waitForSelector('.recipe');
     assert.equal(await page.locator('.recipe h1').innerText(), 'Teszt <b>tányér</b>');
+    assert.equal(await page.locator('[data-act=shareRecipe]').count(), 0);
+    assert.ok(await page.locator('.recipe [data-act=print]').isVisible());
     assert.equal(await page.locator('.recipe h1 b').count(), 0);
 
     // Pótoljuk a kizárások miatt kiürült tervhelyeket, majd a kitöltött tervből ellenőrizzük a listát.

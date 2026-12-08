@@ -7,8 +7,10 @@ const AUTUMN = ['karfiol', 'brokkoli', 'gomba', 'kaposzta', 'sargarepa', 'zeller
 const WINTER = ['kaposzta', 'savanyukaposzta', 'sargarepa', 'zeller', 'hagyma'];
 const MONTHS = [WINTER, WINTER, WINTER, SPRING, [...SPRING, 'eper'], [...SPRING, ...SUMMER], SUMMER, SUMMER, [...SUMMER, ...AUTUMN], AUTUMN, [...AUTUMN, ...WINTER], WINTER];
 
+export const seasonalIngredients = (date) => new Set(MONTHS[Number(date.slice(5, 7)) - 1]);
+
 export function dailyOffers(recipes, { date, pantry, ingredients, favorites }) {
-  const seasonal = new Set(MONTHS[Number(date.slice(5, 7)) - 1]);
+  const seasonal = seasonalIngredients(date);
   const preferred = new Set(favorites);
   const meals = recipes.filter((recipe) => recipe.meals.some((slot) => slot === 'ebed' || slot === 'vacsora'));
   const candidates = meals.map((recipe) => ({
