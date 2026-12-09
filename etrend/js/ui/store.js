@@ -15,7 +15,7 @@ export function defaults() {
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
+    pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
     theme: 'light', countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
@@ -44,6 +44,13 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
   };
   d.pantry = strs(raw.pantry, (x) => ingIds.has(x));
+  for (const id of d.pantry) {
+    const item = raw.pantryDetails?.[id];
+    if (!item || typeof item !== 'object') continue;
+    const grams = Number(item.grams);
+    const expiry = typeof item.expiry === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.expiry) && Number.isFinite(Date.parse(item.expiry)) ? item.expiry : '';
+    d.pantryDetails[id] = { grams: Number.isFinite(grams) && grams > 0 && grams <= 100000 ? grams : null, expiry };
+  }
   d.checked = strs(raw.checked, (x) => ingIds.has(x));
   d.seed = numIn(raw.seed, 1, 1e9, 1);
   if (Array.isArray(raw.custom)) {
