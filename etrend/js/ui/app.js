@@ -659,7 +659,20 @@ function viewBar() {
 // ---------- Kamra ----------
 function viewPantry() {
   const p = pantry(), q = ui.pq.trim().toLocaleLowerCase('hu');
-  const cook = S.pantry.length ? okRecipes().map((r) => ({ r, m: mac(r), pm: pantryMatch(r, p, ING) })).filter((x) => x.pm.have.length).sort((a, b) => a.pm.missing.length - b.pm.missing.length || b.pm.ratio - a.pm.ratio).slice(0, 8) : [];
+  const stockCheck = (r) => {
+    const required = new Map();
+    for (const [id, grams] of r.items) required.set(id, (required.get(id) || 0) + grams * nPortions());
+    const short = [], unknown = [], dated = [];
+    for (const [id, grams] of required) {
+      if (!p.has(id)) continue;
+      const item = S.pantryDetails?.[id];
+      if (item?.expiry && item.expiry <= today()) dated.push(id);
+      if (item?.grams == null) unknown.push(id);
+      else if (item.grams < grams) short.push(id);
+    }
+    return { short, unknown, dated };
+  };
+  const cook = S.pantry.length ? okRecipes().map((r) => ({ r, m: mac(r), pm: pantryMatch(r, p, ING), stock: stockCheck(r) })).filter((x) => x.pm.have.length).sort((a, b) => a.stock.dated.length - b.stock.dated.length || (a.pm.missing.length + a.stock.short.length) - (b.pm.missing.length + b.stock.short.length) || a.stock.unknown.length - b.stock.unknown.length || b.pm.ratio - a.pm.ratio).slice(0, 8) : [];
   const cats = Object.keys(CATS).map((c) => {
     const items = INGS.filter((i) => i.cat === c && (!q || i.name.toLocaleLowerCase('hu').includes(q)));
     if (!items.length) return '';
@@ -667,9 +680,9 @@ function viewPantry() {
   }).join('');
   return `<header class="head">${banner('kamra')}<div><p class="eyebrow">Kamra</p><h1>Mi van otthon?</h1><p class="lead">Jelöld be, ami megvan. A receptek ehhez igazodva rangsorolódnak, a bevásárlólistáról pedig lekerül, amit nem kell megvenni. A fűszerek és az olívaolaj alapkészletnek számítanak.</p></div>
       <div class="acts"><button class="btn btn-quiet" data-act="clearpantry">Kamra ürítése</button></div></header>
-    <section class="panel"><h2>Smart Fridge · Készletáttekintés</h2><p class="lead">${p.size} megjelölt alapanyag</p><p class="muted">A mennyiség és lejárati dátum opcionális. A receptajánló egyelőre a készletjelölés alapján működik.</p><div class="acts"><a class="btn" href="#/receptek">Összes recept</a><a class="btn btn-quiet" href="#/lista">Bevásárlólista</a></div>${p.size ? `<ul>${[...p].filter(id => ING[id]).map(id => `<li><strong>${esc(ING[id].name)}</strong><label class="field"><span>Mennyiség (g)</span><input type="number" min="1" max="100000" step="any" data-act="stockgrams" data-id="${esc(id)}" value="${esc(String(S.pantryDetails?.[id]?.grams ?? ''))}"></label><label class="field"><span>Lejárati dátum</span><input type="date" data-act="stockexpiry" data-id="${esc(id)}" value="${esc(S.pantryDetails?.[id]?.expiry || '')}"></label>${S.pantryDetails?.[id]?.expiry && S.pantryDetails[id].expiry <= today() ? '<p class="miss">A megadott dátum elérkezett vagy elmúlt. Ellenőrizd a csomagolást.</p>' : ''}</li>`).join('')}</ul>` : '<p class="muted">Még nincs megjelölt alapanyag.</p>'}</section>
-    <section class="panel"><h2>Ebből főzhetsz</h2>${cook.length ? `<ul class="cooklist">${cook.map(({ r, m, pm }) => `<li><a href="#/recept/${esc(r.id)}">${thumb(r, 'slot-ph')}<span class="slot-t"><span class="slot-n">${esc(r.name)}</span>
-        <span class="slot-m">${num(m.kcal)} kcal · ${num(m.p)} g fehérje</span><span class="${pm.missing.length ? 'miss' : 'have'}">${pm.missing.length ? `Hiányzik: ${esc(pm.missing.map((x) => ING[x].name).join(', '))}` : 'Minden megvan hozzá'}</span></span></a></li>`).join('')}</ul>` : '<p class="muted">Jelölj be néhány alapanyagot, és itt megjelennek a belőlük elkészíthető ételek.</p>'}</section>
+    <section class="panel"><h2>Smart Fridge · Készletáttekintés</h2><p class="lead">${p.size} megjelölt alapanyag</p><p class="muted">A megadott mennyiségeket az ajánló a háztartás adagjaihoz igazítja. A hiányzó mennyiségadat nem jelent elegendő készletet.</p><div class="acts"><a class="btn" href="#/receptek">Összes recept</a><a class="btn btn-quiet" href="#/lista">Bevásárlólista</a></div>${p.size ? `<ul>${[...p].filter(id => ING[id]).map(id => `<li><strong>${esc(ING[id].name)}</strong><label class="field"><span>Mennyiség (g)</span><input type="number" min="1" max="100000" step="any" data-act="stockgrams" data-id="${esc(id)}" value="${esc(String(S.pantryDetails?.[id]?.grams ?? ''))}"></label><label class="field"><span>Lejárati dátum</span><input type="date" data-act="stockexpiry" data-id="${esc(id)}" value="${esc(S.pantryDetails?.[id]?.expiry || '')}"></label>${S.pantryDetails?.[id]?.expiry && S.pantryDetails[id].expiry <= today() ? '<p class="miss">A megadott dátum elérkezett vagy elmúlt. Ellenőrizd a csomagolást.</p>' : ''}</li>`).join('')}</ul>` : '<p class="muted">Még nincs megjelölt alapanyag.</p>'}</section>
+    <section class="panel"><h2>Ebből főzhetsz</h2>${cook.length ? `<ul class="cooklist">${cook.map(({ r, m, pm, stock }) => `<li><a href="#/recept/${esc(r.id)}">${thumb(r, 'slot-ph')}<span class="slot-t"><span class="slot-n">${esc(r.name)}</span>
+        <span class="slot-m">${num(m.kcal)} kcal · ${num(m.p)} g fehérje</span><span class="${pm.missing.length ? 'miss' : 'have'}">${pm.missing.length ? `Hiányzik: ${esc(pm.missing.map((x) => ING[x].name).join(', '))}` : 'Minden szükséges alapanyag meg van jelölve'}</span>${stock.short.length ? `<span class="miss">Kevés: ${esc(stock.short.map(id => ING[id].name).join(', '))}</span>` : ''}${stock.unknown.length ? `<span class="muted">Mennyiség nincs megadva: ${esc(stock.unknown.map(id => ING[id].name).join(', '))}</span>` : ''}${stock.dated.length ? `<span class="miss">Dátum ellenőrizendő: ${esc(stock.dated.map(id => ING[id].name).join(', '))}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p class="muted">Jelölj be néhány alapanyagot, és itt megjelennek a belőlük elkészíthető ételek.</p>'}</section>
     <label class="field"><span>Alapanyag keresése</span><input type="search" id="pq" value="${esc(ui.pq)}" autocomplete="off"></label>
     <div class="cats">${cats || '<p class="empty">Nincs ilyen alapanyag.</p>'}</div>`;
 }
