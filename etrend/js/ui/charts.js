@@ -45,3 +45,24 @@ export function weekBars(days, target) {
   return `<svg class="weekbars" viewBox="0 -14 ${w} ${h + 32}" role="img" aria-label="Napi kalóriabevitel az utolsó ${days.length} napban: ${days.map((d) => `${d.label} ${num(d.kcal)}`).join(', ')} kcal. Cél: ${num(target)} kcal.">
     <line class="wb-t" x1="0" x2="${w}" y1="${y(target).toFixed(1)}" y2="${y(target).toFixed(1)}"/>${bars}</svg>`;
 }
+
+/** Tápanyaggyűrű: érték a célhoz mérve (pathLength=100, így nincs kerületszámolás). kind: k, p, c, f, w. */
+export function ring(value, target, { size = 72, kind = 'k', label = '', unit = '', center = true } = {}) {
+  const pct = target ? Math.min(100, (value / target) * 100) : 0, over = kind === 'k' || kind === 'c' ? value > target * 1.001 : false;
+  const r = 42;
+  return `<svg class="donut ring" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="${esc(label)}: ${num(value)} / ${num(target)} ${esc(unit)}">
+    <circle class="arc-bg" cx="50" cy="50" r="${r}"/><circle class="arc arc-${over ? 'over' : kind}" cx="50" cy="50" r="${r}" pathLength="100" stroke-dasharray="${pct.toFixed(1)} 100" transform="rotate(-90 50 50)" stroke-linecap="round"/>
+    ${center ? `<text x="50" y="${unit ? 53 : 58}" class="donut-n">${num(value)}</text>${unit ? `<text x="50" y="68" class="donut-u">${esc(unit)}</text>` : ''}` : ''}</svg>`;
+}
+
+/** Trendvonal (napi értékek) célvonallal. points: [{label, v}] */
+export function trend(points, target, { unit = '' } = {}) {
+  const w = 320, h = 110, pad = 14, max = Math.max(target * 1.2, ...points.map((p) => p.v), 1);
+  const x = (i) => pad + (points.length > 1 ? (i * (w - pad * 2)) / (points.length - 1) : (w - pad * 2) / 2), y = (v) => h - 18 - (v / max) * (h - 34);
+  const pts = points.map((p, i) => [x(i), y(p.v)]);
+  const line = pts.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`).join('');
+  const area = `${line}L${pts[pts.length - 1][0].toFixed(1)} ${h - 18}L${pts[0][0].toFixed(1)} ${h - 18}Z`;
+  return `<svg class="trend" viewBox="0 0 ${w} ${h}" role="img" aria-label="Alakulás ${points.length} napon át: ${points.map((p) => `${esc(p.label)} ${num(p.v)}`).join(', ')} ${esc(unit)}. Cél: ${num(target)} ${esc(unit)}.">
+    <line class="trend-goal" x1="${pad}" x2="${w - pad}" y1="${y(target).toFixed(1)}" y2="${y(target).toFixed(1)}"/><path class="trend-area" d="${area}"/><path class="trend-line" d="${line}"/>
+    ${pts.map(([px, py], i) => `<circle class="trend-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${points[i].v ? 3.5 : 0}"/><text class="trend-txt" x="${px.toFixed(1)}" y="${h - 4}" text-anchor="middle">${esc(points[i].label)}</text>`).join('')}</svg>`;
+}

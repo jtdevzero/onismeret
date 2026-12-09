@@ -6,13 +6,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#faf9f5">
-<meta name="description" content="Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel: makrók, kizárások, kamra és bevásárlólista tetszőleges létszámra. Az adataid a készülékeden maradnak.">
-<title>Étrend</title>
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="SPARHELT – digitális gasztronómiai platform: receptfelfedezés, AI-séf, étrendtervezés, konyhai készlet, bár és szakmai eszközök. Az adataid a készülékeden maradnak.">
+<title>SPARHELT</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Étrend">
+<meta name="apple-mobile-web-app-title" content="SPARHELT">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="modulepreload" href="js/core/cloud.js">
 <link rel="modulepreload" href="js/core/cuisines.js">
@@ -26,38 +31,36 @@
 <link rel="modulepreload" href="js/core/plan.js">
 <link rel="modulepreload" href="js/core/shopping.js">
 <link rel="modulepreload" href="js/ui/app.js">
+<link rel="modulepreload" href="js/ui/cards.js">
 <link rel="modulepreload" href="js/ui/charts.js">
 <link rel="modulepreload" href="js/ui/cloud-studio.js">
 <link rel="modulepreload" href="js/ui/dom.js">
 <link rel="modulepreload" href="js/ui/drink-photos.js">
+<link rel="modulepreload" href="js/ui/experiences.js">
+<link rel="modulepreload" href="js/ui/icons.js">
+<link rel="modulepreload" href="js/ui/nav.js">
 <link rel="modulepreload" href="js/ui/store.js">
+<link rel="modulepreload" href="js/ui/views/ai.js">
+<link rel="modulepreload" href="js/ui/views/home.js">
+<link rel="modulepreload" href="js/ui/views/kitchen.js">
 <script type="module" src="js/ui/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Ugrás a tartalomra</a>
-<header class="top"><div class="top-in">
-  <a class="brand" href="#/">Étrend<span aria-hidden="true">.</span></a>
-  <nav id="nav" aria-label="Fő menü" hidden>
-    <a href="#/" data-tab=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v9.5h-17zM9.5 19.5v-6h5v6"/></svg><span>Ma</span></a>
-    <a href="#/receptek" data-tab="receptek"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 7 0 9v9"/></svg><span>Receptek</span></a>
-    <a href="#/bar" data-tab="bar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v8M8 20h8M15 4l2-2"/></svg><span>Bár</span></a>
-    <details id="nav-more">
-      <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Menü</span></summary>
-      <div class="nav-panel">
-        <a href="#/naplo" data-tab="naplo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Napló</span></a>
-        <a href="#/kamra" data-tab="kamra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM5 10h14M9 6v1M9 13v3"/></svg><span>Kamra</span></a>
-        <a href="#/lista" data-tab="lista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l1.5 1.5L9 5M5 12l1.5 1.5L9 11M5 18l1.5 1.5L9 17M12 6h8M12 12h8M12 18h8"/></svg><span>Bevásárlólista</span></a>
-        <a href="#/premium" data-tab="premium"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 17a6 6 0 0 1 12 0M12 9V7"/></svg><span>Konyhai stúdiók</span></a>
-        <a href="#/profil" data-tab="profil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Profil</span></a>
-        <button id="theme-switch" data-act="theme" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg><span>Esti téma</span></button>
-      </div>
-    </details>
-  </nav>
-</div></header>
-<main id="main" tabindex="-1"><div class="page"><h1>Étrend</h1><p>Betöltés…</p></div></main>
+<header class="appbar" id="appbar">
+  <a class="brand" href="#/" aria-label="SPARHELT – kezdőlap">
+    <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><circle class="lm-ring" cx="256" cy="256" r="150"/><path class="lm-s" d="M322 196C322 160 290 144 256 144S190 168 190 204c0 76 132 52 132 124 0 38-32 58-66 58s-70-22-70-64"/><circle class="lm-dot" cx="368" cy="144" r="22"/></svg>
+    <img class="wm wm-light" src="icons/logo-wordmark-light.svg" alt="" width="99" height="16"><img class="wm wm-dark" src="icons/logo-wordmark-dark.svg" alt="" width="99" height="16">
+  </a>
+  <div class="appbar-end" id="appbar-end"></div>
+</header>
+<aside class="sidebar" id="side" aria-label="Termékterületek"></aside>
+<nav id="nav" class="tabbar" aria-label="Fő menü" hidden></nav>
+<main id="main" tabindex="-1"><div class="page"><div class="skeleton boot"></div></div></main>
+<dialog id="more" class="sheet" aria-labelledby="more-title"></dialog>
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 <dialog id="photo-dlg" aria-labelledby="photo-title"></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<noscript><p>Az Étrend működéséhez JavaScript szükséges.</p></noscript>
+<noscript><p class="boot-note">A SPARHELT működéséhez JavaScript szükséges.</p></noscript>
 </body>
 </html>

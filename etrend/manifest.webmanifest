@@ -1,12 +1,24 @@
 {
-  "name": "Étrend – heti étkezéstervező",
-  "short_name": "Étrend",
-  "description": "Magas fehérjetartalmú, alacsony szénhidráttartalmú heti terv és bevásárlólista.",
+  "name": "SPARHELT – digitális gasztronómia",
+  "short_name": "SPARHELT",
+  "description": "Receptfelfedezés, AI-séf, étrendtervezés, konyhai készlet, bár és szakmai eszközök egy helyen.",
   "lang": "hu",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f4ee",
-  "theme_color": "#faf9f5",
-  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "orientation": "any",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
+  "categories": ["food", "lifestyle", "health"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Receptkatalógus", "url": "./#/receptek", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "AI-séf", "url": "./#/ai", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Heti terv", "url": "./#/terv", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
 }

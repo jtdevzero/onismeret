@@ -8,7 +8,7 @@ const KEY = 'etrend.v1';
 const legacyStudioKeys = {
   cookbooks: 'etrend-premium-cookbooks-v1', passport: 'etrend-studio-passport', barStock: 'etrend-studio-bar',
 };
-export const THEMES = { light: 'Mediterranean Editorial', dark: 'Midnight Bistro', system: 'Rendszer szerint' };
+export const THEMES = { light: 'SPARHELT Light', dark: 'SPARHELT Noir', system: 'Rendszer szerint' };
 export const emptyPlateDraft = () => ({ items: [], name: '', meals: ['ebed', 'vacsora'] });
 export const validExpiry = (value) => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;
@@ -24,7 +24,7 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    theme: 'light', focus: 'gasztro', listExtras: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -102,11 +102,14 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
       servings: numIn(cook.servings, 0.25, MAX_MENU_GUESTS, 1),
       checked: strs(cook.checked, (id) => ingIds.has(id)),
       endsAt, timerStep: Math.trunc(numIn(cook.timerStep, 0, 100, 0)),
+      pausedLeft: !endsAt && Number.isFinite(+cook.pausedLeft) && +cook.pausedLeft >= 1 && +cook.pausedLeft <= 10800 ? Math.trunc(+cook.pausedLeft) : null,
     };
   }
   d.favoriteRecipes = strs(raw.favoriteRecipes, (id) => ok.has(id));
+  d.listExtras = strs(raw.listExtras, (id) => ok.has(id)).slice(0, 30);
   d.favoriteDrinks = strs(raw.favoriteDrinks, (id) => drinkIds.has(id));
   if (typeof raw.theme === 'string' && Object.hasOwn(THEMES, raw.theme)) d.theme = raw.theme;
+  if (['gasztro', 'fitnesz', 'haztartas', 'pro'].includes(raw.focus)) d.focus = raw.focus;
   for (const [country, eligible] of countryRecipes) {
     const ids = raw.countryMenus?.[country];
     if (validCountryMenu(ids, eligible)) {
