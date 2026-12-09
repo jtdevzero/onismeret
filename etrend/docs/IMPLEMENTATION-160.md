@@ -26,6 +26,8 @@ Személyes funkciók: az ízlésprofil, a receptjegyzet, az értékelés, a főz
 
 Arculat: Mediterranean Atelier és Midnight Bistro, nyolc megnevezett alkalmazásterület, új mobilmenü, SPARHELT jel és PWA ikonok. Ellenőrzés Chromiumban két témával és négy képernyőmérettel. A világos asztali kezdőlapot, a sötét mobilos receptlapot és a lenyitott mobilmenüt képernyőképen is átnéztem.
 
+Költségoptimalizálás: a Shopping Optimizer megbecsüli, hogyan változik a teljes kosár egy szezonális receptcserével. A mért készletet, kiszerelést, rögzített árbecslést, étkezési és tápértékfeltételeket veszi figyelembe. A jóváhagyott csere mentését a böngészőteszt ellenőrzi. 44 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -47,7 +49,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 15 | Party kalkulátor | TESTED | Személyszám és italmennyiség tesztelve. |
 | 16 | Fitness receptek | TESTED | Katalógusküszöbök és tervező tesztelve. |
 | 17 | Gasztronómiai atlasz | PARTIAL | Konyhákra bontott katalógus és menük. |
-| 18 | Költségoptimalizálás | PARTIAL | Becsült ár és olcsóbb fogások; közös költség- és étrendoptimalizálás nyitott. |
+| 18 | Költségoptimalizálás | TESTED | Heti kosár szintű csereajánlat és alkalmazás, táplálkozási és kizárási feltételekkel. |
 | 19 | Helyettesítés | PARTIAL | Statikus ötletek; mennyiségi és tápérték-újraszámolás nyitott. |
 | 20 | Adagkalkulátor | TESTED | Recept-, háztartás- és vendégadag. |
 | 21 | Hangvezérelt főzés | TESTED | Magyar lépésváltás, felolvasás és időzítő. Böngészőesemények tesztelve, fizikai mikrofon nyitott. |
@@ -77,13 +79,13 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 45 | Sauce Studio | PARTIAL | Szószos ételek listája. |
 | 46 | Coffee Studio | PARTIAL | Kávés italkártyák. |
 | 47 | Kitchen Academy | PARTIAL | Három lecke, előrehaladás és tananyagstruktúra nélkül. |
-| 48 | Shopping Optimizer | PARTIAL | Bevásárlólistára és költségszűrésre mutató oldal. |
+| 48 | Shopping Optimizer | VERIFIED | A Shopping Optimizer a teljes kosarat újraszámolja, a kiválasztott cserét menti. |
 | 49 | Recipe Remix | PARTIAL | Hasonló receptek ajánlása. Közvetlen átdolgozás hiányzik. |
 | 50 | Family Kitchen | PARTIAL | Családi ételválogatás. |
 | 51 | Személyre szabott AI-receptek | PARTIAL | AI-séf és kézi preferenciák, tartós személyre szabás nélkül. |
 | 52 | AI ételfotó-felismerés | BLOCKED | Food Scanner mockolva; éles szolgáltató nincs bekötve. |
 | 53 | Heti étrendtervezés | TESTED | Célok, kizárások és meglévő tervhelyek. |
-| 54 | Optimalizált bevásárlás | PARTIAL | Készletlevonás és kerekítés tesztelve; árverseny hiányzik. |
+| 54 | Optimalizált bevásárlás | TESTED | Mért mennyiség, kiszerelés, árbecslés és idényjelölés szerinti csere. |
 | 55 | 500 alapanyag | PARTIAL | 138/500. |
 | 56 | 2000 recept | PARTIAL | 1000/2000. |
 | 57 | Prémium képek és kártyák | PARTIAL | Kártyák elérhetők; 169 képpel rendelkező recept. |
@@ -183,7 +185,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 151 | Receptminőség-ellenőrzés | TESTED | Szabályalapú ellenőrzés és választható AI receptáttekintés, escape-elt mock válasszal böngészőben. Éles próba függőben. |
 | 152 | Tápértékbecslés | TESTED | Az alapanyag-adatokból számított értéket jelöli, a hiányos adatoknál elhagyja. Külön mockolt AI becslés. |
 | 153 | Bevásárlási ajánlások | TESTED | A helyi előrejelzés a tervet, mért készletet, kiszerelést és katalógusárat használja. |
-| 154 | Szezonális költségoptimalizálás | NOT_STARTED | Szezonális ajánló és költségkalkuláció külön működik. |
+| 154 | Szezonális költségoptimalizálás | TESTED | Közép-európai szezon és rögzített katalógusár. A becsült megtakarítás a teljes kosárra vonatkozik. |
 | 155 | Pazarlási statisztika | VERIFIED | Külön pazarlásnapló, hét napos összesítés, hozzáadás, megőrzés és törlés Chromiumban. |
 | 156 | Főzési idő optimalizálása | PARTIAL | Szabadon választható független főzőhelyek, receptenkénti ütemezéssel. Receptlépés-függőség még nincs. |
 | 157 | Étlapfotó-elemzés | BLOCKED | Az étlapfotó-végpont és a teljes mockolt űrlap tesztelt. Éles Worker és OpenAI hozzáférés hiányzik. |

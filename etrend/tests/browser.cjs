@@ -582,6 +582,13 @@ async function openTab(page, tab) {
   await studio.locator('#intelligence-check [name=recipe]').selectOption('csirke-brokkoli');
   await studio.locator('#intelligence-check button').click();
   await studio.locator('#intelligence-result').getByText(/Számított tápérték adagonként/).waitFor();
+  await studio.goto(base + '#/shoppingoptimizer');
+  await studio.getByRole('heading', { name: 'Szezonális, olcsóbb fogások a heti tervhez' }).waitFor();
+  await studio.locator('[data-shopping-swap]').first().click();
+  await studio.getByText('A cserét elmentettem a heti tervben.', { exact: true }).waitFor();
+  await studio.reload();
+  assert.notEqual(await studio.evaluate(() => JSON.parse(localStorage.getItem('etrend.v1')).plan[0].ebed), 'csirke-brokkoli');
+
 
   await studio.goto(base + '#/professional');
   const supplier = studio.locator('#professional-supplier');
