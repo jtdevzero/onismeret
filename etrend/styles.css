@@ -11,10 +11,10 @@
 @font-face { font-family: 'Cardo'; font-style: normal; font-display: swap; font-weight: 700; src: url(assets/fonts/cardo-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
 
 :root {
-  --bg: #f2e7d6; --surface: #ede0cc; --card: #fff9ee; --line: #dfcdb4; --line-2: #c8ae8d;
-  --text: #2e2219; --text-2: #524337; --text-3: #6b5543; --ink: #423627; --gold-l: #f4cba3;
-  --emerald: #516045; --emerald-d: #414e36; --sapphire: #254c7e; --burgundy: #8e3f2a; --gold: #a45035;
-  --primary: #535d43; --primary-hover: #424a34; --on-ink: #fff; --on-burgundy: #fff;
+  --bg: #F7F3EA; --surface: #EDE9DF; --card: #FFFCF5; --line: #D9D5C8; --line-2: #A9AC98;
+  --text: #222923; --text-2: #414C40; --text-3: #596553; --ink: #423627; --gold-l: #f4cba3;
+  --emerald: #516045; --emerald-d: #414e36; --sapphire: #254c7e; --burgundy: #8e3f2a; --gold: #A05236;
+  --primary: #354C39; --primary-hover: #293D2D; --on-ink: #fff; --on-burgundy: #fff;
   --choice-bg: #e6ebdb; --choice-text: #34462d; --choice-line: #b6c0a8;
   --positive-bg: #edf4e9; --info-bg: #dbeafe; --danger-bg: #fef2f2; --warm-bg: #f1dfd3; --warm-text: #703b2f;
   --drink-backdrop: #e7d8ca; --mocktail-backdrop: #e2e8dd;
@@ -27,10 +27,10 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #211811; --surface: #39291e; --card: #2b2118; --line: #594230; --line-2: #80634a;
-  --text: #fff1df; --text-2: #e8d5be; --text-3: #cdb8a2; --ink: #f1dfc7; --gold-l: #f4cba9;
-  --emerald: #a4bf86; --emerald-d: #c0d7a8; --sapphire: #adc8fa; --burgundy: #ffbaa7; --gold: #d99170;
-  --primary: #485e3e; --primary-hover: #566d49; --on-ink: #241c16; --on-burgundy: #281a14;
+  --bg: #141714; --surface: #252B25; --card: #1E241F; --line: #414A40; --line-2: #697464;
+  --text: #F2E8D5; --text-2: #E1D8C8; --text-3: #C0BBAE; --ink: #f1dfc7; --gold-l: #f4cba9;
+  --emerald: #a4bf86; --emerald-d: #c0d7a8; --sapphire: #adc8fa; --burgundy: #ffbaa7; --gold: #C5A46D;
+  --primary: #485E3E; --primary-hover: #566d49; --on-ink: #241c16; --on-burgundy: #281a14;
   --choice-bg: #333e2d; --choice-text: #dcf0c7; --choice-line: #627551;
   --positive-bg: #26332a; --info-bg: #293744; --danger-bg: #482b24; --warm-bg: #462e23; --warm-text: #ffc9b0;
   --drink-backdrop: #3c2b21; --mocktail-backdrop: #2f372b;
@@ -782,3 +782,66 @@ body:is([data-view='menuk'], [data-view='vendegmenu']) .page { grid-template-col
   .guest-note, .guest-courses li span, .guest-drinks li span { color: #333; }
   .guest-paper h1 { font-size: 27pt; }
 }
+
+
+/* Premium editorial refinement — shared layout, both themes. */
+.top { box-shadow: 0 2px 12px rgb(0 0 0 / .05); }
+.top::after { height: 2px; background: var(--gold); }
+.brand { letter-spacing: -.055em; }
+.today-heading { align-items: center; }
+.today-hero { border-radius: 24px; }
+.today-hero .head-bg { inset: 0; width: 100%; height: 100%; border-radius: 23px; }
+.today-hero-copy { border-radius: 14px; border-top-width: 2px; }
+.today-progress, .today-meals { box-shadow: var(--shadow); }
+.recipe-tile { border-radius: 18px; transition: box-shadow .18s ease, transform .18s ease; }
+.recipe-tile .card-b { padding: clamp(.85rem, 2vw, 1.2rem); }
+.recipe-tile-text .card-b { padding-top: 2.85rem; }
+.recipe-tile-origin { letter-spacing: .045em; }
+.recipe-tools { box-shadow: var(--shadow); }
+.recipe-tools input, .recipe-tools select { min-height: 44px; }
+@media (hover: hover) and (pointer: fine) {
+  .recipe-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
+}
+@media (max-width: 600px) {
+  .today-heading { flex-wrap: wrap; }
+  .today-heading h1 { font-size: clamp(2.15rem, 9vw, 3rem); }
+  .today-hero { min-height: 18rem; }
+  .today-hero-copy { width: calc(100% - 1.5rem); margin: .75rem; }
+  .nav-panel a, .nav-panel button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recipe-tile { transition: none; }
+  .recipe-tile:hover { transform: none; }
+}
+@media print {
+  .top, .recipe-tile, .recipe-tools, .today-progress, .today-meals { box-shadow: none; }
+}
+
+/* Wide-screen studio readability and keyboard focus. */
+@media (min-width: 900px) {
+  .panel:has(#kt-list), .panel:has(#cb-name) { max-width: 76rem; }
+  .panel:has(#kt-list) .field, .panel:has(#cb-name) .field { max-width: 32rem; }
+  .panel:has([data-cb-add]) select { max-width: 100%; }
+  .panel:has([data-act="stockgrams"]) li { display: grid; grid-template-columns: minmax(9rem,1fr) minmax(8rem,1fr) minmax(10rem,1fr); align-items: center; gap: .75rem; }
+  .panel:has([data-act="stockgrams"]) li .miss { grid-column: 1 / -1; }
+}
+:where(#kt-add,#cb-create,[data-cb-add],[data-cb-delete],[data-kt-remove]):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* Shared studio navigation and magazine cards */
+.studio-nav,.magazine-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.75rem; }
+.studio-nav .btn { min-height:48px; justify-content:center; text-align:center; white-space:normal; }
+.magazine-grid { list-style:none; padding:0; margin:0; }
+.magazine-grid li { min-width:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card); }
+.magazine-grid a { display:flex; flex-direction:column; gap:.45rem; padding:.75rem; color:var(--text); text-decoration:none; }
+.magazine-grid img { width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; border-radius:8px; }
+.magazine-grid span { color:var(--text-2); font-size:.85rem; }
+.studio-nav a:focus-visible,.magazine-grid a:focus-visible { outline:2px solid var(--text); outline-offset:-3px; }
+
+#nav-more .nav-panel { max-height: min(60vh, 30rem); overflow-y: auto; }
+#chef-status:empty { margin: 0; }
+#kt-list, .stock-list { list-style: none; padding: 0; }
+#kt-list li, .stock-list li { padding-block: .6rem; border-top: 1px solid var(--line); }
+#kt-list li button { margin-inline-start: .5rem; }
+.stock-list .field { margin: 0; }
+.stock-list :is(input, strong) { min-width: 0; }
+.stock-list strong { overflow-wrap: anywhere; }

@@ -315,11 +315,14 @@ async function openTab(page, tab) {
     await openTab(page, 'receptek');
     await page.waitForSelector('#recipe-country');
     await page.fill('#q', '');
-    const allCards = await page.locator('.card').count();
     if (vp.width > 620) await page.click('.cuis [data-v=mexikoi]');
     else await page.selectOption('#recipe-country', 'mexikoi');
-    await page.waitForFunction((n) => document.querySelectorAll('.card').length < n, allCards);
-    assert.match(await page.locator('.library-hero h1').innerText(), /Mexikói konyha/);
+    await page.getByRole('heading', { name: 'Mexikói konyha' }).waitFor();
+    const mexican = new Set(recipes.filter((recipe) => recipe.cuisine === 'mexikoi' && recipe.items.every(([id]) => !ingredients[id].allergens.includes('tej'))).map((recipe) => '#/recept/' + recipe.id));
+    assert.equal(await recipeResults(), mexican.size);
+    const visibleMexican = await page.locator('.card a[href^="#/recept/"]').evaluateAll((links) => links.map((link) => link.hash));
+    assert.equal(visibleMexican.length, Math.min(mexican.size, 24));
+    assert.ok(visibleMexican.every((hash) => mexican.has(hash)));
     assert.match(page.url(), /#\/receptek\/mexikoi$/);
     await page.selectOption('#recipe-country', 'nemet');
     assert.match(page.url(), /#\/receptek\/nemet$/);
@@ -489,6 +492,131 @@ async function openTab(page, tab) {
     assert.equal(await page.locator('.shop .is-done').count(), 1);
     await ctx.close();
   }
+
+  // Prémium stúdiók: navigáció és elrendezés mindkét témában, három képernyőméreten.
+  const studios = {
+    mealprep: 'Heti főzési előkészületek', kamra: 'Mi van otthon?', budgetchef: 'Budget Chef', leftover: 'Leftover Chef',
+    shoppingoptimizer: 'Shopping Optimizer', family: 'Family Kitchen', idozitok: 'Főzési időzítők',
+    szakacskonyvek: 'Saját szakácskönyvek', szezon: 'Szezonális konyha', magazin: 'Étrend Magazine',
+    remix: 'Recipe Remix', academy: 'Kitchen Academy', etterem: 'Restaurant at Home', foodmatch: 'Food Match',
+    datenight: 'Date Night', gasztro: 'Gasztroútlevél', vendegmenu: 'Vendégmenü', bbq: 'BBQ Master',
+    breakfast: 'Breakfast Club', street: 'Street Food', dessert: 'Dessert Studio', sauces: 'Sauce Library',
+    coffee: 'Coffee Lab', homebar: 'Home Bar', bar: 'Itallap',
+  };
+  for (const width of [360, 768, 1280]) {
+    const premium = await browser.newPage({ viewport: { width, height: 900 } });
+    premium.on('pageerror', (error) => errors.push(`stúdió ${width}: ${error.message}`));
+    await premium.goto(base);
+    await openTab(premium, 'premium');
+    await premium.getByRole('heading', { name: 'Konyhai stúdiók', exact: true }).waitFor();
+    assert.deepEqual(await premium.locator('.studio-nav a').evaluateAll((links) => links.map((link) => link.hash.slice(2))), Object.keys(studios));
+    for (const scheme of ['light', 'dark']) {
+      await openTab(premium, 'profil');
+      await premium.locator('#appearance-theme').selectOption('system');
+      await premium.emulateMedia({ colorScheme: scheme });
+      await premium.locator(`html[data-theme="${scheme}"]`).waitFor();
+      for (const [route, heading] of Object.entries(studios)) {
+        await premium.goto(base + '#/' + route);
+        await premium.locator('main h1').filter({ hasText: heading }).waitFor();
+        assert.ok(await premium.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${route}, ${scheme}, ${width}px`);
+      }
+    }
+    await premium.close();
+  }
+
+  const studio = await browser.newPage();
+  studio.on('pageerror', (error) => errors.push(`stúdió: ${error.message}`));
+  studio.on('dialog', (dialog) => dialog.accept());
+  await studio.addInitScript(() => {
+    if (localStorage.getItem('etrend.v1')) return;
+    const plan = Array.from({ length: 7 }, () => ({}));
+    plan[0].ebed = 'csirke-brokkoli';
+    localStorage.setItem('etrend.v1', JSON.stringify({ v: 1, people: [{ share: 1 }], plan, pantry: ['csirkemell'] }));
+    localStorage.setItem('etrend-premium-cookbooks-v1', JSON.stringify([{ name: 'Korábbi könyv', ids: ['csirke-brokkoli'] }]));
+  });
+  await studio.goto(base + '#/kamra');
+  const grams = studio.locator('[data-act=stockgrams][data-id=csirkemell]');
+  await grams.fill('25');
+  await studio.getByRole('link', { name: 'Meal Prep Studio' }).click();
+  await studio.getByRole('heading', { name: 'Heti főzési előkészületek' }).waitFor();
+  assert.match(await studio.getByText('beszerzendő: 155 g').innerText(), /Csirkemell/);
+  await openTab(studio, 'lista');
+  assert.match(await studio.locator('.shop li').filter({ has: studio.locator('[data-id=csirkemell]') }).innerText(), /155 g/);
+  await openTab(studio, 'kamra');
+  assert.equal(await grams.inputValue(), '25');
+  const expiry = studio.locator('[data-act=stockexpiry][data-id=csirkemell]');
+  await expiry.fill('2000-01-01');
+  await expiry.press('Tab');
+  await studio.locator('.stock-expiry-warning').waitFor();
+  await studio.getByRole('link', { name: 'Meal Prep Studio' }).click();
+  await studio.getByText('beszerzendő: 180 g').waitFor();
+  await studio.goto(base + '#/idozitok');
+  await studio.locator('#kt-name').fill('Sütő');
+  await studio.locator('#kt-add').click();
+  await studio.locator('#kt-name').fill('Tűzhely');
+  await studio.locator('#kt-add').click();
+  const timer = studio.getByRole('button', { name: 'Sütő törlése' });
+  await timer.focus();
+  await studio.waitForFunction(() => document.querySelector('#kt-time-1')?.textContent?.startsWith('9:'));
+  assert.ok(await timer.evaluate((button) => document.activeElement === button));
+  await studio.goto(base + '#/premium');
+  await studio.getByRole('link', { name: 'Főzési időzítők' }).click();
+  await timer.waitFor();
+  assert.equal(await studio.getByRole('timer').count(), 2);
+  await timer.click();
+  assert.equal(await studio.getByRole('timer').count(), 1);
+  await studio.goto(base + '#/szakacskonyvek');
+  await studio.getByRole('heading', { name: 'Korábbi könyv' }).waitFor();
+  await studio.locator('#cb-name').fill('Heti kedvencek');
+  await studio.locator('#cb-create').click();
+  await studio.locator('#cb-select-1').selectOption('csirke-brokkoli');
+  await studio.locator('[data-cb-add="1"]').click();
+  await studio.reload();
+  await studio.locator('[data-cb-remove="1"][data-cb-id="csirke-brokkoli"]').waitFor();
+  await studio.locator('[data-cb-remove="1"]').click();
+  assert.equal(await studio.locator('[data-cb-remove="1"]').count(), 0);
+  await studio.goto(base + '#/etterem');
+  const used = new Set();
+  for (const i of [0, 1, 2]) {
+    const course = studio.locator('#rh-course-' + i);
+    await course.waitFor();
+    const options = await course.locator('option').evaluateAll((elements) => elements.map((option) => option.value));
+    const id = options.find((value) => value && !used.has(value));
+    assert.ok(id);
+    used.add(id);
+    await course.selectOption(id);
+  }
+  await studio.locator('#rh-build').click();
+  assert.equal(await studio.locator('#rh-result ol a').count(), 3);
+  assert.ok(await studio.locator('#rh-result ul li').count() > 0);
+  await studio.goto(base + '#/foodmatch');
+  const firstOption = studio.locator('[data-fm]').first();
+  const matchingId = await firstOption.getAttribute('data-fm');
+  await firstOption.check();
+  await studio.locator('#fm-next').click();
+  await studio.locator(`[data-fm="${matchingId}"]`).check();
+  await studio.locator('#fm-result').click();
+  await studio.locator(`#fm-panel a[href="#/recept/${matchingId}"]`).waitFor();
+  await studio.goto(base + '#/budgetchef');
+  await studio.locator('#bc-limit').fill('1');
+  await studio.locator('#bc-filter').click();
+  await studio.getByText('Nincs megfelelő találat.').waitFor();
+  await studio.goto(base + '#/gasztro');
+  await studio.locator('[data-passport=olasz]').check();
+  await studio.reload();
+  assert.ok(await studio.locator('[data-passport=olasz]').isChecked());
+  await studio.goto(base + '#/homebar');
+  await studio.locator('[data-bar-stock=gin]').check();
+  await studio.getByText('Tom Collins', { exact: true }).waitFor();
+  await studio.goto(base + '#/remix');
+  const remix = studio.locator('#remix-base');
+  await remix.selectOption('csirke-brokkoli');
+  await studio.locator('#remix-find').click();
+  assert.equal(await studio.locator('#remix-results a').count(), 12);
+  await studio.goto(base + '#/receptek');
+  await studio.locator('#q').fill('csirkemlel brokkoli');
+  await studio.locator('.catalog-cards [href="#/recept/csirke-brokkoli"]').waitFor();
+  await studio.close();
 
   const shortcutPage = await browser.newPage();
   await shortcutPage.addInitScript(() => {

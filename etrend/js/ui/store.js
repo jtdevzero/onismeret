@@ -5,8 +5,16 @@ import { ACTIVITY, GOALS } from '../core/nutrition.js';
 import { validCountryMenu, validGuestCount, guestMenuTitle, MAX_MENU_GUESTS } from '../core/menus.js';
 
 const KEY = 'etrend.v1';
-export const THEMES = { light: 'Világos', dark: 'Esti bisztró', system: 'Rendszer szerint' };
+const legacyStudioKeys = {
+  cookbooks: 'etrend-premium-cookbooks-v1', passport: 'etrend-studio-passport', barStock: 'etrend-studio-bar',
+};
+export const THEMES = { light: 'Mediterranean Editorial', dark: 'Midnight Bistro', system: 'Rendszer szerint' };
 export const emptyPlateDraft = () => ({ items: [], name: '', meals: ['ebed', 'vacsora'] });
+export const validExpiry = (value) => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
 
 export function defaults() {
   return {
@@ -15,8 +23,8 @@ export function defaults() {
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
+    theme: 'light', cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -44,6 +52,13 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
   };
   d.pantry = strs(raw.pantry, (x) => ingIds.has(x));
+  for (const id of d.pantry) {
+    const item = raw.pantryDetails?.[id];
+    if (!item || typeof item !== 'object') continue;
+    const grams = typeof item.grams === 'number' ? item.grams : NaN;
+    const expiry = validExpiry(item.expiry) ? item.expiry : '';
+    d.pantryDetails[id] = { grams: Number.isFinite(grams) && grams > 0 && grams <= 100000 ? grams : null, expiry };
+  }
   d.checked = strs(raw.checked, (x) => ingIds.has(x));
   d.seed = numIn(raw.seed, 1, 1e9, 1);
   if (Array.isArray(raw.custom)) {
@@ -54,6 +69,11 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     })).filter((c) => /^sajat-\d+$/.test(c.id) && c.items.length && c.meals.length);
   }
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
+  d.cookbooks = (Array.isArray(raw.cookbooks) ? raw.cookbooks : []).slice(0, 50)
+    .filter((book) => typeof book?.name === 'string' && book.name.trim())
+    .map((book) => ({ name: book.name.trim().slice(0, 60), ids: strs(book.ids, (id) => ok.has(id)) }));
+  d.passport = strs(raw.passport, (id) => countryRecipes.has(id));
+  d.barStock = strs(raw.barStock, (base) => base.length > 0 && base.length <= 60).slice(0, 100);
   const cook = raw.cookDraft;
   if (recipeIds.has(cook?.id)) {
     const time = Date.now();
@@ -111,7 +131,22 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
 
 export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
   try {
-    return sanitize(JSON.parse(localStorage.getItem(KEY)), ingIds, recipeIds, drinkIds, countryRecipes);
+    const raw = JSON.parse(localStorage.getItem(KEY)) || {};
+    const migrated = [];
+    for (const [field, key] of Object.entries(legacyStudioKeys)) {
+      if (Object.hasOwn(raw, field)) continue;
+      const saved = localStorage.getItem(key);
+      if (saved === null) continue;
+      try {
+        raw[field] = JSON.parse(saved);
+        migrated.push(key);
+      } catch { /* csak a sérült régi mező marad ki */ }
+    }
+    const state = sanitize(raw, ingIds, recipeIds, drinkIds, countryRecipes);
+    if (migrated.length && save(state)) {
+      for (const key of migrated) localStorage.removeItem(key);
+    }
+    return state;
   } catch {
     return defaults();
   }
