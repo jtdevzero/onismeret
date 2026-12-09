@@ -63,6 +63,9 @@ async function openTab(page, tab) {
     await page.locator('#dlg[open] [data-act=choose]').first().waitFor();
     await page.locator('#dlg .dlg-h button').click();
     const firstOffer = await page.locator('.offer-link').getAttribute('href');
+    const shortages = page.locator('.today-shortages');
+    await shortages.locator('summary').click();
+    assert.match(await shortages.locator('li b').first().innerText(), / g$/);
     await page.click('#next-offer');
     const secondOffer = await page.locator('.offer-link').getAttribute('href');
     assert.notEqual(secondOffer, firstOffer);
@@ -72,8 +75,15 @@ async function openTab(page, tab) {
     assert.equal(await page.locator('.today-dinner-label').innerText(), 'Mai vacsora');
     assert.equal(await page.locator('.offer-link').getAttribute('href'), secondOffer);
 
+    const setStock = async (id, grams) => {
+      const form = page.locator('.pantry-form');
+      await form.locator('select').selectOption(id);
+      await form.locator('input').fill(String(grams));
+      await form.getByRole('button', { name: 'Mentés' }).click();
+      await page.locator(`.pantry-edit[data-id="${id}"] input`).waitFor();
+    };
     await openTab(page, 'kamra');
-    await page.check('[data-act=pantry][data-id=csirkemell]');
+    await setStock('csirkemell', 10000);
     await openTab(page, '');
     await page.click('#dinner-picker');
     await page.getByRole('dialog', { name: 'Vacsora a kamrából' }).waitFor();
@@ -92,7 +102,7 @@ async function openTab(page, tab) {
     await openTab(page, 'lista');
     await page.locator(`.shop input[data-id="${missing[0]}"]`).waitFor();
     await openTab(page, 'kamra');
-    await page.uncheck('[data-act=pantry][data-id=csirkemell]');
+    await page.locator('[data-act=stockRemove][data-id=csirkemell]').click();
     await openTab(page, '');
     await page.locator('.today-meals [data-act=logplan]').click();
     await page.locator('.today-meals .today-done').waitFor();
@@ -449,10 +459,13 @@ async function openTab(page, tab) {
 
     // kamra és tányér
     await openTab(page, 'kamra');
-    await page.waitForSelector('.cats');
-    await page.check('[data-act=pantry][data-id=csirkemell]');
-    await page.check('[data-act=pantry][data-id=brokkoli]');
-    assert.ok(await page.locator('.cooklist li').count() >= 1);
+    await page.waitForSelector('.pantry-form');
+    await setStock('csirkemell', 10000);
+    await setStock('brokkoli', 1000);
+    await page.reload();
+    await page.locator('.pantry-edit[data-id=csirkemell] input').waitFor();
+    assert.equal(await page.locator('.pantry-edit[data-id=csirkemell] input').inputValue(), '10000');
+    assert.ok(await page.locator('.pantry-suggestions li').count() >= 1);
     await noOverflow('kamra');
     await page.goto(base + '#/tanyer');
     await page.waitForSelector('[data-form=plateadd]');

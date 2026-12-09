@@ -152,7 +152,7 @@ test('árak: receptár és kosárérték', () => {
   assert.ok(Math.abs(c.used - 4 * costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
   assert.ok(Math.abs(c.perServing - costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
   assert.match(listText(list), /Becsült kosárérték: kb\. \d+ Ft/);
-  assert.deepEqual(costSummary([], 0, 2), { basket: 0, staples: 0, used: 0, perServing: 0, perPortionWeek: 0 });
+  assert.deepEqual(costSummary([], 0, 2), { basket: 0, staples: 0, used: 0, packRemainder: 0, perServing: 0, perPortionWeek: 0 });
 });
 
 test('konyhák: minden recepthez létező konyha tartozik, az italajánló mindig ad alkoholmentes javaslatot', async () => {
@@ -300,4 +300,18 @@ test('a fitness-tervező az étkezéshez alkalmazza a küszöböket', () => {
   const r = { id: 'tojas-falat', items: [['tojas', 30]], meals: ['ebed', 'snack'] };
   const plan = autoPlan({ recipes: [r], ing, targets: { p: 100, c: 100, kcal: 2000 } });
   assert.ok(plan.every((day) => day.ebed === null && day.snack === r.id));
+});
+
+test('a bevásárlólista a tényleges készletet vonja le a teljes heti igényből', () => {
+  const plan = [{ ebed: 'csirke-brokkoli' }, { vacsora: 'csirke-brokkoli' }];
+  const stock = new Map([['csirkemell', 250], ['brokkoli', null]]);
+  const rows = shoppingList(plan, byId, ing, 2, stock);
+  const chicken = rows.find(({ id }) => id === 'csirkemell');
+  assert.equal(chicken.totalGrams, 720);
+  assert.equal(chicken.grams, 470);
+  assert.equal(chicken.packs, 1);
+  assert.equal(rows.find(({ id }) => id === 'brokkoli').fromPantry, 0);
+  assert.match(listText(rows), /470 g/);
+  const match = pantryMatch(byId['csirke-brokkoli'], stock, ing, 2);
+  assert.equal(match.shortages.csirkemell, 110);
 });

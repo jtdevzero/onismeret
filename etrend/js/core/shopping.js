@@ -1,5 +1,6 @@
 // Bevásárlólista a heti tervből. Tiszta függvények.
 import { SLOTS } from './plan.js';
+import { stockGrams } from './stock.js';
 
 export const CATS = {
   hus: 'Hús', hal: 'Hal, tenger gyümölcsei', tej: 'Tojás, tejtermék', novenyi: 'Növényi fehérje', zoldseg: 'Zöldség',
@@ -8,7 +9,7 @@ export const CATS = {
 
 /**
  * Összesíti a hét összes alapanyagát.
- * portions: hány adag fogy étkezésenként. pantry: az otthon meglévő alapanyagok halmaza.
+ * portions: hány adag fogy étkezésenként. pantry: alapanyag-azonosító és grammban megadott készlet párosítása.
  * Visszaad kategóriánként rendezett tételeket: { id, name, cat, grams, packs, packLabel, have, staple, uses }.
  */
 export function shoppingList(plan, byId, ing, portions, pantry = new Set()) {
@@ -29,11 +30,14 @@ export function shoppingList(plan, byId, ing, portions, pantry = new Set()) {
   for (const [id, e] of need) {
     const i = ing[id];
     if (!i) throw new Error('Ismeretlen alapanyag: ' + id);
+    const fromPantry = stockGrams(pantry, id, e.grams);
+    const grams = Math.max(0, e.grams - fromPantry);
+    const packs = grams > 0 ? Math.max(1, Math.ceil(grams / i.pack.g - 1e-9)) : 0;
     items.push({
-      id, name: i.name, cat: i.cat, grams: e.grams,
-      packs: Math.max(1, Math.ceil(e.grams / i.pack.g - 1e-9)), packLabel: i.pack.label, emoji: i.emoji,
-      ft: Math.max(1, Math.ceil(e.grams / i.pack.g - 1e-9)) * i.pack.ft, usedFt: (e.grams / i.pack.g) * i.pack.ft,
-      have: pantry.has(id), staple: !!i.staple, uses: [...e.uses],
+      id, name: i.name, cat: i.cat, grams, totalGrams: e.grams, fromPantry, packRemainder: (packs * i.pack.g - grams) / i.pack.g * i.pack.ft,
+      packs, packLabel: i.pack.label, emoji: i.emoji,
+      ft: packs * i.pack.ft, usedFt: (e.grams / i.pack.g) * i.pack.ft,
+      have: grams === 0, staple: !!i.staple, uses: [...e.uses],
     });
   }
   const order = Object.keys(CATS);
@@ -60,7 +64,8 @@ export function costSummary(items, meals, portions) {
   const staples = check.reduce((s, i) => s + i.ft, 0);
   const used = items.reduce((s, i) => s + i.usedFt, 0);
   const servings = meals * portions;
-  return { basket, staples, used, perServing: servings ? used / servings : 0, perPortionWeek: portions ? used / portions : 0 };
+  const packRemainder = [...buy, ...check].reduce((sum, i) => sum + Math.max(0, i.packRemainder), 0);
+  return { basket, staples, used, packRemainder, perServing: servings ? used / servings : 0, perPortionWeek: portions ? used / portions : 0 };
 }
 
 /** Beszerzési lehetőségek egy alapanyaghoz: online keresőlinkek és bolti opciók. */
@@ -94,6 +99,6 @@ export function listText(items) {
   if (buy.length) {
     lines.push('', `Becsült kosárérték: kb. ${Math.round(buy.reduce((s, i) => s + i.ft, 0) / 100) * 100} Ft`);
   }
-  if (check.length) lines.push('', 'ALAPKÉSZLET (ellenőrizd)', ...check.map((i) => `- ${i.name}`));
+  if (check.length) lines.push('', 'ALAPKÉSZLET (ellenőrizd)', ...check.map((i) => `- ${i.name}: ${Math.round(i.grams)} g`));
   return lines.join('\n').trim();
 }

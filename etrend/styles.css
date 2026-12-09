@@ -11,7 +11,7 @@
 @font-face { font-family: 'Cardo'; font-style: normal; font-display: swap; font-weight: 700; src: url(assets/fonts/cardo-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
 
 :root {
-  --bg: #f2e7d6; --surface: #ede0cc; --card: #fff9ee; --line: #dfcdb4; --line-2: #c8ae8d;
+  --bg: #f4efe6; --surface: #ece5d8; --card: #fffcf6; --line: #dfd6c6; --line-2: #b7a58d;
   --text: #2e2219; --text-2: #524337; --text-3: #6b5543; --ink: #423627; --gold-l: #f4cba3;
   --emerald: #516045; --emerald-d: #414e36; --sapphire: #254c7e; --burgundy: #8e3f2a; --gold: #a45035;
   --primary: #535d43; --primary-hover: #424a34; --on-ink: #fff; --on-burgundy: #fff;
@@ -40,7 +40,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.5 var(--sans); font-variant-numeric: tabular-nums; isolation: isolate; }
-body:is([data-view='terv'], [data-view='receptek'], [data-view='menuk'], [data-view='vendegmenu'], [data-view='bar']) { background-image: repeating-linear-gradient(90deg, var(--cloth-thread) 0 1px, transparent 1px 5px), repeating-linear-gradient(0deg, var(--cloth-thread) 0 1px, transparent 1px 5px); }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 650; line-height: 1.15; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); letter-spacing: -.015em; }
@@ -66,7 +65,6 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Fejléc és navigáció */
 .top { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); }
-.top::after { content: ''; display: block; height: 5px; background: linear-gradient(90deg, var(--gingham-thread) 50%, transparent 50%) 0 0 / 10px 10px, linear-gradient(var(--gingham-thread) 50%, transparent 50%) 0 2px / 10px 10px; }
 .top-in { max-width: 74rem; margin: 0 auto; padding: .5rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
 .brand { font: 700 1.8rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.035em; }
 .brand span { color: var(--gold); }
@@ -485,7 +483,7 @@ dialog::backdrop { background: rgb(15 23 42 / .5); }
 
 /* Mai nézet, vizuális Recepttár */
 :root {
-  --studio: #424d34; --studio-ink: #fff8eb; --studio-muted: #eee1c6;
+  --studio: #2e4639; --studio-ink: #fff8eb; --studio-muted: #eee1c6;
   --studio-highlight: #dfab7f; --studio-wash: #e8ebdb; --studio-border: #b9bca1;
 }
 :root[data-theme='dark'] {
@@ -781,4 +779,46 @@ body:is([data-view='menuk'], [data-view='vendegmenu']) .page { grid-template-col
   .guest-print-drink { display: block; }
   .guest-note, .guest-courses li span, .guest-drinks li span { color: #333; }
   .guest-paper h1 { font-size: 27pt; }
+}
+
+/* A napi ajánlat képe és az adatai külön felületet kapnak. */
+.today-grid { align-items: start; gap: clamp(1rem, 3vw, 2rem); }
+.today-hero { display: grid; overflow: hidden; min-height: 0; border-radius: .75rem; box-shadow: none; }
+.today-hero:has(.head-bg) { padding-top: 0; }
+.today-hero .head-bg {
+  position: static; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; border-radius: 0; z-index: auto;
+}
+.today-hero-copy {
+  width: auto; margin: 0; padding: clamp(1.15rem, 3vw, 2rem);
+  gap: .75rem; background: var(--card); border: 0; border-radius: 0; box-shadow: none;
+}
+.today-shortages { border-top: 1px solid var(--line); padding-top: .25rem; }
+.today-shortages summary { min-height: 44px; align-content: center; }
+.today-shortages ul { list-style: none; padding: 0; margin: 0 0 .75rem; }
+.today-shortages li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
+.shopping-heading { padding-block: 1rem .75rem; }
+@media print { .today-hero .head-bg { display: none; } }
+
+/* Kamra: a készlet és a belőle főzhető ételek egy munkafelületen. */
+.pantry-heading { max-width: 44rem; padding-block: 1rem .75rem; }
+.pantry-heading .lead { max-width: 38rem; }
+.pantry-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3.75rem); align-items: start; }
+.pantry-ledger { padding: clamp(1rem, 3vw, 2rem); background: var(--card); border: 1px solid var(--line); border-radius: .75rem; min-width: 0; }
+.pantry-layout h2 { margin: 0 0 1.2rem; }
+.pantry-form, .pantry-edit { display: grid; gap: .75rem; align-items: end; }
+.pantry-form { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) auto; margin-block: 1rem 1.5rem; }
+.pantry-edit { grid-template-columns: minmax(0,1fr) auto auto; }
+.pantry-layout input, .pantry-layout select, .pantry-layout button { min-height: 44px; min-width: 0; }
+.pantry-stock, .pantry-suggestions { margin: 0; padding: 0; list-style: none; }
+.pantry-stock li { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: .75rem; align-items: center; padding-block: .9rem; border-top: 1px solid var(--line); }
+.pantry-stock small { display: block; color: var(--text-3); }
+.pantry-suggestions li { padding-block: .85rem; border-top: 1px solid var(--line); }
+.pantry-suggestions a { display: flex; align-items: center; min-height: 44px; gap: .75rem; color: var(--text); font-weight: 650; }
+.pantry-suggestions p { margin: .45rem 0 0; color: var(--text-3); }
+@media (max-width: 800px) { .pantry-layout { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 520px) {
+  .pantry-form { grid-template-columns: minmax(0,1fr) auto; }
+  .pantry-form > label:first-child, .pantry-stock li { grid-template-columns: minmax(0,1fr); }
+  .pantry-form > label:first-child { grid-column: 1 / -1; }
 }
