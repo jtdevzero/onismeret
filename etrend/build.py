@@ -33,7 +33,7 @@ HEAD = f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{content_security_policy()}">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f7f3ea">
+<meta name="theme-color" content="#faf9f5">
 <meta name="description" content="Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel: makrók, kizárások, kamra és bevásárlólista tetszőleges létszámra. Az adataid a készülékeden maradnak.">
 <title>Étrend</title>
 <link rel="manifest" href="manifest.webmanifest">
