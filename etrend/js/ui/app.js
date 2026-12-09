@@ -758,7 +758,7 @@ function viewList() {
   const meals = S.plan.reduce((n, d) => n + SLOTS.filter((s) => d[s]).length, 0);
   const row = (i) => { const src = sources(ING[i.id]); return `<li class="${done.has(i.id) ? 'is-done' : ''}"><label class="check"><input type="checkbox" data-act="check" data-id="${i.id}"${done.has(i.id) ? ' checked' : ''}><span class="li-n">${em(i.emoji)} ${esc(i.name)}</span></label>
     <span class="li-a"><b>${esc(fmtAmount(i.grams, ING[i.id]))}</b><small>${i.packs} × ${esc(i.packLabel)} · ≈ ${ft(i.ft)}</small></span>
-    <details><summary>Mihez kell, hol kapható?</summary><p class="muted">${esc(i.uses.join(', '))}</p><p class="src">${src.online.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ${icon('kulso')}</a>`).join('')}</p><p class="muted">Személyesen: ${esc(src.offline.join(', '))}.</p></details></li>`; };
+    <details><summary>Mihez kell, hol kapható?</summary><p class="muted">${esc(i.uses.join(', '))}</p>${i.surplusGrams > 0 ? `<p class="muted">Várható csomagmaradék: ${esc(fmtAmount(i.surplusGrams, ING[i.id]))} · ≈ ${ft(i.surplusFt)}</p>` : ''}<p class="src">${src.online.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ${icon('kulso')}</a>`).join('')}</p><p class="muted">Személyesen: ${esc(src.offline.join(', '))}.</p></details></li>`; };
   const groups = Object.keys(CATS).map((c) => { const g = buy.filter((i) => i.cat === c); return g.length ? `<section class="lgroup"><h3>${catName(c)}<span class="sub">≈ ${ft(g.reduce((x, i) => x + i.ft, 0))}</span></h3><ul class="shop">${g.map(row).join('')}</ul></section>` : ''; }).join('');
   return `<header class="head">${banner('lista')}<div><p class="eyebrow">Bevásárlólista</p><h1>Amit erre a hétre venni kell</h1>
       <p class="lead">${meals} étkezés, ${num(nPortions(), 2)} adaggal számolva (${esc(S.people.map((p) => `${p.name} ${num(p.share, 2)}×`).join(', '))}). A mennyiségek a bolti kiszerelésre felfelé kerekítve is láthatók.</p></div>
@@ -775,8 +775,8 @@ function costPanel(c) {
     ${stat('🛒', 'Becsült kosárérték', `≈ ${ft(c.basket)}`, 'egész csomagokkal számolva, a kamrád levonásával')}
     ${stat('🍽️', 'Átlagos adagár', `≈ ${ft(c.perServing)}`, 'egy étkezés egy alapadagja')}
     ${stat('👤', 'Egy fő egy hétre', `≈ ${ft(c.perPortionWeek)}`, `naponta kb. ${ft(c.perPortionWeek / 7)}`)}
-    ${stat('♻️', 'Megmarad a csomagokból', `≈ ${ft(Math.max(0, c.basket + c.staples - c.used))}`, 'a következő hetekre, ha az alapkészletet is megveszed')}</dl>
-    <p class="muted">Az árak hozzávetőleges bolti átlagárak, nem élő adatok; bolttól, márkától és akciótól függően jelentősen eltérhetnek.</p></section>`;
+    ${stat('♻️', 'Megmarad a csomagokból', `≈ ${ft(c.surplusFt)}`, 'a megvásárolandó csomagok fel nem használt része, az alapkészlettel együtt')}</dl>
+    ${c.unknownStockCount ? `<p class="muted" role="status">${c.unknownStockCount} kamratétel mennyisége ismeretlen. Ellenőrizd a készletet vásárlás előtt.</p>` : ''}<p class="muted">Az árak hozzávetőleges bolti átlagárak, nem élő adatok; bolttól, márkától és akciótól függően jelentősen eltérhetnek.</p></section>`;
 }
 
 // ---------- Profil ----------
