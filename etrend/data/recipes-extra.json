@@ -7817,5 +7817,300 @@
       "Add hozzá a megtisztított garnélát és a köményt, süsd át teljesen.",
       "Locsold meg lime-lével és szórd meg korianderrel."
     ]
+  },
+  {
+    "id": "epres-mandulas-skyr",
+    "name": "Epres-mandulás skyr",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 5,
+    "items": [
+      [
+        "skyr",
+        200
+      ],
+      [
+        "eper",
+        120
+      ],
+      [
+        "mandula",
+        20
+      ],
+      [
+        "chiamag",
+        8
+      ]
+    ],
+    "steps": [
+      "Mosd meg és szeleteld fel az epret.",
+      "Kanalazd a skyrt tálba, szórd rá az epret, a mandulát és a chiamagot."
+    ]
+  },
+  {
+    "id": "gombas-fetas-tojaslepeny",
+    "name": "Gombás-fetás tojáslepény",
+    "cuisine": "gorog",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 15,
+    "items": [
+      [
+        "tojas",
+        120
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "feta",
+        40
+      ],
+      [
+        "olivaolaj",
+        5
+      ],
+      [
+        "spenot",
+        50
+      ]
+    ],
+    "steps": [
+      "Pirítsd meg a gombát az olajon, fonnyaszd hozzá a spenótot.",
+      "Öntsd rá a felvert tojást, morzsold rá a fetát, és süsd készre."
+    ]
+  },
+  {
+    "id": "kakaos-chias-mandulapuding",
+    "name": "Kakaós chiapuding mandulával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "chiamag",
+        25
+      ],
+      [
+        "mandulatej",
+        180
+      ],
+      [
+        "kakaopor",
+        8
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "eritrit",
+        5
+      ]
+    ],
+    "steps": [
+      "Keverd össze a mandulatejet a kakaóval, eritrittel és chiamaggal.",
+      "Hűtsd legalább négy órán át, majd szórd meg mandulával."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "pestos-mozzarellas-padlizsanfalat",
+    "name": "Pestós mozzarellás padlizsánfalatok",
+    "cuisine": "olasz",
+    "meals": [
+      "snack"
+    ],
+    "time": 25,
+    "items": [
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "mozzarella",
+        70
+      ],
+      [
+        "pesto",
+        15
+      ],
+      [
+        "paradicsom",
+        80
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Szeleteld fel a padlizsánt, kend meg olajjal és süsd 200 fokon puhára.",
+      "Tegyél rá paradicsomot, mozzarellát és pestót, majd süsd tovább, amíg a sajt megolvad."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "kapros-lazacos-uborkafalat",
+    "name": "Kapros lazacos uborkafalatok",
+    "cuisine": "sved",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "uborka",
+        180
+      ],
+      [
+        "fustoltlazac",
+        70
+      ],
+      [
+        "kremsajt",
+        45
+      ],
+      [
+        "kapor",
+        3
+      ],
+      [
+        "citromle",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd vastag karikákra az uborkát.",
+      "Keverd össze a krémsajtot kaporral és citromlével, kanalazd a karikákra, majd tedd rá a lazacot."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "fahejas-alom",
+    "name": "Fahéjas-diós túrókrém",
+    "cuisine": "magyar",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "turo",
+        180
+      ],
+      [
+        "gorogjoghurt",
+        60
+      ],
+      [
+        "dio",
+        20
+      ],
+      [
+        "fahej",
+        2
+      ],
+      [
+        "eritrit",
+        5
+      ]
+    ],
+    "steps": [
+      "Keverd krémesre a túrót a joghurttal, fahéjjal és eritrittel.",
+      "Szórd meg aprított dióval, és tálald hűtve."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "halloumis-paprikas-nyars",
+    "name": "Halloumis paprikás nyárs",
+    "cuisine": "gorog",
+    "meals": [
+      "vacsora"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "halloumi",
+        100
+      ],
+      [
+        "paprika",
+        120
+      ],
+      [
+        "cukkini",
+        120
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Kockázd fel a sajtot és a zöldségeket, fűszerezd olajjal és oregánóval.",
+      "Húzd nyársra, majd forró grillserpenyőben minden oldalát pirítsd meg."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "tonhalas-cottage-salatacsonak",
+    "name": "Tonhalas cottage salátacsónak",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "tonhal",
+        120
+      ],
+      [
+        "cottage",
+        100
+      ],
+      [
+        "salata",
+        80
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "mustar",
+        8
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat, keverd össze a cottage sajttal, mustárral és citromlével.",
+      "Töltsd a megmosott salátalevelekbe, és add hozzá a felkockázott uborkát."
+    ]
   }
 ]
