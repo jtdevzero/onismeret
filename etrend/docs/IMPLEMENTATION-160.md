@@ -22,6 +22,8 @@ Social: a meglévő Durable Object külön csoportnévtérben tárolja az adatok
 
 Böngészős stabilitás: biztonságos környezetben települő service worker, offline recept- és képbetöltés, majd hálózati visszatérés Chromiumban. A hangasszisztens a mikrofon- és hálózati hibákat jelzi, a lépésidőzítőt hangból kezeli. Sérült mentésnél a preferenciamezők szigorúbb típus- és kulcsellenőrzést kapnak.
 
+Személyes funkciók: az ízlésprofil, a receptjegyzet, az értékelés, a főzési napló és az éves Wrapped helyi mentést használ. Régi mentéshez üres profil készül. A háztartási szinkron cserélődő saját receptazonosítói mellett a helyi jegyzet és a főzési bejegyzés a megfelelő receptnél marad. 43 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -124,8 +126,8 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 96 | Ízpárosítás | PARTIAL | Étel–ital párosítás, alapanyagok közötti modell nélkül. |
 | 97 | Eszközalapú ajánlás | NOT_STARTED | Nincs eszköztörzs. |
 | 98 | Főzési munkafolyamat | PARTIAL | Receptlépések és időzítők; feladatfüggőségek hiányoznak. |
-| 99 | Ajánlórendszer | PARTIAL | Szabályalapú napi válogatás, tartós preferenciamodell nélkül. |
-| 100 | Tanuló ízlésprofil | NOT_STARTED | Nincs visszajelzési modell. |
+| 99 | Ajánlórendszer | TESTED | Kizárások, készlet és szezon mellett az ízlésprofil és a receptértékelések is alakítják az ajánlót. |
+| 100 | Tanuló ízlésprofil | TESTED | A saját értékelések az összetevők preferenciapontjait alakítják. |
 | 101 | Fine Dining Studio | NOT_STARTED | Nincs ilyen munkafolyamat. |
 | 102 | Öt- és hétfogásos menük | NOT_STARTED | A menütervező háromfogásos. |
 | 103 | Degusztációs menük | NOT_STARTED | Nincs dedikált funkció. |
@@ -146,16 +148,16 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 118 | Konyhatechnológiai tudástár | PARTIAL | Három alapszintű Academy lecke. |
 | 119 | Nyomtatható szakácskönyv | PARTIAL | Egyedi receptek nyomtathatók. |
 | 120 | Professzionális food cost | PARTIAL | Nettósított árak, külön veszteség és fedezet. Üzemi, többfelhasználós használat nyitott. |
-| 121 | Gasztronómiai profil | PARTIAL | Étrendi kizárások és kedvencek; gasztroprofil hiányzik. |
-| 122 | Kedvenc ízek és alapanyagok | NOT_STARTED | Kedvencek receptre és italra menthetők. |
-| 123 | Ízlésfelmérés | NOT_STARTED | Nincs kérdőív. |
-| 124 | Napi személyes ajánlás | TESTED | Készlet, szezon és kedvencek alapján. |
-| 125 | Intelligens kedvencek | PARTIAL | Mentés, szűrés és ajánlói súlyozás. |
-| 126 | Főzési napló | PARTIAL | Étkezési napló, külön főzési események nélkül. |
-| 127 | Receptértékelések | NOT_STARTED | Nincs értékelési modell. |
-| 128 | Receptjegyzetek | NOT_STARTED | Nincs helyi szerkesztő. |
-| 129 | Személyes statisztikák | PARTIAL | Étkezési adatok. Gasztrotrendi riport hiányzik. |
-| 130 | Sparhelt Wrapped | NOT_STARTED | Nincs éves összefoglaló. |
+| 121 | Gasztronómiai profil | VERIFIED | Helyi ízlésprofil és ajánló, működő űrlap és böngészős teszt. |
+| 122 | Kedvenc ízek és alapanyagok | VERIFIED | Ízvilág és legfeljebb 25 kedvenc alapanyag menthető. |
+| 123 | Ízlésfelmérés | TESTED | Öt ízvilágot lefedő ízlésfelmérés változtatja az ajánlásokat. |
+| 124 | Napi személyes ajánlás | TESTED | A napi ajánló készletet, szezont és ízlésprofilt vesz figyelembe. |
+| 125 | Intelligens kedvencek | TESTED | Elmentett receptek ízlés szerinti rangsorral. |
+| 126 | Főzési napló | VERIFIED | A receptlap és a főzőmód rögzítése, újratöltés és törlés ellenőrizve. |
+| 127 | Receptértékelések | VERIFIED | 1–5-ös helyi értékelés, mentéssel és újratöltéssel. |
+| 128 | Receptjegyzetek | VERIFIED | Helyi, újratölthető és escape-elt receptjegyzet. |
+| 129 | Személyes statisztikák | TESTED | Év és hónap szerinti főzésszám, egyedi fogások és konyhák. |
+| 130 | Sparhelt Wrapped | VERIFIED | Az éves Wrapped böngészőben a ténylegesen rögzített főzéseken alapul. |
 | 131 | Receptönköltség | VERIFIED | Az önköltség és a tételes árforrás a kalkulátorban lekérhető, tesztelt veszteséggel. |
 | 132 | Food cost és fedezet | TESTED | Kiadási ár, food cost és fedezet számítása, Chromiumban eredményellenőrzéssel. |
 | 133 | Nettó és bruttó ár | TESTED | Beszerzési és értékesítési áfa külön kezelve. Az ismeretlen eredeti áralap szerkesztésig kizárt. |

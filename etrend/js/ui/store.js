@@ -2,6 +2,7 @@
 import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { ACTIVITY, GOALS } from '../core/nutrition.js';
+import { defaultPersonal, sanitizePersonal } from '../core/personal.js';
 import { validCountryMenu, validGuestCount, guestMenuTitle, MAX_MENU_GUESTS } from '../core/menus.js';
 
 const KEY = 'etrend.v1';
@@ -24,7 +25,7 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', foodWaste: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    theme: 'light', personal: defaultPersonal(), foodWaste: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -99,6 +100,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     }
   }
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
+  d.personal = sanitizePersonal(raw.personal, ingIds, ok, validExpiry);
   d.cookbooks = (Array.isArray(raw.cookbooks) ? raw.cookbooks : []).slice(0, 50)
     .filter((book) => typeof book?.name === 'string' && book.name.trim())
     .map((book) => ({ name: book.name.trim().slice(0, 60), ids: strs(book.ids, (id) => ok.has(id)) }));

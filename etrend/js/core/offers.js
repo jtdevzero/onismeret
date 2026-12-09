@@ -9,7 +9,7 @@ const MONTHS = [WINTER, WINTER, WINTER, SPRING, [...SPRING, 'eper'], [...SPRING,
 
 export const seasonalIngredients = (date) => new Set(MONTHS[Number(date.slice(5, 7)) - 1]);
 
-export function dailyOffers(recipes, { date, pantry, ingredients, favorites }) {
+export function dailyOffers(recipes, { date, pantry, ingredients, favorites, preference = () => 0 }) {
   const seasonal = seasonalIngredients(date);
   const preferred = new Set(favorites);
   const meals = recipes.filter((recipe) => recipe.meals.some((slot) => slot === 'ebed' || slot === 'vacsora'));
@@ -18,6 +18,7 @@ export function dailyOffers(recipes, { date, pantry, ingredients, favorites }) {
     match: pantryMatch(recipe, pantry, ingredients),
     seasonal: [...new Set(recipe.items.map(([id]) => id).filter((id) => seasonal.has(id)))],
     favorite: preferred.has(recipe.id),
+    preference: preference(recipe),
   }));
   const inSeason = candidates.filter((offer) => offer.seasonal.length);
   const pool = inSeason.length ? inSeason : candidates;
@@ -25,6 +26,7 @@ export function dailyOffers(recipes, { date, pantry, ingredients, favorites }) {
     Number(!b.match.missing.length) - Number(!a.match.missing.length)
     || Number(b.favorite) - Number(a.favorite)
     || b.match.ratio - a.match.ratio
+    || b.preference - a.preference
     || b.seasonal.length - a.seasonal.length
     || a.recipe.id.localeCompare(b.recipe.id)
   ).slice(0, 3);

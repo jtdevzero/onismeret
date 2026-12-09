@@ -961,6 +961,27 @@ async function openTab(page, tab) {
   assert.equal(await shortcutPage.locator('#log-entries li').count(), 2);
   await shortcutPage.close();
 
+  const personal = await browser.newPage({ viewport: { width: 390, height: 800 } });
+  await personal.goto(base + '#/recept/csirke-brokkoli');
+  const reviewForm = personal.locator('[data-personal-form=review]');
+  await reviewForm.locator('[name=rating]').selectOption('5');
+  await reviewForm.locator('[name=note]').fill('<b>Dupla fokhagyma</b>');
+  await reviewForm.getByRole('button', { name: 'Jegyzet mentése' }).click();
+  await personal.getByRole('button', { name: 'Elkészítettem' }).click();
+  await personal.reload();
+  assert.equal(await reviewForm.locator('[name=note]').inputValue(), '<b>Dupla fokhagyma</b>');
+  await personal.getByRole('link', { name: 'Ízlésprofil és főzési napló' }).click();
+  await personal.getByRole('heading', { name: 'Ízlésprofil' }).waitFor();
+  await personal.getByLabel('Friss, citrusos').check();
+  await personal.locator('[data-personal-form=taste] [name=ingredients]').selectOption('csirkemell');
+  await personal.getByRole('button', { name: 'Ízlésprofil mentése' }).click();
+  assert.ok(await personal.locator('#personal-recommendations li').count() > 0);
+  await personal.getByText('1 főzés · 1 különböző fogás').waitFor();
+  await personal.getByRole('button', { name: 'Bejegyzés törlése' }).click();
+  await personal.getByText('0 főzés · 0 különböző fogás').waitFor();
+  await personal.close();
+
+
   // Egy kevés fehérjét tartalmazó fogás snackként automatikusan, ebédként kézzel választható.
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   const page = await ctx.newPage();

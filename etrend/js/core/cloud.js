@@ -74,5 +74,10 @@ export function combineHouseholdRecipes(local, remote) {
   const log = Object.fromEntries(Object.entries(local.log).map(([day, entries]) => [day, entries.map((entry) =>
     entry.t === 'r' ? { ...entry, id: id(entry.id) } : entry)]));
   const cookDraft = local.cookDraft ? { ...local.cookDraft, id: id(local.cookDraft.id) } : null;
-  return { custom, redirects, log, cookDraft, favoriteRecipes: local.favoriteRecipes.map(id), cookbooks: local.cookbooks.map((book) => ({ ...book, ids: book.ids.map(id) })) };
+  const personal = local.personal ? {
+    ...local.personal,
+    reviews: Object.fromEntries(Object.entries(local.personal.reviews).map(([recipe, review]) => [id(recipe), review])),
+    cooking: local.personal.cooking.map((entry) => ({ ...entry, recipe: id(entry.recipe) })),
+  } : undefined;
+  return { custom, redirects, log, cookDraft, ...(personal ? { personal } : {}), favoriteRecipes: local.favoriteRecipes.map(id), cookbooks: local.cookbooks.map((book) => ({ ...book, ids: book.ids.map(id) })) };
 }
