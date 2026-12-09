@@ -288,8 +288,15 @@ function viewRecipes() {
   if (ui.onlyPantry) list = list.filter((x) => x.pm.missing.length <= 2);
   const terms = searchText(ui.q.trim()).split(/\s+/).filter(Boolean);
   if (terms.length) list = list.filter(({ r }) => {
-    const text = searchText([r.name, CUISINES[r.cuisine]?.name, ...r.items.map(([id]) => ING[id].name)].join(' '));
-    return terms.every((term) => text.includes(term));
+    const text = searchText([r.name, CUISINES[r.cuisine]?.name, ...r.items.map(([id]) => ING[id]?.name || id)].join(' '));
+    const words = text.split(/[^a-z0-9]+/).filter(Boolean);
+    const near = (a, b) => {
+      if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false;
+      if (a.length === b.length) return [...a].filter((ch, i) => ch !== b[i]).length <= 1 || [...a].some((_, i) => i + 1 < a.length && a.slice(0, i) + a[i + 1] + a[i] + a.slice(i + 2) === b);
+      const longer = a.length > b.length ? a : b, shorter = a.length > b.length ? b : a;
+      return [...longer].some((_, i) => longer.slice(0, i) + longer.slice(i + 1) === shorter);
+    };
+    return terms.every((term) => text.includes(term) || words.some((word) => near(term, word)));
   });
   const seasonal = seasonalIngredients(today());
   const collection = COLLECTIONS.find(([id]) => id === ui.collection) || COLLECTIONS[0];
