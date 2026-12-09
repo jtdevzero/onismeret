@@ -34,3 +34,6 @@ A Social csoportok ugyanazt a `HOUSEHOLDS` kötést használják elkülönített
 A csoportnak kifejezetten megadott bevásárlólistát, szavazásokat, szakácskönyveket, kihívásokat és eseményeket a Worker dolgozza fel, TLS kapcsolaton. A meglévő kézi háztartási mentés külön névtérben marad, és továbbra is a böngésző titkosítja. A csoportművelet ID-ja a hálózati próbálkozások megismétlését, a revízió a konfliktusok felismerését teszi lehetővé. Az előtérben nyitott Social nézet 20 másodpercenként frissül. A helyi várólista újracsatlakozáskor folytatódik.
 
 A csoportszolgáltatás a telepített Worker és a `data/backend.json` konfigurálása után érhető el. A tesztcsomag két külön böngészőprofillal, szimulált Durable Object tárolóval ellenőrzi a végpontokat.
+
+
+A `/v1/fridge` külön, képalapú felismerést végez. A válasz javaslat: a kamra csak a felületen jóváhagyott tételekkel bővül. A `/v1/barcode` ellenőrzi a GTIN ellenőrzőszámát, majd a nyilvános forrásból olvassa a termék nevét, márkáját és kiszerelését. [Open Food Facts API](https://openfoodfacts.github.io/openfoodfacts-server/api/ref-v2/)

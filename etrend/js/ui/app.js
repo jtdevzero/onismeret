@@ -772,7 +772,7 @@ function viewPantry() {
     if (!items.length) return '';
     return `<fieldset class="cat"><legend>${catName(c)}</legend><ul>${items.map((i) => `<li><label class="check"><input type="checkbox" data-act="pantry" data-id="${i.id}"${p.has(i.id) ? ' checked' : ''}> ${em(i.emoji)} ${esc(i.name)}</label></li>`).join('')}</ul></fieldset>`;
   }).join('');
-  return `<header class="head">${banner('kamra')}<div><p class="eyebrow">Kamra</p><h1>Mi van otthon?</h1><p class="lead">Jelöld be, ami megvan. A receptek ehhez igazodva rangsorolódnak, a bevásárlólistáról pedig lekerül, amit nem kell megvenni. A fűszerek és az olívaolaj alapkészletnek számítanak.</p></div>
+  return `<header class="head">${banner('kamra')}<div><p class="eyebrow">Kamra</p><h1>Mi van otthon?</h1><div class="acts"><a class="btn" href="#/online/fridge">Alapanyagok felismerése képről</a><a class="btn" href="#/online/barcode">Vonalkódos keresés</a></div><p class="lead">Jelöld be, ami megvan. A receptek ehhez igazodva rangsorolódnak, a bevásárlólistáról pedig lekerül, amit nem kell megvenni. A fűszerek és az olívaolaj alapkészletnek számítanak.</p></div>
       <div class="acts"><button class="btn btn-quiet" data-act="clearpantry">Kamra ürítése</button></div></header>
     <section class="panel"><h2>Smart Fridge · Készletáttekintés</h2><p class="lead">${p.size} megjelölt alapanyag</p><p class="muted">A megadott mennyiségeket az ajánló a háztartás adagjaihoz igazítja. A hiányzó mennyiségadat nem jelent elegendő készletet.</p><div class="acts"><a class="btn" href="#/receptek">Összes recept</a><a class="btn" href="#/mealprep">Meal Prep Studio</a><a class="btn" href="#/premium">Konyhai stúdiók</a><a class="btn btn-quiet" href="#/lista">Bevásárlólista</a></div>${p.size ? `<ul class="stock-list">${[...p].filter(id => ING[id]).map(id => `<li><strong>${esc(ING[id].name)}</strong><label class="field"><span>Mennyiség (g)</span><input type="number" min="1" max="100000" step="any" data-act="stockgrams" data-id="${esc(id)}" value="${esc(String(S.pantryDetails?.[id]?.grams ?? ''))}"></label><label class="field"><span>Lejárati dátum</span><input type="date" data-act="stockexpiry" data-id="${esc(id)}" value="${esc(S.pantryDetails?.[id]?.expiry || '')}"></label><p class="miss stock-expiry-warning"${S.pantryDetails?.[id]?.expiry && S.pantryDetails[id].expiry <= today() ? '' : ' hidden'}>A megadott dátum elérkezett vagy elmúlt. Ellenőrizd a csomagolást.</p></li>`).join('')}</ul>` : '<p class="muted">Még nincs megjelölt alapanyag.</p>'}</section>
     <section class="panel" id="pantry-recommendations"><h2>Ebből főzhetsz</h2>${cook.length ? `<ul class="cooklist">${cook.map(({ r, m, pm, stock }) => `<li><a href="#/recept/${esc(r.id)}">${thumb(r, 'slot-ph')}<span class="slot-t"><span class="slot-n">${esc(r.name)}</span>
@@ -1085,6 +1085,7 @@ function render({ keepFocus = false, keepPosition = false } = {}) {
     $('#nav-more').open = false;
     if (keepPosition) scrollTo(0, y);
     else if (lastRoute !== null) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
+    if (tab === 'online' && ['fridge', 'barcode'].includes(arg)) document.getElementById('cloud-' + arg)?.scrollIntoView();
     if (tab === 'profil' && arg === 'izles') document.getElementById('izles')?.scrollIntoView();
     if (tab !== 'recept') ui.servings = null;
     lastRoute = route;
@@ -1516,6 +1517,11 @@ function storeState(next) {
 }
 
 initCloudStudio({
+  addPantry(ids) {
+    const previous = S.pantry;
+    S.pantry = [...new Set([...previous, ...ids.filter((id) => Object.hasOwn(ING, id))])];
+    if (!commit()) { S.pantry = previous; throw new Error('A kamra mentése nem sikerült.'); }
+  },
   getAIRecipe: intelligence.getAIRecipe,
   getAIReport: intelligence.getAIReport,
   getState: () => S,

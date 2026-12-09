@@ -106,6 +106,31 @@ test('étlapfotó, heti összesítő és receptáttekintés külön, korlátozot
   assert.equal(submitted[2].data[1].image_url.detail, 'high');
 });
 
+test('fridge photo uses the multimodal schema and a GTIN lookup only accepts valid product codes', async () => {
+  const calls = [];
+  const worker = createWorker(async (target, options) => {
+    calls.push(target);
+    if (target.startsWith('https://world.openfoodfacts.org/')) {
+      assert.equal(new URL(target).pathname, '/api/v2/product/3017620422003');
+      assert.match(options.headers['User-Agent'], /Sparhelt/);
+      return Response.json({ product: { product_name: 'Mogyorókrém', brands: 'Teszt', quantity: '350 g' } });
+    }
+    const sent = JSON.parse(options.body);
+    assert.equal(sent.response_format.json_schema.name, 'fridge_photo');
+    assert.equal(sent.messages[1].content[1].type, 'image_url');
+    return Response.json({ choices: [{ message: { content: JSON.stringify({ ingredients: ['Brokkoli'], uncertainty: 'A fiók nem látható.' }) } }] });
+  });
+  const result = await worker.fetch(call('/v1/fridge', 'POST', { image: 'data:image/jpeg;base64,/9j/2Q==' }), { ...env, MODEL: 'provider', OPENAI_API_KEY: 'test-key' });
+  assert.equal(result.status, 200);
+  assert.deepEqual((await result.json()).ingredients, ['Brokkoli']);
+  assert.equal((await worker.fetch(call('/v1/barcode', 'POST', { barcode: '3017620422009' }), env)).status, 400);
+  const known = await worker.fetch(call('/v1/barcode', 'POST', { barcode: '3017620422003' }), env);
+  assert.equal(known.status, 200);
+  assert.deepEqual(await known.json(), { code: '3017620422003', name: 'Mogyorókrém', brands: 'Teszt', quantity: '350 g',
+    source: 'https://world.openfoodfacts.org/product/3017620422003' });
+  assert.equal(calls.length, 2);
+});
+
 test('két készülék titkosított háztartása, elkülönített hozzáférés és verzióütközés', async () => {
   const code = newHouseholdCode();
   const sender = await householdKeys(code);

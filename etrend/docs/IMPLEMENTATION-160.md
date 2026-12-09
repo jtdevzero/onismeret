@@ -32,11 +32,13 @@ Academy: tíz lecke, önálló gyakorlat, ellenőrző kérdés és helyi előreh
 
 Konyhai munkafolyamat: a technológiai lapon a lépések állapota és tervezett időtartama helyben menthető. A kezdési idő megmarad az időtartam módosításakor. 46 egységteszt és Chromium végigjárás.
 
+Készletfelismerés: a hűtőfotóról javasolt alapanyagokat a felhasználó egyenként párosítja a törzshöz. A vonalkódkeresés GS1 ellenőrzőszámot ellenőriz, és nyilvános Open Food Facts adatlapot ad. Mindkét folyamat mockolt Workerrel és Chromiumban tesztelt. 47 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
 |---:|---|---|---|
-| 1 | 1000 minőségi recept | TESTED | 1000 egyedi azonosító; a séma és az összetevőlista tesztelt. Tételes szerkesztői QA nyitott. |
+| 1 | 1000 minőségi recept | PARTIAL | 1000 egyedi azonosítójú rekord, de 219 recept legalább egy másikkal teljesen azonos elkészítési lépéseket használ. Tételes minőségi QA nyitott. |
 | 2 | 200 italrecept | TESTED | 200 azonosító; katalógusteszt. |
 | 3 | Receptfotók | PARTIAL | 169/1000 recepthez rendelt kép. Az öt új illusztráció vizuálisan ellenőrzött. |
 | 4 | Alapanyagtörzs | TESTED | 138 strukturált rekord és adatteszt. |
@@ -96,8 +98,8 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 58 | Autentikus nemzetközi receptek | PARTIAL | 22 ország és Fitnesz. Autentikusság tételes QA-ja nyitott. |
 | 59 | Megosztott háztartási profil | BLOCKED | Az éles háztartási Worker bekötése hiányzik. |
 | 60 | Többtelefonos Food Match | TESTED | Két elkülönített böngészőprofil szavaz közös fogásokra. Éles tároló bekötése nyitott. |
-| 61 | Hűtőfotó-felismerés | NOT_STARTED | Az ételfotó-becslés készételre készült. |
-| 62 | Vonalkódos termékkeresés | NOT_STARTED | Nincs katalógus-integráció. |
+| 61 | Hűtőfotó-felismerés | BLOCKED | Hűtőfotó-alapú felismerés és jóváhagyott kamrafelvétel mockolt végigjárással. Éles AI és Worker hiányzik. |
+| 62 | Vonalkódos termékkeresés | BLOCKED | GTIN-ellenőrzés és Open Food Facts keresés tesztelt mintaválasszal. Éles Worker hiányzik. |
 | 63 | Maradékfelhasználás | PARTIAL | Készletalapú rangsorolás, külön maradékmodell nélkül. |
 | 64 | Heti főzési ütemterv | TESTED | A heti jelentés napokra bontja az ismert időket és elkülöníti a hiányzókat. |
 | 65 | Interaktív főzési asszisztens | IMPLEMENTED | Lépésnavigáció és időzítés a receptlapról. |
@@ -129,7 +131,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 91 | AI-séf személyiség | BLOCKED | Van Worker prompt. Éles AI nincs bekötve. |
 | 92 | Beszélgetéses menütervező | NOT_STARTED | Az AI-séf egyszeri kérést kezel. |
 | 93 | Készletalapú receptgenerálás | PARTIAL | Kamraajánló és AI-séf külön érhető el. |
-| 94 | Fotóalapú alapanyag-felismerés | NOT_STARTED | Nincs alapanyaglistát előállító képfelület. |
+| 94 | Fotóalapú alapanyag-felismerés | BLOCKED | Fénykép alapanyag-javaslatokkal és külön jóváhagyással, mockolt tesztben. Éles AI és Worker hiányzik. |
 | 95 | AI receptadaptáció | NOT_STARTED | Nincs recepthez kapcsolódó AI munkafolyamat. |
 | 96 | Ízpárosítás | PARTIAL | Étel–ital párosítás, alapanyagok közötti modell nélkül. |
 | 97 | Eszközalapú ajánlás | NOT_STARTED | Nincs eszköztörzs. |

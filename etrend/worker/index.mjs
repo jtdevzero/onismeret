@@ -1,5 +1,6 @@
 import { readRecipePage } from './recipe.mjs';
 import { handleGroup } from './groups.mjs';
+import { normalizeBarcode, readProduct } from './product.mjs';
 
 const enc = new TextEncoder();
 const limits = { snapshot: 550_000, request: 850_000, page: 2_500_000 };
@@ -84,12 +85,14 @@ const chefSchema = shape({ title: string, ingredients: array(string), steps: arr
 const scanSchema = shape({ dish: string, ingredients: array(string), minKcal: { type: 'number' }, maxKcal: { type: 'number' }, uncertainty: string });
 const notesSchema = shape({ summary: string, actions: array(string) });
 const menuSchema = shape({ dishes: array(string), uncertainty: string });
+const fridgeSchema = shape({ ingredients: array(string), uncertainty: string });
 const extensionPrompts = {
   quality: 'Ellenőrizd a magyar recept elkészíthetőségét, mennyiségeit és lépéseit. Jelöld a bizonytalan pontokat. Csak a megadott receptet vizsgáld, allergénmentességet ne igazolj.',
   report: 'A kapott heti összesítőből magyarul adj rövid, végrehajtható konyhai javaslatokat. Az áraknál maradj a megadott becslésnél, ismeretlen értékre ne adj konkrét számot.',
+  fridge: 'Sorold fel magyarul a képen egyértelműen látható alapanyagokat vagy csomagolt élelmiszereket. A takart, bizonytalan tételeket és a kép korlátait külön jelezd. Ne állapíts meg fogyaszthatóságot vagy lejáratot a képből.',
   menu: 'Írd ki az étlapfotón olvasható fogásneveket a fotón látható nyelven. Magyarul jelezd a homályos részeket. Olvashatatlan képnél üres listát adj. Ne találj ki összetevőket, árakat, allergéneket vagy fogásokat.',
 };
-const photoKinds = new Set(['scan', 'menu']);
+const photoKinds = new Set(['scan', 'menu', 'fridge']);
 
 const short = (value, cap) => typeof value === 'string' ? value.trim().slice(0, cap) : '';
 const cleanList = (value, count, cap) => Array.isArray(value) ? value.slice(0, count).map((line) => short(line, cap)).filter(Boolean) : [];
@@ -122,11 +125,11 @@ async function aiResult(kind, input, env, fetcher) {
   }
   if (!photo && !question) throw new RequestError(400, 'Írj egy kérdést a séfnek.');
   const content = photo
-    ? [{ type: 'text', text: scan ? 'Becsüld meg a képen látható ételt.' : 'Olvasd el a képen látható étlapot.' },
+    ? [{ type: 'text', text: scan ? 'Becsüld meg a képen látható ételt.' : kind === 'menu' ? 'Olvasd el az étlapot.' : 'Nézd át a látható alapanyagokat.' },
       { type: 'image_url', image_url: { url: image, detail: scan ? 'low' : 'high' } }]
     : question;
-  const schema = scan ? scanSchema : kind === 'menu' ? menuSchema : extension ? notesSchema : chefSchema;
-  const schemaName = { scan: 'food_scan', chef: 'chef_recipe', quality: 'recipe_review', report: 'weekly_insights', menu: 'menu_photo' };
+  const schema = scan ? scanSchema : kind === 'menu' ? menuSchema : kind === 'fridge' ? fridgeSchema : extension ? notesSchema : chefSchema;
+  const schemaName = { scan: 'food_scan', chef: 'chef_recipe', quality: 'recipe_review', report: 'weekly_insights', menu: 'menu_photo', fridge: 'fridge_photo' };
   const response = await fetcher('https://api.openai.com/v1/chat/completions', {
     method: 'POST', signal: AbortSignal.timeout(28_000),
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.OPENAI_API_KEY}` },
@@ -150,10 +153,11 @@ async function aiResult(kind, input, env, fetcher) {
     }
     return { dish, ingredients: cleanList(raw.ingredients, 20, 120), minKcal: Math.round(minKcal), maxKcal: Math.round(maxKcal), uncertainty };
   }
-  if (kind === 'menu') {
+  if (kind === 'menu' || kind === 'fridge') {
+    const field = kind === 'menu' ? 'dishes' : 'ingredients';
     const uncertainty = short(raw?.uncertainty, 500);
-    if (!uncertainty || !Array.isArray(raw?.dishes)) throw new RequestError(502, 'Az AI nem küldött feldolgozható étlapot.');
-    return { dishes: cleanList(raw.dishes, 40, 160), uncertainty };
+    if (!uncertainty || !Array.isArray(raw?.[field])) throw new RequestError(502, 'Az AI nem küldött feldolgozható képelemzést.');
+    return { [field]: cleanList(raw[field], 30, 160), uncertainty };
   }
   if (extension) {
     const summary = short(raw?.summary, 800);
@@ -164,6 +168,20 @@ async function aiResult(kind, input, env, fetcher) {
   const steps = cleanList(raw?.steps, 20, 450), note = short(raw?.note, 400);
   if (!title || !ingredients.length || !steps.length) throw new RequestError(502, 'Az AI nem adott teljes receptötletet.');
   return { title, ingredients, steps, note };
+}
+
+async function lookupProduct(value, fetcher) {
+  const code = normalizeBarcode(value);
+  if (!code) throw new RequestError(400, 'Érvényes GTIN vonalkód szükséges.');
+  const url = new URL('https://world.openfoodfacts.org/api/v2/product/' + code);
+  url.searchParams.set('fields', 'product_name,brands,quantity');
+  const response = await fetcher(url.href, { redirect: 'error', signal: AbortSignal.timeout(10_000),
+    headers: { Accept: 'application/json', 'User-Agent': 'Sparhelt/1 (https://github.com/jtdevzero/onismeret)' } });
+  if (response.status === 404) throw new RequestError(404, 'Ehhez a kódhoz nincs nyilvános termékadat.');
+  if (!response.ok) throw new RequestError(502, 'A termékadatbázis most nem érhető el.');
+  const result = readProduct(await readJson(response, 100_000), code);
+  if (!result) throw new RequestError(404, 'Ehhez a kódhoz nincs nyilvános termékadat.');
+  return result;
 }
 
 export class Household {
@@ -207,7 +225,7 @@ export function createWorker(fetcher = fetch) {
         }
         const isGroupCreate = path === '/v1/groups';
         const groupPath = path.match(/^\/v1\/groups\/([0-9a-f]{32})(?:\/(join|action))?$/);
-        if (!isGroupCreate && !groupPath && !['/v1/sync', '/v1/import', '/v1/chef', '/v1/scan', '/v1/quality', '/v1/report', '/v1/menu'].includes(path)) throw new RequestError(404, 'Ismeretlen végpont.');
+        if (!isGroupCreate && !groupPath && !['/v1/sync', '/v1/import', '/v1/chef', '/v1/scan', '/v1/quality', '/v1/report', '/v1/menu', '/v1/fridge', '/v1/barcode'].includes(path)) throw new RequestError(404, 'Ismeretlen végpont.');
         if (!env.LIMITER) throw new RequestError(503, 'A szolgáltatás nincs konfigurálva.');
         const ip = request.headers.get('CF-Connecting-IP') || 'local';
         if (!(await env.LIMITER.limit({ key: ip })).success) throw new RequestError(429, 'Túl sok kérés. Próbáld később.');
@@ -244,6 +262,7 @@ export function createWorker(fetcher = fetch) {
         const input = await readJson(request, photoKinds.has(path.slice(4)) ? limits.request : path === '/v1/quality' ? 16_000 : 6000);
         const result = path === '/v1/import'
           ? await importRecipe(input?.url, env, fetcher)
+          : path === '/v1/barcode' ? await lookupProduct(input?.barcode, fetcher)
           : await aiResult(path.slice(4), input, env, fetcher);
         return json(result, 200, headers);
       } catch (error) {

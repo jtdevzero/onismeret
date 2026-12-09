@@ -760,11 +760,14 @@ async function openTab(page, tab) {
     recipeInstructions: [{ text: 'Süsd teljesen át a csirkét.' }, { text: 'Párold meg a brokkolit.' }],
   };
   const worker = createWorker(async (url, init) => {
+    if (url.startsWith('https://world.openfoodfacts.org/')) return Response.json({ product: { product_name: 'Teszt mogyorókrém', quantity: '350 g' } });
     if (url === 'https://api.openai.com/v1/chat/completions') {
       const sent = JSON.parse(init.body);
       const response = sent.response_format.json_schema.name === 'menu_photo'
         ? { dishes: ['Hagymaleves'], uncertainty: 'Az apró betűk nem olvashatóak.' }
-        : { summary: '<b>AI javaslat</b>', actions: ['Ellenőrizd a hozzávalókat.'] };
+        : sent.response_format.json_schema.name === 'fridge_photo'
+          ? { ingredients: ['Brokkoli'], uncertainty: 'A fiók takarásban van.' }
+          : { summary: '<b>AI javaslat</b>', actions: ['Ellenőrizd a hozzávalókat.'] };
       return Response.json({ choices: [{ message: { content: JSON.stringify(response) } }] });
     }
 
@@ -798,6 +801,21 @@ async function openTab(page, tab) {
   await menuPhoto.locator('[name=access]').fill('test-fixture-credential');
   await menuPhoto.getByRole('button', { name: 'Étlap beolvasása' }).click();
   await integrated.locator('#cloud-menu-result').getByText('Hagymaleves').waitFor();
+  const fridge = integrated.locator('[data-cloud=fridge]');
+  await fridge.locator('[name=photo]').setInputFiles(path.join(ROOT, 'assets/img/csirke-brokkoli.webp'));
+  await fridge.locator('[name=access]').fill('test-fixture-credential');
+  await fridge.getByRole('button', { name: 'Alapanyagok felismerése' }).click();
+  const confirmFridge = integrated.locator('[data-cloud=save-fridge]');
+  await confirmFridge.locator('[name=ingredient]').selectOption('brokkoli');
+  assert.ok(!(await integrated.evaluate(() => JSON.parse(localStorage.getItem('etrend.v1') || '{}').pantry?.includes('brokkoli'))));
+  await confirmFridge.getByRole('button', { name: 'Jóváhagyott tételek a kamrába' }).click();
+  assert.ok(await integrated.evaluate(() => JSON.parse(localStorage.getItem('etrend.v1')).pantry.includes('brokkoli')));
+  const barcode = integrated.locator('[data-cloud=barcode]');
+  await barcode.locator('[name=barcode]').fill('3017620422003');
+  await barcode.locator('[name=access]').fill('test-fixture-credential');
+  await barcode.getByRole('button', { name: 'Termék keresése' }).click();
+  await integrated.locator('#cloud-barcode-result').getByText('Teszt mogyorókrém', { exact: true }).waitFor();
+
   await integrated.goto(base + '#/intelligence');
   await integrated.getByText('AI receptáttekintés', { exact: true }).click();
   const review = integrated.locator('[data-cloud=quality]');
