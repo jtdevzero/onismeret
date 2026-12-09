@@ -1,0 +1,52 @@
+[
+  {
+    "id": "citromos-tahini",
+    "name": "Citromos tahiniöntet",
+    "servings": 4,
+    "water": 35,
+    "time": 8,
+    "items": [["tahini", 75], ["citromle", 24], ["fokhagyma", 5], ["so", 1]],
+    "steps": ["A tahinit keverd össze a citromlével, finomra reszelt fokhagymával és a sóval. Először besűrűsödik.", "A szobahőmérsékletű vizet részletekben keverd hozzá, amíg az öntet folyékony. Pirított zöldség vagy csicseriborsó mellé tálald."]
+  },
+  {
+    "id": "kapros-skyr",
+    "name": "Kapros skyrmártás",
+    "servings": 4,
+    "time": 12,
+    "items": [["skyr", 220], ["kapor", 15], ["citromle", 16], ["mustar", 8], ["so", 1]],
+    "steps": ["A megmosott kaprot szárítsd le és aprítsd finomra. Keverd simára a skyrt a mustárral és a citromlével.", "Szórd bele a kaprot és a sót, majd hagyd hűtőben összeérni. Sült burgonya vagy hal mellé hidegen add."]
+  },
+  {
+    "id": "gyomberes-mogyoro",
+    "name": "Gyömbéres mogyorómártás",
+    "servings": 4,
+    "water": 70,
+    "time": 10,
+    "items": [["mogyorovaj", 90], ["gyomber", 10], ["szojaszosz", 24], ["limele", 28], ["chilipehely", 1]],
+    "steps": ["A mogyoróvajat a víz felével alacsony lángon keverd lazára. Reszeld bele a gyömbért, majd add hozzá a szójaszószt és a chilit.", "A maradék vízzel állítsd be az állagot. Vedd le a tűzről, és keverd bele a lime-levet. Tofutálhoz vagy roppanós káposztához tálald."]
+  },
+  {
+    "id": "citromos-chimichurri",
+    "name": "Citromos petrezselymes zöldmártás",
+    "servings": 6,
+    "time": 15,
+    "items": [["petrezselyem", 60], ["oregano", 3], ["fokhagyma", 10], ["olivaolaj", 95], ["citromle", 32], ["chilipehely", 1], ["so", 2]],
+    "steps": ["Késsel aprítsd fel a leszárított petrezselymet és a fokhagymát. Tálban keverd össze az oregánóval, chilivel és sóval.", "Öntsd hozzá az olajat és a citromlevet. Pihentesd tíz percig, majd átkeverve kanalazd grillezett fogásra."]
+  },
+  {
+    "id": "paradicsom-kapribogyo",
+    "name": "Kapribogyós paradicsommártás",
+    "servings": 4,
+    "time": 25,
+    "items": [["passata", 500], ["kapribogyo", 36], ["fokhagyma", 12], ["olivaolaj", 22], ["bazsalikom", 12], ["bors", 1]],
+    "steps": ["Az apróra vágott fokhagymát a felmelegített olajon fél percig kavargasd. Öntsd rá a passatát, és gyöngyözve főzd 15 percig.", "A kapribogyót öblítsd át, és a főzés végén add a mártáshoz. Vedd le a lángról, keverd bele a tépett bazsalikomot és a borsot. Tészta vagy sült padlizsán mellé kínáld."]
+  },
+  {
+    "id": "narancsos-vinaigrette",
+    "name": "Narancsos vinaigrette",
+    "servings": 4,
+    "time": 10,
+    "items": [["narancs", 90], ["balzsamecet", 16], ["mustar", 12], ["olivaolaj", 35], ["so", 1]],
+    "steps": ["A megtisztított narancsgerezdeket magozd ki és turmixold simára. Keverd össze az ecettel, mustárral és sóval.", "Az olívaolajat vékony sugárban öntsd a narancsos alaphoz, miközben habverővel kevered. Endívia, rukkola vagy sült cékla mellé kínáld."]
+  }
+]

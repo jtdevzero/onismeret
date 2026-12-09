@@ -652,6 +652,12 @@ async function openTab(page, tab) {
   await studio.getByText('1 / 10 lecke teljesítve').waitFor();
   await studio.reload();
   await studio.getByText('1 / 10 lecke teljesítve').waitFor();
+  await studio.goto(base + '#/sauces');
+  const sauce = studio.locator('section').filter({ has: studio.getByRole('heading', { name: 'Citromos tahiniöntet' }) });
+  await sauce.getByText('Víz · 35 ml').waitFor();
+  await sauce.locator('[data-sauce]').fill('8');
+  await sauce.locator('[data-sauce]').press('Tab');
+  await sauce.getByText('Víz · 70 ml').waitFor();
   await studio.goto(base + '#/idozitok');
   await studio.locator('#kt-name').fill('Sütő');
   await studio.locator('#kt-add').click();

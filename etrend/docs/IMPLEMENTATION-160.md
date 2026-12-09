@@ -34,11 +34,13 @@ Konyhai munkafolyamat: a technológiai lapon a lépések állapota és tervezett
 
 Készletfelismerés: a hűtőfotóról javasolt alapanyagokat a felhasználó egyenként párosítja a törzshöz. A vonalkódkeresés GS1 ellenőrzőszámot ellenőriz, és nyilvános Open Food Facts adatlapot ad. Mindkét folyamat mockolt Workerrel és Chromiumban tesztelt. 47 egységteszt és Chromium végigjárás.
 
+Katalógus: két új, kézzel összeállított ételrecept, a libanoni tabbouleh és a marokkói csirketajine. A hat önálló mártás külön stúdióban van, az 1002 tételes fő receptkatalógustól elkülönítve. 48 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
 |---:|---|---|---|
-| 1 | 1000 minőségi recept | PARTIAL | 1000 egyedi azonosítójú rekord, de 219 recept legalább egy másikkal teljesen azonos elkészítési lépéseket használ. Tételes minőségi QA nyitott. |
+| 1 | 1000 minőségi recept | PARTIAL | 1002 egyedi azonosítójú rekord, de 219 recept legalább egy másikkal teljesen azonos elkészítési lépéseket használ. Tételes minőségi QA nyitott. |
 | 2 | 200 italrecept | TESTED | 200 azonosító; katalógusteszt. |
 | 3 | Receptfotók | PARTIAL | 169/1000 recepthez rendelt kép. Az öt új illusztráció vizuálisan ellenőrzött. |
 | 4 | Alapanyagtörzs | TESTED | 138 strukturált rekord és adatteszt. |
@@ -82,7 +84,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 42 | Breakfast Studio | PARTIAL | Reggeliválogatás. |
 | 43 | Street Food Studio | PARTIAL | Receptválogatás. |
 | 44 | Dessert Studio | PARTIAL | Desszertválogatás. |
-| 45 | Sauce Studio | PARTIAL | Szószos ételek listája. |
+| 45 | Sauce Studio | VERIFIED | Hat külön elkészíthető mártás, a böngésző ellenőrzi az adagméretezést. |
 | 46 | Coffee Studio | PARTIAL | Kávés italkártyák. |
 | 47 | Kitchen Academy | VERIFIED | Tíz gyakorlati lecke, kérdések, visszajelzés és újratöltés után megmaradó haladás. |
 | 48 | Shopping Optimizer | VERIFIED | A Shopping Optimizer a teljes kosarat újraszámolja, a kiválasztott cserét menti. |
@@ -93,7 +95,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 53 | Heti étrendtervezés | TESTED | Célok, kizárások és meglévő tervhelyek. |
 | 54 | Optimalizált bevásárlás | TESTED | Mért mennyiség, kiszerelés, árbecslés és idényjelölés szerinti csere. |
 | 55 | 500 alapanyag | PARTIAL | 138/500. |
-| 56 | 2000 recept | PARTIAL | 1000/2000. |
+| 56 | 2000 recept | PARTIAL | 1002/2000. |
 | 57 | Prémium képek és kártyák | PARTIAL | Kártyák elérhetők; 169 képpel rendelkező recept. |
 | 58 | Autentikus nemzetközi receptek | PARTIAL | 22 ország és Fitnesz. Autentikusság tételes QA-ja nyitott. |
 | 59 | Megosztott háztartási profil | BLOCKED | Az éles háztartási Worker bekötése hiányzik. |
@@ -107,7 +109,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 67 | Prémium receptoldalak | IMPLEMENTED | Editorial receptlap, fotó, műveletek és tápérték. |
 | 68 | Tálalási útmutatók | TESTED | Tálalási útmutató fókuszpontról és textúrákról, gyakorlati feladattal. |
 | 69 | Menthető vacsoraélmények | PARTIAL | Helyi országmenü és esemény; összetett élményterv hiányzik. |
-| 70 | Önálló szószreceptek | NOT_STARTED | A Sauce Studio szószos fogásokat szűr. |
+| 70 | Önálló szószreceptek | VERIFIED | Hat önálló, strukturált mártásrecept számított tápértékkel és adagváltással. |
 | 71 | 500 italrecept | PARTIAL | 200/500. |
 | 72 | Kávé- és teakultúra | PARTIAL | Kávés italkatalógus. |
 | 73 | Pékség és sütés | PARTIAL | Katalógusfogások, dedikált modul nélkül. |
@@ -148,7 +150,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 108 | Szezonális magazin | PARTIAL | Külön szezonális lista és magazinválogatás. |
 | 109 | Brunch Studio | NOT_STARTED | A reggeliválogatás elkülönül. |
 | 110 | Ünnepi menük | NOT_STARTED | Nincs ünnepi menükatalógus. |
-| 111 | 5000 különböző recept | PARTIAL | 1000/5000. A minőségi ellenőrzés nyitott. |
+| 111 | 5000 különböző recept | PARTIAL | 1002/5000. A minőségi ellenőrzés nyitott. |
 | 112 | 1000 italrecept | PARTIAL | 200/1000. |
 | 113 | 1000 ellenőrzött alapanyag | PARTIAL | 138/1000; tételes forrásvalidáció nyitott. |
 | 114 | 50 nemzetközi konyha | PARTIAL | 22 országkonyha és Fitnesz. |
