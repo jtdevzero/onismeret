@@ -1622,7 +1622,7 @@ function viewProfessional() {
   return `<header class="head"><div><p class="eyebrow">Sparhelt · Professional</p><h1>Receptönköltség és árazás</h1><p class="lead">Becsült alapanyagárak, kihozatal és teljes adagonkénti költség.</p></div></header>
   <form id="professional-form" class="panel"><div class="grid2"><label class="field"><span>Recept</span><select name="recipe" required>${recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label>
   ${[['portions','Adagok',10,1,10000,1],['loss','Alapanyagveszteség (%)',0,0,99,0.1],['overhead','Rezsi összesen (Ft)',0,0,100000000,1],['labor','Munkaköltség összesen (Ft)',0,0,100000000,1],['rate','Cél food cost (%)',30,1,100,0.1],['vat','Megadott áfakulcs (%)',0,0,100,0.1]].map(([name,label,value,min,max,step])=>`<label class="field"><span>${label}</span><input name="${name}" type="number" required value="${value}" min="${min}" max="${max}" step="${step}"></label>`).join('')}</div>
-  <button class="btn btn-primary" type="submit">Kalkuláció</button><p class="muted">Az árak becslések. Az áfakulcsot és a költségek nettó/bruttó alapját ellenőrizd; ez nem adótanácsadás.</p></form><section id="professional-result" class="panel" aria-live="polite"></section>`;
+  <button class="btn btn-primary" type="submit">Kalkuláció</button><p class="muted">Az árak becslések. Az áfakulcsot és a költségek nettó/bruttó alapját ellenőrizd; ez nem adótanácsadás.</p></form><section id="professional-result" class="panel" aria-live="polite"></section><section class="panel"><h2>Étlap összeállítása</h2><form id="professional-menu"><label class="field"><span>Étlap címe</span><input name="title" maxlength="100" value="Sparhelt étlap"></label><label class="field"><span>Ételek (több is választható)</span><select name="recipes" multiple size="8" required>${recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" type="submit">Étlap készítése</button></form><div id="professional-menu-result"></div></section>`;
 }
 document.addEventListener('submit',e=>{
   if(e.target.id!=='professional-form')return;
@@ -1634,3 +1634,20 @@ document.addEventListener('submit',e=>{
     out.innerHTML=`<h2>${esc(r.name)}</h2><dl class="stats">${[['Teljes költség',ft(c.total)],['Adagköltség',ft(c.costPerServing)],['Nettó eladási ár / adag',ft(c.netPrice)],['Bruttó eladási ár / adag',ft(c.grossPrice)],['Fedezet / adag',ft(c.contribution)],['Fedezeti hányad',num(c.margin*100,1)+'%'],['Food cost',num(c.actualFoodCostRate*100,1)+'%']].map(([label,value])=>`<div class="stat"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
   } catch {out.textContent='Ellenőrizd a megadott adatokat.';}
 });
+
+function professionalAllergens(r) {
+  return [...new Set(r.items.flatMap(([id])=>ING[id]?.allergens || []))].map(a=>ALLERGENS[a]||a);
+}
+document.addEventListener('submit',e=>{
+  if(e.target.id==='professional-form'){
+    const d=new FormData(e.target),r=byId()[d.get('recipe')],n=Number(d.get('portions')),out=document.getElementById('professional-result');
+    if(!r||!out||!Number.isFinite(n)||n<=0)return;
+    out.insertAdjacentHTML('beforeend',`<section><h2>Technológiai lap · ${num(n)} adag</h2><ul>${r.items.map(([id,g])=>`<li>${esc(ING[id]?.name||id)}: ${esc(fmtAmount(g*n,ING[id]))}</li>`).join('')}</ul><h3>Munkafolyamat</h3><ol>${(r.steps||[]).map(step=>`<li>${esc(step)}</li>`).join('')}</ol><h3>Rögzített allergének</h3><p>${esc(professionalAllergens(r).join(', ')||'Nincs jelölés az adatbázisban')}</p><p class="muted">Nem teljes körű allergénnyilatkozat. Ellenőrizd a termékcímkéket és a keresztszennyeződést.</p></section>`);
+  }
+  if(e.target.id==='professional-menu'){
+    e.preventDefault();const d=new FormData(e.target),map=byId(),rs=d.getAll('recipes').map(id=>map[id]).filter(Boolean),out=document.getElementById('professional-menu-result');
+    if(!out)return;
+    out.innerHTML=`<article id="professional-print-menu"><h2>${esc(d.get('title')||'Étlap')}</h2>${rs.map(r=>`<section><h3>${esc(r.name)}</h3><p>Rögzített allergének: ${esc(professionalAllergens(r).join(', ')||'Nincs jelölés')}</p></section>`).join('')}<p>Az allergénadatok ellenőrzendők.</p></article><button type="button" class="btn" id="professional-print">Étlap nyomtatása</button>`;
+  }
+});
+document.addEventListener('click',e=>{if(e.target.closest('#professional-print'))window.print();});
