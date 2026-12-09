@@ -714,6 +714,7 @@ async function openTab(page, tab) {
   await photoPage.goto(base + '#/online');
   await photoPage.getByRole('heading', { name: 'Szerveres stúdió' }).waitFor();
   assert.ok(await photoPage.getByRole('button', { name: 'Receptötlet kérése' }).isDisabled());
+  assert.ok(await photoPage.getByRole('button', { name: 'Étlap beolvasása' }).isDisabled());
   await photoPage.getByRole('button', { name: 'Új háztartási kód' }).click();
   assert.match(await photoPage.locator('[name=code]').inputValue(), /^[A-Za-z0-9_-]{43}$/);
   await photoPage.close();
@@ -727,7 +728,15 @@ async function openTab(page, tab) {
     recipeIngredient: ['150 g csirkemell', '90 g brokkoli'],
     recipeInstructions: [{ text: 'Süsd teljesen át a csirkét.' }, { text: 'Párold meg a brokkolit.' }],
   };
-  const worker = createWorker(async (url) => {
+  const worker = createWorker(async (url, init) => {
+    if (url === 'https://api.openai.com/v1/chat/completions') {
+      const sent = JSON.parse(init.body);
+      const response = sent.response_format.json_schema.name === 'menu_photo'
+        ? { dishes: ['Hagymaleves'], uncertainty: 'Az apró betűk nem olvashatóak.' }
+        : { summary: '<b>AI javaslat</b>', actions: ['Ellenőrizd a hozzávalókat.'] };
+      return Response.json({ choices: [{ message: { content: JSON.stringify(response) } }] });
+    }
+
     assert.equal(url, upstreamOrigin + '/recept');
     return new Response(`<script type="application/ld+json">${JSON.stringify(recipe)}</script>`, {
       headers: { 'Content-Type': 'text/html' },
@@ -747,10 +756,25 @@ async function openTab(page, tab) {
       ...(incoming.postData() ? { body: incoming.postData() } : {}),
     }), {
       APP_ACCESS_KEY: 'test-fixture-credential', ALLOWED_ORIGINS: new URL(base).origin,
+      OPENAI_API_KEY: 'test-provider-secret', MODEL: 'test-multimodal-model',
       IMPORT_HOSTS: 'recept.example', LIMITER: { limit: async () => ({ success: true }) },
     });
     await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() });
   });
+  await integrated.goto(base + '#/online');
+  const menuPhoto = integrated.locator('[data-cloud=menu]');
+  await menuPhoto.locator('[name=photo]').setInputFiles(path.join(ROOT, 'assets/img/csirke-brokkoli.webp'));
+  await menuPhoto.locator('[name=access]').fill('test-fixture-credential');
+  await menuPhoto.getByRole('button', { name: 'Étlap beolvasása' }).click();
+  await integrated.locator('#cloud-menu-result').getByText('Hagymaleves').waitFor();
+  await integrated.goto(base + '#/intelligence');
+  await integrated.getByText('AI receptáttekintés', { exact: true }).click();
+  const review = integrated.locator('[data-cloud=quality]');
+  await review.locator('[name=recipe]').selectOption('csirke-brokkoli');
+  await review.locator('[name=access]').fill('test-fixture-credential');
+  await review.getByRole('button', { name: 'AI-elemzés kérése' }).click();
+  await integrated.locator('#cloud-quality-result').getByText('<b>AI javaslat</b>', { exact: true }).waitFor();
+  assert.equal(await integrated.locator('#cloud-quality-result b').count(), 0);
   await integrated.goto(base + '#/online');
   const importForm = integrated.locator('[data-cloud=import]');
   await importForm.locator('[name=url]').fill(upstreamOrigin + '/recept');

@@ -5,18 +5,24 @@ import { shoppingList, costSummary } from '../core/shopping.js';
 import { weeklyInsights } from '../core/weekly-insights.js';
 import { $, esc, num } from './dom.js';
 import { validExpiry } from './store.js';
+import { intelligenceCloudForm } from './cloud-studio.js';
 
 export function createIntelligence({ getState, getIngredients, getRecipes, nPortions, today, commit, ft, root }) {
   let stations = 1;
   const amount = (grams) => grams === null ? 'Ismeretlen' : `${num(grams, 1)} g`;
 
-  function weeklyView() {
+  function weeklyData() {
     const { plan, pantry, pantryDetails } = getState();
     const recipes = getRecipes();
     const rows = shoppingList(plan, recipes, getIngredients(), nPortions(), new Set(pantry), pantryDetails, today(),
       { assumeUnmeasuredStock: false });
     const report = weeklyInsights(plan, recipes, SLOTS, rows, stations);
     const costs = costSummary(rows, report.plannedMeals, nPortions());
+    return { rows, report, costs };
+  }
+
+  function weeklyView() {
+    const { rows, report, costs } = weeklyData();
     const missingTimes = report.days.reduce((total, day) => total + day.unknownTimes, 0);
     return `<section class="panel" id="intelligence-weekly">
       <h2>Heti jelentés</h2>
@@ -68,15 +74,16 @@ export function createIntelligence({ getState, getIngredients, getRecipes, nPort
   }
 
   function view() {
+    const options = Object.values(getRecipes()).map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
     return `<header class="head"><h1>Sparhelt Intelligence</h1><p>Heti tervezés és receptellenőrzés a készülékeden.</p></header>
-      ${weeklyView()}${wasteView()}
+      ${weeklyView()}${intelligenceCloudForm('report')}${wasteView()}
       <section class="panel"><h2>Receptellenőrzés és tápérték</h2>
         <form id="intelligence-check" data-intelligence="quality"><label class="field"><span>Recept</span><select name="recipe">
-          ${Object.values(getRecipes()).map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}
+          ${options}
         </select></label><button class="btn" type="submit">Elemzés</button></form>
         <div id="intelligence-result" aria-live="polite"></div>
-        <p><a class="btn" href="#/online">AI-ételfotó becslése</a></p>
-      </section>`;
+        <p><a class="btn" href="#/online">Ételfotó és étlapfotó elemzése</a></p>
+      </section>${intelligenceCloudForm('quality', `<label class="field"><span>Recept</span><select name="recipe">${options}</select></label>`)}`;
   }
 
   function updateWaste(entries) {
@@ -138,5 +145,19 @@ export function createIntelligence({ getState, getIngredients, getRecipes, nPort
       <p>${m ? `Számított tápérték adagonként: ${num(m.kcal)} kcal, ${num(m.p, 1)} g fehérje, ${num(m.c, 1)} g szénhidrát és ${num(m.f, 1)} g zsír.` : 'A számításhoz szükséges tápértékadat vagy mennyiség hiányzik.'}</p>`;
   });
 
-  return { view };
+  function getAIReport() {
+    const { report, costs } = weeklyData();
+    if (!report.plannedMeals) return null;
+    const { plannedMeals, totalMinutes, parallelMinutes, missingStock, unknownStock } = report;
+    return { plannedMeals, totalMinutes, parallelMinutes, missingStock, unknownStock, basket: costs.basket + costs.staples };
+  }
+
+  function getAIRecipe(id) {
+    const recipes = getRecipes(), ingredients = getIngredients();
+    if (!Object.hasOwn(recipes, id)) return null;
+    const { name: title, items, steps } = recipes[id];
+    return { title, ingredients: items.map(([ingredient, grams]) => `${grams} g ${ingredients[ingredient].name}`), steps };
+  }
+
+  return { view, getAIReport, getAIRecipe };
 }

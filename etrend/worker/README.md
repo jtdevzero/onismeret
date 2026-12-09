@@ -1,6 +1,6 @@
 # Étrend szerver
 
-A GitHub Pages továbbra is kiszolgálja az Étrend felületét és a helyi adatokat. Ez a különálló Cloudflare Worker az AI-séf, a Food Scanner, a receptimport és a háztartási felhőmentés végpontjait adja. Az alkalmazás alapértelmezett konfigurációjában a Worker címe üres, így az Étrend sem receptlinket, sem képet, sem háztartási adatot nem küld ki.
+A GitHub Pages továbbra is kiszolgálja az Étrend felületét és a helyi adatokat. Ez a különálló Cloudflare Worker az AI-séf, a Food Scanner, az étlapfotó, a receptáttekintés, a heti AI-javaslatok, a receptimport és a háztartási felhőmentés végpontjait adja. Az alkalmazás alapértelmezett konfigurációjában a Worker címe üres, így az Étrend sem receptlinket, sem képet, sem háztartási adatot nem küld ki.
 
 ## Ellenőrzés és éles bekötés
 
@@ -16,3 +16,12 @@ A Cloudflare titkai között két külön érték van.
 Az `IMPORT_HOSTS` a támogatott külső webhelyeket sorolja fel. A receptoldalnak publikus `schema.org/Recipe` JSON-LD leírást kell biztosítania. A Worker az átirányítások minden állomását ugyanazzal a listával ellenőrzi. Az importálóban a forrás hozzávalói szövegesek, a mentés előtt az egy adaghoz tartozó mennyiségeket és a katalógus megfelelő alapanyagait a felhasználó erősíti meg.
 
 A háztartási kódot a böngésző hozza létre. A mentés AES-GCM titkosítást kap még a készüléken, a Workerhez elkülönített hozzáférési azonosító és titkosított adat jut el. A verzióellenőrzés megakadályozza, hogy két készülék észrevétlenül felülírja egymás módosítását. A napló, a személyes egészségi beállítások, a képek és a szolgáltatói kulcs kívül maradnak a megosztott mentésen. A háztartási kód birtokosai a közös mentéshez hozzáférnek, ezért a kódot a résztvevők között oszd meg.
+
+
+## Intelligence kérések
+
+- A `/v1/menu` étlapfotó olvasható fogásneveit és a bizonytalanságot adja vissza. A böngésző mérethatáron belüli JPEG-et küld.
+- A `/v1/quality` kizárólag a kiválasztott receptből készít opcionális visszajelzést.
+- A `/v1/report` számértékeket kap a heti tervről és a kosárról. Helyben a jelentés szerver nélkül is működik.
+
+A szerver a konfigurált képértésre képes modellel, szigorú JSON-sémával küldi a kéréseket. Az OpenAI végpont referencia és a képbemenet formátuma a hivatalos dokumentációban ellenőrizhető. [Chat Completions](https://platform.openai.com/docs/api-reference/chat/create) · [Képbemenet](https://platform.openai.com/docs/guides/images-vision)

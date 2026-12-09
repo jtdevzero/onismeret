@@ -1489,6 +1489,8 @@ function storeState(next) {
 }
 
 initCloudStudio({
+  getAIRecipe: intelligence.getAIRecipe,
+  getAIReport: intelligence.getAIReport,
   getState: () => S,
   getIngredients: () => INGS,
   applyHousehold(snapshot) {

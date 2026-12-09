@@ -20,6 +20,16 @@ const access = () => '<label class="field"><span>Étrend szerver-hozzáférés</
 const disabledReason = () => origin ? '' : '<p class="muted" role="status">Az éles Étrend-szerver még nincs bekötve.</p>';
 const submit = (label) => `<button class="btn btn-primary"${origin ? '' : ' disabled'}>${label}</button><p class="muted" role="status"></p>`;
 
+export function intelligenceCloudForm(kind, fields = '') {
+  const title = kind === 'report' ? 'Heti AI-javaslatok' : 'AI receptáttekintés';
+  const notice = kind === 'report'
+    ? 'A kérés csak a tervezés számszerű összesítését küldi el.'
+    : 'Az általad kiválasztott recept neve, hozzávalói és lépései az AI-szolgáltatóhoz kerülnek.';
+  return `<details class="panel"><summary>${title}</summary><p>${notice}</p>${disabledReason()}
+    <form data-cloud="${kind}">${fields}${access()}${submit('AI-elemzés kérése')}</form>
+    <div id="cloud-${kind}-result" aria-live="polite"></div></details>`;
+}
+
 export function viewCloudStudio() {
   return `<header class="head"><h1>Szerveres stúdió</h1></header>
     ${disabledReason()}
@@ -29,6 +39,9 @@ export function viewCloudStudio() {
     <section class="panel"><h2>AI Food Scanner</h2><p>A kép az Étrend szerveréhez és az AI-szolgáltatóhoz kerül. A becsült energiatartományt ellenőrizd az adag lemérésével.</p>
       <form data-cloud="scan"><label class="field"><span>Ételfotó</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
       ${access()}${submit('Becslés kérése')}</form><div id="cloud-scan-result"></div></section>
+    <section class="panel"><h2>Étlapfotó-elemzés</h2><p>A kép az AI-szolgáltatóhoz kerül. Olvasható fogásneveket kapsz és jelzést a bizonytalan részekről.</p>
+      <form data-cloud="menu"><label class="field"><span>Étlapfotó</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
+      ${access()}${submit('Étlap beolvasása')}</form><div id="cloud-menu-result" aria-live="polite"></div></section>
     <section class="panel"><h2>Külső recept importálása</h2><p>A szerver a konfigurált webhelyek strukturált receptadatait olvassa. Mentés előtt párosítsd a hozzávalókat az Étrend alapanyagaival.</p>
       <form data-cloud="import"><label class="field"><span>Receptlink (HTTPS)</span><input name="url" type="url" maxlength="2000" required></label>
       ${access()}${submit('Recept beolvasása')}</form><div id="cloud-import-result"></div></section>
@@ -52,11 +65,11 @@ async function request(path, { method = 'POST', token, data } = {}) {
   return result;
 }
 
-async function scanPhoto(file) {
+async function scanPhoto(file, maxSize = 960) {
   if (!/^image\/(?:jpeg|png|webp|avif)$/.test(file?.type || '') || file.size > 15 * 1024 * 1024) throw new Error('Legfeljebb 15 MB-os képet válassz.');
   const image = await createImageBitmap(file);
   try {
-    const scale = Math.min(1, 960 / Math.max(image.width, image.height));
+    const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(image.width * scale));
     canvas.height = Math.max(1, Math.round(image.height * scale));
@@ -64,7 +77,11 @@ async function scanPhoto(file) {
     surface.fillStyle = '#fff';
     surface.fillRect(0, 0, canvas.width, canvas.height);
     surface.drawImage(image, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL('image/jpeg', 0.73);
+    for (const quality of [0.8, 0.67, 0.54, 0.42]) {
+      const encoded = canvas.toDataURL('image/jpeg', quality);
+      if (encoded.length <= 780_000) return encoded;
+    }
+    throw new Error('Az ételfotó tömörítve is túl nagy. Válassz kisebb képet.');
   } finally { image.close(); }
 }
 
@@ -86,7 +103,7 @@ function showImport(target, recipe, ingredients) {
 
 export function forgetCloudHousehold() { keys = null; revision = null; session++; }
 
-export function initCloudStudio({ getState, applyHousehold, getIngredients, saveRecipe }) {
+export function initCloudStudio({ getState, applyHousehold, getIngredients, saveRecipe, getAIRecipe, getAIReport }) {
   document.addEventListener('click', (event) => {
     const button = event.target.closest('#cloud-code');
     if (!button) return;
@@ -160,8 +177,17 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
         return notice(form, 'A titkosított mentés felkerült.');
       }
       const token = fields.get('access').trim();
-      const data = kind === 'scan' ? { image: await scanPhoto(fields.get('photo')) }
-        : kind === 'chef' ? { question: fields.get('question') } : { url: fields.get('url') };
+      let data;
+      switch (kind) {
+        case 'scan': case 'menu':
+          data = { image: await scanPhoto(fields.get('photo'), kind === 'menu' ? 1700 : 960) };
+          break;
+        case 'chef': data = { question: fields.get('question') }; break;
+        case 'quality': data = getAIRecipe(fields.get('recipe')); break;
+        case 'report': data = getAIReport(); break;
+        case 'import': data = { url: fields.get('url') }; break;
+      }
+      if (!data) throw new Error('Az elemzéshez adj meg egy receptet vagy töltsd ki a heti tervet.');
       if (!form.isConnected) return;
       const result = await request(kind, { token, data });
       if (!form.isConnected) return;
@@ -170,6 +196,8 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
       if (kind === 'import') showImport(target, result, getIngredients());
       if (kind === 'chef') target.innerHTML = `<h3>${esc(result.title)}</h3><ul>${lines(result.ingredients)}</ul><ol>${lines(result.steps)}</ol><p>${esc(result.note)}</p>`;
       if (kind === 'scan') target.innerHTML = `<h3>${esc(result.dish)}</h3><p>${result.maxKcal ? `Becsült érték: ${esc(String(result.minKcal))}–${esc(String(result.maxKcal))} kcal.` : 'A kép alapján nincs értékelhető becslés.'}</p><ul>${lines(result.ingredients)}</ul><p>${esc(result.uncertainty)}</p>`;
+      if (kind === 'menu') target.innerHTML = `<h3>Étlap · felismert fogások</h3><ul>${lines(result.dishes)}</ul><p>${esc(result.uncertainty)}</p>`;
+      if (kind === 'quality' || kind === 'report') target.innerHTML = `<h3>AI-elemzés</h3><p>${esc(result.summary)}</p><ul>${lines(result.actions)}</ul>`;
       notice(form, '');
     } catch (error) {
       notice(form, error instanceof Error ? error.message : 'A kérés sikertelen.');

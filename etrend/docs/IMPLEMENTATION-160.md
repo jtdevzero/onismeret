@@ -16,6 +16,8 @@ Intelligence: helyi heti jelentés, készlet-előrejelzés, független főzőhel
 
 Professional: külön felületi modul, egyetlen kalkulátor-űrlaphandler, nettó és bruttó beszállítói árak, dátumos árdiagram, verziózott helyi mentés, technológiai lap és nyomtatható étlap. Az allergénkategóriák forrása az [1169/2011/EU rendelet II. melléklete](https://eur-lex.europa.eu/eli/reg/2011/1169/oj), ellenőrzés a [hivatalos jogszabálytükörben](https://www.legislation.gov.uk/eur/2011/1169/annex/II). A szulfitküszöb 10 mg/kg vagy 10 mg/l összes SO₂ fogyasztásra kész állapotban. A termékspecifikus küszöbértékekhez és kivételekhez tételes bizonyíték kell. Az egységteszt és Chromium végigjárás sikeres, 37 automatikus egységteszttel.
 
+AI: az étlapfotó, a receptáttekintés és a heti javaslat ugyanazon a Workeren fut. A kulcs csak a Workeren használható, a heti kérés csak a tervezés számszerű mezőit kapja meg. A szolgáltató mockolt, az éles origin továbbra is üres. 38 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -170,13 +172,13 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 148 | Privát csoportok | NOT_STARTED | Háztartási megosztott kód van, visszavonható tagság nincs. |
 | 149 | Vacsoraest-szervező | PARTIAL | Helyi eseménylista és állapotváltás. |
 | 150 | Valós idejű szinkron | NOT_STARTED | A kézi szinkron verzióütközést jelez, élő folyamat nélkül. |
-| 151 | Receptminőség-ellenőrzés | PARTIAL | Szabályalapú receptellenőrzés és regressziós teszt működik. Az opcionális AI áttekintés nyitott. |
+| 151 | Receptminőség-ellenőrzés | TESTED | Szabályalapú ellenőrzés és választható AI receptáttekintés, escape-elt mock válasszal böngészőben. Éles próba függőben. |
 | 152 | Tápértékbecslés | TESTED | Az alapanyag-adatokból számított értéket jelöli, a hiányos adatoknál elhagyja. Külön mockolt AI becslés. |
 | 153 | Bevásárlási ajánlások | TESTED | A helyi előrejelzés a tervet, mért készletet, kiszerelést és katalógusárat használja. |
 | 154 | Szezonális költségoptimalizálás | NOT_STARTED | Szezonális ajánló és költségkalkuláció külön működik. |
 | 155 | Pazarlási statisztika | VERIFIED | Külön pazarlásnapló, hét napos összesítés, hozzáadás, megőrzés és törlés Chromiumban. |
 | 156 | Főzési idő optimalizálása | PARTIAL | Szabadon választható független főzőhelyek, receptenkénti ütemezéssel. Receptlépés-függőség még nincs. |
-| 157 | Étlapfotó-elemzés | NOT_STARTED | A Worker képes ételfotót becsülni; étlapfotó séma hiányzik. |
+| 157 | Étlapfotó-elemzés | BLOCKED | Az étlapfotó-végpont és a teljes mockolt űrlap tesztelt. Éles Worker és OpenAI hozzáférés hiányzik. |
 | 158 | Hangvezérelt asszisztens | PARTIAL | Főzőmód parancsokkal; engedély- és időzítőkezelés hiányos. |
 | 159 | Készlet-előrejelzés | TESTED | A készletjelentés kimutatja a mért készletet, a hiányt, a maradékot és az ismeretlen mennyiséget. |
-| 160 | Heti AI-jelentés | PARTIAL | A helyi jelentés tesztelt és használható. Az opcionális AI kiegészítés és az éles Worker nyitott. |
+| 160 | Heti AI-jelentés | TESTED | Helyi jelentés és opcionális, számszerű összesítőből dolgozó AI-kiegészítés. Éles próba függőben. |

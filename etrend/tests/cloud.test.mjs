@@ -81,6 +81,31 @@ test('AI-végpontok korlátai, szolgáltatóhívás és hibás válaszok kezelé
   assert.equal(limited.status, 429);
 });
 
+test('étlapfotó, heti összesítő és receptáttekintés külön, korlátozott AI-bemenetet használ', async () => {
+  const submitted = [];
+  const client = createWorker(async (target, options) => {
+    const sent = JSON.parse(options.body);
+    const kind = sent.response_format.json_schema.name;
+    submitted.push({ kind, data: sent.messages[1].content });
+    const parsed = kind === 'menu_photo'
+      ? { dishes: ['Hagymaleves'], uncertainty: 'A képaláírás elmosódott.' }
+      : { summary: 'Tervezési összefoglaló', actions: ['Pontosítsd a készletet.'] };
+    return Response.json({ choices: [{ message: { content: JSON.stringify(parsed) } }] });
+  });
+  const configured = { ...env, MODEL: 'provider-model', OPENAI_API_KEY: 'provider-fixture' };
+  const quality = await client.fetch(call('/v1/quality', 'POST', { title: 'Leves', ingredients: ['200 g burgonya'], steps: ['Főzd.'] }), configured);
+  assert.equal(quality.status, 200);
+  assert.deepEqual((await quality.json()).actions, ['Pontosítsd a készletet.']);
+  const report = { plannedMeals: 3, totalMinutes: 45, parallelMinutes: 30, missingStock: 1, unknownStock: 2, basket: 2000 };
+  assert.equal((await client.fetch(call('/v1/report', 'POST', { ...report, diary: 'sensitive' }), configured)).status, 200);
+  assert.deepEqual(JSON.parse(submitted[1].data), report);
+  assert.equal((await client.fetch(call('/v1/report', 'POST', { ...report, basket: -1 }), configured)).status, 400);
+  const photo = await client.fetch(call('/v1/menu', 'POST', { image: 'data:image/jpeg;base64,/9j/2Q==' }), configured);
+  assert.equal(photo.status, 200);
+  assert.deepEqual((await photo.json()).dishes, ['Hagymaleves']);
+  assert.equal(submitted[2].data[1].image_url.detail, 'high');
+});
+
 test('két készülék titkosított háztartása, elkülönített hozzáférés és verzióütközés', async () => {
   const code = newHouseholdCode();
   const sender = await householdKeys(code);
