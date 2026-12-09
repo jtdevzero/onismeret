@@ -107,14 +107,24 @@ export function createProfessional({ getRecipes, getIngredients, today, root }) 
 
   function allergenMatrix(recipes) {
     const ingredients = getIngredients();
-    return `<div class="table-scroll professional-matrix" tabindex="0" aria-label="Allergénmátrix">
-      <h3>Allergénmátrix</h3><table>
-      <thead><tr><th scope="col">Étel</th>${Object.values(PROFESSIONAL_ALLERGENS).map((name) => `<th scope="col">${name}</th>`).join('')}</tr></thead>
-      <tbody>${recipes.map((recipe) => `<tr><th scope="row">${esc(recipe.name)}</th>${Object.values(professionalAllergens(recipe, ingredients))
-        .map((status) => `<td>${statusNames[status]}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    const names = Object.values(PROFESSIONAL_ALLERGENS);
+    const entries = recipes.map((recipe) => ({ recipe, allergens: professionalAllergens(recipe, ingredients) }));
+    const byStatus = (allergens, status) => Object.entries(allergens).filter(([, value]) => value === status)
+      .map(([id]) => PROFESSIONAL_ALLERGENS[id]).join(', ');
+    return `<section class="professional-allergens">
+      <h3>Allergénmátrix</h3><div class="table-scroll professional-matrix" tabindex="0" aria-label="Allergénmátrix"><table>
+      <thead><tr><th scope="col">Étel</th>${names.map((name) => `<th scope="col">${name}</th>`).join('')}</tr></thead>
+      <tbody>${entries.map(({ recipe, allergens }) => `<tr><th scope="row">${esc(recipe.name)}</th>${Object.values(allergens)
+        .map((status) => `<td>${statusNames[status]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="professional-allergen-print">
+        ${entries.map(({ recipe, allergens }) => `<section><h4>${esc(recipe.name)}</h4><dl>
+          <div><dt>Jelölt allergének</dt><dd>${byStatus(allergens, 'present') || 'Nincs rögzített jelölés'}</dd></div>
+          <div><dt>Nyomokban előfordulhat</dt><dd>${byStatus(allergens, 'cross-contact') || 'Nincs rögzített adat'}</dd></div>
+          <div><dt>Adat nélkül</dt><dd>${byStatus(allergens, 'unknown') || '—'}</dd></div>
+        </dl></section>`).join('')}</div>
       <p>A konyhai keresztszennyeződés nincs felmérve. Az allergénnyilatkozathoz ellenőrizd a termékcímkéket és a konyhai folyamatot.
         <a href="${ALLERGEN_SOURCE}" target="_blank" rel="noopener noreferrer">1169/2011/EU rendelet, II. melléklet</a></p>
-    </div>`;
+    </section>`;
   }
 
   function savedMenuView() {

@@ -42,6 +42,8 @@ Gasztronómiai atlasz: 22 ország, önálló kulináris összefoglalók, térké
 
 Menüstúdiók: Fine Dining, öt- és hétfogásos menü, degusztáció, brunch, Street Food Festival és ünnepi menü. Az előnézet ismert katalógusárból és vendégszámból számol. A Professional mentés külön kriptográfiai névteret és szűrt adattartalmat használ. A második böngésző ugyanazzal a kóddal visszatöltötte a próbamentést a szimulált Workerről. 51 egységteszt és Chromium végigjárás.
 
+Nyomtatási QA: a technológiai lap és az étlap A4-es PDF-ben is ellenőrzött. Az étlap nyomtatásban fogásonként sorolja a jelölt, a nyomokban előforduló és az adat nélküli allergéneket. A böngészős mátrix 14 kategóriája külön táblázatban marad.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -183,7 +185,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 135 | Beszállítói ártörténet | VERIFIED | Nettósított Ft/kg egységár, dátumos grafikon és korábbi ársor. |
 | 136 | Nagyüzemi adagkalkuláció | TESTED | Tíz adag és veszteségi szorzó végigtesztelve. |
 | 137 | Technológiai receptúrák | TESTED | Kalkulációból elkészítési lépések és veszteséget tartalmazó beszerzési lista. Nyomtatási cél ellenőrizve. |
-| 138 | Allergénmátrix | PARTIAL | Az EU II. melléklet 14 kategóriája, jelölt és ismeretlen adatok, opcionális beszállítói nyomok. Tételes termékcímke- és konyhai felmérés hiányzik. |
+| 138 | Allergénmátrix | PARTIAL | Az EU II. melléklet 14 kategóriája, jelölt és ismeretlen adatok, opcionális beszállítói nyomok. A nyomtatás fogásonként jelöl. Tételes termékcímke- és konyhai felmérés hiányzik. |
 | 139 | Konyhai munkafolyamatok | TESTED | Receptlépéshez tervezett idő, feladatállapot, kezdési idő és későbbi visszaolvasás. |
 | 140 | Nyomtatható étlap | TESTED | Helyben menthető, visszanyitható és nyomtatható étlap, böngészős regresszióval. |
 | 141 | Megosztott szakácskönyvek | IMPLEMENTED | Tagok közös könyveket hozhatnak létre és katalógusrecepteket adhatnak hozzá. Éles próba nyitott. |

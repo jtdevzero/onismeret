@@ -635,6 +635,15 @@ async function openTab(page, tab) {
   await studio.getByRole('button', { name: 'Teszt étlap' }).click();
   await studio.getByRole('columnheader', { name: 'Csillagfürt' }).waitFor();
   assert.equal(await studio.locator('#professional-print-menu th[scope=col]').count(), 15);
+  await studio.evaluate(() => { document.body.dataset.printSection = 'professional-print-menu'; });
+  await studio.emulateMedia({ media: 'print' });
+  assert.equal(await studio.locator('.professional-matrix').isVisible(), false);
+  assert.equal(await studio.locator('.professional-allergen-print section').count(), 2);
+  assert.ok(await studio.locator('.professional-allergen-print section').first().isVisible());
+  assert.match(await studio.locator('.professional-allergen-print').innerText(), /Csillagfürt/);
+  await studio.emulateMedia({ media: 'screen' });
+  await studio.evaluate(() => { delete document.body.dataset.printSection; });
+
   await supplierRow.getByRole('button', { name: 'Szerkesztés' }).click();
   await supplier.locator('[name=price]').fill('2540');
   await supplier.getByRole('button', { name: 'Ár módosítása' }).click();
