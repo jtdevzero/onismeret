@@ -687,7 +687,9 @@ async function openTab(page, tab) {
   await integrated.locator('#cook-mode-step').waitFor();
   await integrated.getByRole('button', { name: 'Következő lépés' }).click();
   await integrated.reload();
-  assert.ok(await integrated.getByRole('button', { name: 'Főzés folytatása' }).isVisible());
+  await integrated.getByRole('button', { name: 'Főzés folytatása' }).click();
+  await integrated.locator('.cook-mode progress[value="2"]').waitFor();
+  assert.equal(await integrated.locator('#cook-mode-step').innerText(), 'Párold meg a brokkolit.');
   await integrated.close();
 
   // A böngésző beszédfelismerési eseményeinek kezelése. Fizikai mikrofon nincs a CI környezetében.
