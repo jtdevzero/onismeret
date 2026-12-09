@@ -248,6 +248,17 @@ test('országmenük: három különböző fogás, desszerttel, ha van', async ()
   assert.equal(validCountryMenu(['salata', 'csirke', 'salata'], new Set(menu)), false);
 });
 
+test('a vendégmenü-link megőrzi a címet és a létszámot, hibás fogásokat elutasít', async () => {
+  const { readGuestMenu, writeGuestMenu } = await import('../js/core/menus.js');
+  const ids = ['kapros-leves', 'sult-csirke', 'malna-krem'];
+  const eligible = new Set(ids);
+  const menu = { ids, guests: 8, title: 'Vacsora & kert' };
+  assert.deepEqual(readGuestMenu(new URLSearchParams(writeGuestMenu(menu)), eligible), menu);
+  for (const invalid of [{ ...menu, guests: 0 }, { ...menu, guests: 41 }, { ...menu, ids: [ids[0], ids[0], ids[2]] }, { ...menu, ids: [...ids.slice(0, 2), 'masik-konyha'] }]) {
+    assert.equal(readGuestMenu(new URLSearchParams(writeGuestMenu(invalid)), eligible), null);
+  }
+});
+
 test('megjelenés, országmenü és Tányérpiszkozat visszatöltése', async () => {
   const { sanitize } = await import('../js/ui/store.js');
   const result = sanitize({

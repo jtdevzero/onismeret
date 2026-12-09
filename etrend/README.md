@@ -7,8 +7,8 @@ Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú r
 - **Heti terv:** 7 nap × 4 étkezés, napi és heti makrók a célhoz mérve, automatikus kitöltés a kizárások és a célok szerint. A Mai ajánlat a közép-európai szezonalitást, a kamrát és a kedvenceket veszi figyelembe, és üres ebéd- vagy vacsorahelyre adható.
 - **Napló:** kalóriaszámláló; a tervből egy koppintással, receptből, alapanyagból vagy kézzel beírva naplózható az étel, napi összesítővel, vízfogyasztással és 7 napos diagrammal.
 - **Ma.** A naplózott energia, a makrók, a víz és a mai terv egy nézetben. Innen a tervezett étkezést és egy pohár vizet is közvetlenül naplózhatsz.
-- **Recepttár.** 200 recept 22 országból és a Fitnesz válogatás. Az ékezetfüggetlen keresés a fogás nevét, a konyhát és az alapanyagokat is figyeli. A Főzőmód egyenként mutatja a lépéseket, a kiválasztott adaghoz igazított mennyiségekkel.
-- **Bár.** 40 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. A Bárkóstoló ízvilág szerint mutat egy alkoholos és egy alkoholmentes italt egymás mellett. Az italok naplózhatók, a bulikalkulátor az alkoholmentes italok megadott arányával számol.
+- **Recepttár.** 226 recept 22 országból és a Fitnesz válogatás. A fotós országválasztó, a Legújabb rendezés és az ékezetfüggetlen kereső segít a böngészésben. A recepteket a találati kártyáról is elmentheted a kedvencek közé. A Főzőmód a receptlap tetejéről indítható.
+- **Bár.** 44 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. A Bárkóstoló öt ízvilágban mutat egymás mellett egy alkoholos és egy alkoholmentes italt. Az italok naplózhatók, a bulikalkulátor az alkoholmentes italok megadott arányával számol.
 - **Kamra:** az otthon lévő alapanyagok bejelölése; a receptek aszerint rangsorolódnak, mennyi hiányzik hozzájuk.
 - **Tányér:** saját étel összerakása alapanyagokból, élő makróösszesítéssel; a mentett étel a tervbe is betehető.
 - **Bevásárlólista:** a heti tervből összesítve, a háztartás létszámára skálázva, bolti kiszerelésre kerekítve, a kamra levonásával; megosztható, másolható, nyomtatható.

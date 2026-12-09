@@ -2,7 +2,7 @@
 import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { ACTIVITY, GOALS } from '../core/nutrition.js';
-import { validCountryMenu } from '../core/menus.js';
+import { validCountryMenu, validGuestCount, guestMenuTitle, MAX_MENU_GUESTS } from '../core/menus.js';
 
 const KEY = 'etrend.v1';
 export const THEMES = { light: 'Világos', dark: 'Esti bisztró', system: 'Rendszer szerint' };
@@ -16,7 +16,7 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', countryMenus: {}, plateDraft: emptyPlateDraft(),
+    theme: 'light', countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -54,12 +54,27 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     })).filter((c) => /^sajat-\d+$/.test(c.id) && c.items.length && c.meals.length);
   }
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
+  const cook = raw.cookDraft;
+  if (recipeIds.has(cook?.id)) {
+    const time = Date.now();
+    const endsAt = Number.isSafeInteger(cook.endsAt) && cook.endsAt > 0 && cook.endsAt <= time + 180 * 60_000 ? cook.endsAt : null;
+    d.cookDraft = {
+      id: cook.id, index: Math.trunc(numIn(cook.index, 0, 100, 0)),
+      servings: numIn(cook.servings, 0.25, MAX_MENU_GUESTS, 1),
+      checked: strs(cook.checked, (id) => ingIds.has(id)),
+      endsAt, timerStep: Math.trunc(numIn(cook.timerStep, 0, 100, 0)),
+    };
+  }
   d.favoriteRecipes = strs(raw.favoriteRecipes, (id) => ok.has(id));
   d.favoriteDrinks = strs(raw.favoriteDrinks, (id) => drinkIds.has(id));
   if (typeof raw.theme === 'string' && Object.hasOwn(THEMES, raw.theme)) d.theme = raw.theme;
   for (const [country, eligible] of countryRecipes) {
     const ids = raw.countryMenus?.[country];
-    if (validCountryMenu(ids, eligible)) d.countryMenus[country] = [...ids];
+    if (validCountryMenu(ids, eligible)) {
+      d.countryMenus[country] = [...ids];
+      const settings = raw.guestSettings?.[country];
+      if (settings && validGuestCount(settings.guests)) d.guestSettings[country] = { guests: settings.guests, title: guestMenuTitle(settings.title) };
+    }
   }
   if (raw.plateDraft && typeof raw.plateDraft === 'object') {
     const draft = raw.plateDraft;
