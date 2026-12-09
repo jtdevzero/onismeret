@@ -1,18 +1,18 @@
 # Étrend
 
-Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel. Szerver nélkül fut: minden adat a böngésző tárhelyén marad, az app telepíthető (PWA) és offline is működik.
+Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel. Az alapfunkciók a böngészőben futnak, az app telepíthető (PWA) és offline is működik. Az opcionális szerverfunkciók külön bekötést igényelnek. [Étrend szerver](worker/README.md)
 
 ## Mit tud
 
 - **Heti terv:** 7 nap × 4 étkezés, napi és heti makrók a célhoz mérve, automatikus kitöltés a kizárások és a célok szerint. A Mai ajánlat a közép-európai szezonalitást, a kamrát és a kedvenceket veszi figyelembe, és üres ebéd- vagy vacsorahelyre adható.
 - **Napló:** kalóriaszámláló; a tervből egy koppintással, receptből, alapanyagból vagy kézzel beírva naplózható az étel, napi összesítővel, vízfogyasztással és 7 napos diagrammal.
 - **Ma.** A naplózott energia, a makrók, a víz és a mai terv egy nézetben. Innen a tervezett étkezést és egy pohár vizet is közvetlenül naplózhatsz.
-- **Recepttár.** 742 recept 22 országból és a Fitnesz válogatás. A fotós országválasztó, a Legújabb rendezés és az ékezetfüggetlen kereső segít a böngészésben. A Fotós receptek válogatás ország szerint is szűrhető. A recepteket a találati kártyáról elmentheted, a Főzőmódot a receptlap tetejéről indíthatod.
-- **Bár.** 75 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. A Bárkóstoló öt ízvilágban mutat egymás mellett egy alkoholos és egy alkoholmentes italt. Az italok naplózhatók, a bulikalkulátor az alkoholmentes italok megadott arányával számol.
+- **Recepttár.** 1000 recept 22 országból és a Fitnesz válogatás. A fotós országválasztó, a Legújabb rendezés és az ékezetfüggetlen kereső segít a böngészésben. A Fotós receptek válogatás ország szerint is szűrhető. A recepteket a találati kártyáról elmentheted, a Főzőmódot a receptlap tetejéről indíthatod.
+- **Bár.** 200 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. A Bárkóstoló öt ízvilágban mutat egymás mellett egy alkoholos és egy alkoholmentes italt. Az italok naplózhatók, a bulikalkulátor az alkoholmentes italok megadott arányával számol.
 - **Kamra:** az otthon lévő alapanyagok bejelölése; a receptek aszerint rangsorolódnak, mennyi hiányzik hozzájuk.
 - **Tányér:** saját étel összerakása alapanyagokból, élő makróösszesítéssel; a mentett étel a tervbe is betehető.
 - **Bevásárlólista:** a heti tervből összesítve, a háztartás létszámára skálázva, bolti kiszerelésre kerekítve, a kamra levonásával; megosztható, másolható, nyomtatható.
-- **Kizárások:** 12 allergén, 5 étrend, 5 egészségi állapot és egyenként tiltható alapanyagok.
+- **Kizárások:** 13 allergén, 5 étrend, 5 egészségi állapot és egyenként tiltható alapanyagok.
 - **Beszerzés:** alapanyagonként keresőlinkek online boltokhoz és személyes vásárlási lehetőségek.
 
 ## Felépítés
@@ -49,6 +49,8 @@ python3 -m http.server -d etrend     # helyi megtekintés: http://localhost:8000
 ## Képek és videók
 
 A Bárban nyiss meg egy italkártyát, majd válaszd az **Új kép** gombot. Innen megnyitható a ChatGPT az adott ital képleírásával, vagy feltölthető egy legfeljebb 15 MB-os saját kép. A feltöltött kép az eszköz böngészőjében marad, és bármikor visszaállíthatod a katalógusképet.
+
+A receptlapon a **Saját ételfotó** gombbal helyi képet adhatsz a fogáshoz. A saját kép később eltávolítható és a katalóguskép visszaáll.
 
 A receptek és italok részletein a **Kedvenc** gombbal menthetsz, majd a listában a **Kedvencek** szűrővel nézheted meg őket. A kedvencek a böngészőben és az exportált mentésben is megmaradnak.
 

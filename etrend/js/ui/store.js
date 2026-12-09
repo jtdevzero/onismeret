@@ -62,11 +62,30 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   d.checked = strs(raw.checked, (x) => ingIds.has(x));
   d.seed = numIn(raw.seed, 1, 1e9, 1);
   if (Array.isArray(raw.custom)) {
-    d.custom = raw.custom.slice(0, 100).map((c) => ({
-      id: String(c?.id ?? ''), name: String(c?.name ?? 'Saját étel').slice(0, 60), custom: true, time: 0, steps: [],
-      meals: strs(c?.meals, (x) => SLOTS.includes(x)),
-      items: (Array.isArray(c?.items) ? c.items : []).filter((it) => Array.isArray(it) && ingIds.has(it[0]) && +it[1] > 0 && +it[1] <= 5000).map((it) => [it[0], +it[1]]),
-    })).filter((c) => /^sajat-\d+$/.test(c.id) && c.items.length && c.meals.length);
+    const ids = new Set();
+    for (const recipe of raw.custom.slice(0, 100)) {
+      if (!recipe || typeof recipe !== 'object' || !/^sajat-\d{1,15}$/.test(recipe.id) || ids.has(recipe.id)) continue;
+      const meals = strs(recipe.meals, (slot) => SLOTS.includes(slot));
+      const items = new Map();
+      for (const item of Array.isArray(recipe.items) ? recipe.items.slice(0, 100) : []) {
+        if (!Array.isArray(item) || !ingIds.has(item[0])) continue;
+        const grams = numIn(item[1], 1, 5000, 0);
+        if (grams) items.set(item[0], Math.min(5000, (items.get(item[0]) || 0) + grams));
+      }
+      if (!items.size || !meals.length) continue;
+      const steps = strs(recipe.steps, (line) => line.trim().length > 0).slice(0, 50).map((line) => line.trim().slice(0, 480));
+      let source;
+      try {
+        const url = new URL(recipe.source);
+        if (url.protocol === 'https:' && !url.username && !url.password && url.href.length <= 2048) source = url.href;
+      } catch { /* a forrás opcionális */ }
+      d.custom.push({
+        id: recipe.id, name: String(recipe.name ?? 'Saját étel').trim().slice(0, 60) || 'Saját étel',
+        custom: true, time: numIn(recipe.time, 0, 1440, 0), steps, meals, items: [...items],
+        ...(source ? { source } : {}),
+      });
+      ids.add(recipe.id);
+    }
   }
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
   d.cookbooks = (Array.isArray(raw.cookbooks) ? raw.cookbooks : []).slice(0, 50)
@@ -75,7 +94,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   d.passport = strs(raw.passport, (id) => countryRecipes.has(id));
   d.barStock = strs(raw.barStock, (base) => base.length > 0 && base.length <= 60).slice(0, 100);
   const cook = raw.cookDraft;
-  if (recipeIds.has(cook?.id)) {
+  if (recipeIds.has(cook?.id) || d.custom.some((recipe) => recipe.id === cook?.id && recipe.steps.length)) {
     const time = Date.now();
     const endsAt = Number.isSafeInteger(cook.endsAt) && cook.endsAt > 0 && cook.endsAt <= time + 180 * 60_000 ? cook.endsAt : null;
     d.cookDraft = {

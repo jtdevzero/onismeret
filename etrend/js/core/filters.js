@@ -2,7 +2,7 @@
 import { macrosOf } from './nutrition.js';
 
 export const ALLERGENS = {
-  gluten: 'Glutén', tej: 'Tejfehérje', laktoz: 'Laktóz', tojas: 'Tojás', hal: 'Hal', rak: 'Rákfélék',
+  gluten: 'Glutén', tej: 'Tejfehérje', laktoz: 'Laktóz', tojas: 'Tojás', hal: 'Hal', rak: 'Rákfélék', puhatestu: 'Puhatestűek',
   dio: 'Diófélék', foldimogyoro: 'Földimogyoró', szoja: 'Szója', szezam: 'Szezám', mustar: 'Mustár', zeller: 'Zeller',
 };
 

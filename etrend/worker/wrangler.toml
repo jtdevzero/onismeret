@@ -1,0 +1,23 @@
+name = "etrend-premium"
+main = "index.mjs"
+compatibility_date = "2026-09-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://jtdevzero.github.io"
+MODEL = "gpt-4.1-mini"
+IMPORT_HOSTS = "www.nosalty.hu,nosalty.hu,www.mindmegette.hu,mindmegette.hu,streetkitchen.hu"
+
+[[durable_objects.bindings]]
+name = "HOUSEHOLDS"
+class_name = "Household"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Household"]
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "16301"
+  [ratelimits.simple]
+  limit = 12
+  period = 60

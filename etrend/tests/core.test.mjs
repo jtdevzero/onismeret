@@ -14,6 +14,18 @@ const drinks = [...load('data/drinks.json'), ...load('data/drinks-extra.json')];
 const ing = Object.fromEntries(ingredients.map((i) => [i.id, i]));
 const byId = Object.fromEntries(recipes.map((r) => [r.id, r]));
 const normalizedName = ({ name }) => name.normalize('NFD').replace(/\p{M}/gu, '').trim().toLocaleLowerCase('hu');
+const uniqueAmounts = (catalog) => new Set(catalog.map(({ items }) => JSON.stringify([...items].sort()))).size;
+
+test('a bővített katalógus eléri a céldarabszámokat és nincsenek egyező összetevőlisták', () => {
+  assert.ok(recipes.length >= 1000);
+  assert.ok(drinks.length >= 200);
+  assert.equal(uniqueAmounts(recipes), recipes.length);
+  assert.equal(new Set(recipes.map(({ items }) => items.map(([id]) => id).sort().join(','))).size, recipes.length);
+  assert.equal(uniqueAmounts(drinks), drinks.length);
+  assert.ok(recipes.filter(({ img }) => img).length >= 165);
+  assert.ok(ingredients.length >= 138);
+});
+
 
 test('adatok: minden recept létező alapanyagokra hivatkozik, a mezők teljesek', () => {
   assert.equal(new Set(ingredients.map((i) => i.id)).size, ingredients.length);

@@ -1,0 +1,181 @@
+import { backendOrigin, decryptHousehold, encryptHousehold, householdKeys, newHouseholdCode } from '../core/cloud.js';
+import { $, esc } from './dom.js';
+
+const householdFields = ['people', 'plan', 'pantry', 'pantryDetails', 'checked', 'custom'];
+let origin;
+let revision = null;
+let keys;
+let session = 0;
+const notice = (form, message) => { if (form.isConnected) $('[role=status]', form).textContent = message; };
+const source = (string) => {
+  try {
+    const url = new URL(string);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch { return ''; }
+};
+
+export function configureCloud(value) { origin = backendOrigin(value); }
+
+const access = () => '<label class="field"><span>Étrend szerver-hozzáférés</span><input name="access" type="password" maxlength="160" required autocomplete="off"></label>';
+const disabledReason = () => origin ? '' : '<p class="muted" role="status">Az éles Étrend-szerver még nincs bekötve.</p>';
+const submit = (label) => `<button class="btn btn-primary"${origin ? '' : ' disabled'}>${label}</button><p class="muted" role="status"></p>`;
+
+export function viewCloudStudio() {
+  return `<header class="head"><h1>Szerveres stúdió</h1></header>
+    ${disabledReason()}
+    <section class="panel"><h2>AI-séf</h2><form data-cloud="chef">
+      <label class="field"><span>Milyen ételt szeretnél készíteni?</span><textarea name="question" maxlength="2000" rows="4" required placeholder="Add meg a rendelkezésre álló alapanyagokat és az esetleges kizárásokat."></textarea></label>
+      ${access()}${submit('Receptötlet kérése')}</form><div id="cloud-chef-result"></div></section>
+    <section class="panel"><h2>AI Food Scanner</h2><p>A kép az Étrend szerveréhez és az AI-szolgáltatóhoz kerül. A becsült energiatartományt ellenőrizd az adag lemérésével.</p>
+      <form data-cloud="scan"><label class="field"><span>Ételfotó</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
+      ${access()}${submit('Becslés kérése')}</form><div id="cloud-scan-result"></div></section>
+    <section class="panel"><h2>Külső recept importálása</h2><p>A szerver a konfigurált webhelyek strukturált receptadatait olvassa. Mentés előtt párosítsd a hozzávalókat az Étrend alapanyagaival.</p>
+      <form data-cloud="import"><label class="field"><span>Receptlink (HTTPS)</span><input name="url" type="url" maxlength="2000" required></label>
+      ${access()}${submit('Recept beolvasása')}</form><div id="cloud-import-result"></div></section>
+    <section class="panel"><h2>Felhőszinkron és közös háztartás</h2><p>A heti terv, a háztartási adagok, a kamra és a saját receptek titkosított másolata osztható meg. A napló, az egészségi profil és a fotók ezen az eszközön maradnak.</p>
+      <form data-cloud="sync"><label class="field"><span>Háztartási kód</span><input name="code" type="password" maxlength="43" required autocomplete="off"></label>
+      <div class="acts"><button class="btn" type="button" id="cloud-code">Új háztartási kód</button><button class="btn" name="action" value="pull"${origin ? '' : ' disabled'}>Felhőmentés beolvasása</button><button class="btn btn-primary" name="action" value="push"${origin ? '' : ' disabled'}>Küldés a felhőbe</button></div>
+      <p class="muted" role="status"></p></form></section>`;
+}
+
+async function request(path, { method = 'POST', token, data } = {}) {
+  const response = await fetch(origin + '/v1/' + path, {
+    method, redirect: 'error', cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(35_000),
+    headers: { Authorization: `Bearer ${token}`, ...(data ? { 'Content-Type': 'application/json' } : {}) },
+    ...(data ? { body: JSON.stringify(data) } : {}),
+  });
+  const result = await response.json();
+  if (!response.ok) {
+    if (response.status === 409) revision = null;
+    throw new Error(typeof result.error === 'string' ? result.error : 'A kérés sikertelen.');
+  }
+  return result;
+}
+
+async function scanPhoto(file) {
+  if (!/^image\/(?:jpeg|png|webp|avif)$/.test(file?.type || '') || file.size > 15 * 1024 * 1024) throw new Error('Legfeljebb 15 MB-os képet válassz.');
+  const image = await createImageBitmap(file);
+  try {
+    const scale = Math.min(1, 960 / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const surface = canvas.getContext('2d', { alpha: false });
+    surface.fillStyle = '#fff';
+    surface.fillRect(0, 0, canvas.width, canvas.height);
+    surface.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.73);
+  } finally { image.close(); }
+}
+
+function showImport(target, recipe, ingredients) {
+  const options = ingredients.map(({ id, name }) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
+  const link = source(recipe.source);
+  target.innerHTML = `<form data-cloud="save-import"><h3>${esc(recipe.name)}</h3>
+    ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Recept forrása</a></p>` : ''}
+    <p>A forrás adagja: ${esc(recipe.yield || 'ismeretlen')}. Egy adagra jutó grammot írj. Az üresen hagyott összetevő kimarad a számított tápértékből.</p>
+    <label class="field"><span>Név</span><input name="name" maxlength="60" value="${esc(recipe.name.slice(0, 60))}" required></label>
+    <label class="field"><span>Étkezés</span><select name="meal"><option value="ebed">Ebéd</option><option value="vacsora">Vacsora</option><option value="reggeli">Reggeli</option><option value="snack">Snack</option></select></label>
+    <div class="cloud-import-items">${recipe.ingredients.map((row) => `<fieldset><legend>${esc(row)}</legend><label class="field"><span>Alapanyag</span><select name="ingredient"><option value="">Nem párosítom</option>${options}</select></label><label class="field"><span>Gramm/adag</span><input type="number" name="grams" min="1" max="5000" step="any"></label></fieldset>`).join('')}</div>
+    <label class="field"><span>Elkészítés (lépésenként egy sor)</span><textarea name="steps" rows="6" required>${esc(recipe.steps.join('\n'))}</textarea></label>
+    <button class="btn btn-primary">Importált saját recept mentése</button><p class="muted" role="status"></p></form>`;
+  const form = $('form', target);
+  form.dataset.source = link;
+  form.dataset.minutes = recipe.minutes;
+}
+
+export function forgetCloudHousehold() { keys = null; revision = null; session++; }
+
+export function initCloudStudio({ getState, applyHousehold, getIngredients, saveRecipe }) {
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('#cloud-code');
+    if (!button) return;
+    if (!globalThis.crypto?.subtle) return notice(button.form, 'A titkosításhoz HTTPS szükséges.');
+    if (button.form.elements.code.value && !confirm('Új kódot készítesz egy külön háztartáshoz. Folytatod?')) return;
+    forgetCloudHousehold();
+    const field = button.form.elements.code;
+    field.type = 'text';
+    field.value = newHouseholdCode();
+    field.focus();
+    field.select();
+    notice(button.form, 'Őrizd meg a kódot. Ezzel nyitható meg a közös háztartás.');
+  });
+  document.addEventListener('input', ({ target }) => {
+    if (target.name === 'code' && target.form?.dataset.cloud === 'sync') forgetCloudHousehold();
+  });
+  const busy = new WeakSet();
+  document.addEventListener('submit', async (event) => {
+    const form = event.target, kind = form.dataset.cloud;
+    if (!kind) return;
+    event.preventDefault();
+    const fields = new FormData(form);
+    const button = event.submitter;
+    if (busy.has(form) || button?.disabled) return;
+    busy.add(form);
+    const controls = [...form.querySelectorAll('button:not([disabled])')];
+    for (const control of controls) control.disabled = true;
+    try {
+      if (kind === 'save-import') {
+        const ids = fields.getAll('ingredient'), grams = fields.getAll('grams');
+        const items = ids.flatMap((id, i) => id && Number(grams[i]) >= 1 ? [[id, Number(grams[i])]] : []);
+        if (!items.length || ids.some((id, i) => Boolean(id) !== (Number(grams[i]) >= 1))) throw new Error('Adj meg alapanyagot és grammsúlyt minden párosított sorhoz.');
+        if (items.length < ids.length && !confirm('A párosítatlan sorok kimaradnak a tápértékből. Mentjük így?')) return;
+        return saveRecipe({
+          name: fields.get('name'), meals: [fields.get('meal')], items,
+          steps: fields.get('steps').split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
+          source: form.dataset.source, time: Number(form.dataset.minutes),
+        });
+      }
+      if (!origin) throw new Error('Az éles Étrend-szerver még nincs bekötve.');
+      notice(form, 'Kérés folyamatban…');
+      if (kind === 'sync') {
+        const version = session;
+        const connection = keys || await householdKeys(fields.get('code').trim());
+        if (!form.isConnected || version !== session) return;
+        keys = connection;
+        if (button?.value === 'pull') {
+          const saved = await request('sync', { method: 'GET', token: connection.token });
+          const snapshot = saved.revision ? await decryptHousehold(saved.ciphertext, connection.key) : null;
+          if (!form.isConnected || version !== session) return;
+          if (snapshot && confirm('A felhőmentés lecseréli ezen az eszközön a háztartás adatait és a heti tervet. Visszatöltöd?')) {
+            applyHousehold(snapshot);
+            revision = saved.revision;
+            return;
+          }
+          if (!snapshot) revision = 0;
+          return notice(form, snapshot ? 'A meglévő mentés változatlan.' : 'Még nincs felhőmentés ehhez a kódhoz.');
+        }
+        if (revision === null) {
+          const saved = await request('sync', { method: 'GET', token: connection.token });
+          if (!form.isConnected || version !== session) return;
+          if (saved.revision) throw new Error('Olvasd be a közös mentést a küldés előtt.');
+          revision = 0;
+        }
+        const state = getState();
+        const snapshot = Object.fromEntries(householdFields.map((field) => [field, state[field]]));
+        const ciphertext = await encryptHousehold(snapshot, connection.key);
+        if (!form.isConnected || version !== session) return;
+        const saved = await request('sync', { method: 'PUT', token: connection.token, data: { ciphertext, revision } });
+        if (version === session) revision = saved.revision;
+        return notice(form, 'A titkosított mentés felkerült.');
+      }
+      const token = fields.get('access').trim();
+      const data = kind === 'scan' ? { image: await scanPhoto(fields.get('photo')) }
+        : kind === 'chef' ? { question: fields.get('question') } : { url: fields.get('url') };
+      if (!form.isConnected) return;
+      const result = await request(kind, { token, data });
+      if (!form.isConnected) return;
+      const target = document.getElementById(`cloud-${kind}-result`);
+      const lines = (values) => values.map((value) => `<li>${esc(value)}</li>`).join('');
+      if (kind === 'import') showImport(target, result, getIngredients());
+      if (kind === 'chef') target.innerHTML = `<h3>${esc(result.title)}</h3><ul>${lines(result.ingredients)}</ul><ol>${lines(result.steps)}</ol><p>${esc(result.note)}</p>`;
+      if (kind === 'scan') target.innerHTML = `<h3>${esc(result.dish)}</h3><p>${result.maxKcal ? `Becsült érték: ${esc(String(result.minKcal))}–${esc(String(result.maxKcal))} kcal.` : 'A kép alapján nincs értékelhető becslés.'}</p><ul>${lines(result.ingredients)}</ul><p>${esc(result.uncertainty)}</p>`;
+      notice(form, '');
+    } catch (error) {
+      notice(form, error instanceof Error ? error.message : 'A kérés sikertelen.');
+    } finally {
+      busy.delete(form);
+      for (const control of controls) control.disabled = false;
+    }
+  });
+}
