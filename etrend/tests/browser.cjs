@@ -342,7 +342,7 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await dlg.locator('.cook-h button').click();
     await page.waitForFunction(() => !document.querySelector('#dlg[open]'));
     await page.waitForFunction(() => !document.querySelector('#dlg').classList.contains('cook-dlg'));
-    assert.match(await page.locator('#recipe-cook').innerText(), /Főzés folytatása/);
+    await page.waitForFunction(() => /Főzés folytatása/.test(document.querySelector('#recipe-cook')?.textContent || ''));
     await page.click('#recipe-cook');
     await dlg.waitFor();
     await page.keyboard.press('Escape');
@@ -355,7 +355,7 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await dlg.locator('[data-act=cookDone]').click();
     await page.waitForFunction(() => !document.querySelector('#dlg[open]'));
     assert.equal((await state(page)).cookDraft ?? null, null);
-    assert.match(await page.locator('#recipe-cook').innerText(), /Főzés indítása/);
+    await page.waitForFunction(() => /Főzés indítása/.test(document.querySelector('#recipe-cook')?.textContent || ''));
     // lépés-időzítő a recepten és a Konyha oldalon
     await page.click('[data-act=steptimer]');
     assert.match(await toast(page).innerText(), /Időzítő elindult/);
