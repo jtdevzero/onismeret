@@ -11,7 +11,7 @@ export const CATS = {
  * portions: hány adag fogy étkezésenként. pantry: az otthon meglévő alapanyagok halmaza.
  * Visszaad kategóriánként rendezett tételeket: { id, name, cat, grams, packs, packLabel, have, staple, uses }.
  */
-export function shoppingList(plan, byId, ing, portions, pantry = new Set()) {
+export function shoppingList(plan, byId, ing, portions, pantry = new Set(), stock = {}, date = '') {
   const need = new Map();
   for (const day of plan) {
     for (const s of SLOTS) {
@@ -29,11 +29,18 @@ export function shoppingList(plan, byId, ing, portions, pantry = new Set()) {
   for (const [id, e] of need) {
     const i = ing[id];
     if (!i) throw new Error('Ismeretlen alapanyag: ' + id);
+    const details = pantry.has(id) ? stock[id] : null;
+    const flagged = Boolean(details?.expiry && date && details.expiry <= date);
+    const available = !pantry.has(id) || flagged ? 0 : details?.grams ?? e.grams;
+    const missing = Math.max(0, e.grams - available);
+    const have = missing < 1e-8;
+    const grams = have ? e.grams : missing;
+    const packs = have ? 0 : Math.max(1, Math.ceil(grams / i.pack.g - 1e-9));
     items.push({
-      id, name: i.name, cat: i.cat, grams: e.grams,
-      packs: Math.max(1, Math.ceil(e.grams / i.pack.g - 1e-9)), packLabel: i.pack.label, emoji: i.emoji,
-      ft: Math.max(1, Math.ceil(e.grams / i.pack.g - 1e-9)) * i.pack.ft, usedFt: (e.grams / i.pack.g) * i.pack.ft,
-      have: pantry.has(id), staple: !!i.staple, uses: [...e.uses],
+      id, name: i.name, cat: i.cat, grams, requiredGrams: e.grams,
+      packs, packLabel: i.pack.label, emoji: i.emoji, flagged,
+      ft: packs * i.pack.ft, usedFt: (e.grams / i.pack.g) * i.pack.ft,
+      have, staple: !!i.staple, uses: [...e.uses],
     });
   }
   const order = Object.keys(CATS);

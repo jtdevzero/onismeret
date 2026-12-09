@@ -836,3 +836,12 @@ body:is([data-view='menuk'], [data-view='vendegmenu']) .page { grid-template-col
 .magazine-grid img { width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; border-radius:8px; }
 .magazine-grid span { color:var(--text-2); font-size:.85rem; }
 .studio-nav a:focus-visible,.magazine-grid a:focus-visible { outline:2px solid var(--text); outline-offset:-3px; }
+
+#nav-more .nav-panel { max-height: min(60vh, 30rem); overflow-y: auto; }
+#chef-status:empty { margin: 0; }
+#kt-list, .stock-list { list-style: none; padding: 0; }
+#kt-list li, .stock-list li { padding-block: .6rem; border-top: 1px solid var(--line); }
+#kt-list li button { margin-inline-start: .5rem; }
+.stock-list .field { margin: 0; }
+.stock-list :is(input, strong) { min-width: 0; }
+.stock-list strong { overflow-wrap: anywhere; }

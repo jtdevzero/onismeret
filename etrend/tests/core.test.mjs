@@ -13,10 +13,12 @@ const recipes = [...load('data/recipes.json'), ...load('data/recipes-extra.json'
 const drinks = [...load('data/drinks.json'), ...load('data/drinks-extra.json')];
 const ing = Object.fromEntries(ingredients.map((i) => [i.id, i]));
 const byId = Object.fromEntries(recipes.map((r) => [r.id, r]));
+const normalizedName = ({ name }) => name.normalize('NFD').replace(/\p{M}/gu, '').trim().toLocaleLowerCase('hu');
 
 test('adatok: minden recept létező alapanyagokra hivatkozik, a mezők teljesek', () => {
   assert.equal(new Set(ingredients.map((i) => i.id)).size, ingredients.length);
   assert.equal(new Set(recipes.map((r) => r.id)).size, recipes.length);
+  assert.equal(new Set(recipes.map(normalizedName)).size, recipes.length);
   for (const i of ingredients) {
     assert.ok(CATS[i.cat], i.id);
     for (const a of i.allergens) assert.ok(ALLERGENS[a], `${i.id}: ${a}`);
@@ -119,6 +121,22 @@ test('bevásárlólista: összesít, főre skáláz, kiszerelésre kerekít, lev
   assert.equal(shoppingList(emptyPlan(), byId, ing, 2).length, 0);
 });
 
+test('a bevásárlólista a megadott mennyiséget levonja, a dátummal jelzett készletet nem vonja le', () => {
+  const plan = emptyPlan();
+  plan[0].ebed = 'csirke-brokkoli';
+  const pantry = new Set(['csirkemell', 'brokkoli']);
+  const stock = {
+    csirkemell: { grams: 25, expiry: '2026-12-10' },
+    brokkoli: { grams: 300, expiry: '2026-12-09' },
+  };
+  const { buy } = splitList(shoppingList(plan, byId, ing, 1, pantry, stock, '2026-12-09'));
+  const meat = buy.find((item) => item.id === 'csirkemell');
+  const vegetables = buy.find((item) => item.id === 'brokkoli');
+  assert.equal(meat.grams, meat.requiredGrams - 25);
+  assert.equal(vegetables.grams, vegetables.requiredGrams);
+  assert.equal(vegetables.flagged, true);
+});
+
 test('beszerzés: minden alapanyaghoz van online és bolti lehetőség', () => {
   for (const i of ingredients) {
     const s = sources(i);
@@ -194,6 +212,7 @@ test('napló: bejegyzések tápértéke, napi összeg, utolsó napok, sorozat', 
 test('italok és buli: az adatok teljesek, a szűrés és a bulikalkulátor működik', async () => {
   const { filterDrinks, partyPlan, DRINK_KINDS } = await import('../js/core/party.js');
   assert.equal(new Set(drinks.map((d) => d.id)).size, drinks.length);
+  assert.equal(new Set(drinks.map(normalizedName)).size, drinks.length);
   for (const d of drinks) {
     assert.ok(d.name && d.base && d.vibe && d.items.length >= 2 && d.steps.length >= 2, d.id);
     assert.ok(['koktel', 'mentes'].includes(d.kind) && d.strength >= 0 && d.strength <= 3, d.id);

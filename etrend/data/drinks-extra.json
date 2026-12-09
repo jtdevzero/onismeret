@@ -1,18 +1,1243 @@
 [
-{"id":"tom-collins","name":"Tom Collins","kind":"koktel","base":"gin","strength":2,"vibe":"frissítő","items":["4,5 cl gin","3 cl citromlé","1,5 cl cukorszirup","8 cl szódavíz","jég"],"steps":["Öntsd a gint, a citromlevet és a szirupot egy jéggel töltött pohárba.","Keverd át, öntsd fel szódával, és díszítsd citromkarikával."],"kcal":145,"c":11,"light":{"tip":"Használj cukormentes szirupot","kcal":105,"c":2},"img":{"file":"ital-tom-collins.webp","author":"Will Shenton","license":"CC BY-SA 3.0","source":"https://commons.wikimedia.org/wiki/File:Tom_Collins.jpg"}},
-{"id":"french-75","name":"French 75","kind":"koktel","base":"gin","strength":2,"vibe":"pezsgős","items":["3 cl gin","1,5 cl citromlé","1 cl cukorszirup","6 cl száraz pezsgő","citromhéj","jég"],"steps":["Rázd össze a gint, a citromlevet és a szirupot jéggel.","Szűrd pezsgőspohárba, öntsd fel hideg pezsgővel, és díszítsd citromhéjjal."],"kcal":145,"c":9,"light":{"tip":"Válassz brut nature pezsgőt és cukormentes szirupot","kcal":110,"c":2},"img":{"file":"ital-french-75.webp","author":"Ralf Roletschek","license":"CC BY-SA 3.0","source":"https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0308.jpg"}},
-{"id":"americano","name":"Americano","kind":"koktel","base":"Campari és vermut","strength":1,"vibe":"kesernyés","items":["3 cl Campari","3 cl édes vörös vermut","6 cl szódavíz","narancskarika","jég"],"steps":["Öntsd a Camparit és a vermutot jégre.","Töltsd fel szódával, keverd át óvatosan, és adj hozzá narancskarikát."],"kcal":120,"c":12,"light":{"tip":"Használj 2 cl Camparit és 2 cl vermutot, majd adj hozzá több szódát","kcal":80,"c":8},"img":{"file":"ital-americano.webp","author":"Luigi Manzo","license":"CC BY 3.0","source":"https://commons.wikimedia.org/wiki/File:Americano_cocktail.jpg"}},
-{"id":"mint-julep","name":"Mint Julep","kind":"koktel","base":"bourbon whiskey","strength":3,"vibe":"mentás","items":["5 cl bourbon","1 cl cukorszirup","8 mentalevél","zúzott jég"],"steps":["Nyomkodd meg finoman a mentát a sziruppal egy pohárban.","Öntsd hozzá a bourbont, töltsd fel zúzott jéggel, és keverd hidegre."],"kcal":140,"c":7,"light":{"tip":"Cseréld a szirupot cukormentes mentaszirupra","kcal":110,"c":0},"img":{"file":"ital-mint-julep.webp","author":"Tammy Green","license":"CC BY-SA 2.0","source":"https://commons.wikimedia.org/wiki/File:Mint_Julep.jpg"}},
-{"id":"sotet-gyomberes-rum","name":"Sötét rumos gyömbér","kind":"koktel","base":"sötét rum","strength":2,"vibe":"fűszeres","items":["4,5 cl sötét rum","12 cl gyömbérsör","1,5 cl lime-lé","jég"],"steps":["Öntsd a gyömbérsört és a lime-levet jéggel teli pohárba.","Csorgasd rá a rumot, és tálalás előtt finoman keverd át."],"kcal":160,"c":15,"light":{"tip":"Válassz cukormentes gyömbérsört","kcal":105,"c":1},"img":{"file":"ital-sotet-gyomberes-rum.webp","author":"Will Shenton","license":"CC BY-SA 3.0","source":"https://commons.wikimedia.org/wiki/File:Dark_%27N%27_Stormy.jpg"}},
-{"id":"southside","name":"Southside","kind":"koktel","base":"gin","strength":3,"vibe":"mentás-citrusos","items":["5 cl gin","2,5 cl citromlé","1,5 cl cukorszirup","6 mentalevél","jég"],"steps":["Rázd össze a gint, a citromlevet, a szirupot és a mentát jéggel.","Szűrd finom szűrőn át hűtött kehelybe, és díszítsd mentalevéllel."],"kcal":155,"c":11,"light":{"tip":"A cukorszirup helyett használj cukormentes szirupot","kcal":115,"c":2}},
-{"id":"hibiszkuszos-fizz","name":"Hibiszkuszos fizz","kind":"mentes","base":"hibiszkusztea","strength":0,"vibe":"virágos","items":["10 cl lehűtött hibiszkusztea","8 cl szódavíz","1 cl lime-lé","1 teáskanál méz","jég"],"steps":["Oldd fel a mézet a teában, amíg langyos, majd hűtsd le.","Öntsd a lime-lével együtt jégre, és töltsd fel szódával."],"kcal":25,"c":6,"light":{"tip":"Édesítsd méz helyett eritrittel","kcal":5,"c":1},"img":{"file":"ital-hibiszkuszos-fizz.webp","author":"claralieu","license":"CC BY 2.0","source":"https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_01.jpg"}},
-{"id":"rozmaringos-grepfrut-szoda","name":"Rozmaringos grépfrútszóda","kind":"mentes","base":"grépfrút","strength":0,"vibe":"kesernyés","items":["8 cl rózsaszín grépfrútlé","10 cl szódavíz","1 ág rozmaring","jég"],"steps":["Morzsold meg finoman a rozmaringot az ujjaid között.","Öntsd a levet és a szódát a jégre, és tedd bele a rozmaringot."],"kcal":32,"c":8,"light":{"tip":"Használj 3 cl grépfrútlevet és 15 cl szódát","kcal":12,"c":3}},
-{"id":"uborkas-kapros-tonik","name":"Uborkás-kapros tonik","kind":"mentes","base":"tonik","strength":0,"vibe":"zöldfűszeres","items":["15 cl tonik","4 uborkaszelet","1 kis ág kapor","1 cl citromlé","jég"],"steps":["Tegyél uborkát, kaprot és jeget egy magas pohárba.","Add hozzá a citromlevet és a tonikot, majd keverd át óvatosan."],"kcal":60,"c":14,"light":{"tip":"Válassz cukormentes tonikot","kcal":8,"c":2}},
-{"id":"almas-fahejas-fizz","name":"Almás-fahéjas fizz","kind":"mentes","base":"almalé","strength":0,"vibe":"fűszeres","items":["9 cl szűretlen almalé","9 cl szódavíz","1,5 cl citromlé","1 fahéjrúd","jég"],"steps":["Keverd össze az almalevet és a citromlevet a pohárban.","Adj hozzá jeget és szódát, majd keverd meg a fahéjrúddal."],"kcal":45,"c":11,"light":{"tip":"Használj csak 3 cl almalevet, a többit pótold szódával","kcal":18,"c":4}},
-{"id":"ananaszos-kokuszos-husito","name":"Ananászos-kókuszos hűsítő","kind":"mentes","base":"ananászlé és kókuszvíz","strength":0,"vibe":"trópusi","items":["7 cl ananászlé","10 cl kókuszvíz","1,5 cl lime-lé","jég"],"steps":["Rázd össze az ananászlevet, a kókuszvizet és a lime-levet jéggel.","Szűrd friss jégre, és díszítsd egy szelet lime-mal."],"kcal":60,"c":15,"light":{"tip":"Felezd az ananászlevet, és rázás után töltsd fel szódával","kcal":42,"c":10}},
-{"id":"barackos-jeges-tea","name":"Barackos jeges tea","kind":"mentes","base":"fekete tea","strength":0,"vibe":"gyümölcsös","items":["14 cl lehűtött fekete tea","60 g sárgabarack","1 cl citromlé","1 teáskanál méz","jég"],"steps":["Nyomkodd össze a barackot a mézzel és a citromlével.","Öntsd rá a hideg teát, keverd meg, és adj hozzá jeget."],"kcal":52,"c":12,"light":{"tip":"Hagyd el a mézet, és válassz érett barackot","kcal":30,"c":7}},
-  {"id": "garibaldi", "name": "Garibaldi", "kind": "koktel", "base": "Campari", "strength": 1, "vibe": "narancsos-kesernyés", "items": ["4 cl Campari", "10 cl frissen facsart narancslé", "jég", "narancsgerezd"], "steps": ["Hűts le egy magas poharat jéggel, majd öntsd bele a Camparit.", "A friss narancslevet habosítsd fel, öntsd a pohárba, és narancsgerezddel díszítsd."], "kcal": 145, "c": 18, "light": {"tip": "Két centiliter narancslé helyett önts hozzá szódát", "kcal": 135, "c": 16}},
-  {"id": "bamboo", "name": "Bamboo", "kind": "koktel", "base": "száraz sherry", "strength": 2, "vibe": "száraz-fűszeres", "items": ["4 cl fino sherry", "4 cl száraz vermut", "1 öntet narancsos bitter", "citromhéj", "jég"], "steps": ["A sherryt, a vermutot és a bittert keverd össze egy jéggel töltött keverőpohárban.", "Szűrd lehűtött koktélpohárba, majd nyomj fölé egy darab citromhéjat."], "kcal": 92, "c": 3, "light": {"tip": "Mindkét borból 3 cl-t tölts, és adj hozzá 2 cl behűtött szódát", "kcal": 70, "c": 2}},
-  {"id": "arnold-palmer", "name": "Arnold Palmer jeges tea", "kind": "mentes", "base": "fekete tea", "strength": 0, "vibe": "citromos-teás", "items": ["12 cl hideg fekete tea", "3 cl citromlé", "5 g cukor", "4 cl víz", "jég"], "steps": ["A cukrot oldd fel kevés langyos vízben. Keverd hozzá a citromlevet és a maradék vizet.", "Tölts jéggel egy poharat. Öntsd rá a hideg teát, majd a citromos keveréket."], "kcal": 28, "c": 7, "light": {"tip": "A cukrot hagyd el, vagy használj ízlés szerint eritritet", "kcal": 8, "c": 2}, "img": {"file": "ital-arnold-palmer.webp", "author": "irina slutsky from san francisco, USA", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:My_new_obsession_the_arnold_palmer!!!_(5184944881).jpg"}},
-  {"id": "feketeribizlis-citromos-szoda", "name": "Feketeribizlis-citromos szóda", "kind": "mentes", "base": "feketeribizlilé", "strength": 0, "vibe": "fanyar-gyümölcsös", "items": ["6 cl cukrozatlan feketeribizlilé", "2 cl citromlé", "4 g cukor", "12 cl hideg szóda", "jég"], "steps": ["Keverd össze a két gyümölcslevet a cukorral, amíg feloldódik.", "Öntsd jégre, húzd fel szódával, és óvatosan keverd össze."], "kcal": 47, "c": 11, "light": {"tip": "A cukrot hagyd el és ízesítsd egy plusz szelet citrommal", "kcal": 31, "c": 7}}
+  {
+    "id": "tom-collins",
+    "name": "Tom Collins",
+    "kind": "koktel",
+    "base": "gin",
+    "strength": 2,
+    "vibe": "frissítő",
+    "items": [
+      "4,5 cl gin",
+      "3 cl citromlé",
+      "1,5 cl cukorszirup",
+      "8 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Öntsd a gint, a citromlevet és a szirupot egy jéggel töltött pohárba.",
+      "Keverd át, öntsd fel szódával, és díszítsd citromkarikával."
+    ],
+    "kcal": 145,
+    "c": 11,
+    "light": {
+      "tip": "Használj cukormentes szirupot",
+      "kcal": 105,
+      "c": 2
+    },
+    "img": {
+      "file": "ital-tom-collins.webp",
+      "author": "Will Shenton",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tom_Collins.jpg"
+    }
+  },
+  {
+    "id": "french-75",
+    "name": "French 75",
+    "kind": "koktel",
+    "base": "gin",
+    "strength": 2,
+    "vibe": "pezsgős",
+    "items": [
+      "3 cl gin",
+      "1,5 cl citromlé",
+      "1 cl cukorszirup",
+      "6 cl száraz pezsgő",
+      "citromhéj",
+      "jég"
+    ],
+    "steps": [
+      "Rázd össze a gint, a citromlevet és a szirupot jéggel.",
+      "Szűrd pezsgőspohárba, öntsd fel hideg pezsgővel, és díszítsd citromhéjjal."
+    ],
+    "kcal": 145,
+    "c": 9,
+    "light": {
+      "tip": "Válassz brut nature pezsgőt és cukormentes szirupot",
+      "kcal": 110,
+      "c": 2
+    },
+    "img": {
+      "file": "ital-french-75.webp",
+      "author": "Ralf Roletschek",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0308.jpg"
+    }
+  },
+  {
+    "id": "americano",
+    "name": "Americano",
+    "kind": "koktel",
+    "base": "Campari és vermut",
+    "strength": 1,
+    "vibe": "kesernyés",
+    "items": [
+      "3 cl Campari",
+      "3 cl édes vörös vermut",
+      "6 cl szódavíz",
+      "narancskarika",
+      "jég"
+    ],
+    "steps": [
+      "Öntsd a Camparit és a vermutot jégre.",
+      "Töltsd fel szódával, keverd át óvatosan, és adj hozzá narancskarikát."
+    ],
+    "kcal": 120,
+    "c": 12,
+    "light": {
+      "tip": "Használj 2 cl Camparit és 2 cl vermutot, majd adj hozzá több szódát",
+      "kcal": 80,
+      "c": 8
+    },
+    "img": {
+      "file": "ital-americano.webp",
+      "author": "Luigi Manzo",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Americano_cocktail.jpg"
+    }
+  },
+  {
+    "id": "mint-julep",
+    "name": "Mint Julep",
+    "kind": "koktel",
+    "base": "bourbon whiskey",
+    "strength": 3,
+    "vibe": "mentás",
+    "items": [
+      "5 cl bourbon",
+      "1 cl cukorszirup",
+      "8 mentalevél",
+      "zúzott jég"
+    ],
+    "steps": [
+      "Nyomkodd meg finoman a mentát a sziruppal egy pohárban.",
+      "Öntsd hozzá a bourbont, töltsd fel zúzott jéggel, és keverd hidegre."
+    ],
+    "kcal": 140,
+    "c": 7,
+    "light": {
+      "tip": "Cseréld a szirupot cukormentes mentaszirupra",
+      "kcal": 110,
+      "c": 0
+    },
+    "img": {
+      "file": "ital-mint-julep.webp",
+      "author": "Tammy Green",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mint_Julep.jpg"
+    }
+  },
+  {
+    "id": "sotet-gyomberes-rum",
+    "name": "Sötét rumos gyömbér",
+    "kind": "koktel",
+    "base": "sötét rum",
+    "strength": 2,
+    "vibe": "fűszeres",
+    "items": [
+      "4,5 cl sötét rum",
+      "12 cl gyömbérsör",
+      "1,5 cl lime-lé",
+      "jég"
+    ],
+    "steps": [
+      "Öntsd a gyömbérsört és a lime-levet jéggel teli pohárba.",
+      "Csorgasd rá a rumot, és tálalás előtt finoman keverd át."
+    ],
+    "kcal": 160,
+    "c": 15,
+    "light": {
+      "tip": "Válassz cukormentes gyömbérsört",
+      "kcal": 105,
+      "c": 1
+    },
+    "img": {
+      "file": "ital-sotet-gyomberes-rum.webp",
+      "author": "Will Shenton",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dark_%27N%27_Stormy.jpg"
+    }
+  },
+  {
+    "id": "southside",
+    "name": "Southside",
+    "kind": "koktel",
+    "base": "gin",
+    "strength": 3,
+    "vibe": "mentás-citrusos",
+    "items": [
+      "5 cl gin",
+      "2,5 cl citromlé",
+      "1,5 cl cukorszirup",
+      "6 mentalevél",
+      "jég"
+    ],
+    "steps": [
+      "Rázd össze a gint, a citromlevet, a szirupot és a mentát jéggel.",
+      "Szűrd finom szűrőn át hűtött kehelybe, és díszítsd mentalevéllel."
+    ],
+    "kcal": 155,
+    "c": 11,
+    "light": {
+      "tip": "A cukorszirup helyett használj cukormentes szirupot",
+      "kcal": 115,
+      "c": 2
+    }
+  },
+  {
+    "id": "hibiszkuszos-fizz",
+    "name": "Hibiszkuszos fizz",
+    "kind": "mentes",
+    "base": "hibiszkusztea",
+    "strength": 0,
+    "vibe": "virágos",
+    "items": [
+      "10 cl lehűtött hibiszkusztea",
+      "8 cl szódavíz",
+      "1 cl lime-lé",
+      "1 teáskanál méz",
+      "jég"
+    ],
+    "steps": [
+      "Oldd fel a mézet a teában, amíg langyos, majd hűtsd le.",
+      "Öntsd a lime-lével együtt jégre, és töltsd fel szódával."
+    ],
+    "kcal": 25,
+    "c": 6,
+    "light": {
+      "tip": "Édesítsd méz helyett eritrittel",
+      "kcal": 5,
+      "c": 1
+    },
+    "img": {
+      "file": "ital-hibiszkuszos-fizz.webp",
+      "author": "claralieu",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_01.jpg"
+    }
+  },
+  {
+    "id": "rozmaringos-grepfrut-szoda",
+    "name": "Rozmaringos grépfrútszóda",
+    "kind": "mentes",
+    "base": "grépfrút",
+    "strength": 0,
+    "vibe": "kesernyés",
+    "items": [
+      "8 cl rózsaszín grépfrútlé",
+      "10 cl szódavíz",
+      "1 ág rozmaring",
+      "jég"
+    ],
+    "steps": [
+      "Morzsold meg finoman a rozmaringot az ujjaid között.",
+      "Öntsd a levet és a szódát a jégre, és tedd bele a rozmaringot."
+    ],
+    "kcal": 32,
+    "c": 8,
+    "light": {
+      "tip": "Használj 3 cl grépfrútlevet és 15 cl szódát",
+      "kcal": 12,
+      "c": 3
+    }
+  },
+  {
+    "id": "uborkas-kapros-tonik",
+    "name": "Uborkás-kapros tonik",
+    "kind": "mentes",
+    "base": "tonik",
+    "strength": 0,
+    "vibe": "zöldfűszeres",
+    "items": [
+      "15 cl tonik",
+      "4 uborkaszelet",
+      "1 kis ág kapor",
+      "1 cl citromlé",
+      "jég"
+    ],
+    "steps": [
+      "Tegyél uborkát, kaprot és jeget egy magas pohárba.",
+      "Add hozzá a citromlevet és a tonikot, majd keverd át óvatosan."
+    ],
+    "kcal": 60,
+    "c": 14,
+    "light": {
+      "tip": "Válassz cukormentes tonikot",
+      "kcal": 8,
+      "c": 2
+    }
+  },
+  {
+    "id": "almas-fahejas-fizz",
+    "name": "Almás-fahéjas fizz",
+    "kind": "mentes",
+    "base": "almalé",
+    "strength": 0,
+    "vibe": "fűszeres",
+    "items": [
+      "9 cl szűretlen almalé",
+      "9 cl szódavíz",
+      "1,5 cl citromlé",
+      "1 fahéjrúd",
+      "jég"
+    ],
+    "steps": [
+      "Keverd össze az almalevet és a citromlevet a pohárban.",
+      "Adj hozzá jeget és szódát, majd keverd meg a fahéjrúddal."
+    ],
+    "kcal": 45,
+    "c": 11,
+    "light": {
+      "tip": "Használj csak 3 cl almalevet, a többit pótold szódával",
+      "kcal": 18,
+      "c": 4
+    }
+  },
+  {
+    "id": "ananaszos-kokuszos-husito",
+    "name": "Ananászos-kókuszos hűsítő",
+    "kind": "mentes",
+    "base": "ananászlé és kókuszvíz",
+    "strength": 0,
+    "vibe": "trópusi",
+    "items": [
+      "7 cl ananászlé",
+      "10 cl kókuszvíz",
+      "1,5 cl lime-lé",
+      "jég"
+    ],
+    "steps": [
+      "Rázd össze az ananászlevet, a kókuszvizet és a lime-levet jéggel.",
+      "Szűrd friss jégre, és díszítsd egy szelet lime-mal."
+    ],
+    "kcal": 60,
+    "c": 15,
+    "light": {
+      "tip": "Felezd az ananászlevet, és rázás után töltsd fel szódával",
+      "kcal": 42,
+      "c": 10
+    }
+  },
+  {
+    "id": "barackos-jeges-tea",
+    "name": "Barackos jeges tea",
+    "kind": "mentes",
+    "base": "fekete tea",
+    "strength": 0,
+    "vibe": "gyümölcsös",
+    "items": [
+      "14 cl lehűtött fekete tea",
+      "60 g sárgabarack",
+      "1 cl citromlé",
+      "1 teáskanál méz",
+      "jég"
+    ],
+    "steps": [
+      "Nyomkodd össze a barackot a mézzel és a citromlével.",
+      "Öntsd rá a hideg teát, keverd meg, és adj hozzá jeget."
+    ],
+    "kcal": 52,
+    "c": 12,
+    "light": {
+      "tip": "Hagyd el a mézet, és válassz érett barackot",
+      "kcal": 30,
+      "c": 7
+    }
+  },
+  {
+    "id": "garibaldi",
+    "name": "Garibaldi",
+    "kind": "koktel",
+    "base": "Campari",
+    "strength": 1,
+    "vibe": "narancsos-kesernyés",
+    "items": [
+      "4 cl Campari",
+      "10 cl frissen facsart narancslé",
+      "jég",
+      "narancsgerezd"
+    ],
+    "steps": [
+      "Hűts le egy magas poharat jéggel, majd öntsd bele a Camparit.",
+      "A friss narancslevet habosítsd fel, öntsd a pohárba, és narancsgerezddel díszítsd."
+    ],
+    "kcal": 145,
+    "c": 18,
+    "light": {
+      "tip": "Két centiliter narancslé helyett önts hozzá szódát",
+      "kcal": 135,
+      "c": 16
+    }
+  },
+  {
+    "id": "bamboo",
+    "name": "Bamboo",
+    "kind": "koktel",
+    "base": "száraz sherry",
+    "strength": 2,
+    "vibe": "száraz-fűszeres",
+    "items": [
+      "4 cl fino sherry",
+      "4 cl száraz vermut",
+      "1 öntet narancsos bitter",
+      "citromhéj",
+      "jég"
+    ],
+    "steps": [
+      "A sherryt, a vermutot és a bittert keverd össze egy jéggel töltött keverőpohárban.",
+      "Szűrd lehűtött koktélpohárba, majd nyomj fölé egy darab citromhéjat."
+    ],
+    "kcal": 92,
+    "c": 3,
+    "light": {
+      "tip": "Mindkét borból 3 cl-t tölts, és adj hozzá 2 cl behűtött szódát",
+      "kcal": 70,
+      "c": 2
+    }
+  },
+  {
+    "id": "arnold-palmer",
+    "name": "Arnold Palmer jeges tea",
+    "kind": "mentes",
+    "base": "fekete tea",
+    "strength": 0,
+    "vibe": "citromos-teás",
+    "items": [
+      "12 cl hideg fekete tea",
+      "3 cl citromlé",
+      "5 g cukor",
+      "4 cl víz",
+      "jég"
+    ],
+    "steps": [
+      "A cukrot oldd fel kevés langyos vízben. Keverd hozzá a citromlevet és a maradék vizet.",
+      "Tölts jéggel egy poharat. Öntsd rá a hideg teát, majd a citromos keveréket."
+    ],
+    "kcal": 28,
+    "c": 7,
+    "light": {
+      "tip": "A cukrot hagyd el, vagy használj ízlés szerint eritritet",
+      "kcal": 8,
+      "c": 2
+    },
+    "img": {
+      "file": "ital-arnold-palmer.webp",
+      "author": "irina slutsky from san francisco, USA",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:My_new_obsession_the_arnold_palmer!!!_(5184944881).jpg"
+    }
+  },
+  {
+    "id": "feketeribizlis-citromos-szoda",
+    "name": "Feketeribizlis-citromos szóda",
+    "kind": "mentes",
+    "base": "feketeribizlilé",
+    "strength": 0,
+    "vibe": "fanyar-gyümölcsös",
+    "items": [
+      "6 cl cukrozatlan feketeribizlilé",
+      "2 cl citromlé",
+      "4 g cukor",
+      "12 cl hideg szóda",
+      "jég"
+    ],
+    "steps": [
+      "Keverd össze a két gyümölcslevet a cukorral, amíg feloldódik.",
+      "Öntsd jégre, húzd fel szódával, és óvatosan keverd össze."
+    ],
+    "kcal": 47,
+    "c": 11,
+    "light": {
+      "tip": "A cukrot hagyd el és ízesítsd egy plusz szelet citrommal",
+      "kcal": 31,
+      "c": 7
+    }
+  },
+  {
+    "id": "frissito-citrom-menta",
+    "name": "Citromos mentás szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "3 cl citromlé",
+      "5 mentalevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Ütögesd meg a mentaleveleket a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért citromlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 7,
+    "c": 2,
+    "light": {
+      "tip": "Használj 1,5 cl-t citromléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 4,
+      "c": 1.0
+    }
+  },
+  {
+    "id": "frissito-citrom-bazsalikom",
+    "name": "Citromos bazsalikomos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "3 cl citromlé",
+      "4 bazsalikomlevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Tépd ketté a bazsalikomleveleket, majd tedd a pohárba.",
+      "Öntsd a kimért citromlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 7,
+    "c": 2,
+    "light": {
+      "tip": "Használj 1,5 cl-t citromléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 4,
+      "c": 1.0
+    }
+  },
+  {
+    "id": "frissito-citrom-gyomber",
+    "name": "Citromos gyömbéres szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "3 cl citromlé",
+      "5 g friss gyömbér",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Reszeld le a gyömbért és tedd a pohárba.",
+      "Öntsd a kimért citromlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 11,
+    "c": 2.8,
+    "light": {
+      "tip": "Használj 1,5 cl-t citromléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 8,
+      "c": 1.8
+    }
+  },
+  {
+    "id": "frissito-citrom-rozmaring",
+    "name": "Citromos rozmaringos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "3 cl citromlé",
+      "1 kis rozmaringág",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Morzsold meg finoman a rozmaringágat a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért citromlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 7,
+    "c": 2,
+    "light": {
+      "tip": "Használj 1,5 cl-t citromléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 4,
+      "c": 1.0
+    }
+  },
+  {
+    "id": "frissito-lime-menta",
+    "name": "Lime-os mentás szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "3 cl lime-lé",
+      "5 mentalevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Ütögesd meg a mentaleveleket a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért lime-levet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 8,
+    "c": 2.4,
+    "light": {
+      "tip": "Használj 1,5 cl-t lime-léből, a hiányzó részt pótold szódavízzel",
+      "kcal": 4,
+      "c": 1.2
+    }
+  },
+  {
+    "id": "frissito-lime-bazsalikom",
+    "name": "Lime-os bazsalikomos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "3 cl lime-lé",
+      "4 bazsalikomlevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Tépd ketté a bazsalikomleveleket, majd tedd a pohárba.",
+      "Öntsd a kimért lime-levet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 8,
+    "c": 2.4,
+    "light": {
+      "tip": "Használj 1,5 cl-t lime-léből, a hiányzó részt pótold szódavízzel",
+      "kcal": 4,
+      "c": 1.2
+    }
+  },
+  {
+    "id": "frissito-lime-gyomber",
+    "name": "Lime-os gyömbéres szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "3 cl lime-lé",
+      "5 g friss gyömbér",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Reszeld le a gyömbért és tedd a pohárba.",
+      "Öntsd a kimért lime-levet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 12,
+    "c": 3.2,
+    "light": {
+      "tip": "Használj 1,5 cl-t lime-léből, a hiányzó részt pótold szódavízzel",
+      "kcal": 8,
+      "c": 2.0
+    }
+  },
+  {
+    "id": "frissito-lime-rozmaring",
+    "name": "Lime-os rozmaringos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "3 cl lime-lé",
+      "1 kis rozmaringág",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Morzsold meg finoman a rozmaringágat a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért lime-levet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 8,
+    "c": 2.4,
+    "light": {
+      "tip": "Használj 1,5 cl-t lime-léből, a hiányzó részt pótold szódavízzel",
+      "kcal": 4,
+      "c": 1.2
+    }
+  },
+  {
+    "id": "frissito-narancs-menta",
+    "name": "Narancsos mentás szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl narancslé",
+      "5 mentalevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Ütögesd meg a mentaleveleket a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért narancslevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 27,
+    "c": 6.2,
+    "light": {
+      "tip": "Használj 3 cl-t narancsléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 14,
+      "c": 3.1
+    }
+  },
+  {
+    "id": "frissito-narancs-bazsalikom",
+    "name": "Narancsos bazsalikomos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl narancslé",
+      "4 bazsalikomlevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Tépd ketté a bazsalikomleveleket, majd tedd a pohárba.",
+      "Öntsd a kimért narancslevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 27,
+    "c": 6.2,
+    "light": {
+      "tip": "Használj 3 cl-t narancsléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 14,
+      "c": 3.1
+    }
+  },
+  {
+    "id": "frissito-narancs-gyomber",
+    "name": "Narancsos gyömbéres szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl narancslé",
+      "5 g friss gyömbér",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Reszeld le a gyömbért és tedd a pohárba.",
+      "Öntsd a kimért narancslevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 31,
+    "c": 7.0,
+    "light": {
+      "tip": "Használj 3 cl-t narancsléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 18,
+      "c": 3.9
+    }
+  },
+  {
+    "id": "frissito-narancs-rozmaring",
+    "name": "Narancsos rozmaringos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl narancslé",
+      "1 kis rozmaringág",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Morzsold meg finoman a rozmaringágat a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért narancslevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 27,
+    "c": 6.2,
+    "light": {
+      "tip": "Használj 3 cl-t narancsléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 14,
+      "c": 3.1
+    }
+  },
+  {
+    "id": "frissito-grepfrut-menta",
+    "name": "Grépfrútos mentás szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl grépfrútlé",
+      "5 mentalevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Ütögesd meg a mentaleveleket a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért grépfrútlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 23,
+    "c": 5.4,
+    "light": {
+      "tip": "Használj 3 cl-t grépfrútléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 12,
+      "c": 2.7
+    }
+  },
+  {
+    "id": "frissito-grepfrut-bazsalikom",
+    "name": "Grépfrútos bazsalikomos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl grépfrútlé",
+      "4 bazsalikomlevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Tépd ketté a bazsalikomleveleket, majd tedd a pohárba.",
+      "Öntsd a kimért grépfrútlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 23,
+    "c": 5.4,
+    "light": {
+      "tip": "Használj 3 cl-t grépfrútléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 12,
+      "c": 2.7
+    }
+  },
+  {
+    "id": "frissito-grepfrut-gyomber",
+    "name": "Grépfrútos gyömbéres szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl grépfrútlé",
+      "5 g friss gyömbér",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Reszeld le a gyömbért és tedd a pohárba.",
+      "Öntsd a kimért grépfrútlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 27,
+    "c": 6.2,
+    "light": {
+      "tip": "Használj 3 cl-t grépfrútléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 16,
+      "c": 3.5
+    }
+  },
+  {
+    "id": "frissito-eper-menta",
+    "name": "Epres mentás szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g eper",
+      "5 mentalevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Ütögesd meg a mentaleveleket a tenyeredben, majd tedd a pohárba.",
+      "Mosd meg az epret, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 19,
+    "c": 3.4,
+    "light": {
+      "tip": "Használj 30 g-ot eperből",
+      "kcal": 10,
+      "c": 1.7
+    }
+  },
+  {
+    "id": "frissito-eper-bazsalikom",
+    "name": "Epres bazsalikomos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g eper",
+      "4 bazsalikomlevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Tépd ketté a bazsalikomleveleket, majd tedd a pohárba.",
+      "Mosd meg az epret, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 19,
+    "c": 3.4,
+    "light": {
+      "tip": "Használj 30 g-ot eperből",
+      "kcal": 10,
+      "c": 1.7
+    }
+  },
+  {
+    "id": "frissito-eper-gyomber",
+    "name": "Epres gyömbéres szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g eper",
+      "5 g friss gyömbér",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Reszeld le a gyömbért és tedd a pohárba.",
+      "Mosd meg az epret, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 23,
+    "c": 4.2,
+    "light": {
+      "tip": "Használj 30 g-ot eperből",
+      "kcal": 14,
+      "c": 2.5
+    }
+  },
+  {
+    "id": "frissito-eper-rozmaring",
+    "name": "Epres rozmaringos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g eper",
+      "1 kis rozmaringág",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Morzsold meg finoman a rozmaringágat a tenyeredben, majd tedd a pohárba.",
+      "Mosd meg az epret, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 19,
+    "c": 3.4,
+    "light": {
+      "tip": "Használj 30 g-ot eperből",
+      "kcal": 10,
+      "c": 1.7
+    }
+  },
+  {
+    "id": "frissito-malna-menta",
+    "name": "Málnás mentás szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g málna",
+      "5 mentalevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Ütögesd meg a mentaleveleket a tenyeredben, majd tedd a pohárba.",
+      "Mosd meg a málnát, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 31,
+    "c": 3.2,
+    "light": {
+      "tip": "Használj 30 g-ot málnából",
+      "kcal": 16,
+      "c": 1.6
+    }
+  },
+  {
+    "id": "frissito-malna-bazsalikom",
+    "name": "Málnás bazsalikomos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g málna",
+      "4 bazsalikomlevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Tépd ketté a bazsalikomleveleket, majd tedd a pohárba.",
+      "Mosd meg a málnát, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 31,
+    "c": 3.2,
+    "light": {
+      "tip": "Használj 30 g-ot málnából",
+      "kcal": 16,
+      "c": 1.6
+    }
+  },
+  {
+    "id": "frissito-malna-gyomber",
+    "name": "Málnás gyömbéres szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g málna",
+      "5 g friss gyömbér",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Reszeld le a gyömbért és tedd a pohárba.",
+      "Mosd meg a málnát, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 35,
+    "c": 4.0,
+    "light": {
+      "tip": "Használj 30 g-ot málnából",
+      "kcal": 20,
+      "c": 2.4
+    }
+  },
+  {
+    "id": "frissito-malna-rozmaring",
+    "name": "Málnás rozmaringos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g málna",
+      "1 kis rozmaringág",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Morzsold meg finoman a rozmaringágat a tenyeredben, majd tedd a pohárba.",
+      "Mosd meg a málnát, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 31,
+    "c": 3.2,
+    "light": {
+      "tip": "Használj 30 g-ot málnából",
+      "kcal": 16,
+      "c": 1.6
+    }
+  },
+  {
+    "id": "frissito-afonya-menta",
+    "name": "Áfonyás mentás szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g áfonya",
+      "5 mentalevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Ütögesd meg a mentaleveleket a tenyeredben, majd tedd a pohárba.",
+      "Mosd meg az áfonyát, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 34,
+    "c": 7.2,
+    "light": {
+      "tip": "Használj 30 g-ot áfonyából",
+      "kcal": 17,
+      "c": 3.6
+    }
+  },
+  {
+    "id": "frissito-afonya-bazsalikom",
+    "name": "Áfonyás bazsalikomos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g áfonya",
+      "4 bazsalikomlevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Tépd ketté a bazsalikomleveleket, majd tedd a pohárba.",
+      "Mosd meg az áfonyát, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 34,
+    "c": 7.2,
+    "light": {
+      "tip": "Használj 30 g-ot áfonyából",
+      "kcal": 17,
+      "c": 3.6
+    }
+  },
+  {
+    "id": "frissito-afonya-gyomber",
+    "name": "Áfonyás gyömbéres szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g áfonya",
+      "5 g friss gyömbér",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Reszeld le a gyömbért és tedd a pohárba.",
+      "Mosd meg az áfonyát, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 38,
+    "c": 8.0,
+    "light": {
+      "tip": "Használj 30 g-ot áfonyából",
+      "kcal": 21,
+      "c": 4.4
+    }
+  },
+  {
+    "id": "frissito-afonya-rozmaring",
+    "name": "Áfonyás rozmaringos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "60 g áfonya",
+      "1 kis rozmaringág",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Morzsold meg finoman a rozmaringágat a tenyeredben, majd tedd a pohárba.",
+      "Mosd meg az áfonyát, tedd a pohárba, és villával törd össze.",
+      "Töltsd meg a poharat jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 34,
+    "c": 7.2,
+    "light": {
+      "tip": "Használj 30 g-ot áfonyából",
+      "kcal": 17,
+      "c": 3.6
+    }
+  },
+  {
+    "id": "frissito-ananasz-menta",
+    "name": "Ananászos mentás szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl ananászlé",
+      "5 mentalevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Ütögesd meg a mentaleveleket a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért ananászlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 32,
+    "c": 7.7,
+    "light": {
+      "tip": "Használj 3 cl-t ananászléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 16,
+      "c": 3.9
+    }
+  },
+  {
+    "id": "frissito-ananasz-bazsalikom",
+    "name": "Ananászos bazsalikomos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl ananászlé",
+      "4 bazsalikomlevél",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Tépd ketté a bazsalikomleveleket, majd tedd a pohárba.",
+      "Öntsd a kimért ananászlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 32,
+    "c": 7.7,
+    "light": {
+      "tip": "Használj 3 cl-t ananászléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 16,
+      "c": 3.9
+    }
+  },
+  {
+    "id": "frissito-ananasz-gyomber",
+    "name": "Ananászos gyömbéres szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl ananászlé",
+      "5 g friss gyömbér",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Reszeld le a gyömbért és tedd a pohárba.",
+      "Öntsd a kimért ananászlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 36,
+    "c": 8.5,
+    "light": {
+      "tip": "Használj 3 cl-t ananászléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 20,
+      "c": 4.7
+    }
+  },
+  {
+    "id": "frissito-ananasz-rozmaring",
+    "name": "Ananászos rozmaringos szóda",
+    "kind": "mentes",
+    "base": "szódavíz",
+    "strength": 0,
+    "vibe": "frissítő",
+    "items": [
+      "6 cl ananászlé",
+      "1 kis rozmaringág",
+      "15 cl szódavíz",
+      "jég"
+    ],
+    "steps": [
+      "Morzsold meg finoman a rozmaringágat a tenyeredben, majd tedd a pohárba.",
+      "Öntsd a kimért ananászlevet a pohárba, töltsd meg jéggel, öntsd fel szódavízzel, majd óvatosan keverd meg."
+    ],
+    "kcal": 32,
+    "c": 7.7,
+    "light": {
+      "tip": "Használj 3 cl-t ananászléből, a hiányzó részt pótold szódavízzel",
+      "kcal": 16,
+      "c": 3.9
+    }
+  }
 ]
