@@ -37,3 +37,18 @@ export function streak(log, key) {
 
 /** Napszak szerinti alapértelmezett étkezés. */
 export const slotByHour = (h) => (h < 10 ? 'reggeli' : h < 15 ? 'ebed' : h < 21 ? 'vacsora' : 'snack');
+
+/** Az utolsó 30 napban több külön napon rögzített tételek, az utolsó adaggal. */
+export function frequentEntries(log, key, eligible, limit = 5) {
+  const first = shiftDay(key, -30), counts = new Map();
+  for (const date of Object.keys(log).filter((d) => d >= first && d < key).sort()) {
+    for (const entry of log[date]) {
+      if (!eligible(entry)) continue;
+      const id = JSON.stringify([entry.t, entry.t === 'q' ? entry.name.trim().toLocaleLowerCase('hu') : entry.id]);
+      const previous = counts.get(id);
+      counts.set(id, { entry, date, days: (previous?.days || 0) + Number(previous?.date !== date) });
+    }
+  }
+  return [...counts.values()].filter((item) => item.days > 1)
+    .sort((a, b) => b.days - a.days || b.date.localeCompare(a.date)).slice(0, limit);
+}
