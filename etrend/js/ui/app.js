@@ -130,6 +130,12 @@ function viewToday(date, day, map, t) {
     </div>`;
 }
 
+let plannerBudget = 0;
+function plannerOptions() {
+  const input = document.getElementById('sparhelt-daily-budget');
+  if (input) plannerBudget = Math.max(0, Math.min(1000000, Number(input.value) || 0));
+  return { dailyBudget: plannerBudget > 0 ? plannerBudget / Math.max(0.25, nPortions()) : null, pantry: pantry(), pantryWeight: 0.15, varietyWeight: 0.1 };
+}
 function viewPlan() {
   const map = byId(), t = targets(), me = S.people[ui.person] || S.people[0], k = me.share;
   const days = S.plan.map((d) => scale(dayMacros(d, map, ING), k));
@@ -143,7 +149,7 @@ function viewPlan() {
   const featured = editorial.length ? editorial[(Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%editorial.length+editorial.length)%editorial.length] : null;
   return `<section class="sparhelt-cover"><div class="sparhelt-cover-copy"><p class="eyebrow">Sparhelt · Az ízek művészete</p><h1>Jó étel.<br>Jó élet.</h1><p>Fedezd fel a világ konyháit, tervezz tudatosan, és főzz örömmel.</p><div class="acts"><a class="btn btn-primary" href="#/receptek">Felfedezés</a><a class="btn" href="#/premium">Konyhai stúdiók</a></div></div>${featured ? `<a class="sparhelt-cover-photo" href="${recipeUrl(featured.id)}">${thumb(featured)}<span><small>A nap inspirációja</small><strong>${esc(featured.name)}</strong></span></a>` : ''}</section><nav class="sparhelt-quick" aria-label="Konyhai gyorsműveletek"><a href="#/online">AI-konyha</a><a href="#/mealprep">Heti előkészítés</a><a href="#/menuk">Világkonyha</a><a href="#/bar">Bár</a></nav>${viewToday(date, meal, map, t)}<section class="sparhelt-planner-intro"><p class="eyebrow">Sparhelt · Meal Planner</p><h2>A heted, megtervezve.</h2><p>Állítsd össze a heti menüt a saját céljaid és a háztartásod igényei szerint.</p><div class="acts"><a class="btn" href="#/mealprep">Előkészítés</a><a class="btn" href="#/lista">Bevásárlás</a></div></section><header class="weekly-heading" id="heti-menu"><div><h2>Heti menü</h2>
       <p class="lead">${S.people.length} fő · ${num(nPortions(), 2)} adag étkezésenként</p></div>
-      <div class="acts plan-actions"><button class="btn btn-primary" data-act="auto">Töltsd ki a hetet</button><button class="btn" data-act="today" aria-controls="week-day-${todayIndex}">Mai nap</button>
+      <div class="acts plan-actions"><label class="field"><span>Napi háztartási ételkeret (Ft, opcionális)</span><input id="sparhelt-daily-budget" type="number" min="0" max="1000000" step="100" value="${plannerBudget || ''}" placeholder="Nincs megadva"><small>Becsült felhasznált alapanyagár, nem garantált kosárár.</small></label><button class="btn btn-primary" data-act="auto">Töltsd ki a hetet</button><button class="btn" data-act="today" aria-controls="week-day-${todayIndex}">Mai nap</button>
         <details class="plan-options"><summary>Tervműveletek</summary><div class="plan-options-actions"><button class="btn" data-act="reroll">Új hét tervezése</button><button class="btn btn-quiet" data-act="clear">Hét ürítése</button></div></details></div></header>
     ${filled ? `<section class="panel summary plan-summary" aria-label="Heti átlag">
       <div class="summary-d">${donut(avg, 112)}<div><h2>Napi átlag</h2><p class="muted">${esc(me.name)} · ${num(k, 2)}× adag · ${filled} megtervezett nap</p><p class="muted">A hét ételei kb. <b>${ft(S.plan.reduce((sum, d) => sum + SLOTS.reduce((x, sl) => x + (d[sl] && map[d[sl]] ? cost(map[d[sl]]) : 0), 0), 0) * nPortions())}</b></p>${who}</div></div>
@@ -1114,11 +1120,11 @@ const ACTIONS = {
     return setDinner(id, date, 'A vacsora bekerült a mai tervbe.');
   },
   auto: () => {
-    S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), plan: S.plan, seed: S.seed, pantry: pantry(), pantryWeight: 0.15, varietyWeight: 0.1 });
+    S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), plan: S.plan, seed: S.seed, ...plannerOptions() });
     const empty = S.plan.reduce((count, day) => count + SLOTS.filter((slot) => !day[slot]).length, 0);
     toast(empty ? `${empty} hely üres maradt. Ezekhez nincs olyan recept, amely megfelel a tápanyaghatároknak és a kizárásaidnak.` : 'A heti terv minden helye ki van töltve.');
   },
-  reroll: () => { if (S.plan.some((d) => SLOTS.some((s) => d[s])) && !confirm('Az egész hét újratervezése felülírja a mostani tervet. Mehet?')) return false; S.seed = (S.seed * 31 + 7) % 1e9; S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), keep: false, seed: S.seed, pantry: pantry(), pantryWeight: 0.15, varietyWeight: 0.1 }); },
+  reroll: () => { if (S.plan.some((d) => SLOTS.some((s) => d[s])) && !confirm('Az egész hét újratervezése felülírja a mostani tervet. Mehet?')) return false; S.seed = (S.seed * 31 + 7) % 1e9; S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), keep: false, seed: S.seed, ...plannerOptions() }); },
   clear: () => { if (!confirm('Biztosan kiüríted az egész hetet?')) return false; S.plan = emptyPlan(); },
   pick: (d) => { openPicker(+d.d, d.s); return false; },
   choose: (d) => { S.plan[+d.d][d.s] = d.id; $('#dlg').close(); },
