@@ -72,3 +72,7 @@ main > .panel + .panel, main > .head + .panel { margin-top: var(--s4); }
 .panel input[type='file'] { max-width: 100%; padding: var(--s2) 0; }
 .guest-cover, .menu-cover { max-height: 260px; overflow: hidden; border-radius: var(--r-lg); } .guest-cover img, .menu-cover img { width: 100%; height: 100%; object-fit: cover; }
 main > .head { margin-bottom: var(--s5); } main > .head > h1 + .acts { margin-top: var(--s2); }
+label.search input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), .field.world-search input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]) { padding-left: 44px; min-height: 52px; font-size: 1.0625rem; border-radius: var(--r-md); }
+.field.world-search .ic { bottom: auto; top: 50%; translate: 0 -50%; }
+/* Képernyőn kívüli kezdőlapi szekciók csak görgetéskor renderelődnek (kevesebb korai képkérés) */
+.home > .sec:nth-child(n+5) { content-visibility: auto; contain-intrinsic-size: auto 420px; }

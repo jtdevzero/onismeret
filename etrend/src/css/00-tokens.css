@@ -10,7 +10,7 @@
   /* Felületek */
   --bg: #faf9f6; --surface: #ffffff; --surface-2: #f2f1ec; --surface-3: #e9e8e1;
   --ink: #18251f; --ink-2: #364039; --muted: #5d665f; --faint: #8a928b;
-  --line: #e7e8e2; --line-strong: #cdd0c7;
+  --line: #e7e8e2; --line-strong: #cdd0c7; --field-line: #7d867f;
   /* Márka */
   --accent: #d85d39; --accent-strong: #c24d2a; --accent-ink: #b0401d; --accent-soft: #fbe9e2; --on-accent: #ffffff;
   --gold: #e9b96e; --gold-soft: #fbf1dd; --gold-ink: #7a5412;
@@ -39,7 +39,7 @@ html[data-theme='dark'] {
   color-scheme: dark;
   --bg: #101211; --surface: #1d211f; --surface-2: #282d29; --surface-3: #323833;
   --ink: #f5f2eb; --ink-2: #d9d7cf; --muted: #a8afa9; --faint: #7f8780;
-  --line: #2f3531; --line-strong: #434b45;
+  --line: #2f3531; --line-strong: #434b45; --field-line: #7f8780;
   --accent: #ff8055; --accent-strong: #ff8055; --accent-ink: #ff9d7b; --accent-soft: #3a2118; --on-accent: #1a0d08;
   --gold: #e9b96e; --gold-soft: #35291a; --gold-ink: #f0c98a;
   --primary: #f5f2eb; --on-primary: #101211; --primary-hover: #ffffff;

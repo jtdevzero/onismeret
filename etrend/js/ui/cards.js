@@ -3,6 +3,8 @@ import { esc, num, icon } from './dom.js';
 import { CUISINES } from '../core/cuisines.js';
 
 export const photoOf = (r) => (r?.img ? `assets/img/${r.img.file}` : '');
+// Kártyákhoz 480 px-es bélyegkép (assets/img/t/), nagy felületre az eredeti.
+export const thumbOf = (r) => (r?.img ? `assets/img/t/${r.img.file}` : '');
 export const recipeUrl = (id) => `#/recept/${encodeURIComponent(id)}`;
 
 /** A nehézség becslés: a lépésszámból és az időből számolódik, nem szerkesztői adat. */
@@ -15,7 +17,7 @@ export function difficulty(r) {
 
 /** Egységes képkezelés: fotó, vagy kulturált helykitöltő (soha nem hamis ételfotó). */
 export function media(r, { cls = 'ph', eager = false, w = 640, h = 480 } = {}) {
-  if (r?.img) return `<img class="${cls}" src="${photoOf(r)}" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  if (r?.img) return `<img class="${cls}" src="${w > 700 ? photoOf(r) : thumbOf(r)}" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
   return `<div class="${cls} ph-none" aria-hidden="true">${icon('receptek')}</div>`;
 }
 
