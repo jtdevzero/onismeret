@@ -1,4 +1,5 @@
 // Állapot a böngészőben (localStorage). Semmi nem hagyja el a készüléket.
+import { validStock } from '../core/stock.js';
 import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { ACTIVITY, GOALS } from '../core/nutrition.js';
@@ -15,7 +16,7 @@ export function defaults() {
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
+    pantry: [], pantryGrams: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
     theme: 'light', countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
@@ -44,6 +45,11 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
   };
   d.pantry = strs(raw.pantry, (x) => ingIds.has(x));
+  if (raw.pantryGrams && typeof raw.pantryGrams === 'object') {
+    d.pantryGrams = Object.fromEntries(Object.entries(raw.pantryGrams).filter(([id, grams]) =>
+      ingIds.has(id) && validStock(grams)));
+    d.pantry = [...new Set([...d.pantry, ...Object.keys(d.pantryGrams)])];
+  }
   d.checked = strs(raw.checked, (x) => ingIds.has(x));
   d.seed = numIn(raw.seed, 1, 1e9, 1);
   if (Array.isArray(raw.custom)) {

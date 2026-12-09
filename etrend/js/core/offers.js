@@ -9,13 +9,13 @@ const MONTHS = [WINTER, WINTER, WINTER, SPRING, [...SPRING, 'eper'], [...SPRING,
 
 export const seasonalIngredients = (date) => new Set(MONTHS[Number(date.slice(5, 7)) - 1]);
 
-export function dailyOffers(recipes, { date, pantry, ingredients, favorites }) {
+export function dailyOffers(recipes, { date, pantry, ingredients, favorites, servings = 1 }) {
   const seasonal = seasonalIngredients(date);
   const preferred = new Set(favorites);
   const meals = recipes.filter((recipe) => recipe.meals.some((slot) => slot === 'ebed' || slot === 'vacsora'));
   const candidates = meals.map((recipe) => ({
     recipe,
-    match: pantryMatch(recipe, pantry, ingredients),
+    match: pantryMatch(recipe, pantry, ingredients, servings),
     seasonal: [...new Set(recipe.items.map(([id]) => id).filter((id) => seasonal.has(id)))],
     favorite: preferred.has(recipe.id),
   }));

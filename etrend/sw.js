@@ -1,6 +1,6 @@
 /* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-baca466144';
+const SHELL = 'etrend-shell-b5990a7e08';
 const IMG = 'etrend-img-04b56285da';
 const PRECACHE = [
 "./",
@@ -28,6 +28,7 @@ const PRECACHE = [
 "js/core/party.js",
 "js/core/plan.js",
 "js/core/shopping.js",
+"js/core/stock.js",
 "js/ui/app.js",
 "js/ui/charts.js",
 "js/ui/dom.js",

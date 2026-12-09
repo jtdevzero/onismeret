@@ -9,9 +9,9 @@ Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú r
 - **Ma.** A naplózott energia, a makrók, a víz és a mai terv egy nézetben. Innen a tervezett étkezést és egy pohár vizet is közvetlenül naplózhatsz.
 - **Recepttár.** 262 recept 22 országból és a Fitnesz válogatás. A fotós országválasztó, a Legújabb rendezés és az ékezetfüggetlen kereső segít a böngészésben. A Fotós receptek válogatás ország szerint is szűrhető. A recepteket a találati kártyáról elmentheted, a Főzőmódot a receptlap tetejéről indíthatod.
 - **Bár.** 44 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. A Bárkóstoló öt ízvilágban mutat egymás mellett egy alkoholos és egy alkoholmentes italt. Az italok naplózhatók, a bulikalkulátor az alkoholmentes italok megadott arányával számol.
-- **Kamra:** az otthon lévő alapanyagok bejelölése; a receptek aszerint rangsorolódnak, mennyi hiányzik hozzájuk.
+- **Kamra:** az otthoni mennyiségek megadása grammban. A receptajánló a háztartás adagszámára mutatja a hiányt. A korábbi jelölésekhez külön megadhatod a mennyiséget.
 - **Tányér:** saját étel összerakása alapanyagokból, élő makróösszesítéssel; a mentett étel a tervbe is betehető.
-- **Bevásárlólista:** a heti tervből összesítve, a háztartás létszámára skálázva, bolti kiszerelésre kerekítve, a kamra levonásával; megosztható, másolható, nyomtatható.
+- **Bevásárlólista:** a heti tervből összesítve, a háztartás létszámára skálázva, a kamrában rögzített grammok levonása után bolti kiszerelésre kerekítve; megosztható, másolható, nyomtatható.
 - **Kizárások:** 12 allergén, 5 étrend, 5 egészségi állapot és egyenként tiltható alapanyagok.
 - **Beszerzés:** alapanyagonként keresőlinkek online boltokhoz és személyes vásárlási lehetőségek.
 

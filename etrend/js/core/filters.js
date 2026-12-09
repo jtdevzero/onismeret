@@ -1,4 +1,5 @@
 // Kizárások: allergének, étrendek, egészségi állapotok. Tiszta függvények.
+import { stockGrams } from './stock.js';
 import { macrosOf } from './nutrition.js';
 
 export const ALLERGENS = {
@@ -51,12 +52,18 @@ export function allowed(recipes, profile, ing) {
 }
 
 /** Mi van meg otthon a recepthez? Az alapkészlet (fűszer, olaj) nem számít hiánynak. */
-export function pantryMatch(recipe, pantry, ing) {
-  const have = [], missing = [];
-  for (const [id] of recipe.items) {
-    if (ing[id].staple) continue;
-    (pantry.has(id) ? have : missing).push(id);
+export function pantryMatch(recipe, pantry, ing, servings = 1) {
+  const have = [], missing = [], shortages = {};
+  const needs = new Map();
+  for (const [id, grams] of recipe.items) needs.set(id, (needs.get(id) || 0) + grams * servings);
+  for (const [id, required] of needs) {
+    if (ing[id].staple && !pantry.has(id)) continue;
+    const short = required - stockGrams(pantry, id, required);
+    if (short > 0) {
+      shortages[id] = short;
+      missing.push(id);
+    } else have.push(id);
   }
   const total = have.length + missing.length;
-  return { have, missing, ratio: total ? have.length / total : 1 };
+  return { have, missing, shortages, ratio: total ? have.length / total : 1 };
 }
