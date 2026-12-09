@@ -12,6 +12,8 @@ Stabilizálás: a generált állományok újraépültek. A kosárteszt ellenőrz
 
 Képcsomag: öt ellenőrzött AI-illusztráció (négy új hozzárendelés, egy Caprese-csere), összesen tíz WebP a reszponzív változatokkal. Jelenleg 169 recepthez és 32 italhoz tartozik kép. A SHA-256- és dHash-audit a főváltozatoknál nem jelzett egyezést vagy közeli találatot. Az öt kép vizuális QA-ja, böngészős betöltése és a hiányzó fájl kezelése sikeres. A régi képek tételes vizuális QA-ja nyitott.
 
+Intelligence: helyi heti jelentés, készlet-előrejelzés, független főzőhelyekre számolt idő és külön pazarlásnapló. A receptellenőrzés a szerkezeti problémákat és a tápértékadatok teljességét külön vizsgálja. Az egységteszt 34/34, a Chromium végigjárás sikeres.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -79,7 +81,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 61 | Hűtőfotó-felismerés | NOT_STARTED | Az ételfotó-becslés készételre készült. |
 | 62 | Vonalkódos termékkeresés | NOT_STARTED | Nincs katalógus-integráció. |
 | 63 | Maradékfelhasználás | PARTIAL | Készletalapú rangsorolás, külön maradékmodell nélkül. |
-| 64 | Heti főzési ütemterv | PARTIAL | Heti életterv és bekötetlen heti időösszesítő. |
+| 64 | Heti főzési ütemterv | TESTED | A heti jelentés napokra bontja az ismert időket és elkülöníti a hiányzókat. |
 | 65 | Interaktív főzési asszisztens | IMPLEMENTED | Lépésnavigáció és időzítés a receptlapról. |
 | 66 | Személyes kezdőlap | IMPLEMENTED | Mai terv, kamra és ajánló. |
 | 67 | Prémium receptoldalak | IMPLEMENTED | Editorial receptlap, fotó, műveletek és tápérték. |
@@ -166,13 +168,13 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 148 | Privát csoportok | NOT_STARTED | Háztartási megosztott kód van, visszavonható tagság nincs. |
 | 149 | Vacsoraest-szervező | PARTIAL | Helyi eseménylista és állapotváltás. |
 | 150 | Valós idejű szinkron | NOT_STARTED | A kézi szinkron verzióütközést jelez, élő folyamat nélkül. |
-| 151 | Receptminőség-ellenőrzés | PARTIAL | Szabályalapú kliensnézet; AI lehetőség és regressziós teszt hiányzik. |
-| 152 | Tápértékbecslés | PARTIAL | Adattörzs alapú receptszámítás és külön scanner; egyértelmű eredetjelölés hiányos. |
-| 153 | Bevásárlási ajánlások | PARTIAL | Terv-, készlet- és kiszerelésalapú becslés; árforrások korlátozottak. |
+| 151 | Receptminőség-ellenőrzés | PARTIAL | Szabályalapú receptellenőrzés és regressziós teszt működik. Az opcionális AI áttekintés nyitott. |
+| 152 | Tápértékbecslés | TESTED | Az alapanyag-adatokból számított értéket jelöli, a hiányos adatoknál elhagyja. Külön mockolt AI becslés. |
+| 153 | Bevásárlási ajánlások | TESTED | A helyi előrejelzés a tervet, mért készletet, kiszerelést és katalógusárat használja. |
 | 154 | Szezonális költségoptimalizálás | NOT_STARTED | Szezonális ajánló és költségkalkuláció külön működik. |
-| 155 | Pazarlási statisztika | NOT_STARTED | Kiszerelési többlet ismert, ténylegesen kidobott mennyiség rögzítése hiányzik. |
-| 156 | Főzési idő optimalizálása | PARTIAL | A bekötetlen heti összesítő az időket sorosan adja össze. |
+| 155 | Pazarlási statisztika | VERIFIED | Külön pazarlásnapló, hét napos összesítés, hozzáadás, megőrzés és törlés Chromiumban. |
+| 156 | Főzési idő optimalizálása | PARTIAL | Szabadon választható független főzőhelyek, receptenkénti ütemezéssel. Receptlépés-függőség még nincs. |
 | 157 | Étlapfotó-elemzés | NOT_STARTED | A Worker képes ételfotót becsülni; étlapfotó séma hiányzik. |
 | 158 | Hangvezérelt asszisztens | PARTIAL | Főzőmód parancsokkal; engedély- és időzítőkezelés hiányos. |
-| 159 | Készlet-előrejelzés | PARTIAL | Bevásárlólista mennyiségi hiánnyal; heti nézet nincs bekötve. |
-| 160 | Heti AI-jelentés | PARTIAL | A heti modul bekötetlen; AI-kiegészítés hiányzik. |
+| 159 | Készlet-előrejelzés | TESTED | A készletjelentés kimutatja a mért készletet, a hiányt, a maradékot és az ismeretlen mennyiséget. |
+| 160 | Heti AI-jelentés | PARTIAL | A helyi jelentés tesztelt és használható. Az opcionális AI kiegészítés és az éles Worker nyitott. |

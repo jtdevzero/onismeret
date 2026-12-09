@@ -1,5 +1,5 @@
 // Étrend – belépési pont: adatbetöltés, útválasztás, nézetek, eseménykezelés.
-import { recipeQuality } from '../core/recipe-quality.js';
+import { createIntelligence } from './intelligence.js';
 import { professionalCost } from '../core/professional.js';
 import { macrosOf, targetsFor, fmtAmount, zero, add, energyNeed, costOf, ACTIVITY, GOALS } from '../core/nutrition.js';
 import { violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
@@ -53,6 +53,11 @@ const slotName = (s) => `${em(SLOT_EMOJI[s])} ${SLOT_NAMES[s]}`;
 const catName = (c) => `${em(CAT_EMOJI[c])} ${CATS[c]}`;
 const today = () => dayKey(new Date());
 const listFor = (plan, map, servings) => shoppingList(plan, map, ING, servings, pantry(), S.pantryDetails, today());
+const intelligence = createIntelligence({
+  getState: () => S, getIngredients: () => ING, getRecipes: byId, nPortions, today, commit, ft, root: main,
+});
+function viewIntelligence() { return intelligence.view(); }
+
 const scale = (m, k) => { const o = zero(); return add(o, m, k); };
 const catalogUrl = (id = '') => `#/receptek${id ? `/${id}` : ''}`;
 const menuUrl = (id = '') => `#/menuk${id ? `/${id}` : ''}`;
@@ -1710,14 +1715,3 @@ document.addEventListener('change',e=>{const id=e.target.dataset.socialChallenge
 
 function socialShare(){return `<section class="panel"><h2>Recept megosztása</h2><form id="social-share"><label class="field"><span>Recept</span><select name="recipe">${RECIPES.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" type="submit">Megosztható link</button></form><div id="social-share-result" aria-live="polite"></div></section>`;}
 document.addEventListener('submit',async e=>{if(e.target.id!=='social-share')return;e.preventDefault();const id=new FormData(e.target).get('recipe'),r=RECIPES.find(x=>x.id===id);if(!r)return;const url=new URL(location.href);url.hash='/recept/'+encodeURIComponent(r.id);const out=document.getElementById('social-share-result');out.innerHTML=`<label class="field"><span>Receptlink</span><input readonly value="${esc(url.href)}"></label>`;try{await navigator.clipboard.writeText(url.href);toast('Receptlink másolva.');}catch{toast('A link kézzel másolható.');}});
-
-function viewIntelligence(){
- const recipes=all(), rows=listFor(S.plan,byId(),nPortions()), summary=costSummary(rows);
- return `<header class="head"><h1>Sparhelt Intelligence</h1><p>Helyi, szabályalapú elemzés; nem AI-jelentés.</p></header><section class="panel"><h2>Receptellenőrzés és tápérték</h2><form id="intelligence-check"><label class="field"><span>Recept</span><select name="recipe">${recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" type="submit">Elemzés</button></form><div id="intelligence-result" aria-live="polite"></div></section><section class="panel"><h2>Heti bevásárlási előrejelzés</h2><p>Becsült kosár: ${ft(summary.basket)}</p><p>Kiszerelési többlet becsült értéke: ${ft(summary.surplusFt||0)}. Ez nem mért élelmiszerpazarlás.</p><a class="btn" href="#/lista">Részletes lista</a><a class="btn" href="#/online">AI-séf és ételfotó-becslés</a></section>`;
-}
-document.addEventListener('submit',e=>{
- if(e.target.id!=='intelligence-check')return;
- e.preventDefault();const r=byId()[new FormData(e.target).get('recipe')],out=document.getElementById('intelligence-result');if(!r||!out)return;
- const q=recipeQuality(r,ING);
- out.innerHTML=`<h3>${esc(r.name)}</h3><p>${q.complete?'Szerkezeti ellenőrzés rendben.':'Ellenőrzendő recept.'}</p><ul>${[...q.issues,...q.missing.map(id=>'Ismeretlen alapanyag: '+id)].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${q.complete?'Becsült tápérték adagonként: '+esc(num(mac(r).kcal))+' kcal.':'A hiányos recepthez nem közlünk tápértékbecslést.'}</p><p>Megadott elkészítési idő: ${esc(String(r.time))} perc.</p>`;
-});

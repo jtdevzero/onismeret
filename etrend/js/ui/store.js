@@ -24,7 +24,7 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    theme: 'light', foodWaste: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -51,6 +51,14 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),
     conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
   };
+  const wasteIds = new Set();
+  for (const entry of Array.isArray(raw.foodWaste) ? raw.foodWaste.slice(0, 1000) : []) {
+    if (typeof entry?.id !== 'string' || !/^[0-9a-f-]{36}$/.test(entry.id) || wasteIds.has(entry.id)
+        || !validExpiry(entry.date) || !ingIds.has(entry.ingredient)
+        || !Number.isFinite(entry.grams) || entry.grams <= 0 || entry.grams > 100_000) continue;
+    wasteIds.add(entry.id);
+    d.foodWaste.push({ id: entry.id, date: entry.date, ingredient: entry.ingredient, grams: entry.grams });
+  }
   d.pantry = strs(raw.pantry, (x) => ingIds.has(x));
   for (const id of d.pantry) {
     const item = raw.pantryDetails?.[id];

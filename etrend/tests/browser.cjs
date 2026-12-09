@@ -560,6 +560,25 @@ async function openTab(page, tab) {
   await studio.locator('.stock-expiry-warning').waitFor();
   await studio.getByRole('link', { name: 'Meal Prep Studio' }).click();
   await studio.getByText('beszerzendő: 180 g').waitFor();
+  await studio.goto(base + '#/intelligence');
+  await studio.getByRole('heading', { name: 'Heti jelentés' }).waitFor();
+  await studio.locator('#intelligence-stations').selectOption('2');
+  await studio.getByText(/Párhuzamos előkészítés: kb./).waitFor();
+  await studio.getByText('Készlet-előrejelzés és kiszerelések').click();
+  assert.match(await studio.getByRole('row').filter({ hasText: 'Csirkemell' }).innerText(), /180,0 g/);
+  const waste = studio.locator('[data-intelligence=waste]');
+  await waste.locator('[name=ingredient]').selectOption('brokkoli');
+  await waste.locator('[name=grams]').fill('125');
+  await waste.getByRole('button', { name: 'Pazarlás rögzítése' }).click();
+  await studio.getByText(/Brokkoli · 125,0 g/).waitFor();
+  await studio.reload();
+  await studio.getByText(/Brokkoli · 125,0 g/).waitFor();
+  await studio.getByRole('button', { name: 'Tétel törlése' }).click();
+  assert.equal(await studio.getByText(/Brokkoli · 125,0 g/).count(), 0);
+  await studio.locator('#intelligence-check [name=recipe]').selectOption('csirke-brokkoli');
+  await studio.locator('#intelligence-check button').click();
+  await studio.locator('#intelligence-result').getByText(/Számított tápérték adagonként/).waitFor();
+
   await studio.goto(base + '#/idozitok');
   await studio.locator('#kt-name').fill('Sütő');
   await studio.locator('#kt-add').click();
