@@ -884,3 +884,27 @@ h1 { font-size:clamp(2.4rem,5vw,4.2rem); letter-spacing:-.045em; }
 .sparhelt-quick a+a { border-inline-start:1px solid var(--line); }
 .sparhelt-quick a:hover { background:var(--surface); }
 @media(max-width:700px){.sparhelt-cover{grid-template-columns:1fr;margin-top:.8rem}.sparhelt-cover-copy{padding:1.6rem;gap:1rem}.sparhelt-cover-photo{min-height:270px}.sparhelt-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.sparhelt-quick a:nth-child(3){border-inline-start:0}.sparhelt-quick a:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* Sparhelt editorial collection and detail system */
+.library-hero,.bar-hero { border-radius:0; border:1px solid var(--line); box-shadow:none; overflow:hidden; min-height:clamp(240px,32vw,420px); }
+.library-hero h1,.bar-hero h1 { font-size:clamp(2.8rem,6vw,5.5rem); letter-spacing:-.055em; line-height:1; }
+.library-hero>div:first-child,.bar-hero-copy { padding:clamp(1.4rem,4vw,3.5rem); }
+.library-hero img,.bar-hero-media img { object-fit:cover; }
+.recipe-tools,.drink-tools { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:clamp(.8rem,2vw,1.4rem); }
+.catalog-cards { gap:clamp(.85rem,2vw,1.6rem); }
+.recipe-tile,.drink-cards>.card { border-radius:4px; border:1px solid var(--line); background:var(--card); box-shadow:none; overflow:hidden; }
+.recipe-tile .card-ph { aspect-ratio:4/3; }
+.recipe-tile h3 { font-family:var(--serif); font-weight:550; }
+.recipe-cover { border-radius:0; overflow:hidden; border:1px solid var(--line); box-shadow:none; }
+.recipe-cover-copy { padding:clamp(1.5rem,4vw,3.5rem); }
+.recipe-cover h1 { font-size:clamp(2.4rem,5.2vw,4.7rem); line-height:1.04; }
+.recipe-cover-note { text-transform:uppercase; letter-spacing:.13em; font-size:.75rem; }
+.recipe-masthead-photo { object-fit:cover; }
+.recipe-overview { border-radius:4px; }
+.recipe .panel h2 { font-size:clamp(1.6rem,3vw,2.4rem); }
+.menu-course { border-radius:4px; overflow:hidden; }
+.menu-course-photo { object-fit:cover; aspect-ratio:4/3; }
+.menu-course strong { font-family:var(--serif); font-size:1.25rem; font-weight:550; }
+.cuis button { border-radius:4px; }
+.cuis-ph { object-fit:cover; }
+@media(max-width:600px){.library-hero,.bar-hero{min-height:0}.library-hero h1,.bar-hero h1{font-size:2.7rem}.recipe-cover-copy{padding:1.25rem}.recipe-tools,.drink-tools{padding:.75rem}.catalog-cards{gap:.8rem}}
