@@ -11,10 +11,10 @@
 @font-face { font-family: 'Cardo'; font-style: normal; font-display: swap; font-weight: 700; src: url(assets/fonts/cardo-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
 
 :root {
-  --bg: #f2e7d6; --surface: #ede0cc; --card: #fff9ee; --line: #dfcdb4; --line-2: #c8ae8d;
-  --text: #2e2219; --text-2: #524337; --text-3: #6b5543; --ink: #423627; --gold-l: #f4cba3;
-  --emerald: #516045; --emerald-d: #414e36; --sapphire: #254c7e; --burgundy: #8e3f2a; --gold: #a45035;
-  --primary: #535d43; --primary-hover: #424a34; --on-ink: #fff; --on-burgundy: #fff;
+  --bg: #F7F3EA; --surface: #EDE9DF; --card: #FFFCF5; --line: #D9D5C8; --line-2: #A9AC98;
+  --text: #222923; --text-2: #414C40; --text-3: #596553; --ink: #423627; --gold-l: #f4cba3;
+  --emerald: #516045; --emerald-d: #414e36; --sapphire: #254c7e; --burgundy: #8e3f2a; --gold: #A05236;
+  --primary: #354C39; --primary-hover: #293D2D; --on-ink: #fff; --on-burgundy: #fff;
   --choice-bg: #e6ebdb; --choice-text: #34462d; --choice-line: #b6c0a8;
   --positive-bg: #edf4e9; --info-bg: #dbeafe; --danger-bg: #fef2f2; --warm-bg: #f1dfd3; --warm-text: #703b2f;
   --drink-backdrop: #e7d8ca; --mocktail-backdrop: #e2e8dd;
@@ -27,10 +27,10 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #211811; --surface: #39291e; --card: #2b2118; --line: #594230; --line-2: #80634a;
-  --text: #fff1df; --text-2: #e8d5be; --text-3: #cdb8a2; --ink: #f1dfc7; --gold-l: #f4cba9;
-  --emerald: #a4bf86; --emerald-d: #c0d7a8; --sapphire: #adc8fa; --burgundy: #ffbaa7; --gold: #d99170;
-  --primary: #485e3e; --primary-hover: #566d49; --on-ink: #241c16; --on-burgundy: #281a14;
+  --bg: #141714; --surface: #252B25; --card: #1E241F; --line: #414A40; --line-2: #697464;
+  --text: #F2E8D5; --text-2: #E1D8C8; --text-3: #C0BBAE; --ink: #f1dfc7; --gold-l: #f4cba9;
+  --emerald: #a4bf86; --emerald-d: #c0d7a8; --sapphire: #adc8fa; --burgundy: #ffbaa7; --gold: #C5A46D;
+  --primary: #485E3E; --primary-hover: #566d49; --on-ink: #241c16; --on-burgundy: #281a14;
   --choice-bg: #333e2d; --choice-text: #dcf0c7; --choice-line: #627551;
   --positive-bg: #26332a; --info-bg: #293744; --danger-bg: #482b24; --warm-bg: #462e23; --warm-text: #ffc9b0;
   --drink-backdrop: #3c2b21; --mocktail-backdrop: #2f372b;
