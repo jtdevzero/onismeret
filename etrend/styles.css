@@ -845,3 +845,26 @@ body:is([data-view='menuk'], [data-view='vendegmenu']) .page { grid-template-col
 .cloud-import-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
 .cloud-import-items fieldset { min-width: 0; border: 1px solid var(--line); border-radius: var(--r); }
 .cloud-import-items legend { overflow-wrap: anywhere; }
+
+/* SPARHELT — editorial identity, phase one */
+:root { --bg:#f4efe5; --card:#fffcf6; --surface:#ebe5d8; --line:#d8d0c0; --text:#252c23; --text-2:#485044; --text-3:#5d6457; --primary:#344936; --primary-hover:#263b2b; --gold:#925136; --r:8px; --shadow:0 12px 36px rgb(52 43 31 / .07); }
+:root[data-theme='dark'] { --bg:#151714; --card:#1d211c; --surface:#292e26; --line:#42483d; --text:#f5ead7; --text-2:#ddd4c3; --text-3:#b8b2a4; --primary:#c6a575; --primary-hover:#d8b98a; --on-ink:#191c17; --gold:#c6a575; }
+.top { background:var(--card); border-bottom:1px solid var(--line); }
+.top::after { display:none; }
+.brand { font-family:var(--serif); font-size:clamp(1.35rem,3vw,2rem); font-weight:650; letter-spacing:.13em; color:var(--text); }
+.brand span { color:var(--gold); }
+h1,h2,h3 { font-weight:550; }
+h1 { font-size:clamp(2.4rem,5vw,4.2rem); letter-spacing:-.045em; }
+.head { padding-block:clamp(1rem,3vw,2.4rem); }
+.panel,.recipe-tile { border-radius:var(--r); box-shadow:none; }
+.recipe-tile .card-ph { aspect-ratio:4/3; overflow:hidden; background:var(--surface); }
+.recipe-tile .card-ph img { width:100%;height:100%;object-fit:cover; }
+.recipe-tile .card-b { padding:1.15rem; }
+.recipe-tile h3 { font-size:clamp(1.25rem,2vw,1.65rem); line-height:1.13; }
+.recipe-tile-origin { font-size:.68rem;letter-spacing:.13em;text-transform:uppercase; }
+.recipe-tile-text .card-b { border-top:3px solid var(--gold); }
+.studio-nav .btn { border-radius:4px; min-height:52px; }
+.today-hero { border-radius:var(--r); }
+@media (prefers-reduced-motion:no-preference) { .recipe-tile .card-ph img { transition:transform .35s ease; } }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .recipe-tile:hover .card-ph img { transform:scale(1.035); } }
+@media (max-width:600px) { .brand { letter-spacing:.08em; } .recipe-tile .card-b { padding:.85rem; } }
