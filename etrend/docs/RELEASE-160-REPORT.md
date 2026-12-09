@@ -1,13 +1,13 @@
 # SPARHELT · kiadási jelentés
 
-A 160 pontos program részleges átadása 2026. december 9-én. A fejlesztés az `etrend-optimization-20261209` ágon, a [#167-es pull requestben](https://github.com/jtdevzero/onismeret/pull/167) található. A jelentés a kiadási ellenőrzésre összeállított `2f5b78329a308185286ca5275359e8836b619d37` funkciócommitot írja le.
+A 160 pontos program részleges átadása 2026. december 9-én. A fejlesztés az `etrend-optimization-20261209` ágon, a [#167-es pull requestben](https://github.com/jtdevzero/onismeret/pull/167) található. A jelentés a kiadási ellenőrzésre összeállított `ed12a128ccc60d21cc1471be5aa1a7596a97ffe3` funkciócommitot írja le.
 
 Az audit kiinduló ágcsúcsa `6a3204aa0e4e6080f0d43699d8123b5d1abb4a1e`, az összehasonlított `main` `ac32520543494d5bd1bdf18dfc5aee55a4aa56cc`. Az eltérést csak az `etrend/` alatt ellenőriztem. A jelentést rögzítő külön commit a PR commitlistáján jelenik meg.
 
 ## Kiadási állapot
 
 - A Python build és a helyi Chromium végigjárás sikeres. A Node tesztcsomag **51 sikeres tesztet** adott.
-- GitHub Actions. Az `e47d07e` revízióhoz tartozó [Ellenőrzés](https://github.com/jtdevzero/onismeret/actions/runs/48399745470) generáltfájl- és Étrend-lépése zöld. A [Party games regression checks](https://github.com/jtdevzero/onismeret/actions/runs/48399744735) szintén sikeres. A későbbi commitokhoz új ellenőrzés tartozik.
+- GitHub Actions. Az `e47d07e` revízióhoz tartozó [Ellenőrzés](https://github.com/jtdevzero/onismeret/actions/runs/48399745470) generáltfájl- és Étrend-lépése zöld. A későbbi `8704b57` revízió [Ellenőrzés](https://github.com/jtdevzero/onismeret/actions/runs/48403828038) munkafolyamatának újabb eredménye követhető. A legutóbbi nyomtatási javítás teljes helyi regressziója sikeres.
 - Az éles GitHub Pages oldal és a backend konfigurációs fájl **HTTP 200** választ adott. Az élő oldal a korábban publikált buildet szolgálja ki. A nyilvános konfigurációban a Worker originje üres. [GitHub Pages](https://jtdevzero.github.io/onismeret/etrend/)
 - Merge commit SHA: nincs. A #167 nyitva maradt. Az éles többeszközös Cloudflare és OpenAI ellenőrzés nem végezhető el a jelenlegi hozzáféréssel, és a 160 pontos program tartalmi és funkcionális tételei is nyitottak.
 
@@ -51,7 +51,7 @@ A fő katalógusban 219 bejegyzés lépéssora legalább egy másik recept telje
 
 - `python3 etrend/build.py` és a generált fájlok reprodukciója.
 - `node --test etrend/tests/*.test.mjs`, 51 sikeres teszt.
-- `node etrend/tests/browser.cjs` rendszer-Chromiummal, mobil, tablet és desktop nézetben. Külön próba az offline PWA-ra, két külön csoporttagra, a mentésekre, a hangfelismerés mockolt eseményeire, a nyomtatási előnézetre és a tíz AI-illusztrációra.
+- `node etrend/tests/browser.cjs` rendszer-Chromiummal, mobil, tablet és desktop nézetben. Külön próba az offline PWA-ra, két külön csoporttagra, a mentésekre, a hangfelismerés mockolt eseményeire, a nyomtatási előnézetre és a tíz AI-illusztrációra. A technológiai lap és az olvasható allergénjelölést tartalmazó étlap egyoldalas A4-es PDF-ben is ellenőrzött.
 - A képaudit reprodukálható. `python3 etrend/docs/image_audit.py`.
 - Fizikai mikrofon, éles Durable Object, éles OpenAI-válasz és az új kiadás éles smoke tesztje hátravan.
 
@@ -209,7 +209,7 @@ A részletes állapot és az ellenőrzés minden sorban szerepel. A külső hozz
 | 135 | Beszállítói ártörténet | VERIFIED | Nettósított Ft/kg egységár, dátumos grafikon és korábbi ársor. |
 | 136 | Nagyüzemi adagkalkuláció | TESTED | Tíz adag és veszteségi szorzó végigtesztelve. |
 | 137 | Technológiai receptúrák | TESTED | Kalkulációból elkészítési lépések és veszteséget tartalmazó beszerzési lista. Nyomtatási cél ellenőrizve. |
-| 138 | Allergénmátrix | PARTIAL | Az EU II. melléklet 14 kategóriája, jelölt és ismeretlen adatok, opcionális beszállítói nyomok. Tételes termékcímke- és konyhai felmérés hiányzik. |
+| 138 | Allergénmátrix | PARTIAL | Az EU II. melléklet 14 kategóriája, jelölt és ismeretlen adatok, opcionális beszállítói nyomok. A nyomtatás fogásonként jelöl. Tételes termékcímke- és konyhai felmérés hiányzik. |
 | 139 | Konyhai munkafolyamatok | TESTED | Receptlépéshez tervezett idő, feladatállapot, kezdési idő és későbbi visszaolvasás. |
 | 140 | Nyomtatható étlap | TESTED | Helyben menthető, visszanyitható és nyomtatható étlap, böngészős regresszióval. |
 | 141 | Megosztott szakácskönyvek | IMPLEMENTED | Tagok közös könyveket hozhatnak létre és katalógusrecepteket adhatnak hozzá. Éles próba nyitott. |
@@ -254,6 +254,8 @@ d23aaea Add standalone sauce recipes and two curated catalogue dishes
 d3f629c Complete a second reviewed batch of recipe illustrations
 0e74193 Add the interactive food atlas and kitchen display mode
 2f5b783 Save multi-course menus and encrypted Professional backups
+8704b57 Document all 160 delivery statuses and release evidence
+ed12a12 Make printed allergen declarations readable on A4
 ```
 
 ## Az audit kezdete óta módosított fájlok
@@ -290,6 +292,7 @@ M	etrend/docs/BOVITES.md
 A	etrend/docs/IMAGE-MANIFEST.csv
 M	etrend/docs/IMAGE-QUEUE-002.md
 A	etrend/docs/IMPLEMENTATION-160.md
+A	etrend/docs/RELEASE-160-REPORT.md
 A	etrend/docs/image_audit.py
 A	etrend/docs/prepare_illustration.py
 A	etrend/icons/apple-touch-icon.png
@@ -344,5 +347,4 @@ M	etrend/worker/README.md
 A	etrend/worker/groups.mjs
 M	etrend/worker/index.mjs
 A	etrend/worker/product.mjs
-A	etrend/docs/RELEASE-160-REPORT.md
 ```
