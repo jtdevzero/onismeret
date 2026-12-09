@@ -18,6 +18,8 @@ Professional: külön felületi modul, egyetlen kalkulátor-űrlaphandler, nett�
 
 AI: az étlapfotó, a receptáttekintés és a heti javaslat ugyanazon a Workeren fut. A kulcs csak a Workeren használható, a heti kérés csak a tervezés számszerű mezőit kapja meg. A szolgáltató mockolt, az éles origin továbbra is üres. 38 egységteszt és Chromium végigjárás.
 
+Social: a meglévő Durable Object külön csoportnévtérben tárolja az adatokat. A tagsági kód SHA-256 lenyomata, egyszeri meghívó, tranzakció és revízió védi a csoportírásokat. A közös lista offline várólistája két izolált böngészőprofilon tesztelt. A vendégkártya az URL töredékéből nyílik meg, a csoporttagsághoz külön, visszavonható meghívó kell. 41 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -81,7 +83,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 57 | Prémium képek és kártyák | PARTIAL | Kártyák elérhetők; 169 képpel rendelkező recept. |
 | 58 | Autentikus nemzetközi receptek | PARTIAL | 22 ország és Fitnesz. Autentikusság tételes QA-ja nyitott. |
 | 59 | Megosztott háztartási profil | BLOCKED | Az éles háztartási Worker bekötése hiányzik. |
-| 60 | Többtelefonos Food Match | NOT_STARTED | A meglévő játék egy készüléken működik. |
+| 60 | Többtelefonos Food Match | TESTED | Két elkülönített böngészőprofil szavaz közös fogásokra. Éles tároló bekötése nyitott. |
 | 61 | Hűtőfotó-felismerés | NOT_STARTED | Az ételfotó-becslés készételre készült. |
 | 62 | Vonalkódos termékkeresés | NOT_STARTED | Nincs katalógus-integráció. |
 | 63 | Maradékfelhasználás | PARTIAL | Készletalapú rangsorolás, külön maradékmodell nélkül. |
@@ -162,16 +164,16 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 138 | Allergénmátrix | PARTIAL | Az EU II. melléklet 14 kategóriája, jelölt és ismeretlen adatok, opcionális beszállítói nyomok. Tételes termékcímke- és konyhai felmérés hiányzik. |
 | 139 | Konyhai munkafolyamatok | PARTIAL | Főzési lépések; üzemi feladatállapot és ütemezés hiányzik. |
 | 140 | Nyomtatható étlap | TESTED | Helyben menthető, visszanyitható és nyomtatható étlap, böngészős regresszióval. |
-| 141 | Megosztott szakácskönyvek | NOT_STARTED | A könyvek helyiek. |
-| 142 | Családi szavazás | PARTIAL | Egyeszközös Food Match. |
-| 143 | Közös bevásárlólista | PARTIAL | Megosztható szöveg és háztartási adatokból képzett lista; közös állapot hiányzik. |
-| 144 | Vendégmeghívók | PARTIAL | Helyi mentés és másolás. |
-| 145 | Digitális menükártyák | PARTIAL | Nyomtatható meghívó és külön vendégmenü-link. |
-| 146 | Közös kihívások | PARTIAL | Helyi teljesítés, közös eredmények nélkül. |
-| 147 | Recept- és menümegosztás | IMPLEMENTED | Nyilvános recept- és vendégmenü-link. |
-| 148 | Privát csoportok | NOT_STARTED | Háztartási megosztott kód van, visszavonható tagság nincs. |
-| 149 | Vacsoraest-szervező | PARTIAL | Helyi eseménylista és állapotváltás. |
-| 150 | Valós idejű szinkron | NOT_STARTED | A kézi szinkron verzióütközést jelez, élő folyamat nélkül. |
+| 141 | Megosztott szakácskönyvek | IMPLEMENTED | Tagok közös könyveket hozhatnak létre és katalógusrecepteket adhatnak hozzá. Éles próba nyitott. |
+| 142 | Családi szavazás | TESTED | Szavazás két böngészőprofilból, tagonként egy válasz és cserélhető szavazat. |
+| 143 | Közös bevásárlólista | TESTED | Közös lista, módosítás, offline várólista, visszacsatlakozás és verziókezelés. |
+| 144 | Vendégmeghívók | VERIFIED | Helyben mentett, megnyitható és linkkel megosztható meghívó, két böngészővel ellenőrizve. |
+| 145 | Digitális menükártyák | TESTED | Mobilon olvasható vendégkártya és elkülönített nyomtatási mód. |
+| 146 | Közös kihívások | IMPLEMENTED | Csoportos teljesítés és összesítés. Éles szolgáltatói próba nyitott. |
+| 147 | Recept- és menümegosztás | TESTED | A meghívó menüje és a nyilvános recept linkkel megnyitható. |
+| 148 | Privát csoportok | TESTED | Csoportizoláció, egyszeri lejáró meghívó, tulajdonosi visszavonás. Éles Worker nincs bekötve. |
+| 149 | Vacsoraest-szervező | TESTED | Mentett helyi és csoportos események. A helyi meghívó újranyitható és megosztható. |
+| 150 | Valós idejű szinkron | TESTED | 20 másodperces lekérdezés és online eseményre feldolgozott helyi várólista. Éles próba nyitott. |
 | 151 | Receptminőség-ellenőrzés | TESTED | Szabályalapú ellenőrzés és választható AI receptáttekintés, escape-elt mock válasszal böngészőben. Éles próba függőben. |
 | 152 | Tápértékbecslés | TESTED | Az alapanyag-adatokból számított értéket jelöli, a hiányos adatoknál elhagyja. Külön mockolt AI becslés. |
 | 153 | Bevásárlási ajánlások | TESTED | A helyi előrejelzés a tervet, mért készletet, kiszerelést és katalógusárat használja. |

@@ -923,3 +923,12 @@ h1 { font-size:clamp(2.4rem,5vw,4.2rem); letter-spacing:-.045em; }
   body[data-print-section="professional-print-menu"] .professional-matrix th,
   body[data-print-section="professional-print-menu"] .professional-matrix td { overflow-wrap: anywhere; }
 }
+
+.social-invite-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+#group-body { display: grid; min-width: 0; gap: .8rem; }
+#group-body :is(h3, h4, li) { overflow-wrap: anywhere; }
+@media print {
+  body[data-print-section="social-menu-card"] .page > :not(:has(#social-menu-card)),
+  body[data-print-section="social-menu-card"] .page > section:has(#social-invite-result) > :not(#social-invite-result),
+  body[data-print-section="social-menu-card"] #social-invite-result > :not(#social-menu-card) { display: none !important; }
+}

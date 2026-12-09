@@ -15,6 +15,7 @@ const source = (string) => {
 };
 
 export function configureCloud(value) { origin = backendOrigin(value); }
+export function configuredCloudOrigin() { return origin; }
 
 const access = () => '<label class="field"><span>Étrend szerver-hozzáférés</span><input name="access" type="password" maxlength="160" required autocomplete="off"></label>';
 const disabledReason = () => origin ? '' : '<p class="muted" role="status">Az éles Étrend-szerver még nincs bekötve.</p>';

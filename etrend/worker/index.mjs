@@ -1,4 +1,5 @@
 import { readRecipePage } from './recipe.mjs';
+import { handleGroup } from './groups.mjs';
 
 const enc = new TextEncoder();
 const limits = { snapshot: 550_000, request: 850_000, page: 2_500_000 };
@@ -169,6 +170,7 @@ export class Household {
   constructor(state) { this.storage = state.storage; }
 
   async fetch(request) {
+    if (new URL(request.url).pathname.startsWith('/group/')) return handleGroup(this.storage, request);
     if (request.method === 'GET') return json(await this.storage.get('snapshot') || { revision: 0 });
     const data = await readJson(request, limits.snapshot);
     if (!data || !Number.isSafeInteger(data.revision) || data.revision < 0 ||
@@ -203,11 +205,30 @@ export function createWorker(fetcher = fetch) {
         if (path === '/v1/status' && request.method === 'GET') {
           return json({ ai: Boolean(env.OPENAI_API_KEY && env.MODEL && env.APP_ACCESS_KEY && env.LIMITER), importHosts: env.APP_ACCESS_KEY && env.LIMITER ? list(env.IMPORT_HOSTS) : [], sync: Boolean(env.HOUSEHOLDS && env.LIMITER) }, 200, headers);
         }
-        if (!['/v1/sync', '/v1/import', '/v1/chef', '/v1/scan', '/v1/quality', '/v1/report', '/v1/menu'].includes(path)) throw new RequestError(404, 'Ismeretlen végpont.');
+        const isGroupCreate = path === '/v1/groups';
+        const groupPath = path.match(/^\/v1\/groups\/([0-9a-f]{32})(?:\/(join|action))?$/);
+        if (!isGroupCreate && !groupPath && !['/v1/sync', '/v1/import', '/v1/chef', '/v1/scan', '/v1/quality', '/v1/report', '/v1/menu'].includes(path)) throw new RequestError(404, 'Ismeretlen végpont.');
         if (!env.LIMITER) throw new RequestError(503, 'A szolgáltatás nincs konfigurálva.');
         const ip = request.headers.get('CF-Connecting-IP') || 'local';
         if (!(await env.LIMITER.limit({ key: ip })).success) throw new RequestError(429, 'Túl sok kérés. Próbáld később.');
         const token = request.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1];
+        if (isGroupCreate || groupPath) {
+          if (!env.HOUSEHOLDS) throw new RequestError(503, 'A csoporttároló nincs konfigurálva.');
+          const command = isGroupCreate ? 'create' : groupPath[2] || 'read';
+          const method = command === 'read' ? 'GET' : 'POST';
+          if (request.method !== method) throw new RequestError(405, 'Érvénytelen művelet.');
+          if (isGroupCreate && !await equalSecret(token, env.APP_ACCESS_KEY)) {
+            throw new RequestError(401, 'Érvénytelen szerver-hozzáférés.');
+          }
+          const id = isGroupCreate ? crypto.randomUUID().replaceAll('-', '') : groupPath[1];
+          const target = env.HOUSEHOLDS.get(env.HOUSEHOLDS.idFromName('group:' + id));
+          const response = await target.fetch(new Request('https://household.internal/group/' + command, {
+            method, headers: !isGroupCreate && token ? { Authorization: 'Bearer ' + token } : undefined,
+            ...(method === 'POST' ? { body: JSON.stringify(await readJson(request, 12_000)) } : {}),
+          }));
+          if (isGroupCreate && response.ok) return json({ id, ...await response.json() }, response.status, headers);
+          return new Response(response.body, { status: response.status, headers: { ...headers, 'Content-Type': 'application/json' } });
+        }
         if (path === '/v1/sync') {
           if (!['GET', 'PUT'].includes(request.method)) throw new RequestError(405, 'Érvénytelen művelet.');
           if (!env.HOUSEHOLDS) throw new RequestError(503, 'A felhőszinkron nincs konfigurálva.');

@@ -722,7 +722,7 @@ async function openTab(page, tab) {
   // A valódi Worker végpont és a receptből mentett saját étel összekapcsolása tesztoldallal.
   const workerOrigin = 'https://etrend-worker.example';
   const upstreamOrigin = 'https://recept.example';
-  const { createWorker } = await import('../worker/index.mjs');
+  const { createWorker, Household } = await import('../worker/index.mjs');
   const recipe = {
     '@type': 'Recipe', name: 'Saját importált tesztrecept', totalTime: 'PT15M',
     recipeIngredient: ['150 g csirkemell', '90 g brokkoli'],
@@ -798,6 +798,108 @@ async function openTab(page, tab) {
   await integrated.locator('.cook-mode progress[value="2"]').waitFor();
   assert.equal(await integrated.locator('#cook-mode-step').innerText(), 'Párold meg a brokkolit.');
   await integrated.close();
+
+  // Két elkülönített eszköz a közös Worker útvonalakon, ugyanazzal a tárolóval.
+  const groups = new Map();
+  const house = (id) => {
+    if (!groups.has(id)) {
+      const records = new Map();
+      const storage = { get: (key) => structuredClone(records.get(key)),
+        put: (key, value) => records.set(key, structuredClone(value)),
+        transaction: (callback) => callback(storage) };
+      groups.set(id, new Household({ storage }));
+    }
+    return groups.get(id);
+  };
+  async function groupDevice(width) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    page.on('pageerror', (error) => errors.push('csoport: ' + error.message));
+    await page.route(base + 'data/backend.json', (route) => route.fulfill({ json: { origin: workerOrigin } }));
+    await page.route(base, (route) => route.fulfill({ contentType: TYPES['.html'],
+      body: fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace("connect-src 'self';", "connect-src 'self' " + workerOrigin + ';') }));
+    await page.route(workerOrigin + '/**', async (route) => {
+      const incoming = route.request();
+      const response = await worker.fetch(new Request(incoming.url(), {
+        method: incoming.method(), headers: await incoming.allHeaders(),
+        ...(incoming.postData() ? { body: incoming.postData() } : {}),
+      }), { APP_ACCESS_KEY: 'test-fixture-credential', ALLOWED_ORIGINS: new URL(base).origin,
+        LIMITER: { limit: async () => ({ success: true }) }, HOUSEHOLDS: { idFromName: (id) => id, get: house } });
+      await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() });
+    });
+    return { page, context, workspace: page.locator('#group-workspace') };
+  }
+  const owner = await groupDevice(1280);
+  const guest = await groupDevice(390);
+  await owner.page.goto(base + '#/social');
+  const createGroup = owner.workspace.locator('[data-group-form=create]');
+  await createGroup.locator('[name=group]').fill('Közös próbakonyha');
+  await createGroup.locator('[name=name]').fill('Házigazda');
+  await createGroup.locator('[name=access]').fill('test-fixture-credential');
+  await createGroup.getByRole('button', { name: 'Privát csoport létrehozása' }).click();
+  await owner.workspace.getByText('Tagok és meghívók').click();
+  await owner.workspace.getByRole('button', { name: 'Egyszer használható meghívó' }).click();
+  const invite = await owner.workspace.locator('#group-invite-link').inputValue();
+  await guest.page.goto(invite);
+  await guest.workspace.locator('[name=name]').fill('Vendég');
+  await guest.workspace.getByRole('button', { name: 'Csatlakozás a meghívóval' }).click();
+  await guest.workspace.getByRole('heading', { name: 'Közös próbakonyha' }).waitFor();
+  assert.ok(!guest.page.url().includes('invite='));
+  assert.ok(await guest.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  assert.equal(await guest.workspace.getByText('Tagok és meghívók').count(), 0);
+
+  await guest.context.setOffline(true);
+  await guest.workspace.getByLabel('Új tétel').fill('Citrom');
+  await guest.workspace.getByRole('button', { name: 'Hozzáadás a közös listához' }).click();
+  await guest.workspace.getByText('Függőben: Citrom').waitFor();
+  assert.equal(await owner.workspace.getByRole('checkbox', { name: 'Citrom' }).count(), 0);
+  await guest.context.setOffline(false);
+  await guest.workspace.getByRole('checkbox', { name: 'Citrom' }).waitFor();
+  await owner.workspace.getByRole('button', { name: 'Frissítés' }).click();
+  await owner.workspace.getByRole('checkbox', { name: 'Citrom' }).check();
+  await guest.workspace.getByRole('button', { name: 'Frissítés' }).click();
+  await guest.page.waitForFunction(() => [...document.querySelectorAll('[data-group-check=shopping-check]')].some((c) => c.checked));
+  await owner.page.getByText('Családi szavazás', { exact: true }).click();
+  const poll = owner.workspace.locator('[data-group-form=poll-add]');
+  await poll.locator('[name=name]').fill('Közös vacsora');
+  await poll.locator('[name=recipes]').selectOption(['csirke-brokkoli', 'spenotos-omlett']);
+  await poll.getByRole('button', { name: 'Szavazás indítása' }).click();
+  await owner.workspace.getByRole('heading', { name: 'Közös vacsora' }).waitFor();
+  await guest.workspace.getByRole('button', { name: 'Frissítés' }).click();
+  await guest.page.getByText('Családi szavazás', { exact: true }).click();
+  await guest.workspace.getByRole('button', { name: 'Szavazok' }).first().click();
+  await guest.workspace.locator('[data-group-click=poll-vote][aria-pressed=true]').waitFor();
+  await owner.workspace.getByRole('button', { name: 'Frissítés' }).click();
+  await owner.workspace.getByText('1 szavazat', { exact: true }).waitFor();
+  owner.page.once('dialog', (dialog) => dialog.accept());
+  await owner.workspace.getByRole('button', { name: 'Hozzáférés visszavonása' }).click();
+  await owner.workspace.getByText('A hozzáférést visszavontad.').waitFor();
+  await guest.workspace.getByRole('button', { name: 'Frissítés' }).click();
+  await guest.workspace.getByText('Ehhez a csoporthoz nincs hozzáférésed.').waitFor();
+  await owner.context.close();
+  await guest.context.close();
+
+  const host = await browser.newPage();
+  const invited = await browser.newPage({ viewport: { width: 390, height: 800 } });
+  await host.goto(base + '#/social');
+  const invitation = host.locator('#social-invite');
+  await invitation.locator('[name=title]').fill('Családi vacsora');
+  await invitation.locator('[name=when]').fill('2026-12-20T18:00');
+  await invitation.locator('[name=note]').fill('<img src=x> Megjegyzés');
+  await invitation.locator('[name=recipes]').selectOption(['csirke-brokkoli']);
+  await invitation.getByRole('button', { name: 'Meghívó készítése' }).click();
+  const sharedLink = await host.locator('#social-invite-link').inputValue();
+  assert.match(await host.locator('#social-invite-text').inputValue(), /Családi vacsora\n2026-12-20 18:00/);
+  await invited.goto(sharedLink);
+  await invited.locator('#social-menu-card').getByRole('heading', { name: 'Családi vacsora' }).waitFor();
+  assert.equal(await invited.locator('#social-menu-card img').count(), 0);
+  await invited.getByText('<img src=x> Megjegyzés', { exact: true }).waitFor();
+  await host.reload();
+  await host.getByRole('button', { name: 'Meghívó megnyitása' }).click();
+  assert.equal(await host.locator('#social-invite-link').inputValue(), sharedLink);
+  await host.close();
+  await invited.close();
+
 
   // A böngésző beszédfelismerési eseményeinek kezelése. Fizikai mikrofon nincs a CI környezetében.
   const voice = await browser.newPage();

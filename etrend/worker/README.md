@@ -25,3 +25,12 @@ A háztartási kódot a böngésző hozza létre. A mentés AES-GCM titkosítás
 - A `/v1/report` számértékeket kap a heti tervről és a kosárról. Helyben a jelentés szerver nélkül is működik.
 
 A szerver a konfigurált képértésre képes modellel, szigorú JSON-sémával küldi a kéréseket. Az OpenAI végpont referencia és a képbemenet formátuma a hivatalos dokumentációban ellenőrizhető. [Chat Completions](https://platform.openai.com/docs/api-reference/chat/create) · [Képbemenet](https://platform.openai.com/docs/guides/images-vision)
+
+
+## Privát csoportok
+
+A Social csoportok ugyanazt a `HOUSEHOLDS` kötést használják elkülönített `group:` névtérrel. Új csoportot szerver-hozzáféréssel lehet nyitni, a tagok egyszer használatos, hét napig érvényes meghívóval csatlakoznak. A tulajdonos visszavonhatja a meghívót és a tagságot. A tagsági tokennek csak a SHA-256 lenyomata kerül a Durable Object tárolójába.
+
+A csoportnak kifejezetten megadott bevásárlólistát, szavazásokat, szakácskönyveket, kihívásokat és eseményeket a Worker dolgozza fel, TLS kapcsolaton. A meglévő kézi háztartási mentés külön névtérben marad, és továbbra is a böngésző titkosítja. A csoportművelet ID-ja a hálózati próbálkozások megismétlését, a revízió a konfliktusok felismerését teszi lehetővé. Az előtérben nyitott Social nézet 20 másodpercenként frissül. A helyi várólista újracsatlakozáskor folytatódik.
+
+A csoportszolgáltatás a telepített Worker és a `data/backend.json` konfigurálása után érhető el. A tesztcsomag két külön böngészőprofillal, szimulált Durable Object tárolóval ellenőrzi a végpontokat.
