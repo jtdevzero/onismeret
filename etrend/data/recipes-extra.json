@@ -17822,5 +17822,8165 @@
       "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
       "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
     ]
+  },
+  {
+    "id": "konyha-citromos-lazac-sparga",
+    "name": "Citromos lazac spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-sparga",
+    "name": "Mustáros lazac spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-karfiol",
+    "name": "Citromos lazac sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-karfiol",
+    "name": "Mustáros lazac sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-gomba",
+    "name": "Citromos lazac pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-gomba",
+    "name": "Mustáros lazac pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-padlizsan",
+    "name": "Citromos lazac sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-padlizsan",
+    "name": "Mustáros lazac sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-brokkoli",
+    "name": "Citromos lazac brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-brokkoli",
+    "name": "Mustáros lazac brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-repa",
+    "name": "Citromos lazac sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-repa",
+    "name": "Mustáros lazac sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-cukkini",
+    "name": "Citromos lazac grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-cukkini",
+    "name": "Mustáros lazac grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-kaposzta",
+    "name": "Citromos lazac párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-kaposzta",
+    "name": "Mustáros lazac párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-zoldbab",
+    "name": "Citromos lazac zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-zoldbab",
+    "name": "Mustáros lazac zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-lazac-paprika",
+    "name": "Citromos lazac sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-lazac-paprika",
+    "name": "Mustáros lazac sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "lazac",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-sparga",
+    "name": "Citromos hátszín spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-sparga",
+    "name": "Mustáros hátszín spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-karfiol",
+    "name": "Citromos hátszín sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-karfiol",
+    "name": "Mustáros hátszín sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-gomba",
+    "name": "Citromos hátszín pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-gomba",
+    "name": "Mustáros hátszín pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-padlizsan",
+    "name": "Citromos hátszín sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-padlizsan",
+    "name": "Mustáros hátszín sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-brokkoli",
+    "name": "Citromos hátszín brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-brokkoli",
+    "name": "Mustáros hátszín brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-repa",
+    "name": "Citromos hátszín sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-repa",
+    "name": "Mustáros hátszín sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-cukkini",
+    "name": "Citromos hátszín grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-cukkini",
+    "name": "Mustáros hátszín grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-kaposzta",
+    "name": "Citromos hátszín párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-kaposzta",
+    "name": "Mustáros hátszín párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-zoldbab",
+    "name": "Citromos hátszín zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-zoldbab",
+    "name": "Mustáros hátszín zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-hatszin-paprika",
+    "name": "Citromos hátszín sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-hatszin-paprika",
+    "name": "Mustáros hátszín sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "hatszin",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-sparga",
+    "name": "Citromos sertésszűz spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-sparga",
+    "name": "Mustáros sertésszűz spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-karfiol",
+    "name": "Citromos sertésszűz sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-karfiol",
+    "name": "Mustáros sertésszűz sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-gomba",
+    "name": "Citromos sertésszűz pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-gomba",
+    "name": "Mustáros sertésszűz pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-padlizsan",
+    "name": "Citromos sertésszűz sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-padlizsan",
+    "name": "Mustáros sertésszűz sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-brokkoli",
+    "name": "Citromos sertésszűz brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-brokkoli",
+    "name": "Mustáros sertésszűz brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-repa",
+    "name": "Citromos sertésszűz sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-repa",
+    "name": "Mustáros sertésszűz sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-cukkini",
+    "name": "Citromos sertésszűz grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-cukkini",
+    "name": "Mustáros sertésszűz grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-kaposzta",
+    "name": "Citromos sertésszűz párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-kaposzta",
+    "name": "Mustáros sertésszűz párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-zoldbab",
+    "name": "Citromos sertésszűz zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-zoldbab",
+    "name": "Mustáros sertésszűz zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-sertesszuz-paprika",
+    "name": "Citromos sertésszűz sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-sertesszuz-paprika",
+    "name": "Mustáros sertésszűz sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-sparga",
+    "name": "Citromos tőkehal spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-sparga",
+    "name": "Mustáros tőkehal spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-karfiol",
+    "name": "Citromos tőkehal sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-karfiol",
+    "name": "Mustáros tőkehal sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-gomba",
+    "name": "Citromos tőkehal pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-gomba",
+    "name": "Mustáros tőkehal pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-padlizsan",
+    "name": "Citromos tőkehal sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-padlizsan",
+    "name": "Mustáros tőkehal sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-brokkoli",
+    "name": "Citromos tőkehal brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-brokkoli",
+    "name": "Mustáros tőkehal brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-repa",
+    "name": "Citromos tőkehal sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-repa",
+    "name": "Mustáros tőkehal sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-cukkini",
+    "name": "Citromos tőkehal grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-cukkini",
+    "name": "Mustáros tőkehal grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-kaposzta",
+    "name": "Citromos tőkehal párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-kaposzta",
+    "name": "Mustáros tőkehal párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-zoldbab",
+    "name": "Citromos tőkehal zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-zoldbab",
+    "name": "Mustáros tőkehal zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tokehal-paprika",
+    "name": "Citromos tőkehal sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tokehal-paprika",
+    "name": "Mustáros tőkehal sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át az olaj egy részén, ellenőrizd a szálkákat.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-sparga",
+    "name": "Citromos csirkecombfilé spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-sparga",
+    "name": "Mustáros csirkecombfilé spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-karfiol",
+    "name": "Citromos csirkecombfilé sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-karfiol",
+    "name": "Mustáros csirkecombfilé sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-gomba",
+    "name": "Citromos csirkecombfilé pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-gomba",
+    "name": "Mustáros csirkecombfilé pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-padlizsan",
+    "name": "Citromos csirkecombfilé sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-padlizsan",
+    "name": "Mustáros csirkecombfilé sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-brokkoli",
+    "name": "Citromos csirkecombfilé brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-brokkoli",
+    "name": "Mustáros csirkecombfilé brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-repa",
+    "name": "Citromos csirkecombfilé sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-repa",
+    "name": "Mustáros csirkecombfilé sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-cukkini",
+    "name": "Citromos csirkecombfilé grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-cukkini",
+    "name": "Mustáros csirkecombfilé grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-kaposzta",
+    "name": "Citromos csirkecombfilé párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-kaposzta",
+    "name": "Mustáros csirkecombfilé párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-zoldbab",
+    "name": "Citromos csirkecombfilé zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-zoldbab",
+    "name": "Mustáros csirkecombfilé zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csirkecomb-paprika",
+    "name": "Citromos csirkecombfilé sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csirkecomb-paprika",
+    "name": "Mustáros csirkecombfilé sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csirkecomb",
+        180
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Süsd át a húst az olaj egy részén, majd pihentesd röviden és szeleteld fel.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-sparga",
+    "name": "Citromos tofu spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-sparga",
+    "name": "Mustáros tofu spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-karfiol",
+    "name": "Citromos tofu sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-karfiol",
+    "name": "Mustáros tofu sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-gomba",
+    "name": "Citromos tofu pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-gomba",
+    "name": "Mustáros tofu pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-padlizsan",
+    "name": "Citromos tofu sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-padlizsan",
+    "name": "Mustáros tofu sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-brokkoli",
+    "name": "Citromos tofu brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-brokkoli",
+    "name": "Mustáros tofu brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-repa",
+    "name": "Citromos tofu sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-repa",
+    "name": "Mustáros tofu sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-cukkini",
+    "name": "Citromos tofu grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-cukkini",
+    "name": "Mustáros tofu grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-kaposzta",
+    "name": "Citromos tofu párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-kaposzta",
+    "name": "Mustáros tofu párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-zoldbab",
+    "name": "Citromos tofu zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-zoldbab",
+    "name": "Mustáros tofu zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-tofu-paprika",
+    "name": "Citromos tofu sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-tofu-paprika",
+    "name": "Mustáros tofu sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, szeleteld fel és pirítsd aranybarnára az olaj egy részén.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-sparga",
+    "name": "Citromos edamame spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-sparga",
+    "name": "Mustáros edamame spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-karfiol",
+    "name": "Citromos edamame sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-karfiol",
+    "name": "Mustáros edamame sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-gomba",
+    "name": "Citromos edamame pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-gomba",
+    "name": "Mustáros edamame pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-padlizsan",
+    "name": "Citromos edamame sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-padlizsan",
+    "name": "Mustáros edamame sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-brokkoli",
+    "name": "Citromos edamame brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-brokkoli",
+    "name": "Mustáros edamame brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-repa",
+    "name": "Citromos edamame sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-repa",
+    "name": "Mustáros edamame sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-cukkini",
+    "name": "Citromos edamame grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-cukkini",
+    "name": "Mustáros edamame grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-kaposzta",
+    "name": "Citromos edamame párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-kaposzta",
+    "name": "Mustáros edamame párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-zoldbab",
+    "name": "Citromos edamame zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-zoldbab",
+    "name": "Mustáros edamame zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-edamame-paprika",
+    "name": "Citromos edamame sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-edamame-paprika",
+    "name": "Mustáros edamame sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "edamame",
+        150
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Főzd meg a hámozott edamamét a csomagolás szerint, majd szűrd le.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-sparga",
+    "name": "Citromos csicseriborsó spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-sparga",
+    "name": "Mustáros csicseriborsó spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-karfiol",
+    "name": "Citromos csicseriborsó sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-karfiol",
+    "name": "Mustáros csicseriborsó sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-gomba",
+    "name": "Citromos csicseriborsó pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-gomba",
+    "name": "Mustáros csicseriborsó pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-padlizsan",
+    "name": "Citromos csicseriborsó sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-padlizsan",
+    "name": "Mustáros csicseriborsó sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-brokkoli",
+    "name": "Citromos csicseriborsó brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-brokkoli",
+    "name": "Mustáros csicseriborsó brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-repa",
+    "name": "Citromos csicseriborsó sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-repa",
+    "name": "Mustáros csicseriborsó sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-cukkini",
+    "name": "Citromos csicseriborsó grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-cukkini",
+    "name": "Mustáros csicseriborsó grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-kaposzta",
+    "name": "Citromos csicseriborsó párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-kaposzta",
+    "name": "Mustáros csicseriborsó párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-zoldbab",
+    "name": "Citromos csicseriborsó zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-zoldbab",
+    "name": "Mustáros csicseriborsó zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-csicseri-paprika",
+    "name": "Citromos csicseriborsó sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-csicseri-paprika",
+    "name": "Mustáros csicseriborsó sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "csicseri",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-sparga",
+    "name": "Citromos fehérbab spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-sparga",
+    "name": "Mustáros fehérbab spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-karfiol",
+    "name": "Citromos fehérbab sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-karfiol",
+    "name": "Mustáros fehérbab sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-gomba",
+    "name": "Citromos fehérbab pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-gomba",
+    "name": "Mustáros fehérbab pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-padlizsan",
+    "name": "Citromos fehérbab sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-padlizsan",
+    "name": "Mustáros fehérbab sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-brokkoli",
+    "name": "Citromos fehérbab brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-brokkoli",
+    "name": "Mustáros fehérbab brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-repa",
+    "name": "Citromos fehérbab sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-repa",
+    "name": "Mustáros fehérbab sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-cukkini",
+    "name": "Citromos fehérbab grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-cukkini",
+    "name": "Mustáros fehérbab grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-kaposzta",
+    "name": "Citromos fehérbab párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-kaposzta",
+    "name": "Mustáros fehérbab párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-zoldbab",
+    "name": "Citromos fehérbab zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-zoldbab",
+    "name": "Mustáros fehérbab zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feherbab-paprika",
+    "name": "Citromos fehérbab sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feherbab-paprika",
+    "name": "Mustáros fehérbab sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feherbab",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-sparga",
+    "name": "Citromos fekete bab spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        25
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-sparga",
+    "name": "Mustáros fekete bab spárgával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "sparga",
+        180
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a spárgát, locsold meg citromlével.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-karfiol",
+    "name": "Citromos fekete bab sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-karfiol",
+    "name": "Mustáros fekete bab sült karfiollal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a karfiolrózsákat köménnyel és az olaj egy részével, süsd puhára 200 fokon.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-gomba",
+    "name": "Citromos fekete bab pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-gomba",
+    "name": "Mustáros fekete bab pirított gombával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "gomba",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Pirítsd meg a szeletelt gombát az olaj egy részén, add hozzá a fokhagymát.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-padlizsan",
+    "name": "Citromos fekete bab sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-padlizsan",
+    "name": "Mustáros fekete bab sült padlizsánnal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "padlizsan",
+        200
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a padlizsánt 200 fokon, locsold meg kevés vízzel kikevert tahinivel.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-brokkoli",
+    "name": "Citromos fekete bab brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-brokkoli",
+    "name": "Mustáros fekete bab brokkolival",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "brokkoli",
+        180
+      ],
+      [
+        "szezammag",
+        8
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold roppanósra a brokkolit, szórd meg szezámmaggal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-repa",
+    "name": "Citromos fekete bab sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-repa",
+    "name": "Mustáros fekete bab sült sárgarépával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "gyomber",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Forgasd össze a répát reszelt gyömbérrel és az olaj egy részével, süsd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-cukkini",
+    "name": "Citromos fekete bab grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-cukkini",
+    "name": "Mustáros fekete bab grillezett cukkinivel",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "cukkini",
+        200
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Szeleteld fel a cukkinit, fűszerezd oregánóval, grillezd puhára.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-kaposzta",
+    "name": "Citromos fekete bab párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-kaposzta",
+    "name": "Mustáros fekete bab párolt káposztával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát az olaj egy részén.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-zoldbab",
+    "name": "Citromos fekete bab zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-zoldbab",
+    "name": "Mustáros fekete bab zöldbabbal",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "zoldbab",
+        180
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Főzd puhára a zöldbabot, szűrd le és forgasd össze fokhagymával.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
+  },
+  {
+    "id": "konyha-citromos-feketebab-paprika",
+    "name": "Citromos fekete bab sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "citromle",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd össze a citromlevet az aprított petrezselyemmel és locsold a kész ételre."
+    ]
+  },
+  {
+    "id": "konyha-mustaros-feketebab-paprika",
+    "name": "Mustáros fekete bab sült paprikával",
+    "cuisine": "fitnesz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "feketebab",
+        160
+      ],
+      [
+        "paprika",
+        180
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "balzsamecet",
+        8
+      ],
+      [
+        "olivaolaj",
+        10
+      ]
+    ],
+    "steps": [
+      "Öblítsd le a már megfőtt hüvelyest, majd melegítsd át az olaj egy részén.",
+      "Süsd puhára a paprikát, szeleteld fel és szórd meg bazsalikommal.",
+      "Keverd ki a mustárt balzsamecettel és kevés vízzel, kínáld mártásként."
+    ]
   }
 ]
