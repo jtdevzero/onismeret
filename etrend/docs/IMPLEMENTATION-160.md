@@ -28,6 +28,8 @@ Arculat: Mediterranean Atelier és Midnight Bistro, nyolc megnevezett alkalmazá
 
 Költségoptimalizálás: a Shopping Optimizer megbecsüli, hogyan változik a teljes kosár egy szezonális receptcserével. A mért készletet, kiszerelést, rögzített árbecslést, étkezési és tápértékfeltételeket veszi figyelembe. A jóváhagyott csere mentését a böngészőteszt ellenőrzi. 44 egységteszt és Chromium végigjárás.
 
+Academy: tíz lecke, önálló gyakorlat, ellenőrző kérdés és helyi előrehaladás. A Chromium ellenőrzi a hibás és helyes választ, valamint a haladás visszatöltését. 45 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -78,7 +80,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 44 | Dessert Studio | PARTIAL | Desszertválogatás. |
 | 45 | Sauce Studio | PARTIAL | Szószos ételek listája. |
 | 46 | Coffee Studio | PARTIAL | Kávés italkártyák. |
-| 47 | Kitchen Academy | PARTIAL | Három lecke, előrehaladás és tananyagstruktúra nélkül. |
+| 47 | Kitchen Academy | VERIFIED | Tíz gyakorlati lecke, kérdések, visszajelzés és újratöltés után megmaradó haladás. |
 | 48 | Shopping Optimizer | VERIFIED | A Shopping Optimizer a teljes kosarat újraszámolja, a kiválasztott cserét menti. |
 | 49 | Recipe Remix | PARTIAL | Hasonló receptek ajánlása. Közvetlen átdolgozás hiányzik. |
 | 50 | Family Kitchen | PARTIAL | Családi ételválogatás. |
@@ -99,7 +101,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 65 | Interaktív főzési asszisztens | IMPLEMENTED | Lépésnavigáció és időzítés a receptlapról. |
 | 66 | Személyes kezdőlap | IMPLEMENTED | Mai terv, kamra és ajánló. |
 | 67 | Prémium receptoldalak | IMPLEMENTED | Editorial receptlap, fotó, műveletek és tápérték. |
-| 68 | Tálalási útmutatók | NOT_STARTED | Nincs külön tálalási tartalommodell. |
+| 68 | Tálalási útmutatók | TESTED | Tálalási útmutató fókuszpontról és textúrákról, gyakorlati feladattal. |
 | 69 | Menthető vacsoraélmények | PARTIAL | Helyi országmenü és esemény; összetett élményterv hiányzik. |
 | 70 | Önálló szószreceptek | NOT_STARTED | A Sauce Studio szószos fogásokat szűr. |
 | 71 | 500 italrecept | PARTIAL | 200/500. |
@@ -135,7 +137,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 101 | Fine Dining Studio | NOT_STARTED | Nincs ilyen munkafolyamat. |
 | 102 | Öt- és hétfogásos menük | NOT_STARTED | A menütervező háromfogásos. |
 | 103 | Degusztációs menük | NOT_STARTED | Nincs dedikált funkció. |
-| 104 | Plating Academy | NOT_STARTED | Nincs tananyag. |
+| 104 | Plating Academy | TESTED | Két Plating Academy lecke és ellenőrző kérdés. |
 | 105 | Tematikus vacsoraestek | PARTIAL | Dátumos esemény és háromfogásos menü. |
 | 106 | Street Food Festival | NOT_STARTED | Meglévő receptszűrő, fesztiváltervezés nélkül. |
 | 107 | Gasztronómiai utazás | PARTIAL | Konyhalista és útlevél. |
@@ -149,7 +151,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 115 | Fűszerenciklopédia | NOT_STARTED | Vannak alapanyagrekordok, külön szócikkek nélkül. |
 | 116 | Sajtenciklopédia | NOT_STARTED | Nincs külön tartalom. |
 | 117 | Bor–étel párosítás | PARTIAL | Általános italajánló. |
-| 118 | Konyhatechnológiai tudástár | PARTIAL | Három alapszintű Academy lecke. |
+| 118 | Konyhatechnológiai tudástár | TESTED | Konyhai munkafolyamat, szósz, tálalás, sütés és kávé témák az Academyben. |
 | 119 | Nyomtatható szakácskönyv | PARTIAL | Egyedi receptek nyomtathatók. |
 | 120 | Professzionális food cost | PARTIAL | Nettósított árak, külön veszteség és fedezet. Üzemi, többfelhasználós használat nyitott. |
 | 121 | Gasztronómiai profil | VERIFIED | Helyi ízlésprofil és ajánló, működő űrlap és böngészős teszt. |

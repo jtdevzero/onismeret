@@ -632,6 +632,17 @@ async function openTab(page, tab) {
   assert.match(await supplierRow.innerText(), /4000,00 Ft \/ kg/);
   await supplierRow.getByRole('button', { name: 'Törlés' }).click();
   await studio.getByText('Még nincs ár az árnaplóban.').waitFor();
+  await studio.goto(base + '#/academy');
+  await studio.getByText('Mise en place', { exact: true }).click();
+  const lesson = studio.locator('[data-academy=mise-en-place]');
+  await lesson.locator('[value="1"]').check();
+  await lesson.getByRole('button', { name: 'Válasz ellenőrzése' }).click();
+  await lesson.getByText('Olvasd át újra a leckét, majd próbálkozz ismét.').waitFor();
+  await lesson.locator('[value="0"]').check();
+  await lesson.getByRole('button', { name: 'Válasz ellenőrzése' }).click();
+  await studio.getByText('1 / 10 lecke teljesítve').waitFor();
+  await studio.reload();
+  await studio.getByText('1 / 10 lecke teljesítve').waitFor();
   await studio.goto(base + '#/idozitok');
   await studio.locator('#kt-name').fill('Sütő');
   await studio.locator('#kt-add').click();

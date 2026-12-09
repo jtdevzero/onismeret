@@ -25,7 +25,7 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', personal: defaultPersonal(), foodWaste: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    theme: 'light', academy: [], personal: defaultPersonal(), foodWaste: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -72,6 +72,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     d.pantryDetails[id] = { grams: Number.isFinite(grams) && grams > 0 && grams <= 100000 ? grams : null, expiry };
   }
   d.checked = strs(raw.checked, (x) => ingIds.has(x));
+  d.academy = strs(raw.academy, (x) => /^[a-z0-9-]{1,60}$/.test(x)).slice(0, 100);
   d.seed = numIn(raw.seed, 1, 1e9, 1);
   if (Array.isArray(raw.custom)) {
     const ids = new Set();
