@@ -10,13 +10,15 @@ Auditbázis: 2026-12-09, fejlesztői ág `6a3204aa0e4e6080f0d43699d8123b5d1abb4a
 
 Stabilizálás: a generált állományok újraépültek. A kosárteszt ellenőrzi a készletbizonytalanságot és a többletértéket. A három új stúdió elérhető a stúdiómenüből. A Professional táblázat vízszintesen görgethető, a mezők elférnek 360 képponton. Az egységteszt 31/31, a Chromium végigjárás sikeres 360, 390, 768 és 1280 képpontos ellenőrzésekkel.
 
+Képcsomag: öt ellenőrzött AI-illusztráció (négy új hozzárendelés, egy Caprese-csere), összesen tíz WebP a reszponzív változatokkal. Jelenleg 169 recepthez és 32 italhoz tartozik kép. A SHA-256- és dHash-audit a főváltozatoknál nem jelzett egyezést vagy közeli találatot. Az öt kép vizuális QA-ja, böngészős betöltése és a hiányzó fájl kezelése sikeres. A régi képek tételes vizuális QA-ja nyitott.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
 |---:|---|---|---|
 | 1 | 1000 minőségi recept | TESTED | 1000 egyedi azonosító; a séma és az összetevőlista tesztelt. Tételes szerkesztői QA nyitott. |
 | 2 | 200 italrecept | TESTED | 200 azonosító; katalógusteszt. |
-| 3 | Receptfotók | PARTIAL | 165/1000 recepthez rendelt fájl. Tételes vizuális QA nyitott. |
+| 3 | Receptfotók | PARTIAL | 169/1000 recepthez rendelt kép. Az öt új illusztráció vizuálisan ellenőrzött. |
 | 4 | Alapanyagtörzs | TESTED | 138 strukturált rekord és adatteszt. |
 | 5 | Receptduplikációk | TESTED | Azonosító, név és összetevőlista szerinti ellenőrzés. Tartalmi átfedés külön QA. |
 | 6 | Tápértékvalidáció | PARTIAL | Számított receptmakrók és tesztelt italtartományok. A forrásadatok tételes ellenőrzése nyitott. |
@@ -70,7 +72,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 54 | Optimalizált bevásárlás | PARTIAL | Készletlevonás és kerekítés tesztelve; árverseny hiányzik. |
 | 55 | 500 alapanyag | PARTIAL | 138/500. |
 | 56 | 2000 recept | PARTIAL | 1000/2000. |
-| 57 | Prémium képek és kártyák | PARTIAL | Kártyák elérhetők; 165 fotós recept. |
+| 57 | Prémium képek és kártyák | PARTIAL | Kártyák elérhetők; 169 képpel rendelkező recept. |
 | 58 | Autentikus nemzetközi receptek | PARTIAL | 22 ország és Fitnesz. Autentikusság tételes QA-ja nyitott. |
 | 59 | Megosztott háztartási profil | BLOCKED | Az éles háztartási Worker bekötése hiányzik. |
 | 60 | Többtelefonos Food Match | NOT_STARTED | A meglévő játék egy készüléken működik. |

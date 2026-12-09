@@ -54,6 +54,6 @@ A receptlapon a **Saját ételfotó** gombbal helyi képet adhatsz a fogáshoz. 
 
 A receptek és italok részletein a **Kedvenc** gombbal menthetsz, majd a listában a **Kedvencek** szűrővel nézheted meg őket. A kedvencek a böngészőben és az exportált mentésben is megmaradnak.
 
-A receptfotók a Wikimedia Commonsról származnak, szabad licenc alatt. A szerző, a licenc és a forrásoldal receptenként a `data/recipes.json` `img` mezőjében van, és a receptoldalon is megjelenik. A fotók illusztrációk: hasonló ételt mutatnak, nem pontosan az itteni recept szerint készültet.
+A katalógus Wikimedia Commons-fotókat és jelölt AI-generált ételillusztrációkat használ. A Commons-fotók szerzője, licence és forrásoldala a katalógus `img` mezőjében és a receptlapon szerepel. Az AI-illusztrációk eredetét a receptlap kiírja. A fájlok és a képi QA állapota az [IMAGE-MANIFEST.csv](docs/IMAGE-MANIFEST.csv) nyilvántartásban található.
 
 A videólinkek külső YouTube-videókra mutatnak. Ahol nem volt a recepthez jól illő videó, a link YouTube-keresést nyit.

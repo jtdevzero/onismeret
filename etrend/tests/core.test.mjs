@@ -50,7 +50,16 @@ test('adatok: a kép és a videó mezői érvényesek, a képfájl létezik', ()
   for (const r of recipes) {
     if (r.img) {
       assert.ok(existsSync(new URL('assets/img/' + r.img.file, dir)), r.id);
-      assert.ok(r.img.license && r.img.author && r.img.source.startsWith('https://commons.wikimedia.org/'), r.id);
+      if (r.img.origin === 'ai') {
+        assert.match(r.img.date, /^\d{4}-\d{2}-\d{2}$/);
+        assert.equal(r.img.file, r.id + '.webp');
+        assert.equal(r.img.small, r.id + '-480.webp');
+        assert.ok(r.img.alt && r.img.generator && r.img.width >= 480 && r.img.height > 0, r.id);
+        assert.ok(existsSync(new URL('assets/img/' + r.img.small, dir)), r.id);
+        assert.equal(r.img.source, undefined);
+      } else {
+        assert.ok(r.img.license && r.img.author && r.img.source.startsWith('https://commons.wikimedia.org/'), r.id);
+      }
     }
     if (r.video) assert.match(r.video.url, /^https:\/\/www\.youtube\.com\/(watch\?v=[\w-]{11}|results\?search_query=)/, r.id);
   }

@@ -26,6 +26,12 @@ const ui = { q: '', meal: '', time: 0, sort: 'featured', showBanned: false, only
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 const main = $('#main');
+main.addEventListener('error', ({ target }) => {
+  if (!target.matches?.('img.recipe-masthead-photo')) return;
+  target.closest('.recipe-cover')?.classList.remove('recipe-cover-photo');
+  target.remove();
+}, true);
+
 const all = () => [...RECIPES, ...S.custom];
 const byId = () => Object.fromEntries(all().map((r) => [r.id, r]));
 const mac = (r) => macrosOf(r.items, ING);
@@ -63,8 +69,13 @@ function applyTheme() {
   toggle.setAttribute('aria-pressed', dark);
 }
 
+function recipeImageAttrs(image, sizes) {
+  if (!image?.small) return 'width="640" height="427"';
+  return `width="${image.width}" height="${image.height}" srcset="assets/img/${esc(image.small)} 480w, assets/img/${esc(image.file)} ${image.width}w" sizes="${sizes}"`;
+}
+
 function thumb(r, cls = 'ph') {
-  if (r.img) return `<img class="${cls}" src="assets/img/${esc(r.img.file)}" alt="" loading="lazy" width="640" height="427">`;
+  if (r.img) return `<img class="${cls}" src="assets/img/${esc(r.img.file)}" alt="" loading="lazy" decoding="async" ${recipeImageAttrs(r.img, cls === 'slot-ph' ? '72px' : '(max-width: 560px) 100vw, 460px')}>`;
   return `<div class="${cls} ph-none" aria-hidden="true"><span>${esc(r.name[0])}</span></div>`;
 }
 
@@ -481,7 +492,7 @@ function viewRecipe(id) {
     <dl><dt>Alkoholmentes alternatíva</dt><dd>${esc(dr.na)}</dd>${dr.alc ? `<dt>Másik ital</dt><dd>${esc(dr.alc)}</dd>` : ''}</dl><p class="muted">${esc(dr.note)}</p></details>` : '';
   const video = r.video ? `<a class="btn" href="${esc(r.video.url)}" target="_blank" rel="noopener noreferrer">${icon('video')} ${r.video.title ? 'Elkészítési videó a YouTube-on' : 'Videók keresése a YouTube-on'}</a><p class="src insp"><span class="muted">Inspiráció:</span> <a href="https://www.tiktok.com/search?q=${encodeURIComponent(r.name)}" target="_blank" rel="noopener noreferrer">TikTok ${icon('kulso')}</a><a href="https://www.pinterest.com/search/pins/?q=${encodeURIComponent(r.name)}" target="_blank" rel="noopener noreferrer">Pinterest ${icon('kulso')}</a></p>${r.video.title ? `<p class="muted vid">„${esc(r.video.title)}” – ${esc(r.video.channel)}</p>` : ''}` : '';
   return `<article class="recipe"><p class="back"><a href="${catalogUrl(ui.cuisine)}">← Receptek</a></p>
-    <header class="recipe-cover${photo ? ' recipe-cover-photo' : ''}">${photo ? `<img class="recipe-masthead-photo" src="${esc(photo)}" alt="" width="960" height="640" fetchpriority="high">` : ''}<div class="recipe-cover-copy"><p class="recipe-cover-note">${CUISINES[r.cuisine]?.country ? `${CUISINES[r.cuisine].name} konyha · ` : ''}${r.meals.map((s) => SLOT_NAMES[s]).join(' · ')}</p><h1>${esc(r.name)}</h1>
+    <header class="recipe-cover${photo ? ' recipe-cover-photo' : ''}">${photo ? `<img class="recipe-masthead-photo" src="${esc(photo)}" alt="${esc(ownPhoto ? r.name : r.img.alt || r.name)}" ${recipeImageAttrs(ownPhoto ? null : r.img, '(max-width: 950px) 100vw, 960px')} fetchpriority="high">` : ''}<div class="recipe-cover-copy"><p class="recipe-cover-note">${CUISINES[r.cuisine]?.country ? `${CUISINES[r.cuisine].name} konyha · ` : ''}${r.meals.map((s) => SLOT_NAMES[s]).join(' · ')}</p><h1>${esc(r.name)}</h1>
       <ul class="recipe-facts">${r.time ? `<li>${icon('ido')} ${r.time} perc</li>` : ''}<li>${num(m.kcal)} kcal / adag</li><li>${num(m.p)} g fehérje / adag</li></ul>
       <div class="acts recipe-actions no-print">${r.steps.length ? `<button id="recipe-cook" class="btn btn-primary" data-act="cook" data-id="${esc(r.id)}">${S.cookDraft?.id === r.id ? 'Főzés folytatása' : 'Főzőmód'}</button>` : ''}${favoriteButton('recipe', r.id)}<label class="btn photo-upload">Saját ételfotó<input class="sr" id="recipe-photo-file" data-id="${esc(r.id)}" type="file" accept="image/jpeg,image/png,image/webp,image/avif"${pendingPhotos.has(photoId) ? ' disabled' : ''}></label>${ownPhoto ? `<button class="btn btn-quiet" data-act="recipephotoremove" data-id="${esc(r.id)}">Saját fotó eltávolítása</button>` : ''}${r.custom ? '' : `<button class="btn btn-quiet" data-act="shareRecipe" data-id="${esc(r.id)}">Link másolása</button>`}<button class="btn btn-quiet" data-act="print">Nyomtatás</button></div>
       ${r.custom ? '' : '<label class="field recipe-link-field no-print" id="recipe-link-field" hidden><span>Másolható receptlink</span><input id="recipe-link" type="url" readonly></label>'}</div></header>
@@ -496,7 +507,7 @@ function viewRecipe(id) {
         <div class="stepper" role="group" aria-label="Adagok száma"><button data-act="serv" data-v="-0.25" aria-label="Kevesebb adag">−</button><output>${num(n, 2)} adag</output><button data-act="serv" data-v="0.25" aria-label="Több adag">+</button></div></div>
         <ul class="ings">${rows}</ul>${r.custom ? `<button class="btn btn-quiet" data-act="delcustom" data-id="${esc(r.id)}">Saját étel törlése</button>` : ''}</section>
       <section class="panel"><h2>Elkészítés</h2>${r.steps.length ? `<ol class="steps">${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '<p class="muted">Saját összeállítás, elkészítési leírás nélkül.</p>'}${video}${drink}${r.source ? `<p><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Importált recept forrása</a></p>` : ''}
-        ${ownPhoto ? '<p class="credit">Saját fotó · ezen az eszközön tárolva</p>' : r.img ? `<p class="credit">Fotó: ${esc(r.img.author)}, ${esc(r.img.license)}, <a href="${esc(r.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. A kép illusztráció, az étel ettől eltérhet.</p>` : ''}</section></div></article>`;
+        ${ownPhoto ? '<p class="credit">Saját fotó · ezen az eszközön tárolva</p>' : r.img?.origin === 'ai' ? '<p class="credit">AI-generált ételillusztráció · OpenAI</p>' : r.img ? `<p class="credit">Fotó: ${esc(r.img.author)}, ${esc(r.img.license)}, <a href="${esc(r.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. A kép illusztráció, az étel ettől eltérhet.</p>` : ''}</section></div></article>`;
 }
 
 let cookTicker;

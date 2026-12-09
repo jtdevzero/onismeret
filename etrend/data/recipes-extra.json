@@ -926,7 +926,17 @@
     "steps": [
       "Fűszerezd a darált húst a kömény és a paprika felével, formázz apró gombócokat. Dinszteld meg a hagymát, add hozzá a passatát és a maradék fűszert.",
       "Főzd készre a gombócokat a mártásban. Üsd mellé a tojást, fedő alatt süsd meg, és szórd meg korianderrel."
-    ]
+    ],
+    "img": {
+      "file": "kefta-tajine-tojassal.webp",
+      "small": "kefta-tajine-tojassal-480.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Paradicsomos kefta húsgolyók tojással egy terrakotta tálban",
+      "origin": "ai",
+      "generator": "OpenAI képgenerálás",
+      "date": "2026-12-09"
+    }
   },
   {
     "id": "pad-kra-pao-csirke",
@@ -6056,7 +6066,17 @@
       "Keverd össze a vékonyra vágott káposztát az újhagymával, tojással és finomra darált zabpehellyel.",
       "Szezámolajon süss két kisebb, lapos palacsintát, közepes lángon, mindkét oldalukon.",
       "Keverd a szójaszószt a skyrbe, és a pirított szezámmaggal együtt add a palacsintákhoz."
-    ]
+    ],
+    "img": {
+      "file": "japan-kaposztas-okonomiyaki.webp",
+      "small": "japan-kaposztas-okonomiyaki-480.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "Két pirított káposztapalacsinta szezámmaggal és mártogatóssal",
+      "origin": "ai",
+      "generator": "OpenAI képgenerálás",
+      "date": "2026-12-09"
+    }
   },
   {
     "id": "koreai-edamames-szezamsalata",
@@ -26004,7 +26024,7 @@
   {"id": "fish-potato-cod-terrine", "name": "Tőkehalas burgonyaterrin", "cuisine": "francia", "meals": ["ebed"], "time": 55, "items": [["tokehal", 180], ["burgonya", 250], ["tojas", 110], ["tejszin", 65], ["petrezselyem", 10], ["vaj", 12]], "steps": ["Párold át a tőkehalat, szedd lemezekre, és főzd meg a szeletelt burgonyát.", "A halat és krumplit rétegezd egy kis formába. Öntsd le tojásos, zöldfűszeres tejszínnel, és süsd vízfürdőben szilárdulásig."]},
   {"id": "fish-pescado-tortilla-grill", "name": "Grillezett tőkehal tortilla-szendvics", "cuisine": "mexikoi", "meals": ["ebed"], "time": 32, "items": [["tokehal", 155], ["tortilla", 110], ["avokado", 80], ["retek", 70], ["limele", 19], ["pirospaprika", 3], ["olivaolaj", 9]], "steps": ["Kend a halat olajos paprikával, és forró rácson süsd át.", "Két tortilla közé oszd el a halat, tört avokádót és lime-os retket. Száraz serpenyőben nyomd össze és pirítsd meg."]},
   {"id": "fish-halloumi-shrimp-skewers", "name": "Halloumis-garnélás nyárs", "cuisine": "gorog", "meals": ["vacsora"], "time": 30, "items": [["garnela", 130], ["halloumi", 100], ["cukkini", 140], ["citromle", 17], ["oregano", 3], ["olivaolaj", 11]], "steps": ["Vágd kockára a halloumit és a cukkinit, a tisztított garnélával felváltva szúrd nyársra.", "Kend meg citromos-oregánós olajjal, majd forró grillen süsd át a rákot."]},
-  {"id": "fish-shrimp-ceviche-cooked", "name": "Főtt garnéla lime-os avokádós ceviche-salátában", "cuisine": "peru", "meals": ["snack"], "time": 28, "items": [["garnela", 155], ["avokado", 95], ["retek", 65], ["mango", 90], ["limele", 28], ["frisskoriander", 9]], "steps": ["Főzd a garnélát teljesen készre, majd szűrd le és hűtsd le.", "A kockázott avokádót, retket és mangót forgasd a garnélával, lime-lével és korianderrel."]},
+  {"id": "fish-shrimp-ceviche-cooked", "name": "Főtt garnéla lime-os avokádós ceviche-salátában", "cuisine": "peru", "meals": ["snack"], "time": 28, "items": [["garnela", 155], ["avokado", 95], ["retek", 65], ["mango", 90], ["limele", 28], ["frisskoriander", 9]], "steps": ["Főzd a garnélát teljesen készre, majd szűrd le és hűtsd le.", "A kockázott avokádót, retket és mangót forgasd a garnélával, lime-lével és korianderrel."], "img": {"file": "fish-shrimp-ceviche-cooked.webp", "small": "fish-shrimp-ceviche-cooked-480.webp", "width": 960, "height": 640, "alt": "Főtt garnéla avokádóval, mangóval és retekkel", "origin": "ai", "generator": "OpenAI képgenerálás", "date": "2026-12-09"}},
   {"id": "fish-tuna-whitebean-pepper", "name": "Sült paprikába töltött tonhal és fehérbab", "cuisine": "spanyol", "meals": ["ebed"], "time": 40, "items": [["paprika", 225], ["tonhal", 95], ["feherbab", 110], ["kapribogyo", 14], ["olivaolaj", 10], ["petrezselyem", 8]], "steps": ["Süsd puhára a félbevágott paprikát.", "Törd össze a babot a tonhallal, kapribogyóval és olajjal, kanalazd a paprikába és tálald petrezselyemmel."]},
   {"id": "fish-tuna-potato-crisps", "name": "Tonhalas burgonyafánk petrezselyemmel", "cuisine": "brit", "meals": ["vacsora"], "time": 38, "items": [["tonhal", 95], ["burgonya", 240], ["tojas", 55], ["panko", 27], ["petrezselyem", 9], ["olivaolaj", 13]], "steps": ["Főzd meg és törd át a krumplit. Keverd hozzá a lecsepegtetett tonhalat és petrezselymet.", "Formázz pogácsákat, mártsd tojásba és pankóba, majd olajon süsd aranyszínűre."]},
   {"id": "fish-salmon-poke-baked", "name": "Sült lazacos mangópoké retekkel", "cuisine": "amerikai", "meals": ["ebed"], "time": 34, "items": [["lazac", 150], ["rizs", 70], ["mango", 100], ["retek", 70], ["edamame", 75], ["szojaszosz", 11], ["limele", 13]], "steps": ["Főzd puhára a rizst és külön az edamamét. A lazacot süsd teljesen át sütőben.", "Rendezd a rizsre a halat, mangót, retket és edamamét. Locsold meg lime-os szójaszósszal."]},
@@ -26037,7 +26057,7 @@
   {"id": "meat-beef-grilled-pumpkin-kofta", "name": "Sütőtökös marhaköfte", "cuisine": "torok", "meals": ["vacsora"], "time": 45, "items": [["marhadar", 165], ["sutotok", 200], ["tojas", 55], ["csicseriliszt", 20], ["komeny", 3], ["hagyma", 50], ["olivaolaj", 10]], "steps": ["Süsd és törd át a sütőtököt, hűtsd ki. Add a marhához tojással, hagymával, liszttel és köménnyel.", "Formázz kisebb köftéket és süsd teljesen át forró grillserpenyőben."]},
   {"id": "meat-beef-hajdina-pirog", "name": "Hajdinás marhahúspite", "cuisine": "brit", "meals": ["ebed"], "time": 60, "items": [["hajdina", 68], ["marhadar", 152], ["gomba", 135], ["tojas", 110], ["pore", 80], ["vaj", 12]], "steps": ["Őröld le a hajdinát és tojással készíts sűrű tésztát. Bélelj vele vajazott, lapos formát.", "Pirítsd át teljesen a darált húst gombával és póréval. Töltsd a tésztára és süsd át."]},
   {"id": "meat-pork-apple-pan", "name": "Almás sertésszűz almás serpenyős szósszal", "cuisine": "francia", "meals": ["vacsora"], "time": 35, "items": [["sertesszuz", 175], ["alma", 190], ["hagyma", 55], ["mustar", 10], ["vaj", 15], ["tejszin", 45]], "steps": ["Pirítsd meg a sertésszűz érméit, és süsd át, majd vedd ki a serpenyőből.", "A serpenyőben fonnyaszd meg az almát és hagymát, keverd hozzá a mustárt és tejszínt, majd forrald össze."]},
-  {"id": "meat-pork-panko-bowl", "name": "Tonkatsu rizses tál", "cuisine": "japan", "meals": ["ebed"], "time": 38, "items": [["sertesszuz", 165], ["rizs", 65], ["panko", 35], ["tojas", 55], ["kaposzta", 115], ["mustar", 8], ["szojaszosz", 11], ["olivaolaj", 12]], "steps": ["Klopfold vékonyra a sertést, mártsd tojásba és pankóba, majd süsd át ropogósra.", "A főtt rizst és a gyalult káposztát rendezd a tálba. Szeleteld rá a húst, a mustárt és szójaszószt külön add mellé."]},
+  {"id": "meat-pork-panko-bowl", "name": "Tonkatsu rizses tál", "cuisine": "japan", "meals": ["ebed"], "time": 38, "items": [["sertesszuz", 165], ["rizs", 65], ["panko", 35], ["tojas", 55], ["kaposzta", 115], ["mustar", 8], ["szojaszosz", 11], ["olivaolaj", 12]], "steps": ["Klopfold vékonyra a sertést, mártsd tojásba és pankóba, majd süsd át ropogósra.", "A főtt rizst és a gyalult káposztát rendezd a tálba. Szeleteld rá a húst, a mustárt és szójaszószt külön add mellé."], "img": {"file": "meat-pork-panko-bowl.webp", "small": "meat-pork-panko-bowl-480.webp", "width": 960, "height": 640, "alt": "Ropogós pankós sertésszeletek rizs és gyalult káposzta fölött", "origin": "ai", "generator": "OpenAI képgenerálás", "date": "2026-12-09"}},
   {"id": "meat-pork-rye-dumpling", "name": "Sertésszűz rozskenyérgombóccal", "cuisine": "nemet", "meals": ["ebed"], "time": 45, "items": [["sertesszuz", 168], ["rozskenyer", 95], ["tojas", 55], ["tej", 85], ["petrezselyem", 9], ["mustar", 10], ["vaj", 12]], "steps": ["A kockázott kenyeret áztasd tejbe, keverd össze tojással és petrezselyemmel, formázd és főzd át a gombócokat.", "A sertésszűz szeleteit kend meg mustárral és süsd át vajon. Tálald a gombócokkal."]},
   {"id": "meat-pork-rolls-asparagus", "name": "Sertésszűzbe tekert spárga", "cuisine": "francia", "meals": ["ebed"], "time": 36, "items": [["sertesszuz", 175], ["sparga", 175], ["sonka", 65], ["parmezan", 26], ["citromle", 15], ["olivaolaj", 9]], "steps": ["Főzd elő a spárgát és itasd le. A vékonyra klopfolt szűzre tegyél sonkát és spárgát.", "Göngyöld fel, kend meg olajjal, és süsd át. Tálald parmezánnal és citromlével."]},
   {"id": "meat-pork-cabbage-pan", "name": "Sertéscsíkok almás savanyú káposztával", "cuisine": "nemet", "meals": ["vacsora"], "time": 32, "items": [["sertesszuz", 175], ["savanyukaposzta", 200], ["alma", 130], ["komeny", 3], ["olivaolaj", 11], ["tejfol", 65]], "steps": ["Pirítsd át és süsd készre a vékony sertéscsíkokat.", "A káposztát párold össze reszelt almával és köménnyel. Tálald a hússal és tejföllel."]},

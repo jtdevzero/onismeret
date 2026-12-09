@@ -638,6 +638,18 @@ async function openTab(page, tab) {
   await photoPage.locator('.recipe-masthead-photo[src^="data:image/"]').waitFor();
   await photoPage.getByRole('button', { name: 'Saját fotó eltávolítása' }).click();
   await photoPage.locator(`.recipe-masthead-photo[src="${image}"]`).waitFor();
+  for (const id of ['caprese-csirke', 'fish-shrimp-ceviche-cooked', 'japan-kaposztas-okonomiyaki', 'kefta-tajine-tojassal', 'meat-pork-panko-bowl']) {
+    await photoPage.goto(base + '#/recept/' + id);
+    await photoPage.getByText('AI-generált ételillusztráció · OpenAI').waitFor();
+    await photoPage.waitForFunction(() => document.querySelector('.recipe-masthead-photo')?.naturalWidth > 0);
+    assert.ok(await cover.getAttribute('alt'));
+    assert.match(await cover.getAttribute('srcset'), /480w.*960w/);
+  }
+  await photoPage.route('**/assets/img/caprese-csirke*.webp', (route) => route.abort());
+  await photoPage.goto(base + '#/recept/caprese-csirke');
+  await photoPage.getByRole('heading', { name: 'Caprese csirkemell', exact: true }).waitFor();
+  await cover.waitFor({ state: 'detached' });
+  assert.equal(await photoPage.locator('.recipe-cover-photo').count(), 0);
   await photoPage.goto(base + '#/online');
   await photoPage.getByRole('heading', { name: 'Szerveres stúdió' }).waitFor();
   assert.ok(await photoPage.getByRole('button', { name: 'Receptötlet kérése' }).isDisabled());
