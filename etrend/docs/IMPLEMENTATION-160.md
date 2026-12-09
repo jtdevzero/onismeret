@@ -14,6 +14,8 @@ Képcsomag: öt ellenőrzött AI-illusztráció (négy új hozzárendelés, egy 
 
 Intelligence: helyi heti jelentés, készlet-előrejelzés, független főzőhelyekre számolt idő és külön pazarlásnapló. A receptellenőrzés a szerkezeti problémákat és a tápértékadatok teljességét külön vizsgálja. Az egységteszt 34/34, a Chromium végigjárás sikeres.
 
+Professional: külön felületi modul, egyetlen kalkulátor-űrlaphandler, nettó és bruttó beszállítói árak, dátumos árdiagram, verziózott helyi mentés, technológiai lap és nyomtatható étlap. Az allergénkategóriák forrása az [1169/2011/EU rendelet II. melléklete](https://eur-lex.europa.eu/eli/reg/2011/1169/oj), ellenőrzés a [hivatalos jogszabálytükörben](https://www.legislation.gov.uk/eur/2011/1169/annex/II). A szulfitküszöb 10 mg/kg vagy 10 mg/l összes SO₂ fogyasztásra kész állapotban. A termékspecifikus küszöbértékekhez és kivételekhez tételes bizonyíték kell. Az egységteszt és Chromium végigjárás sikeres, 37 automatikus egységteszttel.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -137,7 +139,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 117 | Bor–étel párosítás | PARTIAL | Általános italajánló. |
 | 118 | Konyhatechnológiai tudástár | PARTIAL | Három alapszintű Academy lecke. |
 | 119 | Nyomtatható szakácskönyv | PARTIAL | Egyedi receptek nyomtathatók. |
-| 120 | Professzionális food cost | PARTIAL | Becslés és kézi beszállítói árforrás; áralap és történeti egységár hiányos. |
+| 120 | Professzionális food cost | PARTIAL | Nettósított árak, külön veszteség és fedezet. Üzemi, többfelhasználós használat nyitott. |
 | 121 | Gasztronómiai profil | PARTIAL | Étrendi kizárások és kedvencek; gasztroprofil hiányzik. |
 | 122 | Kedvenc ízek és alapanyagok | NOT_STARTED | Kedvencek receptre és italra menthetők. |
 | 123 | Ízlésfelmérés | NOT_STARTED | Nincs kérdőív. |
@@ -148,16 +150,16 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 128 | Receptjegyzetek | NOT_STARTED | Nincs helyi szerkesztő. |
 | 129 | Személyes statisztikák | PARTIAL | Étkezési adatok. Gasztrotrendi riport hiányzik. |
 | 130 | Sparhelt Wrapped | NOT_STARTED | Nincs éves összefoglaló. |
-| 131 | Receptönköltség | TESTED | Adag és teljes költség magja tesztelt; UI QA nyitott. |
-| 132 | Food cost és fedezet | TESTED | A tiszta kalkuláció tesztelt; éles üzemi bevitel QA-ja nyitott. |
-| 133 | Nettó és bruttó ár | PARTIAL | Áfás eladási ár számítható; beszállítói nettó/bruttó alap nincs modellezve. |
-| 134 | Beszállítók | PARTIAL | Helyi kézi árnapló, szerkesztés, törlés és export nélkül. |
-| 135 | Beszállítói ártörténet | PARTIAL | Korábbi ársor és százalékos eltérés; grafikon hiányzik. |
-| 136 | Nagyüzemi adagkalkuláció | PARTIAL | Adagok árazhatók; skálázott technológiai lap hiányzik. |
-| 137 | Technológiai receptúrák | NOT_STARTED | Nincs nyomtatható technológiai lap. |
-| 138 | Allergénmátrix | PARTIAL | Táblázat és ismeretlen jelölés, hiányos forrás- és keresztszennyeződés-modellel. |
+| 131 | Receptönköltség | VERIFIED | Az önköltség és a tételes árforrás a kalkulátorban lekérhető, tesztelt veszteséggel. |
+| 132 | Food cost és fedezet | TESTED | Kiadási ár, food cost és fedezet számítása, Chromiumban eredményellenőrzéssel. |
+| 133 | Nettó és bruttó ár | TESTED | Beszerzési és értékesítési áfa külön kezelve. Az ismeretlen eredeti áralap szerkesztésig kizárt. |
+| 134 | Beszállítók | TESTED | Helyi árbejegyzés, szerkesztés és törlés Chromiumban. Beszállítóátnevezés és JSON-export elérhető. |
+| 135 | Beszállítói ártörténet | VERIFIED | Nettósított Ft/kg egységár, dátumos grafikon és korábbi ársor. |
+| 136 | Nagyüzemi adagkalkuláció | TESTED | Tíz adag és veszteségi szorzó végigtesztelve. |
+| 137 | Technológiai receptúrák | TESTED | Kalkulációból elkészítési lépések és veszteséget tartalmazó beszerzési lista. Nyomtatási cél ellenőrizve. |
+| 138 | Allergénmátrix | PARTIAL | Az EU II. melléklet 14 kategóriája, jelölt és ismeretlen adatok, opcionális beszállítói nyomok. Tételes termékcímke- és konyhai felmérés hiányzik. |
 | 139 | Konyhai munkafolyamatok | PARTIAL | Főzési lépések; üzemi feladatállapot és ütemezés hiányzik. |
-| 140 | Nyomtatható étlap | PARTIAL | Nyomtatási nézet, mentés nélkül. |
+| 140 | Nyomtatható étlap | TESTED | Helyben menthető, visszanyitható és nyomtatható étlap, böngészős regresszióval. |
 | 141 | Megosztott szakácskönyvek | NOT_STARTED | A könyvek helyiek. |
 | 142 | Családi szavazás | PARTIAL | Egyeszközös Food Match. |
 | 143 | Közös bevásárlólista | PARTIAL | Megosztható szöveg és háztartási adatokból képzett lista; közös állapot hiányzik. |

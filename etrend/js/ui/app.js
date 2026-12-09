@@ -1,6 +1,6 @@
 // Étrend – belépési pont: adatbetöltés, útválasztás, nézetek, eseménykezelés.
 import { createIntelligence } from './intelligence.js';
-import { professionalCost } from '../core/professional.js';
+import { createProfessional } from './professional.js';
 import { macrosOf, targetsFor, fmtAmount, zero, add, energyNeed, costOf, ACTIVITY, GOALS } from '../core/nutrition.js';
 import { violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan } from '../core/plan.js';
@@ -57,6 +57,9 @@ const intelligence = createIntelligence({
   getState: () => S, getIngredients: () => ING, getRecipes: byId, nPortions, today, commit, ft, root: main,
 });
 function viewIntelligence() { return intelligence.view(); }
+const professional = createProfessional({ getIngredients: () => ING, getRecipes: byId, today, root: main });
+function viewProfessional() { return professional.view(); }
+
 
 const scale = (m, k) => { const o = zero(); return add(o, m, k); };
 const catalogUrl = (id = '') => `#/receptek${id ? `/${id}` : ''}`;
@@ -1633,62 +1636,6 @@ $('#dlg').addEventListener('close', () => {
   window.speechSynthesis?.cancel();
   chefRecognition?.abort();
 });
-
-function viewProfessional() {
-  const recipes=all();
-  return `<header class="head"><div><p class="eyebrow">Sparhelt · Professional</p><h1>Receptönköltség és árazás</h1><p class="lead">Becsült alapanyagárak, kihozatal és teljes adagonkénti költség.</p></div></header>
-  <form id="professional-form" class="panel"><div class="grid2"><label class="field"><span>Recept</span><select name="recipe" required>${recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label>
-  ${[['portions','Adagok',10,1,10000,1],['loss','Alapanyagveszteség (%)',0,0,99,0.1],['overhead','Rezsi összesen (Ft)',0,0,100000000,1],['labor','Munkaköltség összesen (Ft)',0,0,100000000,1],['rate','Cél food cost (%)',30,1,100,0.1],['vat','Megadott áfakulcs (%)',0,0,100,0.1]].map(([name,label,value,min,max,step])=>`<label class="field"><span>${label}</span><input name="${name}" type="number" required value="${value}" min="${min}" max="${max}" step="${step}"></label>`).join('')}</div>
-  <label class="field"><span>Árforrás</span><select name="priceSource"><option value="catalog">Adatbázis becsült árai</option><option value="supplier">Legutóbbi rögzített beszállítói árak (hiány esetén becslés)</option></select></label><button class="btn btn-primary" type="submit">Kalkuláció</button><p class="muted">Az árak becslések. Az áfakulcsot és a költségek nettó/bruttó alapját ellenőrizd; ez nem adótanácsadás.</p></form><section id="professional-result" class="panel" aria-live="polite"></section><section class="panel"><h2>Étlap összeállítása</h2><form id="professional-menu"><label class="field"><span>Étlap címe</span><input name="title" maxlength="100" value="Sparhelt étlap"></label><label class="field"><span>Ételek (több is választható)</span><select name="recipes" multiple size="8" required>${recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" type="submit">Étlap készítése</button></form><div id="professional-menu-result"></div></section>${professionalSuppliers()}`;
-}
-document.addEventListener('submit',e=>{
-  if(e.target.id!=='professional-form')return;
-  e.preventDefault();
-  const data=new FormData(e.target), n=k=>Number(data.get(k)), r=byId()[data.get('recipe')], out=document.getElementById('professional-result');
-  if(!r||!out)return;
-  try {
-    const priced=professionalIngredientCost(r,data.get('priceSource')); const c=professionalCost({ingredientCost:priced.total,portions:n('portions'),yieldRate:1-n('loss')/100,overhead:n('overhead'),labor:n('labor'),foodCostRate:n('rate')/100,vatRate:n('vat')/100});
-    out.innerHTML=`<h2>${esc(r.name)}</h2><p class="muted">${esc(priced.note)}</p><dl class="stats">${[['Teljes költség',ft(c.total)],['Adagköltség',ft(c.costPerServing)],['Nettó eladási ár / adag',ft(c.netPrice)],['Bruttó eladási ár / adag',ft(c.grossPrice)],['Fedezet / adag',ft(c.contribution)],['Fedezeti hányad',num(c.margin*100,1)+'%'],['Food cost',num(c.actualFoodCostRate*100,1)+'%']].map(([label,value])=>`<div class="stat"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
-  } catch {out.textContent='Ellenőrizd a megadott adatokat.';}
-});
-
-function professionalAllergens(r) {
-  return [...new Set(r.items.flatMap(([id])=>ING[id]?.allergens || []))].map(a=>ALLERGENS[a]||a);
-}
-document.addEventListener('submit',e=>{
-  if(e.target.id==='professional-form'){
-    const d=new FormData(e.target),r=byId()[d.get('recipe')],n=Number(d.get('portions')),out=document.getElementById('professional-result');
-    if(!r||!out||!Number.isFinite(n)||n<=0)return;
-    out.insertAdjacentHTML('beforeend',`<section><h2>Technológiai lap · ${num(n)} adag</h2><ul>${r.items.map(([id,g])=>`<li>${esc(ING[id]?.name||id)}: ${esc(fmtAmount(g*n,ING[id]))}</li>`).join('')}</ul><h3>Munkafolyamat</h3><ol>${(r.steps||[]).map(step=>`<li>${esc(step)}</li>`).join('')}</ol><h3>Rögzített allergének</h3><p>${esc(professionalAllergens(r).join(', ')||'Nincs jelölés az adatbázisban')}</p><p class="muted">Nem teljes körű allergénnyilatkozat. Ellenőrizd a termékcímkéket és a keresztszennyeződést.</p></section>`);
-  }
-  if(e.target.id==='professional-menu'){
-    e.preventDefault();const d=new FormData(e.target),map=byId(),rs=d.getAll('recipes').map(id=>map[id]).filter(Boolean),out=document.getElementById('professional-menu-result');
-    if(!out)return;
-    out.innerHTML=`<article id="professional-print-menu"><h2>${esc(d.get('title')||'Étlap')}</h2>${rs.map(r=>`<section><h3>${esc(r.name)}</h3><p>Rögzített allergének: ${esc(professionalAllergens(r).join(', ')||'Nincs jelölés')}</p></section>`).join('')}<p>Az allergénadatok ellenőrzendők.</p></article><div class="professional-matrix table-scroll" tabindex="0" aria-label="Allergénmátrix"><h3>Allergénmátrix – rögzített adatok</h3><table><thead><tr><th>Étel</th>${Object.values(ALLERGENS).map(a=>`<th>${esc(a)}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr><th>${esc(r.name)}</th>${Object.values(ALLERGENS).map(a=>`<td>${professionalAllergens(r).includes(a)?'Jelölt':'Nincs adat'}</td>`).join('')}</tr>`).join('')}</tbody></table><p>Nem teljes körű allergénnyilatkozat; a jelölés hiánya nem igazolja az allergénmentességet.</p></div><button type="button" class="btn" id="professional-print">Étlap nyomtatása</button>`;
-  }
-});
-document.addEventListener('click',e=>{if(e.target.closest('#professional-print'))window.print();});
-
-const SUPPLIER_KEY='sparhelt.professional.prices.v1';
-function supplierRecords(){try{const a=JSON.parse(localStorage.getItem(SUPPLIER_KEY)||'[]');return Array.isArray(a)?a:[];}catch{return [];}}
-function professionalSuppliers(){
- const records=supplierRecords();
- return `<section class="panel"><h2>Beszállítók és ártörténet</h2><form id="professional-supplier"><div class="grid2"><label class="field"><span>Beszállító</span><input name="supplier" required maxlength="120"></label><label class="field"><span>Alapanyag</span><select name="ingredient">${Object.entries(ING).map(([id,i])=>`<option value="${esc(id)}">${esc(i.name)}</option>`).join('')}</select></label><label class="field"><span>Dátum</span><input type="date" name="date" required value="${today()}"></label><label class="field"><span>Kiszerelés (g)</span><input type="number" name="grams" min="1" max="1000000" required></label><label class="field"><span>Ár (Ft, azonos nettó vagy bruttó alapon)</span><input type="number" name="price" min="0" max="100000000" required></label></div><button class="btn" type="submit">Ár rögzítése</button></form><p class="muted">Kézi árnapló, ezen az eszközön. A kalkulátor alapárait nem írja felül.</p><div class="table-scroll" tabindex="0" aria-label="Beszállítói árak"><table><thead><tr><th>Dátum</th><th>Beszállító</th><th>Alapanyag</th><th>Ft/kg</th><th>Változás</th></tr></thead><tbody>${records.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(r=>{const prev=records.filter(p=>p.supplier===r.supplier&&p.ingredient===r.ingredient&&p.date<r.date).sort((a,b)=>b.date.localeCompare(a.date))[0];const unit=r.price/r.grams*1000,old=prev?prev.price/prev.grams*1000:0;return `<tr><td>${esc(r.date)}</td><td>${esc(r.supplier)}</td><td>${esc(ING[r.ingredient]?.name||r.ingredient)}</td><td>${ft(unit)}</td><td>${old?num((unit/old-1)*100,1)+'%':'—'}</td></tr>`;}).join('')}</tbody></table></div></section>`;
-}
-document.addEventListener('submit',e=>{
- if(e.target.id!=='professional-supplier')return;
- e.preventDefault();const d=new FormData(e.target),supplier=String(d.get('supplier')||'').trim(),ingredient=String(d.get('ingredient')),date=String(d.get('date')),grams=Number(d.get('grams')),price=Number(d.get('price'));
- if(!supplier||!ING[ingredient]||!validExpiry(date)||!Number.isFinite(grams)||grams<=0||!Number.isFinite(price)||price<0)return;
- try{const a=supplierRecords();a.push({supplier,ingredient,date,grams,price});localStorage.setItem(SUPPLIER_KEY,JSON.stringify(a));render();}catch{toast('Az árnapló mentése nem sikerült.');}
-});
-
-function professionalIngredientCost(r,source){
- if(source!=='supplier')return {total:cost(r),note:'Adatbázis becsült alapanyagárai.'};
- const records=supplierRecords().filter(p=>p.date<=today()&&Number.isFinite(p.price)&&Number.isFinite(p.grams)&&p.grams>0&&p.price>=0).sort((a,b)=>b.date.localeCompare(a.date));
- let total=0,matched=0;
- for(const [id,g] of r.items){const p=records.find(x=>x.ingredient===id);if(p){total+=g*p.price/p.grams;matched++;}else total+=costOf([[id,g]],ING);}
- return {total,note:'Beszállítói árral számolt tételek: '+matched+'/'+r.items.length+'. A többi tétel becsült adatbázisár. Azonos nettó/bruttó áralapot használj.'};
-}
 
 function viewSocial(){
  return `<header class="head"><div><p class="eyebrow">Sparhelt · Social</p><h1>Főzzünk együtt</h1></div></header><section class="panel"><h2>Közös konyha</h2><div class="acts"><a class="btn" href="#/online">Háztartási felhő</a><a class="btn" href="#/szakacskonyvek">Szakácskönyvek</a><a class="btn" href="#/foodmatch">Ételválasztás</a><a class="btn" href="#/lista">Bevásárlólista</a></div></section><section class="panel"><h2>Vendégmeghívó és digitális menükártya</h2><form id="social-invite"><div class="grid2"><label class="field"><span>Esemény</span><input name="title" required maxlength="100"></label><label class="field"><span>Időpont</span><input type="datetime-local" name="when" required></label><label class="field"><span>Helyszín</span><input name="where" maxlength="200"></label><label class="field"><span>Menü</span><select name="recipes" multiple size="8">${all().map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label></div><label class="field"><span>Üzenet</span><textarea name="note" maxlength="1000"></textarea></label><button class="btn btn-primary" type="submit">Meghívó készítése</button></form><div id="social-invite-result" aria-live="polite"></div></section>${socialEvents()}${socialChallenges()}${socialShare()}<section class="panel"><a class="btn" href="#/intelligence">Sparhelt Intelligence</a></section>`;

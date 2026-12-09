@@ -909,7 +909,17 @@ h1 { font-size:clamp(2.4rem,5vw,4.2rem); letter-spacing:-.045em; }
 .cuis-ph { object-fit:cover; }
 @media(max-width:600px){.library-hero,.bar-hero{min-height:0}.library-hero h1,.bar-hero h1{font-size:2.7rem}.recipe-cover-copy{padding:1.25rem}.recipe-tools,.drink-tools{padding:.75rem}.catalog-cards{gap:.8rem}}
 
-/* Professional print: isolate composed menu only when requested. */
-@media print { body:has(#professional-print-menu) #main > :not(:has(#professional-print-menu)) { display:none!important; } body:has(#professional-print-menu) #professional-menu, body:has(#professional-print-menu) #professional-print, body:has(#professional-print-menu) .professional-matrix { display:none!important; } }
-
 .table-scroll { max-width: 100%; overflow-x: auto; }
+.pro-price-chart { display: grid; gap: .45rem; padding-left: 1.4rem; }
+.pro-price-chart li { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.pro-price-chart meter { inline-size: min(25vw, 13rem); }
+@media print {
+  body[data-print-section="professional-tech-sheet"] .page > :not(:has(#professional-tech-sheet)),
+  body[data-print-section="professional-tech-sheet"] #professional-result > :not(#professional-tech-sheet),
+  body[data-print-section="professional-print-menu"] .page > :not(:has(#professional-print-menu)),
+  body[data-print-section="professional-print-menu"] .page > section:has(#professional-print-menu) > :not(#professional-menu-result),
+  body[data-print-section="professional-print-menu"] #professional-menu-result > :not(#professional-print-menu) { display: none !important; }
+  body[data-print-section="professional-print-menu"] .professional-matrix table { font-size: 8pt; }
+  body[data-print-section="professional-print-menu"] .professional-matrix th,
+  body[data-print-section="professional-print-menu"] .professional-matrix td { overflow-wrap: anywhere; }
+}
