@@ -1,19 +1,33 @@
 <a class="skip" href="#main">Ugrás a tartalomra</a>
 <header class="top"><div class="top-in">
-  <a class="brand" href="#/">SPARHELT<span aria-hidden="true">.</span></a>
+  <a class="brand" href="#/"><img src="icons/icon.svg" width="32" height="32" alt=""><span>SPARHELT<span aria-hidden="true">.</span></span></a>
   <nav id="nav" aria-label="Fő menü" hidden>
-    <a href="#/" data-tab=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v9.5h-17zM9.5 19.5v-6h5v6"/></svg><span>Kezdőlap</span></a>
-    <a href="#/receptek" data-tab="receptek"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 7 0 9v9"/></svg><span>Receptek</span></a>
-    <a href="#/bar" data-tab="bar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v8M8 20h8M15 4l2-2"/></svg><span>Bár</span></a>
-    <a href="#/online" data-tab="online"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg><span>AI-konyha</span></a><details id="nav-more">
+    <a href="#/" data-tab=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v9.5h-17zM9.5 19.5v-6h5v6"/></svg><span>Ma</span></a>
+    <a href="#/receptek" data-tab="receptek"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 7 0 9v9"/></svg><span>Discover</span></a>
+    <a href="#/bar" data-tab="bar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v8M8 20h8M15 4l2-2"/></svg><span>Bar</span></a>
+    <a href="#/intelligence" data-tab="intelligence"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg><span>Intelligence</span></a>
+    <details id="nav-more">
       <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Menü</span></summary>
       <div class="nav-panel">
-        <a href="#/naplo" data-tab="naplo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Napló</span></a>
-        <a href="#/kamra" data-tab="kamra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM5 10h14M9 6v1M9 13v3"/></svg><span>Kamra</span></a>
-        <a href="#/lista" data-tab="lista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l1.5 1.5L9 5M5 12l1.5 1.5L9 11M5 18l1.5 1.5L9 17M12 6h8M12 12h8M12 18h8"/></svg><span>Bevásárlólista</span></a>
-        <a href="#/premium" data-tab="premium"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 17a6 6 0 0 1 12 0M12 9V7"/></svg><span>Konyhai stúdiók</span></a>
-        <a href="#/profil" data-tab="profil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Profil</span></a>
-        <button id="theme-switch" data-act="theme" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg><span>Esti téma</span></button>
+        <section><h2>Discover</h2><a href="#/menuk" data-tab="menuk">Országmenük</a>
+          <a href="#/magazin" data-tab="magazin">Sparhelt Journal</a><a href="#/szezon" data-tab="szezon">Szezonális receptek</a></section>
+        <section><h2>Intelligence</h2><a href="#/online" data-tab="online">AI-konyha és felhő</a>
+          <a href="#/izlesprofil" data-tab="izlesprofil">Ízlésprofil</a></section>
+        <section><h2>Planner</h2><a href="#/mealprep" data-tab="mealprep">Heti főzési terv</a>
+          <a href="#/kamra" data-tab="kamra">Kamra</a><a href="#/lista" data-tab="lista">Bevásárlólista</a>
+          <a href="#/naplo" data-tab="naplo">Napló</a></section>
+        <section><h2>Experience</h2><a href="#/premium" data-tab="premium">Konyhai stúdiók</a>
+          <a href="#/etterem" data-tab="etterem">Restaurant at Home</a>
+          <a href="#/szakacskonyvek" data-tab="szakacskonyvek">Saját szakácskönyvek</a></section>
+        <section><h2>Bar</h2><a href="#/homebar" data-tab="homebar">Otthoni bárkészlet</a>
+          <a href="#/coffee" data-tab="coffee">Coffee Studio</a></section>
+        <section><h2>Academy</h2><a href="#/academy" data-tab="academy">Főzési alapok</a>
+          <a href="#/idozitok" data-tab="idozitok">Főzési időzítők</a></section>
+        <section><h2>Professional</h2><a href="#/professional" data-tab="professional">Kalkulációk és étlapok</a></section>
+        <section><h2>Social</h2><a href="#/social" data-tab="social">Csoportok és meghívók</a>
+          <a href="#/foodmatch" data-tab="foodmatch">Food Match</a></section>
+        <div class="nav-settings"><a href="#/profil" data-tab="profil">Profil és beállítások</a>
+          <button type="button" id="theme-switch" data-act="theme" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg><span>Esti téma</span></button></div>
       </div>
     </details>
   </nav>

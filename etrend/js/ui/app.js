@@ -85,7 +85,7 @@ const countryRecipes = new Map();
 function applyTheme() {
   const dark = S.theme === 'dark' || (S.theme === 'system' && systemDark.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name="theme-color"]').content = dark ? '#171a18' : '#faf9f5';
+  $('meta[name="theme-color"]').content = dark ? '#1b1d17' : '#fffaf0';
   const toggle = $('#theme-switch');
   toggle.setAttribute('aria-pressed', dark);
 }
@@ -181,7 +181,7 @@ function viewPlan() {
   const date = today(), todayIndex = weekdayOf(date), meal = S.plan[todayIndex];
   const editorial = okRecipes().filter(r=>r.img && r.meals.includes('vacsora'));
   const featured = editorial.length ? editorial[(Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%editorial.length+editorial.length)%editorial.length] : null;
-  return `<section class="sparhelt-cover"><div class="sparhelt-cover-copy"><p class="eyebrow">Sparhelt · Az ízek művészete</p><h1>Jó étel.<br>Jó élet.</h1><p>Fedezd fel a világ konyháit, tervezz tudatosan, és főzz örömmel.</p><div class="acts"><a class="btn btn-primary" href="#/receptek">Felfedezés</a><a class="btn" href="#/premium">Konyhai stúdiók</a></div></div>${featured ? `<a class="sparhelt-cover-photo" href="${recipeUrl(featured.id)}">${thumb(featured)}<span><small>A nap inspirációja</small><strong>${esc(featured.name)}</strong></span></a>` : ''}</section><nav class="sparhelt-quick" aria-label="Konyhai gyorsműveletek"><a href="#/online">AI-konyha</a><a href="#/mealprep">Heti előkészítés</a><a href="#/menuk">Világkonyha</a><a href="#/bar">Bár</a></nav>${viewToday(date, meal, map, t)}<section class="sparhelt-planner-intro"><p class="eyebrow">Sparhelt · Meal Planner</p><h2>A heted, megtervezve.</h2><p>Állítsd össze a heti menüt a saját céljaid és a háztartásod igényei szerint.</p><div class="acts"><a class="btn" href="#/mealprep">Előkészítés</a><a class="btn" href="#/lista">Bevásárlás</a></div></section><header class="weekly-heading" id="heti-menu"><div><h2>Heti menü</h2>
+  return `<section class="sparhelt-cover"><div class="sparhelt-cover-copy"><p class="eyebrow">Sparhelt · Az ízek művészete</p><h1>Mit főzzünk ma?</h1><p>Receptek a világ konyháiból és heti menü a háztartásodnak.</p><div class="acts"><a class="btn btn-primary" href="#/receptek">Felfedezés</a><a class="btn" href="#/premium">Konyhai stúdiók</a></div></div>${featured ? `<a class="sparhelt-cover-photo" href="${recipeUrl(featured.id)}">${thumb(featured)}<span><small>A nap inspirációja</small><strong>${esc(featured.name)}</strong></span></a>` : ''}</section><nav class="sparhelt-quick" aria-label="Konyhai gyorsműveletek"><a href="#/intelligence">Heti jelentés</a><a href="#/mealprep">Heti előkészítés</a><a href="#/menuk">Világkonyha</a><a href="#/bar">Bár</a></nav>${viewToday(date, meal, map, t)}<section class="sparhelt-planner-intro"><p class="eyebrow">Sparhelt · Meal Planner</p><h2>A heted, megtervezve.</h2><p>Állítsd össze a heti menüt a saját céljaid és a háztartásod igényei szerint.</p><div class="acts"><a class="btn" href="#/mealprep">Előkészítés</a><a class="btn" href="#/lista">Bevásárlás</a></div></section><header class="weekly-heading" id="heti-menu"><div><h2>Heti menü</h2>
       <p class="lead">${S.people.length} fő · ${num(nPortions(), 2)} adag étkezésenként</p></div>
       <div class="acts plan-actions"><label class="field"><span>Napi háztartási ételkeret (Ft, opcionális)</span><input id="sparhelt-daily-budget" type="number" min="0" max="1000000" step="100" value="${plannerBudget || ''}" placeholder="Nincs megadva"><small>Becsült felhasznált alapanyagár, nem garantált kosárár.</small></label><button class="btn btn-primary" data-act="auto">Töltsd ki a hetet</button><button class="btn" data-act="today" aria-controls="week-day-${todayIndex}">Mai nap</button>
         <details class="plan-options"><summary>Tervműveletek</summary><div class="plan-options-actions"><button class="btn" data-act="reroll">Új hét tervezése</button><button class="btn btn-quiet" data-act="clear">Hét ürítése</button></div></details></div></header>
@@ -1061,15 +1061,17 @@ function render({ keepFocus = false, keepPosition = false } = {}) {
   const cuisines = $('.cuis')?.scrollLeft;
   const y = scrollY;
   applyTheme();
+  main.toggleAttribute('data-route-change', lastRoute !== null && route !== lastRoute);
   document.body.dataset.view = tab || 'terv';
   const view = Object.hasOwn(ROUTES, tab) ? ROUTES[tab] : viewPlan;
   main.innerHTML = `<div class="page">${tab === 'recept' ? viewRecipe(recipeId) : view(arg, query)}</div>`;
-  const navTab = ['recept', 'tanyer', 'menuk', 'vendegmenu'].includes(tab) ? 'receptek' : tab;
-  const studioRoute = !['', 'bar', 'kamra', 'lista', 'naplo', 'profil', 'receptek'].includes(navTab) && Object.hasOwn(ROUTES, tab);
+  const navTab = ['recept', 'tanyer', 'vendegmenu'].includes(tab) ? 'receptek' : tab;
+  const parentTab = { menuk: 'receptek', magazin: 'receptek', szezon: 'receptek', online: 'intelligence',
+    izlesprofil: 'intelligence', coffee: 'bar', homebar: 'bar', meghivo: 'social' }[tab];
   if (tab === 'idozitok') refreshKitchenTimers({ rebuild: true });
   $$('#nav a').forEach((a) => {
     if (a.dataset.tab === navTab) a.setAttribute('aria-current', 'page');
-    else if (a.dataset.tab === 'premium' && studioRoute) a.setAttribute('aria-current', 'location');
+    else if (a.dataset.tab === parentTab) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
   });
   document.title = `${tab === 'recept' ? byId()[recipeId]?.name || 'Recept' : TITLES[tab] || 'Heti terv'} – Sparhelt`;

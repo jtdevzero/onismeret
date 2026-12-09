@@ -7,7 +7,7 @@ const assert = require('assert/strict');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -379,7 +379,7 @@ async function openTab(page, tab) {
     // bár: szűrés, véletlen ital, ital naplózása, bulikalkulátor, bulisnackek
     await openTab(page, 'bar');
     await page.waitForSelector('.drinkc');
-    assert.deepEqual(await page.locator('#nav > a').evaluateAll((links) => links.map((link) => link.dataset.tab)), ['', 'receptek', 'bar', 'online']);
+    assert.deepEqual(await page.locator('#nav > a').evaluateAll((links) => links.map((link) => link.dataset.tab)), ['', 'receptek', 'bar', 'intelligence']);
     await page.click('.bar-hero-media');
     await page.getByRole('dialog', { name: 'Negroni' }).waitFor();
     await page.locator('#dlg .dlg-h button').click();
@@ -517,6 +517,10 @@ async function openTab(page, tab) {
     const premium = await browser.newPage({ viewport: { width, height: 900 } });
     premium.on('pageerror', (error) => errors.push(`stúdió ${width}: ${error.message}`));
     await premium.goto(base);
+    await premium.locator('#nav-more > summary').click();
+    assert.deepEqual(await premium.locator('.nav-panel section h2').allTextContents(),
+      ['Discover', 'Intelligence', 'Planner', 'Experience', 'Bar', 'Academy', 'Professional', 'Social']);
+    assert.ok(await premium.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await openTab(premium, 'premium');
     await premium.getByRole('heading', { name: 'Konyhai stúdiók', exact: true }).waitFor();
     assert.deepEqual(await premium.locator('.studio-nav a').evaluateAll((links) => links.map((link) => link.hash.slice(2))), Object.keys(studios));

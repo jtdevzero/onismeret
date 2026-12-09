@@ -9,7 +9,7 @@ const KEY = 'etrend.v1';
 const legacyStudioKeys = {
   cookbooks: 'etrend-premium-cookbooks-v1', passport: 'etrend-studio-passport', barStock: 'etrend-studio-bar',
 };
-export const THEMES = { light: 'Mediterranean Editorial', dark: 'Midnight Bistro', system: 'Rendszer szerint' };
+export const THEMES = { light: 'Mediterranean Atelier', dark: 'Midnight Bistro', system: 'Rendszer szerint' };
 export const emptyPlateDraft = () => ({ items: [], name: '', meals: ['ebed', 'vacsora'] });
 export const validExpiry = (value) => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;

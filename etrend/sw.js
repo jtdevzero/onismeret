@@ -1,12 +1,16 @@
 /* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-d10d4c38d6';
+const SHELL = 'etrend-shell-a0d512cd2c';
 const IMG = 'etrend-img-229b9063fd';
 const PRECACHE = [
 "./",
 "index.html",
 "styles.css",
 "manifest.webmanifest",
+"icons/apple-touch-icon.png",
+"icons/icon-192.png",
+"icons/icon-512.png",
+"icons/icon-maskable.png",
 "icons/icon.svg",
 "assets/fonts/cardo-latin-400-italic.woff2",
 "assets/fonts/cardo-latin-400-normal.woff2",

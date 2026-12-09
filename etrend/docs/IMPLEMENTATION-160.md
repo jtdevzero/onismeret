@@ -24,6 +24,8 @@ Böngészős stabilitás: biztonságos környezetben települő service worker, 
 
 Személyes funkciók: az ízlésprofil, a receptjegyzet, az értékelés, a főzési napló és az éves Wrapped helyi mentést használ. Régi mentéshez üres profil készül. A háztartási szinkron cserélődő saját receptazonosítói mellett a helyi jegyzet és a főzési bejegyzés a megfelelő receptnél marad. 43 egységteszt és Chromium végigjárás.
 
+Arculat: Mediterranean Atelier és Midnight Bistro, nyolc megnevezett alkalmazásterület, új mobilmenü, SPARHELT jel és PWA ikonok. Ellenőrzés Chromiumban két témával és négy képernyőmérettel. A világos asztali kezdőlapot, a sötét mobilos receptlapot és a lenyitott mobilmenüt képernyőképen is átnéztem.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -34,8 +36,8 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 4 | Alapanyagtörzs | TESTED | 138 strukturált rekord és adatteszt. |
 | 5 | Receptduplikációk | TESTED | Azonosító, név és összetevőlista szerinti ellenőrzés. Tartalmi átfedés külön QA. |
 | 6 | Tápértékvalidáció | PARTIAL | Számított receptmakrók és tesztelt italtartományok. A forrásadatok tételes ellenőrzése nyitott. |
-| 7 | Világos és sötét téma | VERIFIED | Mentett témaválasztás, rendszerkövetés és böngészős ellenőrzés mindkét témában. |
-| 8 | Mobilnavigáció | IMPLEMENTED | Fő sáv és további nézetek. |
+| 7 | Világos és sötét téma | VERIFIED | Mediterranean Atelier és Midnight Bistro, mentett váltással és rendszerkövetéssel. |
+| 8 | Mobilnavigáció | VERIFIED | Öt fő mobilgomb és nyolc megnevezett menücsoport, 360 és 390 képponton ellenőrizve. |
 | 9 | Receptkártyák | IMPLEMENTED | Kép, konyha, idő, makrók és kedvenc. |
 | 10 | Intelligens kereső | IMPLEMENTED | Ékezetfüggetlen keresés, elütéstűrés és szűrők. |
 | 11 | AI-séf | BLOCKED | Kliens és mockolt Worker létezik. Éles backend origin és OpenAI hozzáférés hiányzik. |
@@ -108,15 +110,15 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 78 | Eszközalapú ajánlás | NOT_STARTED | Hiányzik az eszközmodell. |
 | 79 | Személyes statisztikák | PARTIAL | Táplálkozási és víznapló összesítése. |
 | 80 | Digitális szakácskönyv | IMPLEMENTED | Helyi könyvek és receptek. |
-| 81 | SPARHELT logó | IMPLEMENTED | Saját SVG. |
-| 82 | PWA ikonrendszer | PARTIAL | Egy SVG alkalmazásikon. |
+| 81 | SPARHELT logó | VERIFIED | Saját SPARHELT vektorjel a fejlécben és a PWA-ban, mindkét témában. |
+| 82 | PWA ikonrendszer | TESTED | Vektor, 192 és 512 px PWA ikon, maskable ikon és 180 px Apple ikon. Az ikonok bekerültek az offline cache-be. |
 | 83 | Egységes képanyag | PARTIAL | Vegyes eredetű illusztrációk és több száz hiányzó kép. |
-| 84 | Cinematic kezdőlap | PARTIAL | Fotós Mai vacsora modul. |
+| 84 | Cinematic kezdőlap | TESTED | Fotós nyitóoldal, elsődleges műveletek és ellenőrzött vizuális elrendezés. |
 | 85 | Fotóalapú kategórianavigáció | IMPLEMENTED | Fotós konyhaválasztó. |
 | 86 | Editorial receptoldalak | IMPLEMENTED | Képes nyitóblokk és tagolt lépések. |
-| 87 | Ikonrendszer | PARTIAL | Meglévő SVG-k és eltérő stúdiójelölések. |
-| 88 | Oldalátmenetek | NOT_STARTED | Nincs egységes útvonalátmenet. |
-| 89 | Optimalizált mobilnavigáció | PARTIAL | Reszponzív menü; nyolc területre rendezés nyitott. |
+| 87 | Ikonrendszer | PARTIAL | Egységes főnavigációs ikonok és PWA jel. Több tematikus terület régi jelöléseket használ. |
+| 88 | Oldalátmenetek | TESTED | Rövid oldalátmenet új útvonal megnyitásakor, a csökkentett mozgás beállításának tiszteletben tartásával. |
+| 89 | Optimalizált mobilnavigáció | VERIFIED | Nyolc funkcióterület, mobil menü és közvetlen belépési pontok. |
 | 90 | Konyhai kijelző mód | PARTIAL | Reszponzív főzőmód, dedikált kijelzőmód nélkül. |
 | 91 | AI-séf személyiség | BLOCKED | Van Worker prompt. Éles AI nincs bekötve. |
 | 92 | Beszélgetéses menütervező | NOT_STARTED | Az AI-séf egyszeri kérést kezel. |
