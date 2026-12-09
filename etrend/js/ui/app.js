@@ -1,4 +1,4 @@
-// Étrend – belépési pont: adatbetöltés, útválasztás, nézetek, eseménykezelés.
+// SPARHELT – belépési pont: adatbetöltés, útválasztás, nézetek, eseménykezelés.
 import { macrosOf, targetsFor, fmtAmount, zero, add, energyNeed, costOf, ACTIVITY, GOALS } from '../core/nutrition.js';
 import { violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan } from '../core/plan.js';
@@ -964,7 +964,7 @@ function viewSeasonalStudio() {
 function viewMagazine() {
   const recipes=okRecipes();
   const groups=[['Gyors hétköznapok',r=>r.time>0&&r.time<=20],['Fehérjedús fogások',r=>mac(r).p>=25],['Édes pillanatok',r=>r.tags?.includes('desszert')],['Vendégváró falatok',r=>r.tags?.includes('buli')]];
-  return `<header class="head"><div><h1>SPARHELT Magazin</h1><p class="lead">Tematikus válogatások a recepttárból, a profilodhoz igazítva.</p></div></header>${groups.map(([name,filter])=>`<section class="panel"><h2>${esc(name)}</h2><ul class="magazine-grid">${recipes.filter(filter).slice(0,8).map(r=>`<li><a href="#/recept/${esc(r.id)}">${r.img?`<img loading="lazy" src="assets/img/${esc(r.img.file)}" alt="" width="320" height="200">`:''}<strong>${esc(r.name)}</strong><span>${r.time?esc(String(r.time))+' perc · ':''}${num(mac(r).p)} g fehérje/adag</span></a></li>`).join('')||'<li>Nincs megfelelő recept.</li>'}</ul></section>`).join('')}`;
+  return `<header class="head"><div><h1>SPARHELT Magazin</h1><p class="lead">Tematikus válogatások a recepttárból, a profilodhoz igazítva.</p></div></header>${groups.map(([name,filter])=>`<section class="sec"><div class="sec-h"><h2>${esc(name)}</h2></div><ul class="catalog-cards">${recipes.filter(filter).slice(0,8).map(r=>recipeCard(ctx,r,{meta:`<span>${r.time?esc(String(r.time))+' perc':''}</span><span>${num(mac(r).p)} g fehérje</span>`})).join('')||'<li class="muted">Nincs megfelelő recept.</li>'}</ul></section>`).join('')}`;
 }
 function viewRestaurantHome() {
  const recipes=okRecipes();
@@ -981,7 +981,7 @@ document.addEventListener('click',e=>{
  for(const r of rs)for(const [id,g] of r.items)items.set(id,(items.get(id)||0)+g*n);
  out.innerHTML=`<h2>Háromfogásos menü</h2><ol>${rs.map(r=>`<li><a href="#/recept/${esc(r.id)}">${esc(r.name)}</a></li>`).join('')}</ol><p>Becsült alapanyagköltség: ${ft(rs.reduce((sum,r)=>sum+cost(r),0)*n)}</p><h3>Ital a főfogáshoz</h3>${pairingTiles(catalogPairings(rs[1],ING,DRINKS))}<h3>Összesített hozzávalók</h3><ul>${[...items].map(([id,g])=>`<li>${esc(ING[id].name)} – ${esc(fmtAmount(g,ING[id]))}</li>`).join('')}</ul><button class="btn" data-act="print">Nyomtatás</button>`;
 });
-function studioList(rs){return rs.length ? '<ul>'+rs.map(r=>`<li><a href="#/recept/${esc(r.id)}">${esc(r.name)}</a> · ${ft(cost(r))}/adag</li>`).join('')+'</ul>' : '<p>Nincs megfelelő találat.</p>';}
+function studioList(rs){return rs.length ? '<ul class="studio-list">'+rs.map(r=>`<li><a href="#/recept/${esc(r.id)}">${esc(r.name)}</a><span class="muted num">${ft(cost(r))}/adag</span></li>`).join('')+'</ul>' : '<p>Nincs megfelelő találat.</p>';}
 function viewBudgetChef(){const rs=okRecipes().filter(r=>r.meals.some(m=>m==='ebed'||m==='vacsora')).sort((a,b)=>cost(a)-cost(b));return `<header class="head"><h1>Budget Chef</h1></header><section class="panel"><label class="field"><span>Maximum Ft/adag</span><input id="bc-limit" type="number" min="1" value="1000"></label><button class="btn" id="bc-filter">Szűrés</button><div id="bc-results">${studioList(rs.filter(r=>cost(r)<=1000).slice(0,30))}</div><p class="muted">Becsült alapanyagárak, nem aktuális bolti ajánlatok.</p></section>`;}
 function viewPassport(){const visited=new Set(S.passport);return `<header class="head"><h1>Gasztroútlevél</h1></header><section class="panel"><h2>${visited.size} megjelölt konyha</h2>${Object.entries(CUISINES).filter(([id])=>id!=='fitnesz').map(([id,c])=>`<p><label><input type="checkbox" id="passport-${esc(id)}" data-passport="${esc(id)}" ${visited.has(id)?'checked':''}> ${esc(c.name)}</label></p>`).join('')}</section>`;}
 function viewHomeBarStudio(){const stock=new Set(S.barStock);const bases=[...new Set(DRINKS.map(d=>d.base).filter(Boolean))].sort();return `<header class="head"><h1>Home Bar</h1></header><section class="panel"><h2>Italalapok otthon</h2>${bases.map((b, index)=>`<p><label><input type="checkbox" id="bar-stock-${index}" data-bar-stock="${esc(b)}" ${stock.has(b)?'checked':''}> ${esc(b)}</label></p>`).join('')}<h2>Elérhető alapú italok</h2><ul>${DRINKS.filter(d=>stock.has(d.base)).map(d=>`<li>${esc(d.name)}</li>`).join('')}</ul><p class="muted">Csak az italalapot ellenőrzi, a többi hozzávalót külön ellenőrizd.</p><a href="#/bar">Teljes italkatalógus</a></section>`;}
@@ -1570,7 +1570,7 @@ async function importFile(file) {
   if (!file) return;
   try {
     const raw = JSON.parse(await file.text());
-    if (!raw || typeof raw !== 'object' || raw.v !== 1) throw new Error('nem Étrend-mentés');
+    if (!raw || typeof raw !== 'object' || raw.v !== 1) throw new Error('nem SPARHELT-mentés');
     if (!storeState(readState(raw))) return;
     forgetCloudHousehold();
     scheduleCookTimer();
@@ -1579,7 +1579,7 @@ async function importFile(file) {
     commit();
     toast('A mentés visszatöltve.');
   } catch {
-    toast('Ez a fájl nem olvasható Étrend-mentésként; az adataid nem változtak.');
+    toast('Ez a fájl nem olvasható SPARHELT-mentésként; az adataid nem változtak.');
   }
   render();
 }
@@ -1599,7 +1599,7 @@ async function start() {
     DRINKS = [...FIRST_DRINKS.map((id) => catalogue.find((drink) => drink.id === id)).filter(Boolean), ...catalogue.filter((drink) => !FIRST_DRINKS.includes(drink.id))];
     drinkPhotos = photos;
   } catch {
-    main.innerHTML = '<div class="page"><h1>Étrend</h1><p class="empty">Az adatokat nem sikerült betölteni. Ellenőrizd a kapcsolatot, és töltsd újra az oldalt.</p></div>';
+    main.innerHTML = '<div class="page"><h1>SPARHELT</h1><p class="empty">Az adatokat nem sikerült betölteni. Ellenőrizd a kapcsolatot, és töltsd újra az oldalt.</p></div>';
     return;
   }
   INGS.sort((a, b) => a.name.localeCompare(b.name, 'hu'));

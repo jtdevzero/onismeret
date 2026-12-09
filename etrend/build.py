@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Étrend webapp build.
+"""SPARHELT webapp build.
 
 A forrás:  src/shell.html (az oldal váza), styles.css, js/ (ES-modulok), data/ (alapanyagok, receptek), assets/, icons/.
 Ez a szkript állítja elő:
