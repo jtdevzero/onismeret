@@ -4,7 +4,7 @@
 .plan-options-actions { position: absolute; right: 0; top: 100%; z-index: 10; margin-top: 4px; display: grid; gap: 2px; min-width: 210px; padding: var(--s2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-2); }
 .plan-options-actions .btn { justify-content: flex-start; }
 .plan-summary .kpi dd small { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
-.week { display: grid; gap: var(--s3); grid-template-columns: 1fr; } @media (min-width: 700px) { .week { grid-template-columns: repeat(2, 1fr); } } @media (min-width: 1280px) { .week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s2); } }
+.week { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1fr); } @media (min-width: 700px) { .week { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1000px) { .week { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (min-width: 1560px) { .week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s2); } }
 .day { display: grid; gap: var(--s3); align-content: start; padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); } .day.is-today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .day > header { display: flex; align-items: center; gap: var(--s2); } .day h2 { font-size: var(--fs-h4); } .day-k { margin-left: auto; font-size: var(--fs-label); font-weight: 700; color: var(--muted); }
 .day-b { display: grid; gap: var(--s2); }

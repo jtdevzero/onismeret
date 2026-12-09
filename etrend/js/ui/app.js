@@ -138,7 +138,7 @@ function viewPlan() {
   return `<header class="head"><div><p class="kicker">${S.people.length} fő · ${num(nPortions(), 2)} adag étkezésenként</p><h1>Heti terv</h1></div>
       <div class="acts plan-actions"><button class="btn btn-primary" data-act="auto">${icon('ai', 'ic-sm')} Töltsd ki a hetet</button>
         <details class="plan-options"><summary class="btn">Műveletek</summary><div class="plan-options-actions"><button class="btn" data-act="reroll">Új hét tervezése</button><button class="btn btn-quiet" data-act="clear">Hét ürítése</button><a class="btn btn-quiet" href="#/lista">Bevásárlólista</a></div></details></div></header>
-    <div class="plan-bar"><div class="seg" role="tablist" aria-label="Nézet">${[['day', 'Nap'], ['week', 'Hét'], ['month', 'Hónap']].map(([v, l]) => `<button role="tab" data-act="set" data-k="planView" data-v="${v}" aria-selected="${v === view}" aria-pressed="${v === view}">${l}</button>`).join('')}</div>${who}</div>
+    <div class="plan-bar"><div class="seg" role="tablist" aria-label="Nézet">${[['day', 'Nap'], ['week', 'Hét'], ['month', 'Hónap']].map(([v, l]) => `<button role="tab" data-act="set" data-k="planView" data-v="${v}" aria-selected="${v === view}">${l}</button>`).join('')}</div>${who}</div>
     ${filled ? `<section class="plan-summary" aria-label="Heti összesítés"><dl class="kpis"><div class="kpi"><dt>Napi átlag</dt><dd>${num(avg.kcal)}<small> kcal</small></dd><small>${filled} megtervezett nap</small></div><div class="kpi"><dt>Fehérje / nap</dt><dd>${num(avg.p)}<small> g</small></dd><small>cél: ${tg('p') ? `${num(tg('p'))} g` : '–'}</small></div><div class="kpi"><dt>Heti költség</dt><dd>≈ ${ft(weekCost)}</dd><small>becsült, ${num(nPortions(), 2)} adaggal</small></div></dl></section>` : ''}
     ${body}`;
 }

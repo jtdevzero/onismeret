@@ -92,7 +92,7 @@ function seasonal(c) {
   const list = c.okRecipes().filter((r) => r.img && r.items.some(([id]) => seasonalIds.has(id))).slice(0, 5);
   if (list.length < 3) return '';
   const [lead, ...rest] = list, names = [...seasonalIds].slice(0, 5).map((id) => c.ING[id]?.name).filter(Boolean);
-  return `<section class="sec feature" aria-labelledby="sec-season"><a class="feature-lead" href="${recipeUrl(lead.id)}"><div class="feature-media">${media(lead, { w: 640, h: 853 })}</div></a>
+  return `<section class="sec feature" aria-labelledby="sec-season"><a class="feature-lead" href="${recipeUrl(lead.id)}" aria-label="${esc(lead.name)}"><div class="feature-media">${media(lead, { w: 640, h: 853 })}</div></a>
     <div class="feature-copy"><p class="kicker">Szezonális kedvencek</p><h2 id="sec-season"><a href="${recipeUrl(lead.id)}">${esc(lead.name)}</a></h2>
       <p class="muted">Most: ${esc(names.join(', '))}. A piaci alapanyagokra épülő fogások.</p>
       <ul class="feature-list">${rest.slice(0, 3).map((r) => `<li><a href="${recipeUrl(r.id)}"><span class="feature-thumb">${media(r, { w: 160, h: 160 })}</span><span><b>${esc(r.name)}</b><small>${r.time ? `${r.time} perc · ` : ''}${esc(CUISINES[r.cuisine]?.name || '')}</small></span></a></li>`).join('')}</ul>
