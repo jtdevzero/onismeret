@@ -681,6 +681,11 @@ async function openTab(page, tab) {
   await studio.locator('[data-cb-add="1"]').click();
   await studio.reload();
   await studio.locator('[data-cb-remove="1"][data-cb-id="csirke-brokkoli"]').waitFor();
+  await studio.locator('[data-cb-print="1"]').click();
+  await studio.locator('#cookbook-document h2').getByText('Heti kedvencek').waitFor();
+  await studio.locator('#cookbook-document').getByText('Hozzávalók egy adaghoz', { exact: false }).waitFor();
+  await studio.getByRole('button', { name: 'Előnézet bezárása' }).click();
+
   await studio.locator('[data-cb-remove="1"]').click();
   assert.equal(await studio.locator('[data-cb-remove="1"]').count(), 0);
   await studio.goto(base + '#/etterem');
@@ -713,6 +718,12 @@ async function openTab(page, tab) {
   await studio.locator('[data-passport=olasz]').check();
   await studio.reload();
   assert.ok(await studio.locator('[data-passport=olasz]').isChecked());
+  await studio.goto(base + '#/atlasz');
+  await studio.getByRole('heading', { name: 'Gasztronómiai atlasz' }).waitFor();
+  assert.equal(await studio.locator('.atlas-map a').count(), 22);
+  await studio.locator('.atlas-map a[aria-label="Olaszország"]').press('Enter');
+  await studio.getByRole('heading', { name: 'Olaszország' }).waitFor();
+  assert.equal(await studio.getByRole('link', { name: 'Receptek megnyitása' }).getAttribute('href'), '#/receptek/olasz');
   await studio.goto(base + '#/homebar');
   await studio.locator('[data-bar-stock=gin]').check();
   await studio.getByText('Tom Collins', { exact: true }).waitFor();
@@ -969,10 +980,16 @@ async function openTab(page, tab) {
   });
   await voice.goto(base + '#/recept/csirke-brokkoli');
   await voice.getByRole('button', { name: 'Főzőmód' }).click();
+  const kitchenDisplay = voice.getByRole('button', { name: 'Konyhai kijelzőmód' });
+  await kitchenDisplay.click();
+  assert.equal(await kitchenDisplay.getAttribute('aria-pressed'), 'true');
+  await voice.locator('#dlg[data-kitchen-display]').waitFor();
+
   await voice.getByRole('button', { name: 'Hangparancs' }).click();
   assert.ok(await voice.getByRole('button', { name: 'Hangparancs' }).isDisabled());
   await voice.evaluate(() => window.etrendVoiceTestSession.onresult({ results: [[{ transcript: 'Következő.' }]] }));
   assert.equal(await voice.locator('.cook-mode progress').getAttribute('value'), '2');
+  assert.equal(await kitchenDisplay.getAttribute('aria-pressed'), 'true');
   await voice.getByRole('button', { name: 'Hangparancs' }).click();
   await voice.evaluate(() => window.etrendVoiceTestSession.onresult({ results: [[{ transcript: 'Előző' }]] }));
   assert.equal(await voice.locator('.cook-mode progress').getAttribute('value'), '1');

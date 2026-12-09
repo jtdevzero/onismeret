@@ -6,6 +6,7 @@ import { createSocial } from './social.js';
 import { createPersonal } from './personal.js';
 import { createAcademy } from './academy.js';
 import { createSauces } from './sauces.js';
+import { createAtlas } from './atlas.js';
 import { createShoppingOptimizer } from './shopping-optimizer.js';
 import { personalRecommendation } from '../core/personal.js';
 import { cookVoiceCommand, recognitionMessage } from '../core/voice.js';
@@ -26,7 +27,7 @@ import { combineHouseholdRecipes, newRecipeId } from '../core/cloud.js';
 import { configureCloud, configuredCloudOrigin, forgetCloudHousehold, initCloudStudio, viewCloudStudio } from './cloud-studio.js';
 import { loadDrinkPhotos, saveDrinkPhoto, removeDrinkPhoto, clearDrinkPhotos, recipePhotoId } from './drink-photos.js';
 
-let ING = {}, INGS = [], RECIPES = [], DRINKS = [], LESSONS = [], SAUCES = [], S;
+let ING = {}, INGS = [], RECIPES = [], DRINKS = [], LESSONS = [], SAUCES = [], ATLAS = null, S;
 let drinkPhotos = new Map();
 const pendingPhotos = new Set();
 const PAGE_SIZE = 24;
@@ -75,6 +76,7 @@ const personal = createPersonal({
 });
 const academy = createAcademy({ root: main, data: () => LESSONS, getState: () => S, commit });
 const sauces = createSauces({ root: main, data: () => SAUCES, getIngredients: () => ING });
+const atlas = createAtlas({ data: () => ATLAS, catalogue: () => RECIPES });
 const shoppingOptimizer = createShoppingOptimizer({
   root: main, getState: () => S, getRecipes: byId, getIngredients: () => ING, eligible: okRecipes, nPortions, today, commit, ft,
 });
@@ -580,7 +582,7 @@ function showCookStep(recipe, index) {
   const button = (step, text, cls = '') => `<button class="btn ${cls}" data-act="cook" data-id="${esc(recipe.id)}" data-step="${step}" data-cook-direction="${step < index ? 'previous' : 'next'}">${text}</button>`;
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${esc(recipe.name)}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
     <div class="dlg-b cook-mode">
-      <div class="cook-mode-progress"><span>${index + 1} / ${recipe.steps.length}. lépés</span><progress max="${recipe.steps.length}" value="${index + 1}" aria-label="Elkészítési lépés"></progress></div>
+      <div class="cook-mode-progress"><span>${index + 1} / ${recipe.steps.length}. lépés</span><progress max="${recipe.steps.length}" value="${index + 1}" aria-label="Elkészítési lépés"></progress></div><div class="acts"><button class="btn" id="chef-display" aria-pressed="${dlg.hasAttribute('data-kitchen-display')}" type="button">Konyhai kijelzőmód</button></div>
       <p class="cook-mode-step" id="cook-mode-step" tabindex="-1">${esc(step)}</p><div class="acts no-print"><button class="btn" id="chef-read" type="button">Lépés felolvasása</button><button class="btn" id="chef-stop" type="button">Felolvasás leállítása</button><button class="btn" id="chef-voice" type="button">Hangparancs</button><button class="btn" id="chef-cancel-voice" type="button" hidden>Figyelés leállítása</button></div><p class="muted">Hangparancsok: következő, előző, felolvasás, időzítő öt perc, időzítő leállítása. A beszédfelismerés böngészőfüggő, és külső beszédfelismerő szolgáltatást használhat.</p><p id="chef-status" class="muted" role="status"></p>
       <div class="cook-timer">${draft.endsAt
         ? `<span><small>Időzítő · ${draft.timerStep + 1}. lépés</small><strong id="cook-timer-display" role="timer" aria-label="Hátralévő idő"></strong></span><button class="btn" data-act="cookTimerClear">${timeLeft(draft.endsAt) ? 'Leállítás' : 'Törlés'}</button>`
@@ -959,9 +961,36 @@ setInterval(() => {
 }, 1000);
 function viewCookbooks() {
   const books = S.cookbooks, map = byId(), recipes = okRecipes();
-  return `<header class="head"><div><h1>Saját szakácskönyvek</h1><p class="lead">Gyűjtsd össze kedvenc receptjeidet tematikus könyvekbe.</p></div></header><section class="panel"><label class="field"><span>Új könyv neve</span><input id="cb-name" maxlength="60"></label><button class="btn" id="cb-create">Létrehozás</button></section>${books.map((b,i)=>`<section class="panel"><h2>${esc(b.name)}</h2><ul>${b.ids.filter(id=>map[id]).map(id=>`<li><a href="#/recept/${esc(id)}">${esc(map[id].name)}</a> <button class="btn btn-quiet" data-cb-remove="${i}" data-cb-id="${esc(id)}">Eltávolítás</button></li>`).join('')}</ul><label class="field"><span>Recept hozzáadása</span><select id="cb-select-${i}">${recipes.filter(r=>!b.ids.includes(r.id)).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" data-cb-add="${i}">Hozzáadás</button> <button class="btn btn-quiet" data-cb-delete="${i}">Könyv törlése</button></section>`).join('')}`;
+  return `<header class="head"><div><h1>Saját szakácskönyvek</h1><p class="lead">Gyűjtsd össze kedvenc receptjeidet tematikus könyvekbe.</p></div></header><section class="panel"><label class="field"><span>Új könyv neve</span><input id="cb-name" maxlength="60"></label><button class="btn" id="cb-create">Létrehozás</button></section>${books.map((b,i)=>`<section class="panel"><h2>${esc(b.name)}</h2><ul>${b.ids.filter(id=>map[id]).map(id=>`<li><a href="#/recept/${esc(id)}">${esc(map[id].name)}</a> <button class="btn btn-quiet" data-cb-remove="${i}" data-cb-id="${esc(id)}">Eltávolítás</button></li>`).join('')}</ul><label class="field"><span>Recept hozzáadása</span><select id="cb-select-${i}">${recipes.filter(r=>!b.ids.includes(r.id)).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" data-cb-add="${i}">Hozzáadás</button> <button class="btn btn-quiet" data-cb-delete="${i}">Könyv törlése</button> ${b.ids.length ? `<button class="btn" type="button" data-cb-print="${i}">Könyv nyomtatási előnézete</button>` : ''}</section>`).join('')}<div id="cookbook-print-preview" aria-live="polite"></div>`;
 }
+function showCookbookPreview(index) {
+  const book = S.cookbooks[index];
+  if (!book) return;
+  const recipes = byId();
+  const entries = book.ids.filter((id) => Object.hasOwn(recipes, id)).map((id) => recipes[id]);
+  const preview = $('#cookbook-print-preview');
+  preview.innerHTML = `<section class="panel"><div class="acts no-print">
+    <button class="btn btn-primary" type="button" id="cookbook-print">Szakácskönyv nyomtatása</button>
+    <button class="btn" type="button" id="cookbook-preview-close">Előnézet bezárása</button>
+    </div><article id="cookbook-document"><h2>${esc(book.name)}</h2>
+      ${entries.map((recipe) => `<section class="cookbook-entry">
+        <h3>${esc(recipe.name)}</h3><p>Hozzávalók egy adaghoz · ${recipe.time || '–'} perc</p>
+        <ul>${recipe.items.map(([id, grams]) => `<li>${esc(ING[id].name)} · ${esc(fmtAmount(grams, ING[id]))}</li>`).join('')}</ul>
+        <ol class="steps">${recipe.steps.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>
+      </section>`).join('')}</article></section>`;
+  preview.scrollIntoView();
+  $('#cookbook-print').focus({ preventScroll: true });
+}
+
 document.addEventListener('click',e=>{
+  const printPreview = e.target.closest('[data-cb-print]');
+  if (printPreview) return showCookbookPreview(Number(printPreview.dataset.cbPrint));
+  if (e.target.closest('#cookbook-preview-close')) { $('#cookbook-print-preview').textContent = ''; return; }
+  if (e.target.closest('#cookbook-print')) {
+    document.body.dataset.printSection = 'cookbook-document';
+    try { window.print(); } finally { delete document.body.dataset.printSection; }
+    return;
+  }
   const btn=e.target.closest('#cb-create,[data-cb-add],[data-cb-remove],[data-cb-delete]');
   if(!btn)return;
   const books = S.cookbooks.map((book) => ({ ...book })), d = btn.dataset;
@@ -1041,8 +1070,8 @@ function viewCoffee(){const ds=DRINKS.filter(d=>/kávé|espresso|coffee|latte|ca
 function viewRemix(){const rs=okRecipes();return `<header class="head"><h1>Recipe Remix</h1></header><section class="panel"><label class="field"><span>Kiinduló recept</span><select id="remix-base">${rs.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" id="remix-find">Hasonló receptek</button><div id="remix-results"></div></section>`;}
 document.addEventListener('click',e=>{if(!e.target.closest('#remix-find'))return;const id=document.getElementById('remix-base')?.value,r=byId()[id];if(!r)return;const base=new Set(r.items.map(([i])=>i));const rs=okRecipes().filter(x=>x.id!==id).map(x=>({r:x,score:x.items.filter(([i])=>base.has(i)).length/new Set([...base,...x.items.map(([i])=>i)]).size})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12).map(x=>x.r);document.getElementById('remix-results').innerHTML=studioList(rs);});
 function viewDateNight(){return `<header class="head"><h1>Date Night</h1></header><section class="panel"><h2>Vacsora kettesben</h2><p>Válasszatok közösen fogást, majd állítsatok össze háromfogásos menüt két vendégre.</p><a class="btn" href="#/foodmatch">Közös választás</a><a class="btn" href="#/etterem">Menütervezés</a></section>`;}
-const ROUTES = { intelligence: viewIntelligence, social: social.view, izlesprofil: personal.view, meghivo: social.viewShared, professional: viewProfessional, online: viewCloudStudio, '': viewPlan, leftover:viewLeftover, datenight:viewDateNight, bbq:()=>viewThemeStudio('bbq'), breakfast:()=>viewThemeStudio('breakfast'), street:()=>viewThemeStudio('street'), dessert:()=>viewThemeStudio('dessert'), sauces: sauces.view, coffee:viewCoffee, academy: academy.view, shoppingoptimizer: shoppingOptimizer.view, remix:viewRemix, family:()=>viewThemeStudio('family'), foodmatch: viewFoodMatch, homebar: viewHomeBarStudio, gasztro: viewPassport, budgetchef: viewBudgetChef, etterem: viewRestaurantHome, magazin: viewMagazine, szezon: viewSeasonalStudio, szakacskonyvek: viewCookbooks, idozitok: viewKitchenTimers, premium: viewPremiumLab, mealprep: viewMealPrep, naplo: viewLog, bar: viewBar, receptek: viewRecipes, menuk: viewMenus, vendegmenu: viewGuestMenu, kamra: viewPantry, tanyer: viewPlate, lista: viewList, profil: viewProfile };
-const TITLES = { intelligence: 'Intelligence', professional: 'Professional', social: 'Social', izlesprofil: 'Ízlésprofil', meghivo: 'Vendégmeghívó', online: 'Szerveres stúdió', '': 'Ma',budgetchef: "Budget Chef", leftover: "Leftover Chef", shoppingoptimizer: "Shopping Optimizer", family: "Family Kitchen", magazin: "Sparhelt Journal", remix: "Recipe Remix", academy: "Kitchen Academy", etterem: "Restaurant at Home", foodmatch: "Food Match", datenight: "Date Night", gasztro: "Gasztroútlevél", bbq: "BBQ Master", breakfast: "Breakfast Club", street: "Street Food", dessert: "Dessert Studio", sauces: "Sauce Library", coffee: "Coffee Lab", homebar: "Home Bar", szezon: 'Szezonális konyha', szakacskonyvek: 'Szakácskönyvek', idozitok: 'Főzési időzítők', premium: 'Konyhai stúdiók', mealprep: 'Meal Prep Studio', naplo: 'Napló', bar: 'Bár', receptek: 'Receptek', menuk: 'Országmenük', vendegmenu: 'Vendégmenü', kamra: 'Kamra', tanyer: 'Tányér', lista: 'Bevásárlólista', profil: 'Profil', recept: 'Recept' };
+const ROUTES = { intelligence: viewIntelligence, atlasz: atlas.view, social: social.view, izlesprofil: personal.view, meghivo: social.viewShared, professional: viewProfessional, online: viewCloudStudio, '': viewPlan, leftover:viewLeftover, datenight:viewDateNight, bbq:()=>viewThemeStudio('bbq'), breakfast:()=>viewThemeStudio('breakfast'), street:()=>viewThemeStudio('street'), dessert:()=>viewThemeStudio('dessert'), sauces: sauces.view, coffee:viewCoffee, academy: academy.view, shoppingoptimizer: shoppingOptimizer.view, remix:viewRemix, family:()=>viewThemeStudio('family'), foodmatch: viewFoodMatch, homebar: viewHomeBarStudio, gasztro: viewPassport, budgetchef: viewBudgetChef, etterem: viewRestaurantHome, magazin: viewMagazine, szezon: viewSeasonalStudio, szakacskonyvek: viewCookbooks, idozitok: viewKitchenTimers, premium: viewPremiumLab, mealprep: viewMealPrep, naplo: viewLog, bar: viewBar, receptek: viewRecipes, menuk: viewMenus, vendegmenu: viewGuestMenu, kamra: viewPantry, tanyer: viewPlate, lista: viewList, profil: viewProfile };
+const TITLES = { intelligence: 'Intelligence', atlasz: 'Gasztronómiai atlasz', professional: 'Professional', social: 'Social', izlesprofil: 'Ízlésprofil', meghivo: 'Vendégmeghívó', online: 'Szerveres stúdió', '': 'Ma',budgetchef: "Budget Chef", leftover: "Leftover Chef", shoppingoptimizer: "Shopping Optimizer", family: "Family Kitchen", magazin: "Sparhelt Journal", remix: "Recipe Remix", academy: "Kitchen Academy", etterem: "Restaurant at Home", foodmatch: "Food Match", datenight: "Date Night", gasztro: "Gasztroútlevél", bbq: "BBQ Master", breakfast: "Breakfast Club", street: "Street Food", dessert: "Dessert Studio", sauces: "Sauce Library", coffee: "Coffee Lab", homebar: "Home Bar", szezon: 'Szezonális konyha', szakacskonyvek: 'Szakácskönyvek', idozitok: 'Főzési időzítők', premium: 'Konyhai stúdiók', mealprep: 'Meal Prep Studio', naplo: 'Napló', bar: 'Bár', receptek: 'Receptek', menuk: 'Országmenük', vendegmenu: 'Vendégmenü', kamra: 'Kamra', tanyer: 'Tányér', lista: 'Bevásárlólista', profil: 'Profil', recept: 'Recept' };
 let lastRoute = null;
 
 function render({ keepFocus = false, keepPosition = false } = {}) {
@@ -1074,7 +1103,7 @@ function render({ keepFocus = false, keepPosition = false } = {}) {
   const view = Object.hasOwn(ROUTES, tab) ? ROUTES[tab] : viewPlan;
   main.innerHTML = `<div class="page">${tab === 'recept' ? viewRecipe(recipeId) : view(arg, query)}</div>`;
   const navTab = ['recept', 'tanyer', 'vendegmenu'].includes(tab) ? 'receptek' : tab;
-  const parentTab = { menuk: 'receptek', magazin: 'receptek', szezon: 'receptek', online: 'intelligence',
+  const parentTab = { atlasz: 'receptek', menuk: 'receptek', magazin: 'receptek', szezon: 'receptek', online: 'intelligence',
     izlesprofil: 'intelligence', coffee: 'bar', homebar: 'bar', meghivo: 'social' }[tab];
   if (tab === 'idozitok') refreshKitchenTimers({ rebuild: true });
   $$('#nav a').forEach((a) => {
@@ -1577,9 +1606,9 @@ async function start() {
   try {
     const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.json(); };
     const opt = (f) => get(f).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
-    const [ings, base, extra, drinks, drinksExtra, photos, backend, lessons, sauceRecipes] = await Promise.all([
+    const [ings, base, extra, drinks, drinksExtra, photos, backend, lessons, sauceRecipes, atlasData] = await Promise.all([
       get('data/ingredients.json'), get('data/recipes.json'), opt('data/recipes-extra.json'), opt('data/drinks.json'),
-      opt('data/drinks-extra.json'), loadDrinkPhotos().catch(() => new Map()), get('data/backend.json').catch(() => null), opt('data/academy.json'), opt('data/sauces.json'),
+      opt('data/drinks-extra.json'), loadDrinkPhotos().catch(() => new Map()), get('data/backend.json').catch(() => null), opt('data/academy.json'), opt('data/sauces.json'), get('data/atlas.json').catch(() => null),
     ]);
     configureCloud(backend?.origin);
     INGS = ings; RECIPES = [...base, ...extra.filter((r) => !base.some((b) => b.id === r.id))];
@@ -1588,6 +1617,7 @@ async function start() {
     drinkPhotos = photos;
     LESSONS = lessons;
     SAUCES = sauceRecipes;
+    ATLAS = atlasData;
   } catch {
     main.innerHTML = '<div class="page"><h1>Sparhelt</h1><p class="empty">Az adatokat nem sikerült betölteni. Ellenőrizd a kapcsolatot, és töltsd újra az oldalt.</p></div>';
     return;
@@ -1631,6 +1661,11 @@ function cookVoiceStatus(message) {
 }
 
 document.addEventListener('click', (event) => {
+  const display = event.target.closest('#chef-display');
+  if (display) {
+    display.setAttribute('aria-pressed', $('#dlg').toggleAttribute('data-kitchen-display'));
+    return;
+  }
   if (event.target.closest('#chef-read')) chefSpeak();
   if (event.target.closest('#chef-stop')) window.speechSynthesis?.cancel();
   if (event.target.closest('#chef-cancel-voice')) {
@@ -1692,6 +1727,7 @@ document.addEventListener('click', (event) => {
 });
 
 $('#dlg').addEventListener('close', () => {
+  $('#dlg').removeAttribute('data-kitchen-display');
   window.speechSynthesis?.cancel();
   chefRecognition?.abort();
 });

@@ -57,3 +57,5 @@ A receptek és italok részletein a **Kedvenc** gombbal menthetsz, majd a listá
 A katalógus Wikimedia Commons-fotókat és jelölt AI-generált ételillusztrációkat használ. A Commons-fotók szerzője, licence és forrásoldala a katalógus `img` mezőjében és a receptlapon szerepel. Az AI-illusztrációk eredetét a receptlap kiírja. A fájlok és a képi QA állapota az [IMAGE-MANIFEST.csv](docs/IMAGE-MANIFEST.csv) nyilvántartásban található.
 
 A videólinkek külső YouTube-videókra mutatnak. Ahol nem volt a recepthez jól illő videó, a link YouTube-keresést nyit.
+
+Az atlasz országhatárai a Natural Earth 1:110m adataiból származnak. A pontok az országok címkéinek térképi koordinátái. A Natural Earth adatai közkincsnek minősülnek. [Felhasználási feltételek](https://www.naturalearthdata.com/about/terms-of-use/) · [Forrásadat](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson)

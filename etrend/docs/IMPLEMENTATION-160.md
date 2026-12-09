@@ -38,6 +38,8 @@ Katalógus: két új, kézzel összeállított ételrecept, a libanoni tabbouleh
 
 Második képcsomag: újabb öt vizuálisan ellenőrzött AI-illusztráció. Összesen tíz recepthez került új képsor, ebből kilenc korábban kép nélküli és egy Caprese-csere. 174 recept és 32 ital rendelkezik katalógusképpel. Mind a tíz illusztrációt ellenőrzi a Chromium teszt. A névütközést a receptazonosítóhoz kötött, kizárólag új célfájlokat létrehozó előkészítő eszköz jelzi.
 
+Gasztronómiai atlasz: 22 ország, önálló kulináris összefoglalók, térképes és billentyűzetes választás, országmenüre és receptre kapcsolva. A teljes szakácskönyv nyomtatásra megnyitható. A főzőmód külön nagybetűs konyhai megjelenítést kapott. 49 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -58,7 +60,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 14 | Koktélstúdió | IMPLEMENTED | Katalógus, keresés és kóstolópárok. |
 | 15 | Party kalkulátor | TESTED | Személyszám és italmennyiség tesztelve. |
 | 16 | Fitness receptek | TESTED | Katalógusküszöbök és tervező tesztelve. |
-| 17 | Gasztronómiai atlasz | PARTIAL | Konyhákra bontott katalógus és menük. |
+| 17 | Gasztronómiai atlasz | VERIFIED | Országonkénti atlasz, receptek, menük és útlevél. A térképes kiválasztás tesztelt. |
 | 18 | Költségoptimalizálás | TESTED | Heti kosár szintű csereajánlat és alkalmazás, táplálkozási és kizárási feltételekkel. |
 | 19 | Helyettesítés | PARTIAL | Statikus ötletek; mennyiségi és tápérték-újraszámolás nyitott. |
 | 20 | Adagkalkulátor | TESTED | Recept-, háztartás- és vendégadag. |
@@ -118,7 +120,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 74 | Air fryer receptek | NOT_STARTED | Nincs ellenőrzött eszköztípusos válogatás. |
 | 75 | Fermentálás | NOT_STARTED | Nincs tananyag vagy elkülönített recepttár. |
 | 76 | Gasztronómiai kihívások | PARTIAL | Három kézzel teljesíthető helyi kihívás. |
-| 77 | Interaktív világtérkép | NOT_STARTED | A konyhaválasztó régiós. |
+| 77 | Interaktív világtérkép | VERIFIED | 22 országponttal bejárható világatlasz, billentyűzetes kiválasztással és helyi adatokkal. |
 | 78 | Eszközalapú ajánlás | NOT_STARTED | Hiányzik az eszközmodell. |
 | 79 | Személyes statisztikák | PARTIAL | Táplálkozási és víznapló összesítése. |
 | 80 | Digitális szakácskönyv | IMPLEMENTED | Helyi könyvek és receptek. |
@@ -131,7 +133,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 87 | Ikonrendszer | PARTIAL | Egységes főnavigációs ikonok és PWA jel. Több tematikus terület régi jelöléseket használ. |
 | 88 | Oldalátmenetek | TESTED | Rövid oldalátmenet új útvonal megnyitásakor, a csökkentett mozgás beállításának tiszteletben tartásával. |
 | 89 | Optimalizált mobilnavigáció | VERIFIED | Nyolc funkcióterület, mobil menü és közvetlen belépési pontok. |
-| 90 | Konyhai kijelző mód | PARTIAL | Reszponzív főzőmód, dedikált kijelzőmód nélkül. |
+| 90 | Konyhai kijelző mód | TESTED | A használat közben kapcsolható nagybetűs konyhai kijelzőmód megmarad a lépésváltások során. |
 | 91 | AI-séf személyiség | BLOCKED | Van Worker prompt. Éles AI nincs bekötve. |
 | 92 | Beszélgetéses menütervező | NOT_STARTED | Az AI-séf egyszeri kérést kezel. |
 | 93 | Készletalapú receptgenerálás | PARTIAL | Kamraajánló és AI-séf külön érhető el. |
@@ -148,7 +150,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 104 | Plating Academy | TESTED | Két Plating Academy lecke és ellenőrző kérdés. |
 | 105 | Tematikus vacsoraestek | PARTIAL | Dátumos esemény és háromfogásos menü. |
 | 106 | Street Food Festival | NOT_STARTED | Meglévő receptszűrő, fesztiváltervezés nélkül. |
-| 107 | Gasztronómiai utazás | PARTIAL | Konyhalista és útlevél. |
+| 107 | Gasztronómiai utazás | TESTED | Térkép, regionális ismertető, országmenü és gasztroútlevél összekapcsolva. |
 | 108 | Szezonális magazin | PARTIAL | Külön szezonális lista és magazinválogatás. |
 | 109 | Brunch Studio | NOT_STARTED | A reggeliválogatás elkülönül. |
 | 110 | Ünnepi menük | NOT_STARTED | Nincs ünnepi menükatalógus. |
@@ -160,7 +162,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 116 | Sajtenciklopédia | NOT_STARTED | Nincs külön tartalom. |
 | 117 | Bor–étel párosítás | PARTIAL | Általános italajánló. |
 | 118 | Konyhatechnológiai tudástár | TESTED | Konyhai munkafolyamat, szósz, tálalás, sütés és kávé témák az Academyben. |
-| 119 | Nyomtatható szakácskönyv | PARTIAL | Egyedi receptek nyomtathatók. |
+| 119 | Nyomtatható szakácskönyv | VERIFIED | A teljes könyv egyadagos hozzávalókkal és elkészítéssel, külön nyomtatási előnézetben. |
 | 120 | Professzionális food cost | PARTIAL | Nettósított árak, külön veszteség és fedezet. Üzemi, többfelhasználós használat nyitott. |
 | 121 | Gasztronómiai profil | VERIFIED | Helyi ízlésprofil és ajánló, működő űrlap és böngészős teszt. |
 | 122 | Kedvenc ízek és alapanyagok | VERIFIED | Ízvilág és legfeljebb 25 kedvenc alapanyag menthető. |

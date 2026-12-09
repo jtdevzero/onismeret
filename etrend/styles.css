@@ -961,3 +961,27 @@ h1 { font-size:clamp(2.4rem,5vw,4.2rem); letter-spacing:-.045em; }
 .academy-lesson > :not(summary) { margin-top: .8rem; }
 .academy-lesson form fieldset { display: grid; border: 0; padding: 0; min-width: 0; }
 .academy-lesson form fieldset legend { font-weight: 650; margin-bottom: .4rem; }
+
+.atlas-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(14rem, 2fr); gap: 1.15rem; align-items: start; }
+.atlas-layout .panel { min-width: 0; }
+.atlas-map { width: 100%; background: var(--surface); border-radius: .45rem; }
+.atlas-land path { fill: var(--choice-bg); stroke: var(--line-2); stroke-width: .4px; fill-rule: evenodd; }
+.atlas-map circle { fill: var(--emerald-d); stroke: var(--card); stroke-width: 1.3px; }
+.atlas-map a:hover circle, .atlas-map a:focus-visible circle, .atlas-map a[aria-current] circle { fill: var(--burgundy); stroke-width: 2.4px; }
+.atlas-regions { display: grid; gap: .75rem; }
+.atlas-regions h3 { margin: .25rem 0 .45rem; }
+.atlas-country[aria-current] { background: var(--choice-bg); color: var(--choice-text); }
+@media (max-width: 710px) { .atlas-layout { grid-template-columns: minmax(0, 1fr); } .atlas-info { grid-row: 1; } }
+
+.cookbook-entry { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.cookbook-entry p { margin-block: .4rem; }
+@media print {
+  body[data-print-section="cookbook-document"] .page > :not(#cookbook-print-preview) { display: none !important; }
+  body[data-print-section="cookbook-document"] .cookbook-entry { break-before: page; }
+  body[data-print-section="cookbook-document"] .cookbook-entry:first-of-type { break-before: auto; }
+}
+
+#dlg[data-kitchen-display] { width: min(76rem, calc(100vw - 1rem)); max-width: none; max-height: calc(100dvh - 1rem); }
+#dlg[data-kitchen-display] .cook-mode-step { font-size: clamp(1.7rem, 5vw, 3.2rem); line-height: 1.24; }
+#dlg[data-kitchen-display] .cook-mode-actions .btn { min-height: 3.4rem; }
+#chef-display[aria-pressed="true"] { background: var(--choice-bg); color: var(--choice-text); }
