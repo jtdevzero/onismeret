@@ -618,6 +618,99 @@ async function openTab(page, tab) {
   await studio.locator('.catalog-cards [href="#/recept/csirke-brokkoli"]').waitFor();
   await studio.close();
 
+  const photoPage = await browser.newPage();
+  await photoPage.goto(base + '#/recept/csirke-brokkoli');
+  const cover = photoPage.locator('.recipe-masthead-photo');
+  const image = await cover.getAttribute('src');
+  await photoPage.locator('#recipe-photo-file').setInputFiles(path.join(ROOT, 'assets/img/csirke-brokkoli.webp'));
+  await photoPage.locator('.recipe-masthead-photo[src^="data:image/"]').waitFor();
+  await photoPage.reload();
+  await photoPage.locator('.recipe-masthead-photo[src^="data:image/"]').waitFor();
+  await photoPage.getByRole('button', { name: 'Saját fotó eltávolítása' }).click();
+  await photoPage.locator(`.recipe-masthead-photo[src="${image}"]`).waitFor();
+  await photoPage.goto(base + '#/online');
+  await photoPage.getByRole('heading', { name: 'Szerveres stúdió' }).waitFor();
+  assert.ok(await photoPage.getByRole('button', { name: 'Receptötlet kérése' }).isDisabled());
+  await photoPage.getByRole('button', { name: 'Új háztartási kód' }).click();
+  assert.match(await photoPage.locator('[name=code]').inputValue(), /^[A-Za-z0-9_-]{43}$/);
+  await photoPage.close();
+
+  // A valódi Worker végpont és a receptből mentett saját étel összekapcsolása tesztoldallal.
+  const workerOrigin = 'https://etrend-worker.example';
+  const upstreamOrigin = 'https://recept.example';
+  const { createWorker } = await import('../worker/index.mjs');
+  const recipe = {
+    '@type': 'Recipe', name: 'Saját importált tesztrecept', totalTime: 'PT15M',
+    recipeIngredient: ['150 g csirkemell', '90 g brokkoli'],
+    recipeInstructions: [{ text: 'Süsd teljesen át a csirkét.' }, { text: 'Párold meg a brokkolit.' }],
+  };
+  const worker = createWorker(async (url) => {
+    assert.equal(url, upstreamOrigin + '/recept');
+    return new Response(`<script type="application/ld+json">${JSON.stringify(recipe)}</script>`, {
+      headers: { 'Content-Type': 'text/html' },
+    });
+  });
+  const integrated = await browser.newPage();
+  await integrated.route(base + 'data/backend.json', (route) => route.fulfill({ json: { origin: workerOrigin } }));
+  await integrated.route(base, (route) => route.fulfill({
+    contentType: TYPES['.html'],
+    body: fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace("connect-src 'self';", "connect-src 'self' " + workerOrigin + ';'),
+  }));
+  await integrated.route(workerOrigin + '/**', async (route) => {
+    const incoming = route.request();
+    const response = await worker.fetch(new Request(incoming.url(), {
+      method: incoming.method(),
+      headers: await incoming.allHeaders(),
+      ...(incoming.postData() ? { body: incoming.postData() } : {}),
+    }), {
+      APP_ACCESS_KEY: 'test-fixture-credential', ALLOWED_ORIGINS: new URL(base).origin,
+      IMPORT_HOSTS: 'recept.example', LIMITER: { limit: async () => ({ success: true }) },
+    });
+    await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() });
+  });
+  await integrated.goto(base + '#/online');
+  const importForm = integrated.locator('[data-cloud=import]');
+  await importForm.locator('[name=url]').fill(upstreamOrigin + '/recept');
+  await importForm.locator('[name=access]').fill('test-fixture-credential');
+  await importForm.getByRole('button', { name: 'Recept beolvasása' }).click();
+  const imported = integrated.locator('[data-cloud=save-import]');
+  await imported.locator('[name=ingredient]').nth(0).selectOption('csirkemell');
+  await imported.locator('[name=grams]').nth(0).fill('150');
+  await imported.locator('[name=ingredient]').nth(1).selectOption('brokkoli');
+  await imported.locator('[name=grams]').nth(1).fill('90');
+  await imported.getByRole('button', { name: 'Importált saját recept mentése' }).click();
+  await integrated.getByRole('heading', { name: recipe.name }).waitFor();
+  await integrated.reload();
+  await integrated.getByText('Párold meg a brokkolit.').waitFor();
+  assert.equal(await integrated.getByRole('link', { name: 'Importált recept forrása' }).getAttribute('href'), upstreamOrigin + '/recept');
+  await integrated.getByRole('button', { name: 'Főzőmód' }).click();
+  await integrated.locator('#cook-mode-step').waitFor();
+  await integrated.getByRole('button', { name: 'Következő lépés' }).click();
+  await integrated.reload();
+  await integrated.getByRole('button', { name: 'Főzés folytatása' }).click();
+  await integrated.locator('.cook-mode progress[value="2"]').waitFor();
+  assert.equal(await integrated.locator('#cook-mode-step').innerText(), 'Párold meg a brokkolit.');
+  await integrated.close();
+
+  // A böngésző beszédfelismerési eseményeinek kezelése. Fizikai mikrofon nincs a CI környezetében.
+  const voice = await browser.newPage();
+  await voice.addInitScript(() => {
+    window.SpeechRecognition = class {
+      start() { window.etrendVoiceTestSession = this; }
+      abort() { this.onend?.(); }
+    };
+  });
+  await voice.goto(base + '#/recept/csirke-brokkoli');
+  await voice.getByRole('button', { name: 'Főzőmód' }).click();
+  await voice.getByRole('button', { name: 'Hangparancs' }).click();
+  assert.ok(await voice.getByRole('button', { name: 'Hangparancs' }).isDisabled());
+  await voice.evaluate(() => window.etrendVoiceTestSession.onresult({ results: [[{ transcript: 'Következő.' }]] }));
+  assert.equal(await voice.locator('.cook-mode progress').getAttribute('value'), '2');
+  await voice.getByRole('button', { name: 'Hangparancs' }).click();
+  await voice.evaluate(() => window.etrendVoiceTestSession.onresult({ results: [[{ transcript: 'Előző' }]] }));
+  assert.equal(await voice.locator('.cook-mode progress').getAttribute('value'), '1');
+  await voice.close();
+
   const shortcutPage = await browser.newPage();
   await shortcutPage.addInitScript(() => {
     if (localStorage.getItem('etrend.v1')) return;

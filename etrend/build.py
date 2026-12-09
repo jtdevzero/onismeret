@@ -14,9 +14,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-# Nincs beágyazott szkript és stílus, nincs külső kérés: minden adat a készüléken marad.
-CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
-       "manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'")
+def content_security_policy():
+    config = json.loads((HERE / 'data/backend.json').read_text(encoding='utf-8'))
+    origin = config['origin']
+    if origin is not None and (not isinstance(origin, str) or not re.fullmatch(r"https://[a-z0-9]+(?:[.-][a-z0-9]+)+", origin)):
+        raise ValueError('A backend origin csak HTTPS eredet lehet, útvonal és port nélkül.')
+    connect = "'self'" + (f" {origin}" if origin else "")
+    return ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
+            f"connect-src {connect}; manifest-src 'self'; worker-src 'self'; object-src 'none'; "
+            "base-uri 'none'; form-action 'none'")
+
 
 HEAD = f"""<!doctype html>
 <!-- GENERÁLT FÁJL: az etrend/build.py rakja össze a src/shell.html-ből. Ne szerkeszd kézzel. -->
@@ -24,7 +31,7 @@ HEAD = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="Content-Security-Policy" content="{content_security_policy()}">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f7f3ea">
 <meta name="description" content="Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel: makrók, kizárások, kamra és bevásárlólista tetszőleges létszámra. Az adataid a készülékeden maradnak.">

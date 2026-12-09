@@ -49,5 +49,6 @@ export async function saveDrinkPhoto(id, file) {
   return src;
 }
 
+export const recipePhotoId = (id) => `recipe:${id}`;
 export const removeDrinkPhoto = (id) => photosTransaction('readwrite', (store) => store.delete(id));
 export const clearDrinkPhotos = () => photosTransaction('readwrite', (store) => store.clear());
