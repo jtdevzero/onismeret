@@ -182,7 +182,11 @@ test('árak: receptár és kosárérték', () => {
   assert.ok(Math.abs(c.used - 4 * costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
   assert.ok(Math.abs(c.perServing - costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
   assert.match(listText(list), /Becsült kosárérték: kb\. \d+ Ft/);
-  assert.deepEqual(costSummary([], 0, 2), { basket: 0, staples: 0, used: 0, perServing: 0, perPortionWeek: 0 });
+  assert.equal(c.unknownStockCount, 1);
+  assert.ok(c.surplusFt > 0);
+  assert.deepEqual(costSummary([], 0, 2), {
+    basket: 0, staples: 0, used: 0, surplusFt: 0, unknownStockCount: 0, perServing: 0, perPortionWeek: 0,
+  });
 });
 
 test('konyhák: minden recepthez létező konyha tartozik, az italajánló mindig ad alkoholmentes javaslatot', async () => {

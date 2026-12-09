@@ -1,0 +1,176 @@
+# SPARHELT · 160 pontos fejlesztési nyilvántartás
+
+Auditbázis: 2026-12-09, fejlesztői ág `6a3204aa0e4e6080f0d43699d8123b5d1abb4a1e`, `main` `ac32520543494d5bd1bdf18dfc5aee55a4aa56cc`. A #167-es PR az audit kezdetén 33 committal előrébb járt, az eltérés mind a 13 fájlja az `etrend/` alatt volt. Kapcsolódó feladatok: #163 és #168.
+
+- A statikus PWA forrása a `src/shell.html`, a `styles.css`, a `js/ui/`, a `js/core/` és a JSON-törzs. A build állítja elő az `index.html` és az `sw.js` fájlt. Az előtöltési listát a belépési pont importjai, a cache kulcsát a fájltartalmak határozzák meg.
+- Az `app.js` 1712 soros, több dokumentumszintű eseménykezelővel. A Social és Professional külön localStorage kulcsokat használ. A `recipeQuality` és a `professionalCost` be van kötve, a `weeklyInsights` nem volt importálva. A szintaxisellenőrzés sikerült.
+- A Cloudflare Worker AI, receptimport és háztartási végpontokat használ. Durable Object tároló és rátaellenőrzés van konfigurálva. A kliens originje `null`. A megosztás kézi, AES-GCM titkosított és verziózott. Visszavonható tagság és valós idejű állapotszinkron nincs.
+- 1000 recept, 200 ital, 138 alapanyag és 22 országkonyha plusz Fitnesz. A katalógus 165 recepthez és 32 italhoz rendel képet. 198 képfájl, 197 hivatkozott fájl és egy pontos SHA-256 duplikációcsoport. Hiányzó hivatkozott fájl nincs.
+- Alapállapot: build sikeres, a két generált fájl eltér a commitban tárolttól. Az egységteszt 30 sikeres és 1 sikertelen, az üres kosár kibővített sémája miatt. A #167-es GitHub Actions ugyanezeket a hibákat jelzi. A böngészőteszt alapértelmezett Playwright binárisa helyben hiányzott.
+
+Stabilizálás: a generált állományok újraépültek. A kosárteszt ellenőrzi a készletbizonytalanságot és a többletértéket. A három új stúdió elérhető a stúdiómenüből. A Professional táblázat vízszintesen görgethető, a mezők elférnek 360 képponton. Az egységteszt 31/31, a Chromium végigjárás sikeres 360, 390, 768 és 1280 képpontos ellenőrzésekkel.
+
+Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
+
+| # | Követelmény | Állapot | Bizonyíték vagy hiány |
+|---:|---|---|---|
+| 1 | 1000 minőségi recept | TESTED | 1000 egyedi azonosító; a séma és az összetevőlista tesztelt. Tételes szerkesztői QA nyitott. |
+| 2 | 200 italrecept | TESTED | 200 azonosító; katalógusteszt. |
+| 3 | Receptfotók | PARTIAL | 165/1000 recepthez rendelt fájl. Tételes vizuális QA nyitott. |
+| 4 | Alapanyagtörzs | TESTED | 138 strukturált rekord és adatteszt. |
+| 5 | Receptduplikációk | TESTED | Azonosító, név és összetevőlista szerinti ellenőrzés. Tartalmi átfedés külön QA. |
+| 6 | Tápértékvalidáció | PARTIAL | Számított receptmakrók és tesztelt italtartományok. A forrásadatok tételes ellenőrzése nyitott. |
+| 7 | Világos és sötét téma | VERIFIED | Mentett témaválasztás, rendszerkövetés és böngészős ellenőrzés mindkét témában. |
+| 8 | Mobilnavigáció | IMPLEMENTED | Fő sáv és további nézetek. |
+| 9 | Receptkártyák | IMPLEMENTED | Kép, konyha, idő, makrók és kedvenc. |
+| 10 | Intelligens kereső | IMPLEMENTED | Ékezetfüggetlen keresés, elütéstűrés és szűrők. |
+| 11 | AI-séf | BLOCKED | Kliens és mockolt Worker létezik. Éles backend origin és OpenAI hozzáférés hiányzik. |
+| 12 | Meal Prep Studio | IMPLEMENTED | Heti adag- és alapanyag-összesítés. |
+| 13 | Smart Fridge | IMPLEMENTED | Kézi mennyiség, dátum és ajánló. |
+| 14 | Koktélstúdió | IMPLEMENTED | Katalógus, keresés és kóstolópárok. |
+| 15 | Party kalkulátor | TESTED | Személyszám és italmennyiség tesztelve. |
+| 16 | Fitness receptek | TESTED | Katalógusküszöbök és tervező tesztelve. |
+| 17 | Gasztronómiai atlasz | PARTIAL | Konyhákra bontott katalógus és menük. |
+| 18 | Költségoptimalizálás | PARTIAL | Becsült ár és olcsóbb fogások; közös költség- és étrendoptimalizálás nyitott. |
+| 19 | Helyettesítés | PARTIAL | Statikus ötletek; mennyiségi és tápérték-újraszámolás nyitott. |
+| 20 | Adagkalkulátor | TESTED | Recept-, háztartás- és vendégadag. |
+| 21 | Hangvezérelt főzés | PARTIAL | Magyar beszéd és három parancs. Élő mikrofonteszt nyitott. |
+| 22 | Főzési időzítők | IMPLEMENTED | Párhuzamos helyi időzítők és lépésidőzítő. |
+| 23 | Saját szakácskönyvek | IMPLEMENTED | Helyi mentés és törlés. |
+| 24 | Szezonális receptek | TESTED | Közép-európai szezonalitási szabályok. |
+| 25 | Étel–ital párosítás | TESTED | Katalógusitalok és megnyitható ajánlók. |
+| 26 | Receptimport URL-ről | BLOCKED | Worker és kliens tesztelve mockkal; éles origin hiányzik. |
+| 27 | Saját ételfotók | IMPLEMENTED | Helyi képek, eltávolítás és visszaállítás. |
+| 28 | Felhőszinkron | BLOCKED | Titkosított kézi mentés mockolt tárolóval; éles origin hiányzik. |
+| 29 | Közös háztartás | BLOCKED | Közös kód és megosztott mentés; éles tároló és tagsági modell nyitott. |
+| 30 | Tablet és desktop | TESTED | Mindkét téma böngészős túlcsordulás-ellenőrzése 360, 768 és 1280 képponton. |
+| 31 | Chef Studio | IMPLEMENTED | Lépések, alapanyaglista, időzítő és mentett állapot. |
+| 32 | Sparhelt Journal | PARTIAL | Tematikus receptválogatás; önálló szerkesztett cikkek hiányoznak. |
+| 33 | Restaurant at Home | IMPLEMENTED | Három fogás, létszám, költség és italpárosítás. |
+| 34 | Food Match | IMPLEMENTED | Két játékos egy eszközön. |
+| 35 | Home Bar | PARTIAL | Italalapok készlete; többi hozzávaló kezelése hiányzik. |
+| 36 | Gasztroútlevél | IMPLEMENTED | Konyhák helyi megjelölése. |
+| 37 | AI Food Scanner | BLOCKED | Mockolt ételfotó-becslés; éles hozzáférés hiányzik. |
+| 38 | Budget Chef | IMPLEMENTED | Adagonkénti árkeret. |
+| 39 | Leftover Chef | PARTIAL | Kamraegyezés; maradék mennyiség és állapot hiányzik. |
+| 40 | Date Night | PARTIAL | Food Match és éttermi tervező hivatkozás. |
+| 41 | BBQ Studio | PARTIAL | Grillrecept-válogatás. |
+| 42 | Breakfast Studio | PARTIAL | Reggeliválogatás. |
+| 43 | Street Food Studio | PARTIAL | Receptválogatás. |
+| 44 | Dessert Studio | PARTIAL | Desszertválogatás. |
+| 45 | Sauce Studio | PARTIAL | Szószos ételek listája. |
+| 46 | Coffee Studio | PARTIAL | Kávés italkártyák. |
+| 47 | Kitchen Academy | PARTIAL | Három lecke, előrehaladás és tananyagstruktúra nélkül. |
+| 48 | Shopping Optimizer | PARTIAL | Bevásárlólistára és költségszűrésre mutató oldal. |
+| 49 | Recipe Remix | PARTIAL | Hasonló receptek ajánlása. Közvetlen átdolgozás hiányzik. |
+| 50 | Family Kitchen | PARTIAL | Családi ételválogatás. |
+| 51 | Személyre szabott AI-receptek | PARTIAL | AI-séf és kézi preferenciák, tartós személyre szabás nélkül. |
+| 52 | AI ételfotó-felismerés | BLOCKED | Food Scanner mockolva; éles szolgáltató nincs bekötve. |
+| 53 | Heti étrendtervezés | TESTED | Célok, kizárások és meglévő tervhelyek. |
+| 54 | Optimalizált bevásárlás | PARTIAL | Készletlevonás és kerekítés tesztelve; árverseny hiányzik. |
+| 55 | 500 alapanyag | PARTIAL | 138/500. |
+| 56 | 2000 recept | PARTIAL | 1000/2000. |
+| 57 | Prémium képek és kártyák | PARTIAL | Kártyák elérhetők; 165 fotós recept. |
+| 58 | Autentikus nemzetközi receptek | PARTIAL | 22 ország és Fitnesz. Autentikusság tételes QA-ja nyitott. |
+| 59 | Megosztott háztartási profil | BLOCKED | Az éles háztartási Worker bekötése hiányzik. |
+| 60 | Többtelefonos Food Match | NOT_STARTED | A meglévő játék egy készüléken működik. |
+| 61 | Hűtőfotó-felismerés | NOT_STARTED | Az ételfotó-becslés készételre készült. |
+| 62 | Vonalkódos termékkeresés | NOT_STARTED | Nincs katalógus-integráció. |
+| 63 | Maradékfelhasználás | PARTIAL | Készletalapú rangsorolás, külön maradékmodell nélkül. |
+| 64 | Heti főzési ütemterv | PARTIAL | Heti életterv és bekötetlen heti időösszesítő. |
+| 65 | Interaktív főzési asszisztens | IMPLEMENTED | Lépésnavigáció és időzítés a receptlapról. |
+| 66 | Személyes kezdőlap | IMPLEMENTED | Mai terv, kamra és ajánló. |
+| 67 | Prémium receptoldalak | IMPLEMENTED | Editorial receptlap, fotó, műveletek és tápérték. |
+| 68 | Tálalási útmutatók | NOT_STARTED | Nincs külön tálalási tartalommodell. |
+| 69 | Menthető vacsoraélmények | PARTIAL | Helyi országmenü és esemény; összetett élményterv hiányzik. |
+| 70 | Önálló szószreceptek | NOT_STARTED | A Sauce Studio szószos fogásokat szűr. |
+| 71 | 500 italrecept | PARTIAL | 200/500. |
+| 72 | Kávé- és teakultúra | PARTIAL | Kávés italkatalógus. |
+| 73 | Pékség és sütés | PARTIAL | Katalógusfogások, dedikált modul nélkül. |
+| 74 | Air fryer receptek | NOT_STARTED | Nincs ellenőrzött eszköztípusos válogatás. |
+| 75 | Fermentálás | NOT_STARTED | Nincs tananyag vagy elkülönített recepttár. |
+| 76 | Gasztronómiai kihívások | PARTIAL | Három kézzel teljesíthető helyi kihívás. |
+| 77 | Interaktív világtérkép | NOT_STARTED | A konyhaválasztó régiós. |
+| 78 | Eszközalapú ajánlás | NOT_STARTED | Hiányzik az eszközmodell. |
+| 79 | Személyes statisztikák | PARTIAL | Táplálkozási és víznapló összesítése. |
+| 80 | Digitális szakácskönyv | IMPLEMENTED | Helyi könyvek és receptek. |
+| 81 | SPARHELT logó | IMPLEMENTED | Saját SVG. |
+| 82 | PWA ikonrendszer | PARTIAL | Egy SVG alkalmazásikon. |
+| 83 | Egységes képanyag | PARTIAL | Vegyes eredetű illusztrációk és több száz hiányzó kép. |
+| 84 | Cinematic kezdőlap | PARTIAL | Fotós Mai vacsora modul. |
+| 85 | Fotóalapú kategórianavigáció | IMPLEMENTED | Fotós konyhaválasztó. |
+| 86 | Editorial receptoldalak | IMPLEMENTED | Képes nyitóblokk és tagolt lépések. |
+| 87 | Ikonrendszer | PARTIAL | Meglévő SVG-k és eltérő stúdiójelölések. |
+| 88 | Oldalátmenetek | NOT_STARTED | Nincs egységes útvonalátmenet. |
+| 89 | Optimalizált mobilnavigáció | PARTIAL | Reszponzív menü; nyolc területre rendezés nyitott. |
+| 90 | Konyhai kijelző mód | PARTIAL | Reszponzív főzőmód, dedikált kijelzőmód nélkül. |
+| 91 | AI-séf személyiség | BLOCKED | Van Worker prompt. Éles AI nincs bekötve. |
+| 92 | Beszélgetéses menütervező | NOT_STARTED | Az AI-séf egyszeri kérést kezel. |
+| 93 | Készletalapú receptgenerálás | PARTIAL | Kamraajánló és AI-séf külön érhető el. |
+| 94 | Fotóalapú alapanyag-felismerés | NOT_STARTED | Nincs alapanyaglistát előállító képfelület. |
+| 95 | AI receptadaptáció | NOT_STARTED | Nincs recepthez kapcsolódó AI munkafolyamat. |
+| 96 | Ízpárosítás | PARTIAL | Étel–ital párosítás, alapanyagok közötti modell nélkül. |
+| 97 | Eszközalapú ajánlás | NOT_STARTED | Nincs eszköztörzs. |
+| 98 | Főzési munkafolyamat | PARTIAL | Receptlépések és időzítők; feladatfüggőségek hiányoznak. |
+| 99 | Ajánlórendszer | PARTIAL | Szabályalapú napi válogatás, tartós preferenciamodell nélkül. |
+| 100 | Tanuló ízlésprofil | NOT_STARTED | Nincs visszajelzési modell. |
+| 101 | Fine Dining Studio | NOT_STARTED | Nincs ilyen munkafolyamat. |
+| 102 | Öt- és hétfogásos menük | NOT_STARTED | A menütervező háromfogásos. |
+| 103 | Degusztációs menük | NOT_STARTED | Nincs dedikált funkció. |
+| 104 | Plating Academy | NOT_STARTED | Nincs tananyag. |
+| 105 | Tematikus vacsoraestek | PARTIAL | Dátumos esemény és háromfogásos menü. |
+| 106 | Street Food Festival | NOT_STARTED | Meglévő receptszűrő, fesztiváltervezés nélkül. |
+| 107 | Gasztronómiai utazás | PARTIAL | Konyhalista és útlevél. |
+| 108 | Szezonális magazin | PARTIAL | Külön szezonális lista és magazinválogatás. |
+| 109 | Brunch Studio | NOT_STARTED | A reggeliválogatás elkülönül. |
+| 110 | Ünnepi menük | NOT_STARTED | Nincs ünnepi menükatalógus. |
+| 111 | 5000 különböző recept | PARTIAL | 1000/5000. A minőségi ellenőrzés nyitott. |
+| 112 | 1000 italrecept | PARTIAL | 200/1000. |
+| 113 | 1000 ellenőrzött alapanyag | PARTIAL | 138/1000; tételes forrásvalidáció nyitott. |
+| 114 | 50 nemzetközi konyha | PARTIAL | 22 országkonyha és Fitnesz. |
+| 115 | Fűszerenciklopédia | NOT_STARTED | Vannak alapanyagrekordok, külön szócikkek nélkül. |
+| 116 | Sajtenciklopédia | NOT_STARTED | Nincs külön tartalom. |
+| 117 | Bor–étel párosítás | PARTIAL | Általános italajánló. |
+| 118 | Konyhatechnológiai tudástár | PARTIAL | Három alapszintű Academy lecke. |
+| 119 | Nyomtatható szakácskönyv | PARTIAL | Egyedi receptek nyomtathatók. |
+| 120 | Professzionális food cost | PARTIAL | Becslés és kézi beszállítói árforrás; áralap és történeti egységár hiányos. |
+| 121 | Gasztronómiai profil | PARTIAL | Étrendi kizárások és kedvencek; gasztroprofil hiányzik. |
+| 122 | Kedvenc ízek és alapanyagok | NOT_STARTED | Kedvencek receptre és italra menthetők. |
+| 123 | Ízlésfelmérés | NOT_STARTED | Nincs kérdőív. |
+| 124 | Napi személyes ajánlás | TESTED | Készlet, szezon és kedvencek alapján. |
+| 125 | Intelligens kedvencek | PARTIAL | Mentés, szűrés és ajánlói súlyozás. |
+| 126 | Főzési napló | PARTIAL | Étkezési napló, külön főzési események nélkül. |
+| 127 | Receptértékelések | NOT_STARTED | Nincs értékelési modell. |
+| 128 | Receptjegyzetek | NOT_STARTED | Nincs helyi szerkesztő. |
+| 129 | Személyes statisztikák | PARTIAL | Étkezési adatok. Gasztrotrendi riport hiányzik. |
+| 130 | Sparhelt Wrapped | NOT_STARTED | Nincs éves összefoglaló. |
+| 131 | Receptönköltség | TESTED | Adag és teljes költség magja tesztelt; UI QA nyitott. |
+| 132 | Food cost és fedezet | TESTED | A tiszta kalkuláció tesztelt; éles üzemi bevitel QA-ja nyitott. |
+| 133 | Nettó és bruttó ár | PARTIAL | Áfás eladási ár számítható; beszállítói nettó/bruttó alap nincs modellezve. |
+| 134 | Beszállítók | PARTIAL | Helyi kézi árnapló, szerkesztés, törlés és export nélkül. |
+| 135 | Beszállítói ártörténet | PARTIAL | Korábbi ársor és százalékos eltérés; grafikon hiányzik. |
+| 136 | Nagyüzemi adagkalkuláció | PARTIAL | Adagok árazhatók; skálázott technológiai lap hiányzik. |
+| 137 | Technológiai receptúrák | NOT_STARTED | Nincs nyomtatható technológiai lap. |
+| 138 | Allergénmátrix | PARTIAL | Táblázat és ismeretlen jelölés, hiányos forrás- és keresztszennyeződés-modellel. |
+| 139 | Konyhai munkafolyamatok | PARTIAL | Főzési lépések; üzemi feladatállapot és ütemezés hiányzik. |
+| 140 | Nyomtatható étlap | PARTIAL | Nyomtatási nézet, mentés nélkül. |
+| 141 | Megosztott szakácskönyvek | NOT_STARTED | A könyvek helyiek. |
+| 142 | Családi szavazás | PARTIAL | Egyeszközös Food Match. |
+| 143 | Közös bevásárlólista | PARTIAL | Megosztható szöveg és háztartási adatokból képzett lista; közös állapot hiányzik. |
+| 144 | Vendégmeghívók | PARTIAL | Helyi mentés és másolás. |
+| 145 | Digitális menükártyák | PARTIAL | Nyomtatható meghívó és külön vendégmenü-link. |
+| 146 | Közös kihívások | PARTIAL | Helyi teljesítés, közös eredmények nélkül. |
+| 147 | Recept- és menümegosztás | IMPLEMENTED | Nyilvános recept- és vendégmenü-link. |
+| 148 | Privát csoportok | NOT_STARTED | Háztartási megosztott kód van, visszavonható tagság nincs. |
+| 149 | Vacsoraest-szervező | PARTIAL | Helyi eseménylista és állapotváltás. |
+| 150 | Valós idejű szinkron | NOT_STARTED | A kézi szinkron verzióütközést jelez, élő folyamat nélkül. |
+| 151 | Receptminőség-ellenőrzés | PARTIAL | Szabályalapú kliensnézet; AI lehetőség és regressziós teszt hiányzik. |
+| 152 | Tápértékbecslés | PARTIAL | Adattörzs alapú receptszámítás és külön scanner; egyértelmű eredetjelölés hiányos. |
+| 153 | Bevásárlási ajánlások | PARTIAL | Terv-, készlet- és kiszerelésalapú becslés; árforrások korlátozottak. |
+| 154 | Szezonális költségoptimalizálás | NOT_STARTED | Szezonális ajánló és költségkalkuláció külön működik. |
+| 155 | Pazarlási statisztika | NOT_STARTED | Kiszerelési többlet ismert, ténylegesen kidobott mennyiség rögzítése hiányzik. |
+| 156 | Főzési idő optimalizálása | PARTIAL | A bekötetlen heti összesítő az időket sorosan adja össze. |
+| 157 | Étlapfotó-elemzés | NOT_STARTED | A Worker képes ételfotót becsülni; étlapfotó séma hiányzik. |
+| 158 | Hangvezérelt asszisztens | PARTIAL | Főzőmód parancsokkal; engedély- és időzítőkezelés hiányos. |
+| 159 | Készlet-előrejelzés | PARTIAL | Bevásárlólista mennyiségi hiánnyal; heti nézet nincs bekötve. |
+| 160 | Heti AI-jelentés | PARTIAL | A heti modul bekötetlen; AI-kiegészítés hiányzik. |

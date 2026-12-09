@@ -379,7 +379,7 @@ async function openTab(page, tab) {
     // bár: szűrés, véletlen ital, ital naplózása, bulikalkulátor, bulisnackek
     await openTab(page, 'bar');
     await page.waitForSelector('.drinkc');
-    assert.equal(await page.locator('#nav > a, #nav-more > summary').count(), 4);
+    assert.deepEqual(await page.locator('#nav > a').evaluateAll((links) => links.map((link) => link.dataset.tab)), ['', 'receptek', 'bar', 'online']);
     await page.click('.bar-hero-media');
     await page.getByRole('dialog', { name: 'Negroni' }).waitFor();
     await page.locator('#dlg .dlg-h button').click();
@@ -504,9 +504,10 @@ async function openTab(page, tab) {
 
   // Prémium stúdiók: navigáció és elrendezés mindkét témában, három képernyőméreten.
   const studios = {
-    mealprep: 'Heti főzési előkészületek', kamra: 'Mi van otthon?', budgetchef: 'Budget Chef', leftover: 'Leftover Chef',
+    mealprep: 'Heti főzési előkészületek', kamra: 'Mi van otthon?', professional: 'Receptönköltség és árazás',
+    social: 'Főzzünk együtt', intelligence: 'Sparhelt Intelligence', budgetchef: 'Budget Chef', leftover: 'Leftover Chef',
     shoppingoptimizer: 'Shopping Optimizer', family: 'Family Kitchen', idozitok: 'Főzési időzítők',
-    szakacskonyvek: 'Saját szakácskönyvek', szezon: 'Szezonális konyha', magazin: 'Étrend Magazine',
+    szakacskonyvek: 'Saját szakácskönyvek', szezon: 'Szezonális konyha', magazin: 'Sparhelt Journal',
     remix: 'Recipe Remix', academy: 'Kitchen Academy', etterem: 'Restaurant at Home', foodmatch: 'Food Match',
     datenight: 'Date Night', gasztro: 'Gasztroútlevél', vendegmenu: 'Vendégmenü', bbq: 'BBQ Master',
     breakfast: 'Breakfast Club', street: 'Street Food', dessert: 'Dessert Studio', sauces: 'Sauce Library',
