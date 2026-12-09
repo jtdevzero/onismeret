@@ -816,3 +816,13 @@ body:is([data-view='menuk'], [data-view='vendegmenu']) .page { grid-template-col
 @media print {
   .top, .recipe-tile, .recipe-tools, .today-progress, .today-meals { box-shadow: none; }
 }
+
+/* Wide-screen studio readability and keyboard focus. */
+@media (min-width: 900px) {
+  .panel:has(#kt-list), .panel:has(#cb-name) { max-width: 76rem; }
+  .panel:has(#kt-list) .field, .panel:has(#cb-name) .field { max-width: 32rem; }
+  .panel:has([data-cb-add]) select { max-width: 100%; }
+  .panel:has([data-act="stockgrams"]) li { display: grid; grid-template-columns: minmax(9rem,1fr) minmax(8rem,1fr) minmax(10rem,1fr); align-items: center; gap: .75rem; }
+  .panel:has([data-act="stockgrams"]) li .miss { grid-column: 1 / -1; }
+}
+:where(#kt-add,#cb-create,[data-cb-add],[data-cb-delete],[data-kt-remove]):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
