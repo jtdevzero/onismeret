@@ -30,6 +30,8 @@ Költségoptimalizálás: a Shopping Optimizer megbecsüli, hogyan változik a t
 
 Academy: tíz lecke, önálló gyakorlat, ellenőrző kérdés és helyi előrehaladás. A Chromium ellenőrzi a hibás és helyes választ, valamint a haladás visszatöltését. 45 egységteszt és Chromium végigjárás.
 
+Konyhai munkafolyamat: a technológiai lapon a lépések állapota és tervezett időtartama helyben menthető. A kezdési idő megmarad az időtartam módosításakor. 46 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -172,7 +174,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 136 | Nagyüzemi adagkalkuláció | TESTED | Tíz adag és veszteségi szorzó végigtesztelve. |
 | 137 | Technológiai receptúrák | TESTED | Kalkulációból elkészítési lépések és veszteséget tartalmazó beszerzési lista. Nyomtatási cél ellenőrizve. |
 | 138 | Allergénmátrix | PARTIAL | Az EU II. melléklet 14 kategóriája, jelölt és ismeretlen adatok, opcionális beszállítói nyomok. Tételes termékcímke- és konyhai felmérés hiányzik. |
-| 139 | Konyhai munkafolyamatok | PARTIAL | Főzési lépések; üzemi feladatállapot és ütemezés hiányzik. |
+| 139 | Konyhai munkafolyamatok | TESTED | Receptlépéshez tervezett idő, feladatállapot, kezdési idő és későbbi visszaolvasás. |
 | 140 | Nyomtatható étlap | TESTED | Helyben menthető, visszanyitható és nyomtatható étlap, böngészős regresszióval. |
 | 141 | Megosztott szakácskönyvek | IMPLEMENTED | Tagok közös könyveket hozhatnak létre és katalógusrecepteket adhatnak hozzá. Éles próba nyitott. |
 | 142 | Családi szavazás | TESTED | Szavazás két böngészőprofilból, tagonként egy válasz és cserélhető szavazat. |

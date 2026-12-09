@@ -618,6 +618,15 @@ async function openTab(page, tab) {
   await studio.evaluate(() => { window.print = () => { window.testPrintSection = document.body.dataset.printSection; }; });
   await studio.getByRole('button', { name: 'Technológiai lap nyomtatása' }).click();
   assert.equal(await studio.evaluate(() => window.testPrintSection), 'professional-tech-sheet');
+  const workStep = studio.locator('[data-pro-action=workflow]').first();
+  await workStep.locator('[name=state]').selectOption('active');
+  await workStep.locator('[name=minutes]').fill('8');
+  await workStep.getByRole('button', { name: 'Lépés mentése' }).click();
+  await workStep.getByText('Elmentve. Kb. 8 perc van hátra.').waitFor();
+  await calculator.getByRole('button', { name: 'Kalkuláció' }).click();
+  assert.equal(await workStep.locator('[name=state]').inputValue(), 'active');
+  assert.equal(await workStep.locator('[name=minutes]').inputValue(), '8');
+
   const menu = studio.locator('#professional-menu');
   await menu.locator('[name=title]').fill('Teszt étlap');
   await menu.locator('[name=recipes]').selectOption(['csirke-brokkoli', 'spenotos-omlett']);

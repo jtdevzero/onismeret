@@ -57,3 +57,18 @@ test('allergen matrix covers the 14 regulated categories and treats missing evid
   assert.equal(result.gluten, 'unknown');
   assert.equal(Object.hasOwn(result, 'laktoz'), false);
 });
+
+test('professional workflow keeps the original timer across edits and rejects broken durations', async () => {
+  const { remainingTaskMinutes, sanitizeWorkflow, updateTask } = await import('../js/core/kitchen-workflow.js');
+  const now = 100_000;
+  const [reset] = sanitizeWorkflow([{ state: 'active', minutes: 0, started: now + 1 }], 1, now);
+  assert.deepEqual(reset, { state: 'pending', minutes: 10, started: null });
+  const active = updateTask(reset, { minutes: 5, state: 'active' }, now);
+  assert.equal(remainingTaskMinutes(active, now + 60_000), 4);
+  const extended = updateTask(active, { minutes: 8, state: 'active' }, now + 120_000);
+  assert.equal(extended.started, now);
+  assert.equal(remainingTaskMinutes(extended, now + 120_000), 6);
+  assert.equal(updateTask(extended, { minutes: 1000, state: 'done' }, now), null);
+  const finished = updateTask(extended, { minutes: 8, state: 'done' }, now + 180_000);
+  assert.equal(remainingTaskMinutes(finished, now + 180_000), null);
+});

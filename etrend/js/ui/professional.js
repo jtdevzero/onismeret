@@ -1,10 +1,12 @@
 import { fmtAmount } from '../core/nutrition.js';
+import { remainingTaskMinutes, sanitizeWorkflow, stages, updateTask } from '../core/kitchen-workflow.js';
 import { netPricePerKg, professionalAllergens, professionalCost, PROFESSIONAL_ALLERGENS, readSupplierPrices, recipePrice } from '../core/professional.js';
 import { $, esc, num, toast } from './dom.js';
 import { validExpiry } from './store.js';
 
 const SUPPLIER_KEY = 'sparhelt.professional.prices.v1';
 const MENU_KEY = 'sparhelt.professional.menus.v1';
+const WORKFLOW_KEY = 'sparhelt.professional.workflow.v1';
 const ALLERGEN_SOURCE = 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj';
 const statusNames = { present: 'Jelölt', 'cross-contact': 'Nyomokban előfordulhat', unknown: 'Nincs adat' };
 const basisNames = { net: 'Nettó', gross: 'Bruttó', unknown: 'Ismeretlen áralap' };
@@ -154,13 +156,29 @@ export function createProfessional({ getRecipes, getIngredients, today, root }) 
         <div id="professional-menu-result" aria-live="polite"></div>${savedMenuView()}</section>${suppliersView()}`;
   }
 
+  function workflowRows(recipe) {
+    const saved = readLocal(WORKFLOW_KEY), now = Date.now();
+    const tasks = sanitizeWorkflow(Object.hasOwn(saved, recipe.id) ? saved[recipe.id] : null, recipe.steps.length, now);
+    return `<ol>${recipe.steps.map((step, index) => {
+      const current = tasks[index];
+      const remaining = remainingTaskMinutes(current, now);
+      return `<li><p>${esc(step)}</p>
+        <form class="no-print" data-pro-action="workflow" data-recipe="${esc(recipe.id)}" data-index="${index}">
+          <div class="grid2">${numberField('minutes', 'Tervezett idő (perc)', current.minutes, 1, 720)}
+          <label class="field"><span>Állapot</span><select name="state">${Object.entries(stages).map(([id, label]) => selectOption(id, label, current.state)).join('')}</select></label></div>
+          <div class="acts"><button class="btn" type="submit">Lépés mentése</button>
+          <span role="status">${remaining === null ? '' : remaining > 0 ? `Kb. ${remaining} perc van hátra` : 'A tervezett idő lejárt'}</span></div>
+        </form></li>`;
+    }).join('')}</ol>`;
+  }
+
   function technologySheet(recipe, portions, yieldRate) {
     const ingredients = getIngredients();
     return `<section id="professional-tech-sheet"><h2>${esc(recipe.name)} · technológiai lap</h2>
       <p>${num(portions)} adag · ${num(yieldRate * 100, 1)}% kihozatal</p><ul>
       ${recipe.items.map(([id, grams]) => `<li>${esc(ingredients[id].name)}: szükséges ${esc(fmtAmount(grams * portions, ingredients[id]))},
         beszerzendő ${esc(fmtAmount(grams * portions / yieldRate, ingredients[id]))}</li>`).join('')}</ul>
-        <h3>Elkészítés</h3><ol>${recipe.steps.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>
+        <h3>Elkészítés és feladatállapot</h3><div id="professional-workflow">${workflowRows(recipe)}</div>
         <p>Jelölt allergének: ${esc(Object.entries(professionalAllergens(recipe, ingredients))
           .filter(([, state]) => state === 'present').map(([id]) => PROFESSIONAL_ALLERGENS[id]).join(', ') || 'Nincs rögzített jelölés')}.</p>
         <p>Keresztszennyeződés: ellenőrizd a termékcímkéket és a konyhai folyamatot.</p>
@@ -221,6 +239,23 @@ export function createProfessional({ getRecipes, getIngredients, today, root }) 
     event.preventDefault();
     const data = new FormData(form);
     if (action === 'cost') return showCost(data);
+    if (action === 'workflow') {
+      const recipes = getRecipes(), id = form.dataset.recipe, index = Number(form.dataset.index);
+      if (!Object.hasOwn(recipes, id) || !Number.isInteger(index) || index < 0 || index >= recipes[id].steps.length) return;
+      const saved = readLocal(WORKFLOW_KEY), now = Date.now();
+      const values = sanitizeWorkflow(Object.hasOwn(saved, id) ? saved[id] : null, recipes[id].steps.length, now);
+      const next = updateTask(values[index], { minutes: Number(data.get('minutes')), state: data.get('state') }, now);
+      if (!next) return;
+      if (!Object.hasOwn(saved, id) && Object.keys(saved).length >= 100) return toast('A munkafolyamat elérte a 100 receptes korlátot.');
+      values[index] = next;
+      if (persist(WORKFLOW_KEY, { ...saved, [id]: values })) {
+        const remaining = remainingTaskMinutes(next, now);
+        $('[role=status]', form).textContent = remaining === null ? 'Állapot elmentve.'
+          : remaining > 0 ? `Elmentve. Kb. ${remaining} perc van hátra.` : 'Elmentve. A tervezett idő lejárt.';
+      }
+      return;
+    }
+
     if (action === 'menu') {
       const recipes = getRecipes();
       const ids = data.getAll('recipes').filter((id) => Object.hasOwn(recipes, id));
