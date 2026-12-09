@@ -71,7 +71,7 @@ export function autoPlan({ recipes, ing, targets, plan = emptyPlan(), keep = tru
     const free = SLOTS.filter((s) => !(keep && day[s]) && pool[s].length);
     if (!free.length) return;
     let best = null, bestScore = Infinity;
-    for (let i = 0; i < tries; i++) {
+    for (let i = 0; i < Math.max(1, Math.floor(tries) || 1); i++) {
       const cand = { ...day };
       for (const s of free) cand[s] = pool[s][Math.floor(rand() * pool[s].length)].id;
       const ids = SLOTS.map((s) => cand[s]).filter(Boolean);
@@ -83,7 +83,7 @@ export function autoPlan({ recipes, ing, targets, plan = emptyPlan(), keep = tru
       const pantryBonus = free.reduce((n,s)=>n+(coverage.get(cand[s])||0),0)*Math.max(0,pantryWeight);
       const cuisines = ids.map(id=>byId[id]?.cuisine).filter(Boolean);
       const varietyPenalty = (cuisines.length-new Set(cuisines).size)*Math.max(0,varietyWeight);
-      const score = dayScore(dayMacros(cand, byId, ing), targets) + dup * 5 + prev * 1.5 + rep * 0.6 + budgetPenalty - pantryBonus + varietyPenalty;
+      const score = dayScore(ids.reduce((sum,id)=>nutrition.has(id)?add(sum,nutrition.get(id)):sum,zero()), targets) + dup * 5 + prev * 1.5 + rep * 0.6 + budgetPenalty - pantryBonus + varietyPenalty;
       if (score < bestScore) { bestScore = score; best = cand; }
     }
     for (const s of free) used.set(best[s], (used.get(best[s]) || 0) + 1);
