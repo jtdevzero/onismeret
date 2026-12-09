@@ -8112,5 +8112,2055 @@
       "Csepegtesd le a tonhalat, keverd össze a cottage sajttal, mustárral és citromlével.",
       "Töltsd a megmosott salátalevelekbe, és add hozzá a felkockázott uborkát."
     ]
+  },
+  {
+    "id": "citromos-bazsalikomos-csirkemell-tal",
+    "name": "Citromos-bazsalikomos csirkemelltál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "cukkini",
+        160
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a cukkinit, add hozzá a paradicsomot, majd a citromlevet és a bazsalikomot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "mustaros-kaposztas-csirkemell-tal",
+    "name": "Mustáros-káposztás csirkemelltál",
+    "cuisine": "nemet",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát, keverd hozzá a mustárt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gyomberes-szezamos-csirkemell-tal",
+    "name": "Gyömbéres-szezámos csirkemelltál",
+    "cuisine": "kinai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "brokkoli",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "szezamolaj",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd roppanósra a brokkolit és répát, ízesítsd gyömbérrel, szójaszósszal és szezámmaggal.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paprikas-komenyes-csirkemell-tal",
+    "name": "Paprikás-köményes csirkemelltál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "paprika",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "pirospaprika",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt csicseriborsót, köményt és pirospaprikát.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kapros-joghurtos-csirkemell-tal",
+    "name": "Kapros-joghurtos csirkemelltál",
+    "cuisine": "sved",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "zoldbab",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        70
+      ],
+      [
+        "kapor",
+        4
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold puhára a zöldbabot, a joghurtot keverd össze kaporral és citromlével, hidegen add mellé.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kokuszos-currys-csirkemell-tal",
+    "name": "Kókuszos-currys csirkemelltál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "karfiol",
+        170
+      ],
+      [
+        "kokusztej",
+        80
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold meg a hagymát, add hozzá a curryt, karfiolt és kókusztejet, főzd puhára.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "limeos-feketebabos-csirkemell-tal",
+    "name": "Lime-os-feketebabos csirkemelltál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "feketebab",
+        90
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "avokado",
+        50
+      ],
+      [
+        "limele",
+        15
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Melegítsd át a főtt babot a paprikával, tálaláskor add hozzá az avokádót és lime-levet.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "tahinis-padlizsanos-csirkemell-tal",
+    "name": "Tahinis-padlizsános csirkemelltál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "tahini",
+        20
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Süsd puhára a felkockázott padlizsánt, keverd ki a tahinit citromlével, fokhagymával és kevés vízzel.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paradicsomos-olajbogyos-csirkemell-tal",
+    "name": "Paradicsomos-olajbogyós csirkemelltál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "passata",
+        150
+      ],
+      [
+        "olajbogyo",
+        30
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Forrald össze a passatát az olajbogyóval és oregánóval, fonnyaszd bele a spenótot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gochujangos-gombas-csirkemell-tal",
+    "name": "Gochujangos-gombás csirkemelltál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        170
+      ],
+      [
+        "gomba",
+        150
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "gochujang",
+        12
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezamolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, keverd hozzá a gochujangot és szójaszószt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "citromos-bazsalikomos-pulykamell-tal",
+    "name": "Citromos-bazsalikomos pulykamelltál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "cukkini",
+        160
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a cukkinit, add hozzá a paradicsomot, majd a citromlevet és a bazsalikomot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "mustaros-kaposztas-pulykamell-tal",
+    "name": "Mustáros-káposztás pulykamelltál",
+    "cuisine": "nemet",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát, keverd hozzá a mustárt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gyomberes-szezamos-pulykamell-tal",
+    "name": "Gyömbéres-szezámos pulykamelltál",
+    "cuisine": "kinai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "brokkoli",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "szezamolaj",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd roppanósra a brokkolit és répát, ízesítsd gyömbérrel, szójaszósszal és szezámmaggal.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paprikas-komenyes-pulykamell-tal",
+    "name": "Paprikás-köményes pulykamelltál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "paprika",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "pirospaprika",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt csicseriborsót, köményt és pirospaprikát.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kapros-joghurtos-pulykamell-tal",
+    "name": "Kapros-joghurtos pulykamelltál",
+    "cuisine": "sved",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "zoldbab",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        70
+      ],
+      [
+        "kapor",
+        4
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold puhára a zöldbabot, a joghurtot keverd össze kaporral és citromlével, hidegen add mellé.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kokuszos-currys-pulykamell-tal",
+    "name": "Kókuszos-currys pulykamelltál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "karfiol",
+        170
+      ],
+      [
+        "kokusztej",
+        80
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold meg a hagymát, add hozzá a curryt, karfiolt és kókusztejet, főzd puhára.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "limeos-feketebabos-pulykamell-tal",
+    "name": "Lime-os-feketebabos pulykamelltál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "feketebab",
+        90
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "avokado",
+        50
+      ],
+      [
+        "limele",
+        15
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Melegítsd át a főtt babot a paprikával, tálaláskor add hozzá az avokádót és lime-levet.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "tahinis-padlizsanos-pulykamell-tal",
+    "name": "Tahinis-padlizsános pulykamelltál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "tahini",
+        20
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Süsd puhára a felkockázott padlizsánt, keverd ki a tahinit citromlével, fokhagymával és kevés vízzel.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paradicsomos-olajbogyos-pulykamell-tal",
+    "name": "Paradicsomos-olajbogyós pulykamelltál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "passata",
+        150
+      ],
+      [
+        "olajbogyo",
+        30
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Forrald össze a passatát az olajbogyóval és oregánóval, fonnyaszd bele a spenótot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gochujangos-gombas-pulykamell-tal",
+    "name": "Gochujangos-gombás pulykamelltál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "pulykamell",
+        170
+      ],
+      [
+        "gomba",
+        150
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "gochujang",
+        12
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezamolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, keverd hozzá a gochujangot és szójaszószt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "citromos-bazsalikomos-tokehal-tal",
+    "name": "Citromos-bazsalikomos tőkehaltál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "cukkini",
+        160
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Pirítsd meg a cukkinit, add hozzá a paradicsomot, majd a citromlevet és a bazsalikomot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "mustaros-kaposztas-tokehal-tal",
+    "name": "Mustáros-káposztás tőkehaltál",
+    "cuisine": "nemet",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát, keverd hozzá a mustárt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gyomberes-szezamos-tokehal-tal",
+    "name": "Gyömbéres-szezámos tőkehaltál",
+    "cuisine": "kinai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "brokkoli",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "szezamolaj",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Pirítsd roppanósra a brokkolit és répát, ízesítsd gyömbérrel, szójaszósszal és szezámmaggal.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paprikas-komenyes-tokehal-tal",
+    "name": "Paprikás-köményes tőkehaltál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "paprika",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "pirospaprika",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Pirítsd meg a paprikát, add hozzá a főtt csicseriborsót, köményt és pirospaprikát.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kapros-joghurtos-tokehal-tal",
+    "name": "Kapros-joghurtos tőkehaltál",
+    "cuisine": "sved",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "zoldbab",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        70
+      ],
+      [
+        "kapor",
+        4
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Párold puhára a zöldbabot, a joghurtot keverd össze kaporral és citromlével, hidegen add mellé.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kokuszos-currys-tokehal-tal",
+    "name": "Kókuszos-currys tőkehaltál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "karfiol",
+        170
+      ],
+      [
+        "kokusztej",
+        80
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Párold meg a hagymát, add hozzá a curryt, karfiolt és kókusztejet, főzd puhára.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "limeos-feketebabos-tokehal-tal",
+    "name": "Lime-os-feketebabos tőkehaltál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "feketebab",
+        90
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "avokado",
+        50
+      ],
+      [
+        "limele",
+        15
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Melegítsd át a főtt babot a paprikával, tálaláskor add hozzá az avokádót és lime-levet.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "tahinis-padlizsanos-tokehal-tal",
+    "name": "Tahinis-padlizsános tőkehaltál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "tahini",
+        20
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Süsd puhára a felkockázott padlizsánt, keverd ki a tahinit citromlével, fokhagymával és kevés vízzel.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paradicsomos-olajbogyos-tokehal-tal",
+    "name": "Paradicsomos-olajbogyós tőkehaltál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "passata",
+        150
+      ],
+      [
+        "olajbogyo",
+        30
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Forrald össze a passatát az olajbogyóval és oregánóval, fonnyaszd bele a spenótot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gochujangos-gombas-tokehal-tal",
+    "name": "Gochujangos-gombás tőkehaltál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tokehal",
+        180
+      ],
+      [
+        "gomba",
+        150
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "gochujang",
+        12
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezamolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd szárazra a halat, süsd át a receptben szereplő olaj egy részén, majd ellenőrizd, hogy szálkamentes.",
+      "Pirítsd meg a gombát és újhagymát, keverd hozzá a gochujangot és szójaszószt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "citromos-bazsalikomos-tofu-tal",
+    "name": "Citromos-bazsalikomos tofutál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cukkini",
+        160
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Pirítsd meg a cukkinit, add hozzá a paradicsomot, majd a citromlevet és a bazsalikomot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "mustaros-kaposztas-tofu-tal",
+    "name": "Mustáros-káposztás tofutál",
+    "cuisine": "nemet",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát, keverd hozzá a mustárt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gyomberes-szezamos-tofu-tal",
+    "name": "Gyömbéres-szezámos tofutál",
+    "cuisine": "kinai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "brokkoli",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "szezamolaj",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Pirítsd roppanósra a brokkolit és répát, ízesítsd gyömbérrel, szójaszósszal és szezámmaggal.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paprikas-komenyes-tofu-tal",
+    "name": "Paprikás-köményes tofutál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "paprika",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "pirospaprika",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Pirítsd meg a paprikát, add hozzá a főtt csicseriborsót, köményt és pirospaprikát.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kapros-joghurtos-tofu-tal",
+    "name": "Kapros-joghurtos tofutál",
+    "cuisine": "sved",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "zoldbab",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        70
+      ],
+      [
+        "kapor",
+        4
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Párold puhára a zöldbabot, a joghurtot keverd össze kaporral és citromlével, hidegen add mellé.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kokuszos-currys-tofu-tal",
+    "name": "Kókuszos-currys tofutál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "karfiol",
+        170
+      ],
+      [
+        "kokusztej",
+        80
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Párold meg a hagymát, add hozzá a curryt, karfiolt és kókusztejet, főzd puhára.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "limeos-feketebabos-tofu-tal",
+    "name": "Lime-os-feketebabos tofutál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "feketebab",
+        90
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "avokado",
+        50
+      ],
+      [
+        "limele",
+        15
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Melegítsd át a főtt babot a paprikával, tálaláskor add hozzá az avokádót és lime-levet.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "tahinis-padlizsanos-tofu-tal",
+    "name": "Tahinis-padlizsános tofutál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "tahini",
+        20
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Süsd puhára a felkockázott padlizsánt, keverd ki a tahinit citromlével, fokhagymával és kevés vízzel.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paradicsomos-olajbogyos-tofu-tal",
+    "name": "Paradicsomos-olajbogyós tofutál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "passata",
+        150
+      ],
+      [
+        "olajbogyo",
+        30
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Forrald össze a passatát az olajbogyóval és oregánóval, fonnyaszd bele a spenótot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gochujangos-gombas-tofu-tal",
+    "name": "Gochujangos-gombás tofutál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "gomba",
+        150
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "gochujang",
+        12
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezamolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Itasd le a tofut, kockázd fel és pirítsd aranybarnára a receptben szereplő olaj egy részén.",
+      "Pirítsd meg a gombát és újhagymát, keverd hozzá a gochujangot és szójaszószt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "citromos-bazsalikomos-sertesszuz-tal",
+    "name": "Citromos-bazsalikomos sertésszűztál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "cukkini",
+        160
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a cukkinit, add hozzá a paradicsomot, majd a citromlevet és a bazsalikomot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "mustaros-kaposztas-sertesszuz-tal",
+    "name": "Mustáros-káposztás sertésszűztál",
+    "cuisine": "nemet",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "kaposzta",
+        180
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "mustar",
+        12
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold puhára a csíkokra vágott káposztát és hagymát, keverd hozzá a mustárt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gyomberes-szezamos-sertesszuz-tal",
+    "name": "Gyömbéres-szezámos sertésszűztál",
+    "cuisine": "kinai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "brokkoli",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "szezamolaj",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd roppanósra a brokkolit és répát, ízesítsd gyömbérrel, szójaszósszal és szezámmaggal.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paprikas-komenyes-sertesszuz-tal",
+    "name": "Paprikás-köményes sertésszűztál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "paprika",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "pirospaprika",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt csicseriborsót, köményt és pirospaprikát.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kapros-joghurtos-sertesszuz-tal",
+    "name": "Kapros-joghurtos sertésszűztál",
+    "cuisine": "sved",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "zoldbab",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        70
+      ],
+      [
+        "kapor",
+        4
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold puhára a zöldbabot, a joghurtot keverd össze kaporral és citromlével, hidegen add mellé.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "kokuszos-currys-sertesszuz-tal",
+    "name": "Kókuszos-currys sertésszűztál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "karfiol",
+        170
+      ],
+      [
+        "kokusztej",
+        80
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "hagyma",
+        40
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Párold meg a hagymát, add hozzá a curryt, karfiolt és kókusztejet, főzd puhára.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "limeos-feketebabos-sertesszuz-tal",
+    "name": "Lime-os-feketebabos sertésszűztál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "feketebab",
+        90
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "avokado",
+        50
+      ],
+      [
+        "limele",
+        15
+      ],
+      [
+        "olivaolaj",
+        5
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Melegítsd át a főtt babot a paprikával, tálaláskor add hozzá az avokádót és lime-levet.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "tahinis-padlizsanos-sertesszuz-tal",
+    "name": "Tahinis-padlizsános sertésszűztál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "tahini",
+        20
+      ],
+      [
+        "citromle",
+        12
+      ],
+      [
+        "fokhagyma",
+        4
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Süsd puhára a felkockázott padlizsánt, keverd ki a tahinit citromlével, fokhagymával és kevés vízzel.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "paradicsomos-olajbogyos-sertesszuz-tal",
+    "name": "Paradicsomos-olajbogyós sertésszűztál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "passata",
+        150
+      ],
+      [
+        "olajbogyo",
+        30
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "olivaolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Forrald össze a passatát az olajbogyóval és oregánóval, fonnyaszd bele a spenótot.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
+  },
+  {
+    "id": "gochujangos-gombas-sertesszuz-tal",
+    "name": "Gochujangos-gombás sertésszűztál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "sertesszuz",
+        160
+      ],
+      [
+        "gomba",
+        150
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "gochujang",
+        12
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezamolaj",
+        8
+      ]
+    ],
+    "steps": [
+      "Vágd falatnyi darabokra a húst, pirítsd meg a receptben szereplő olaj egy részén, és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, keverd hozzá a gochujangot és szójaszószt.",
+      "Tálald együtt az elkészült összetevőket."
+    ]
   }
 ]
