@@ -507,7 +507,7 @@ function showCookStep(recipe, index) {
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${esc(recipe.name)}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
     <div class="dlg-b cook-mode">
       <div class="cook-mode-progress"><span>${index + 1} / ${recipe.steps.length}. lépés</span><progress max="${recipe.steps.length}" value="${index + 1}" aria-label="Elkészítési lépés"></progress></div>
-      <p class="cook-mode-step" id="cook-mode-step" tabindex="-1">${esc(step)}</p>
+      <p class="cook-mode-step" id="cook-mode-step" tabindex="-1">${esc(step)}</p><div class="acts no-print"><button class="btn" id="chef-read" type="button">Lépés felolvasása</button><button class="btn" id="chef-stop" type="button">Felolvasás leállítása</button><button class="btn" id="chef-voice" type="button">Hangparancs</button></div><p class="muted">Hangparancsok: következő, előző, felolvasás. A beszédfelismerés böngészőfüggő, és külső beszédfelismerő szolgáltatást használhat.</p>
       <div class="cook-timer">${draft.endsAt
         ? `<span><small>Időzítő · ${draft.timerStep + 1}. lépés</small><strong id="cook-timer-display" role="timer" aria-label="Hátralévő idő"></strong></span><button class="btn" data-act="cookTimerClear">${timeLeft(draft.endsAt) ? 'Leállítás' : 'Törlés'}</button>`
         : `<form data-form="cookTimer"><label class="field"><span>Időzítő (perc)</span><input id="cook-minutes" name="minutes" type="number" min="1" max="180" inputmode="numeric" step="1" value="${suggested}" required></label><button class="btn">Indítás</button></form>`}</div>
@@ -1333,3 +1333,24 @@ async function start() {
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 start();
+
+// Explicit, single-command voice control; no continuous microphone capture.
+let chefRecognition;
+function chefSpeak(){
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return toast('A felolvasás nem támogatott.');
+  const step=document.getElementById('cook-mode-step');if(!step)return;
+  window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(step.textContent);u.lang='hu-HU';window.speechSynthesis.speak(u);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#chef-read'))chefSpeak();
+  if(e.target.closest('#chef-stop'))window.speechSynthesis?.cancel();
+  if(!e.target.closest('#chef-voice'))return;
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition)return toast('A hangparancs ezen a böngészőn nem támogatott.');
+  if(chefRecognition)return;
+  window.speechSynthesis?.cancel();const r=new Recognition();chefRecognition=r;r.lang='hu-HU';r.continuous=false;r.interimResults=false;
+  r.onresult=ev=>{const dlg=document.getElementById('dlg');if(!dlg?.open||!dlg.querySelector('#cook-mode-step'))return;const cmd=ev.results[0][0].transcript.toLocaleLowerCase('hu').trim().replace(/[.!?]+$/,'');if(cmd==='felolvasás')chefSpeak();else if(cmd==='következő'||cmd==='előző'){const label=cmd==='következő'?'Következő lépés':'Előző lépés';const b=[...dlg.querySelectorAll('.cook-mode-actions button')].find(x=>x.textContent.trim()===label);if(b)b.click();else toast('Nincs további lépés ebben az irányban.');}else toast('Nem ismert hangparancs.');};
+  r.onerror=()=>toast('A beszédfelismerés nem sikerült.');r.onend=()=>{chefRecognition=undefined;};
+  try{r.start();toast('Mondd a hangparancsot.');}catch{chefRecognition=undefined;toast('A mikrofon nem indítható.');}
+});
+document.addEventListener('close',e=>{if(e.target.id==='dlg'){window.speechSynthesis?.cancel();chefRecognition?.abort();}},true);
