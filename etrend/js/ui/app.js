@@ -1114,11 +1114,11 @@ const ACTIONS = {
     return setDinner(id, date, 'A vacsora bekerült a mai tervbe.');
   },
   auto: () => {
-    S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), plan: S.plan, seed: S.seed });
+    S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), plan: S.plan, seed: S.seed, pantry: pantry(), pantryWeight: 0.15, varietyWeight: 0.1 });
     const empty = S.plan.reduce((count, day) => count + SLOTS.filter((slot) => !day[slot]).length, 0);
     toast(empty ? `${empty} hely üres maradt. Ezekhez nincs olyan recept, amely megfelel a tápanyaghatároknak és a kizárásaidnak.` : 'A heti terv minden helye ki van töltve.');
   },
-  reroll: () => { if (S.plan.some((d) => SLOTS.some((s) => d[s])) && !confirm('Az egész hét újratervezése felülírja a mostani tervet. Mehet?')) return false; S.seed = (S.seed * 31 + 7) % 1e9; S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), keep: false, seed: S.seed }); },
+  reroll: () => { if (S.plan.some((d) => SLOTS.some((s) => d[s])) && !confirm('Az egész hét újratervezése felülírja a mostani tervet. Mehet?')) return false; S.seed = (S.seed * 31 + 7) % 1e9; S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), keep: false, seed: S.seed, pantry: pantry(), pantryWeight: 0.15, varietyWeight: 0.1 }); },
   clear: () => { if (!confirm('Biztosan kiüríted az egész hetet?')) return false; S.plan = emptyPlan(); },
   pick: (d) => { openPicker(+d.d, d.s); return false; },
   choose: (d) => { S.plan[+d.d][d.s] = d.id; $('#dlg').close(); },
