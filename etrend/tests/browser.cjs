@@ -41,11 +41,20 @@ async function openTab(page, tab) {
 
     await page.goto(base);
     await page.waitForSelector('.week');
-    await page.getByRole('heading', { name: 'Ma az asztalon.' }).waitFor();
+    await page.getByRole('heading', { name: 'Ma', exact: true }).waitFor();
+    assert.ok(await page.locator('.today-meter').isVisible());
+    const firstView = await page.evaluate(() => ({
+      nav: document.querySelector('#nav').getBoundingClientRect().bottom,
+      content: document.querySelector('.today-heading').getBoundingClientRect().top,
+      image: document.querySelector('.today-hero-media')?.getBoundingClientRect().bottom,
+      copy: document.querySelector('.today-hero-copy').getBoundingClientRect().top,
+    }));
+    assert.ok(firstView.nav <= firstView.content, 'a navigáció nem takarhatja a kezdőnézetet');
+    if (firstView.image != null) assert.ok(firstView.image <= firstView.copy, 'a képet nem takarhatja el a vacsorakártya szövege');
     const recipeResults = async () => Number.parseInt(await page.locator('.library-results .count').innerText(), 10);
     assert.equal(await page.locator('.day').count(), 7);
     assert.equal(await page.locator('.slot-empty').count(), 28);
-    assert.equal(await page.locator('.today-dinner-label').innerText(), 'Mai ajánlat vacsorára');
+    assert.equal(await page.locator('.today-dinner-label').innerText(), 'Vacsoraötlet');
     const recipes = [...require('../data/recipes.json'), ...require('../data/recipes-extra.json')];
     const ingredients = Object.fromEntries(require('../data/ingredients.json').map((i) => [i.id, i]));
     await openTab(page, 'profil');
@@ -96,7 +105,7 @@ async function openTab(page, tab) {
     await openTab(page, '');
     await page.locator('.today-meals [data-act=logplan]').click();
     await page.locator('.today-meals .today-done').waitFor();
-    assert.ok(Number.parseInt(await page.locator('.today-ring b').innerText(), 10) > 0);
+    assert.ok(Number.parseInt(await page.locator('#today-kcal-logged').innerText(), 10) > 0);
     await page.click('#today-water');
     assert.match(await page.locator('.today-water b').innerText(), /0,25 l/);
     await page.locator('.today-log-link').click();
@@ -106,8 +115,8 @@ async function openTab(page, tab) {
     await page.click('[data-act=water][data-v="-1"]');
     await page.click('[data-act=logdel]');
     await openTab(page, '');
-    await page.waitForSelector('.today-ring');
-    assert.equal(await page.locator('.today-ring b').innerText(), '0');
+    await page.waitForSelector('#today-kcal-logged');
+    assert.equal(await page.locator('#today-kcal-logged').innerText(), '0');
     const todayCard = await page.locator('[data-act=today]').getAttribute('aria-controls');
     await page.click('[data-act=today]');
     assert.equal(await page.evaluate(() => document.activeElement.id), todayCard);

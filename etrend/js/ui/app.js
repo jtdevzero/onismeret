@@ -56,7 +56,7 @@ const countryRecipes = new Map();
 function applyTheme() {
   const dark = S.theme === 'dark' || (S.theme === 'system' && systemDark.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name="theme-color"]').content = dark ? '#141714' : '#f7f3ea';
+  $('meta[name="theme-color"]').content = dark ? '#171a18' : '#faf9f5';
   const toggle = $('#theme-switch');
   toggle.setAttribute('aria-pressed', dark);
 }
@@ -84,11 +84,11 @@ function viewDinner(date, planned, eligible) {
   const { missing } = pantryMatch(r, stock, ING);
   const state = !missing.length ? 'Minden alapanyag megvan' : `${missing.length} alapanyag a bevásárlólistára`;
   return `<section class="today-hero" aria-labelledby="dinner-name">
-    ${r.img ? `<img class="head-bg" src="assets/img/${esc(r.img.file)}" alt="" width="1280" height="853" fetchpriority="high">` : '<div class="today-dinner-empty" aria-hidden="true"></div>'}
+    ${r.img ? `<a class="today-hero-media" href="${recipeUrl(r.id)}" tabindex="-1" aria-hidden="true"><img src="assets/img/${esc(r.img.file)}" alt="" width="1280" height="853" fetchpriority="high"></a>` : ''}
     <div class="today-hero-copy">
-      <p class="today-dinner-label">${planned ? 'Mai vacsora' : 'Mai ajánlat vacsorára'}</p>
-      <h2 id="dinner-name"><a class="offer-link" href="${recipeUrl(r.id)}">${esc(r.name)} ${icon('nyil')}</a></h2>
-      <p class="today-dinner-meta">${r.time ? `${r.time} perc · ` : ''}${esc(state)}</p>
+      <div class="today-dinner-kicker"><p class="today-dinner-label">${planned ? 'Mai vacsora' : 'Vacsoraötlet'}</p>${r.time ? `<span>${icon('ido')} ${r.time} perc</span>` : ''}</div>
+      <h2 id="dinner-name"><a class="offer-link" href="${recipeUrl(r.id)}"><span>${esc(r.name)}</span><span class="offer-arrow" aria-hidden="true">${icon('nyil')}</span></a></h2>
+      <p class="today-dinner-meta">${esc(state)}</p>
       <div class="today-dinner-actions">${planned
         ? `<button id="dinner-picker" class="btn btn-primary" data-act="dinnerpick">${dinners.some((recipe) => recipe.id !== r.id) ? 'Csere a kamrából' : 'Vacsora hozzávalói'}</button>`
         : `<button id="add-offer" class="btn btn-primary" data-act="addoffer" data-date="${date}" data-id="${esc(r.id)}">Tervbe teszem</button>${offers.length > 1 ? '<button id="next-offer" class="btn btn-quiet" data-act="offernext">Másik ajánlat</button>' : ''}`}
@@ -99,26 +99,26 @@ function viewDinner(date, planned, eligible) {
 function viewToday(date, day, map, t) {
   const entries = S.log[date] || [], total = dayTotal(entries, map, ING), water = S.water[date] || 0;
   const left = Math.round(t.kcal - total.kcal);
-  const percent = Math.min(100, t.kcal ? total.kcal * 100 / t.kcal : 0);
   const formattedDate = keyDate(date).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'long' });
   const meals = SLOTS.filter((slot) => day[slot] && map[day[slot]]);
   const firstSlot = SLOTS.indexOf(slotByHour(new Date().getHours()));
   const nextSlot = [...SLOTS.slice(firstSlot), ...SLOTS.slice(0, firstSlot)].find((key) => !day[key]);
-  return `<header class="today-heading"><div><p class="today-date"><time datetime="${date}">${esc(formattedDate)}</time></p><h1>Ma az asztalon.</h1></div>
+  return `<header class="today-heading"><div><p class="today-date"><time datetime="${date}">${esc(formattedDate)}</time></p><h1>Ma</h1></div>
     <a class="btn today-log-link" href="#/naplo/ma">${icon('plusz')} Naplózás</a></header>
     <div class="today-grid">
-      ${viewDinner(date, map[day.vacsora], okRecipes())}
       <section class="today-progress" aria-labelledby="today-progress-title">
-        <div class="today-progress-title"><h2 id="today-progress-title">Napi egyenleg</h2><a href="#/naplo/ma" aria-label="Napi napló megnyitása">${icon('nyil')}</a></div>
+        <h2 id="today-progress-title">Napi egyenleg</h2>
         <div class="today-energy">
-          <div class="today-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="today-ring-fill${left < 0 ? ' ring-over' : ''}" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="${percent.toFixed(2)} 100" transform="rotate(-90 50 50)"/></svg>
-          <div><b>${num(total.kcal)}</b><span>kcal naplózva</span></div></div>
-          <div class="today-budget"><b>${num(Math.abs(left))}</b><span>${left < 0 ? 'kcal a cél felett' : 'kcal maradt'}</span><small>Napi cél · ${num(t.kcal)} kcal</small></div>
+          <p class="today-budget"><b>${num(Math.abs(left))}</b> <span>kcal ${left < 0 ? 'a cél felett' : 'maradt'}</span></p>
+          <div class="today-tracking">
+            <progress class="today-meter${left < 0 ? ' is-over' : ''}" max="${t.kcal}" value="${Math.min(total.kcal, t.kcal)}" aria-label="Napi energiabevitel"></progress>
+            <p><span><b id="today-kcal-logged">${num(total.kcal)}</b> kcal naplózva</span><span>${num(t.kcal)} kcal a cél</span></p>
+          </div>
         </div>
         <div class="today-macros">${bar('Fehérje', total.p, t.p, 'p')}${bar('Szénhidrát', total.c, t.c, 'c', 'g', 'max')}${bar('Zsír', total.f, t.f, 'f')}</div>
         <div class="today-water"><span>${icon('viz')} <b>${num(water * .25, 2)} l</b> <span>víz</span></span><button id="today-water" class="btn" data-act="water" data-v="1" data-today="true" aria-label="Egy pohár víz hozzáadása ma"${water >= 30 ? ' disabled' : ''}>${icon('plusz')} 1 pohár</button></div>
       </section>
-    </div>
+      ${viewDinner(date, map[day.vacsora], okRecipes())}
     <section class="today-meals" aria-labelledby="today-meals-title"><div class="today-progress-title"><h2 id="today-meals-title">Mai étkezések</h2><span>${meals.length} / ${SLOTS.length} tervezve</span></div>
       ${meals.length ? `<ul>${meals.map((slot) => {
         const recipe = map[day[slot]], logged = entries.some((e) => e.t === 'r' && e.id === recipe.id && e.s === slot);
@@ -126,7 +126,8 @@ function viewToday(date, day, map, t) {
           ${logged ? `<span id="today-log-${slot}" class="today-done" tabindex="-1">✓ Naplózva</span>` : `<button id="today-log-${slot}" class="btn" data-act="logplan" data-s="${slot}" data-today="true" aria-label="${esc(recipe.name)} naplózása">Naplózom</button>`}</li>`;
       }).join('')}</ul>` : '<p class="muted">A mai terv még üres.</p>'}
       ${nextSlot ? `<button class="btn today-pick" data-act="todaypick" data-s="${nextSlot}">${icon('plusz')} ${SLOT_NAMES[nextSlot]} tervezése</button>` : ''}
-    </section>`;
+    </section>
+    </div>`;
 }
 
 function viewPlan() {

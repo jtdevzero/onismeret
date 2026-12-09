@@ -1,4 +1,4 @@
-/* Étrend – receptkönyv: vászonszínek, terrakotta, valódi ételfotók. */
+/* Étrend – szerkesztett recepttár és étkezéstervező. */
 @font-face { font-family: 'Fraunces'; font-style: normal; font-display: swap; font-weight: 400 700; src: url(assets/fonts/fraunces-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Fraunces'; font-style: normal; font-display: swap; font-weight: 400 700; src: url(assets/fonts/fraunces-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(assets/fonts/inter-latin-ext-wght-normal.woff2) format('woff2-variations'); unicode-range: U+0100-017F; }
@@ -11,7 +11,7 @@
 @font-face { font-family: 'Cardo'; font-style: normal; font-display: swap; font-weight: 700; src: url(assets/fonts/cardo-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
 
 :root {
-  --bg: #F7F3EA; --surface: #EDE9DF; --card: #FFFCF5; --line: #D9D5C8; --line-2: #A9AC98;
+  --bg: #f5f4ee; --surface: #eeeee7; --card: #faf9f5; --line: #dcded3; --line-2: #a4ac9d;
   --text: #222923; --text-2: #414C40; --text-3: #596553; --ink: #423627; --gold-l: #f4cba3;
   --emerald: #516045; --emerald-d: #414e36; --sapphire: #254c7e; --burgundy: #8e3f2a; --gold: #A05236;
   --primary: #354C39; --primary-hover: #293D2D; --on-ink: #fff; --on-burgundy: #fff;
@@ -27,8 +27,8 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #141714; --surface: #252B25; --card: #1E241F; --line: #414A40; --line-2: #697464;
-  --text: #F2E8D5; --text-2: #E1D8C8; --text-3: #C0BBAE; --ink: #f1dfc7; --gold-l: #f4cba9;
+  --bg: #101311; --surface: #202620; --card: #171a18; --line: #303b33; --line-2: #68776a;
+  --text: #f2f4ea; --text-2: #d0d8cc; --text-3: #a6b1a5; --ink: #f2f4ea; --gold-l: #f4cba9;
   --emerald: #a4bf86; --emerald-d: #c0d7a8; --sapphire: #adc8fa; --burgundy: #ffbaa7; --gold: #C5A46D;
   --primary: #485E3E; --primary-hover: #566d49; --on-ink: #241c16; --on-burgundy: #281a14;
   --choice-bg: #333e2d; --choice-text: #dcf0c7; --choice-line: #627551;
@@ -40,7 +40,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.5 var(--sans); font-variant-numeric: tabular-nums; isolation: isolate; }
-body:is([data-view='terv'], [data-view='receptek'], [data-view='menuk'], [data-view='vendegmenu'], [data-view='bar']) { background-image: repeating-linear-gradient(90deg, var(--cloth-thread) 0 1px, transparent 1px 5px), repeating-linear-gradient(0deg, var(--cloth-thread) 0 1px, transparent 1px 5px); }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 650; line-height: 1.15; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); letter-spacing: -.015em; }
@@ -65,8 +64,7 @@ button, input, select { font: inherit; color: inherit; }
 .eyebrow::before { content: ''; display: inline-block; width: 1.75rem; height: 2px; background: var(--gold); vertical-align: middle; margin-right: .6rem; }
 
 /* Fejléc és navigáció */
-.top { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); }
-.top::after { content: ''; display: block; height: 5px; background: linear-gradient(90deg, var(--gingham-thread) 50%, transparent 50%) 0 0 / 10px 10px, linear-gradient(var(--gingham-thread) 50%, transparent 50%) 0 2px / 10px 10px; }
+.top { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
 .top-in { max-width: 74rem; margin: 0 auto; padding: .5rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
 .brand { font: 700 1.8rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.035em; }
 .brand span { color: var(--gold); }
@@ -436,15 +434,15 @@ dialog::backdrop { background: rgb(15 23 42 / .5); }
 #toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: .75rem 1.25rem; border-radius: 999px; font-size: .92rem; font-weight: 500; box-shadow: var(--shadow); z-index: 40; max-width: calc(100vw - 2rem); text-align: center; }
 
 @media (max-width: 860px) {
-  html { scroll-padding: .75rem 0 calc(5.5rem + env(safe-area-inset-bottom)); }
-  .top { position: relative; }
-  .top-in { padding: .56rem .9rem; }
-  .brand { font-size: 1.65rem; }
-  #nav { position: fixed; left: max(.75rem, calc((100% - 28rem) / 2)); right: max(.75rem, calc((100% - 28rem) / 2)); bottom: max(.55rem, env(safe-area-inset-bottom)); margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem; padding: .25rem; background: var(--card); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: 0 4px 24px #241d1233; z-index: 25; }
-  #nav > a, #nav-more > summary { min-width: 0; min-height: 2.65rem; flex-direction: column; gap: .1rem; padding: .25rem .15rem; font-size: .7rem; }
-  #nav > a > .ic, #nav-more > summary > .ic { width: 1.12rem; height: 1.12rem; }
-  .nav-panel { top: auto; bottom: calc(100% + .65rem); right: 0; }
-  .page { padding: .75rem .85rem 5.85rem; gap: .85rem; }
+  html { scroll-padding-top: calc(4.5rem + env(safe-area-inset-top)); }
+  .top-in { padding: .35rem max(.7rem, env(safe-area-inset-right)) .35rem max(.7rem, env(safe-area-inset-left)); gap: .45rem; }
+  .brand { font-size: 1.45rem; flex: none; }
+  #nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .12rem; margin-left: auto; width: min(100% - 5rem, 19rem); }
+  #nav > a, #nav-more > summary { min-width: 0; min-height: 2.75rem; flex-direction: column; gap: .1rem; padding: .25rem .1rem; font-size: .68rem; }
+  #nav > a > .ic, #nav-more > summary > .ic { width: 1.14rem; height: 1.14rem; }
+  .nav-panel { top: calc(100% + .45rem); right: 0; }
+  .page { padding: .8rem max(.85rem, env(safe-area-inset-right)) calc(2.5rem + env(safe-area-inset-bottom)) max(.85rem, env(safe-area-inset-left)); gap: .85rem; }
+  #toast { bottom: max(1rem, calc(env(safe-area-inset-bottom) + .5rem)); }
   .head:has(.head-bg) { padding: 1rem; min-height: 11rem; }
   .head:has(.head-bg)::before { background: linear-gradient(90deg, #191d17ed, #191d17b3 52%, #191d1748); }
   .head:has(.head-bg) h1 { font-size: clamp(1.85rem, 6vw, 2.65rem); }
@@ -491,52 +489,65 @@ dialog::backdrop { background: rgb(15 23 42 / .5); }
 :root[data-theme='dark'] {
   --studio: #323a27; --studio-wash: #353a29; --studio-border: #70765a;
 }
-.top-in { padding-block: .65rem; }
-#nav a[aria-current] { background: var(--studio); color: var(--studio-ink); }
-.today-heading, .weekly-heading { display: flex; align-items: end; justify-content: space-between; gap: .75rem; }
-.today-heading { padding-top: clamp(.35rem, 1.6vw, 1.25rem); }
-.today-heading h1 { font-size: clamp(2.55rem, 5.1vw, 4.6rem); font-weight: 600; line-height: 1.03; letter-spacing: -.045em; text-wrap: initial; }
-.today-date { color: var(--burgundy); font: italic 400 1.05rem/1.2 var(--serif-note); margin-bottom: .5rem; }
+body[data-view='terv'] {
+  --today-panel: #e7eddc;
+  --today-track: #d0d9c7;
+  --today-fill: #426243;
+  --today-accent: #385539;
+}
+:root[data-theme='dark'] body[data-view='terv'] {
+  --today-panel: #1b251e;
+  --today-track: #334639;
+  --today-fill: #c2dc89;
+  --today-accent: #cbdca5;
+}
+.today-heading, .weekly-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.today-heading { padding-top: clamp(.25rem, 1.4vw, 1.15rem); }
+.today-heading h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; line-height: .99; letter-spacing: -.05em; }
+.today-date { color: var(--text-3); font-size: .81rem; font-weight: 550; margin-bottom: .35rem; }
 .today-date::first-letter { text-transform: uppercase; }
-.today-log-link { border-color: var(--studio); background: var(--studio); color: var(--studio-ink); margin-bottom: .14rem; }
-.today-log-link:hover { background: var(--primary-hover); color: #fff; }
-.today-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.1rem; }
-.today-hero { position: relative; isolation: isolate; min-height: 20rem; display: flex; align-items: end; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--text); text-decoration: none; box-shadow: var(--shadow); }
-.today-hero .head-bg { inset: .48rem; width: calc(100% - .96rem); height: calc(100% - .96rem); object-position: center 51%; border-radius: 12px; }
-.today-hero-copy { display: grid; gap: .4rem; width: min(100% - 2rem, 27rem); margin: clamp(.75rem,2vw,1.2rem); padding: clamp(.75rem,2vw,1.15rem); background: var(--hero-paper); border: 1px solid var(--line-2); border-top: 3px solid var(--gold); border-radius: 4px 4px 9px 9px; box-shadow: 0 4px 15px #1c100f30; }
-.today-dinner-empty { position: absolute; z-index: -2; inset: .48rem; border-radius: 12px; background: repeating-linear-gradient(90deg, var(--cloth-thread) 0 1px, transparent 1px 5px), repeating-linear-gradient(0deg, var(--cloth-thread) 0 1px, transparent 1px 5px), var(--warm-bg); }
-.today-dinner-label { color: var(--burgundy); font: italic 400 1.1rem/1.1 var(--serif-note); }
-.today-hero-copy h2 { font: 600 clamp(1.45rem,3.1vw,2.65rem)/1.1 var(--serif); letter-spacing: -.035em; text-wrap: initial; overflow-wrap: anywhere; }
-.today-hero-copy .offer-link { color: inherit; text-decoration: none; }
-.today-hero-copy .offer-link:hover { text-decoration: underline; }
-.today-hero-copy .offer-link .ic { vertical-align: .02em; width: .56em; height: .56em; color: var(--burgundy); }
-.today-dinner-meta { color: var(--text-2); font-size: .76rem; font-weight: 650; }
-.today-dinner-actions { display: flex; flex-wrap: wrap; gap: .18rem .35rem; margin-top: .2rem; }
-.today-dinner-actions .btn { font-size: .79rem; padding-inline: .75rem; }
+.today-log-link { border-radius: 11px; flex: none; }
+.today-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.48fr); grid-template-areas: 'balance dinner' 'meals dinner'; grid-template-rows: auto 1fr; gap: 1rem; align-items: start; }
+.today-hero, .today-progress, .today-meals { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.today-hero, .today-dinner { grid-area: dinner; }
+.today-hero-media { display: block; overflow: hidden; border-radius: 17px 17px 0 0; background: var(--surface); }
+.today-hero-media img { width: 100%; height: clamp(10rem, 21vw, 17rem); object-fit: cover; object-position: center 43%; }
+.today-hero-copy { display: grid; gap: .38rem; padding: clamp(.95rem, 2.1vw, 1.4rem); }
+.today-dinner-kicker { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.today-dinner-label { color: var(--today-accent); font-size: .74rem; font-weight: 700; }
+.today-dinner-kicker > span { color: var(--text-3); font-size: .75rem; white-space: nowrap; }
+.today-dinner-kicker .ic { margin-inline-end: .12rem; }
+.today-hero-copy h2 { font: 600 clamp(1.48rem, 2.6vw, 2.35rem)/1.08 var(--serif); letter-spacing: -.032em; text-wrap: initial; overflow-wrap: anywhere; }
+.today-hero-copy .offer-link { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; color: inherit; text-decoration: none; }
+.today-hero-copy .offer-link:hover > span:first-child { text-decoration: underline; }
+.offer-arrow { width: 2.05rem; height: 2.05rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--today-accent); font-size: .9rem; }
+.today-dinner-meta { color: var(--text-3); font-size: .77rem; }
+.today-dinner-actions { display: flex; flex-wrap: wrap; gap: .25rem .4rem; margin-top: .35rem; }
+.today-dinner-actions .btn { font-size: .82rem; padding-inline: .85rem; border-radius: 10px; }
+.today-dinner-actions .btn-quiet { text-decoration: underline; text-underline-offset: .25em; }
 .dinner-picker { display: grid; gap: .8rem; }
 .dinner-current { display: grid; gap: .15rem; padding: .7rem; border-radius: 9px; background: var(--studio-wash); }
 .dinner-current span, .dinner-buy { color: var(--text-3); font-size: .82rem; }
 .dinner-picklist .dinner-buy, .dinner-picklist .have { margin-top: .15rem; }
 .dinner-more summary { padding: .5rem 0; cursor: pointer; font-weight: 650; }
-.today-progress, .today-meals { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(.9rem, 2.25vw, 1.55rem); display: grid; gap: .9rem; align-content: start; }
-.today-progress { border-top: 3px solid var(--gold); }
+.today-progress, .today-meals { padding: clamp(.95rem, 2.25vw, 1.5rem); display: grid; gap: .85rem; align-content: start; }
+.today-progress { grid-area: balance; background: var(--today-panel); }
+.today-progress > h2 { font: 650 .84rem/1.35 var(--sans); color: var(--today-accent); }
 .today-progress-title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.today-progress-title h2 { font-size: clamp(1.28rem,2.4vw,1.8rem); letter-spacing: -.04em; }
-.today-progress-title > a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--line-2); border-radius: 50%; text-decoration: none; color: var(--text); }
-.today-progress-title > a:hover { background: var(--surface); }
+.today-progress-title h2 { font-size: clamp(1.28rem, 2.4vw, 1.8rem); letter-spacing: -.04em; }
 .today-progress-title > span { font-size: .75rem; color: var(--text-3); font-weight: 650; text-align: right; }
-.today-energy { display: flex; align-items: center; gap: clamp(.7rem,2.65vw,1.8rem); }
-.today-ring { width: clamp(6.15rem, 13vw, 8rem); flex: none; aspect-ratio: 1; position: relative; display: grid; place-items: center; }
-.today-ring svg { position: absolute; inset: 0; width: 100%; }
-.today-ring circle { fill: none; stroke: var(--studio-wash); stroke-width: 7px; }
-.today-ring circle.today-ring-fill { stroke: var(--emerald); }
-.today-ring circle.ring-over { stroke: var(--burgundy); }
-.today-ring > div, .today-budget { display: grid; align-content: center; gap: .15rem; }
-.today-ring > div { text-align: center; }
-.today-ring b, .today-budget b { font-size: clamp(1.4rem,3vw,2.3rem); line-height: 1; letter-spacing: -.06em; }
-.today-ring span { font-size: .67rem; color: var(--text-3); }
-.today-budget span { font-size: .86rem; font-weight: 650; color: var(--text-2); }
-.today-budget small { font-size: .74rem; color: var(--text-3); }
+.today-energy { display: grid; gap: .55rem; }
+.today-budget { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .45rem; }
+.today-budget > b { font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 650; line-height: .94; letter-spacing: -.065em; }
+.today-budget > span { font-size: .86rem; font-weight: 600; color: var(--text-2); }
+.today-tracking { display: grid; gap: .32rem; }
+.today-tracking > p { display: flex; justify-content: space-between; gap: .3rem; color: var(--text-3); font-size: .72rem; }
+.today-tracking > p b { color: var(--text); }
+.today-meter { appearance: none; display: block; width: 100%; height: .35rem; overflow: hidden; border: 0; border-radius: 999px; background: var(--today-track); color: var(--today-fill); }
+.today-meter::-webkit-progress-bar { background: var(--today-track); }
+.today-meter::-webkit-progress-value { background: var(--today-fill); border-radius: inherit; }
+.today-meter::-moz-progress-bar { background: var(--today-fill); border-radius: inherit; }
+.today-meter.is-over { --today-fill: var(--burgundy); }
 .today-macros { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
 .today-macros .bar-h { display: grid; gap: .04rem; font-size: .72rem; }
 .today-macros .bar-h b { font-size: .91rem; }
@@ -545,9 +556,9 @@ dialog::backdrop { background: rgb(15 23 42 / .5); }
 .today-macros .bar svg { height: 5px; }
 .today-water { color: var(--text-2); border-top: 1px solid var(--line); padding-top: .65rem; display: flex; justify-content: space-between; align-items: center; gap: .4rem; font-size: .83rem; }
 .today-water > span .ic { color: var(--sapphire); margin-right: .25rem; }
-.today-water .btn, .today-meals .btn { font-size: .75rem; min-height: 2.5rem; padding-inline: .62rem; }
-.today-water .btn { background: var(--studio-wash); border-color: var(--studio-border); }
-.today-meals { gap: .55rem; }
+.today-water .btn, .today-meals .btn { font-size: .78rem; min-height: 2.75rem; padding-inline: .7rem; border-radius: 9px; }
+.today-water .btn { background: transparent; border-color: var(--line-2); }
+.today-meals { grid-area: meals; gap: .55rem; }
 .today-pick { justify-self: start; }
 .today-meals ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .4rem 1rem; }
 .today-meals li { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding-top: .35rem; border-top: 1px solid var(--line); }
@@ -715,21 +726,18 @@ body:is([data-view='menuk'], [data-view='vendegmenu']) .page { grid-template-col
   .cards.catalog-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 620px) {
-  .today-heading { align-items: center; }
-  .today-heading h1 { font-size: clamp(1.9rem, 7.8vw, 3.4rem); max-width: 15ch; }
-  .today-log-link { font-size: .75rem; padding-inline: .55rem; }
-  .today-date { font-size: .9rem; margin-bottom: .32rem; }
-  .today-grid { grid-template-columns: minmax(0,1fr); gap: .7rem; }
-  .today-hero { min-height: 0; border-radius: 17px; }
-  .today-hero:has(.head-bg) { padding-top: 7.6rem; }
-  .today-hero .head-bg { height: 9.5rem; object-position: center 57%; }
-  .today-hero-copy { width: min(100% - 1.5rem, 22rem); gap: .25rem; }
-  .today-progress, .today-meals { border-radius: 17px; }
-  .today-progress { grid-template-columns: minmax(0, 1fr) auto; gap: .6rem .5rem; }
-  .today-progress-title { grid-column: 1/-1; }
-  .today-energy { grid-column: 1/-1; }
-  .today-ring { width: 5.95rem; }
-  .today-macros, .today-water { grid-column: 1/-1; }
+  .today-heading { padding-top: .1rem; }
+  .today-heading h1 { font-size: clamp(2.2rem, 8.5vw, 3rem); }
+  .today-log-link { font-size: .82rem; padding-inline: .78rem; }
+  .today-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'balance' 'dinner' 'meals'; grid-template-rows: auto; gap: .8rem; }
+  .today-progress { grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .66rem; padding: .8rem; }
+  .today-progress > h2 { grid-column: 1; grid-row: 1; }
+  .today-energy { grid-column: 1; grid-row: 2; gap: .4rem; }
+  .today-macros { grid-column: 1 / -1; grid-row: 3; border-top: 1px solid var(--line); padding-top: .4rem; }
+  .today-water { grid-column: 2; grid-row: 1 / 3; align-self: stretch; display: grid; align-content: center; justify-items: end; gap: .25rem; padding: 0 0 0 .65rem; border: 0; border-left: 1px solid var(--line); }
+  .today-water > span { white-space: nowrap; font-size: .75rem; }
+  .today-hero-media img { height: clamp(8.1rem, 37vw, 12.5rem); }
+  .today-hero-copy { padding: .9rem; }
   .library-hero { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); border-radius: 17px; min-height: 10.5rem; }
   .library-hero .head-bg { inset: .4rem .4rem .4rem auto; width: 41%; height: calc(100% - .8rem); border-width: 2px; }
   .library-hero .library-actions { gap: .35rem; }
@@ -784,15 +792,7 @@ body:is([data-view='menuk'], [data-view='vendegmenu']) .page { grid-template-col
 }
 
 
-/* Premium editorial refinement — shared layout, both themes. */
-.top { box-shadow: 0 2px 12px rgb(0 0 0 / .05); }
-.top::after { height: 2px; background: var(--gold); }
-.brand { letter-spacing: -.055em; }
-.today-heading { align-items: center; }
-.today-hero { border-radius: 24px; }
-.today-hero .head-bg { inset: 0; width: 100%; height: 100%; border-radius: 23px; }
-.today-hero-copy { border-radius: 14px; border-top-width: 2px; }
-.today-progress, .today-meals { box-shadow: var(--shadow); }
+/* Receptkártyák és receptszűrők */
 .recipe-tile { border-radius: 18px; transition: box-shadow .18s ease, transform .18s ease; }
 .recipe-tile .card-b { padding: clamp(.85rem, 2vw, 1.2rem); }
 .recipe-tile-text .card-b { padding-top: 2.85rem; }
@@ -803,10 +803,6 @@ body:is([data-view='menuk'], [data-view='vendegmenu']) .page { grid-template-col
   .recipe-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
 }
 @media (max-width: 600px) {
-  .today-heading { flex-wrap: wrap; }
-  .today-heading h1 { font-size: clamp(2.15rem, 9vw, 3rem); }
-  .today-hero { min-height: 18rem; }
-  .today-hero-copy { width: calc(100% - 1.5rem); margin: .75rem; }
   .nav-panel a, .nav-panel button { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
