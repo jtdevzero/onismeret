@@ -1622,7 +1622,7 @@ function viewProfessional() {
   return `<header class="head"><div><p class="eyebrow">Sparhelt · Professional</p><h1>Receptönköltség és árazás</h1><p class="lead">Becsült alapanyagárak, kihozatal és teljes adagonkénti költség.</p></div></header>
   <form id="professional-form" class="panel"><div class="grid2"><label class="field"><span>Recept</span><select name="recipe" required>${recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label>
   ${[['portions','Adagok',10,1,10000,1],['loss','Alapanyagveszteség (%)',0,0,99,0.1],['overhead','Rezsi összesen (Ft)',0,0,100000000,1],['labor','Munkaköltség összesen (Ft)',0,0,100000000,1],['rate','Cél food cost (%)',30,1,100,0.1],['vat','Megadott áfakulcs (%)',0,0,100,0.1]].map(([name,label,value,min,max,step])=>`<label class="field"><span>${label}</span><input name="${name}" type="number" required value="${value}" min="${min}" max="${max}" step="${step}"></label>`).join('')}</div>
-  <button class="btn btn-primary" type="submit">Kalkuláció</button><p class="muted">Az árak becslések. Az áfakulcsot és a költségek nettó/bruttó alapját ellenőrizd; ez nem adótanácsadás.</p></form><section id="professional-result" class="panel" aria-live="polite"></section><section class="panel"><h2>Étlap összeállítása</h2><form id="professional-menu"><label class="field"><span>Étlap címe</span><input name="title" maxlength="100" value="Sparhelt étlap"></label><label class="field"><span>Ételek (több is választható)</span><select name="recipes" multiple size="8" required>${recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" type="submit">Étlap készítése</button></form><div id="professional-menu-result"></div></section>${professionalSuppliers()}`;
+  <label class="field"><span>Árforrás</span><select name="priceSource"><option value="catalog">Adatbázis becsült árai</option><option value="supplier">Legutóbbi rögzített beszállítói árak (hiány esetén becslés)</option></select></label><button class="btn btn-primary" type="submit">Kalkuláció</button><p class="muted">Az árak becslések. Az áfakulcsot és a költségek nettó/bruttó alapját ellenőrizd; ez nem adótanácsadás.</p></form><section id="professional-result" class="panel" aria-live="polite"></section><section class="panel"><h2>Étlap összeállítása</h2><form id="professional-menu"><label class="field"><span>Étlap címe</span><input name="title" maxlength="100" value="Sparhelt étlap"></label><label class="field"><span>Ételek (több is választható)</span><select name="recipes" multiple size="8" required>${recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" type="submit">Étlap készítése</button></form><div id="professional-menu-result"></div></section>${professionalSuppliers()}`;
 }
 document.addEventListener('submit',e=>{
   if(e.target.id!=='professional-form')return;
@@ -1630,8 +1630,8 @@ document.addEventListener('submit',e=>{
   const data=new FormData(e.target), n=k=>Number(data.get(k)), r=byId()[data.get('recipe')], out=document.getElementById('professional-result');
   if(!r||!out)return;
   try {
-    const c=professionalCost({ingredientCost:cost(r),portions:n('portions'),yieldRate:1-n('loss')/100,overhead:n('overhead'),labor:n('labor'),foodCostRate:n('rate')/100,vatRate:n('vat')/100});
-    out.innerHTML=`<h2>${esc(r.name)}</h2><dl class="stats">${[['Teljes költség',ft(c.total)],['Adagköltség',ft(c.costPerServing)],['Nettó eladási ár / adag',ft(c.netPrice)],['Bruttó eladási ár / adag',ft(c.grossPrice)],['Fedezet / adag',ft(c.contribution)],['Fedezeti hányad',num(c.margin*100,1)+'%'],['Food cost',num(c.actualFoodCostRate*100,1)+'%']].map(([label,value])=>`<div class="stat"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+    const priced=professionalIngredientCost(r,data.get('priceSource')); const c=professionalCost({ingredientCost:priced.total,portions:n('portions'),yieldRate:1-n('loss')/100,overhead:n('overhead'),labor:n('labor'),foodCostRate:n('rate')/100,vatRate:n('vat')/100});
+    out.innerHTML=`<h2>${esc(r.name)}</h2><p class="muted">${esc(priced.note)}</p><dl class="stats">${[['Teljes költség',ft(c.total)],['Adagköltség',ft(c.costPerServing)],['Nettó eladási ár / adag',ft(c.netPrice)],['Bruttó eladási ár / adag',ft(c.grossPrice)],['Fedezet / adag',ft(c.contribution)],['Fedezeti hányad',num(c.margin*100,1)+'%'],['Food cost',num(c.actualFoodCostRate*100,1)+'%']].map(([label,value])=>`<div class="stat"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
   } catch {out.textContent='Ellenőrizd a megadott adatokat.';}
 });
 
@@ -1664,3 +1664,11 @@ document.addEventListener('submit',e=>{
  if(!supplier||!ING[ingredient]||!validExpiry(date)||!Number.isFinite(grams)||grams<=0||!Number.isFinite(price)||price<0)return;
  try{const a=supplierRecords();a.push({supplier,ingredient,date,grams,price});localStorage.setItem(SUPPLIER_KEY,JSON.stringify(a));render();}catch{toast('Az árnapló mentése nem sikerült.');}
 });
+
+function professionalIngredientCost(r,source){
+ if(source!=='supplier')return {total:cost(r),note:'Adatbázis becsült alapanyagárai.'};
+ const records=supplierRecords().filter(p=>p.date<=today()&&Number.isFinite(p.price)&&Number.isFinite(p.grams)&&p.grams>0&&p.price>=0).sort((a,b)=>b.date.localeCompare(a.date));
+ let total=0,matched=0;
+ for(const [id,g] of r.items){const p=records.find(x=>x.ingredient===id);if(p){total+=g*p.price/p.grams;matched++;}else total+=costOf([[id,g]],ING);}
+ return {total,note:'Beszállítói árral számolt tételek: '+matched+'/'+r.items.length+'. A többi tétel becsült adatbázisár. Azonos nettó/bruttó áralapot használj.'};
+}
