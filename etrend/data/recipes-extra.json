@@ -13292,5 +13292,4535 @@
     "tags": [
       "buli"
     ]
+  },
+  {
+    "id": "street-mexikoi-csirkes-salatatekercs",
+    "name": "Mexikói ihletésű csirkés salátatekercs",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-mexikoi-csirkes-quinoatal",
+    "name": "Mexikói ihletésű csirkés quinoatál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-gorog-csirkes-salatatekercs",
+    "name": "Görög ihletésű csirkés salátatekercs",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-gorog-csirkes-quinoatal",
+    "name": "Görög ihletésű csirkés quinoatál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-koreai-csirkes-salatatekercs",
+    "name": "Koreai ihletésű csirkés salátatekercs",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-koreai-csirkes-quinoatal",
+    "name": "Koreai ihletésű csirkés quinoatál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-libanoni-csirkes-salatatekercs",
+    "name": "Libanoni ihletésű csirkés salátatekercs",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-libanoni-csirkes-quinoatal",
+    "name": "Libanoni ihletésű csirkés quinoatál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-vietnami-csirkes-salatatekercs",
+    "name": "Vietnámi ihletésű csirkés salátatekercs",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-vietnami-csirkes-quinoatal",
+    "name": "Vietnámi ihletésű csirkés quinoatál",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-olasz-csirkes-salatatekercs",
+    "name": "Olasz ihletésű csirkés salátatekercs",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-olasz-csirkes-quinoatal",
+    "name": "Olasz ihletésű csirkés quinoatál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-indiai-csirkes-salatatekercs",
+    "name": "Indiai ihletésű csirkés salátatekercs",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-indiai-csirkes-quinoatal",
+    "name": "Indiai ihletésű csirkés quinoatál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-marokkoi-csirkes-salatatekercs",
+    "name": "Marokkói ihletésű csirkés salátatekercs",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-marokkoi-csirkes-quinoatal",
+    "name": "Marokkói ihletésű csirkés quinoatál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-japan-csirkes-salatatekercs",
+    "name": "Japán ihletésű csirkés salátatekercs",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-japan-csirkes-quinoatal",
+    "name": "Japán ihletésű csirkés quinoatál",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-thai-csirkes-salatatekercs",
+    "name": "Thai ihletésű csirkés salátatekercs",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-thai-csirkes-quinoatal",
+    "name": "Thai ihletésű csirkés quinoatál",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "csirkemell",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-mexikoi-marhas-salatatekercs",
+    "name": "Mexikói ihletésű marhahúsos salátatekercs",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-mexikoi-marhas-quinoatal",
+    "name": "Mexikói ihletésű marhahúsos quinoatál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-gorog-marhas-salatatekercs",
+    "name": "Görög ihletésű marhahúsos salátatekercs",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-gorog-marhas-quinoatal",
+    "name": "Görög ihletésű marhahúsos quinoatál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-koreai-marhas-salatatekercs",
+    "name": "Koreai ihletésű marhahúsos salátatekercs",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-koreai-marhas-quinoatal",
+    "name": "Koreai ihletésű marhahúsos quinoatál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-libanoni-marhas-salatatekercs",
+    "name": "Libanoni ihletésű marhahúsos salátatekercs",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-libanoni-marhas-quinoatal",
+    "name": "Libanoni ihletésű marhahúsos quinoatál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-vietnami-marhas-salatatekercs",
+    "name": "Vietnámi ihletésű marhahúsos salátatekercs",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-vietnami-marhas-quinoatal",
+    "name": "Vietnámi ihletésű marhahúsos quinoatál",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-olasz-marhas-salatatekercs",
+    "name": "Olasz ihletésű marhahúsos salátatekercs",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-olasz-marhas-quinoatal",
+    "name": "Olasz ihletésű marhahúsos quinoatál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-indiai-marhas-salatatekercs",
+    "name": "Indiai ihletésű marhahúsos salátatekercs",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-indiai-marhas-quinoatal",
+    "name": "Indiai ihletésű marhahúsos quinoatál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-marokkoi-marhas-salatatekercs",
+    "name": "Marokkói ihletésű marhahúsos salátatekercs",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-marokkoi-marhas-quinoatal",
+    "name": "Marokkói ihletésű marhahúsos quinoatál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-japan-marhas-salatatekercs",
+    "name": "Japán ihletésű marhahúsos salátatekercs",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-japan-marhas-quinoatal",
+    "name": "Japán ihletésű marhahúsos quinoatál",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-thai-marhas-salatatekercs",
+    "name": "Thai ihletésű marhahúsos salátatekercs",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-thai-marhas-quinoatal",
+    "name": "Thai ihletésű marhahúsos quinoatál",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "marhadar",
+        140
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-mexikoi-pulykas-salatatekercs",
+    "name": "Mexikói ihletésű pulykás salátatekercs",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-mexikoi-pulykas-quinoatal",
+    "name": "Mexikói ihletésű pulykás quinoatál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-gorog-pulykas-salatatekercs",
+    "name": "Görög ihletésű pulykás salátatekercs",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-gorog-pulykas-quinoatal",
+    "name": "Görög ihletésű pulykás quinoatál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-koreai-pulykas-salatatekercs",
+    "name": "Koreai ihletésű pulykás salátatekercs",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-koreai-pulykas-quinoatal",
+    "name": "Koreai ihletésű pulykás quinoatál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-libanoni-pulykas-salatatekercs",
+    "name": "Libanoni ihletésű pulykás salátatekercs",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-libanoni-pulykas-quinoatal",
+    "name": "Libanoni ihletésű pulykás quinoatál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-vietnami-pulykas-salatatekercs",
+    "name": "Vietnámi ihletésű pulykás salátatekercs",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-vietnami-pulykas-quinoatal",
+    "name": "Vietnámi ihletésű pulykás quinoatál",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-olasz-pulykas-salatatekercs",
+    "name": "Olasz ihletésű pulykás salátatekercs",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-olasz-pulykas-quinoatal",
+    "name": "Olasz ihletésű pulykás quinoatál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-indiai-pulykas-salatatekercs",
+    "name": "Indiai ihletésű pulykás salátatekercs",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-indiai-pulykas-quinoatal",
+    "name": "Indiai ihletésű pulykás quinoatál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-marokkoi-pulykas-salatatekercs",
+    "name": "Marokkói ihletésű pulykás salátatekercs",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-marokkoi-pulykas-quinoatal",
+    "name": "Marokkói ihletésű pulykás quinoatál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-japan-pulykas-salatatekercs",
+    "name": "Japán ihletésű pulykás salátatekercs",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-japan-pulykas-quinoatal",
+    "name": "Japán ihletésű pulykás quinoatál",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-thai-pulykas-salatatekercs",
+    "name": "Thai ihletésű pulykás salátatekercs",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-thai-pulykas-quinoatal",
+    "name": "Thai ihletésű pulykás quinoatál",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "darpulyka",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel vagy morzsold szét a húst, pirítsd meg az olajon és süsd teljesen át.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-mexikoi-tofus-salatatekercs",
+    "name": "Mexikói ihletésű tofus salátatekercs",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-mexikoi-tofus-quinoatal",
+    "name": "Mexikói ihletésű tofus quinoatál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-gorog-tofus-salatatekercs",
+    "name": "Görög ihletésű tofus salátatekercs",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-gorog-tofus-quinoatal",
+    "name": "Görög ihletésű tofus quinoatál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-koreai-tofus-salatatekercs",
+    "name": "Koreai ihletésű tofus salátatekercs",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-koreai-tofus-quinoatal",
+    "name": "Koreai ihletésű tofus quinoatál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-libanoni-tofus-salatatekercs",
+    "name": "Libanoni ihletésű tofus salátatekercs",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-libanoni-tofus-quinoatal",
+    "name": "Libanoni ihletésű tofus quinoatál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-vietnami-tofus-salatatekercs",
+    "name": "Vietnámi ihletésű tofus salátatekercs",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-vietnami-tofus-quinoatal",
+    "name": "Vietnámi ihletésű tofus quinoatál",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-olasz-tofus-salatatekercs",
+    "name": "Olasz ihletésű tofus salátatekercs",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-olasz-tofus-quinoatal",
+    "name": "Olasz ihletésű tofus quinoatál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-indiai-tofus-salatatekercs",
+    "name": "Indiai ihletésű tofus salátatekercs",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-indiai-tofus-quinoatal",
+    "name": "Indiai ihletésű tofus quinoatál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-marokkoi-tofus-salatatekercs",
+    "name": "Marokkói ihletésű tofus salátatekercs",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-marokkoi-tofus-quinoatal",
+    "name": "Marokkói ihletésű tofus quinoatál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-japan-tofus-salatatekercs",
+    "name": "Japán ihletésű tofus salátatekercs",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-japan-tofus-quinoatal",
+    "name": "Japán ihletésű tofus quinoatál",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-thai-tofus-salatatekercs",
+    "name": "Thai ihletésű tofus salátatekercs",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-thai-tofus-quinoatal",
+    "name": "Thai ihletésű tofus quinoatál",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "tofu",
+        160
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Itasd le és kockázd fel a tofut, pirítsd aranybarnára az olajon.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-mexikoi-garnelas-salatatekercs",
+    "name": "Mexikói ihletésű garnélás salátatekercs",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-mexikoi-garnelas-quinoatal",
+    "name": "Mexikói ihletésű garnélás quinoatál",
+    "cuisine": "mexikoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "paprika",
+        100
+      ],
+      [
+        "feketebab",
+        70
+      ],
+      [
+        "limele",
+        10
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a paprikát, add hozzá a főtt babot és a köményt, ízesítsd lime-lével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-gorog-garnelas-salatatekercs",
+    "name": "Görög ihletésű garnélás salátatekercs",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-gorog-garnelas-quinoatal",
+    "name": "Görög ihletésű garnélás quinoatál",
+    "cuisine": "gorog",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "feta",
+        35
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Kockázd fel az uborkát, morzsold rá a fetát, keverd össze oregánóval és citromlével.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-koreai-garnelas-salatatekercs",
+    "name": "Koreai ihletésű garnélás salátatekercs",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-koreai-garnelas-quinoatal",
+    "name": "Koreai ihletésű garnélás quinoatál",
+    "cuisine": "koreai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "gochujang",
+        10
+      ],
+      [
+        "szojaszosz",
+        8
+      ],
+      [
+        "szezammag",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a csíkokra vágott káposztát, add hozzá a gochujangot, szójaszószt és szezámmagot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-libanoni-garnelas-salatatekercs",
+    "name": "Libanoni ihletésű garnélás salátatekercs",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-libanoni-garnelas-quinoatal",
+    "name": "Libanoni ihletésű garnélás quinoatál",
+    "cuisine": "libanoni",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "paradicsom",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "petrezselyem",
+        5
+      ],
+      [
+        "citromle",
+        10
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Kockázd fel a paradicsomot, keverd ki a tahinit citromlével és kevés vízzel, add hozzá a petrezselymet.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-vietnami-garnelas-salatatekercs",
+    "name": "Vietnámi ihletésű garnélás salátatekercs",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-vietnami-garnelas-quinoatal",
+    "name": "Vietnámi ihletésű garnélás quinoatál",
+    "cuisine": "vietnami",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "sargarepa",
+        70
+      ],
+      [
+        "uborka",
+        80
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "frisskoriander",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Vágd vékony csíkokra a répát és uborkát, keverd össze lime-lével és korianderrel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-olasz-garnelas-salatatekercs",
+    "name": "Olasz ihletésű garnélás salátatekercs",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-olasz-garnelas-quinoatal",
+    "name": "Olasz ihletésű garnélás quinoatál",
+    "cuisine": "olasz",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "passata",
+        100
+      ],
+      [
+        "mozzarella",
+        40
+      ],
+      [
+        "bazsalikom",
+        4
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Forrald össze a passatát a megsült fehérjeforrással, add hozzá a mozzarellát és bazsalikomot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-indiai-garnelas-salatatekercs",
+    "name": "Indiai ihletésű garnélás salátatekercs",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-indiai-garnelas-quinoatal",
+    "name": "Indiai ihletésű garnélás quinoatál",
+    "cuisine": "indiai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "spenot",
+        80
+      ],
+      [
+        "gorogjoghurt",
+        50
+      ],
+      [
+        "curry",
+        3
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Fonnyaszd meg a spenótot a curryvel, húzd le a tűzről és keverd hozzá a joghurtot.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-marokkoi-garnelas-salatatekercs",
+    "name": "Marokkói ihletésű garnélás salátatekercs",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-marokkoi-garnelas-quinoatal",
+    "name": "Marokkói ihletésű garnélás quinoatál",
+    "cuisine": "marokkoi",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "csicseri",
+        80
+      ],
+      [
+        "paprika",
+        80
+      ],
+      [
+        "komeny",
+        2
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a paprikát a köménnyel, add hozzá a főtt csicseriborsót.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-japan-garnelas-salatatekercs",
+    "name": "Japán ihletésű garnélás salátatekercs",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-japan-garnelas-quinoatal",
+    "name": "Japán ihletésű garnélás quinoatál",
+    "cuisine": "japan",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "gomba",
+        100
+      ],
+      [
+        "ujhagyma",
+        30
+      ],
+      [
+        "szojaszosz",
+        10
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a gombát és újhagymát, ízesítsd gyömbérrel és szójaszósszal.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
+  },
+  {
+    "id": "street-thai-garnelas-salatatekercs",
+    "name": "Thai ihletésű garnélás salátatekercs",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "salata",
+        90
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Mosd meg a salátaleveleket, oszd el rajtuk a kész tölteléket, hajtsd be a széleket és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "street-thai-garnelas-quinoatal",
+    "name": "Thai ihletésű garnélás quinoatál",
+    "cuisine": "thai",
+    "meals": [
+      "ebed",
+      "vacsora"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "garnela",
+        150
+      ],
+      [
+        "kaposzta",
+        100
+      ],
+      [
+        "mogyorovaj",
+        15
+      ],
+      [
+        "limele",
+        12
+      ],
+      [
+        "gyomber",
+        5
+      ],
+      [
+        "quinoa",
+        45
+      ],
+      [
+        "olivaolaj",
+        7
+      ]
+    ],
+    "steps": [
+      "Tisztítsd meg a garnélát és süsd teljesen át az olajon.",
+      "Pirítsd meg a káposztát, keverd ki a mogyoróvajat lime-lével, gyömbérrel és kevés vízzel.",
+      "Főzd puhára a quinoát a csomagolás szerint, majd tálald a kész feltéttel."
+    ]
   }
 ]
