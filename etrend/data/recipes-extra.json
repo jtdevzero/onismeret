@@ -10162,5 +10162,3135 @@
       "Pirítsd meg a gombát és újhagymát, keverd hozzá a gochujangot és szójaszószt.",
       "Tálald együtt az elkészült összetevőket."
     ]
+  },
+  {
+    "id": "studio-eper-skyr-pohar",
+    "name": "Epres skyrpohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "skyr",
+        200
+      ],
+      [
+        "zabpehely",
+        25
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a skyrt a zabpehellyel és a feltéttel, tálald pohárban."
+    ]
+  },
+  {
+    "id": "studio-eper-turokrem",
+    "name": "Epres túrókrém",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "turo",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        60
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Törd át a túrót, keverd krémesre a joghurttal és a feltéttel."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-eper-zabkasa",
+    "name": "Epres zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 15,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tej",
+        180
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Főzd a zabpelyhet a tejben puhára, majd keverd hozzá a feltétet."
+    ]
+  },
+  {
+    "id": "studio-eper-chiapuding",
+    "name": "Epres chiapuding",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "chiamag",
+        25
+      ],
+      [
+        "mandulatej",
+        180
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a chiamagot a mandulatejjel és a feltéttel, hűtsd négy órán át, majd szórd rá a mandulát."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-eper-joghurtparfe",
+    "name": "Epres joghurtparfé",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        200
+      ],
+      [
+        "dio",
+        20
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Rétegezd pohárba a joghurtot, feltétet és aprított diót."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-eper-cottage-pohar",
+    "name": "Epres cottage pohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "cottage",
+        200
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a cottage sajtot a feltéttel, szórd rá a mandulát."
+    ]
+  },
+  {
+    "id": "studio-eper-zabpalacsinta",
+    "name": "Epres zabpalacsinta",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        70
+      ],
+      [
+        "kokuszolaj",
+        5
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Turmixold össze a zabot, tojást és tejet, süss kis palacsintákat a kókuszolajon, tálald a feltéttel."
+    ]
+  },
+  {
+    "id": "studio-eper-sult-zab",
+    "name": "Epres sült zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        100
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a zabot, tojást, tejet és feltétet, süsd 180 fokon, amíg a közepe megszilárdul."
+    ]
+  },
+  {
+    "id": "studio-eper-feherjeturmix",
+    "name": "Epres fehérjeturmix",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "feherjepor",
+        30
+      ],
+      [
+        "tej",
+        200
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Turmixold simára a tejet, fehérjeport és feltétet."
+    ]
+  },
+  {
+    "id": "studio-eper-fagyasztott-joghurt",
+    "name": "Epres fagyasztott joghurtfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        180
+      ],
+      [
+        "etcsoki",
+        15
+      ],
+      [
+        "eper",
+        100
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a joghurtot és feltétet, kanalazd kis formákba, szórd rá az aprított csokit és fagyaszd meg."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-malna-skyr-pohar",
+    "name": "Málnás skyrpohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "skyr",
+        200
+      ],
+      [
+        "zabpehely",
+        25
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a skyrt a zabpehellyel és a feltéttel, tálald pohárban."
+    ]
+  },
+  {
+    "id": "studio-malna-turokrem",
+    "name": "Málnás túrókrém",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "turo",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        60
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Törd át a túrót, keverd krémesre a joghurttal és a feltéttel."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-malna-zabkasa",
+    "name": "Málnás zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 15,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tej",
+        180
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Főzd a zabpelyhet a tejben puhára, majd keverd hozzá a feltétet."
+    ]
+  },
+  {
+    "id": "studio-malna-chiapuding",
+    "name": "Málnás chiapuding",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "chiamag",
+        25
+      ],
+      [
+        "mandulatej",
+        180
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a chiamagot a mandulatejjel és a feltéttel, hűtsd négy órán át, majd szórd rá a mandulát."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-malna-joghurtparfe",
+    "name": "Málnás joghurtparfé",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        200
+      ],
+      [
+        "dio",
+        20
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Rétegezd pohárba a joghurtot, feltétet és aprított diót."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-malna-cottage-pohar",
+    "name": "Málnás cottage pohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "cottage",
+        200
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a cottage sajtot a feltéttel, szórd rá a mandulát."
+    ]
+  },
+  {
+    "id": "studio-malna-zabpalacsinta",
+    "name": "Málnás zabpalacsinta",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        70
+      ],
+      [
+        "kokuszolaj",
+        5
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Turmixold össze a zabot, tojást és tejet, süss kis palacsintákat a kókuszolajon, tálald a feltéttel."
+    ]
+  },
+  {
+    "id": "studio-malna-sult-zab",
+    "name": "Málnás sült zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        100
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a zabot, tojást, tejet és feltétet, süsd 180 fokon, amíg a közepe megszilárdul."
+    ]
+  },
+  {
+    "id": "studio-malna-feherjeturmix",
+    "name": "Málnás fehérjeturmix",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "feherjepor",
+        30
+      ],
+      [
+        "tej",
+        200
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Turmixold simára a tejet, fehérjeport és feltétet."
+    ]
+  },
+  {
+    "id": "studio-malna-fagyasztott-joghurt",
+    "name": "Málnás fagyasztott joghurtfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        180
+      ],
+      [
+        "etcsoki",
+        15
+      ],
+      [
+        "malna",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a joghurtot és feltétet, kanalazd kis formákba, szórd rá az aprított csokit és fagyaszd meg."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-afonya-skyr-pohar",
+    "name": "Áfonyás skyrpohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "skyr",
+        200
+      ],
+      [
+        "zabpehely",
+        25
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a skyrt a zabpehellyel és a feltéttel, tálald pohárban."
+    ]
+  },
+  {
+    "id": "studio-afonya-turokrem",
+    "name": "Áfonyás túrókrém",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "turo",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        60
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Törd át a túrót, keverd krémesre a joghurttal és a feltéttel."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-afonya-zabkasa",
+    "name": "Áfonyás zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 15,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tej",
+        180
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Főzd a zabpelyhet a tejben puhára, majd keverd hozzá a feltétet."
+    ]
+  },
+  {
+    "id": "studio-afonya-chiapuding",
+    "name": "Áfonyás chiapuding",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "chiamag",
+        25
+      ],
+      [
+        "mandulatej",
+        180
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a chiamagot a mandulatejjel és a feltéttel, hűtsd négy órán át, majd szórd rá a mandulát."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-afonya-joghurtparfe",
+    "name": "Áfonyás joghurtparfé",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        200
+      ],
+      [
+        "dio",
+        20
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Rétegezd pohárba a joghurtot, feltétet és aprított diót."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-afonya-cottage-pohar",
+    "name": "Áfonyás cottage pohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "cottage",
+        200
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a cottage sajtot a feltéttel, szórd rá a mandulát."
+    ]
+  },
+  {
+    "id": "studio-afonya-zabpalacsinta",
+    "name": "Áfonyás zabpalacsinta",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        70
+      ],
+      [
+        "kokuszolaj",
+        5
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Turmixold össze a zabot, tojást és tejet, süss kis palacsintákat a kókuszolajon, tálald a feltéttel."
+    ]
+  },
+  {
+    "id": "studio-afonya-sult-zab",
+    "name": "Áfonyás sült zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        100
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a zabot, tojást, tejet és feltétet, süsd 180 fokon, amíg a közepe megszilárdul."
+    ]
+  },
+  {
+    "id": "studio-afonya-feherjeturmix",
+    "name": "Áfonyás fehérjeturmix",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "feherjepor",
+        30
+      ],
+      [
+        "tej",
+        200
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Turmixold simára a tejet, fehérjeport és feltétet."
+    ]
+  },
+  {
+    "id": "studio-afonya-fagyasztott-joghurt",
+    "name": "Áfonyás fagyasztott joghurtfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        180
+      ],
+      [
+        "etcsoki",
+        15
+      ],
+      [
+        "afonya",
+        90
+      ]
+    ],
+    "steps": [
+      "Mosd meg és csepegtesd le a gyümölcsöt.",
+      "Keverd össze a joghurtot és feltétet, kanalazd kis formákba, szórd rá az aprított csokit és fagyaszd meg."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-kakaopor-skyr-pohar",
+    "name": "Kakaós skyrpohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "skyr",
+        200
+      ],
+      [
+        "zabpehely",
+        25
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Keverd össze a skyrt a zabpehellyel és a feltéttel, tálald pohárban."
+    ]
+  },
+  {
+    "id": "studio-kakaopor-turokrem",
+    "name": "Kakaós túrókrém",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "turo",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        60
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Törd át a túrót, keverd krémesre a joghurttal és a feltéttel."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-kakaopor-zabkasa",
+    "name": "Kakaós zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 15,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tej",
+        180
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Főzd a zabpelyhet a tejben puhára, majd keverd hozzá a feltétet."
+    ]
+  },
+  {
+    "id": "studio-kakaopor-chiapuding",
+    "name": "Kakaós chiapuding",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "chiamag",
+        25
+      ],
+      [
+        "mandulatej",
+        180
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Keverd össze a chiamagot a mandulatejjel és a feltéttel, hűtsd négy órán át, majd szórd rá a mandulát."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-kakaopor-joghurtparfe",
+    "name": "Kakaós joghurtparfé",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        200
+      ],
+      [
+        "dio",
+        20
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Rétegezd pohárba a joghurtot, feltétet és aprított diót."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-kakaopor-cottage-pohar",
+    "name": "Kakaós cottage pohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "cottage",
+        200
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Keverd össze a cottage sajtot a feltéttel, szórd rá a mandulát."
+    ]
+  },
+  {
+    "id": "studio-kakaopor-zabpalacsinta",
+    "name": "Kakaós zabpalacsinta",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        70
+      ],
+      [
+        "kokuszolaj",
+        5
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Turmixold össze a zabot, tojást és tejet, süss kis palacsintákat a kókuszolajon, tálald a feltéttel."
+    ]
+  },
+  {
+    "id": "studio-kakaopor-sult-zab",
+    "name": "Kakaós sült zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        100
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Keverd össze a zabot, tojást, tejet és feltétet, süsd 180 fokon, amíg a közepe megszilárdul."
+    ]
+  },
+  {
+    "id": "studio-kakaopor-feherjeturmix",
+    "name": "Kakaós fehérjeturmix",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "feherjepor",
+        30
+      ],
+      [
+        "tej",
+        200
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Turmixold simára a tejet, fehérjeport és feltétet."
+    ]
+  },
+  {
+    "id": "studio-kakaopor-fagyasztott-joghurt",
+    "name": "Kakaós fagyasztott joghurtfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        180
+      ],
+      [
+        "etcsoki",
+        15
+      ],
+      [
+        "kakaopor",
+        8
+      ]
+    ],
+    "steps": [
+      "Szitáld át a kakaóport.",
+      "Keverd össze a joghurtot és feltétet, kanalazd kis formákba, szórd rá az aprított csokit és fagyaszd meg."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-skyr-pohar",
+    "name": "Mogyoróvajas skyrpohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "skyr",
+        200
+      ],
+      [
+        "zabpehely",
+        25
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Keverd össze a skyrt a zabpehellyel és a feltéttel, tálald pohárban."
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-turokrem",
+    "name": "Mogyoróvajas túrókrém",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "turo",
+        160
+      ],
+      [
+        "gorogjoghurt",
+        60
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Törd át a túrót, keverd krémesre a joghurttal és a feltéttel."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-zabkasa",
+    "name": "Mogyoróvajas zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 15,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tej",
+        180
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Főzd a zabpelyhet a tejben puhára, majd keverd hozzá a feltétet."
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-chiapuding",
+    "name": "Mogyoróvajas chiapuding",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "chiamag",
+        25
+      ],
+      [
+        "mandulatej",
+        180
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Keverd össze a chiamagot a mandulatejjel és a feltéttel, hűtsd négy órán át, majd szórd rá a mandulát."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-joghurtparfe",
+    "name": "Mogyoróvajas joghurtparfé",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        200
+      ],
+      [
+        "dio",
+        20
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Rétegezd pohárba a joghurtot, feltétet és aprított diót."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-cottage-pohar",
+    "name": "Mogyoróvajas cottage pohár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "cottage",
+        200
+      ],
+      [
+        "mandula",
+        15
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Keverd össze a cottage sajtot a feltéttel, szórd rá a mandulát."
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-zabpalacsinta",
+    "name": "Mogyoróvajas zabpalacsinta",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        70
+      ],
+      [
+        "kokuszolaj",
+        5
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Turmixold össze a zabot, tojást és tejet, süss kis palacsintákat a kókuszolajon, tálald a feltéttel."
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-sult-zab",
+    "name": "Mogyoróvajas sült zabkása",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 35,
+    "items": [
+      [
+        "zabpehely",
+        45
+      ],
+      [
+        "tojas",
+        60
+      ],
+      [
+        "tej",
+        100
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Keverd össze a zabot, tojást, tejet és feltétet, süsd 180 fokon, amíg a közepe megszilárdul."
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-feherjeturmix",
+    "name": "Mogyoróvajas fehérjeturmix",
+    "cuisine": "fitnesz",
+    "meals": [
+      "reggeli"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "feherjepor",
+        30
+      ],
+      [
+        "tej",
+        200
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Turmixold simára a tejet, fehérjeport és feltétet."
+    ]
+  },
+  {
+    "id": "studio-mogyorovaj-fagyasztott-joghurt",
+    "name": "Mogyoróvajas fagyasztott joghurtfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "gorogjoghurt",
+        180
+      ],
+      [
+        "etcsoki",
+        15
+      ],
+      [
+        "mogyorovaj",
+        18
+      ]
+    ],
+    "steps": [
+      "Mérd ki és keverd simára a mogyoróvajat.",
+      "Keverd össze a joghurtot és feltétet, kanalazd kis formákba, szórd rá az aprított csokit és fagyaszd meg."
+    ],
+    "tags": [
+      "desszert"
+    ]
+  },
+  {
+    "id": "party-fetas-uborkafalat",
+    "name": "Fetás uborkafalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "uborka",
+        180
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Vágd vastag karikákra az uborkát, oszd el rajta a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-paprikacsonak",
+    "name": "Fetás paprikacsónak",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paprika",
+        180
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Vágd félbe és magozd ki a paprikát, töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-salatatekercs",
+    "name": "Fetás salátatekercs",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "salata",
+        100
+      ],
+      [
+        "sargarepa",
+        60
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Töltsd meg a salátaleveleket a reszelt répával és feltéttel, tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-sult-cukkini",
+    "name": "Fetás sült cukkinifalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "cukkini",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Szeleteld fel a cukkinit, kend meg olajjal, süsd puhára 200 fokon, majd tedd rá a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-padlizsanrolad",
+    "name": "Fetás padlizsánrolád",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Vágd hosszú szeletekre a padlizsánt, olajozd meg és süsd puhára, töltsd meg és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-tojasfalat",
+    "name": "Fetás töltött tojás",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "tojas",
+        120
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Főzd keményre a tojást, hámozd meg, felezd és a sárgáját keverd a feltétbe, töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-paradicsomkosar",
+    "name": "Fetás paradicsomkosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paradicsom",
+        200
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Vágd le a paradicsom tetejét, kanalazd ki a belsejét, keverd a feltéthez és töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-karfiolfalat",
+    "name": "Fetás sült karfiolfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Süsd aranybarnára az olajjal átforgatott karfiolrózsákat 200 fokon, kínáld a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-sargarepa-martogatos",
+    "name": "Fetás répás mártogatós",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Hámozd meg és vágd hasábokra a répát, kínáld a feltéttel mártogatósként."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-fetas-gombakosar",
+    "name": "Fetás sült gombakosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "gomba",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "feta",
+        60
+      ],
+      [
+        "oregano",
+        2
+      ]
+    ],
+    "steps": [
+      "Morzsold össze a fetát az oregánóval.",
+      "Távolítsd el a gombák tönkjét, olajozd meg a kalapokat és süsd át, majd töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-uborkafalat",
+    "name": "Tonhalas uborkafalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "uborka",
+        180
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Vágd vastag karikákra az uborkát, oszd el rajta a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-paprikacsonak",
+    "name": "Tonhalas paprikacsónak",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paprika",
+        180
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Vágd félbe és magozd ki a paprikát, töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-salatatekercs",
+    "name": "Tonhalas salátatekercs",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "salata",
+        100
+      ],
+      [
+        "sargarepa",
+        60
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Töltsd meg a salátaleveleket a reszelt répával és feltéttel, tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-sult-cukkini",
+    "name": "Tonhalas sült cukkinifalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "cukkini",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Szeleteld fel a cukkinit, kend meg olajjal, süsd puhára 200 fokon, majd tedd rá a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-padlizsanrolad",
+    "name": "Tonhalas padlizsánrolád",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Vágd hosszú szeletekre a padlizsánt, olajozd meg és süsd puhára, töltsd meg és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-tojasfalat",
+    "name": "Tonhalas töltött tojás",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "tojas",
+        120
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Főzd keményre a tojást, hámozd meg, felezd és a sárgáját keverd a feltétbe, töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-paradicsomkosar",
+    "name": "Tonhalas paradicsomkosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paradicsom",
+        200
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Vágd le a paradicsom tetejét, kanalazd ki a belsejét, keverd a feltéthez és töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-karfiolfalat",
+    "name": "Tonhalas sült karfiolfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Süsd aranybarnára az olajjal átforgatott karfiolrózsákat 200 fokon, kínáld a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-sargarepa-martogatos",
+    "name": "Tonhalas répás mártogatós",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Hámozd meg és vágd hasábokra a répát, kínáld a feltéttel mártogatósként."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-tonhalas-gombakosar",
+    "name": "Tonhalas sült gombakosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "gomba",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "tonhal",
+        90
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Csepegtesd le a tonhalat és keverd össze a citromlével.",
+      "Távolítsd el a gombák tönkjét, olajozd meg a kalapokat és süsd át, majd töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-uborkafalat",
+    "name": "Csicserikrémes uborkafalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "uborka",
+        180
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Vágd vastag karikákra az uborkát, oszd el rajta a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-paprikacsonak",
+    "name": "Csicserikrémes paprikacsónak",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paprika",
+        180
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Vágd félbe és magozd ki a paprikát, töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-salatatekercs",
+    "name": "Csicserikrémes salátatekercs",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "salata",
+        100
+      ],
+      [
+        "sargarepa",
+        60
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Töltsd meg a salátaleveleket a reszelt répával és feltéttel, tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-sult-cukkini",
+    "name": "Csicserikrémes sült cukkinifalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "cukkini",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Szeleteld fel a cukkinit, kend meg olajjal, süsd puhára 200 fokon, majd tedd rá a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-padlizsanrolad",
+    "name": "Csicserikrémes padlizsánrolád",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Vágd hosszú szeletekre a padlizsánt, olajozd meg és süsd puhára, töltsd meg és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-tojasfalat",
+    "name": "Csicserikrémes töltött tojás",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "tojas",
+        120
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Főzd keményre a tojást, hámozd meg, felezd és a sárgáját keverd a feltétbe, töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-paradicsomkosar",
+    "name": "Csicserikrémes paradicsomkosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paradicsom",
+        200
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Vágd le a paradicsom tetejét, kanalazd ki a belsejét, keverd a feltéthez és töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-karfiolfalat",
+    "name": "Csicserikrémes sült karfiolfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Süsd aranybarnára az olajjal átforgatott karfiolrózsákat 200 fokon, kínáld a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-sargarepa-martogatos",
+    "name": "Csicserikrémes répás mártogatós",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Hámozd meg és vágd hasábokra a répát, kínáld a feltéttel mártogatósként."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-hummuszos-gombakosar",
+    "name": "Csicserikrémes sült gombakosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "gomba",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "csicseri",
+        100
+      ],
+      [
+        "tahini",
+        15
+      ],
+      [
+        "citromle",
+        10
+      ]
+    ],
+    "steps": [
+      "Turmixold krémesre a főtt csicseriborsót a tahinivel és citromlével.",
+      "Távolítsd el a gombák tönkjét, olajozd meg a kalapokat és süsd át, majd töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-uborkafalat",
+    "name": "Füstölt lazacos uborkafalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "uborka",
+        180
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Vágd vastag karikákra az uborkát, oszd el rajta a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-paprikacsonak",
+    "name": "Füstölt lazacos paprikacsónak",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paprika",
+        180
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Vágd félbe és magozd ki a paprikát, töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-salatatekercs",
+    "name": "Füstölt lazacos salátatekercs",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "salata",
+        100
+      ],
+      [
+        "sargarepa",
+        60
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Töltsd meg a salátaleveleket a reszelt répával és feltéttel, tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-sult-cukkini",
+    "name": "Füstölt lazacos sült cukkinifalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "cukkini",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Szeleteld fel a cukkinit, kend meg olajjal, süsd puhára 200 fokon, majd tedd rá a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-padlizsanrolad",
+    "name": "Füstölt lazacos padlizsánrolád",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Vágd hosszú szeletekre a padlizsánt, olajozd meg és süsd puhára, töltsd meg és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-tojasfalat",
+    "name": "Füstölt lazacos töltött tojás",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "tojas",
+        120
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Főzd keményre a tojást, hámozd meg, felezd és a sárgáját keverd a feltétbe, töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-paradicsomkosar",
+    "name": "Füstölt lazacos paradicsomkosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paradicsom",
+        200
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Vágd le a paradicsom tetejét, kanalazd ki a belsejét, keverd a feltéthez és töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-karfiolfalat",
+    "name": "Füstölt lazacos sült karfiolfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Süsd aranybarnára az olajjal átforgatott karfiolrózsákat 200 fokon, kínáld a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-sargarepa-martogatos",
+    "name": "Füstölt lazacos répás mártogatós",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Hámozd meg és vágd hasábokra a répát, kínáld a feltéttel mártogatósként."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-lazacos-gombakosar",
+    "name": "Füstölt lazacos sült gombakosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "gomba",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "fustoltlazac",
+        65
+      ],
+      [
+        "kremsajt",
+        35
+      ]
+    ],
+    "steps": [
+      "Aprítsd fel a füstölt lazacot és keverd össze a krémsajttal.",
+      "Távolítsd el a gombák tönkjét, olajozd meg a kalapokat és süsd át, majd töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-uborkafalat",
+    "name": "Cottage sajtos uborkafalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "uborka",
+        180
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Vágd vastag karikákra az uborkát, oszd el rajta a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-paprikacsonak",
+    "name": "Cottage sajtos paprikacsónak",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paprika",
+        180
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Vágd félbe és magozd ki a paprikát, töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-salatatekercs",
+    "name": "Cottage sajtos salátatekercs",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "salata",
+        100
+      ],
+      [
+        "sargarepa",
+        60
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Töltsd meg a salátaleveleket a reszelt répával és feltéttel, tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-sult-cukkini",
+    "name": "Cottage sajtos sült cukkinifalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "cukkini",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Szeleteld fel a cukkinit, kend meg olajjal, süsd puhára 200 fokon, majd tedd rá a feltétet."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-padlizsanrolad",
+    "name": "Cottage sajtos padlizsánrolád",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "padlizsan",
+        180
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Vágd hosszú szeletekre a padlizsánt, olajozd meg és süsd puhára, töltsd meg és tekerd fel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-tojasfalat",
+    "name": "Cottage sajtos töltött tojás",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 20,
+    "items": [
+      [
+        "tojas",
+        120
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Főzd keményre a tojást, hámozd meg, felezd és a sárgáját keverd a feltétbe, töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-paradicsomkosar",
+    "name": "Cottage sajtos paradicsomkosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "paradicsom",
+        200
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Vágd le a paradicsom tetejét, kanalazd ki a belsejét, keverd a feltéthez és töltsd vissza."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-karfiolfalat",
+    "name": "Cottage sajtos sült karfiolfalat",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "karfiol",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Süsd aranybarnára az olajjal átforgatott karfiolrózsákat 200 fokon, kínáld a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-sargarepa-martogatos",
+    "name": "Cottage sajtos répás mártogatós",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 10,
+    "items": [
+      [
+        "sargarepa",
+        180
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Hámozd meg és vágd hasábokra a répát, kínáld a feltéttel mártogatósként."
+    ],
+    "tags": [
+      "buli"
+    ]
+  },
+  {
+    "id": "party-cottage-gombakosar",
+    "name": "Cottage sajtos sült gombakosár",
+    "cuisine": "fitnesz",
+    "meals": [
+      "snack"
+    ],
+    "time": 30,
+    "items": [
+      [
+        "gomba",
+        200
+      ],
+      [
+        "olivaolaj",
+        8
+      ],
+      [
+        "cottage",
+        120
+      ],
+      [
+        "kapor",
+        3
+      ]
+    ],
+    "steps": [
+      "Keverd össze a cottage sajtot az aprított kaporral.",
+      "Távolítsd el a gombák tönkjét, olajozd meg a kalapokat és süsd át, majd töltsd meg a feltéttel."
+    ],
+    "tags": [
+      "buli"
+    ]
   }
 ]
