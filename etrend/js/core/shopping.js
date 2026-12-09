@@ -39,6 +39,9 @@ export function shoppingList(plan, byId, ing, portions, pantry = new Set(), stoc
     items.push({
       id, name: i.name, cat: i.cat, grams, requiredGrams: e.grams,
       packs, packLabel: i.pack.label, emoji: i.emoji, flagged,
+      purchasedGrams: packs * i.pack.g, surplusGrams: Math.max(0, packs * i.pack.g - missing),
+      stockQuantityUnknown: pantry.has(id) && !flagged && details?.grams == null,
+      surplusFt: Math.max(0, packs * i.pack.g - missing) / i.pack.g * i.pack.ft,
       ft: packs * i.pack.ft, usedFt: (e.grams / i.pack.g) * i.pack.ft,
       have, staple: !!i.staple, uses: [...e.uses],
     });
@@ -67,7 +70,7 @@ export function costSummary(items, meals, portions) {
   const staples = check.reduce((s, i) => s + i.ft, 0);
   const used = items.reduce((s, i) => s + i.usedFt, 0);
   const servings = meals * portions;
-  return { basket, staples, used, perServing: servings ? used / servings : 0, perPortionWeek: portions ? used / portions : 0 };
+  return { basket, staples, used, surplusFt: items.reduce((s,i)=>s+(i.surplusFt || 0),0), unknownStockCount: items.filter(i=>i.stockQuantityUnknown).length, perServing: servings ? used / servings : 0, perPortionWeek: portions ? used / portions : 0 };
 }
 
 /** Beszerzési lehetőségek egy alapanyaghoz: online keresőlinkek és bolti opciók. */
