@@ -341,7 +341,7 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     assert.equal(await dlg.locator('#cook-mode-step').innerText(), RECIPE.steps[0]);
     await dlg.locator('.cook-h button').click();
     await page.waitForFunction(() => !document.querySelector('#dlg[open]'));
-    assert.ok(!(await page.locator('#dlg').evaluate((d) => d.classList.contains('cook-dlg'))));
+    await page.waitForFunction(() => !document.querySelector('#dlg').classList.contains('cook-dlg'));
     assert.match(await page.locator('#recipe-cook').innerText(), /Főzés folytatása/);
     await page.click('#recipe-cook');
     await dlg.waitFor();
