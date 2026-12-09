@@ -24,7 +24,7 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', focus: 'gasztro', listExtras: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    theme: 'light', focus: 'gasztro', listExtras: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -106,6 +106,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     };
   }
   d.favoriteRecipes = strs(raw.favoriteRecipes, (id) => ok.has(id));
+  d.academy = strs(raw.academy, (id) => /^[a-z]{2,12}$/.test(id)).slice(0, 40);
   d.listExtras = strs(raw.listExtras, (id) => ok.has(id)).slice(0, 30);
   d.favoriteDrinks = strs(raw.favoriteDrinks, (id) => drinkIds.has(id));
   if (typeof raw.theme === 'string' && Object.hasOwn(THEMES, raw.theme)) d.theme = raw.theme;
