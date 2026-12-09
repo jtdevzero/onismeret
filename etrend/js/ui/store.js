@@ -32,7 +32,10 @@ export function defaults() {
 export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRecipes = new Map()) {
   const d = defaults();
   if (!raw || typeof raw !== 'object') return d;
-  const numIn = (v, lo, hi, def) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : def);
+  const numIn = (v, lo, hi, def) => {
+    const number = typeof v === 'number' || (typeof v === 'string' && v.trim()) ? Number(v) : NaN;
+    return Number.isFinite(number) && number >= lo && number <= hi ? number : def;
+  };
   const strs = (a, ok) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === 'string' && ok(x)))] : []);
   if (Array.isArray(raw.people) && raw.people.length) {
     d.people = raw.people.slice(0, 8).map((p, i) => ({ name: String(p?.name ?? `${i + 1}. fő`).slice(0, 30), share: numIn(p?.share, 0.25, 3, 1) }));
@@ -44,12 +47,12 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   d.age = numIn(raw.age, 14, 100, d.age);
   d.height = numIn(raw.height, 120, 230, d.height);
   if (raw.sex === 'no' || raw.sex === 'ferfi') d.sex = raw.sex;
-  if (raw.activity in ACTIVITY) d.activity = raw.activity;
-  if (raw.goal in GOALS) d.goal = raw.goal;
+  if (Object.hasOwn(ACTIVITY, raw.activity)) d.activity = raw.activity;
+  if (Object.hasOwn(GOALS, raw.goal)) d.goal = raw.goal;
   const p = raw.profile || {};
   d.profile = {
-    allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),
-    conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
+    allergens: strs(p.allergens, (x) => Object.hasOwn(ALLERGENS, x)), diets: strs(p.diets, (x) => Object.hasOwn(DIETS, x)),
+    conditions: strs(p.conditions, (x) => Object.hasOwn(CONDITIONS, x)), banned: strs(p.banned, (x) => ingIds.has(x)),
   };
   const wasteIds = new Set();
   for (const entry of Array.isArray(raw.foodWaste) ? raw.foodWaste.slice(0, 1000) : []) {

@@ -20,6 +20,8 @@ AI: az étlapfotó, a receptáttekintés és a heti javaslat ugyanazon a Workere
 
 Social: a meglévő Durable Object külön csoportnévtérben tárolja az adatokat. A tagsági kód SHA-256 lenyomata, egyszeri meghívó, tranzakció és revízió védi a csoportírásokat. A közös lista offline várólistája két izolált böngészőprofilon tesztelt. A vendégkártya az URL töredékéből nyílik meg, a csoporttagsághoz külön, visszavonható meghívó kell. 41 egységteszt és Chromium végigjárás.
 
+Böngészős stabilitás: biztonságos környezetben települő service worker, offline recept- és képbetöltés, majd hálózati visszatérés Chromiumban. A hangasszisztens a mikrofon- és hálózati hibákat jelzi, a lépésidőzítőt hangból kezeli. Sérült mentésnél a preferenciamezők szigorúbb típus- és kulcsellenőrzést kapnak.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -44,7 +46,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 18 | Költségoptimalizálás | PARTIAL | Becsült ár és olcsóbb fogások; közös költség- és étrendoptimalizálás nyitott. |
 | 19 | Helyettesítés | PARTIAL | Statikus ötletek; mennyiségi és tápérték-újraszámolás nyitott. |
 | 20 | Adagkalkulátor | TESTED | Recept-, háztartás- és vendégadag. |
-| 21 | Hangvezérelt főzés | PARTIAL | Magyar beszéd és három parancs. Élő mikrofonteszt nyitott. |
+| 21 | Hangvezérelt főzés | TESTED | Magyar lépésváltás, felolvasás és időzítő. Böngészőesemények tesztelve, fizikai mikrofon nyitott. |
 | 22 | Főzési időzítők | IMPLEMENTED | Párhuzamos helyi időzítők és lépésidőzítő. |
 | 23 | Saját szakácskönyvek | IMPLEMENTED | Helyi mentés és törlés. |
 | 24 | Szezonális receptek | TESTED | Közép-európai szezonalitási szabályok. |
@@ -181,6 +183,6 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 155 | Pazarlási statisztika | VERIFIED | Külön pazarlásnapló, hét napos összesítés, hozzáadás, megőrzés és törlés Chromiumban. |
 | 156 | Főzési idő optimalizálása | PARTIAL | Szabadon választható független főzőhelyek, receptenkénti ütemezéssel. Receptlépés-függőség még nincs. |
 | 157 | Étlapfotó-elemzés | BLOCKED | Az étlapfotó-végpont és a teljes mockolt űrlap tesztelt. Éles Worker és OpenAI hozzáférés hiányzik. |
-| 158 | Hangvezérelt asszisztens | PARTIAL | Főzőmód parancsokkal; engedély- és időzítőkezelés hiányos. |
+| 158 | Hangvezérelt asszisztens | TESTED | Magyar indítás és leállítás, engedélyhiba, megszakítás és időzítő. Fizikai mikrofon nyitott. |
 | 159 | Készlet-előrejelzés | TESTED | A készletjelentés kimutatja a mért készletet, a hiányt, a maradékot és az ismeretlen mennyiséget. |
 | 160 | Heti AI-jelentés | TESTED | Helyi jelentés és opcionális, számszerű összesítőből dolgozó AI-kiegészítés. Éles próba függőben. |

@@ -3,6 +3,7 @@ import { createIntelligence } from './intelligence.js';
 import { createProfessional } from './professional.js';
 import { createGroupWorkspace } from './group-workspace.js';
 import { createSocial } from './social.js';
+import { cookVoiceCommand, recognitionMessage } from '../core/voice.js';
 import { macrosOf, targetsFor, fmtAmount, zero, add, energyNeed, costOf, ACTIVITY, GOALS } from '../core/nutrition.js';
 import { violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan } from '../core/plan.js';
@@ -565,7 +566,7 @@ function showCookStep(recipe, index) {
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${esc(recipe.name)}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
     <div class="dlg-b cook-mode">
       <div class="cook-mode-progress"><span>${index + 1} / ${recipe.steps.length}. lépés</span><progress max="${recipe.steps.length}" value="${index + 1}" aria-label="Elkészítési lépés"></progress></div>
-      <p class="cook-mode-step" id="cook-mode-step" tabindex="-1">${esc(step)}</p><div class="acts no-print"><button class="btn" id="chef-read" type="button">Lépés felolvasása</button><button class="btn" id="chef-stop" type="button">Felolvasás leállítása</button><button class="btn" id="chef-voice" type="button">Hangparancs</button></div><p class="muted">Hangparancsok: következő, előző, felolvasás. A beszédfelismerés böngészőfüggő, és külső beszédfelismerő szolgáltatást használhat.</p><p id="chef-status" class="muted" role="status"></p>
+      <p class="cook-mode-step" id="cook-mode-step" tabindex="-1">${esc(step)}</p><div class="acts no-print"><button class="btn" id="chef-read" type="button">Lépés felolvasása</button><button class="btn" id="chef-stop" type="button">Felolvasás leállítása</button><button class="btn" id="chef-voice" type="button">Hangparancs</button><button class="btn" id="chef-cancel-voice" type="button" hidden>Figyelés leállítása</button></div><p class="muted">Hangparancsok: következő, előző, felolvasás, időzítő öt perc, időzítő leállítása. A beszédfelismerés böngészőfüggő, és külső beszédfelismerő szolgáltatást használhat.</p><p id="chef-status" class="muted" role="status"></p>
       <div class="cook-timer">${draft.endsAt
         ? `<span><small>Időzítő · ${draft.timerStep + 1}. lépés</small><strong id="cook-timer-display" role="timer" aria-label="Hátralévő idő"></strong></span><button class="btn" data-act="cookTimerClear">${timeLeft(draft.endsAt) ? 'Leállítás' : 'Törlés'}</button>`
         : `<form data-form="cookTimer"><label class="field"><span>Időzítő (perc)</span><input id="cook-minutes" name="minutes" type="number" min="1" max="180" inputmode="numeric" step="1" value="${suggested}" required></label><button class="btn">Indítás</button></form>`}</div>
@@ -1574,7 +1575,7 @@ async function start() {
   addEventListener('hashchange', () => render());
   systemDark.addEventListener('change', applyTheme);
   render();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 start();
 
@@ -1602,6 +1603,10 @@ function cookVoiceStatus(message) {
 document.addEventListener('click', (event) => {
   if (event.target.closest('#chef-read')) chefSpeak();
   if (event.target.closest('#chef-stop')) window.speechSynthesis?.cancel();
+  if (event.target.closest('#chef-cancel-voice')) {
+    chefRecognition?.abort();
+    return cookVoiceStatus('Figyelés leállítva.');
+  }
   const button = event.target.closest('#chef-voice');
   if (!button || chefRecognition) return;
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1610,29 +1615,45 @@ document.addEventListener('click', (event) => {
   const recognition = new Recognition();
   chefRecognition = recognition;
   recognition.lang = 'hu-HU';
+  const off = $('#chef-cancel-voice');
   recognition.onresult = (result) => {
-    if (!button.isConnected || !$('#dlg').open) return;
-    const command = result.results[0][0].transcript.toLocaleLowerCase('hu').trim().replace(/[.!?]+$/, '');
-    if (command === 'felolvasás') return chefSpeak();
-    const direction = { előző: 'previous', következő: 'next' };
-    if (!Object.hasOwn(direction, command)) return cookVoiceStatus('Nem ismert hangparancs.');
-    const step = $(`[data-cook-direction="${direction[command]}"]`);
+    if (chefRecognition !== recognition || !button.isConnected || !$('#dlg').open) return;
+    const command = cookVoiceCommand(result.results?.[0]?.[0]?.transcript);
+    if (!command) return cookVoiceStatus('Nem ismert hangparancs.');
+    if (command.type === 'read') return chefSpeak();
+    if (command.type === 'timer') {
+      const field = $('#cook-minutes');
+      if (!field) return cookVoiceStatus('Már fut vagy lejárt egy időzítő. Előbb töröld.');
+      field.value = command.minutes;
+      field.form.requestSubmit();
+      return cookVoiceStatus('Az időzítő elindult.');
+    }
+    if (command.type === 'cancel') {
+      const stop = $('[data-act=cookTimerClear]');
+      if (!stop) return cookVoiceStatus('Nincs aktív időzítő.');
+      stop.click();
+      return cookVoiceStatus('Az időzítő leállt.');
+    }
+    const step = $(`[data-cook-direction="${command.type}"]`);
     if (step) step.click();
     else cookVoiceStatus('Nincs további lépés ebben az irányban.');
   };
   recognition.onerror = (event) => {
-    if (button.isConnected && event.error !== 'aborted') cookVoiceStatus('A beszédfelismerés nem sikerült.');
+    const message = recognitionMessage(event.error);
+    if (button.isConnected && message) cookVoiceStatus(message);
   };
   recognition.onend = () => {
     if (chefRecognition === recognition) chefRecognition = undefined;
     if (button.isConnected) {
       button.disabled = false;
+      off.hidden = true;
       if ($('#chef-status').textContent === 'Mondd a hangparancsot.') cookVoiceStatus('');
     }
   };
   try {
     recognition.start();
     button.disabled = true;
+    off.hidden = false;
     cookVoiceStatus('Mondd a hangparancsot.');
   } catch {
     chefRecognition = undefined;

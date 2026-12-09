@@ -689,7 +689,7 @@ async function openTab(page, tab) {
   await studio.locator('.catalog-cards [href="#/recept/csirke-brokkoli"]').waitFor();
   await studio.close();
 
-  const photoPage = await browser.newPage();
+  const photoPage = await browser.newPage({ serviceWorkers: 'block' });
   await photoPage.goto(base + '#/recept/csirke-brokkoli');
   const cover = photoPage.locator('.recipe-masthead-photo');
   const image = await cover.getAttribute('src');
@@ -742,7 +742,7 @@ async function openTab(page, tab) {
       headers: { 'Content-Type': 'text/html' },
     });
   });
-  const integrated = await browser.newPage();
+  const integrated = await browser.newPage({ serviceWorkers: 'block' });
   await integrated.route(base + 'data/backend.json', (route) => route.fulfill({ json: { origin: workerOrigin } }));
   await integrated.route(base, (route) => route.fulfill({
     contentType: TYPES['.html'],
@@ -918,6 +918,20 @@ async function openTab(page, tab) {
   await voice.getByRole('button', { name: 'Hangparancs' }).click();
   await voice.evaluate(() => window.etrendVoiceTestSession.onresult({ results: [[{ transcript: 'Előző' }]] }));
   assert.equal(await voice.locator('.cook-mode progress').getAttribute('value'), '1');
+  await voice.getByRole('button', { name: 'Hangparancs' }).click();
+  await voice.evaluate(() => window.etrendVoiceTestSession.onresult({ results: [[{ transcript: 'Időzítő öt perc' }]] }));
+  await voice.getByRole('timer', { name: 'Hátralévő idő' }).waitFor();
+  await voice.getByText('Az időzítő elindult.', { exact: true }).waitFor();
+  await voice.getByRole('button', { name: 'Hangparancs' }).click();
+  await voice.evaluate(() => window.etrendVoiceTestSession.onresult({ results: [[{ transcript: 'időzítő leállítása' }]] }));
+  await voice.getByText('Az időzítő leállt.', { exact: true }).waitFor();
+  await voice.getByRole('button', { name: 'Hangparancs' }).click();
+  await voice.evaluate(() => {
+    window.etrendVoiceTestSession.onerror({ error: 'not-allowed' });
+    window.etrendVoiceTestSession.onend();
+  });
+  await voice.getByText(/A mikrofonengedély hiányzik/).waitFor();
+  assert.ok(await voice.getByRole('button', { name: 'Hangparancs' }).isEnabled());
   await voice.close();
 
   const shortcutPage = await browser.newPage();
@@ -963,6 +977,24 @@ async function openTab(page, tab) {
   await page.click('#dlg [data-act=choose][data-id=tojasos-paprika]');
   assert.equal(await page.locator('.slot-empty').count(), 20);
   await ctx.close();
+
+  // A telepített PWA újratöltése hálózat nélkül, majd visszakapcsolás.
+  const offline = await browser.newContext();
+  const cached = await offline.newPage();
+  await cached.goto(base + '#/recept/csirke-brokkoli');
+  await cached.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  const cachedPhoto = cached.locator('.recipe-masthead-photo');
+  const cachedSource = await cachedPhoto.getAttribute('src');
+  await cached.evaluate((src) => fetch(src), cachedSource);
+  assert.ok(await cached.evaluate(async (src) => Boolean(await caches.match(src)), cachedSource));
+  await offline.setOffline(true);
+  await cached.reload();
+  await cached.getByRole('button', { name: 'Főzőmód' }).waitFor();
+  await cached.waitForFunction(() => document.querySelector('.recipe-masthead-photo')?.naturalWidth > 0);
+  await offline.setOffline(false);
+  await cached.goto(base + '#/receptek');
+  await cached.locator('.recipe-tile').first().waitFor();
+  await offline.close();
 
   await browser.close();
   server.close();
