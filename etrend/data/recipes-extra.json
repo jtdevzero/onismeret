@@ -2451,7 +2451,17 @@
       "A darált pulykát pirítsd meg olajon az apróra vágott fokhagymával és gyömbérrel, és süsd teljesen át.",
       "A lime-levet keverd hozzá a halszószhoz. Az uborkát és a répát vágd gyufaszálra.",
       "A salátaleveleket töltsd meg hússal és zöldségekkel. Locsold meg az öntettel, és tegyél rá koriandert."
-    ]
+    ],
+    "img": {
+      "file": "vietnami-limeos-pulykasalatalevel.webp",
+      "small": "vietnami-limeos-pulykasalatalevel-480.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "Zöld salátalevelek lime-os pulykával, uborkával és répával töltve",
+      "origin": "ai",
+      "generator": "OpenAI képgenerálás",
+      "date": "2026-12-09"
+    }
   },
   {
     "id": "vietnami-tokehal-paradicsomban",
@@ -4924,7 +4934,17 @@
       "Kend a lazacra a mustárt, borsozd, majd 200 fokon süsd, amíg átfő.",
       "A spenótot forgasd át a vajon, amíg összeesik. Sózd és ízesítsd citromlével.",
       "A joghurtot keverd ki aprított kaporral, és tálald a spenót és a lazac mellé."
-    ]
+    ],
+    "img": {
+      "file": "francia-mustaros-lazac.webp",
+      "small": "francia-mustaros-lazac-480.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "Pirított lazacfilé párolt spenóttal és dijoni mártással",
+      "origin": "ai",
+      "generator": "OpenAI képgenerálás",
+      "date": "2026-12-09"
+    }
   },
   {
     "id": "libanoni-citromos-lencsesalata",
@@ -26123,7 +26143,7 @@
   {"id": "oven-potato-leek-terrine", "name": "Pórés burgonyapavé", "cuisine": "francia", "meals": ["vacsora"], "time": 70, "items": [["burgonya", 305], ["pore", 150], ["vaj", 20], ["tejszin", 85], ["parmezan", 28]], "steps": ["Gyaluld vékonyra a burgonyát, és fonnyaszd meg a pórét vajban.", "Préseld szorosan formába a vékony rétegeket, öntsd rá a tejszínt és süsd át. Pihentesd, szeleteld, majd pirítsd meg a szeletek tetejét."]},
   {"id": "oven-spinach-egg-ramekin", "name": "Spenótos tojás sült fokhagymával", "cuisine": "francia", "meals": ["vacsora"], "time": 34, "items": [["spenot", 160], ["tojas", 165], ["fokhagyma", 22], ["tejszin", 70], ["vaj", 12], ["rozskenyer", 60]], "steps": ["Süsd puhára a fokhagymát, törd péppé és fonnyaszd hozzá a spenótot.", "Tegyél mindent egy kis vajazott tálba, öntsd rá a tejszínt és üsd rá a tojást. Vízfürdőben süsd, és kenyérrel tálald."]},
   {"id": "oven-beet-goat-tortilla-pie", "name": "Céklás kecskesajtos mini tortillapite", "cuisine": "amerikai", "meals": ["vacsora"], "time": 45, "items": [["tortilla", 98], ["cekla", 170], ["kecskesajt", 83], ["tojas", 110], ["tej", 70], ["dio", 17]], "steps": ["A céklát reszeld le és röviden párold meg. Bélelj egy kis formát tortillával.", "Töltsd meg céklával és kecskesajttal, öntsd rá a tojásos tejet, szórd meg dióval, majd süsd át."]},
-  {"id": "oven-frittata-potato-asparagus", "name": "Spárgás krumplifrittata", "cuisine": "olasz", "meals": ["vacsora"], "time": 40, "items": [["tojas", 165], ["burgonya", 200], ["sparga", 160], ["parmezan", 29], ["olivaolaj", 12]], "steps": ["Főzd elő a szeletelt burgonyát, majd pirítsd át olajon a spárgával.", "Öntsd rá a felvert tojást, szórd meg parmezánnal és süsd meg 185 °C-on."]},
+  {"id": "oven-frittata-potato-asparagus", "name": "Spárgás krumplifrittata", "cuisine": "olasz", "meals": ["vacsora"], "time": 40, "items": [["tojas", 165], ["burgonya", 200], ["sparga", 160], ["parmezan", 29], ["olivaolaj", 12]], "steps": ["Főzd elő a szeletelt burgonyát, majd pirítsd át olajon a spárgával.", "Öntsd rá a felvert tojást, szórd meg parmezánnal és süsd meg 185 °C-on."], "img": {"file": "oven-frittata-potato-asparagus.webp", "small": "oven-frittata-potato-asparagus-480.webp", "width": 960, "height": 640, "alt": "Sült burgonyás-spárgás frittata öntöttvas serpenyőben", "origin": "ai", "generator": "OpenAI képgenerálás", "date": "2026-12-09"}},
   {"id": "oven-panko-grilled-eggplant", "name": "Pankós padlizsán paradicsomraguval", "cuisine": "olasz", "meals": ["vacsora"], "time": 43, "items": [["padlizsan", 280], ["panko", 40], ["tojas", 110], ["passata", 175], ["mozzarella", 69], ["olivaolaj", 11]], "steps": ["A padlizsánt mártsd tojásba és pankóba, majd olajozott tepsiben süsd ropogósra.", "A szeleteket fektesd a paradicsommártásra, fedd mozzarellával és süsd össze röviden."]},
   {"id": "oven-gratin-fennel-ricotta", "name": "Ricottás sült édeskömény", "cuisine": "olasz", "meals": ["vacsora"], "time": 46, "items": [["edeskom", 275], ["ricotta", 155], ["tojas", 55], ["panko", 26], ["citromle", 15], ["olivaolaj", 10]], "steps": ["Szeleteld az édesköményt és párold félig puhára. Simítsd a formába.", "A ricottát keverd citrommal és tojással, öntsd rá, szórd meg pankóval és süsd meg."]},
   {"id": "oven-ricotta-zucchini-parmesan", "name": "Ricottás cukkinitekercs", "cuisine": "olasz", "meals": ["snack"], "time": 43, "items": [["cukkini", 260], ["ricotta", 152], ["parmezan", 28], ["mandula", 19], ["bazsalikom", 9], ["olivaolaj", 11]], "steps": ["Zöldséghámozóval vágj hosszú cukkinilapokat, és grillezd elő egyenként.", "Töltsd meg bazsalikomos ricottával és felcsavarva süsd össze parmezánnal és aprított mandulával."]},
@@ -26157,6 +26177,6 @@
   {"id": "grain-pepper-rye-egg-toast", "name": "Pirított rozskenyér sült paprikával és buggyantott tojással", "cuisine": "spanyol", "meals": ["reggeli"], "time": 31, "items": [["rozskenyer", 105], ["paprika", 170], ["tojas", 110], ["olajbogyo", 35], ["petrezselyem", 9], ["olivaolaj", 11]], "steps": ["A paprikát süsd meg és húzd le a héját. Pirítsd meg a kenyeret.", "A tojást buggyantsd meg és jól csepegtesd le. Rakd a kenyérre paprikával, olajbogyóval és petrezselyemmel."]},
   {"id": "grain-quinoa-mango-sesame-pudding", "name": "Mangós quinoapuding kókusztejjel", "cuisine": "thai", "meals": ["snack"], "time": 31, "items": [["quinoa", 63], ["kokusztej", 145], ["mango", 160], ["szezammag", 16], ["datolya", 22]], "steps": ["A megöblített quinoát kókusztejben lassan főzd krémesre. A datolyát aprítsd a forró kásába.", "Tálald langyosan vagy hidegen mangókockával és pirított szezámmaggal."], "tags": ["desszert"]},
   {"id": "grain-rye-olive-goatsalad", "name": "Pirított rozsos olívás kecskesajtsaláta", "cuisine": "francia", "meals": ["snack"], "time": 20, "items": [["rozskenyer", 85], ["olajbogyo", 55], ["kecskesajt", 78], ["salata", 100], ["narancs", 100], ["olivaolaj", 9]], "steps": ["Pirítsd meg a rozskenyérkockákat. A salátát és a narancsfiléket rendezd tálra.", "A kenyeret add a salátához, majd tálald tört kecskesajttal, olajbogyóval és kevés olajjal."]},
-  {"id": "libanoni-petrezselymes-tabbouleh", "name": "Libanoni petrezselymes tabbouleh", "cuisine": "libanoni", "meals": ["snack"], "time": 25, "items": [["bulgur", 35], ["petrezselyem", 75], ["paradicsom", 145], ["ujhagyma", 22], ["citromle", 32], ["olivaolaj", 14], ["so", 1], ["bors", 1]], "steps": ["A bulgurt a csomagolás szerinti vízmennyiséggel puhítsd meg. Terítsd tányérra, és várd meg, amíg kihűl.", "A petrezselymet mosd meg, szárítsd le és késsel aprítsd egészen finomra. Kockázd fel a paradicsomot, karikázd fel az újhagymát. A paradicsomot hagyd pár percig szűrőben lecsepegni.", "Forgasd össze a zöldségeket és a petrezselymet a kihűlt bulgurral. Dolgozd össze az olívaolajat a citromlével, sóval és borssal, majd add a salátához. Kóstold meg és frissen tálald."]},
-  {"id": "marokkoi-csirke-tajine-olivaval", "name": "Marokkói csirketajine olívabogyóval és citrommal", "cuisine": "marokkoi", "meals": ["ebed", "vacsora"], "time": 55, "items": [["csirkecomb", 220], ["hagyma", 90], ["fokhagyma", 8], ["zoldborso", 70], ["olajbogyo", 38], ["gyomber", 10], ["komeny", 2], ["pirospaprika", 2], ["alaple", 140], ["citromle", 23], ["frisskoriander", 9], ["olivaolaj", 9]], "steps": ["A csirkecombot töröld szárazra, és forró olívaolajon mindkét oldalát pirítsd meg. Vedd ki, majd az edényben puhítsd üvegesre a felaprított hagymát.", "Add hozzá a zúzott fokhagymát, reszelt gyömbért, köményt és paprikát. Keverd röviden, öntsd fel alaplével és tedd vissza a csirkét. Fedő alatt főzd gyöngyözve, amíg a hús teljesen megpuhul.", "Add hozzá az olívabogyót és a borsót, és főzd tovább addig, amíg a borsó megpuhul. A végén add hozzá a citromlevet és a felaprított koriandert."]}
+  {"id": "libanoni-petrezselymes-tabbouleh", "name": "Libanoni petrezselymes tabbouleh", "cuisine": "libanoni", "meals": ["snack"], "time": 25, "items": [["bulgur", 35], ["petrezselyem", 75], ["paradicsom", 145], ["ujhagyma", 22], ["citromle", 32], ["olivaolaj", 14], ["so", 1], ["bors", 1]], "steps": ["A bulgurt a csomagolás szerinti vízmennyiséggel puhítsd meg. Terítsd tányérra, és várd meg, amíg kihűl.", "A petrezselymet mosd meg, szárítsd le és késsel aprítsd egészen finomra. Kockázd fel a paradicsomot, karikázd fel az újhagymát. A paradicsomot hagyd pár percig szűrőben lecsepegni.", "Forgasd össze a zöldségeket és a petrezselymet a kihűlt bulgurral. Dolgozd össze az olívaolajat a citromlével, sóval és borssal, majd add a salátához. Kóstold meg és frissen tálald."], "img": {"file": "libanoni-petrezselymes-tabbouleh.webp", "small": "libanoni-petrezselymes-tabbouleh-480.webp", "width": 960, "height": 640, "alt": "Petrezselymes bulgursaláta apróra vágott paradicsommal és újhagymával", "origin": "ai", "generator": "OpenAI képgenerálás", "date": "2026-12-09"}},
+  {"id": "marokkoi-csirke-tajine-olivaval", "name": "Marokkói csirketajine olívabogyóval és citrommal", "cuisine": "marokkoi", "meals": ["ebed", "vacsora"], "time": 55, "items": [["csirkecomb", 220], ["hagyma", 90], ["fokhagyma", 8], ["zoldborso", 70], ["olajbogyo", 38], ["gyomber", 10], ["komeny", 2], ["pirospaprika", 2], ["alaple", 140], ["citromle", 23], ["frisskoriander", 9], ["olivaolaj", 9]], "steps": ["A csirkecombot töröld szárazra, és forró olívaolajon mindkét oldalát pirítsd meg. Vedd ki, majd az edényben puhítsd üvegesre a felaprított hagymát.", "Add hozzá a zúzott fokhagymát, reszelt gyömbért, köményt és paprikát. Keverd röviden, öntsd fel alaplével és tedd vissza a csirkét. Fedő alatt főzd gyöngyözve, amíg a hús teljesen megpuhul.", "Add hozzá az olívabogyót és a borsót, és főzd tovább addig, amíg a borsó megpuhul. A végén add hozzá a citromlevet és a felaprított koriandert."], "img": {"file": "marokkoi-csirke-tajine-olivaval.webp", "small": "marokkoi-csirke-tajine-olivaval-480.webp", "width": 960, "height": 640, "alt": "Csirkecomb olívabogyóval és zöldborsóval, terrakotta tajine edényben", "origin": "ai", "generator": "OpenAI képgenerálás", "date": "2026-12-09"}}
 ]

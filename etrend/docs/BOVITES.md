@@ -61,6 +61,17 @@ A recepttár hagyományos fogásokkal is bővíthető. Az automatikus heti terve
 - A szerzőt, a licencet és a Commons-oldal címét az `img` mezőben fel kell tüntetni.
 - Ha nincs jó szabad kép, hagyd el az `img` mezőt: az app ilyenkor színes helykitöltőt mutat.
 
+### Ellenőrzött AI-illusztráció rögzítése
+
+A már vizuálisan átnézett forrásképet a Pillow-t használó eszköz alakítja át két WebP-méretre, és az azonosítóhoz rendeli. Ha az azonosítóhoz már van kép vagy a fájlnév foglalt, a parancs leáll.
+
+```bash
+python3 etrend/docs/prepare_illustration.py RECEPT-ID FORRASKÉP --alt "Az étel leírása" --generator "OpenAI képgenerálás" --date YYYY-MM-DD
+python3 etrend/docs/image_audit.py
+```
+
+A képaudit ellenőrzi a fájltípust, méretet és ujjlenyomatokat, valamint jelzi a SHA-256-egyezést és a dHash alapján közeli találatokat. A vizuális ellenőrzés után állítsd az érintett sorok QA-mezőjét `VISUAL_CHECKED` értékre az IMAGE-MANIFEST nyilvántartásban. Egy módosult fájl új ellenőrzést igényel.
+
 ## Ellenőrzés beküldés előtt
 
 ```bash

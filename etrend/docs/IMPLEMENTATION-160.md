@@ -36,13 +36,15 @@ Készletfelismerés: a hűtőfotóról javasolt alapanyagokat a felhasználó eg
 
 Katalógus: két új, kézzel összeállított ételrecept, a libanoni tabbouleh és a marokkói csirketajine. A hat önálló mártás külön stúdióban van, az 1002 tételes fő receptkatalógustól elkülönítve. 48 egységteszt és Chromium végigjárás.
 
+Második képcsomag: újabb öt vizuálisan ellenőrzött AI-illusztráció. Összesen tíz recepthez került új képsor, ebből kilenc korábban kép nélküli és egy Caprese-csere. 174 recept és 32 ital rendelkezik katalógusképpel. Mind a tíz illusztrációt ellenőrzi a Chromium teszt. A névütközést a receptazonosítóhoz kötött, kizárólag új célfájlokat létrehozó előkészítő eszköz jelzi.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
 |---:|---|---|---|
 | 1 | 1000 minőségi recept | PARTIAL | 1002 egyedi azonosítójú rekord, de 219 recept legalább egy másikkal teljesen azonos elkészítési lépéseket használ. Tételes minőségi QA nyitott. |
 | 2 | 200 italrecept | TESTED | 200 azonosító; katalógusteszt. |
-| 3 | Receptfotók | PARTIAL | 169/1000 recepthez rendelt kép. Az öt új illusztráció vizuálisan ellenőrzött. |
+| 3 | Receptfotók | PARTIAL | 174/1002 recepthez rendelt kép. A tíz új illusztráció vizuálisan és Chromiumban ellenőrzött. |
 | 4 | Alapanyagtörzs | TESTED | 138 strukturált rekord és adatteszt. |
 | 5 | Receptduplikációk | TESTED | Azonosító, név és összetevőlista szerinti ellenőrzés. Tartalmi átfedés külön QA. |
 | 6 | Tápértékvalidáció | PARTIAL | Számított receptmakrók és tesztelt italtartományok. A forrásadatok tételes ellenőrzése nyitott. |
@@ -96,7 +98,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 54 | Optimalizált bevásárlás | TESTED | Mért mennyiség, kiszerelés, árbecslés és idényjelölés szerinti csere. |
 | 55 | 500 alapanyag | PARTIAL | 138/500. |
 | 56 | 2000 recept | PARTIAL | 1002/2000. |
-| 57 | Prémium képek és kártyák | PARTIAL | Kártyák elérhetők; 169 képpel rendelkező recept. |
+| 57 | Prémium képek és kártyák | PARTIAL | Kártyák elérhetők; 174 képpel rendelkező recept. |
 | 58 | Autentikus nemzetközi receptek | PARTIAL | 22 ország és Fitnesz. Autentikusság tételes QA-ja nyitott. |
 | 59 | Megosztott háztartási profil | BLOCKED | Az éles háztartási Worker bekötése hiányzik. |
 | 60 | Többtelefonos Food Match | TESTED | Két elkülönített böngészőprofil szavaz közös fogásokra. Éles tároló bekötése nyitott. |

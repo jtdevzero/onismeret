@@ -736,7 +736,10 @@ async function openTab(page, tab) {
   await photoPage.locator('.recipe-masthead-photo[src^="data:image/"]').waitFor();
   await photoPage.getByRole('button', { name: 'Saját fotó eltávolítása' }).click();
   await photoPage.locator(`.recipe-masthead-photo[src="${image}"]`).waitFor();
-  for (const id of ['caprese-csirke', 'fish-shrimp-ceviche-cooked', 'japan-kaposztas-okonomiyaki', 'kefta-tajine-tojassal', 'meat-pork-panko-bowl']) {
+  const illustrated = [...require('../data/recipes.json'), ...require('../data/recipes-extra.json')]
+    .filter((recipe) => recipe.img?.origin === 'ai').map((recipe) => recipe.id);
+  assert.ok(illustrated.length >= 10);
+  for (const id of illustrated) {
     await photoPage.goto(base + '#/recept/' + id);
     await photoPage.getByText('AI-generált ételillusztráció · OpenAI').waitFor();
     await photoPage.waitForFunction(() => document.querySelector('.recipe-masthead-photo')?.naturalWidth > 0);
