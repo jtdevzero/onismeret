@@ -1,4 +1,4 @@
-# Étrend Premium kiadási audit
+# SPARHELT Premium kiadási audit
 
 A [#163-as fejlesztési terv](https://github.com/jtdevzero/onismeret/issues/163) pontjai a Premium kiadást követő bővítéssel. A részleges pontokhoz a táblázat megadja, mi érhető el és mi hiányzik.
 
@@ -35,7 +35,7 @@ A [#163-as fejlesztési terv](https://github.com/jtdevzero/onismeret/issues/163)
 | 29 | Közös háztartási profil | **Kód és teszt kész.** Kódos háztartásmegosztás, heti terv, adagok, kamra és saját ételek szinkronja. Éles tároló bekötése hátravan. |
 | 30 | Tablet és desktop optimalizálás | **Ellenőrzött.** Stúdiónavigáció és nézetek 360, 768 és 1280 képponton, mindkét témában. |
 | 31 | Chef Mode | **Ellenőrzött.** Lépésenkénti főzés, hozzávalólista, piszkozat és lépésidőzítő. A beszéd ellenőrzése a 21. pont része. |
-| 32 | Étrend Magazine | **Ellenőrzött.** Profil szerinti tematikus receptválogatások. |
+| 32 | SPARHELT Magazin | **Ellenőrzött.** Profil szerinti tematikus receptválogatások. |
 | 33 | Restaurant at Home | **Ellenőrzött.** Három fogás és vendégszám megadása, hozzávalók, költség és italpárosítás. |
 | 34 | Food Match | **Ellenőrzött.** Két egymást követő választás egy készüléken, közös találatokkal. |
 | 35 | Home Bar | **Részleges.** Menthető italalap-készlet és szűrés. Az összes italhozzávaló szerinti készletellenőrzés hiányzik. |

@@ -16,8 +16,8 @@ const source = (string) => {
 
 export function configureCloud(value) { origin = backendOrigin(value); }
 
-const access = () => '<label class="field"><span>Étrend szerver-hozzáférés</span><input name="access" type="password" maxlength="160" required autocomplete="off"></label>';
-const disabledReason = () => origin ? '' : '<p class="muted" role="status">Az éles Étrend-szerver még nincs bekötve.</p>';
+const access = () => '<label class="field"><span>SPARHELT szerver-hozzáférés</span><input name="access" type="password" maxlength="160" required autocomplete="off"></label>';
+const disabledReason = () => origin ? '' : '<p class="muted" role="status">Az éles SPARHELT-szerver még nincs bekötve.</p>';
 const submit = (label) => `<button class="btn btn-primary"${origin ? '' : ' disabled'}>${label}</button><p class="muted" role="status"></p>`;
 
 export function viewCloudStudio() {
@@ -26,10 +26,10 @@ export function viewCloudStudio() {
     <section class="panel"><h2>AI-séf</h2><form data-cloud="chef">
       <label class="field"><span>Milyen ételt szeretnél készíteni?</span><textarea name="question" maxlength="2000" rows="4" required placeholder="Add meg a rendelkezésre álló alapanyagokat és az esetleges kizárásokat."></textarea></label>
       ${access()}${submit('Receptötlet kérése')}</form><div id="cloud-chef-result"></div></section>
-    <section class="panel"><h2>AI Food Scanner</h2><p>A kép az Étrend szerveréhez és az AI-szolgáltatóhoz kerül. A becsült energiatartományt ellenőrizd az adag lemérésével.</p>
+    <section class="panel"><h2>AI Food Scanner</h2><p>A kép a SPARHELT szerveréhez és az AI-szolgáltatóhoz kerül. A becsült energiatartományt ellenőrizd az adag lemérésével.</p>
       <form data-cloud="scan"><label class="field"><span>Ételfotó</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
       ${access()}${submit('Becslés kérése')}</form><div id="cloud-scan-result"></div></section>
-    <section class="panel"><h2>Külső recept importálása</h2><p>A szerver a konfigurált webhelyek strukturált receptadatait olvassa. Mentés előtt párosítsd a hozzávalókat az Étrend alapanyagaival.</p>
+    <section class="panel"><h2>Külső recept importálása</h2><p>A szerver a konfigurált webhelyek strukturált receptadatait olvassa. Mentés előtt párosítsd a hozzávalókat az SPARHELT alapanyagaival.</p>
       <form data-cloud="import"><label class="field"><span>Receptlink (HTTPS)</span><input name="url" type="url" maxlength="2000" required></label>
       ${access()}${submit('Recept beolvasása')}</form><div id="cloud-import-result"></div></section>
     <section class="panel"><h2>Felhőszinkron és közös háztartás</h2><p>A heti terv, a háztartási adagok, a kamra és a saját receptek titkosított másolata osztható meg. A napló, az egészségi profil és a fotók ezen az eszközön maradnak.</p>
@@ -126,7 +126,7 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
           source: form.dataset.source, time: Number(form.dataset.minutes),
         });
       }
-      if (!origin) throw new Error('Az éles Étrend-szerver még nincs bekötve.');
+      if (!origin) throw new Error('Az éles SPARHELT-szerver még nincs bekötve.');
       notice(form, 'Kérés folyamatban…');
       if (kind === 'sync') {
         const version = session;

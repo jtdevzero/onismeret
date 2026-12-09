@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Étrend webapp build.
+"""SPARHELT webapp build.
 
 A forrás:  src/shell.html (az oldal váza), styles.css, js/ (ES-modulok), data/ (alapanyagok, receptek), assets/, icons/.
 Ez a szkript állítja elő:
@@ -33,13 +33,18 @@ HEAD = f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{content_security_policy()}">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#faf9f5">
-<meta name="description" content="Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel: makrók, kizárások, kamra és bevásárlólista tetszőleges létszámra. Az adataid a készülékeden maradnak.">
-<title>Étrend</title>
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="SPARHELT – digitális gasztronómiai platform: receptfelfedezés, AI-séf, étrendtervezés, konyhai készlet, bár és szakmai eszközök. Az adataid a készülékeden maradnak.">
+<title>SPARHELT</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Étrend">
+<meta name="apple-mobile-web-app-title" content="SPARHELT">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 __PRELOAD__<script type="module" src="js/ui/app.js"></script>
 </head>
@@ -47,7 +52,7 @@ __PRELOAD__<script type="module" src="js/ui/app.js"></script>
 """
 FOOT = "</body>\n</html>\n"
 
-SW = """/* Étrend service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
+SW = """/* SPARHELT service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
 const SHELL = 'etrend-shell-__SHELL__';
 const IMG = 'etrend-img-__IMG__';
@@ -95,7 +100,14 @@ def static_closure(start):
     return sorted(p.relative_to(HERE).as_posix() for p in seen)
 
 
+def build_css():
+    parts = sorted((HERE / 'src' / 'css').glob('*.css'))
+    out = '/* GENERÁLT FÁJL: az etrend/build.py fűzi össze a src/css/*.css fájlokból. Ne szerkeszd kézzel. */\n' + ''.join(p.read_text(encoding='utf-8').rstrip() + '\n' for p in parts)
+    (HERE / 'styles.css').write_text(out, encoding='utf-8')
+
+
 def main():
+    build_css()
     shell_html = (HERE / 'src' / 'shell.html').read_text(encoding='utf-8')
     preload = ''.join(f'<link rel="modulepreload" href="{m}">\n' for m in static_closure(HERE / 'js' / 'ui' / 'app.js'))
     (HERE / 'index.html').write_text(HEAD.replace('__PRELOAD__', preload) + shell_html.rstrip() + '\n' + FOOT, encoding='utf-8')
@@ -109,7 +121,7 @@ def main():
             .replace('__IMG__', digest(sorted((HERE / 'assets' / 'img').glob('*.webp'))))
             .replace('__LIST__', json.dumps(['./'] + shell, indent=0, ensure_ascii=False)))
     (HERE / 'sw.js').write_text(sw, encoding='utf-8')
-    print('etrend: index.html és sw.js kész')
+    print('sparhelt: styles.css, index.html és sw.js kész')
 
 
 if __name__ == '__main__':

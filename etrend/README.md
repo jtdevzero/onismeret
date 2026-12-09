@@ -1,4 +1,4 @@
-# Étrend
+# SPARHELT (korábban Étrend)
 
 Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel. Az alapfunkciók a böngészőben futnak, az app telepíthető (PWA) és offline is működik. Az opcionális szerverfunkciók külön bekötést igényelnek. [Étrend szerver](worker/README.md)
 
@@ -28,7 +28,7 @@ Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú r
 | `src/shell.html`, `styles.css` | az oldal váza és a stílus |
 | `build.py` | ebből készül az `index.html` és az `sw.js` (ezeket ne szerkeszd kézzel) |
 
-A dizájnötletek és a kapcsolódó pull requestek az [Étrend tervei](docs/TERVEK.md) oldalon találhatók. A prémium fejlesztési pontok állapota a [kiadási auditban](docs/PREMIUM-AUDIT.md) olvasható.
+A dizájnötletek és a kapcsolódó pull requestek az [SPARHELT tervei](docs/TERVEK.md) oldalon találhatók. A prémium fejlesztési pontok állapota a [kiadási auditban](docs/PREMIUM-AUDIT.md) olvasható.
 
 Az **Országmenük** a Recepttárból érhetők el. Országonként egy háromfogásos menüt menthetsz, a főfogáshoz ajánlott italok a Bárból nyithatók meg. Az esti témát a Menüben kapcsolhatod, a Profilban a rendszer témáját is követheted. A receptlap nyomtatható, a katalógusrecept linkje közvetlenül másolható. A félbehagyott Tányér újratöltés után is folytatható.
 
