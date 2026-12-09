@@ -724,6 +724,26 @@ async function openTab(page, tab) {
   await studio.locator('.atlas-map a[aria-label="Olaszország"]').press('Enter');
   await studio.getByRole('heading', { name: 'Olaszország' }).waitFor();
   assert.equal(await studio.getByRole('link', { name: 'Receptek megnyitása' }).getAttribute('href'), '#/receptek/olasz');
+  await studio.goto(base + '#/menustudio/dining');
+  const menuStudio = studio.locator('[data-experience-form]');
+  assert.equal(await menuStudio.locator('[name=recipe]').count(), 5);
+  await menuStudio.locator('[name=count]').selectOption('7');
+  assert.equal(await menuStudio.locator('[name=recipe]').count(), 7);
+  await menuStudio.locator('[name=title]').fill('Hétfogásos próba');
+  await menuStudio.getByRole('button', { name: 'Menü mentése' }).click();
+  await studio.locator('#experience-print').getByRole('heading', { name: 'Hétfogásos próba' }).waitFor();
+  await studio.reload();
+  await studio.getByRole('button', { name: 'Hétfogásos próba', exact: true }).click();
+  assert.equal(await studio.locator('#experience-print > ol li').count(), 7);
+  await studio.getByRole('link', { name: 'Degusztációs menü', exact: true }).click();
+  await studio.getByRole('heading', { name: 'Degusztációs menü', exact: true }).waitFor();
+  assert.equal(await menuStudio.locator('[name=scale]').inputValue(), '0.5');
+  for (const studioName of ['Brunch Studio', 'Street Food Festival', 'Ünnepi menük']) {
+    await studio.getByRole('link', { name: studioName, exact: true }).click();
+    await studio.getByRole('heading', { name: studioName, exact: true }).waitFor();
+    await menuStudio.getByRole('button', { name: 'Menü előnézete' }).click();
+    assert.equal(await studio.locator('#experience-print > ol li').count(), 3);
+  }
   await studio.goto(base + '#/homebar');
   await studio.locator('[data-bar-stock=gin]').check();
   await studio.getByText('Tom Collins', { exact: true }).waitFor();
@@ -945,6 +965,24 @@ async function openTab(page, tab) {
   await owner.workspace.getByText('A hozzáférést visszavontad.').waitFor();
   await guest.workspace.getByRole('button', { name: 'Frissítés' }).click();
   await guest.workspace.getByText('Ehhez a csoporthoz nincs hozzáférésed.').waitFor();
+  await owner.page.goto(base + '#/professional');
+  const sourcePrice = owner.page.locator('#professional-supplier');
+  await sourcePrice.locator('[name=supplier]').fill('Közös próbaár');
+  await sourcePrice.locator('[name=ingredient]').selectOption('csirkemell');
+  await sourcePrice.locator('[name=grams]').fill('500');
+  await sourcePrice.locator('[name=price]').fill('1200');
+  await sourcePrice.getByRole('button', { name: 'Ár rögzítése' }).click();
+  const professionalSync = owner.page.locator('[data-cloud=professional-sync]');
+  await professionalSync.getByRole('button', { name: 'Új Professional kód' }).click();
+  const code = await professionalSync.locator('[name=code]').inputValue();
+  await professionalSync.getByRole('button', { name: 'Professional mentés küldése' }).click();
+  await owner.page.getByText('A Professional mentés titkosítva felkerült.').waitFor();
+  await guest.page.goto(base + '#/professional');
+  const restore = guest.page.locator('[data-cloud=professional-sync]');
+  await restore.locator('[name=code]').fill(code);
+  guest.page.once('dialog', (dialog) => dialog.accept());
+  await restore.getByRole('button', { name: 'Professional mentés beolvasása' }).click();
+  await guest.page.getByRole('row').filter({ hasText: 'Közös próbaár' }).waitFor();
   await owner.context.close();
   await guest.context.close();
 

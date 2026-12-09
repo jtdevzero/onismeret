@@ -1,4 +1,4 @@
-import { backendOrigin, decryptHousehold, encryptHousehold, householdKeys, newHouseholdCode } from '../core/cloud.js';
+import { backendOrigin, decryptHousehold, encryptHousehold, householdKeys, newHouseholdCode, professionalKeys } from '../core/cloud.js';
 import { $, esc } from './dom.js';
 
 const householdFields = ['people', 'plan', 'pantry', 'pantryDetails', 'checked', 'custom'];
@@ -6,6 +6,7 @@ let origin;
 let revision = null;
 let keys;
 let session = 0;
+const professionalRevisions = new Map();
 const notice = (form, message) => { if (form.isConnected) $('[role=status]', form).textContent = message; };
 const source = (string) => {
   try {
@@ -29,6 +30,17 @@ export function intelligenceCloudForm(kind, fields = '') {
   return `<details class="panel"><summary>${title}</summary><p>${notice}</p>${disabledReason()}
     <form data-cloud="${kind}">${fields}${access()}${submit('AI-elemzés kérése')}</form>
     <div id="cloud-${kind}-result" aria-live="polite"></div></details>`;
+}
+
+export function professionalCloudForm() {
+  const button = (label, action) => `<button class="btn" type="submit" name="action" value="${action}"${origin ? '' : ' disabled'}>${label}</button>`;
+  return `<section class="panel"><h2>Titkosított Professional mentés</h2>
+    <p>A saját kóddal védett mentés az árnaplót, az étlapokat és a konyhai feladatállapotokat tartalmazza.</p>${disabledReason()}
+    <form data-cloud="professional-sync"><label class="field"><span>Professional mentési kód</span>
+      <input name="code" type="password" maxlength="43" required autocomplete="off"></label>
+      <div class="acts"><button class="btn" type="button" data-new-cloud-code>Új Professional kód</button>
+        ${button('Professional mentés beolvasása', 'pull')}${button('Professional mentés küldése', 'push')}</div>
+      <p class="muted" role="status"></p></form></section>`;
 }
 
 export function viewCloudStudio() {
@@ -69,8 +81,7 @@ async function request(path, { method = 'POST', token, data } = {}) {
   });
   const result = await response.json();
   if (!response.ok) {
-    if (response.status === 409) revision = null;
-    throw new Error(typeof result.error === 'string' ? result.error : 'A kérés sikertelen.');
+    throw Object.assign(new Error(typeof result.error === 'string' ? result.error : 'A kérés sikertelen.'), { status: response.status });
   }
   return result;
 }
@@ -113,19 +124,20 @@ function showImport(target, recipe, ingredients) {
 
 export function forgetCloudHousehold() { keys = null; revision = null; session++; }
 
-export function initCloudStudio({ getState, applyHousehold, getIngredients, saveRecipe, getAIRecipe, getAIReport, addPantry }) {
+export function initCloudStudio({ getState, applyHousehold, getIngredients, saveRecipe, getAIRecipe, getAIReport, addPantry, getProfessionalBackup, applyProfessionalBackup }) {
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('#cloud-code');
+    const button = event.target.closest('#cloud-code,[data-new-cloud-code]');
     if (!button) return;
     if (!globalThis.crypto?.subtle) return notice(button.form, 'A titkosításhoz HTTPS szükséges.');
-    if (button.form.elements.code.value && !confirm('Új kódot készítesz egy külön háztartáshoz. Folytatod?')) return;
-    forgetCloudHousehold();
+    const professional = button.form.dataset.cloud === 'professional-sync';
+    if (button.form.elements.code.value && !confirm('Új kódhoz külön mentési hely tartozik. Folytatod?')) return;
+    if (!professional) forgetCloudHousehold();
     const field = button.form.elements.code;
     field.type = 'text';
     field.value = newHouseholdCode();
     field.focus();
     field.select();
-    notice(button.form, 'Őrizd meg a kódot. Ezzel nyitható meg a közös háztartás.');
+    notice(button.form, professional ? 'Őrizd meg a kódot a Professional mentés visszatöltéséhez.' : 'Őrizd meg a kódot. Ezzel nyitható meg a közös háztartás.');
   });
   document.addEventListener('change', async ({ target }) => {
     if (target.name !== 'barcodePhoto' || target.form?.dataset.cloud !== 'barcode' || !globalThis.BarcodeDetector) return;
@@ -176,6 +188,37 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
       }
       if (!origin) throw new Error('Az éles Étrend-szerver még nincs bekötve.');
       notice(form, 'Kérés folyamatban…');
+      if (kind === 'professional-sync') {
+        const input = form.elements.code;
+        const code = String(fields.get('code')).trim();
+        const { token, key } = await professionalKeys(code);
+        const current = () => form.isConnected && input.value.trim() === code;
+        if (!current()) return;
+        try {
+          if (button?.value === 'pull' || !professionalRevisions.has(token)) {
+            const saved = await request('sync', { method: 'GET', token });
+            if (!current()) return;
+            if (saved.revision && button?.value !== 'pull') throw new Error('Küldés előtt olvasd be a Professional mentést.');
+            if (saved.revision) {
+              const backup = await decryptHousehold(saved.ciphertext, key);
+              if (!current()) return;
+              if (!confirm('A felhőmentés lecseréli az ezen az eszközön tárolt Professional adatokat. Folytatod?')) return notice(form, 'A helyi adatok változatlanok.');
+              applyProfessionalBackup(backup);
+            }
+            professionalRevisions.set(token, saved.revision);
+            if (button?.value === 'pull') return notice(form, saved.revision ? 'Professional mentés visszatöltve.' : 'Még nincs Professional mentés ehhez a kódhoz.');
+          }
+          const ciphertext = await encryptHousehold(getProfessionalBackup(), key);
+          if (!current()) return;
+          if (ciphertext.length > 540_000) throw new Error('A Professional mentés túl nagy a felhőbe küldéshez.');
+          const saved = await request('sync', { method: 'PUT', token, data: { ciphertext, revision: professionalRevisions.get(token) } });
+          professionalRevisions.set(token, saved.revision);
+          return notice(form, 'A Professional mentés titkosítva felkerült.');
+        } catch (error) {
+          if (error.status === 409) professionalRevisions.delete(token);
+          throw error;
+        }
+      }
       if (kind === 'sync') {
         const version = session;
         const connection = keys || await householdKeys(fields.get('code').trim());
@@ -247,6 +290,7 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
       if (kind === 'quality' || kind === 'report') target.innerHTML = `<h3>AI-elemzés</h3><p>${esc(result.summary)}</p><ul>${lines(result.actions)}</ul>`;
       notice(form, '');
     } catch (error) {
+      if (kind === 'sync' && error.status === 409) revision = null;
       notice(form, error instanceof Error ? error.message : 'A kérés sikertelen.');
     } finally {
       busy.delete(form);

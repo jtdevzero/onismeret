@@ -985,3 +985,7 @@ h1 { font-size:clamp(2.4rem,5vw,4.2rem); letter-spacing:-.045em; }
 #dlg[data-kitchen-display] .cook-mode-step { font-size: clamp(1.7rem, 5vw, 3.2rem); line-height: 1.24; }
 #dlg[data-kitchen-display] .cook-mode-actions .btn { min-height: 3.4rem; }
 #chef-display[aria-pressed="true"] { background: var(--choice-bg); color: var(--choice-text); }
+
+@media print {
+  body[data-print-section="experience-print"] .page > :not(#experience-output) { display: none !important; }
+}

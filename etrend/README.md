@@ -7,7 +7,7 @@ Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú r
 - **Heti terv:** 7 nap × 4 étkezés, napi és heti makrók a célhoz mérve, automatikus kitöltés a kizárások és a célok szerint. A Mai ajánlat a közép-európai szezonalitást, a kamrát és a kedvenceket veszi figyelembe, és üres ebéd- vagy vacsorahelyre adható.
 - **Napló:** kalóriaszámláló; a tervből egy koppintással, receptből, alapanyagból vagy kézzel beírva naplózható az étel, napi összesítővel, vízfogyasztással és 7 napos diagrammal.
 - **Ma.** A naplózott energia, a makrók, a víz és a mai terv egy nézetben. Innen a tervezett étkezést és egy pohár vizet is közvetlenül naplózhatsz.
-- **Recepttár.** 1000 recept 22 országból és a Fitnesz válogatás. A fotós országválasztó, a Legújabb rendezés és az ékezetfüggetlen kereső segít a böngészésben. A Fotós receptek válogatás ország szerint is szűrhető. A recepteket a találati kártyáról elmentheted, a Főzőmódot a receptlap tetejéről indíthatod.
+- **Recepttár.** 1002 recept 22 országból és a Fitnesz válogatás. A fotós országválasztó, a Legújabb rendezés és az ékezetfüggetlen kereső segít a böngészésben. A Fotós receptek válogatás ország szerint is szűrhető. A recepteket a találati kártyáról elmentheted, a Főzőmódot a receptlap tetejéről indíthatod.
 - **Bár.** 200 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. A Bárkóstoló öt ízvilágban mutat egymás mellett egy alkoholos és egy alkoholmentes italt. Az italok naplózhatók, a bulikalkulátor az alkoholmentes italok megadott arányával számol.
 - **Kamra:** az otthon lévő alapanyagok bejelölése; a receptek aszerint rangsorolódnak, mennyi hiányzik hozzájuk.
 - **Tányér:** saját étel összerakása alapanyagokból, élő makróösszesítéssel; a mentett étel a tervbe is betehető.
@@ -28,7 +28,7 @@ Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú r
 | `src/shell.html`, `styles.css` | az oldal váza és a stílus |
 | `build.py` | ebből készül az `index.html` és az `sw.js` (ezeket ne szerkeszd kézzel) |
 
-A dizájnötletek és a kapcsolódó pull requestek az [Étrend tervei](docs/TERVEK.md) oldalon találhatók. A prémium fejlesztési pontok állapota a [kiadási auditban](docs/PREMIUM-AUDIT.md) olvasható.
+A dizájnötletek és a kapcsolódó pull requestek az [Étrend tervei](docs/TERVEK.md) oldalon találhatók. A fejlesztési pontok és a kiadási ellenőrzések a [160 pontos nyilvántartásban](docs/IMPLEMENTATION-160.md) olvashatók.
 
 Az **Országmenük** a Recepttárból érhetők el. Országonként egy háromfogásos menüt menthetsz, a főfogáshoz ajánlott italok a Bárból nyithatók meg. Az esti témát a Menüben kapcsolhatod, a Profilban a rendszer témáját is követheted. A receptlap nyomtatható, a katalógusrecept linkje közvetlenül másolható. A félbehagyott Tányér újratöltés után is folytatható.
 

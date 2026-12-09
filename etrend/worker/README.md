@@ -37,3 +37,8 @@ A csoportszolgáltatás a telepített Worker és a `data/backend.json` konfigur�
 
 
 A `/v1/fridge` külön, képalapú felismerést végez. A válasz javaslat: a kamra csak a felületen jóváhagyott tételekkel bővül. A `/v1/barcode` ellenőrzi a GTIN ellenőrzőszámát, majd a nyilvános forrásból olvassa a termék nevét, márkáját és kiszerelését. [Open Food Facts API](https://openfoodfacts.github.io/openfoodfacts-server/api/ref-v2/)
+
+
+## Professional mentés
+
+A Professional kézi mentés ugyanazon a verziózott tárolóvégponton működik, saját HKDF névtérrel és külön kóddal. Az árnapló, a mentett étlapok és a technológiai lépések állapotai kerülhetnek bele. Visszatöltéskor a böngésző ellenőrzi a formátumot, majd felhasználói megerősítésre egyetlen helyi mentésben cseréli az adatokat.

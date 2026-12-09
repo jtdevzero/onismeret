@@ -40,6 +40,8 @@ Második képcsomag: újabb öt vizuálisan ellenőrzött AI-illusztráció. Ös
 
 Gasztronómiai atlasz: 22 ország, önálló kulináris összefoglalók, térképes és billentyűzetes választás, országmenüre és receptre kapcsolva. A teljes szakácskönyv nyomtatásra megnyitható. A főzőmód külön nagybetűs konyhai megjelenítést kapott. 49 egységteszt és Chromium végigjárás.
 
+Menüstúdiók: Fine Dining, öt- és hétfogásos menü, degusztáció, brunch, Street Food Festival és ünnepi menü. Az előnézet ismert katalógusárból és vendégszámból számol. A Professional mentés külön kriptográfiai névteret és szűrt adattartalmat használ. A második böngésző ugyanazzal a kóddal visszatöltötte a próbamentést a szimulált Workerről. 51 egységteszt és Chromium végigjárás.
+
 Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy része működik, `IMPLEMENTED` kód és elérhető funkció, `TESTED` célzott automatikus bizonyíték, `VERIFIED` a teljes követelmény végigjárva, `BLOCKED` ismert külső függőség hiányzik.
 
 | # | Követelmény | Állapot | Bizonyíték vagy hiány |
@@ -76,7 +78,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 30 | Tablet és desktop | TESTED | Mindkét téma böngészős túlcsordulás-ellenőrzése 360, 768 és 1280 képponton. |
 | 31 | Chef Studio | IMPLEMENTED | Lépések, alapanyaglista, időzítő és mentett állapot. |
 | 32 | Sparhelt Journal | PARTIAL | Tematikus receptválogatás; önálló szerkesztett cikkek hiányoznak. |
-| 33 | Restaurant at Home | IMPLEMENTED | Három fogás, létszám, költség és italpárosítás. |
+| 33 | Restaurant at Home | TESTED | Háromfogásos házi étterem és tágabb öt- és hétfogásos menüstúdió, adag- és alapanyag-összesítéssel. |
 | 34 | Food Match | IMPLEMENTED | Két játékos egy eszközön. |
 | 35 | Home Bar | PARTIAL | Italalapok készlete; többi hozzávaló kezelése hiányzik. |
 | 36 | Gasztroútlevél | IMPLEMENTED | Konyhák helyi megjelölése. |
@@ -112,7 +114,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 66 | Személyes kezdőlap | IMPLEMENTED | Mai terv, kamra és ajánló. |
 | 67 | Prémium receptoldalak | IMPLEMENTED | Editorial receptlap, fotó, műveletek és tápérték. |
 | 68 | Tálalási útmutatók | TESTED | Tálalási útmutató fókuszpontról és textúrákról, gyakorlati feladattal. |
-| 69 | Menthető vacsoraélmények | PARTIAL | Helyi országmenü és esemény; összetett élményterv hiányzik. |
+| 69 | Menthető vacsoraélmények | VERIFIED | Élményhez illő menü építhető, menthető és később újranyitható. |
 | 70 | Önálló szószreceptek | VERIFIED | Hat önálló, strukturált mártásrecept számított tápértékkel és adagváltással. |
 | 71 | 500 italrecept | PARTIAL | 200/500. |
 | 72 | Kávé- és teakultúra | PARTIAL | Kávés italkatalógus. |
@@ -144,16 +146,16 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 98 | Főzési munkafolyamat | PARTIAL | Receptlépések és időzítők; feladatfüggőségek hiányoznak. |
 | 99 | Ajánlórendszer | TESTED | Kizárások, készlet és szezon mellett az ízlésprofil és a receptértékelések is alakítják az ajánlót. |
 | 100 | Tanuló ízlésprofil | TESTED | A saját értékelések az összetevők preferenciapontjait alakítják. |
-| 101 | Fine Dining Studio | NOT_STARTED | Nincs ilyen munkafolyamat. |
-| 102 | Öt- és hétfogásos menük | NOT_STARTED | A menütervező háromfogásos. |
-| 103 | Degusztációs menük | NOT_STARTED | Nincs dedikált funkció. |
+| 101 | Fine Dining Studio | TESTED | Fine Dining menüstúdió egymást követő fogásokkal és vendégszámmal. |
+| 102 | Öt- és hétfogásos menük | VERIFIED | Az öt- és hétfogásos választó, mentés és újranyitás Chromiumban ellenőrzött. |
+| 103 | Degusztációs menük | TESTED | Degusztációs sor öt vagy hét fogással, 0,25–1 adag/fő skálával. |
 | 104 | Plating Academy | TESTED | Két Plating Academy lecke és ellenőrző kérdés. |
-| 105 | Tematikus vacsoraestek | PARTIAL | Dátumos esemény és háromfogásos menü. |
-| 106 | Street Food Festival | NOT_STARTED | Meglévő receptszűrő, fesztiváltervezés nélkül. |
+| 105 | Tematikus vacsoraestek | TESTED | Tematikus menü elmenthető, és a vendégmeghívó külön Social munkafolyamatból készíthető. |
+| 106 | Street Food Festival | TESTED | Tekercs-, tál- és harmadik állomás összeállítása kis adagokkal. |
 | 107 | Gasztronómiai utazás | TESTED | Térkép, regionális ismertető, országmenü és gasztroútlevél összekapcsolva. |
 | 108 | Szezonális magazin | PARTIAL | Külön szezonális lista és magazinválogatás. |
-| 109 | Brunch Studio | NOT_STARTED | A reggeliválogatás elkülönül. |
-| 110 | Ünnepi menük | NOT_STARTED | Nincs ünnepi menükatalógus. |
+| 109 | Brunch Studio | TESTED | Háromfogásos brunch szerkesztése, vendégre skálázott menüvel. |
+| 110 | Ünnepi menük | TESTED | Ünnepi háromfogásos menü a katalógusból, mentési és nyomtatási lehetőséggel. |
 | 111 | 5000 különböző recept | PARTIAL | 1002/5000. A minőségi ellenőrzés nyitott. |
 | 112 | 1000 italrecept | PARTIAL | 200/1000. |
 | 113 | 1000 ellenőrzött alapanyag | PARTIAL | 138/1000; tételes forrásvalidáció nyitott. |
@@ -163,7 +165,7 @@ Státuszok: `NOT_STARTED` nincs önálló megvalósítás, `PARTIAL` csak egy r�
 | 117 | Bor–étel párosítás | PARTIAL | Általános italajánló. |
 | 118 | Konyhatechnológiai tudástár | TESTED | Konyhai munkafolyamat, szósz, tálalás, sütés és kávé témák az Academyben. |
 | 119 | Nyomtatható szakácskönyv | VERIFIED | A teljes könyv egyadagos hozzávalókkal és elkészítéssel, külön nyomtatási előnézetben. |
-| 120 | Professzionális food cost | PARTIAL | Nettósított árak, külön veszteség és fedezet. Üzemi, többfelhasználós használat nyitott. |
+| 120 | Professzionális food cost | PARTIAL | Nettósított helyi költségmodell és elkülönített titkosított Professional mentés tesztelt mockolt tárolóval. Éles üzemi próba nyitott. |
 | 121 | Gasztronómiai profil | VERIFIED | Helyi ízlésprofil és ajánló, működő űrlap és böngészős teszt. |
 | 122 | Kedvenc ízek és alapanyagok | VERIFIED | Ízvilág és legfeljebb 25 kedvenc alapanyag menthető. |
 | 123 | Ízlésfelmérés | TESTED | Öt ízvilágot lefedő ízlésfelmérés változtatja az ajánlásokat. |

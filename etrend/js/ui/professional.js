@@ -4,9 +4,9 @@ import { netPricePerKg, professionalAllergens, professionalCost, PROFESSIONAL_AL
 import { $, esc, num, toast } from './dom.js';
 import { validExpiry } from './store.js';
 
-const SUPPLIER_KEY = 'sparhelt.professional.prices.v1';
-const MENU_KEY = 'sparhelt.professional.menus.v1';
-const WORKFLOW_KEY = 'sparhelt.professional.workflow.v1';
+import { MENU_KEY, SUPPLIER_KEY, WORKFLOW_KEY, readProfessionalValue as readLocal, sanitizeProfessionalBackup, storeProfessionalBackup, storeProfessionalValue } from './professional-storage.js';
+import { professionalCloudForm } from './cloud-studio.js';
+
 const ALLERGEN_SOURCE = 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj';
 const statusNames = { present: 'Jelölt', 'cross-contact': 'Nyomokban előfordulhat', unknown: 'Nincs adat' };
 const basisNames = { net: 'Nettó', gross: 'Bruttó', unknown: 'Ismeretlen áralap' };
@@ -14,17 +14,9 @@ const selectOption = (id, name, selected) => `<option value="${esc(id)}"${id ===
 const numberField = (name, label, value, min, max, step = 1) =>
   `<label class="field"><span>${label}</span><input name="${name}" type="number" required value="${value}" min="${min}" max="${max}" step="${step}"></label>`;
 
-function readLocal(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) || [];
-  } catch {
-    return [];
-  }
-}
-
 function persist(key, rows) {
   try {
-    localStorage.setItem(key, JSON.stringify(rows));
+    storeProfessionalValue(key, rows);
     return true;
   } catch {
     toast('A Professional adatok mentése nem sikerült.');
@@ -153,7 +145,7 @@ export function createProfessional({ getRecipes, getIngredients, today, root }) 
         <div class="acts"><button class="btn" type="submit">Étlap előnézete</button>
         <button class="btn btn-primary" type="submit" name="save" value="yes">Étlap mentése</button>
         <button class="btn btn-quiet" type="reset">Új étlap</button></div></form>
-        <div id="professional-menu-result" aria-live="polite"></div>${savedMenuView()}</section>${suppliersView()}`;
+        <div id="professional-menu-result" aria-live="polite"></div>${savedMenuView()}</section>${suppliersView()}${professionalCloudForm()}`;
   }
 
   function workflowRows(recipe) {
@@ -357,5 +349,16 @@ export function createProfessional({ getRecipes, getIngredients, today, root }) 
     }
   });
 
-  return { view };
+  function getBackup() {
+    const saved = readLocal(WORKFLOW_KEY);
+    return sanitizeProfessionalBackup({ v: 1, prices: supplies(), menus: menus(), workflow: Array.isArray(saved) ? {} : saved },
+      getRecipes(), getIngredients(), Date.now());
+  }
+
+  function applyBackup(raw) {
+    const backup = sanitizeProfessionalBackup(raw, getRecipes(), getIngredients(), Date.now());
+    storeProfessionalBackup(backup);
+  }
+
+  return { view, getBackup, applyBackup };
 }

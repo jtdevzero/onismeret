@@ -72,3 +72,18 @@ test('professional workflow keeps the original timer across edits and rejects br
   const finished = updateTask(extended, { minutes: 8, state: 'done' }, now + 180_000);
   assert.equal(remainingTaskMinutes(finished, now + 180_000), null);
 });
+
+test('professional backups exclude private data and use a separate cryptographic namespace', async () => {
+  const { householdKeys, professionalKeys, encryptHousehold, decryptHousehold, newHouseholdCode } = await import('../js/core/cloud.js');
+  const { sanitizeProfessionalBackup } = await import('../js/ui/professional-storage.js');
+  const code = newHouseholdCode();
+  const household = await householdKeys(code);
+  const professional = await professionalKeys(code);
+  assert.notEqual(household.token, professional.token);
+  const backup = sanitizeProfessionalBackup({ v: 1, prices: [record], menus: [], workflow: {},
+    log: { private: true }, profile: { weight: 85 } }, {}, ingredients, Date.now());
+  assert.deepEqual(Object.keys(backup), ['v', 'prices', 'menus', 'workflow']);
+  const ciphertext = await encryptHousehold(backup, professional.key);
+  assert.deepEqual(await decryptHousehold(ciphertext, professional.key), backup);
+  await assert.rejects(() => decryptHousehold(ciphertext, household.key));
+});
