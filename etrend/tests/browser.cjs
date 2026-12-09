@@ -190,9 +190,9 @@ async function openTab(page, tab) {
     await openTab(page, 'receptek');
     await page.waitForSelector('.filters');
     const total = await recipeResults(), initialVisible = await page.locator('.card').count();
-    assert.ok(total >= 226 && total > initialVisible);
+    assert.ok(total >= 262 && total > initialVisible);
     await page.selectOption('#sort', 'new');
-    assert.equal(await page.locator('.catalog-cards .card a').first().getAttribute('href'), '#/recept/kapros-turokrem-tokmaggal');
+    assert.equal(await page.locator('.catalog-cards .card a').first().getAttribute('href'), `#/recept/${recipes.at(-1).id}`);
     const tileFavorite = page.locator('.catalog-cards .tile-favorite').first();
     await tileFavorite.click();
     assert.equal(await tileFavorite.getAttribute('aria-pressed'), 'true');
@@ -202,6 +202,10 @@ async function openTab(page, tab) {
     assert.equal(await page.locator('.catalog-cards .card').count(), 0);
     await page.click('#recipe-favorites');
     await page.selectOption('#sort', 'featured');
+    await page.click('#collection-fotos');
+    assert.equal(await recipeResults(), recipes.filter((recipe) => recipe.img).length);
+    assert.equal(await page.locator('.catalog-cards .recipe-tile-text').count(), 0);
+    await page.click('#collection-all');
     await page.click('#recipes-more');
     assert.equal(await page.locator('.card').count(), 2 * initialVisible);
     await page.click('#collection-gyors');

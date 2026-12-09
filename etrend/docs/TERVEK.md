@@ -3,7 +3,7 @@
 ## A mostani frissítés
 
 - A Ma nézet egy helyre hozza a napi egyenleget, a vízbevitelt, az egykoppintásos étkezésnaplózást és a mai ajánlatot.
-- A Recepttár 226 receptre bővült, fotós országválasztóval, közvetlen kedvencmentéssel és Legújabb rendezéssel. A gyors, fehérjedús, növényi és szezonális válogatások országonként is használhatók. A lépésenkénti Főzőmód a receptlap tetejéről nyílik.
+- A Recepttár 262 receptre bővült, fotós országválasztóval, közvetlen kedvencmentéssel és Legújabb rendezéssel. A gyors, fehérjedús, növényi és szezonális válogatások országonként is használhatók. A lépésenkénti Főzőmód a receptlap tetejéről nyílik.
 - A Bárkóstoló mentás, gyömbéres, trópusi, kesernyés és gyümölcsös párokon mutatja meg az italok adagonkénti értékeit.
 - A magazinszerű receptlap egy blokkban mutatja a nyitófotót és a címet. A lépések külön állnak, a heti terv és a napló műveletei a tápérték mellett érhetők el. A receptlap és a mobilos konyhaválasztó kiindulópontja a [#155-ös pull request](https://github.com/jtdevzero/onismeret/pull/155).
 - A Recepttár régiókba rendezett országválasztója megosztható országonkénti nézetet nyit. A Fitnesz külön válogatás.

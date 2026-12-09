@@ -271,8 +271,9 @@ const COLLECTIONS = [
   ['feherje', '30 g+ fehérje', ({ m }) => m.p >= 30],
   ['novenyi', 'Növényi', ({ r }) => !violations(r, { allergens: [], diets: ['vegan'], conditions: [], banned: [] }, ING).length],
   ['szezon', 'Piaci válogatás', ({ r }, seasonal) => r.items.some(([id]) => seasonal.has(id))],
+  ['fotos', 'Fotós receptek', ({ r }) => Boolean(r.img)],
 ];
-const FEATURED_RECIPES = ['pisto-tojassal', 'nizzai-salata', 'hiyayakko-hideg-tofu', 'csirke-tazsin', 'salmorejo-kenyer-nelkul', 'fokhagymas-spanyol-gomba', 'bibimbap', 'cilbir-tojas', 'cukkini-bolognai', 'lomo-saltado-tal', 'pico-de-gallo', 'kachumber-salata', 'brazil-feketebabos-salata'];
+const FEATURED_RECIPES = ['kinai-fokhagymas-uborka', 'bo-luc-lac', 'pisto-tojassal', 'nizzai-salata', 'libanoni-baba-ganoush', 'hiyayakko-hideg-tofu', 'csirke-tazsin', 'nemet-savanyu-kaposztaleves', 'salmorejo-kenyer-nelkul', 'fokhagymas-spanyol-gomba', 'bibimbap', 'cilbir-tojas', 'cukkini-bolognai', 'lomo-saltado-tal', 'pico-de-gallo', 'kachumber-salata', 'brazil-feketebabos-salata'];
 const featuredOrder = new Map(FEATURED_RECIPES.map((id, rank) => [id, rank]));
 
 function viewRecipes() {
