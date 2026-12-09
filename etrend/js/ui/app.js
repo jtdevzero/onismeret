@@ -1647,7 +1647,7 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='professional-menu'){
     e.preventDefault();const d=new FormData(e.target),map=byId(),rs=d.getAll('recipes').map(id=>map[id]).filter(Boolean),out=document.getElementById('professional-menu-result');
     if(!out)return;
-    out.innerHTML=`<article id="professional-print-menu"><h2>${esc(d.get('title')||'Étlap')}</h2>${rs.map(r=>`<section><h3>${esc(r.name)}</h3><p>Rögzített allergének: ${esc(professionalAllergens(r).join(', ')||'Nincs jelölés')}</p></section>`).join('')}<p>Az allergénadatok ellenőrzendők.</p></article><button type="button" class="btn" id="professional-print">Étlap nyomtatása</button>`;
+    out.innerHTML=`<article id="professional-print-menu"><h2>${esc(d.get('title')||'Étlap')}</h2>${rs.map(r=>`<section><h3>${esc(r.name)}</h3><p>Rögzített allergének: ${esc(professionalAllergens(r).join(', ')||'Nincs jelölés')}</p></section>`).join('')}<p>Az allergénadatok ellenőrzendők.</p></article><div class="professional-matrix" style="overflow:auto"><h3>Allergénmátrix – rögzített adatok</h3><table><thead><tr><th>Étel</th>${Object.values(ALLERGENS).map(a=>`<th>${esc(a)}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr><th>${esc(r.name)}</th>${Object.values(ALLERGENS).map(a=>`<td>${professionalAllergens(r).includes(a)?'Jelölt':'Nincs adat'}</td>`).join('')}</tr>`).join('')}</tbody></table><p>Nem teljes körű allergénnyilatkozat; a jelölés hiánya nem igazolja az allergénmentességet.</p></div><button type="button" class="btn" id="professional-print">Étlap nyomtatása</button>`;
   }
 });
 document.addEventListener('click',e=>{if(e.target.closest('#professional-print'))window.print();});
