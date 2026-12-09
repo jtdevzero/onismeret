@@ -33,13 +33,13 @@ HEAD = f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{content_security_policy()}">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#f4efe5">
 <meta name="description" content="Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel: makrók, kizárások, kamra és bevásárlólista tetszőleges létszámra. Az adataid a készülékeden maradnak.">
-<title>Étrend</title>
+<title>Sparhelt</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Étrend">
+<meta name="apple-mobile-web-app-title" content="Sparhelt">
 <link rel="stylesheet" href="styles.css">
 __PRELOAD__<script type="module" src="js/ui/app.js"></script>
 </head>
