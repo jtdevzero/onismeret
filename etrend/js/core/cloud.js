@@ -14,16 +14,20 @@ export function backendOrigin(value) {
   } catch { return null; }
 }
 
-export async function householdKeys(code) {
+async function backupKeys(code, namespace) {
   if (!validCode.test(code)) throw new Error('Érvényes háztartási kódot adj meg.');
   const source = await crypto.subtle.importKey('raw', decode(code), 'HKDF', false, ['deriveBits', 'deriveKey']);
-  const rule = (scope) => ({ name: 'HKDF', hash: 'SHA-256', salt: encoder.encode('Étrend háztartás v1'), info: encoder.encode(scope) });
+  const rule = (scope) => ({ name: 'HKDF', hash: 'SHA-256', salt: encoder.encode(namespace), info: encoder.encode(scope) });
   const [token, key] = await Promise.all([
     crypto.subtle.deriveBits(rule('hozzáférés'), source, 256),
     crypto.subtle.deriveKey(rule('titkosítás'), source, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']),
   ]);
   return { token: base64(new Uint8Array(token)), key };
 }
+
+export const householdKeys = (code) => backupKeys(code, 'Étrend háztartás v1');
+export const professionalKeys = (code) => backupKeys(code, 'Sparhelt Professional v1');
+
 
 export async function encryptHousehold(state, key) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -74,5 +78,10 @@ export function combineHouseholdRecipes(local, remote) {
   const log = Object.fromEntries(Object.entries(local.log).map(([day, entries]) => [day, entries.map((entry) =>
     entry.t === 'r' ? { ...entry, id: id(entry.id) } : entry)]));
   const cookDraft = local.cookDraft ? { ...local.cookDraft, id: id(local.cookDraft.id) } : null;
-  return { custom, redirects, log, cookDraft, favoriteRecipes: local.favoriteRecipes.map(id), cookbooks: local.cookbooks.map((book) => ({ ...book, ids: book.ids.map(id) })) };
+  const personal = local.personal ? {
+    ...local.personal,
+    reviews: Object.fromEntries(Object.entries(local.personal.reviews).map(([recipe, review]) => [id(recipe), review])),
+    cooking: local.personal.cooking.map((entry) => ({ ...entry, recipe: id(entry.recipe) })),
+  } : undefined;
+  return { custom, redirects, log, cookDraft, ...(personal ? { personal } : {}), favoriteRecipes: local.favoriteRecipes.map(id), cookbooks: local.cookbooks.map((book) => ({ ...book, ids: book.ids.map(id) })) };
 }

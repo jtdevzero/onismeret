@@ -1,0 +1,102 @@
+[
+  {
+    "id": "mise-en-place",
+    "section": "Konyhai munkafolyamat",
+    "title": "Mise en place",
+    "body": "Olvasd végig a receptet, majd rendezd a hozzávalókat a felhasználás sorrendjébe. Azonos fázisban hozzáadott fűszereket mérhetsz együtt. A nyersen felhasznált zöldségnek és az állati eredetű nyers alapanyagnak külön eszközt és tárolót készíts elő.",
+    "practice": "Írj három oszlopot: mérés, vágás, főzés. Rendezd a kedvenc gyors vacsorád lépéseit, és jelöld be, amit már a főzőlap bekapcsolása előtt elvégezhetsz.",
+    "question": "Mit érdemes megnézned még a mérés előtt?",
+    "answers": ["A teljes receptet és az eszközigényt", "A recept utolsó mondatát", "A tálaló tányér színét"],
+    "correct": 0
+  },
+  {
+    "id": "pirits",
+    "section": "Konyhai munkafolyamat",
+    "title": "Pirítás és hőtartás",
+    "body": "A zsúfolt serpenyőben elpárolgó víz lassítja a barnulást. A felület legyen száraz, a serpenyő előmelegített, és az alapanyagok között maradjon hely. Egymást követő adagoknál várd meg, amíg az edény újra átmelegszik.",
+    "practice": "Piríts fél adag gombát egy rétegben. A másik felet zsúfoltabban süsd, majd hasonlítsd össze a barnulást és a levet.",
+    "question": "Mit tehetsz, ha a gomba levet enged, mielőtt megbarnulna?",
+    "answers": ["Adj hozzá vizet", "Süsd kisebb adagokban", "Tedd rá rögtön a fedőt"],
+    "correct": 1
+  },
+  {
+    "id": "brunoise",
+    "section": "Konyhai munkafolyamat",
+    "title": "Egyenletes vágás",
+    "body": "Az azonos méretű darabok nagyjából egyszerre puhulnak meg. A kerek zöldségen alakíts ki lapos felületet, hogy stabilan álljon. A vezető kezed ujjbegyeit húzd be, és lassan dolgozz, amíg egyenletes a ritmus.",
+    "practice": "Egy sárgarépa felét vágd egyformára, a másikat változó méretűre. Párold a két csoportot együtt, és figyeld meg a puhulást.",
+    "question": "Miért segít a lapos kezdőfelület?",
+    "answers": ["Megakadályozza, hogy az alapanyag elguruljon", "Megélezi a kést", "Felgyorsítja a forrást"],
+    "correct": 0
+  },
+  {
+    "id": "deglaze",
+    "section": "Szósz és ízesítés",
+    "title": "Pörzsanyagból serpenyőmártás",
+    "body": "Pirítás után vedd ki az ételt, és az aranybarna lerakódást kevés alaplével oldd fel. Fakanállal lazítsd fel, majd forrald be az alaplét. Sózni a beforralás után érdemes, mert az ízek közben koncentrálódnak.",
+    "practice": "Készíts két kanál serpenyőmártást sült gombához. Az egyik kanálnyit főzd sűrűbbre, és hasonlítsd össze a két állagot és sóérzetet.",
+    "question": "Mikor érdemes véglegesíteni a sózást?",
+    "answers": ["A serpenyő előmelegítése előtt", "A beforralás közben többször azonos adaggal", "A beforralás után, kóstolva"],
+    "correct": 2
+  },
+  {
+    "id": "vinaigrette",
+    "section": "Szósz és ízesítés",
+    "title": "Vinaigrette és emulzió",
+    "body": "Keverj össze balzsamecetet és mustárt, majd habverés közben adagolj hozzá olívaolajat. A keverés apró cseppekre bontja az olajat. A mustár segíti, hogy a két fázis tovább együtt maradjon. A kész öntetet közvetlenül tálalás előtt keverd a salátához.",
+    "practice": "Egy kanál ecethez próbálj két, majd három kanál olajat. Kóstold az önteteket ugyanazon a salátalevélen.",
+    "question": "Hogyan adagold az olajat a keverékhez?",
+    "answers": ["Apránként, folyamatos keveréssel", "Egyszerre, keverés nélkül", "Csak a salátalevélre öntsd"],
+    "correct": 0
+  },
+  {
+    "id": "talalas-hangsu",
+    "section": "Plating Academy",
+    "title": "Fókuszpont a tányéron",
+    "body": "Az első pillantást a fő elem vezesse. A köretet mellé vagy részben alá tedd, hogy maradjon szabad felület. A díszítés íze kapcsolódjon a fogáshoz. A tányér peremét tálalás előtt tisztítsd meg.",
+    "practice": "Tálalj két azonos adagot. Az elsőn rendezd a három elemet egy vonalba, a másodikon építs eltérő magasságokat. Fotózd mindkettőt ugyanabból a szögből.",
+    "question": "A díszítő elem kiválasztásakor mit ellenőriznél?",
+    "answers": ["Hogy minél többféle szín jelenjen meg", "Hogy az íze illeszkedjen és ehető legyen", "Hogy eltakarja a fő elemet"],
+    "correct": 1
+  },
+  {
+    "id": "talalas-textura",
+    "section": "Plating Academy",
+    "title": "Ropogós és krémes elemek",
+    "body": "A ropogós díszt a szósztól külön tartsd egészen tálalásig. A sűrű püré megtartja a mellé helyezett falatot, a folyékonyabb mártást érdemes vékonyan köré kanalazni. Meleg főételnél az előmelegített tányér több időt ad a tálalásra.",
+    "practice": "Ropogós magot szórj az egyik adag pürére előre, a másikra az asztalnál. Kóstold meg egymás után.",
+    "question": "Mikor tedd a pirított magot a nedves köretre?",
+    "answers": ["A hűtőbe tétel előtt", "Amikor még félórányi főzés van hátra", "Közvetlenül tálalás előtt"],
+    "correct": 2
+  },
+  {
+    "id": "sutoteszta",
+    "section": "Sütés",
+    "title": "A sütőpróba szerepe",
+    "body": "A tényleges sütőtér-hőmérséklet eltérhet a kijelzett értéktől. Melegítsd elő a sütőt, és az első próba közben csak a receptben jelzett idő vége felé nyisd ki az ajtaját. A formát mindig ugyanarra a rácsszintre tedd, amikor két eredményt összehasonlítasz.",
+    "practice": "Süsd meg ugyanazt a kis adag tésztát két sütésben, azonos formában és rácsszinten. A következő változatnál egyszerre csak a sütési időt változtasd.",
+    "question": "Melyik kísérletből tudod meg egyértelműen az idő hatását?",
+    "answers": ["Amelyikben a forma, idő és hőmérséklet egyszerre változik", "Amelyikben csak az időt változtatod", "Amelyikben a hozzávalókat is lecseréled"],
+    "correct": 1
+  },
+  {
+    "id": "air-fryer",
+    "section": "Sütés",
+    "title": "Forrólevegős sütő használata",
+    "body": "A készülék légáramlással barnít. A kosarat egyenletesen töltsd, és hagyj rést a darabok között. Kisebb adaggal kezdj, a receptben megadott idő végén ellenőrizd az állagot. Vastag húsnál a barnult külső mellett maghőmérővel is ellenőrizz.",
+    "practice": "Ugyanazt a burgonyát egy rétegben süsd, a következő adagban foglald el jobban a kosarat. Jegyezd fel, mennyit változott a barnulás.",
+    "question": "Mi segít az egyenletes barnulásban?",
+    "answers": ["A kosár tömör megtöltése", "Nedves papírtörlő a kosárban", "Szabad hely az ételdarabok között"],
+    "correct": 2
+  },
+  {
+    "id": "kave-csere",
+    "section": "Kávé és tea",
+    "title": "Őrlés és kivonatolás",
+    "body": "Finomabb őrléssel nagyobb felületet kap a víz, és a filter áramlása is lassulhat. Összehasonlításhoz tartsd azonosan a kávé és a víz tömegét, a vízhőfokot és a módszert. A csészében ugyanakkor kóstolj, mert a hőmérséklet változtatja az ízérzetet.",
+    "practice": "Készíts két kis filterkávét azonos alapanyag- és víztömeggel, két őrlési fokozattal. Írd fel az átfolyási időt és az ízkülönbséget.",
+    "question": "Mit változtass az őrlés vizsgálatánál?",
+    "answers": ["Csak az őrlési fokozatot", "A víz és a kávé tömegét is", "A kávéfajtát és a készítési módszert"],
+    "correct": 0
+  }
+]

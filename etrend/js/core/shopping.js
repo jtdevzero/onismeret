@@ -11,7 +11,7 @@ export const CATS = {
  * portions: hány adag fogy étkezésenként. pantry: az otthon meglévő alapanyagok halmaza.
  * Visszaad kategóriánként rendezett tételeket: { id, name, cat, grams, packs, packLabel, have, staple, uses }.
  */
-export function shoppingList(plan, byId, ing, portions, pantry = new Set(), stock = {}, date = '') {
+export function shoppingList(plan, byId, ing, portions, pantry = new Set(), stock = {}, date = '', { assumeUnmeasuredStock = true } = {}) {
   const need = new Map();
   for (const day of plan) {
     for (const s of SLOTS) {
@@ -31,14 +31,21 @@ export function shoppingList(plan, byId, ing, portions, pantry = new Set(), stoc
     if (!i) throw new Error('Ismeretlen alapanyag: ' + id);
     const details = pantry.has(id) ? stock[id] : null;
     const flagged = Boolean(details?.expiry && date && details.expiry <= date);
-    const available = !pantry.has(id) || flagged ? 0 : details?.grams ?? e.grams;
+    const measured = Number.isFinite(details?.grams) && details.grams > 0;
+    const stockQuantityUnknown = pantry.has(id) && !flagged && !measured;
+    const available = !pantry.has(id) || flagged ? 0 : measured ? details.grams : assumeUnmeasuredStock ? e.grams : 0;
     const missing = Math.max(0, e.grams - available);
     const have = missing < 1e-8;
     const grams = have ? e.grams : missing;
     const packs = have ? 0 : Math.max(1, Math.ceil(grams / i.pack.g - 1e-9));
     items.push({
-      id, name: i.name, cat: i.cat, grams, requiredGrams: e.grams,
+      id, name: i.name, cat: i.cat, grams, requiredGrams: e.grams, missingGrams: missing,
+      availableGrams: stockQuantityUnknown ? null : available,
+      remainingGrams: stockQuantityUnknown ? null : Math.max(0, available - e.grams),
       packs, packLabel: i.pack.label, emoji: i.emoji, flagged,
+      purchasedGrams: packs * i.pack.g, surplusGrams: Math.max(0, packs * i.pack.g - missing),
+      stockQuantityUnknown,
+      surplusFt: Math.max(0, packs * i.pack.g - missing) / i.pack.g * i.pack.ft,
       ft: packs * i.pack.ft, usedFt: (e.grams / i.pack.g) * i.pack.ft,
       have, staple: !!i.staple, uses: [...e.uses],
     });
@@ -67,7 +74,7 @@ export function costSummary(items, meals, portions) {
   const staples = check.reduce((s, i) => s + i.ft, 0);
   const used = items.reduce((s, i) => s + i.usedFt, 0);
   const servings = meals * portions;
-  return { basket, staples, used, perServing: servings ? used / servings : 0, perPortionWeek: portions ? used / portions : 0 };
+  return { basket, staples, used, surplusFt: items.reduce((s,i)=>s+(i.surplusFt || 0),0), unknownStockCount: items.filter(i=>i.stockQuantityUnknown).length, perServing: servings ? used / servings : 0, perPortionWeek: portions ? used / portions : 0 };
 }
 
 /** Beszerzési lehetőségek egy alapanyaghoz: online keresőlinkek és bolti opciók. */

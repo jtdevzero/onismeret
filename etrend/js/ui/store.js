@@ -2,13 +2,14 @@
 import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { ACTIVITY, GOALS } from '../core/nutrition.js';
+import { defaultPersonal, sanitizePersonal } from '../core/personal.js';
 import { validCountryMenu, validGuestCount, guestMenuTitle, MAX_MENU_GUESTS } from '../core/menus.js';
 
 const KEY = 'etrend.v1';
 const legacyStudioKeys = {
   cookbooks: 'etrend-premium-cookbooks-v1', passport: 'etrend-studio-passport', barStock: 'etrend-studio-bar',
 };
-export const THEMES = { light: 'Mediterranean Editorial', dark: 'Midnight Bistro', system: 'Rendszer szerint' };
+export const THEMES = { light: 'Mediterranean Atelier', dark: 'Midnight Bistro', system: 'Rendszer szerint' };
 export const emptyPlateDraft = () => ({ items: [], name: '', meals: ['ebed', 'vacsora'] });
 export const validExpiry = (value) => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;
@@ -24,7 +25,7 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    theme: 'light', academy: [], personal: defaultPersonal(), foodWaste: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -32,7 +33,10 @@ export function defaults() {
 export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRecipes = new Map()) {
   const d = defaults();
   if (!raw || typeof raw !== 'object') return d;
-  const numIn = (v, lo, hi, def) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : def);
+  const numIn = (v, lo, hi, def) => {
+    const number = typeof v === 'number' || (typeof v === 'string' && v.trim()) ? Number(v) : NaN;
+    return Number.isFinite(number) && number >= lo && number <= hi ? number : def;
+  };
   const strs = (a, ok) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === 'string' && ok(x)))] : []);
   if (Array.isArray(raw.people) && raw.people.length) {
     d.people = raw.people.slice(0, 8).map((p, i) => ({ name: String(p?.name ?? `${i + 1}. fő`).slice(0, 30), share: numIn(p?.share, 0.25, 3, 1) }));
@@ -44,13 +48,21 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   d.age = numIn(raw.age, 14, 100, d.age);
   d.height = numIn(raw.height, 120, 230, d.height);
   if (raw.sex === 'no' || raw.sex === 'ferfi') d.sex = raw.sex;
-  if (raw.activity in ACTIVITY) d.activity = raw.activity;
-  if (raw.goal in GOALS) d.goal = raw.goal;
+  if (Object.hasOwn(ACTIVITY, raw.activity)) d.activity = raw.activity;
+  if (Object.hasOwn(GOALS, raw.goal)) d.goal = raw.goal;
   const p = raw.profile || {};
   d.profile = {
-    allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),
-    conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
+    allergens: strs(p.allergens, (x) => Object.hasOwn(ALLERGENS, x)), diets: strs(p.diets, (x) => Object.hasOwn(DIETS, x)),
+    conditions: strs(p.conditions, (x) => Object.hasOwn(CONDITIONS, x)), banned: strs(p.banned, (x) => ingIds.has(x)),
   };
+  const wasteIds = new Set();
+  for (const entry of Array.isArray(raw.foodWaste) ? raw.foodWaste.slice(0, 1000) : []) {
+    if (typeof entry?.id !== 'string' || !/^[0-9a-f-]{36}$/.test(entry.id) || wasteIds.has(entry.id)
+        || !validExpiry(entry.date) || !ingIds.has(entry.ingredient)
+        || !Number.isFinite(entry.grams) || entry.grams <= 0 || entry.grams > 100_000) continue;
+    wasteIds.add(entry.id);
+    d.foodWaste.push({ id: entry.id, date: entry.date, ingredient: entry.ingredient, grams: entry.grams });
+  }
   d.pantry = strs(raw.pantry, (x) => ingIds.has(x));
   for (const id of d.pantry) {
     const item = raw.pantryDetails?.[id];
@@ -60,6 +72,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     d.pantryDetails[id] = { grams: Number.isFinite(grams) && grams > 0 && grams <= 100000 ? grams : null, expiry };
   }
   d.checked = strs(raw.checked, (x) => ingIds.has(x));
+  d.academy = strs(raw.academy, (x) => /^[a-z0-9-]{1,60}$/.test(x)).slice(0, 100);
   d.seed = numIn(raw.seed, 1, 1e9, 1);
   if (Array.isArray(raw.custom)) {
     const ids = new Set();
@@ -88,6 +101,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     }
   }
   const ok = new Set([...recipeIds, ...d.custom.map((c) => c.id)]);
+  d.personal = sanitizePersonal(raw.personal, ingIds, ok, validExpiry);
   d.cookbooks = (Array.isArray(raw.cookbooks) ? raw.cookbooks : []).slice(0, 50)
     .filter((book) => typeof book?.name === 'string' && book.name.trim())
     .map((book) => ({ name: book.name.trim().slice(0, 60), ids: strs(book.ids, (id) => ok.has(id)) }));

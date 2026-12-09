@@ -33,13 +33,14 @@ HEAD = f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{content_security_policy()}">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#f4efe5">
 <meta name="description" content="Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel: makrók, kizárások, kamra és bevásárlólista tetszőleges létszámra. Az adataid a készülékeden maradnak.">
-<title>Étrend</title>
+<title>Sparhelt</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Étrend">
+<meta name="apple-mobile-web-app-title" content="Sparhelt">
 <link rel="stylesheet" href="styles.css">
 __PRELOAD__<script type="module" src="js/ui/app.js"></script>
 </head>
@@ -63,7 +64,7 @@ self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.includes('/assets/img/')) {
-    e.respondWith(caches.open(IMG).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    e.respondWith(caches.open(IMG).then(c => c.match(req).then(hit => hit || fetch(req).then(async r => { if (r.ok) await c.put(req, r.clone()).catch(() => {}); return r; }))));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() => (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));

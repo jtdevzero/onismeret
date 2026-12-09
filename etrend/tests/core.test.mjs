@@ -50,7 +50,16 @@ test('adatok: a kép és a videó mezői érvényesek, a képfájl létezik', ()
   for (const r of recipes) {
     if (r.img) {
       assert.ok(existsSync(new URL('assets/img/' + r.img.file, dir)), r.id);
-      assert.ok(r.img.license && r.img.author && r.img.source.startsWith('https://commons.wikimedia.org/'), r.id);
+      if (r.img.origin === 'ai') {
+        assert.match(r.img.date, /^\d{4}-\d{2}-\d{2}$/);
+        assert.equal(r.img.file, r.id + '.webp');
+        assert.equal(r.img.small, r.id + '-480.webp');
+        assert.ok(r.img.alt && r.img.generator && r.img.width >= 480 && r.img.height > 0, r.id);
+        assert.ok(existsSync(new URL('assets/img/' + r.img.small, dir)), r.id);
+        assert.equal(r.img.source, undefined);
+      } else {
+        assert.ok(r.img.license && r.img.author && r.img.source.startsWith('https://commons.wikimedia.org/'), r.id);
+      }
     }
     if (r.video) assert.match(r.video.url, /^https:\/\/www\.youtube\.com\/(watch\?v=[\w-]{11}|results\?search_query=)/, r.id);
   }
@@ -182,7 +191,11 @@ test('árak: receptár és kosárérték', () => {
   assert.ok(Math.abs(c.used - 4 * costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
   assert.ok(Math.abs(c.perServing - costOf(byId['csirke-brokkoli'].items, ing)) < 1e-6);
   assert.match(listText(list), /Becsült kosárérték: kb\. \d+ Ft/);
-  assert.deepEqual(costSummary([], 0, 2), { basket: 0, staples: 0, used: 0, perServing: 0, perPortionWeek: 0 });
+  assert.equal(c.unknownStockCount, 1);
+  assert.ok(c.surplusFt > 0);
+  assert.deepEqual(costSummary([], 0, 2), {
+    basket: 0, staples: 0, used: 0, surplusFt: 0, unknownStockCount: 0, perServing: 0, perPortionWeek: 0,
+  });
 });
 
 test('konyhák: minden recepthez létező konyha tartozik, az italajánló mindig ad alkoholmentes javaslatot', async () => {
