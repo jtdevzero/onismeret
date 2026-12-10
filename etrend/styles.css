@@ -9,13 +9,13 @@
 :root {
   color-scheme: light;
   /* Felületek */
-  --bg: #F3F0EA; --surface: #FBFAF7; --surface-2: #E9E4DA; --surface-3: #DDD6C9;
-  --ink: #1C1B18; --ink-2: #45413A; --muted: #615D54; --faint: #615D54;
+  --bg: #F7F5EF; --surface: #FFFFFF; --surface-2: #EFEBE2; --surface-3: #E2DCCF;
+  --ink: #20241F; --ink-2: #444840; --muted: #5E625A; --faint: #5E625A;
   --line: #DDD6C9; --line-strong: #BDB6A8; --field-line: #857F72;
   /* Márka */
-  --accent: #9A3716; --accent-strong: #7F2C10; --accent-ink: #9A3716; --accent-soft: #F0DACE; --on-accent: #FFFFFF;
-  --gold: #e9b96e; --gold-soft: #fbf1dd; --gold-ink: #7a5412;
-  --primary: #1C1B18; --on-primary: #FBFAF7; --primary-hover: #332F29;
+  --accent: #79551F; --accent-strong: #5F4216; --accent-ink: #79551F; --accent-soft: #F1E6D0; --on-accent: #FFFFFF;
+  --gold: #B28A4B; --gold-soft: #F6EDDA; --gold-ink: #79551F; --forest: #34543B; --copper: #9A5F36; --sage: #5E7F5E; --champagne: #E3C999;
+  --primary: #34543B; --on-primary: #FFFFFF; --primary-hover: #284330;
   /* Szemantika */
   --success: #2B6648; --success-soft: #DCEBE2; --warning: #8A5A00; --warning-soft: #F3E4C3;
   --error: #A3262A; --error-soft: #F5DAD7; --info: #24639E; --info-soft: #DCE7F2;
@@ -34,20 +34,24 @@
   --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-pill: 999px;
   --ease: cubic-bezier(.2, .7, .2, 1); --t-fast: 120ms; --t-med: 200ms; --t-slow: 320ms;
   --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
-  --appbar-h: 52px; --tabbar-h: 56px; --side-w: 0px; --pad: 16px; --maxw: 1200px;
+  --marble-1: none; --marble-2: none; --overlay: none; --appbar-h: 52px; --tabbar-h: 56px; --side-w: 0px; --pad: 16px; --maxw: 1200px;
 }
 html[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #141311; --surface: #1C1B18; --surface-2: #282520; --surface-3: #332F29;
-  --ink: #F3F0EA; --ink-2: #CFC9BD; --muted: #A8A194; --faint: #A8A194;
-  --line: #3C382F; --line-strong: #4a463d; --field-line: #7D7769;
-  --accent: #E8916B; --accent-strong: #E8916B; --accent-ink: #F2A585; --accent-soft: #3B241A; --on-accent: #1B0D06;
-  --gold: #e9b96e; --gold-soft: #35291a; --gold-ink: #f0c98a;
-  --primary: #F3F0EA; --on-primary: #141311; --primary-hover: #FFFFFF;
-  --success: #7FCB9E; --success-soft: #1D3327; --warning: #E2B65A; --warning-soft: #38290F;
-  --error: #F08A8C; --error-soft: #3B1F21; --info: #8DB8F0; --info-soft: #1B2A3C;
-  --protein: #7FCB9E; --carb: #E2B65A; --fat: #BFA2E6; --hydration: #7CC0E8; --inventory: #6ccfd2; --budget: #e6b564;
-  --focus: #F3F0EA; --scrim: rgb(0 0 0 / .62); --shadow-1: 0 1px 2px rgb(0 0 0 / .4), 0 4px 16px rgb(0 0 0 / .3); --shadow-2: 0 8px 32px rgb(0 0 0 / .6);
+  /* Black Marble Luxury Edition: tokenek a luxury-spec/MASTER-PROMPT 4. fejezete szerint */
+  --bg: #101010; --surface: #191A19; --surface-2: #252625; --surface-3: #303230;
+  --ink: #F4F0E7; --ink-2: #C7C4BB; --muted: #A6A39A; --faint: #A6A39A;
+  --line: #3B3933; --line-strong: #4F4C43; --field-line: #7D7A70;
+  --accent: #C5A063; --accent-strong: #D4B47A; --accent-ink: #E3C999; --accent-soft: #2B2416; --on-accent: #17130B;
+  --gold: #C5A063; --gold-soft: #2B2416; --gold-ink: #E3C999; --forest: #344B38; --copper: #B77A50; --sage: #A7C6A0; --champagne: #E3C999;
+  --primary: #C5A063; --on-primary: #17130B; --primary-hover: #D4B47A;
+  --success: #83C99A; --success-soft: #1D3327; --warning: #E9B96E; --warning-soft: #38290F;
+  --error: #F07878; --error-soft: #3B1F21; --info: #83B8E8; --info-soft: #1B2A3C;
+  --protein: #83C99A; --carb: #E9B96E; --fat: #BFA2E6; --hydration: #83B8E8; --inventory: #6ccfd2; --budget: #E3C999;
+  --focus: #E3C999; --scrim: rgb(0 0 0 / .66); --shadow-1: 0 1px 2px rgb(0 0 0 / .5), 0 6px 20px rgb(0 0 0 / .35); --shadow-2: 0 10px 36px rgb(0 0 0 / .65);
+  /* Anyagok: a márvány csak a hero/fejléc/oldalsáv környezetében látszik; szöveg mögött sötét átfedés */
+  --marble-1: url(assets/tex/marble-1.webp); --marble-2: url(assets/tex/marble-2.webp);
+  --overlay: linear-gradient(rgb(16 16 16 / .55), rgb(16 16 16 / .55));
 }
 @media (min-width: 768px) { :root { --pad: 24px; --side-w: 84px; } }
 @media (min-width: 1100px) { :root { --pad: 32px; --side-w: 248px; } }
@@ -332,7 +336,7 @@ progress.is-over::-webkit-progress-value { background: var(--error); } progress.
 @media (min-width: 768px) { .grid-cards, .catalog-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) var(--s4); } }
 @media (min-width: 1100px) { .grid-cards, .catalog-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1500px) { .catalog-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .grid-cards, .catalog-cards { grid-template-columns: 1fr; } }
+@media (max-width: 359px) { .grid-cards, .catalog-cards { grid-template-columns: 1fr; } }
 .rail { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 2px var(--pad) var(--s2); scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; }
 .rail::-webkit-scrollbar { display: none; }
 .rail > * { flex: none; scroll-snap-align: start; }
@@ -638,3 +642,42 @@ label.search input:not([type=checkbox]):not([type=radio]):not([type=range]):not(
 .panel .chips { margin-block: var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2); }
 .ing-taste { margin: var(--s2) 0 0; } .ing-modes { list-style: none; padding: 0; margin: var(--s2) 0; display: grid; gap: var(--s2); }
 .ing-modes li { padding: var(--s2) var(--s3); background: var(--surface-2); border-radius: var(--r-sm); font-size: var(--fs-sm); }
+/* ---------- Black Marble Luxury Edition ----------
+   Rétegek: alap → anyag (márvány, csak keretező felületeken) → helyi fény → tartalmi felület.
+   Hosszú szöveg mögött nincs márvány: átfedés vagy tömör felület van alatta. A márvány dekoráció (CSS háttér, nem <img>). */
+html[data-theme='dark'] body { background: var(--bg); }
+.marble { background-color: var(--bg); background-image: var(--overlay), var(--marble-1); background-size: cover; background-position: center; }
+.marble-2 { background-image: var(--overlay), var(--marble-2); }
+html[data-theme='dark'] .appbar { background-color: #101010; background-image: linear-gradient(rgb(16 16 16 / .6), rgb(16 16 16 / .6)), var(--marble-2); background-size: cover; background-position: 20% 30%; border-bottom: 1px solid var(--line); }
+html[data-theme='dark'] .sidebar { background-color: #101010; background-image: linear-gradient(rgb(16 16 16 / .5), rgb(16 16 16 / .62)), var(--marble-1); background-size: cover; background-position: center; border-right: 1px solid var(--line); }
+html[data-theme='dark'] .tabbar { background: #121211; border-top: 1px solid var(--line); box-shadow: 0 -1px 0 rgb(197 160 99 / .22); }
+html[data-theme='dark'] .tabbar > [aria-current] { color: var(--champagne); } html[data-theme='dark'] .tabbar > [aria-current] .ic { color: var(--gold); }
+html[data-theme='dark'] .tabbar > a::before, html[data-theme='dark'] .tabbar > button::before { background: rgb(197 160 99 / .14); border: 1px solid rgb(197 160 99 / .35); }
+html[data-theme='dark'] .side-link[aria-current] { background: linear-gradient(135deg, rgb(197 160 99 / .26), rgb(197 160 99 / .1)); color: var(--champagne); box-shadow: inset 0 0 0 1px rgb(197 160 99 / .45); }
+html[data-theme='dark'] .side-link:hover { background: rgb(255 255 255 / .06); }
+/* Gomb: arany elsődleges, sötét felirattal */
+html[data-theme='dark'] .btn-primary, html[data-theme='dark'] .btn.primary { background: linear-gradient(180deg, #D8B87C, #C5A063); color: #17130B; border-color: transparent; }
+/* Kezdőlap: márványos fejléc-sáv, kiemelt recept arany hajszállal */
+html[data-theme='dark'] .home-head { position: relative; margin: calc(var(--s4) * -1) calc(var(--pad) * -1) 0; padding: var(--s7) var(--pad) var(--s6); background-color: #101010; background-image: linear-gradient(90deg, rgb(16 16 16 / .88) 0%, rgb(16 16 16 / .55) 55%, rgb(16 16 16 / .35) 100%), var(--marble-1); background-size: cover; background-position: center; border-bottom: 1px solid var(--line); }
+html[data-theme='dark'] .home-hello { color: var(--ink); }
+html[data-theme='dark'] .hero { border-color: rgb(197 160 99 / .38); box-shadow: var(--shadow-1); }
+html[data-theme='dark'] .card, html[data-theme='dark'] .panel { border-color: var(--line); }
+html[data-theme='dark'] .rc-link, html[data-theme='dark'] .rc { border-color: var(--line); }
+html[data-theme='dark'] .rc:hover, html[data-theme='dark'] .rc-link:hover { border-color: rgb(197 160 99 / .55); }
+/* Modul-anyagok: a fő elem a #/útvonal alapján kap data-mod értéket (app.js), a szemantikus színek függetlenek */
+html[data-theme='dark'] [data-mod='bar'] { --accent-mod: #D49B55; }
+html[data-theme='dark'] [data-mod='ai'] { --accent-mod: #B77A50; }
+html[data-theme='dark'] [data-mod='recipes'] { --accent-mod: #A7C6A0; }
+html[data-theme='dark'] [data-mod='date'] { --accent-mod: #B77A50; --bg: #1a0f13; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (forced-colors: active) { .marble, .appbar, .sidebar { background-image: none !important; } }
+/* Receptkártya: keretes galéria-kártya, kétoszlopos rács, arany hajszál ráhúzáskor */
+.rc-grid, .rc-tall { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow: hidden; transition: border-color var(--t-med), transform var(--t-med) var(--ease); }
+.rc-grid .rc-media, .rc-tall .rc-media { border-radius: 0; }
+.rc-grid .rc-body, .rc-tall .rc-body { padding: var(--s3) var(--s3) var(--s3); }
+.rc-grid:hover, .rc-tall:hover { border-color: rgb(197 160 99 / .55); }
+.rc-grid h3 { font-size: .9375rem; }
+@media (max-width: 480px) { .rc-grid .rc-meta { font-size: var(--fs-cap); gap: 0 var(--s2); } .rc-grid .rc-body { padding: var(--s2) var(--s2) var(--s3); } }
+html[data-theme='dark'] .cc[aria-current] .cc-media { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--gold); color: var(--gold); }
+html[data-theme='dark'] .cc[aria-current] .cc-name { color: var(--champagne); }
+html[data-theme='dark'] .cc-media .ph-none, html[data-theme='dark'] .cc[aria-pressed='true'] .cc-media, html[data-theme='dark'] .cc[aria-pressed='true'] .ph-none { background: radial-gradient(120% 120% at 20% 10%, #2B2416, var(--surface-2) 70%); color: var(--gold); }

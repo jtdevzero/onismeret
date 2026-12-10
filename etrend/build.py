@@ -118,6 +118,7 @@ def main():
     shell = ['index.html', 'styles.css', 'manifest.webmanifest']
     shell += rel((HERE / 'icons').glob('*.*'))
     shell += rel((HERE / 'assets' / 'fonts').glob('*.woff2'))
+    shell += rel((HERE / 'assets' / 'tex').glob('*.webp'))
     shell += rel((HERE / 'js').rglob('*.js'))
     shell += rel((HERE / 'data').glob('*.json'))
     sw = (SW.replace('__SHELL__', digest([HERE / s for s in shell]))
