@@ -61,7 +61,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0046 | ⛔ | szándékosan nem végezve: a stúdió-útvonalak megszüntetése funkcióvesztés lenne; csak aliasokkal és külön döntés után |
 
 ## Nem érintett
-P2 (részben): SPH-0059 ◐ (étrendi jelvények a receptoldalon az alapanyag-adatokból; a kártyán nincs), SPH-0050 ✔ („Listára tett receptek” szakasz levétellel, böngészőteszt), SPH-0053 ◐ (főzés utáni kamra-levonás megvolt; a visszavonás és a kikapcsolás nincs), SPH-0052 ✔ (Megvettem → kamra, böngészőteszt), SPH-0055 ✔ (közös keresés `#/kereses`), SPH-0064 ✔ (offline és „új verzió" jelzés; böngészőben csak az offline esemény kipróbálva). A többi P2–P4 tétel (SPH-0048…0103) nem készült el. A 17-es (R201–R217) roadmap-tételek sem.
+P2 (részben): SPH-0062 ◐ (kézi tételek a Listán: felvétel, pipa, törlés, mentés; a bolti sorrend átrendezése és a megosztott szövegbe vétel nincs), SPH-0067 ◐ (a halott `viewPremiumLab` és a nem használt `dailyOffers` import törölve; az `#/academy` és `#/sauces` útvonal megmaradt), SPH-0059 ◐ (étrendi jelvények a receptoldalon az alapanyag-adatokból; a kártyán nincs), SPH-0050 ✔ („Listára tett receptek” szakasz levétellel, böngészőteszt), SPH-0053 ◐ (főzés utáni kamra-levonás megvolt; a visszavonás és a kikapcsolás nincs), SPH-0052 ✔ (Megvettem → kamra, böngészőteszt), SPH-0055 ✔ (közös keresés `#/kereses`), SPH-0064 ✔ (offline és „új verzió" jelzés; böngészőben csak az offline esemény kipróbálva). A többi P2–P4 tétel (SPH-0048…0103) nem készült el. A 17-es (R201–R217) roadmap-tételek sem.
 
 ## Ismert korlátok és kockázatok
 - A paletta cseréje (agyag akcentus, meleg háttér) látványos: élő eszközön, valódi felhasználóval nem próbáltam.

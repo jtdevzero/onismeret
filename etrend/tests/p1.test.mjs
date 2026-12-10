@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
 import { pantryMatch, dietBadges } from '../js/core/filters.js';
+import { sanitize } from '../js/ui/store.js';
 
 const load = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const recipes = load('data/recipes.json'), ingredients = load('data/ingredients.json'), drinks = load('data/drinks.json');
@@ -42,4 +43,10 @@ test('dietBadges: vegán, vegetáriánus, gluténmentes, laktózmentes az alapan
   assert.deepEqual(dietBadges({ items: [['z', 1], ['t', 1]] }, g), ['Vegetáriánus', 'Gluténmentes']);
   assert.deepEqual(dietBadges({ items: [['h', 1]] }, g), ['Laktózmentes']);
   assert.deepEqual(dietBadges({ items: [] }, g), []);
+});
+
+test('SPH-0062: a kézi bevásárlótételek tisztítása (üres, hosszú, rossz típus)', () => {
+  const d = sanitize({ manualList: [{ n: '  sajt ', done: true }, { n: '' }, { n: 'x'.repeat(100) }, null, { n: 5 }] }, new Set(), new Set());
+  assert.deepEqual(d.manualList.map((x) => x.n.length), [4, 60, 1]);
+  assert.equal(d.manualList[0].done, true);
 });

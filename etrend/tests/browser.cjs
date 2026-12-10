@@ -311,6 +311,18 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.reload();
     await page.locator('input[data-act=check]').first().waitFor();
     assert.equal(await page.locator(`input[data-act=check][data-id="${itemId}"]`).isChecked(), true, 'a pipa újratöltés után megmarad');
+    // SPH-0062: kézi tétel felvétele, pipálás, törlés
+    await page.fill('.manual-list input[name=n]', 'mosogatószer');
+    await page.click('.manual-list form button');
+    await page.locator('.manual-list li .li-n', { hasText: 'mosogatószer' }).waitFor();
+    assert.equal((await state(page)).manualList[0].n, 'mosogatószer');
+    await page.locator('.manual-list input[data-act=manualtoggle]').check();
+    assert.equal((await state(page)).manualList[0].done, true);
+    await page.reload();
+    await page.locator('.manual-list li .li-n').waitFor();
+    assert.equal(await page.locator('.manual-list input[data-act=manualtoggle]').isChecked(), true, 'a pipa újratöltés után megmarad');
+    await page.click('.manual-list [data-act=manualdel]');
+    assert.equal((await state(page)).manualList.length, 0);
     // SPH-0050: a listára tett receptek látszanak és levehetők
     await page.locator('.list-extras').waitFor();
     assert.ok((await page.locator('.list-extras a').allInnerTexts()).some((t) => t.includes(RECIPE.name)), 'a listára tett recept látszik');

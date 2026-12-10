@@ -29,7 +29,7 @@ export function defaults() {
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'system', focus: 'gasztro', listExtras: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    theme: 'system', focus: 'gasztro', listExtras: [], manualList: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -124,6 +124,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   }
   d.favoriteRecipes = keep('favoriteRecipes', raw.favoriteRecipes, (id) => ok.has(id));
   d.academy = strs(raw.academy, (id) => /^[a-z]{2,12}$/.test(id)).slice(0, 40);
+  d.manualList = (Array.isArray(raw.manualList) ? raw.manualList : []).slice(0, 100).map((x) => ({ n: String(x?.n ?? '').trim().slice(0, 60), done: x?.done === true })).filter((x) => x.n);
   d.listExtras = keep('listExtras', raw.listExtras, (id) => ok.has(id)).slice(0, 30);
   d.favoriteDrinks = keep('favoriteDrinks', raw.favoriteDrinks, (id) => drinkIds.has(id));
   if (typeof raw.theme === 'string' && Object.hasOwn(THEMES, raw.theme)) d.theme = raw.theme;
