@@ -52,7 +52,7 @@ function hero(c) {
 }
 
 const QUICK = [
-  ['Mit főzzek ma?', 'konyha', '#/ai?q=mit-fozzek'], ['AI-séf', 'ai', '#/ai'], ['Heti terv', 'terv', '#/terv'], ['Hűtőm', 'kamra', '#/kamra'], ['Bevásárlás', 'kosar', '#/lista'],
+  ['Mit főzzek ma?', 'konyha', '#/ai?q=mit-fozzek'], ['Recept-asszisztens', 'ai', '#/ai'], ['Heti terv', 'terv', '#/terv'], ['Hűtőm', 'kamra', '#/kamra'], ['Bevásárlás', 'kosar', '#/lista'],
 ];
 const quick = () => `<nav class="quick" aria-label="Gyorsműveletek">${QUICK.map(([n, i, h]) => `<a class="quick-a" href="${h}"><span class="quick-i">${icon(i)}</span><span>${n}</span></a>`).join('')}</nav>`;
 

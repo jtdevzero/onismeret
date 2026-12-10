@@ -24,7 +24,7 @@ const submit = (label) => `<button class="btn btn-primary"${origin ? '' : ' disa
 export function viewCloudStudio() {
   return `<header class="head"><h1>Szerveres stúdió</h1></header>
     ${disabledReason()}
-    <section class="panel"><h2>AI-séf</h2><form data-cloud="chef">
+    <section class="panel"><h2>AI-séf (szerver) <span class="tag">AI-generált, ellenőrizd</span></h2><form data-cloud="chef">
       <label class="field"><span>Milyen ételt szeretnél készíteni?</span><textarea name="question" maxlength="2000" rows="4" required placeholder="Add meg a rendelkezésre álló alapanyagokat és az esetleges kizárásokat."></textarea></label>
       ${consent('a beírt szöveg')}${access()}${submit('Receptötlet kérése')}</form><div id="cloud-chef-result"></div></section>
     <section class="panel"><h2>AI Food Scanner</h2><p>A kép a SPARHELT szerveréhez és az AI-szolgáltatóhoz kerül. A becsült energiatartományt ellenőrizd az adag lemérésével.</p>
