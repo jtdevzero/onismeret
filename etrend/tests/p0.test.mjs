@@ -53,3 +53,13 @@ test('SPH-0014: az onboarding jelző megmarad, alapértelmezetten hamis', () => 
   assert.equal(sanitize({ onboarded: true }, ids([]), ids([])).onboarded, true);
   assert.equal(sanitize({ onboarded: 'igen' }, ids([]), ids([])).onboarded, false);
 });
+
+import { normalizeText, parseMinutes } from '../js/core/text.js';
+test('SPH-0045: közös szövegnormalizáló és percértelmező', () => {
+  assert.equal(normalizeText('Őzgerinc ÉS Istenem'), 'ozgerinc es istenem');
+  assert.equal(parseMinutes('Süsd 12 percig.'), 12);
+  assert.equal(parseMinutes('Süsd 10–12 perc alatt.'), 10);
+  assert.equal(parseMinutes('Pihentesd 2,5 percet'), 0);
+  assert.equal(parseMinutes('Sütés 240 percig'), 0);
+  assert.equal(parseMinutes('Keverd össze'), 0);
+});

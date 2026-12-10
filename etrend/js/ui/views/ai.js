@@ -3,6 +3,7 @@
 import { esc, num, icon } from '../dom.js';
 import { recipeUrl, media } from '../cards.js';
 import { CUISINES, cuisineList } from '../../core/cuisines.js';
+import { normalizeText, parseMinutes } from '../../core/text.js';
 import { pantryMatch } from '../../core/filters.js';
 import { fmtAmount } from '../../core/nutrition.js';
 import { suggestCountryMenu, COURSES } from '../../core/menus.js';
@@ -15,8 +16,8 @@ export const PROMPTS = [
   ['weekend', 'Készíts hétvégi menüt.', 'lufi'], ['rescue', 'Segíts megmenteni ezt az ételt.', 'level'],
 ];
 
-const minutesIn = (s) => Number(s.match(/(?<![\d,.])(\d{1,3})(?:\s*[-–]\s*\d{1,3})?\s*perc/iu)?.[1]) || 0;
-const norm = (t) => t.toLocaleLowerCase('hu').normalize('NFD').replace(/\p{M}/gu, '');
+const minutesIn = parseMinutes;
+const norm = normalizeText;
 
 const recipeMini = (c, r, note = '') => `<li class="ai-recipe"><a href="${recipeUrl(r.id)}"><span class="ai-thumb">${media(r, { w: 160, h: 160 })}</span><span><b>${esc(r.name)}</b><small>${r.time ? `${r.time} perc · ` : ''}${esc(CUISINES[r.cuisine]?.name || '')} · ${num(c.mac(r).kcal)} kcal${note ? ` · ${esc(note)}` : ''}</small></span></a>
   <span class="ai-acts">${r.steps.length ? `<button class="btn btn-sm" data-act="cook" data-id="${esc(r.id)}">${icon('lejatsz', 'ic-sm')} Főzés</button>` : ''}<button class="btn btn-sm" data-act="planadd" data-id="${esc(r.id)}">${icon('terv', 'ic-sm')} Terv</button><button class="btn btn-sm" data-act="listadd" data-id="${esc(r.id)}">${icon('kosar', 'ic-sm')} Lista</button></span></li>`;

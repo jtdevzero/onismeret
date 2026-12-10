@@ -19,6 +19,7 @@ import { viewAI, respond } from './views/ai.js';
 import { viewKitchen, timerRows } from './views/kitchen.js';
 import { viewExperience, viewAcademy as viewAcademyNew, viewPro, viewSocial, viewHub } from './views/studios.js';
 import { recipeCard, drinkCard as drinkCardV2, sectionHead, media as mediaOf, difficulty } from './cards.js';
+import { normalizeText, parseMinutes } from '../core/text.js';
 import { AREAS, areaOf, buildTabbar, buildSidebar, buildMore } from './nav.js';
 import { loadDrinkPhotos, saveDrinkPhoto, removeDrinkPhoto, clearDrinkPhotos, recipePhotoId } from './drink-photos.js';
 
@@ -33,8 +34,19 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const main = $('#main');
 const all = () => [...RECIPES, ...S.custom];
 const byId = () => Object.fromEntries(all().map((r) => [r.id, r]));
-const mac = (r) => macrosOf(r.items, ING);
-const why = (r) => violations(r, S.profile, ING);
+// Memoizált számítások (SPH-0030): a tápérték csak a receptől függ, a szűrési ok a profil tartalmától is.
+const macCache = new WeakMap();
+const mac = (r) => { let m = macCache.get(r); if (!m) { m = macrosOf(r.items, ING); macCache.set(r, m); } return m; };
+const whyCache = new WeakMap();
+let whyKey = '';
+const why = (r) => {
+  const key = JSON.stringify(S.profile);
+  if (key !== whyKey) { whyKey = key; for (const k of whyCacheKeys) whyCache.delete(k); whyCacheKeys.length = 0; }
+  let w = whyCache.get(r);
+  if (!w) { w = violations(r, S.profile, ING); whyCache.set(r, w); whyCacheKeys.push(r); }
+  return w;
+};
+const whyCacheKeys = [];
 const okRecipes = () => all().filter((r) => !why(r).length);
 const pantry = () => new Set(S.pantry);
 const targets = () => targetsFor(S);
@@ -58,7 +70,7 @@ const catalogUrl = (id = '') => `#/receptek${id ? `/${id}` : ''}`;
 const menuUrl = (id = '') => `#/menuk${id ? `/${id}` : ''}`;
 const guestUrl = (country) => `#/vendegmenu/${country}`;
 const recipeUrl = (id) => `#/recept/${encodeURIComponent(id)}`;
-const searchText = (value) => value.toLocaleLowerCase('hu').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+const searchText = normalizeText;
 const countryRecipes = new Map();
 // A nézetmodulok ezen az objektumon át érik el az alkalmazás állapotát és segédfüggvényeit.
 const ctx = {
@@ -297,7 +309,11 @@ function viewRecipes() {
   const recommended = (a, b) => featured(a.r.id) - featured(b.r.id) || Number(Boolean(b.r.img)) - Number(Boolean(a.r.img)) || a.r.name.localeCompare(b.r.name, 'hu');
   const sorts = { featured: recommended, ft: (a, b) => cost(a.r) - cost(b.r), p: (a, b) => b.m.p - a.m.p, ratio: (a, b) => b.m.p / b.m.kcal - a.m.p / a.m.kcal, c: (a, b) => a.m.c - b.m.c, time: (a, b) => (a.r.time || Infinity) - (b.r.time || Infinity), pantry: (a, b) => b.pm.ratio - a.pm.ratio, kcal: (a, b) => a.m.kcal - b.m.kcal };
   if (ui.sort === 'new') list.reverse();
-  else list.sort(sorts[ui.sort] || recommended);
+  else if (terms.length && ui.sort === 'featured') {
+    // Relevancia: a névben szereplő találat előzze meg az alapanyag-találatot.
+    const rank = (r) => { const n = searchText(r.name); return terms.every((t) => n.startsWith(t) || n.includes(' ' + t)) ? 0 : terms.every((t) => n.includes(t)) ? 1 : 2; };
+    list.sort((a, b) => rank(a.r) - rank(b.r) || recommended(a, b));
+  } else list.sort(sorts[ui.sort] || recommended);
   const cl = cuisineList(RECIPES), cur = cl.find((c) => c.id === ui.cuisine);
   if (cur) list = list.filter((x) => x.r.cuisine === cur.id);
   const countries = cl.filter((c) => c.country).length;
@@ -418,10 +434,7 @@ function viewGuestMenu(country, query) {
       </section></aside>`}</div>`;
 }
 
-const stepMinutes = (step) => {
-  const minutes = Number(step.match(/(?<![\d,.])(\d{1,3})(?:\s*[-–]\s*\d{1,3})?\s*perc(?:ig|et)?\b/iu)?.[1]);
-  return minutes >= 1 && minutes <= 180 ? minutes : 0;
-};
+const stepMinutes = parseMinutes;
 
 /** Hasonló tápértékű alapanyagok: azonos kategória, közeli energia- és fehérjetartalom, és nem hoznak be új allergént. */
 function substitutes(r) {
