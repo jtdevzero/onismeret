@@ -28,7 +28,7 @@ let ING = {}, INGS = [], RECIPES = [], DRINKS = [], NOTES = {}, S;
 let drinkPhotos = new Map();
 const pendingPhotos = new Set();
 const PAGE_SIZE = 24;
-const ui = { q: '', meal: '', time: 0, sort: 'featured', showBanned: false, onlyPantry: false, pq: '', person: 0, servings: null, cuisine: '', logDate: null, logTab: 'r', tag: '', barKind: '', catOpen: {}, barLimit: 48, spiceLimit: 60, barQuery: '', barSort: '', tasting: 'citrus', guests: 6, hours: 4, cocktailShare: .5, recipeFavorites: false, drinkFavorites: false, offerIndex: 0, menuDraft: null, collection: '', recipeLimit: PAGE_SIZE, planView: 'week', planDay: null, chat: [] };
+const ui = { q: '', meal: '', time: 0, sort: 'featured', showBanned: false, onlyPantry: false, pq: '', person: 0, servings: null, cuisine: '', logDate: null, logTab: 'r', tag: '', barKind: '', catOpen: {}, barLimit: 48, spiceLimit: 60, gq: '', barQuery: '', barSort: '', tasting: 'citrus', guests: 6, hours: 4, cocktailShare: .5, recipeFavorites: false, drinkFavorites: false, offerIndex: 0, menuDraft: null, collection: '', recipeLimit: PAGE_SIZE, planView: 'week', planDay: null, chat: [] };
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 const main = $('#main');
@@ -947,6 +947,24 @@ function viewPremiumLab() {
   <section class="panel"><h2>Alapanyag-helyettesítési ötletek</h2><p class="muted">Nem automatikus cserék. Ellenőrizd az allergéneket, étrendi korlátozásokat, főzési időt és tápértéket.</p><ul>${swaps.map(g=>`<li>${g.map(id=>esc(ING[id].name)).join(' ↔ ')}</li>`).join('')}</ul></section>
   <section class="panel"><h2>Adagkalkulátor</h2><p>Háztartási adagszorzó: ${num(portions,2)}. A receptnézetben módosíthatod az adagokat, a Előfőzés összesíti a heti igényt.</p><a class="btn" href="#/profil">Háztartás beállítása</a> <a class="btn" href="#/mealprep">Heti adagok</a></section>`;
 }
+
+/** Közös keresés: receptek, italok és alapanyagok egy helyen (SPH-0030). */
+function viewGlobalSearch() {
+  const terms = searchText(ui.gq.trim()).split(/\s+/).filter(Boolean), LIMIT = 8;
+  const section = (title, total, rows, more) => `<section class="panel gs-sec" aria-labelledby="gs-${esc(title)}"><div class="widget-h"><h2 id="gs-${esc(title)}">${esc(title)} <span class="muted">(${num(total)})</span></h2>${more || ''}</div>${rows.length ? `<ul class="gs-list">${rows.join('')}</ul>` : '<p class="muted">Nincs találat.</p>'}</section>`;
+  let body = '<p class="muted">Írj be egy ételt, italt vagy alapanyagot.</p>';
+  if (terms.length) {
+    const rec = RECIPES.filter((r) => recipeMatches(r, terms));
+    const dr = filterDrinks(DRINKS, '', ui.gq);
+    const ig = INGS.filter((i) => terms.every((t) => searchText(i.name).includes(t)));
+    body = section('Receptek', rec.length, rec.slice(0, LIMIT).map((r) => `<li><a href="${recipeUrl(r.id)}">${esc(r.name)}</a>${r.time ? ` <small class="muted">${r.time} perc</small>` : ''}</li>`), rec.length > LIMIT ? `<button class="btn btn-sm" data-act="gsrecipes">Mind a receptek között</button>` : '')
+      + section('Italok', dr.length, dr.slice(0, LIMIT).map((d) => `<li><button class="linklike" data-act="drinkopen" data-id="${esc(d.id)}">${esc(d.name)}</button> <small class="muted">${d.kind === 'mentes' ? 'alkoholmentes' : 'koktél'}</small></li>`), dr.length > LIMIT ? `<button class="btn btn-sm" data-act="gsdrinks">Mind a bárban</button>` : '')
+      + section('Alapanyagok', ig.length, ig.slice(0, LIMIT).map((i) => `<li><button class="linklike" data-act="ingopen" data-id="${esc(i.id)}">${esc(i.name)}</button></li>`));
+  }
+  return `<header class="head"><h1>Keresés</h1></header>
+  <label class="search world-search"><span class="sr">Keresés receptek, italok és alapanyagok között</span>${icon('kereses')}<input type="search" id="gq" value="${esc(ui.gq)}" placeholder="Étel, ital vagy alapanyag" autocomplete="off" enterkeyhint="search" maxlength="80"></label>
+  <div id="gs-results" aria-live="polite">${body}</div>`;
+}
 const kitchenTimers = new Map();
 let kitchenTimerId = 0;
 const TIMERS_KEY = 'etrend.timers';
@@ -1150,8 +1168,8 @@ function viewShoppingOptimizer(){return `<header class="head"><h1>Shopping Optim
 function viewRemix(){const rs=okRecipes();return `<header class="head"><h1>Recipe Remix</h1></header><section class="panel"><label class="field"><span>Kiinduló recept</span><select id="remix-base">${rs.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" id="remix-find">Hasonló receptek</button><div id="remix-results"></div></section>`;}
 document.addEventListener('click',e=>{if(!e.target.closest('#remix-find'))return;const id=document.getElementById('remix-base')?.value,r=byId()[id];if(!r)return;const base=new Set(r.items.map(([i])=>i));const rs=okRecipes().filter(x=>x.id!==id).map(x=>({r:x,score:x.items.filter(([i])=>base.has(i)).length/new Set([...base,...x.items.map(([i])=>i)]).size})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12).map(x=>x.r);document.getElementById('remix-results').innerHTML=studioList(rs);});
 function viewDateNight(){return `<header class="head"><h1>Randivacsora</h1></header><section class="panel"><h2>Vacsora kettesben</h2><p>Válasszatok közösen fogást, majd állítsatok össze háromfogásos menüt két vendégre.</p><a class="btn" href="#/foodmatch">Közös választás</a><a class="btn" href="#/etterem">Menütervezés</a></section>`;}
-const ROUTES = { online: viewCloudStudio, '': () => viewHome(ctx), terv: viewPlan, elmeny: () => viewExperience(ctx), akademia: () => viewAcademyNew(ctx), pro: () => viewPro(ctx), kozosseg: () => viewSocial(ctx), konyha: () => viewKitchen(ctx), ai: () => viewAI(ctx), leftover:viewLeftover, datenight:viewDateNight, bbq:()=>viewThemeStudio('bbq'), breakfast:()=>viewThemeStudio('breakfast'), street:()=>viewThemeStudio('street'), dessert:()=>viewThemeStudio('dessert'), sauces:viewSauces, coffee:viewCoffee, academy:viewAcademy, shoppingoptimizer:viewShoppingOptimizer, remix:viewRemix, family:()=>viewThemeStudio('family'), foodmatch: viewFoodMatch, homebar: viewHomeBarStudio, gasztro: viewPassport, budgetchef: viewBudgetChef, etterem: viewRestaurantHome, magazin: viewMagazine, szezon: viewSeasonalStudio, szakacskonyvek: viewCookbooks, idozitok: viewKitchenTimers, premium: viewHub, mealprep: viewMealPrep, naplo: viewLog, bar: viewBar, receptek: viewRecipes, menuk: viewMenus, vendegmenu: viewGuestMenu, kamra: viewPantry, tanyer: viewPlate, lista: viewList, profil: viewProfile };
-const TITLES = { online: 'AI-séf (szerver)', '': 'Ma', terv: 'Heti terv', konyha: 'Konyha', ai: 'Recept-asszisztens', elmeny: 'Élmények', akademia: 'Akadémia', pro: 'Professional Studio', kozosseg: 'Közösség',budgetchef: "Költségkeret", leftover: "Maradékok", shoppingoptimizer: "Bevásárlás-optimalizáló", family: "Családi konyha", magazin: "SPARHELT Magazin", remix: "Recept-remix", academy: "Konyhai akadémia", etterem: "Vacsora otthon", foodmatch: "Ételpárosító", datenight: "Randivacsora", gasztro: "Gasztroútlevél", bbq: "Grillmester", breakfast: "Reggeliklub", street: "Utcai ételek", dessert: "Desszertstúdió", sauces: "Szószkönyvtár", coffee: "Kávé", homebar: "Házi bár", szezon: 'Szezonális konyha', szakacskonyvek: 'Szakácskönyvek', idozitok: 'Főzési időzítők', premium: 'Funkciótérkép', mealprep: 'Előfőzés', naplo: 'Napló', bar: 'Bár', receptek: 'Receptek', menuk: 'Országmenük', vendegmenu: 'Vendégmenü', kamra: 'Kamra', tanyer: 'Tányér', lista: 'Bevásárlólista', profil: 'Profil', recept: 'Recept' };
+const ROUTES = { kereses: viewGlobalSearch, online: viewCloudStudio, '': () => viewHome(ctx), terv: viewPlan, elmeny: () => viewExperience(ctx), akademia: () => viewAcademyNew(ctx), pro: () => viewPro(ctx), kozosseg: () => viewSocial(ctx), konyha: () => viewKitchen(ctx), ai: () => viewAI(ctx), leftover:viewLeftover, datenight:viewDateNight, bbq:()=>viewThemeStudio('bbq'), breakfast:()=>viewThemeStudio('breakfast'), street:()=>viewThemeStudio('street'), dessert:()=>viewThemeStudio('dessert'), sauces:viewSauces, coffee:viewCoffee, academy:viewAcademy, shoppingoptimizer:viewShoppingOptimizer, remix:viewRemix, family:()=>viewThemeStudio('family'), foodmatch: viewFoodMatch, homebar: viewHomeBarStudio, gasztro: viewPassport, budgetchef: viewBudgetChef, etterem: viewRestaurantHome, magazin: viewMagazine, szezon: viewSeasonalStudio, szakacskonyvek: viewCookbooks, idozitok: viewKitchenTimers, premium: viewHub, mealprep: viewMealPrep, naplo: viewLog, bar: viewBar, receptek: viewRecipes, menuk: viewMenus, vendegmenu: viewGuestMenu, kamra: viewPantry, tanyer: viewPlate, lista: viewList, profil: viewProfile };
+const TITLES = { kereses: 'Keresés', online: 'AI-séf (szerver)', '': 'Ma', terv: 'Heti terv', konyha: 'Konyha', ai: 'Recept-asszisztens', elmeny: 'Élmények', akademia: 'Akadémia', pro: 'Professional Studio', kozosseg: 'Közösség',budgetchef: "Költségkeret", leftover: "Maradékok", shoppingoptimizer: "Bevásárlás-optimalizáló", family: "Családi konyha", magazin: "SPARHELT Magazin", remix: "Recept-remix", academy: "Konyhai akadémia", etterem: "Vacsora otthon", foodmatch: "Ételpárosító", datenight: "Randivacsora", gasztro: "Gasztroútlevél", bbq: "Grillmester", breakfast: "Reggeliklub", street: "Utcai ételek", dessert: "Desszertstúdió", sauces: "Szószkönyvtár", coffee: "Kávé", homebar: "Házi bár", szezon: 'Szezonális konyha', szakacskonyvek: 'Szakácskönyvek', idozitok: 'Főzési időzítők', premium: 'Funkciótérkép', mealprep: 'Előfőzés', naplo: 'Napló', bar: 'Bár', receptek: 'Receptek', menuk: 'Országmenük', vendegmenu: 'Vendégmenü', kamra: 'Kamra', tanyer: 'Tányér', lista: 'Bevásárlólista', profil: 'Profil', recept: 'Recept' };
 let lastRoute = null, renderedNav = '';
 
 function render({ keepFocus = false, keepPosition = false } = {}) {
@@ -1376,6 +1394,8 @@ const ACTIONS = {
     if (followed) { S.kcal = energyNeed(S).kcal; toast(`Cél: ${GOALS[v].name} · napi cél ${num(S.kcal)} kcal`); }
     else toast(`Cél: ${GOALS[v].name}. Az egyéni napi kcal-célod nem változott; a Profilban újraszámolhatod.`);
   },
+  gsrecipes: () => { ui.q = ui.gq; ui.recipeLimit = PAGE_SIZE; location.hash = '#/receptek'; return false; },
+  gsdrinks: () => { ui.barQuery = ui.gq; ui.barLimit = 48; location.hash = '#/bar'; return false; },
   moreDrinks: () => {
     const previous = ui.barLimit;
     ui.barLimit += 48;
@@ -1654,6 +1674,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'spice-q') { ui.spiceQ = e.target.value; ui.spiceLimit = 60; deferRender(); return; }
   if (e.target.id === 'pro-q') { ui.proQ = e.target.value; ui.proLimit = 25; render({ keepFocus: true }); return; }
   if (e.target.id === 'pro-pct') { const v = Math.round(+e.target.value); if (v >= 10 && v <= 90) { ui.proPct = v; render({ keepFocus: true }); } return; }
+  if (e.target.id === 'gq') { ui.gq = e.target.value.slice(0, 80); deferRender(); return; }
   if (e.target.id === 'q') { ui.q = e.target.value; ui.recipeLimit = PAGE_SIZE; deferRender(); }
   if (e.target.id === 'bar-query') { ui.barQuery = e.target.value; ui.barLimit = 48; deferRender(); }
   if (e.target.id === 'pq') { ui.pq = e.target.value; deferRender(); }

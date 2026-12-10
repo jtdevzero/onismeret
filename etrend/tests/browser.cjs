@@ -167,6 +167,19 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.waitForFunction(() => !document.querySelector('.catalog-cards .rc-link'));
     await page.fill('#q', '');
     await page.waitForFunction((n) => document.querySelectorAll('.catalog-cards .rc-link').length === n, total);
+    // Közös keresés: receptek, italok, alapanyagok
+    await go(page, '#/kereses');
+    await page.fill('#gq', 'citrom');
+    await page.locator('#gs-results .gs-sec').nth(2).waitFor();
+    assert.equal(await page.locator('#gs-results .gs-sec').count(), 3);
+    assert.ok((await page.locator('#gs-results .gs-list a').count()) >= 1, 'recept-találat van');
+    await page.locator('#gs-results [data-act=ingopen]').first().click();
+    await page.locator('#dlg[open]').waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await page.inputValue('#gq'), 'citrom', 'a keresés megmarad a dialógus után');
+    await page.fill('#gq', 'xxxxnincsilyen');
+    await page.waitForFunction(() => document.querySelectorAll('#gs-results .gs-list').length === 0);
+    await go(page, '#/receptek');
     // Konyhaszűrő: olasz
     await page.click('#cuisine-olasz');
     await page.waitForURL(/#\/receptek\/olasz$/);

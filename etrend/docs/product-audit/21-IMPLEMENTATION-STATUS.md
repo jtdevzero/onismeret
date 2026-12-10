@@ -39,7 +39,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0027 Kamra/Profil | ✔ | 371 / 593 csomópont |
 | 0028 lusta jegyzetek | ✔ | −324 KB induláskor |
 | 0029 debounce | ✔ | 180 ms |
-| 0030 keresés | ◐ | recept-index (név, konyha, étkezés, címke, alapanyagok), memoizálás, névrelevancia; globális (több területet átfogó) keresés nincs |
+| 0030 keresés | ✔ | recept-index (név, konyha, étkezés, címke, alapanyagok), memoizálás, névrelevancia; közös keresés `#/kereses` (receptek, italok, alapanyagok) a Még menüből |
 | 0043 axe a CI-ben | ✔ | `tests/vendor/axe.min.js` (MPL-2.0) |
 | 0045 közös motorok | ◐ | szöveg/perc és `aggregateNeeds`; kamra-rangsor, helyettesítők nem |
 | 0047 tesztek | ◐ | `ui.test.mjs`; az `app.js` nagy része nem egységtesztelt |
