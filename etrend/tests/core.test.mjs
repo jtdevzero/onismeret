@@ -18,7 +18,7 @@ const uniqueAmounts = (catalog) => new Set(catalog.map(({ items }) => JSON.strin
 
 test('a bővített katalógus eléri a céldarabszámokat és nincsenek egyező összetevőlisták', () => {
   assert.ok(recipes.length >= 1000);
-  assert.ok(drinks.length >= 200);
+  assert.ok(drinks.length >= 400);
   assert.equal(uniqueAmounts(recipes), recipes.length);
   assert.equal(new Set(recipes.map(({ items }) => items.map(([id]) => id).sort().join(','))).size, recipes.length);
   assert.equal(uniqueAmounts(drinks), drinks.length);
@@ -238,8 +238,8 @@ test('italok és buli: az adatok teljesek, a szűrés és a bulikalkulátor műk
   assert.ok(filterDrinks(drinks, 'mentes').every((d) => d.strength === 0));
   assert.ok(filterDrinks(drinks, 'light').length >= 5);
   assert.equal(filterDrinks(drinks, '').length, drinks.length);
-  assert.deepEqual(filterDrinks(drinks, 'mentes', 'grepfrut rozmaring').map((drink) => drink.id), ['rozmaringos-grepfrut-szoda']);
-  assert.deepEqual(filterDrinks(drinks, 'koktel', 'grepfrut rozmaring'), []);
+  assert.deepEqual(filterDrinks(drinks, 'mentes', 'grepfrut rozmaring szoda').map((drink) => drink.id), ['rozmaringos-grepfrut-szoda']);
+  assert.deepEqual(filterDrinks(drinks, 'koktel', 'grepfrut rozmaring szoda'), []);
   assert.ok('light' in DRINK_KINDS);
   const p = partyPlan(6, 4);
   assert.equal(p.drinks, 30);
