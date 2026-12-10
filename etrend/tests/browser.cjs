@@ -159,6 +159,10 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     assert.ok((await found.count()) >= 1);
     assert.match(await found.first().innerText(), /bableves/i);
     assert.equal(await page.inputValue('#q'), 'bableves', 'a keresőmező megtartja a fókuszt és az értéket');
+    await page.fill('#q', 'reggeli');
+    await page.waitForFunction((n) => { const c = document.querySelectorAll('.catalog-cards .rc-link').length; return c > 0 && c < n; }, total);
+    await page.fill('#q', 'ebed');
+    await page.waitForFunction(() => document.querySelectorAll('.catalog-cards .rc-link').length > 0);
     await page.fill('#q', 'xxxxnincsilyen');
     await page.waitForFunction(() => !document.querySelector('.catalog-cards .rc-link'));
     await page.fill('#q', '');

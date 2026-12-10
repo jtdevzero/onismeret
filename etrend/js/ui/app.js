@@ -287,7 +287,7 @@ const recipeSearch = new WeakMap();
 function recipeMatches(recipe, terms) {
   let index = recipeSearch.get(recipe);
   if (!index) {
-    const text = searchText([recipe.name, CUISINES[recipe.cuisine]?.name, ...recipe.items.map(([id]) => ING[id]?.name || id)].join(' '));
+    const text = searchText([recipe.name, CUISINES[recipe.cuisine]?.name, ...(recipe.meals || []).map((m) => SLOT_NAMES[m] || m), ...(recipe.tags || []), ...recipe.items.map(([id]) => ING[id]?.name || id)].join(' '));
     index = { text, words: [...new Set(text.match(/[a-z0-9]+/g) || [])] };
     recipeSearch.set(recipe, index);
   }
