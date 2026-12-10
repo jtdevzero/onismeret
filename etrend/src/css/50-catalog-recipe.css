@@ -15,7 +15,7 @@
 .rp-back { position: absolute; top: var(--s2); left: var(--s2); z-index: 2; color: #fff; } .rp-back::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: rgb(16 18 17 / .42); backdrop-filter: blur(6px); z-index: -1; }
 .rp-photo .fav { z-index: 2; }
 .rp-title { display: grid; gap: var(--s3); align-content: start; }
-.rp-title h1 { font-size: var(--fs-h1); } .rp-intro { color: var(--ink-2); max-width: 56ch; }
+.rp-title { min-width: 0; } .rp-title h1 { font-size: var(--fs-h1); overflow-wrap: anywhere; hyphens: auto; } .rp-intro { color: var(--ink-2); max-width: 56ch; }
 .rp-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
 .rp-facts > div { display: grid; gap: 2px; padding: var(--s3) var(--s2); background: var(--surface); text-align: center; } .rp-facts dt { font-size: var(--fs-cap); color: var(--muted); font-weight: 700; } .rp-facts dd { font-weight: 800; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; } .rp-facts small { font-weight: 600; color: var(--muted); }
 .rp-actions { display: grid; gap: var(--s2); } .rp-secondary { display: grid; grid-template-columns: repeat(3, auto); gap: var(--s2); justify-content: start; } @media (max-width: 520px) { .rp-secondary { grid-template-columns: 1fr 1fr; } .rp-secondary > :last-child { grid-column: 1 / -1; } .rp-actions .btn-lg { width: 100%; } }

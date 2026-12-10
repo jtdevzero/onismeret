@@ -16,3 +16,7 @@ A Cloudflare titkai között két külön érték van.
 Az `IMPORT_HOSTS` a támogatott külső webhelyeket sorolja fel. A receptoldalnak publikus `schema.org/Recipe` JSON-LD leírást kell biztosítania. A Worker az átirányítások minden állomását ugyanazzal a listával ellenőrzi. Az importálóban a forrás hozzávalói szövegesek, a mentés előtt az egy adaghoz tartozó mennyiségeket és a katalógus megfelelő alapanyagait a felhasználó erősíti meg.
 
 A háztartási kódot a böngésző hozza létre. A mentés AES-GCM titkosítást kap még a készüléken, a Workerhez elkülönített hozzáférési azonosító és titkosított adat jut el. A verzióellenőrzés megakadályozza, hogy két készülék észrevétlenül felülírja egymás módosítását. A napló, a személyes egészségi beállítások, a képek és a szolgáltatói kulcs kívül maradnak a megosztott mentésen. A háztartási kód birtokosai a közös mentéshez hozzáférnek, ezért a kódot a résztvevők között oszd meg.
+
+## AI napi költséghatár
+
+Az AI-végpontok (`/v1/chef`, `/v1/scan`) csak akkor működnek, ha a `QUOTA` Durable Object be van kötve (`wrangler.toml`, `v2` migráció). A napi számláló IP-nként (`AI_IP_DAILY_LIMIT`, alapértelmezés 20) és globálisan (`AI_DAILY_LIMIT`, alapértelmezés 200) korlátoz; a határ elérésekor a Worker 429-et ad, a `QUOTA` hiánya esetén 503-at (nincs kontrollálatlan költés). A kliens az AI-küldés előtt kifejezett beleegyezést kér.

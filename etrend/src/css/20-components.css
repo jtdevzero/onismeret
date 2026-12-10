@@ -139,3 +139,4 @@ progress.is-over::-webkit-progress-value { background: var(--error); } progress.
 .timeline { display: grid; gap: 0; position: relative; padding-left: var(--s6); } .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line-strong); }
 .timeline li { position: relative; padding: var(--s2) 0 var(--s3); } .timeline li::before { content: ''; position: absolute; left: calc(var(--s6) * -1 + 1px); top: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); }
 .timeline time, .timeline small { display: block; font-size: var(--fs-cap); color: var(--muted); font-weight: 700; }
+.chk { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--fs-sm); color: var(--ink-2); margin-block: var(--s3); } .chk input { margin-top: 3px; flex: none; }

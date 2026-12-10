@@ -84,7 +84,7 @@ const scanSchema = shape({ dish: string, ingredients: array(string), minKcal: { 
 const short = (value, cap) => typeof value === 'string' ? value.trim().slice(0, cap) : '';
 const cleanList = (value, count, cap) => Array.isArray(value) ? value.slice(0, count).map((line) => short(line, cap)).filter(Boolean) : [];
 
-async function aiResult(kind, input, env, fetcher) {
+async function aiResult(kind, input, env, fetcher, ip) {
   if (!env.OPENAI_API_KEY || !env.MODEL) throw new RequestError(503, 'Az AI-szolgáltatás nincs konfigurálva.');
   const scan = kind === 'scan';
   const prompt = scan
@@ -96,6 +96,7 @@ async function aiResult(kind, input, env, fetcher) {
     throw new RequestError(400, 'Érvényes JPEG ételfotó szükséges.');
   }
   if (!scan && !question) throw new RequestError(400, 'Írj egy kérdést a séfnek.');
+  await takeQuota(env, ip);
   const content = scan
     ? [{ type: 'text', text: 'Becsüld meg a képen látható ételt.' }, { type: 'image_url', image_url: { url: image, detail: 'low' } }]
     : question;
@@ -126,6 +127,35 @@ async function aiResult(kind, input, env, fetcher) {
   const steps = cleanList(raw?.steps, 20, 450), note = short(raw?.note, 400);
   if (!title || !ingredients.length || !steps.length) throw new RequestError(502, 'Az AI nem adott teljes receptötletet.');
   return { title, ingredients, steps, note };
+}
+
+/** Napi számláló az AI-hívások költséghatárához (globális és IP-nkénti). */
+export class Quota {
+  constructor(state) { this.storage = state.storage; }
+
+  async fetch(request) {
+    const { limit } = await request.json();
+    if (!Number.isSafeInteger(limit) || limit < 1) return json({ error: 'Érvénytelen határ.' }, 400);
+    return this.storage.transaction(async (storage) => {
+      const used = (await storage.get('used')) || 0;
+      if (used >= limit) return json({ ok: false, used }, 429);
+      await storage.put('used', used + 1);
+      return json({ ok: true, used: used + 1 });
+    });
+  }
+}
+
+const positive = (value, fallback) => (Number.isSafeInteger(Number(value)) && Number(value) > 0 ? Number(value) : fallback);
+async function takeQuota(env, ip) {
+  if (!env.QUOTA) throw new RequestError(503, 'Az AI napi költséghatára nincs konfigurálva.');
+  const day = new Date().toISOString().slice(0, 10);
+  const take = async (name, limit) => {
+    const stub = env.QUOTA.get(env.QUOTA.idFromName(`${name}:${day}`));
+    const response = await stub.fetch(new Request('https://quota.internal/take', { method: 'POST', body: JSON.stringify({ limit }) }));
+    return response.ok;
+  };
+  if (!await take('ip:' + ip, positive(env.AI_IP_DAILY_LIMIT, 20))) throw new RequestError(429, 'Elérted a napi AI-keretet. Próbáld holnap.');
+  if (!await take('global', positive(env.AI_DAILY_LIMIT, 200))) throw new RequestError(429, 'A mai AI-keret elfogyott. Próbáld holnap.');
 }
 
 export class Household {
@@ -164,7 +194,7 @@ export function createWorker(fetcher = fetch) {
       try {
         const path = new URL(request.url).pathname;
         if (path === '/v1/status' && request.method === 'GET') {
-          return json({ ai: Boolean(env.OPENAI_API_KEY && env.MODEL && env.APP_ACCESS_KEY && env.LIMITER), importHosts: env.APP_ACCESS_KEY && env.LIMITER ? list(env.IMPORT_HOSTS) : [], sync: Boolean(env.HOUSEHOLDS && env.LIMITER) }, 200, headers);
+          return json({ ai: Boolean(env.OPENAI_API_KEY && env.MODEL && env.APP_ACCESS_KEY && env.LIMITER && env.QUOTA), importHosts: env.APP_ACCESS_KEY && env.LIMITER ? list(env.IMPORT_HOSTS) : [], sync: Boolean(env.HOUSEHOLDS && env.LIMITER) }, 200, headers);
         }
         if (!['/v1/sync', '/v1/import', '/v1/chef', '/v1/scan'].includes(path)) throw new RequestError(404, 'Ismeretlen végpont.');
         if (!env.LIMITER) throw new RequestError(503, 'A szolgáltatás nincs konfigurálva.');
@@ -186,7 +216,7 @@ export function createWorker(fetcher = fetch) {
         const input = await readJson(request, path === '/v1/scan' ? limits.request : 6000);
         const result = path === '/v1/import'
           ? await importRecipe(input?.url, env, fetcher)
-          : await aiResult(path.slice(4), input, env, fetcher);
+          : await aiResult(path.slice(4), input, env, fetcher, ip);
         return json(result, 200, headers);
       } catch (error) {
         const known = error instanceof RequestError;

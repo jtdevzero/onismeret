@@ -1,10 +1,10 @@
 // SPARHELT – belépési pont: adatbetöltés, útválasztás, nézetek, eseménykezelés.
 import { macrosOf, targetsFor, fmtAmount, zero, add, energyNeed, costOf, ACTIVITY, GOALS } from '../core/nutrition.js';
-import { violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
+import { ingredientViolations, violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan } from '../core/plan.js';
 import { shoppingList, splitList, sources, listText, costSummary, CATS } from '../core/shopping.js';
 import { $, $$, esc, num, toast, icon } from './dom.js';
-import { load, save, sanitize, defaults, THEMES, emptyPlateDraft, validExpiry } from './store.js';
+import { load, save, sanitize, defaults, loadStatus, STORAGE_KEY, THEMES, emptyPlateDraft, validExpiry } from './store.js';
 import { donut, bar, legend, weekBars, ring, trend } from './charts.js';
 import { CUISINES, cuisineList } from '../core/cuisines.js';
 import { drinkFor, catalogPairings } from '../core/drinks.js';
@@ -430,7 +430,7 @@ function substitutes(r) {
     const i = ING[id];
     if (!i || i.cat === 'fuszer') continue;
     const near = INGS.filter((o) => o.id !== id && o.cat === i.cat && !r.items.some(([x]) => x === o.id)
-      && Math.abs(o.kcal - i.kcal) <= i.kcal * 0.25 + 8 && Math.abs(o.p - i.p) <= i.p * 0.3 + 2 && o.allergens.every((a) => i.allergens.includes(a)))
+      && Math.abs(o.kcal - i.kcal) <= i.kcal * 0.25 + 8 && Math.abs(o.p - i.p) <= i.p * 0.3 + 2 && o.allergens.every((a) => i.allergens.includes(a)) && !ingredientViolations(o, S.profile).length)
       .sort((a, b) => Math.abs(a.kcal - i.kcal) - Math.abs(b.kcal - i.kcal)).slice(0, 3);
     if (near.length) out.push({ from: i, to: near });
     if (out.length >= 4) break;
@@ -503,6 +503,7 @@ function refreshCookTimer() {
     clearInterval(cookTicker);
     cookTicker = undefined;
     toast('Lejárt a konyhai időzítő.');
+    alertDone('Konyhai időzítő');
   }
 }
 
@@ -794,7 +795,7 @@ function viewList() {
     ${items.length ? `${costPanel(costSummary(items, meals, nPortions()))}<p class="count" role="status">${buy.filter((i) => done.has(i.id)).length} / ${buy.length} tétel a kosárban</p><div class="lgroups">${groups}</div>
       ${check.length ? `<section class="panel"><h2>Alapkészlet</h2><p class="muted">Ezekből kevés kell, és általában van otthon. Vásárlás előtt nézd meg: ${esc(check.map((i) => i.name).join(', '))}.</p></section>` : ''}
       ${home.length ? `<section class="panel"><h2>Otthon megvan</h2><p class="muted">A kamrád szerint nem kell megvenni; a szükséges mennyiséget azért ellenőrizd.</p><ul class="homelist">${home.map((i) => `<li>${esc(i.name)} <b>${esc(fmtAmount(i.grams, ING[i.id]))}</b></li>`).join('')}</ul></section>` : ''}`
-      : '<p class="empty">A heti terv még üres. Tervezd meg a hetet, és a lista magától összeáll. <a href="#/">Ugrás a heti tervhez</a></p>'}`;
+      : '<p class="empty">A heti terv még üres. Tervezd meg a hetet, és a lista magától összeáll. <a href="#/terv">Ugrás a heti tervhez</a></p>'}`;
 }
 
 function costPanel(c) {
@@ -891,7 +892,37 @@ function viewPremiumLab() {
 }
 const kitchenTimers = new Map();
 let kitchenTimerId = 0;
-function startTimer(name, minutes) { kitchenTimers.set(++kitchenTimerId, { name: String(name).slice(0, 60) || 'Időzítő', end: Date.now() + minutes * 60_000 }); }
+const TIMERS_KEY = 'etrend.timers';
+/** Az időzítők lejárati időbélyeggel megmaradnak újratöltés után is. */
+function persistTimers() {
+  try { localStorage.setItem(TIMERS_KEY, JSON.stringify([...kitchenTimers.values()].map((t) => ({ name: t.name, end: t.end, notified: !!t.notified })))); } catch { /* nincs tárhely */ }
+}
+function restoreTimers() {
+  try {
+    const list = JSON.parse(localStorage.getItem(TIMERS_KEY) || '[]');
+    for (const t of Array.isArray(list) ? list.slice(0, 20) : []) {
+      if (typeof t?.name === 'string' && Number.isSafeInteger(t.end) && t.end > Date.now() - 24 * 3600_000) kitchenTimers.set(++kitchenTimerId, { name: t.name.slice(0, 60), end: t.end, notified: !!t.notified });
+    }
+  } catch { /* sérült érték: figyelmen kívül marad */ }
+}
+/** Lejárati jelzés: hang, rezgés és (ha engedélyezett) értesítés. A lap bezárása után a böngésző nem tud jelezni. */
+let audioCtx;
+function alertDone(name) {
+  try { navigator.vibrate?.([300, 150, 300, 150, 600]); } catch { /* nem támogatott */ }
+  try {
+    audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = audioCtx.currentTime;
+    for (let i = 0; i < 3; i++) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.0001, t0 + i * 0.4); g.gain.exponentialRampToValueAtTime(0.25, t0 + i * 0.4 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.4 + 0.3);
+      o.start(t0 + i * 0.4); o.stop(t0 + i * 0.4 + 0.32);
+    }
+  } catch { /* hang nem elérhető */ }
+  try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification('SPARHELT', { body: name + ' – lejárt az idő!' }); } catch { /* nincs értesítés */ }
+}
+function startTimer(name, minutes) { kitchenTimers.set(++kitchenTimerId, { name: String(name).slice(0, 60) || 'Időzítő', end: Date.now() + minutes * 60_000 }); persistTimers(); askNotifyOnce(); }
+function askNotifyOnce() { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch { /* nem támogatott */ } }
 function viewKitchenTimers() {
   return `<header class="head"><div><p class="eyebrow">Chef Mode</p><h1>Főzési időzítők</h1><p class="lead">Indíts több időzítőt egymás mellett. A lap bezárásakor az időzítők elvesznek.</p></div></header>
   <section class="panel"><h2>Új időzítő</h2><label class="field"><span>Megnevezés</span><input id="kt-name" maxlength="60" placeholder="Például: sütő"></label><label class="field"><span>Perc</span><input id="kt-min" type="number" min="1" max="720" value="10"></label><button class="btn" id="kt-add">Indítás</button><ul id="kt-list" aria-live="off"></ul></section>`;
@@ -924,6 +955,7 @@ document.addEventListener('click', (event) => {
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 720) return toast('Adj meg 1–720 egész percet.');
     const input = $('#kt-name');
     kitchenTimers.set(++kitchenTimerId, { name: input.value.trim().slice(0, 60) || 'Időzítő', end: Date.now() + minutes * 60_000 });
+    persistTimers(); askNotifyOnce();
     input.value = '';
     refreshKitchenTimers({ rebuild: true });
     input.focus();
@@ -932,6 +964,7 @@ document.addEventListener('click', (event) => {
   if (remove) {
     const next = remove.closest('li').nextElementSibling?.querySelector('button')?.dataset.ktRemove;
     kitchenTimers.delete(Number(remove.dataset.ktRemove));
+    persistTimers();
     if ($('#kd-timers')) { $('#kd-timers').innerHTML = timerRows(ctx); updateTimerCells(); return; }
     refreshKitchenTimers({ rebuild: true });
     ($(`[data-kt-remove="${next}"]`) || $('#kt-add')).focus();
@@ -951,7 +984,9 @@ setInterval(() => {
   for (const timer of kitchenTimers.values()) {
     if (!timer.notified && timer.end <= Date.now()) {
       timer.notified = true;
+      persistTimers();
       toast(timer.name + ' – lejárt az idő!');
+      alertDone(timer.name);
     }
   }
   refreshKitchenTimers();
@@ -1335,7 +1370,7 @@ const ACTIONS = {
     catch { if (drinkPhotos.size) { toast('A saját képek törlése nem sikerült.'); return false; } }
     drinkPhotos.clear();
     forgetCloudHousehold();
-    kitchenTimers.clear();
+    kitchenTimers.clear(); persistTimers();
     S = defaults();
     scheduleCookTimer();
     ui.menuDraft = null;
@@ -1633,7 +1668,16 @@ async function start() {
     countryRecipes.get(recipe.cuisine).add(recipe.id);
   }
   S = load(new Set(INGS.map((i) => i.id)), new Set(RECIPES.map((r) => r.id)), new Set(DRINKS.map((d) => d.id)), countryRecipes);
+  restoreTimers();
   scheduleCookTimer();
+  if (loadStatus.corrupt) toast('A mentett adat sérült volt, ezért új állapottal indultunk. Az eredeti másolatot megőriztük a böngészőben.');
+  else if (loadStatus.newer) toast('Az adat újabb verzióval készült. Másolatot mentettünk; a mentés egyes részei nem biztos, hogy megjelennek.');
+  // Másik lapon történt mentés: az új állapotot betöltjük, hogy a régi lap ne írja felül.
+  addEventListener('storage', (e) => {
+    if (e.key !== STORAGE_KEY || e.storageArea !== localStorage) return;
+    S = load(new Set(INGS.map((i) => i.id)), new Set(RECIPES.map((r) => r.id)), new Set(DRINKS.map((d) => d.id)), countryRecipes);
+    render();
+  });
   $('#nav').hidden = false;
   addEventListener('hashchange', () => render());
   systemDark.addEventListener('change', applyTheme);

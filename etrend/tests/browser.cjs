@@ -578,6 +578,15 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await page.uncheck('[data-act=prof][data-k=allergens][data-v=hal]');
     await noOverflow('profil');
 
+    // ---------- SPH-0008: hosszú című recept 900–1100 px között sem csordulhat túl ----------
+    const longName = recipes.reduce((a, r) => (Math.max(...r.name.split(' ').map((w) => w.length)) > Math.max(...a.name.split(' ').map((w) => w.length)) ? r : a));
+    for (const width of [900, 1024, 1099, 1100]) {
+      await page.setViewportSize({ width, height: 900 });
+      await go(page, '#/recept/' + longName.id);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `recept túlcsordul ${width} px-en`);
+    }
+    await page.setViewportSize({ width: W, height: 900 });
+
     // ---------- Mélylink újratöltéssel, adatmegmaradás ----------
     await go(page, '#/recept/' + RECIPE.id);
     await page.reload();
@@ -588,7 +597,7 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await go(page, '#/recept/' + RECIPE.id + '?adag=2');
     assert.match(await page.locator('#main').innerText(), /2 adag|2,00|2 fő/);
     const saved = await state(page);
-    assert.equal(saved.v, 1);
+    assert.equal(saved.v, 2);
     assert.ok(saved.plan[0][RECIPE.meals[0]] === RECIPE.id, 'a terv megmaradt');
     assert.ok(saved.listExtras.includes(RECIPE.id));
     assert.ok(saved.favoriteDrinks.length === 1);
