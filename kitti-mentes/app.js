@@ -96,7 +96,7 @@
     });
   }
 
-  var lastDays = -1;
+  var lastDays = -1, rolling = false;
   function flip(node, value) { if (node.textContent === value) return; node.textContent = value; node.classList.remove('flip'); void node.offsetWidth; node.classList.add('flip'); }
   function tick() {
     var diff = Math.max(0, Date.now() - startDate().getTime());
@@ -114,7 +114,7 @@
 
     if (days !== lastDays) {
       lastDays = days;
-      flip(el.days, String(days).padStart(3, '0'));
+      if (!rolling) flip(el.days, String(days).padStart(3, '0'));
       $('mascot').setAttribute('class', days >= 30 ? 'enlightened' : days >= 7 ? 'zen' : days === 0 ? 'nervous' : '');
       $('mascotText').textContent = days >= 30 ? 'Szent Krumpli, a béke őre.' : days >= 7 ? 'Om… krumpli… om…' : days === 0 ? 'A krumpli is remeg.' : 'A krumpli már fellélegzett.';
       el.daysLabel.textContent = 'NAPJA';
@@ -234,8 +234,18 @@
   $('confirmYes').addEventListener('click', function () {
     var cur = Math.floor((Date.now() - startDate().getTime()) / DAY);
     if (cur > state.record) state.record = cur;
+    var previous = Math.min(999, Math.max(0, cur));
+    rolling = !reduce;
     document.body.classList.add('alarm');
     applyStart(new Date().toISOString(), '🚨 Kitti visszatért. A krumpli fedezékbe vonult!');
+    if (rolling) {
+      var step = 0;
+      var roll = setInterval(function () {
+        step++;
+        flip(el.days, String(Math.max(0, Math.round(previous * (1 - step / 8)))).padStart(3, '0'));
+        if (step >= 8) { clearInterval(roll); rolling = false; flip(el.days, '000'); }
+      }, 110);
+    }
     clearTimeout(alarmTimer); alarmTimer = setTimeout(function () { document.body.classList.remove('alarm'); }, 4200);
   });
 
