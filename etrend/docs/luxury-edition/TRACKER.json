@@ -83,6 +83,11 @@
       "id": "W5-light-theme-check",
       "status": "IMPLEMENTED",
       "note": "receptek+kezdőlap képernyőkép ellenőrizve; teljes átnézés hátra"
+    },
+    {
+      "id": "W4-module-materials",
+      "scope": "modulonkénti fény: páros est burgundi, Party/Élmények arany, Akadémia réz, Költségkeret/Gasztro/Magazin tokenek; MODULE_OF bővítve (alműveletek örökölnek)",
+      "status": "TESTED"
     }
   ],
   "blocked": [

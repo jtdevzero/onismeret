@@ -741,3 +741,11 @@ html[data-theme='dark'] .cook-mode-step { font-family: var(--font-serif); font-w
 html[data-theme='dark'] .cook-foot { background: #101010; border-top-color: rgb(183 122 80 / .4); }
 html[data-theme='dark'] .cook-foot .btn-primary, html[data-theme='dark'] .cook-foot .btn-accent { background: linear-gradient(180deg, #D49064, #B77A50); color: #17100b; }
 html[data-theme='dark'] .cook-timer.is-running { border-color: #B77A50; }
+/* Modulonkénti arculat: erősebb helyi fény a belső oldalakon, páros est burgundi bársony, Party/Élmények arany, Akadémia réz */
+html[data-theme='dark'][data-mod]:not([data-mod='home']) #main { background: radial-gradient(80% 360px at 50% 0, color-mix(in srgb, var(--mod) 18%, transparent), transparent) no-repeat; }
+html[data-theme='dark'][data-mod='date'] { --bg: #170D11; --surface: #22141A; --surface-2: #2E1B23; --surface-3: #3B232D; --line: #4A2A37; --mod: #C0566F; }
+html[data-theme='dark'][data-mod='date'] body { background: #170D11; }
+html[data-theme='dark'][data-mod='budget'] { --mod: #E3C999; } html[data-theme='dark'][data-mod='world'] { --mod: #7FB3A8; } html[data-theme='dark'][data-mod='magazine'] { --mod: #E3C999; }
+html[data-theme='dark'][data-mod='party'] #main, html[data-theme='dark'][data-mod='experience'] #main { background: radial-gradient(80% 360px at 50% 0, rgb(197 160 99 / .22), transparent), var(--overlay) no-repeat; }
+#main h1 { text-wrap: balance; }
+html[data-theme='dark'] #main :is(.eyebrow, .kicker) { color: color-mix(in srgb, var(--mod) 80%, #fff); }
