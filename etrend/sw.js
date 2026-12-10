@@ -1,6 +1,6 @@
 /* SPARHELT service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-56bc5a19ee';
+const SHELL = 'etrend-shell-7b9f75a444';
 const IMG = 'etrend-img-c4677a0fd6';
 const PRECACHE = [
 "./",
@@ -57,7 +57,8 @@ const PRECACHE = [
 "data/ingredient-notes.json",
 "data/ingredients.json",
 "data/recipes-extra.json",
-"data/recipes.json"
+"data/recipes.json",
+"data/seasons.json"
 ];
 /* Képgyorsítótár korlát (SPH-0102): legfeljebb MAX_IMG bejegyzés, a legrégebbiek törlődnek. */
 const MAX_IMG = 600;

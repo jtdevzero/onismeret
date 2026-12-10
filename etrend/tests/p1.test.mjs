@@ -6,6 +6,7 @@ import { clock } from '../js/core/text.js';
 import { pantryMatch, dietBadges, textViolations, emptyProfile } from '../js/core/filters.js';
 import { mealLimits, fitnessMeal, emptyPlan, emptySlots, emptySlotsMessage, planText } from '../js/core/plan.js';
 import { weightSummary, weeklySummary } from '../js/core/log.js';
+import { seasonalIngredients, setSeasonData } from '../js/core/offers.js';
 import { licenseUrl } from '../js/core/credit.js';
 import { sanitize, save, listSnapshots, readSnapshot } from '../js/ui/store.js';
 
@@ -144,4 +145,19 @@ test('SPH-0091: az ékezetes babérlevél-azonosító aliassal él tovább a ré
   const d = sanitize({ pantry: ['babérlevel'], checked: ['babérlevel'] }, new Set(['baberlevel']), new Set());
   assert.deepEqual(d.pantry, ['baberlevel']);
   assert.deepEqual(d.checked, ['baberlevel']);
+});
+
+test('SPH-0074: a szezon-adat hónapjai érvényesek, az azonosítók léteznek, és a szezonlistát bővítik', () => {
+  const { seasons } = load('data/seasons.json');
+  assert.ok(Object.keys(seasons).length >= 50);
+  for (const [id, months] of Object.entries(seasons)) {
+    assert.ok(ing[id], `ismeretlen alapanyag: ${id}`);
+    assert.ok(months.length && months.every((m) => Number.isInteger(m) && m >= 1 && m <= 12), `hibás hónapok: ${id}`);
+  }
+  setSeasonData({ gombaxx: [7] });
+  assert.ok(seasonalIngredients('2026-07-10').has('gombaxx'));
+  assert.ok(!seasonalIngredients('2026-01-10').has('gombaxx'));
+  setSeasonData(seasons);
+  assert.ok(seasonalIngredients('2026-07-10').has('cukkini'));
+  setSeasonData({});
 });

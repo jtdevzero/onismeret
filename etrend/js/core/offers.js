@@ -7,7 +7,15 @@ const AUTUMN = ['karfiol', 'brokkoli', 'gomba', 'kaposzta', 'sargarepa', 'zeller
 const WINTER = ['kaposzta', 'savanyukaposzta', 'sargarepa', 'zeller', 'hagyma'];
 const MONTHS = [WINTER, WINTER, WINTER, SPRING, [...SPRING, 'eper'], [...SPRING, ...SUMMER], SUMMER, SUMMER, [...SUMMER, ...AUTUMN], AUTUMN, [...AUTUMN, ...WINTER], WINTER];
 
-export const seasonalIngredients = (date) => new Set(MONTHS[Number(date.slice(5, 7)) - 1]);
+// SPH-0074: az alapanyagonkénti szezon-hónapok (data/seasons.json) kiegészítik a kézi havi listát.
+let seasonData = {};
+export const setSeasonData = (data) => { seasonData = data && typeof data === 'object' ? data : {}; };
+export function seasonalIngredients(date) {
+  const month = Number(date.slice(5, 7));
+  const set = new Set(MONTHS[month - 1]);
+  for (const [id, months] of Object.entries(seasonData)) if (Array.isArray(months) && months.includes(month)) set.add(id);
+  return set;
+}
 
 export function dailyOffers(recipes, { date, pantry, ingredients, favorites }) {
   const seasonal = seasonalIngredients(date);
