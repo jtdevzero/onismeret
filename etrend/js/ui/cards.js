@@ -18,7 +18,9 @@ export function difficulty(r) {
 /** Egységes képkezelés: fotó, vagy kulturált helykitöltő (soha nem hamis ételfotó). */
 export function media(r, { cls = 'ph', eager = false, w = 640, h = 480 } = {}) {
   if (r?.img) return `<img class="${cls}" src="${w > 700 ? photoOf(r) : thumbOf(r)}" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-  return `<div class="${cls} ph-none" aria-hidden="true">${icon('receptek')}</div>`;
+  // Szerkesztői helykitöltő fotó nélküli recepthez: tónusos felület és az étkezésnek megfelelő ikon (nem hamis ételfotó).
+  const glyph = { reggeli: 'nap', ebed: 'konyha', vacsora: 'konyha', snack: 'alma' }[r?.meals?.[0]] || 'receptek';
+  return `<div class="${cls} ph-none" aria-hidden="true">${icon(glyph)}</div>`;
 }
 
 export function favButton(c, kind, id, label) {
