@@ -27,6 +27,14 @@ const LESSONS = [
   ['vagas', 'Vágástechnikák', 'halado', 'Az egyforma darabok egyszerre puhulnak meg. Hagymát félbevágva, a gyökér felől hagyva aprítsd; a húst az izomrostokra merőlegesen szeletelj.'],
   ['szosz', 'Alap szószok', 'halado', 'A pan sauce a serpenyő pirult alapjából készül: folyadékkal old, majd redukálj, a végén adj hozzá vajat vagy zöldfűszert.'],
   ['ize', 'Ízek egyensúlya', 'halado', 'Savanyú, sós, édes, keserű és umami egyensúlyát keresd. Ha az étel laposnak tűnik, gyakran néhány csepp citromlé vagy ecet segít.'],
+  ['hofok', 'Hőfokok a tűzhelyen', 'kezdo', 'Kis lángon párolsz és olvasztasz, közepesen főzöl és pirítasz, erős lángon forralsz vizet és sütsz gyorsan. A serpenyőt melegítsd elő 1–2 percig; a víz nem sistereg, hanem csendesen gyöngyözik, ha jó a párolási hőfok.'],
+  ['rizs', 'Rizs és gabonák', 'kezdo', 'A fehér rizst öblítsd át, főzd kb. 1:1,5–2 arányú vízben fedő alatt kis lángon, majd hagyd pihenni 10 percig. A bulgurt 1:2 arányban, a kuszkuszt azonos mennyiségű forró vízben duzzaszd; mindig a csomagoláson lévő idő az irányadó.'],
+  ['zoldseg', 'Zöldségek blansírozása', 'kezdo', 'Tedd a zöldséget bő, sós, forrásban lévő vízbe 1–3 percre, majd jeges vízbe. Így megmarad a színe és az állaga; fagyasztás vagy saláta előtt is hasznos.'],
+  ['biztos', 'Élelmiszer-biztonság', 'kezdo', 'A nyers húshoz külön deszkát és kést használj, kezet moss. Belső hőmérséklet: csirke 74 °C, darált hús 71 °C, sertés és marha egészben legalább 63 °C pihentetéssel. A maradékot 2 órán belül hűtsd, hűtőben 3–4 napig tartsd, és felmelegítéskor legyen átforrósodva.'],
+  ['maillard', 'Pirulás és ízek', 'halado', 'A barnulás (Maillard-reakció) száraz felületen, forró serpenyőben, mozgatás nélkül indul. Itasd le a hús vagy zöldség nedvességét, ne zsúfold az edényt, és csak akkor fordítsd, ha magától elenged.'],
+  ['emulzio', 'Öntetek és emulziók', 'halado', 'Az alap arány 3 rész olaj : 1 rész sav (citrom, ecet). Egy kevés mustár vagy méz segít összetartani; az olajat vékony sugárban, folyamatos keverés közben add hozzá, és sózz a végén.'],
+  ['noveny', 'Növényi fehérje', 'halado', 'A hüvelyest gabonával párosítva teljesebb fehérjéhez jutsz (pl. lencse és rizs). A tofut préseld ki, hogy jobban pirul; a szárított hüvelyest áztasd, és sót csak a főzés vége felé tegyél.'],
+  ['tarol', 'Tárolás és előfőzés', 'halado', 'Az előfőzött ételt oszd kisebb dobozokba, hogy gyorsan lehűljön, és címkézd dátummal. Hűtőben 3–4 napig, fagyasztóban hónapokig tartható; a nyers húsok és a főtt ételek külön polcra kerüljenek.'],
 ];
 const PATHS = [['kezdo', 'Kezdő útvonal', 'A főzés alapjai: előkészítés, hőfok, ízesítés.'], ['halado', 'Haladó útvonal', 'Pihentetés, vágás, szószok és ízegyensúly.']];
 

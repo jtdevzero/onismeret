@@ -626,20 +626,20 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
 
     await go(page, '#/akademia');
     const lessons = page.locator('[data-act=lesson]');
-    assert.equal(await lessons.count(), 8);
-    assert.match(await page.locator('.head .count').innerText(), /^0 \/ 8/);
+    assert.equal(await lessons.count(), 16);
+    assert.match(await page.locator('.head .count').innerText(), /^0 \/ 16/);
     await page.locator('.lesson summary').first().click();
     await page.locator('[data-act=lesson]').first().click();
-    assert.match(await page.locator('.head .count').innerText(), /^1 \/ 8/);
+    assert.match(await page.locator('.head .count').innerText(), /^1 \/ 16/);
     assert.deepEqual((await state(page)).academy.length, 1);
     await page.reload();
     await page.locator('.lesson').first().waitFor();
-    assert.match(await page.locator('.head .count').innerText(), /^1 \/ 8/, 'a lecke állapota újratöltés után megmarad');
+    assert.match(await page.locator('.head .count').innerText(), /^1 \/ 16/, 'a lecke állapota újratöltés után megmarad');
     assert.equal(await page.locator('.lesson.is-done').count(), 1);
     await page.locator('.lesson summary').first().click();
     assert.equal(await page.locator('[data-act=lesson]').first().getAttribute('aria-pressed'), 'true');
     await page.locator('[data-act=lesson]').first().click();
-    assert.match(await page.locator('.head .count').innerText(), /^0 \/ 8/);
+    assert.match(await page.locator('.head .count').innerText(), /^0 \/ 16/);
     await page.fill('#spice-q', 'paprika');
     await page.waitForFunction(() => document.querySelectorAll('.spices li').length >= 1 && document.querySelectorAll('.spices li').length < 20);
 
