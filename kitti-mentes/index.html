@@ -7,30 +7,29 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8fafc">
 <meta name="robots" content="noindex">
-<title>Kitti-mentes Övezet · Országos Nyugalmi Hivatal</title>
+<title>Kitti-mentes Övezet · Munkavédelmi üzem</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <main class="wrap">
   <header class="masthead">
-    <p class="agency"><span class="crest" aria-hidden="true">✦</span> Országos Nyugalmi Hivatal <span class="crest" aria-hidden="true">✦</span></p>
-    <p class="docno">Hivatalos közlemény · Iktatószám: <span id="docno">ONH/2026/KM-001</span></p>
+    <p class="agency"><span class="crest" aria-hidden="true">✦</span> KITTI-MENTES ÜZEM <span class="crest" aria-hidden="true">✦</span></p>
+    <p class="docno">MUNKAVÉDELEM • 0% DRÁMA • Műszak: <span id="docno">ONH/2026/KM-001</span></p>
   </header>
 
   <section class="hero" aria-labelledby="title">
-    <div class="stamp" aria-hidden="true"><span>KITTI-<br>MENTES<br>ÖVEZET</span></div>
-    <h1 id="title">Ennyi ideje tart a <em>nyugalom</em></h1>
+    <div class="beacon" aria-hidden="true"></div><button id="swing" class="screw" aria-label="Tábla meglökése" type="button">✚</button><h1 id="title">MÁR</h1>
 
     <div class="counter" role="timer" aria-live="off">
       <div class="days">
         <span class="days-num" id="days">0</span>
-        <span class="days-label" id="daysLabel">nap</span>
+        <span class="days-label" id="daysLabel">NAPJA</span>
       </div>
-      <div class="clock" aria-label="óra, perc, másodperc">
+      <p class="incident">NEM TÖRTÉNT<br>KITTI-INCIDENS</p><div class="clock" aria-label="óra, perc, másodperc">
         <div><b id="hh">00</b><small>óra</small></div>
         <span class="sep">:</span>
         <div><b id="mm">00</b><small>perc</small></div>
@@ -42,19 +41,19 @@
     <p class="since">Utolsó észlelt Kitti-incidens: <strong id="since">2026. december 7.</strong></p>
   </section>
 
-  <section class="card meter" aria-labelledby="meterTitle">
+  <div class="side"><section class="card meter" aria-labelledby="meterTitle">
     <div class="meter-head">
-      <h2 id="meterTitle">Nyugalmi index</h2>
+      <h2 id="meterTitle">Nyugalom-hőmérő</h2>
       <span class="level" id="level">Óvatos optimizmus</span>
     </div>
     <div class="bar" role="progressbar" aria-labelledby="meterTitle" aria-valuemin="0" aria-valuemax="100" id="bar">
-      <span class="fill" id="fill"></span>
+      <progress class="fill" id="fill" max="100" value="0" aria-label="Nyugalmi szint"></progress>
     </div>
-    <div class="bar-scale" aria-hidden="true"><span>remeg a levegő</span><span>zen</span><span>megvilágosodás</span></div>
+    <div class="bar-scale" aria-hidden="true"><span>MEGVILÁGOSODÁS</span><span>SZERZETES</span><span>ZEN</span><span>OKÉ</span><span>FESZÜLT</span><span>PÁNIK</span></div>
     <p class="next" id="next"></p>
   </section>
 
-  <section class="card report" aria-labelledby="reportTitle">
+  <section class="card mascot-card"><h2>Üzemi kabala</h2><svg id="mascot" viewBox="0 0 180 140" role="img" aria-label="Meditáló krumpli"><ellipse class="halo" cx="90" cy="15" rx="28" ry="7" fill="none" stroke="#b8860b" stroke-width="5"/><g class="potato"><path d="M47 86Q24 35 65 29Q113 9 135 52Q160 104 111 117Q59 132 47 86" fill="#dca35b" stroke="#56371d" stroke-width="4"/><path d="M64 65q8 8 16 0M101 65q8 8 16 0M81 86q10 8 20 0" fill="none" stroke="#392718" stroke-width="4" stroke-linecap="round"/><path class="lotus" d="M75 110Q17 85 25 120Q52 143 90 119Q134 143 155 120Q163 85 105 110" fill="#dca35b" stroke="#56371d" stroke-width="4"/><circle cx="55" cy="48" r="3" fill="#94602d"/><circle cx="123" cy="88" r="3" fill="#94602d"/></g></svg><p id="mascotText">Krumpli szolgálatban.</p></section><section class="card radar-card"><h2>Kitti-radar</h2><button id="radar" class="radar" type="button" aria-label="Radar ellenőrzése"><span class="beam"></span><span class="blip"></span></button><p>Területen észlelt Kittik: <strong>0</strong></p><p id="radarStatus" role="status">A légtér tiszta.</p></section></div><section class="card report" aria-labelledby="reportTitle">
     <h2 id="reportTitle"><span class="dot" aria-hidden="true"></span> Napi helyzetjelentés</h2>
     <p class="quote" id="quote">Váratlan csend észlelve. Nem kell aggódni, ez a normális.</p>
     <button class="ghost" id="nextQuote" type="button">Új jelentés kérése</button>
@@ -72,7 +71,7 @@
   </section>
 
   <footer class="foot">
-    <p>Ez a közlemény baráti ugratás. Kittit szeretjük, csak… néha jólesik a csend. 💛</p>
+    <p>Ez baráti ugratás, Kittit szeretjük 💛</p>
     <button class="seal" id="seal" type="button" aria-label="Hivatali beállítások">§</button>
   </footer>
 </main>
@@ -98,6 +97,6 @@
 </dialog>
 
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
