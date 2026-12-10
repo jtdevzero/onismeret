@@ -28,15 +28,24 @@ export function defaults() {
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'system', focus: 'gasztro', listExtras: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, weights: {}, ratings: {}, favoriteRecipes: [], favoriteDrinks: [],
+    theme: 'system', focus: 'gasztro', listExtras: [], manualList: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
 /** Bármilyen bemenetből (mentés, importált fájl) érvényes állapotot készít; az ismeretlen részeket eldobja. */
+// Átnevezett azonosítók (SPH-0091): a régi mentések és exportok hivatkozásai automatikusan az újra mutatnak.
+const ID_ALIASES = { 'babérlevel': 'baberlevel' };
+const applyAliases = (raw) => {
+  let text = JSON.stringify(raw);
+  for (const [from, to] of Object.entries(ID_ALIASES)) text = text.replaceAll(JSON.stringify(from), JSON.stringify(to));
+  return JSON.parse(text);
+};
+
 export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRecipes = new Map()) {
   const d = defaults();
   if (!raw || typeof raw !== 'object') return d;
+  raw = applyAliases(raw);
   const numIn = (v, lo, hi, def) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : def);
   const strs = (a, ok) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === 'string' && ok(x)))] : []);
   // Ismeretlen azonosítók (pl. kivezetett katalóguselem) nem vesznek el: árva-gyűjtőbe kerülnek, és visszaállnak, ha újra érvényesek.
@@ -122,8 +131,11 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
       pausedLeft: !endsAt && Number.isFinite(+cook.pausedLeft) && +cook.pausedLeft >= 1 && +cook.pausedLeft <= 10800 ? Math.trunc(+cook.pausedLeft) : null,
     };
   }
+  d.ratings = {};
+  if (raw.ratings && typeof raw.ratings === 'object') for (const [id, v] of Object.entries(raw.ratings).slice(0, 2000)) if (ok.has(id) && (v === 1 || v === -1)) d.ratings[id] = v;
   d.favoriteRecipes = keep('favoriteRecipes', raw.favoriteRecipes, (id) => ok.has(id));
   d.academy = strs(raw.academy, (id) => /^[a-z]{2,12}$/.test(id)).slice(0, 40);
+  d.manualList = (Array.isArray(raw.manualList) ? raw.manualList : []).slice(0, 100).map((x) => ({ n: String(x?.n ?? '').trim().slice(0, 60), done: x?.done === true })).filter((x) => x.n);
   d.listExtras = keep('listExtras', raw.listExtras, (id) => ok.has(id)).slice(0, 30);
   d.favoriteDrinks = keep('favoriteDrinks', raw.favoriteDrinks, (id) => drinkIds.has(id));
   if (typeof raw.theme === 'string' && Object.hasOwn(THEMES, raw.theme)) d.theme = raw.theme;
@@ -165,6 +177,9 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   }
   if (raw.water && typeof raw.water === 'object') {
     for (const k of Object.keys(raw.water).filter(isDay).sort().slice(-120)) { const n = numIn(raw.water[k], 1, 30, 0); if (n) d.water[k] = Math.round(n); }
+  }
+  if (raw.weights && typeof raw.weights === 'object') {
+    for (const k of Object.keys(raw.weights).filter(isDay).sort().slice(-400)) { const n = numIn(raw.weights[k], 20, 400, 0); if (n) d.weights[k] = Math.round(n * 10) / 10; }
   }
   return d;
 }
@@ -223,9 +238,35 @@ export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
   }
 }
 
+const SNAP_KEY = 'etrend.snapshots', SNAP_MAX = 3, SNAP_BYTES = 900_000;
+
+/** Napi forgó pillanatkép: az új nap első mentésekor a mentés ELŐTTI állapotot őrzi meg (SPH-0058). */
+function rotateSnapshot(previousRaw, day) {
+  if (!previousRaw || previousRaw.length > SNAP_BYTES) return;
+  try {
+    const list = JSON.parse(localStorage.getItem(SNAP_KEY) || '[]');
+    const snaps = Array.isArray(list) ? list.filter((x) => typeof x?.at === 'string' && typeof x?.data === 'string') : [];
+    if (snaps.at(-1)?.at === day) return;
+    snaps.push({ at: day, data: previousRaw });
+    localStorage.setItem(SNAP_KEY, JSON.stringify(snaps.slice(-SNAP_MAX)));
+  } catch { /* nincs hely: a pillanatkép kimarad, a mentés nem */ }
+}
+
+export function listSnapshots() {
+  try {
+    const list = JSON.parse(localStorage.getItem(SNAP_KEY) || '[]');
+    return (Array.isArray(list) ? list : []).map((x, i) => ({ i, at: String(x?.at || ''), kb: Math.round(String(x?.data || '').length / 1024) })).filter((x) => x.at).reverse();
+  } catch { return []; }
+}
+
+export function readSnapshot(i) {
+  try { return JSON.parse(JSON.parse(localStorage.getItem(SNAP_KEY) || '[]')[i].data); } catch { return null; }
+}
+
 export function save(state) {
   try {
     state.rev = (Number.isSafeInteger(state.rev) ? state.rev : 0) + 1;
+    rotateSnapshot(localStorage.getItem(KEY), new Date().toISOString().slice(0, 10));
     localStorage.setItem(KEY, JSON.stringify(state));
     return true;
   } catch {

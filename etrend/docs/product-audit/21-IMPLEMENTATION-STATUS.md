@@ -27,7 +27,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0014 | ✔ | háromkérdéses onboarding |
 | 0015 | ✔ | Folytatás, Mai terv kártya és célcsipek (a számított napi célt követik, az egyéni kcal-célt nem írják felül) |
 | 0016 | ✔ | főzés lezárása: napló, kamra-levonás kérésre |
-| 0017 | ◐ | eszközsor felül, „Ébren tartás” elérhető; teljes v2 nincs |
+| 0017 | ◐ | eszközsor felül, „Ébren tartás”, nyílbillentyűs és húzásos (swipe) lépésváltás; három kártyatípus és nagyobb célpontok nincs |
 | 0018 | ◐ | globális mini-sáv; egységes `clock()` kijelzés és lejárati jelzés mindkét időzítőre; a két tároló (konyhai lista, főzés-lépés) belül külön marad |
 | 0019, 0020, 0021, 0022, 0023, 0024 | ✔ | |
 
@@ -42,7 +42,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0030 keresés | ✔ | recept-index (név, konyha, étkezés, címke, alapanyagok), memoizálás, névrelevancia; közös keresés `#/kereses` (receptek, italok, alapanyagok) a Még menüből |
 | 0043 axe a CI-ben | ✔ | `tests/vendor/axe.min.js` (MPL-2.0) |
 | 0045 közös motorok | ◐ | szöveg/perc és `aggregateNeeds`; kamra-rangsor, helyettesítők nem |
-| 0047 tesztek | ◐ | `ui.test.mjs`; az `app.js` nagy része nem egységtesztelt |
+| 0047 tesztek | ◐ | `ui.test.mjs`, `p1.test.mjs` (clock, pantryMatch, adatépség); az `app.js` nézetei továbbra is csak böngészőteszttel fedettek |
 
 ## 3. hullám (design system v2, tartalom)
 | ID | Állapot | Megjegyzés |
@@ -58,12 +58,22 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0041 | ✔ | `storage.persist()`, Adatmentés horgony, 30 napos emlékeztető |
 | 0042 | ✔ | gyors adagszám-gombok |
 | 0044 | ◐ | v2 paletta (meleg kő) mindkét témában, serif csak h1/lépésszám, 12 px minimum; gomb-méretek (`btn-xl`), `.stat`/`.kpi` csempe és dialógus (`dlg-h`/`dlg-b`) már egy közös helyen; a négy hero (Ma, recept, Bár, stúdió) még külön mintát használ, veszélyes-művelet gombstílus nincs |
-| 0046 | ✖ | vékony stúdiók kivezetése |
+| 0046 | ⛔ | szándékosan nem végezve: a stúdió-útvonalak megszüntetése funkcióvesztés lenne; csak aliasokkal és külön döntés után |
 
-## Nem érintett
-A P2–P4 tételek (SPH-0048…0103) nem készültek el. A 17-es (R201–R217) roadmap-tételek sem.
+## P2–P4 állapot (frissítve)
+
+Döntések indoklása: `22-DONTESEK.md`. Élesítési lista: `worker/DEPLOY-CHECKLIST.md`.
+
+**✔ kész (teszttel):** SPH-0053 (visszavonással), SPH-0059 (oldalon és kártyán), SPH-0049, 0050, 0052, 0054, 0055, 0058, 0062 (kézi tétel; a bolti sorrend átrendezése nincs), 0064 (az új verzió jelzése élő frissítéssel nem próbálva), 0069, 0070, 0071, 0073, 0083, 0084, 0085, 0091, 0092, 0094, 0095, 0098 (lektor nélkül), 0102, 0103 (kompakt kezdő kártya).
+**◐ részben:** SPH-0056 (mentés szakácskönyvbe a receptoldalról; a kedvencek és könyvek fogalma nincs összevonva), SPH-0077 (16 lecke; a technikák nem linkeltek a lépéseknél), SPH-0045 (közös `byPantryRank`, `normalizeText`, `parseMinutes`, `aggregateNeeds`; a helyettesítők és a vendég-lista nem), SPH-0074 (`data/seasons.json`: 59 szabadföldi alapanyag havi szezonja, szerkesztői becslés; a 200-as cél nincs meg), SPH-0048 (profilfüggő küszöbök; üres hely marad), 0051 (Meal Prep a közös aggregációt használja, a listára tett receptekkel; külön teszt nincs), 0057 (heti összefoglaló kártya; az opt-in emlékeztetők nincsenek), 0060 (dokumentálva, dietetikusi döntés kell), 0063 (offline előtöltés és jelzés; valódi offline üzemben nem próbálva), 0067, 0072 (ellenőrzőlista, élő füstteszt nincs), 0093 (megtartva), 0097 (forced-colors CSS kézi teszt nélkül; az alt-mező nincs).
+**◐ SPH-0066:** 30 nézetfüggvény kiszervezve az `app.js`-ből (`js/ui/views/{planlog,recipes,bar,household,legacy}.js`, mechanikus kivonás, a közös állapotot a `ctx` adja; az app.js 2065 → ~1750 sor). A teljes szétbontás (események/akciók modulokra) még hátravan.
+
+**✖ nem készült:** SPH-0061 (naptári terv: az állapotmodell-váltás adatvesztési kockázata miatt külön, migrációs tervvel végzendő), 0065 (adatbontás: build-lánc átalakítást igényel), 0068, 0075, 0076, 0078–0081, 0086–0090, 0096 (már 12 px: ✔), 0099–0101.
+**⛔ nem végezhető el vagy döntés kell:** SPH-0037, 0046, 0090 (töröl, visszafordíthatatlan), 0072 élő része, 0068.
 
 ## Ismert korlátok és kockázatok
 - A paletta cseréje (agyag akcentus, meleg háttér) látványos: élő eszközön, valódi felhasználóval nem próbáltam.
 - A böngészőteszt futásideje az axe miatt nőtt (kb. 3–4 perc).
 - A tartós időzítő-jelzés csak megnyitott lapnál szól (böngészőkorlát).
+
+A 17-es roadmap R201–R217 tételei nem készültek el.

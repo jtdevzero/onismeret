@@ -57,6 +57,9 @@ SW = """/* SPARHELT service worker. GENERÁLT FÁJL (etrend/build.py), ne szerke
 const SHELL = 'etrend-shell-__SHELL__';
 const IMG = 'etrend-img-__IMG__';
 const PRECACHE = __LIST__;
+/* Képgyorsítótár korlát (SPH-0102): legfeljebb MAX_IMG bejegyzés, a legrégebbiek törlődnek. */
+const MAX_IMG = 600;
+const trim = c => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - MAX_IMG)).map(k => c.delete(k))));
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });
@@ -68,7 +71,7 @@ self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.includes('/assets/img/')) {
-    e.respondWith(caches.open(IMG).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    e.respondWith(caches.open(IMG).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()).then(() => trim(c)); return r; }))));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() => (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));

@@ -13,7 +13,7 @@ import { heroPicks } from './home.js';
 
 export const PROMPTS = [
   ['fridge', 'Mi van a hűtőmben?', 'kamra'], ['today', 'Mit főzzek ma?', 'konyha'], ['cheap', 'Tervezz olcsó vacsorát.', 'penz'],
-  ['weekend', 'Készíts hétvégi menüt.', 'lufi'], ['rescue', 'Segíts megmenteni ezt az ételt.', 'level'],
+  ['weekend', 'Készíts hétvégi menüt.', 'lufi'], ['rescue', 'Mit főzzek a maradékból?', 'level'],
 ];
 
 const minutesIn = parseMinutes;

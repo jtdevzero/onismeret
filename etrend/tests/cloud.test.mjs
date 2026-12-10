@@ -138,3 +138,26 @@ test('az ütköző, korábban sorszámozott saját receptek helyi hivatkozásai 
   assert.equal(joined.cookDraft.id, kept);
   assert.equal(combineHouseholdRecipes(local, local.custom).custom.length, 1);
 });
+
+test('SPH-0071: a /v1/status nem ad ki hosztlistát, csak képesség-jelzőket', async () => {
+  const res = await createWorker().fetch(call('/v1/status', 'GET'), env);
+  const body = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(body.import, true);
+  assert.ok(!('importHosts' in body) && !JSON.stringify(body).includes('recept.example'));
+});
+
+test('SPH-0070: a naplósor nem tartalmaz felhasználói szöveget, kulcsot vagy IP-t', async () => {
+  const lines = [], original = console.log;
+  console.log = (line) => lines.push(String(line));
+  try {
+    const req = new Request(url + '/v1/chef', { method: 'POST', headers: { Origin: origin, Authorization: 'Bearer ' + access, 'CF-Connecting-IP': '203.0.113.9' }, body: JSON.stringify({ message: 'titkos kérdés' }) });
+    await createWorker().fetch(req, env);
+  } finally { console.log = original; }
+  const entry = JSON.parse(lines.at(-1));
+  assert.equal(entry.evt, 'req');
+  assert.equal(entry.path, '/v1/chef');
+  assert.ok(Number.isInteger(entry.status) && Number.isInteger(entry.ms));
+  const raw = lines.join('\n');
+  for (const secret of ['titkos kérdés', access, '203.0.113.9']) assert.ok(!raw.includes(secret), 'a napló nem szivárogtathat: ' + secret);
+});

@@ -6,7 +6,7 @@ import { seasonalIngredients } from '../../core/offers.js';
 import { ALLERGENS, DIETS } from '../../core/filters.js';
 import { GOALS } from '../../core/nutrition.js';
 import { pantryMatch } from '../../core/filters.js';
-import { dayTotal, keyDate } from '../../core/log.js';
+import { dayTotal, keyDate, weeklySummary } from '../../core/log.js';
 import { SLOTS, SLOT_NAMES } from '../../core/plan.js';
 import { shoppingList, splitList } from '../../core/shopping.js';
 import { ring, bar } from '../charts.js';
@@ -156,13 +156,20 @@ function onboardCard(c) {
       <label class="field"><span>1. Mi a célod?</span><select name="goal">${goals}</select></label>
       <label class="field"><span>2. Étrend</span><select name="diet"><option value="">Mindent eszem</option>${diets}</select></label>
       <label class="field"><span>3. Hány főre főzöl?</span><select name="people">${[1, 2, 3, 4].map((n) => `<option value="${n}"${n === c.S.people.length ? ' selected' : ''}>${n} fő</option>`).join('')}</select></label></div>
-      <fieldset class="chips"><legend>Allergia, érzékenység</legend>${allergens}</fieldset>
+      <details class="onboard-allergy"><summary>Allergia, érzékenység megadása (nem kötelező)</summary><fieldset class="chips"><legend class="sr">Allergia, érzékenység</legend>${allergens}</fieldset></details>
       <div class="acts"><button class="btn btn-primary">Mentés</button><button type="button" class="btn btn-quiet" data-act="onboardSkip">Most kihagyom</button></div>
       <p class="muted">Ezek csak ezen a készüléken tárolódnak, és később a Profilban módosíthatók. A szűrés tájékoztató, nem orvosi tanács.</p></form></section>`;
 }
 
 const SLOT_LABEL = { reggeli: 'Reggeli', ebed: 'Ebéd', vacsora: 'Vacsora', snack: 'Snack' };
 /** „Mai terv”: a mai nap tervezett étkezései, vagy felhívás a terv kitöltésére. */
+/** Heti összefoglaló kártya: a naplóból számolt átlagok, ha legalább 3 napon van bejegyzés. */
+function weeklyCard(c) {
+  const t = c.targets(), w = weeklySummary(c.S.log, c.today(), c.byId(), c.ING, t.kcal);
+  if (!w) return '';
+  return `<section class="panel weekly" aria-labelledby="wk-t"><h2 id="wk-t">Az elmúlt 7 nap</h2><dl class="kpis"><div class="kpi"><dt>Naplózott nap</dt><dd>${w.days}<small> / 7</small></dd></div><div class="kpi"><dt>Átlag energia</dt><dd>${num(w.kcal)}<small> kcal</small></dd><small>cél: ${num(t.kcal)} kcal</small></div><div class="kpi"><dt>Átlag fehérje</dt><dd>${num(w.p)}<small> g</small></dd><small>cél: ${num(t.p)} g</small></div><div class="kpi"><dt>A cél ±10%-ában</dt><dd>${w.near}<small> nap</small></dd></div></dl><p class="muted">Csak a bejegyzéssel rendelkező napok átlaga; a ki nem töltött napokat nem számolja. <a href="#/naplo">Napló</a></p></section>`;
+}
+
 function todayPlanCard(c) {
   const day = c.S.plan[c.weekday()], map = c.byId();
   const items = Object.entries(SLOT_LABEL).filter(([k]) => day[k] && map[day[k]]);
@@ -191,7 +198,7 @@ export function viewHome(c) {
   }[focus];
   return `<div class="home">
     <header class="home-head"><div><p class="kicker">${esc(keyDate(c.today()).toLocaleDateString('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><p class="home-hello">${greeting(h)}${who}!</p></div>${seg}</header>
-    ${resumeCard(c)}${onboardCard(c)}${c.S.onboarded ? todayPlanCard(c) : ''}${c.backupDue() ? '<p class="alert" role="note">Már több mint 30 napja nem mentettél fájlba. Az adataid csak ezen a készüléken vannak. <a href="#/profil/mentes">Mentés fájlba</a></p>' : ''}
+    ${resumeCard(c)}${onboardCard(c)}${c.S.onboarded ? todayPlanCard(c) : ''}${weeklyCard(c)}${c.backupDue() ? '<p class="alert" role="note">Már több mint 30 napja nem mentettél fájlba. Az adataid csak ezen a készüléken vannak. <a href="#/profil/mentes">Mentés fájlba</a></p>' : ''}
     <div class="home-top">${hero(c)}<div class="home-side">${quick()}${side}</div></div>
     ${rails.join('')}</div>`;
 }

@@ -231,6 +231,17 @@ progress.is-over::-webkit-progress-value { background: var(--error); } progress.
 .chk { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--fs-sm); color: var(--ink-2); margin-block: var(--s3); } .chk input { margin-top: 3px; flex: none; }
 .linklike { all: unset; box-sizing: border-box; color: var(--accent-ink); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; } .linklike:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .gs-list { display: grid; gap: var(--s2); list-style: none; padding: 0; margin: 0; } .gs-list li { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: baseline; } .gs-sec + .gs-sec { margin-top: var(--s3); }
+/* SPH-0097: Windows nagy kontrasztú mód és prefers-contrast */
+@media (forced-colors: active) {
+  .btn, .chip, .icon-btn, input, select, textarea, .rc, .panel, .widget, .kpi, .stat, dialog { border: 1px solid CanvasText; forced-color-adjust: auto; }
+  .btn[aria-pressed='true'], .chip[aria-pressed='true'], [aria-current='page'], .seg [aria-selected='true'] { outline: 2px solid Highlight; outline-offset: 1px; }
+  a { text-decoration: underline; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: var(--line-strong); }
+  .btn, .chip, .panel, .widget, .rc { border-color: var(--ink-2); }
+}
 /* ---------- Felső sáv ---------- */
 .appbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); height: calc(var(--appbar-h) + var(--safe-t)); padding: var(--safe-t) calc(var(--pad) - 6px + var(--safe-r)) 0 calc(var(--pad) + var(--safe-l)); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color var(--t-med); }
 .appbar.is-stuck { border-bottom-color: var(--line); }
@@ -392,6 +403,9 @@ progress.is-over::-webkit-progress-value { background: var(--error); } progress.
 .onboard fieldset { border: 0; padding: 0; margin: var(--s3) 0; min-width: 0; } .onboard legend { font-weight: 700; padding: 0; margin-bottom: var(--s2); } .resume { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap; }
 .today-plan { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap; } .today-plan .panel-h { width: 100%; } .tp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); width: 100%; } .tp-list li { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--s3); align-items: baseline; } .tp-list a { font-weight: 700; }
 .goal-chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.onboard-allergy { margin: var(--s3) 0; } .onboard-allergy summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; } .onboard-allergy .chips { margin-top: var(--s2); }
+@media (max-width: 480px) { .onboard .grid2 { gap: var(--s2); } }
+.diet-chip { padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--fs-cap); font-weight: 600; color: var(--ink-2); }
 /* ---------- Katalógus ---------- */
 .catalog-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s3); }
 .recipe-tools { display: grid; gap: var(--s3); }
@@ -458,6 +472,7 @@ dialog.cook-dlg[open] { display: grid; grid-template-rows: auto auto 1fr auto; a
 .cook-body > .cook-status { order: -1; margin-top: calc(var(--s3) * -1); }
 .cook-body { grid-auto-rows: max-content; } .cook-body > .cook-tools { min-height: 44px; }
 #cook-wake { order: -1; }
+.diet-badges { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; padding: 0; margin: 0; } .diet-badges li { padding: 2px var(--s3); border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--fs-label); font-weight: 600; color: var(--ink-2); background: var(--surface); }
 /* ---------- Tervező ---------- */
 .plan-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
 .plan-options { position: relative; } .plan-options summary { list-style: none; } .plan-options summary::after { display: none; }
@@ -527,6 +542,7 @@ main:focus { outline: 0; }
 .lgroup .shop li:has(> .li-n) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3); padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
 .lgroup .li-n { display: grid; gap: 2px; min-width: 0; font-weight: 700; overflow-wrap: anywhere; } .lgroup .li-n small { font-weight: 500; color: var(--muted); font-size: var(--fs-cap); }
 .lgroup .li-a { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wlist { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: var(--s1); } .wlist li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: var(--s1) 0; }
 /* Bár: a téma követi az alkalmazás témáját (SPH-0040); a v2 palettában nincs külön sötét színpad */
 .bar-stage { display: grid; gap: var(--s6); }
 .bar-stage h1, .bar-stage h2, .bar-stage h3 { color: var(--ink); }

@@ -218,6 +218,19 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.click('[data-act=serv][data-v="-0.25"]');
     await page.click('[data-act=serv][data-v="-0.25"]');
     assert.equal(await grams(), ingBefore);
+    // SPH-0056: mentés szakácskönyvbe a receptoldalról
+    await page.selectOption('#cb-pick', 'new');
+    await page.click('[data-act=cbsave]');
+    await page.waitForFunction(() => document.querySelector('#cb-pick option')?.textContent.includes('Kedvenceim'));
+    const books = (await state(page)).cookbooks;
+    assert.ok(books.length >= 1 && books.at(-1).ids.includes(RECIPE.id), 'a recept a könyvben van');
+    // SPH-0054: értékelés
+    await page.click(`[data-act=rate][data-v="1"]`);
+    assert.equal((await state(page)).ratings[RECIPE.id], 1);
+    await page.click(`[data-act=rate][data-v="-1"]`);
+    assert.equal((await state(page)).ratings[RECIPE.id], -1);
+    await page.click(`[data-act=rate][data-v="-1"]`);
+    assert.equal((await state(page)).ratings[RECIPE.id], undefined, 'újabb kattintás törli');
     // Receptlista
     await page.click('[data-act=listadd]');
     assert.ok((await state(page)).listExtras.includes(RECIPE.id));
@@ -311,9 +324,50 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.reload();
     await page.locator('input[data-act=check]').first().waitFor();
     assert.equal(await page.locator(`input[data-act=check][data-id="${itemId}"]`).isChecked(), true, 'a pipa újratöltés után megmarad');
+    // SPH-0062: kézi tétel felvétele, pipálás, törlés
+    await page.fill('.manual-list input[name=n]', 'mosogatószer');
+    await page.click('.manual-list form button');
+    await page.locator('.manual-list li .li-n', { hasText: 'mosogatószer' }).waitFor();
+    assert.equal((await state(page)).manualList[0].n, 'mosogatószer');
+    await page.locator('.manual-list input[data-act=manualtoggle]').check();
+    assert.equal((await state(page)).manualList[0].done, true);
+    await page.reload();
+    await page.locator('.manual-list li .li-n').waitFor();
+    assert.equal(await page.locator('.manual-list input[data-act=manualtoggle]').isChecked(), true, 'a pipa újratöltés után megmarad');
+    await page.click('.manual-list [data-act=manualdel]');
+    assert.equal((await state(page)).manualList.length, 0);
+    // SPH-0050: a listára tett receptek látszanak és levehetők
+    await page.locator('.list-extras').waitFor();
+    assert.ok((await page.locator('.list-extras a').allInnerTexts()).some((t) => t.includes(RECIPE.name)), 'a listára tett recept látszik');
+    const extrasBefore = (await state(page)).listExtras.length;
+    await page.locator(`.list-extras [data-act=listdel][data-id="${RECIPE.id}"]`).click();
+    assert.equal((await state(page)).listExtras.length, extrasBefore - 1, 'a levétel után az összesítés frissül');
+    await go(page, `#/recept/${RECIPE.id}`);
+    await page.click('[data-act=listadd]');
+    await go(page, '#/lista');
+    await page.locator('input[data-act=check]').first().waitFor();
+    await page.locator('input[data-act=check]').first().check();
+    // SPH-0052: Megvettem -> kamra
+    await page.click('[data-act=stockbought]');
+    await page.waitForFunction((id) => !document.querySelector(`input[data-act=check][data-id="${id}"]`) || !document.querySelector(`input[data-act=check][data-id="${id}"]`).checked, itemId);
+    const afterBuy = await state(page);
+    assert.ok(afterBuy.pantry.includes(itemId), 'a megvett tétel a kamrába került');
+    assert.ok(!afterBuy.checked.includes(itemId), 'a pipa törlődött');
+    await page.evaluate((id) => { const k = 'etrend.v1', d = JSON.parse(localStorage.getItem(k)); d.pantry = d.pantry.filter((x) => x !== id); localStorage.setItem(k, JSON.stringify(d)); }, itemId);
+    await page.reload();
+    await page.locator('#main h1').waitFor();
     await page.click('[data-act=uncheck]');
     assert.equal(await page.locator('input[data-act=check]:checked').count(), 0);
 
+    // SPH-0058: automatikus pillanatkép látszik a Mentés szakaszban
+    await go(page, '#/profil/mentes');
+    await page.locator('#mentes .snaps li').first().waitFor();
+    // SPH-0085: súlykövetés a naplóban
+    await go(page, '#/naplo');
+    await page.fill('form[data-form=weightadd] input[name=kg]', '80.5');
+    await page.click('form[data-form=weightadd] button');
+    await page.locator('.wlist li b', { hasText: '80,5' }).waitFor();
+    assert.equal(Object.values((await state(page)).weights)[0], 80.5);
     // ---------- Kamra ----------
     await go(page, '#/kamra');
     // SPH-0027: alapból csak a kijelölt tételek látszanak; keresésre vagy „Mind megjelenítése” gombra a teljes lista
@@ -353,6 +407,13 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     // lépés előre, hozzávaló pipa, időzítő indítása/szünet/folytatás/törlés
     await dlg.locator('[data-cook-direction=next]').click();
     assert.equal(await dlg.locator('#cook-mode-step').innerText(), RECIPE.steps[1]);
+    assert.equal((await state(page)).cookDraft.index, 1);
+    // nyílbillentyűk: vissza, majd előre
+    await dlg.locator('#cook-mode-step').focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForFunction(() => document.querySelector('#cook-mode-step')?.textContent && document.querySelector('.cook-title p')?.textContent.startsWith('1 /'));
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('.cook-title p')?.textContent.startsWith('2 /'));
     assert.equal((await state(page)).cookDraft.index, 1);
     await dlg.locator('.cook-ingredients summary').click();
     await dlg.locator('input[data-cook-check]').first().check();
@@ -565,20 +626,20 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
 
     await go(page, '#/akademia');
     const lessons = page.locator('[data-act=lesson]');
-    assert.equal(await lessons.count(), 8);
-    assert.match(await page.locator('.head .count').innerText(), /^0 \/ 8/);
+    assert.equal(await lessons.count(), 16);
+    assert.match(await page.locator('.head .count').innerText(), /^0 \/ 16/);
     await page.locator('.lesson summary').first().click();
     await page.locator('[data-act=lesson]').first().click();
-    assert.match(await page.locator('.head .count').innerText(), /^1 \/ 8/);
+    assert.match(await page.locator('.head .count').innerText(), /^1 \/ 16/);
     assert.deepEqual((await state(page)).academy.length, 1);
     await page.reload();
     await page.locator('.lesson').first().waitFor();
-    assert.match(await page.locator('.head .count').innerText(), /^1 \/ 8/, 'a lecke állapota újratöltés után megmarad');
+    assert.match(await page.locator('.head .count').innerText(), /^1 \/ 16/, 'a lecke állapota újratöltés után megmarad');
     assert.equal(await page.locator('.lesson.is-done').count(), 1);
     await page.locator('.lesson summary').first().click();
     assert.equal(await page.locator('[data-act=lesson]').first().getAttribute('aria-pressed'), 'true');
     await page.locator('[data-act=lesson]').first().click();
-    assert.match(await page.locator('.head .count').innerText(), /^0 \/ 8/);
+    assert.match(await page.locator('.head .count').innerText(), /^0 \/ 16/);
     await page.fill('#spice-q', 'paprika');
     await page.waitForFunction(() => document.querySelectorAll('.spices li').length >= 1 && document.querySelectorAll('.spices li').length < 20);
 
@@ -681,10 +742,42 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.close();
   }
 
+  // ---------- SPH-0084: recept beillesztése szövegből ----------
+  {
+    const page = await newPage({ width: 390, height: 800 });
+    await page.goto(base + '#/receptimport');
+    await page.fill('textarea[name=text]', 'Csirkés tészta\nHozzávalók:\n200 g csirkemell\n150 g tészta\n1 db paradicsom\n2 gerezd fokhagyma\n1 ek olívaolaj\n50 g parmezán\n100 ml tejszín\n1 csipet só\nElkészítés:\n1. Főzd meg a tésztát.\n2. Süsd meg a csirkét.');
+    await page.click('form[data-form=pasteimport] button');
+    await page.locator('#paste-result form').waitFor();
+    const picks = await page.locator('#paste-result select[name=ingredient]').evaluateAll((els) => els.map((e) => e.value));
+    assert.ok(picks.filter(Boolean).length >= 6, 'legalább 6 sor párosult');
+    await page.locator('#paste-result .cloud-import-items fieldset').evaluateAll((fs) => fs.forEach((f) => { const g = f.querySelector('input[name=grams]'); if (f.querySelector('select').value && !g.value) g.value = '50'; }));
+    await page.click('#paste-result form button.btn-primary');
+    await page.waitForURL(/#\/recept\//);
+    assert.equal((await state(page)).custom.length, 1, 'a beillesztett recept saját receptként mentve');
+    await page.close();
+  }
+
+  // ---------- SPH-0014: háromkérdéses indulás (az allergia lenyitható részben van) ----------
+  {
+    const page = await newPage({ width: 320, height: 568 });
+    await page.goto(base + '#/');
+    await page.locator('.onboard').waitFor();
+    assert.ok(!(await page.locator('.onboard-allergy').evaluate((d) => d.open)), 'az allergia alapból összecsukva');
+    await page.locator('.onboard-allergy summary').click();
+    await page.locator('.onboard input[name=allergens][value=hal]').check();
+    await page.click('.onboard form button.btn-primary');
+    await page.waitForFunction(() => !document.querySelector('.onboard'));
+    const st = await state(page);
+    assert.equal(st.onboarded, true);
+    assert.ok(st.profile.allergens.includes('hal'), 'a kijelölt allergén a profilba került');
+    await page.close();
+  }
+
   // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
   {
     const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
-    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai'];
+    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai', '#/elmeny', '#/pro', '#/kozosseg', '#/kereses', '#/mealprep'];
     for (const scheme of ['light', 'dark']) for (const width of [390, 1280]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, serviceWorkers: 'block', bypassCSP: true });
       const page = await ctx.newPage();
