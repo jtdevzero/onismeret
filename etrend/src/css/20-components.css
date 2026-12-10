@@ -142,3 +142,14 @@ progress.is-over::-webkit-progress-value { background: var(--error); } progress.
 .chk { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--fs-sm); color: var(--ink-2); margin-block: var(--s3); } .chk input { margin-top: 3px; flex: none; }
 .linklike { all: unset; box-sizing: border-box; color: var(--accent-ink); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; } .linklike:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .gs-list { display: grid; gap: var(--s2); list-style: none; padding: 0; margin: 0; } .gs-list li { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: baseline; } .gs-sec + .gs-sec { margin-top: var(--s3); }
+/* SPH-0097: Windows nagy kontrasztú mód és prefers-contrast */
+@media (forced-colors: active) {
+  .btn, .chip, .icon-btn, input, select, textarea, .rc, .panel, .widget, .kpi, .stat, dialog { border: 1px solid CanvasText; forced-color-adjust: auto; }
+  .btn[aria-pressed='true'], .chip[aria-pressed='true'], [aria-current='page'], .seg [aria-selected='true'] { outline: 2px solid Highlight; outline-offset: 1px; }
+  a { text-decoration: underline; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: var(--line-strong); }
+  .btn, .chip, .panel, .widget, .rc { border-color: var(--ink-2); }
+}

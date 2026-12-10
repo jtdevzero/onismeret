@@ -1,5 +1,6 @@
 // Kizárások: allergének, étrendek, egészségi állapotok. Tiszta függvények.
 import { macrosOf } from './nutrition.js';
+import { normalizeText } from './text.js';
 
 export const ALLERGENS = {
   gluten: 'Glutén', tej: 'Tejfehérje', laktoz: 'Laktóz', tojas: 'Tojás', hal: 'Hal', rak: 'Rákfélék', puhatestu: 'Puhatestűek',
@@ -79,5 +80,24 @@ export function dietBadges(recipe, ing) {
   else if (!flags.has('meat') && !flags.has('fish')) out.push('Vegetáriánus');
   if (!allergens.has('gluten')) out.push('Gluténmentes');
   if (!allergens.has('laktoz') && !allergens.has('tej')) out.push('Laktózmentes');
+  return out;
+}
+
+/**
+ * Szabad szövegű (pl. AI-generált) hozzávalólista determinisztikus ellenőrzése a profil ellen (SPH-0069).
+ * Az alapanyag-katalógus profilba nem férő tételeit keresi a szövegben; tájékoztató, nem teljes körű.
+ * Visszatér: [{ name, why }] – legfeljebb egy találat alapanyagonként.
+ */
+export function textViolations(texts, profile, ingredients) {
+  const haystack = ' ' + normalizeText(texts.join(' ; ')) + ' ';
+  const out = [];
+  for (const i of ingredients) {
+    const why = ingredientViolations(i, profile);
+    if (!why.length) continue;
+    const word = normalizeText(i.name).split(/[^a-z0-9]+/).find((w) => w.length >= 4);
+    if (!word) continue;
+    const stem = word.slice(0, Math.max(3, Math.min(5, word.length - 3)));
+    if (new RegExp(`[^a-z0-9]${stem}`).test(haystack)) out.push({ name: i.name, why: why[0] });
+  }
   return out;
 }

@@ -1,5 +1,6 @@
 import { backendOrigin, decryptHousehold, encryptHousehold, householdKeys, newHouseholdCode } from '../core/cloud.js';
 import { $, esc } from './dom.js';
+import { textViolations } from '../core/filters.js';
 
 const householdFields = ['people', 'plan', 'pantry', 'pantryDetails', 'checked', 'custom'];
 let origin;
@@ -17,7 +18,7 @@ const source = (string) => {
 export function configureCloud(value) { origin = backendOrigin(value); }
 
 const access = () => '<label class="field"><span>SPARHELT szerver-hozzáférés</span><input name="access" type="password" maxlength="160" required autocomplete="off"></label>';
-const disabledReason = () => origin ? '' : '<p class="muted" role="status">Az éles SPARHELT-szerver még nincs bekötve.</p>';
+const disabledReason = () => origin ? '' : '<p class="muted" role="status">A felhős funkciók ebben a verzióban még nem érhetők el.</p>';
 const consent = (what) => `<label class="chk"><input type="checkbox" name="consent" required> Egyetértek: ${what} a SPARHELT szerverére és az AI-szolgáltatóhoz kerül; a szolgáltató feldolgozza a kérést, a kép és a szöveg nem a készüléken marad.</label>`;
 const submit = (label) => `<button class="btn btn-primary"${origin ? '' : ' disabled'}>${label}</button><p class="muted" role="status"></p>`;
 
@@ -69,7 +70,7 @@ async function scanPhoto(file) {
   } finally { image.close(); }
 }
 
-function showImport(target, recipe, ingredients) {
+export function showImport(target, recipe, ingredients) {
   const options = ingredients.map(({ id, name }) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
   const link = source(recipe.source);
   target.innerHTML = `<form data-cloud="save-import"><h3>${esc(recipe.name)}</h3>
@@ -77,7 +78,7 @@ function showImport(target, recipe, ingredients) {
     <p>A forrás adagja: ${esc(recipe.yield || 'ismeretlen')}. Egy adagra jutó grammot írj. Az üresen hagyott összetevő kimarad a számított tápértékből.</p>
     <label class="field"><span>Név</span><input name="name" maxlength="60" value="${esc(recipe.name.slice(0, 60))}" required></label>
     <label class="field"><span>Étkezés</span><select name="meal"><option value="ebed">Ebéd</option><option value="vacsora">Vacsora</option><option value="reggeli">Reggeli</option><option value="snack">Snack</option></select></label>
-    <div class="cloud-import-items">${recipe.ingredients.map((row) => `<fieldset><legend>${esc(row)}</legend><label class="field"><span>Alapanyag</span><select name="ingredient"><option value="">Nem párosítom</option>${options}</select></label><label class="field"><span>Gramm/adag</span><input type="number" name="grams" min="1" max="5000" step="any"></label></fieldset>`).join('')}</div>
+    <div class="cloud-import-items">${recipe.ingredients.map((row, i) => { const sg = recipe.suggest?.[i]; return `<fieldset><legend>${esc(row)}</legend><label class="field"><span>Alapanyag</span><select name="ingredient"><option value="">Nem párosítom</option>${sg ? options.replace(`value="${esc(sg.id)}"`, `value="${esc(sg.id)}" selected`) : options}</select></label><label class="field"><span>Gramm/adag</span><input type="number" name="grams" min="1" max="5000" step="any"${sg?.grams ? ` value="${sg.grams}"` : ''}></label></fieldset>`; }).join('')}</div>
     <label class="field"><span>Elkészítés (lépésenként egy sor)</span><textarea name="steps" rows="6" required>${esc(recipe.steps.join('\n'))}</textarea></label>
     <button class="btn btn-primary">Importált saját recept mentése</button><p class="muted" role="status"></p></form>`;
   const form = $('form', target);
@@ -127,7 +128,7 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
           source: form.dataset.source, time: Number(form.dataset.minutes),
         });
       }
-      if (!origin) throw new Error('Az éles SPARHELT-szerver még nincs bekötve.');
+      if (!origin) throw new Error('A felhős funkciók ebben a verzióban még nem érhetők el.');
       if ((kind === 'chef' || kind === 'scan') && fields.get('consent') !== 'on') throw new Error('Az AI használatához jelöld be a beleegyezést.');
       notice(form, 'Kérés folyamatban…');
       if (kind === 'sync') {
@@ -170,7 +171,10 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
       const target = document.getElementById(`cloud-${kind}-result`);
       const lines = (values) => values.map((value) => `<li>${esc(value)}</li>`).join('');
       if (kind === 'import') showImport(target, result, getIngredients());
-      if (kind === 'chef') target.innerHTML = `<h3>${esc(result.title)}</h3><ul>${lines(result.ingredients)}</ul><ol>${lines(result.steps)}</ol><p>${esc(result.note)}</p>`;
+      if (kind === 'chef') {
+        const bad = textViolations([result.title, ...result.ingredients], getState().profile, getIngredients());
+        target.innerHTML = `${bad.length ? `<p class="warn" role="alert"><b>Figyelem, ez az AI-ötlet ütközhet a profiloddal:</b> ${bad.map((b) => `${esc(b.name)} (${esc(b.why)})`).join('; ')}. Ne készítsd el ellenőrzés nélkül.</p>` : '<p class="muted">Az automatikus ellenőrzés nem talált ütközést a profil kizárásaival, de ez nem teljes körű. AI-generált, ellenőrizd.</p>'}<h3>${esc(result.title)}</h3><ul>${lines(result.ingredients)}</ul><ol>${lines(result.steps)}</ol><p>${esc(result.note)}</p>`;
+      }
       if (kind === 'scan') target.innerHTML = `<h3>${esc(result.dish)}</h3><p>${result.maxKcal ? `Becsült érték: ${esc(String(result.minKcal))}–${esc(String(result.maxKcal))} kcal.` : 'A kép alapján nincs értékelhető becslés.'}</p><ul>${lines(result.ingredients)}</ul><p>${esc(result.uncertainty)}</p>`;
       notice(form, '');
     } catch (error) {

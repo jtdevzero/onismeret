@@ -43,10 +43,19 @@ export function rng(seed) {
   };
 }
 
-/** Fitness-ajánláshoz egy adag tápértékét vizsgálja, étkezésenként. */
-export function fitnessMeal(macros, slot) {
+/**
+ * Egy adag tápértékének vizsgálata étkezésenként. A küszöböket a profil napi célja adja (SPH-0048):
+ * szénhidrát legfeljebb a napi plafon 45%-a, fehérje legalább a napi cél ~10,7%-a (alapértelmezett célnál 45 g / 17 g).
+ * Cél nélkül a régi alapértékek érvényesek.
+ */
+export function mealLimits(targets) {
+  const c = Number.isFinite(targets?.c) && targets.c > 0 ? targets.c : 100, p = Number.isFinite(targets?.p) && targets.p > 0 ? targets.p : 160;
+  return { maxCarb: Math.round(c * 0.45), minProtein: Math.min(30, Math.max(5, Math.round(p * 0.32 / 3))) };
+}
+export function fitnessMeal(macros, slot, targets) {
+  const { maxCarb, minProtein } = mealLimits(targets);
   return Number.isFinite(macros.c) && Number.isFinite(macros.p)
-    && macros.c <= 45 && (slot === 'snack' || macros.p >= 17);
+    && macros.c <= maxCarb && (slot === 'snack' || macros.p >= minProtein);
 }
 
 /**
@@ -60,7 +69,9 @@ export function autoPlan({ recipes, ing, targets, plan = emptyPlan(), keep = tru
   const pool = {};
   const nutrition = new Map(recipes.map((r) => [r.id, macrosOf(r.items, ing)]));
   for (const s of SLOTS) {
-    pool[s] = recipes.filter((r) => r.meals.includes(s) && fitnessMeal(nutrition.get(r.id), s));
+    const slotRecipes = recipes.filter((r) => r.meals.includes(s));
+    pool[s] = slotRecipes.filter((r) => fitnessMeal(nutrition.get(r.id), s, targets));
+
   }
   const byId = Object.fromEntries(recipes.map((r) => [r.id, r]));
   const used = new Map();

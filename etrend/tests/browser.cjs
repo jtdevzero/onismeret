@@ -736,6 +736,22 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.close();
   }
 
+  // ---------- SPH-0084: recept beillesztése szövegből ----------
+  {
+    const page = await newPage({ width: 390, height: 800 });
+    await page.goto(base + '#/receptimport');
+    await page.fill('textarea[name=text]', 'Csirkés tészta\nHozzávalók:\n200 g csirkemell\n150 g tészta\n1 db paradicsom\n2 gerezd fokhagyma\n1 ek olívaolaj\n50 g parmezán\n100 ml tejszín\n1 csipet só\nElkészítés:\n1. Főzd meg a tésztát.\n2. Süsd meg a csirkét.');
+    await page.click('form[data-form=pasteimport] button');
+    await page.locator('#paste-result form').waitFor();
+    const picks = await page.locator('#paste-result select[name=ingredient]').evaluateAll((els) => els.map((e) => e.value));
+    assert.ok(picks.filter(Boolean).length >= 6, 'legalább 6 sor párosult');
+    await page.locator('#paste-result .cloud-import-items fieldset').evaluateAll((fs) => fs.forEach((f) => { const g = f.querySelector('input[name=grams]'); if (f.querySelector('select').value && !g.value) g.value = '50'; }));
+    await page.click('#paste-result form button.btn-primary');
+    await page.waitForURL(/#\/recept\//);
+    assert.equal((await state(page)).custom.length, 1, 'a beillesztett recept saját receptként mentve');
+    await page.close();
+  }
+
   // ---------- SPH-0014: háromkérdéses indulás (az allergia lenyitható részben van) ----------
   {
     const page = await newPage({ width: 320, height: 568 });
@@ -755,7 +771,7 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
   // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
   {
     const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
-    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai'];
+    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai', '#/elmeny', '#/pro', '#/kozosseg', '#/kereses', '#/mealprep'];
     for (const scheme of ['light', 'dark']) for (const width of [390, 1280]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, serviceWorkers: 'block', bypassCSP: true });
       const page = await ctx.newPage();

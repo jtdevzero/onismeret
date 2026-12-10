@@ -50,7 +50,7 @@ export function buildMore(current) {
   const by = (ids) => ids.map((id) => AREAS.find((a) => a.id === id)).filter((a) => a && !a.tab);
   const group = (title, areas, extra = '') => `<section class="more-group" aria-label="${esc(title)}"><h3>${esc(title)}</h3><div class="more-grid">${areas.map((a) => link(a, '', current)).join('')}${extra}</div></section>`;
   return `<form method="dialog" class="dlg-h"><h2 id="more-title">Minden terület</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
-    <div class="dlg-b">${group('Ötletek és tanulás', by(['ai', 'elmeny', 'akademia']), `<a href="#/kereses">${icon('kereses')}<span>Keresés mindenben</span></a>`)}
+    <div class="dlg-b">${group('Ötletek és tanulás', by(['ai', 'elmeny', 'akademia']), `<a href="#/kereses">${icon('kereses')}<span>Keresés mindenben</span></a><a href="#/receptimport">${icon('receptek')}<span>Recept beillesztése</span></a>`)}
       ${group('Italok', by(['bar']))}
       ${group('Konyha és háztartás', [], `<a href="#/naplo">${icon('grafikon')}<span>Táplálkozás</span></a><a href="#/lista">${icon('bevasarlas')}<span>Bevásárlás</span></a>`)}
       ${group('Profi és közösség', by(['pro', 'kozosseg']))}

@@ -3,8 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
-import { pantryMatch, dietBadges } from '../js/core/filters.js';
-import { emptyPlan, emptySlots, emptySlotsMessage, planText } from '../js/core/plan.js';
+import { pantryMatch, dietBadges, textViolations, emptyProfile } from '../js/core/filters.js';
+import { mealLimits, fitnessMeal, emptyPlan, emptySlots, emptySlotsMessage, planText } from '../js/core/plan.js';
 import { weightSummary } from '../js/core/log.js';
 import { licenseUrl } from '../js/core/credit.js';
 import { sanitize, save, listSnapshots, readSnapshot } from '../js/ui/store.js';
@@ -105,4 +105,22 @@ test('SPH-0083: a heti terv szöveges változata', () => {
   const text = planText(plan, { a: { name: 'Leves' }, b: { name: 'Saláta' } });
   assert.equal(text, 'Heti terv\n\nHétfő\n  Ebéd: Leves\n\nSzerda\n  Vacsora: Saláta');
   assert.equal(planText(emptyPlan(), {}), '');
+});
+
+test('SPH-0048: az étkezési küszöbök a profil céljából jönnek, alapértelmezett célnál a régi értékek', () => {
+  assert.deepEqual(mealLimits({ c: 100, p: 160 }), { maxCarb: 45, minProtein: 17 });
+  assert.deepEqual(mealLimits(undefined), { maxCarb: 45, minProtein: 17 });
+  assert.equal(mealLimits({ c: 200, p: 100 }).maxCarb, 90);
+  assert.equal(fitnessMeal({ c: 60, p: 20 }, 'ebed', { c: 100, p: 160 }), false);
+  assert.equal(fitnessMeal({ c: 60, p: 20 }, 'ebed', { c: 200, p: 160 }), true, 'a magasabb szénhidrát-plafon engedi');
+});
+
+test('SPH-0069: az AI-szöveg ütközése a profil kizárásaival', () => {
+  const ingredientsList = ingredients;
+  const profile = { ...emptyProfile(), allergens: ['dio'], diets: ['vegan'] };
+  const hits = textViolations(['Diós sütemény', '200 g tojás', '1 ek. olívaolaj'], profile, ingredientsList).map((h) => h.name.toLowerCase());
+  assert.ok(hits.some((n) => n.includes('tojás')), 'a vegán profil kizárja a tojást');
+  assert.ok(hits.some((n) => n.includes('dió')), 'a dióallergia jelez');
+  assert.deepEqual(textViolations(['1 ek. olívaolaj', '100 g paradicsom'], profile, ingredientsList), []);
+  assert.deepEqual(textViolations(['tojás'], emptyProfile(), ingredientsList), []);
 });
