@@ -7,7 +7,7 @@ Jelölések: VERIFIED (ebben az auditban mérve/futtatva), INFERRED (kódból k�
 ## 1. Összefoglaló (a lényeg)
 
 1. A katalógus belső következetessége **jó**: 1000 recept, 1000 alapanyag, 600 ital; 0 törött recept→alapanyag hivatkozás, 0 duplikált azonosító, 0 duplikált recept-összetevőlista, 0 hiányzó kép-fájl (VERIFIED, §4).
-2. A felhasználói állapot egyetlen JSON-blob (`etrend.v1`, 28 mező), **séma-verzió nélkül** (`v` mindig 1, a betöltő figyelmen kívül hagyja, `store.js:17,67`). Nincs migrációs lánc; az egyetlen migráció három régi kulcs beolvasása (`store.js:8-10,156-175`).
+2. A felhasználói állapot egyetlen JSON-blob (`etrend.v1`, 33 mező), **séma-verzió nélkül** (`v` mindig 1, a betöltő figyelmen kívül hagyja, `store.js:17,67`). Nincs migrációs lánc; az egyetlen migráció három régi kulcs beolvasása (`store.js:8-10,156-175`).
 3. A betöltő (`sanitize`) **csendben eldobja** minden olyan azonosítót, amely nincs a katalógusban. Katalógus-átnevezés/törlés = a felhasználó kedvencei, terve, naplója észrevétlenül elvész a következő mentéskor (VERIFIED, §5.2).
 4. **Sérült mentés felülíródik** biztonsági másolat nélkül; **két böngészőlap egymás adatát felülírja** (utolsó írás nyer, nincs `storage` esemény) (VERIFIED, §5.3–5.4).
 5. A felhasználói fotók (IndexedDB `etrend-media`) **kívül esnek** a fájlmentésen és a felhőszinkronon; az export/import csak a `localStorage`-blobot viszi (INFERRED a kódból: `app.js:1330`, `cloud-studio.js:5`).
@@ -87,7 +87,7 @@ Mérés: `audit/data_audit.py` → `data_audit.json`.
 VERIFIED (`tabs.cjs`): mentett `favoriteRecipes:["removed-recipe-id","shakshuka"]` + egy művelet után a tárolt érték `["shakshuka","nizzai-salata"]` – az eltűnt azonosító nyom nélkül elveszett. Ugyanez igaz a tervre (`ok.has`), a naplóra (`entry`), a szakácskönyvekre, a kamrára. Egy katalógus-karbantartás (id-átnevezés, duplikátum-összevonás, pl. a fenti `caprese-*` kép- vagy `sargaborso`-csoportok) ezért **visszafordíthatatlan felhasználói adatvesztést** okozhat. Nincs alias/átirányítási tábla (a felhőoldali `combineHouseholdRecipes` csak a `sajat-` id-ütközést kezeli).
 
 ### 5.3 Sérült mentés felülírása biztonsági másolat nélkül – MAGAS
-VERIFIED: sérült JSON a `etrend.v1` alatt → `load()` `defaults()`-t ad vissza (`store.js:176-178`), az első művelet felülírja; a `localStorage` végén csak az új kulcs marad. Javaslat: a sérült nyers értéket `etrend.v1.corrupt.<ts>` kulcsra másolni és értesíteni.
+VERIFIED: sérült JSON a `etrend.v1` alatt → `load()` `defaults()`-t ad vissza (`store.js:173-175`), az első művelet felülírja; a `localStorage` végén csak az új kulcs marad. Javaslat: a sérült nyers értéket `etrend.v1.corrupt.<ts>` kulcsra másolni és értesíteni.
 
 ### 5.4 Több lap = utolsó írás nyer – KÖZEPES
 VERIFIED: A lapon kedvencet jelölök, B lapon (újratöltés nélkül) másikat → a tárolt lista csak B-ét tartalmazza. Nincs `storage` esemény, `BroadcastChannel`, `navigator.locks`. Telepített PWA + böngészőlap egyszerre ténylegesen előfordul.
