@@ -99,7 +99,7 @@ const ctx = {
 function applyTheme() {
   const dark = S.theme === 'dark' || (S.theme === 'system' && systemDark.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name="theme-color"]').content = dark ? '#101211' : '#faf9f6';
+  $('meta[name="theme-color"]').content = dark ? '#141311' : '#F3F0EA';
   $$('[data-act=theme]').forEach((toggle) => toggle.setAttribute('aria-pressed', dark));
   const end = $('#appbar-end');
   if (end && end.dataset.dark !== String(dark)) {
