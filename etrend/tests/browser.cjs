@@ -446,6 +446,10 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     const drinks = page.locator('.drink-cards > li');
     const nDrinks = await drinks.count();
     assert.ok(nDrinks > 10);
+    // SPH-0025: az itallap lapozott, a „További italok” gomb bővíti a listát
+    assert.ok(nDrinks <= 48, 'az itallap egyszerre legfeljebb 48 italt mutat');
+    await page.click('#drinks-more');
+    await page.waitForFunction((n) => document.querySelectorAll('.drink-cards > li').length > n, nDrinks);
     await page.fill('#bar-query', 'negroni');
     await page.waitForFunction((n) => document.querySelectorAll('.drink-cards > li').length < n, nDrinks);
     await page.fill('#bar-query', '');

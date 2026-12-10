@@ -27,7 +27,7 @@ let ING = {}, INGS = [], RECIPES = [], DRINKS = [], NOTES = {}, S;
 let drinkPhotos = new Map();
 const pendingPhotos = new Set();
 const PAGE_SIZE = 24;
-const ui = { q: '', meal: '', time: 0, sort: 'featured', showBanned: false, onlyPantry: false, pq: '', person: 0, servings: null, cuisine: '', logDate: null, logTab: 'r', tag: '', barKind: '', barQuery: '', barSort: '', tasting: 'citrus', guests: 6, hours: 4, cocktailShare: .5, recipeFavorites: false, drinkFavorites: false, offerIndex: 0, menuDraft: null, collection: '', recipeLimit: PAGE_SIZE, planView: 'week', planDay: null, chat: [] };
+const ui = { q: '', meal: '', time: 0, sort: 'featured', showBanned: false, onlyPantry: false, pq: '', person: 0, servings: null, cuisine: '', logDate: null, logTab: 'r', tag: '', barKind: '', barLimit: 48, spiceLimit: 60, barQuery: '', barSort: '', tasting: 'citrus', guests: 6, hours: 4, cocktailShare: .5, recipeFavorites: false, drinkFavorites: false, offerIndex: 0, menuDraft: null, collection: '', recipeLimit: PAGE_SIZE, planView: 'week', planDay: null, chat: [] };
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 const main = $('#main');
@@ -735,7 +735,7 @@ function viewBar() {
       <div class="seg drink-types" role="group" aria-label="Italfajta">${Object.entries(DRINK_KINDS).map(([v, l]) => `<button id="drink-kind-${v || 'all'}" data-act="set" data-k="barKind" data-v="${v}"${v === 'light' ? ' aria-label="Legfeljebb 3 g szénhidrát"' : ''} aria-pressed="${ui.barKind === v}">${l}</button>`).join('')}</div>
       ${ui.barKind === 'light' ? '<p class="muted">Akkor is itt találod az italt, ha a könnyített változata fér bele a 3 g-os határba.</p>' : ''}</div>
       <div class="bar-index"><p class="count" role="status">${list.length} ital</p><div class="bar-links">${favoriteFilter('drink')}<button data-act="partyjump" aria-controls="bar-party">Bulikalkulátor ↓</button></div></div>
-      ${list.length ? `<ul class="drink-cards">${list.map(drinkCard).join('')}</ul>` : `<p class="empty">${ui.drinkFavorites && !S.favoriteDrinks.length ? 'Az italok adatlapjáról mentheted a kedvenceidet.' : 'Nincs találat. Próbálj másik hozzávalót vagy italfajtát.'}</p>`}</section>
+      ${list.length ? `<ul class="drink-cards">${list.slice(0, ui.barLimit).map(drinkCard).join('')}</ul>${list.length > ui.barLimit ? `<div class="library-more"><button id="drinks-more" class="btn" data-act="moreDrinks">További italok</button><small>${ui.barLimit} / ${list.length} ital</small></div>` : ''}` : `<p class="empty">${ui.drinkFavorites && !S.favoriteDrinks.length ? 'Az italok adatlapjáról mentheted a kedvenceidet.' : 'Nincs találat. Próbálj másik hozzávalót vagy italfajtát.'}</p>`}</section>
     <section class="panel party" id="bar-party" tabindex="-1" aria-labelledby="bar-party-title"><h2 id="bar-party-title">Bulikalkulátor</h2><p class="muted">Becsült mennyiség a vendégek száma, az időtartam és az italok megoszlása alapján.</p>
       <div class="pp">${step('guests', 'Vendégek', ui.guests, 'fő')}${step('hours', 'Időtartam', ui.hours, 'óra')}
         <label class="field"><span>Alkoholmentes italok aránya</span><select id="party-share">${[1, .75, .5, .25, 0].map((share) => `<option value="${share}"${share === ui.cocktailShare ? ' selected' : ''}>${num((1 - share) * 100)}%</option>`).join('')}</select></label></div>
@@ -1288,13 +1288,29 @@ const ACTIONS = {
     if (d.k === 'cuisine') { selectCuisine(d.v); return false; }
     ui[d.k] = d.k === 'time' ? +d.v : d.v;
     if (['meal', 'tag', 'time'].includes(d.k)) ui.recipeLimit = PAGE_SIZE;
+    if (d.k === 'barKind') ui.barLimit = 48;
   },
-  favoritefilter: (d) => { const key = `${d.kind}Favorites`; ui[key] = !ui[key]; if (d.kind === 'recipe') ui.recipeLimit = PAGE_SIZE; render({ keepFocus: true }); return false; },
+  favoritefilter: (d) => { const key = `${d.kind}Favorites`; ui[key] = !ui[key]; ui.barLimit = 48; if (d.kind === 'recipe') ui.recipeLimit = PAGE_SIZE; render({ keepFocus: true }); return false; },
   resetfilters: () => { Object.assign(ui, { q: '', meal: '', time: 0, tag: '', onlyPantry: false, showBanned: false, collection: '', recipeFavorites: false, recipeLimit: PAGE_SIZE }); },
   collection: ({ v }) => {
     ui.collection = v;
     ui.recipeLimit = PAGE_SIZE;
     render({ keepFocus: true });
+    return false;
+  },
+  moreDrinks: () => {
+    const previous = ui.barLimit;
+    ui.barLimit += 48;
+    render();
+    const first = $$('.drink-cards > li')[previous]?.querySelector('a,button');
+    first?.focus({ preventScroll: true });
+    return false;
+  },
+  moreSpices: () => {
+    const previous = ui.spiceLimit;
+    ui.spiceLimit += 60;
+    render();
+    $$('.spices .spice-b')[previous]?.focus({ preventScroll: true });
     return false;
   },
   moreRecipes: () => {
@@ -1356,7 +1372,7 @@ const ACTIONS = {
   partytag: () => { ui.tag = 'buli'; ui.cuisine = ''; ui.meal = ''; ui.collection = ''; ui.recipeLimit = PAGE_SIZE; ui.recipeFavorites = false; location.hash = '#/receptek'; },
   ingopen: (d) => { showIngredient(d.id); return false; },
   ingrecipes: (d) => { const i = ING[d.id]; ui.q = i ? i.name : ''; ui.recipeLimit = PAGE_SIZE; $('#dlg').close(); location.hash = '#/receptek'; return false; },
-  ingcat: (d) => { ui.ingCat = d.v; },
+  ingcat: (d) => { ui.ingCat = d.v; ui.spiceLimit = 60; },
   drinkopen: (d) => { showDrink(drinkById(d.id)); return false; },
   drinkphoto: (d) => { showDrinkPhoto(drinkById(d.id)); return false; },
   photocopy: async () => {
@@ -1478,7 +1494,7 @@ document.addEventListener('change', (e) => {
     S.plateDraft.meals = new FormData(el.form).getAll('meals');
     return commit();
   }
-  else if (el.id === 'bar-sort') ui.barSort = el.value;
+  else if (el.id === 'bar-sort') { ui.barSort = el.value; ui.barLimit = 48; }
   else if (el.id === 'party-share') ui.cocktailShare = +el.value;
   else if (el.id === 'drink-photo-file') {
     const file = el.files[0], id = $('#photo-dlg').dataset.drinkId;
@@ -1556,17 +1572,24 @@ document.addEventListener('input', (e) => {
     $('#guest-list-field').hidden = true;
     return;
   }
-  if (e.target.id === 'spice-q') { ui.spiceQ = e.target.value; render({ keepFocus: true }); return; }
+  if (e.target.id === 'spice-q') { ui.spiceQ = e.target.value; ui.spiceLimit = 60; deferRender(); return; }
   if (e.target.id === 'pro-q') { ui.proQ = e.target.value; ui.proLimit = 25; render({ keepFocus: true }); return; }
   if (e.target.id === 'pro-pct') { const v = Math.round(+e.target.value); if (v >= 10 && v <= 90) { ui.proPct = v; render({ keepFocus: true }); } return; }
-  if (e.target.id === 'q') { ui.q = e.target.value; ui.recipeLimit = PAGE_SIZE; render({ keepFocus: true }); }
-  if (e.target.id === 'bar-query') { ui.barQuery = e.target.value; render({ keepFocus: true }); }
-  if (e.target.id === 'pq') { ui.pq = e.target.value; render({ keepFocus: true }); }
+  if (e.target.id === 'q') { ui.q = e.target.value; ui.recipeLimit = PAGE_SIZE; deferRender(); }
+  if (e.target.id === 'bar-query') { ui.barQuery = e.target.value; ui.barLimit = 48; deferRender(); }
+  if (e.target.id === 'pq') { ui.pq = e.target.value; deferRender(); }
   if (e.target.name === 'name' && e.target.form?.dataset.form === 'platesave') {
     S.plateDraft.name = e.target.value.slice(0, 60);
     commit();
   }
 });
+
+// Gépelés közben a teljes nézet újraépítése késleltetve történik (SPH-0029).
+let renderTimer;
+function deferRender() {
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => render({ keepFocus: true }), 180);
+}
 
 document.addEventListener('submit', (e) => {
   const f = e.target, kind = f.dataset.form;

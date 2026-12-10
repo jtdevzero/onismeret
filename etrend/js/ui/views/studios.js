@@ -41,7 +41,7 @@ export function viewAcademy(c) {
       <p class="muted">Leírás, felhasználás, tárolás és tápérték (100 g-ra) minden alapanyaghoz. Érintsd meg a nevét.</p>
       <label class="search"><span class="sr">Alapanyag keresése</span>${icon('kereses')}<input type="search" id="spice-q" value="${esc(c.ui.spiceQ || '')}" placeholder="Alapanyag neve" autocomplete="off"></label>
       <div class="chips" role="group" aria-label="Kategória">${[['', 'Mind'], ...Object.entries(CATS)].map(([k, n]) => `<button class="chip" data-act="ingcat" data-v="${k}" aria-pressed="${(c.ui.ingCat || '') === k}">${esc(n)}</button>`).join('')}</div>
-      <ul class="spices">${list.map((i) => `<li><button class="spice-b" data-act="ingopen" data-id="${esc(i.id)}"><b>${esc(i.name)}</b><small>${esc(CATS[i.cat] || '')} · ${num(i.kcal)} kcal/100 g</small></button></li>`).join('') || '<li class="muted">Nincs találat.</li>'}</ul></section>
+      <ul class="spices">${list.slice(0, c.ui.spiceLimit || 60).map((i) => `<li><button class="spice-b" data-act="ingopen" data-id="${esc(i.id)}"><b>${esc(i.name)}</b><small>${esc(CATS[i.cat] || '')} · ${num(i.kcal)} kcal/100 g</small></button></li>`).join('') || '<li class="muted">Nincs találat.</li>'}</ul>${list.length > (c.ui.spiceLimit || 60) ? `<div class="library-more"><button class="btn" data-act="moreSpices">További alapanyagok</button><small>${c.ui.spiceLimit || 60} / ${list.length}</small></div>` : ''}</section>
     <div class="acts"><a class="btn" href="#/sauces">Szószkönyvtár</a><a class="btn" href="#/idozitok">Időzítők</a></div>`;
 }
 
