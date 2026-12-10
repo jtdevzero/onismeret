@@ -354,6 +354,13 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await dlg.locator('[data-cook-direction=next]').click();
     assert.equal(await dlg.locator('#cook-mode-step').innerText(), RECIPE.steps[1]);
     assert.equal((await state(page)).cookDraft.index, 1);
+    // nyílbillentyűk: vissza, majd előre
+    await dlg.locator('#cook-mode-step').focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForFunction(() => document.querySelector('#cook-mode-step')?.textContent && document.querySelector('.cook-title p')?.textContent.startsWith('1 /'));
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('.cook-title p')?.textContent.startsWith('2 /'));
+    assert.equal((await state(page)).cookDraft.index, 1);
     await dlg.locator('.cook-ingredients summary').click();
     await dlg.locator('input[data-cook-check]').first().check();
     assert.equal((await state(page)).cookDraft.checked.length, 1);

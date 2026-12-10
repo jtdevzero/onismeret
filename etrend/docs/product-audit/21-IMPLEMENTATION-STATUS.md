@@ -27,7 +27,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0014 | ✔ | háromkérdéses onboarding |
 | 0015 | ✔ | Folytatás, Mai terv kártya és célcsipek (a számított napi célt követik, az egyéni kcal-célt nem írják felül) |
 | 0016 | ✔ | főzés lezárása: napló, kamra-levonás kérésre |
-| 0017 | ◐ | eszközsor felül, „Ébren tartás” elérhető; teljes v2 nincs |
+| 0017 | ◐ | eszközsor felül, „Ébren tartás”, nyílbillentyűs és húzásos (swipe) lépésváltás; három kártyatípus és nagyobb célpontok nincs |
 | 0018 | ◐ | globális mini-sáv; egységes `clock()` kijelzés és lejárati jelzés mindkét időzítőre; a két tároló (konyhai lista, főzés-lépés) belül külön marad |
 | 0019, 0020, 0021, 0022, 0023, 0024 | ✔ | |
 

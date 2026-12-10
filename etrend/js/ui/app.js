@@ -594,6 +594,29 @@ function showCookStep(recipe, index) {
   (active && document.getElementById(active) || $('#cook-mode-step')).focus({ preventScroll: true });
 }
 
+// Főzés mód: nyílbillentyűk és vízszintes húzás a lépések között (SPH-0017). A „Kész" gombot nem váltja ki véletlenül.
+function cookStepNav(dir) {
+  const dlg = $('#dlg');
+  if (!dlg?.open || !dlg.classList.contains('cook-dlg')) return false;
+  const btn = $(`[data-cook-direction=${dir}]`, dlg);
+  if (!btn) return false;
+  btn.click();
+  return true;
+}
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  if (e.target.closest?.('input, textarea, select, summary, [contenteditable]')) return;
+  if (cookStepNav(e.key === 'ArrowRight' ? 'next' : 'previous')) e.preventDefault();
+});
+let cookTouch = null;
+document.addEventListener('touchstart', (e) => { cookTouch = e.target.closest?.('.cook-body') && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!cookTouch) return;
+  const t = e.changedTouches[0], dx = t.clientX - cookTouch.x, dy = t.clientY - cookTouch.y;
+  cookTouch = null;
+  if (Math.abs(dx) >= 70 && Math.abs(dy) <= 40) cookStepNav(dx < 0 ? 'next' : 'previous');
+}, { passive: true });
+
 // Ébren tartott kijelző (Screen Wake Lock): ahol nem támogatott, a gomb csak tájékoztat.
 let wakeLock = null;
 async function requestWake() {
