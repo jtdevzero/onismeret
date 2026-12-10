@@ -1,0 +1,69 @@
+# 21 – Megvalósítási állapot (a 19-es prompt 0–3. hulláma)
+
+Állapot a `claude/sparhelt-radical-redesign-ymxb3z` ágon. Ellenőrzés helyben: egységtesztek, böngészőteszt (axe-kapuval, 0 szabálysértés világos/sötét témában, 390/1280 px) és túlcsordulás-söprés. **Az éles oldal (GitHub Pages) innen nem érhető el, ezért éles igazolás nincs.** A szerveroldal (AI, import, szinkron) nincs bekötve (`data/backend.json` `origin: null`).
+
+Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
+
+## 0. hullám (P0)
+| ID | Állapot | Megjegyzés / teszt |
+|---|---|---|
+| SPH-0001 | ✔ | helyettesítés a profilszűrőkkel; `p0.test.mjs` |
+| SPH-0002 | ✔ | sérült mentés másolata `etrend.v1.backup.corrupt` + üzenet |
+| SPH-0003 | ✔ | séma 2, migrációs lánc, import 1–2 verziót fogad; böngészőteszt körúttal |
+| SPH-0004 | ✔ | árva-gyűjtő és visszaállás |
+| SPH-0005 | ✔ | `storage` esemény: a másik lap mentése betöltődik |
+| SPH-0006 | ✔ | üres lista → `#/terv` |
+| SPH-0007 | ✔ | időzítők perzisztensek; hang, rezgés, értesítés (lapnyitva) |
+| SPH-0008 | ✔ | böngészőteszt 900/1024/1099/1100 px |
+| SPH-0009 | ✔ | étcsokoládé `animal`; adat-lint teszt |
+| SPH-0010 | ✔ (worker, tesztben) | `Quota` Durable Object; élesen nem próbálva |
+| SPH-0011 | ✔ | beleegyezés az AI-küldés előtt |
+
+## 1. hullám (P1: navigáció, főzés, akadálymentesség)
+| ID | Állapot | Megjegyzés |
+|---|---|---|
+| 0012 | ✔ | Ma · Receptek · Terv · Konyha · Még |
+| 0013 | ◐ | Terv/Konyha almenü mobilon; a Még lap csoportosítása nincs |
+| 0014 | ✔ | háromkérdéses onboarding |
+| 0015 | ◐ | Folytatás és Mai terv kártya; célcsipek nincsenek |
+| 0016 | ✔ | főzés lezárása: napló, kamra-levonás kérésre |
+| 0017 | ◐ | eszközsor felül, „Ébren tartás” elérhető; teljes v2 nincs |
+| 0018 | ◐ | globális mini-sáv; a két tároló belül külön |
+| 0019, 0020, 0021, 0022, 0023, 0024 | ✔ | |
+
+## 2. hullám (teljesítmény, skála)
+| ID | Állapot | Mérés (390 px) |
+|---|---|---|
+| 0025 Bár lapozás | ✔ | DOM 13 231 → 2 758; 111 258 → 24 638 px |
+| 0026 Akadémia | ✔ | ~82 000 → 6 704 px |
+| 0027 Kamra/Profil | ✔ | 371 / 593 csomópont |
+| 0028 lusta jegyzetek | ✔ | −324 KB induláskor |
+| 0029 debounce | ✔ | 180 ms |
+| 0030 keresés | ◐ | memoizálás, névrelevancia; teljes index nincs |
+| 0043 axe a CI-ben | ✔ | `tests/vendor/axe.min.js` (MPL-2.0) |
+| 0045 közös motorok | ◐ | szöveg/perc és `aggregateNeeds`; kamra-rangsor, helyettesítők nem |
+| 0047 tesztek | ◐ | `ui.test.mjs`; az `app.js` nagy része nem egységtesztelt |
+
+## 3. hullám (design system v2, tartalom)
+| ID | Állapot | Megjegyzés |
+|---|---|---|
+| 0031 | ✔ | magyar elnevezések |
+| 0032 | ✔ | alapértelmezett téma: rendszer |
+| 0033, 0034 | ✔ | sablon-jelzés, üres terv |
+| 0035 | ✔ | tónusos helykitöltő |
+| 0036 | ✔ | 9 hibás fotó eltávolítva (165 → 156 fotós recept) |
+| 0037 | ⛔ | Commons-ellenőrzés külső hálózatot kér |
+| 0038, 0040 | ✔ | Napló-sorok; Bár követi a témát |
+| 0039 | ✔ | 23 → 9 `@media` feltétel; söprés 12 szélesség × 16 útvonal: 0 túlcsordulás |
+| 0041 | ✔ | `storage.persist()`, Adatmentés horgony, 30 napos emlékeztető |
+| 0042 | ✔ | gyors adagszám-gombok |
+| 0044 | ◐ | v2 paletta (meleg kő) mindkét témában, serif csak h1/lépésszám, 12 px minimum; komponens-egységesítés (gomb-hierarchia, KPI, dialógus, hero) nincs |
+| 0046 | ✖ | vékony stúdiók kivezetése |
+
+## Nem érintett
+A P2–P4 tételek (SPH-0048…0103) nem készültek el. A 17-es (R201–R217) roadmap-tételek sem.
+
+## Ismert korlátok és kockázatok
+- A paletta cseréje (agyag akcentus, meleg háttér) látványos: élő eszközön, valódi felhasználóval nem próbáltam.
+- A böngészőteszt futásideje az axe miatt nőtt (kb. 3–4 perc).
+- A tartós időzítő-jelzés csak megnyitott lapnál szól (böngészőkorlát).
