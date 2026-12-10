@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var DEFAULT_START = '2026-12-07T00:00';
+  var DEFAULT_START = '2026-12-05T00:00';
   var KEY = 'kitti-mentes:v1';
   var DAY = 86400000;
 
@@ -57,6 +57,8 @@
   }
 
   var state = load();
+  // Correct the original default once; preserve independently chosen dates.
+  if (state.start === '2026-12-07T00:00') state.start = DEFAULT_START;
   if (typeof state.start !== 'string' || isNaN(new Date(state.start).getTime())) state.start = DEFAULT_START;
   if (typeof state.record !== 'number') state.record = 0;
   if (!Array.isArray(state.seen)) state.seen = [];
@@ -228,7 +230,7 @@
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
   $('saveStart').addEventListener('click', function () { applyStart(input.value, 'Dátum frissítve. ✔'); });
-  $('restore').addEventListener('click', function () { applyStart(DEFAULT_START, 'Visszaállítva december 7-re.'); });
+  $('restore').addEventListener('click', function () { applyStart(DEFAULT_START, 'Visszaállítva december 5-re.'); });
   $('reset').addEventListener('click', function () { confirmBox.hidden = false; $('confirmNo').focus(); });
   $('confirmNo').addEventListener('click', function () { confirmBox.hidden = true; });
   $('confirmYes').addEventListener('click', function () {
