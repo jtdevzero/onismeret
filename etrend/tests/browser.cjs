@@ -285,13 +285,18 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
 
     // ---------- Kamra ----------
     await go(page, '#/kamra');
+    // SPH-0027: alapból csak a kijelölt tételek látszanak; keresésre vagy „Mind megjelenítése” gombra a teljes lista
+    assert.ok(await page.locator('input[data-act=pantry]').count() < 20, 'a kamra nem rendereli az 1000 jelölőnégyzetet');
+    await page.fill('#pq', 'csirkemell');
     await page.check('input[data-act=pantry][data-id=csirkemell]');
     assert.deepEqual((await state(page)).pantry, ['csirkemell']);
+    await page.fill('#pq', '');
+    await page.waitForFunction(() => document.querySelectorAll('input[data-act=pantry]').length < 20);
     await page.waitForFunction(() => document.querySelector('#pantry-recommendations .cooklist li'));
     assert.match(await page.locator('#pantry-recommendations').innerText(), /alapanyag|Hiányzik|meg van/i);
     await page.fill('#pq', 'tojás');
-    await page.waitForFunction(() => document.querySelectorAll('input[data-act=pantry]').length < 20);
-    assert.ok(await page.locator('input[data-act=pantry][data-id=tojas]').count());
+    await page.locator('input[data-act=pantry][data-id=tojas]').waitFor();
+    assert.ok(await page.locator('input[data-act=pantry]').count() < 20);
     await page.fill('#pq', '');
     await page.reload();
     assert.equal(await page.locator('input[data-act=pantry][data-id=csirkemell]').isChecked(), true);
