@@ -1,15 +1,16 @@
-/* Bar Studio: önálló, sötét hangulat (a témától függetlenül) */
-.bar-stage { --bg: #0d1210; --surface: #17201c; --surface-2: #212b26; --surface-3: #2b372f; --ink: #f5f2eb; --ink-2: #dcd9d0; --muted: #a9b2ab; --faint: #7f8a82; --line: #2c3731; --line-strong: #44524a;
+/* Bár: a téma követi az alkalmazás témáját; sötét témában aranyakcentű színpad (SPH-0040) */
+.bar-stage { display: grid; gap: var(--s6); }
+html[data-theme='dark'] .bar-stage { --bg: #0d1210; --surface: #17201c; --surface-2: #212b26; --surface-3: #2b372f; --ink: #f5f2eb; --ink-2: #dcd9d0; --muted: #a9b2ab; --faint: #7f8a82; --line: #2c3731; --line-strong: #44524a;
   --accent: #e9b96e; --accent-strong: #e9b96e; --accent-ink: #f0c98a; --accent-soft: #35291a; --on-accent: #1b1405; --primary: #e9b96e; --on-primary: #1b1405; --primary-hover: #f3cb8a; --focus: #8db8ff;
-  color-scheme: dark; background: var(--bg); color: var(--ink); border-radius: var(--r-lg); padding: var(--s4); margin-inline: calc(var(--pad) * -.5); display: grid; gap: var(--s6); }
-@media (min-width: 768px) { .bar-stage { padding: var(--s7); margin-inline: 0; } }
+  color-scheme: dark; background: var(--bg); color: var(--ink); border-radius: var(--r-lg); padding: var(--s4); margin-inline: calc(var(--pad) * -.5); }
+@media (min-width: 768px) { html[data-theme='dark'] .bar-stage { padding: var(--s7); margin-inline: 0; } }
 .bar-stage h1, .bar-stage h2, .bar-stage h3 { color: var(--ink); }
 .bar-stage a:not(.btn) { color: var(--accent-ink); }
 .bar-stage .btn { background: var(--surface-2); color: var(--ink); border-color: var(--line-strong); }
-.bar-stage .btn-accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.bar-stage .btn-accent { background: var(--accent-strong); color: var(--on-accent); border-color: var(--accent-strong); }
 .bar-stage .panel, .bar-stage .widget { background: var(--surface); border-color: var(--line); }
 .bar-stage input, .bar-stage select { background: var(--surface-2); color: var(--ink); border-color: var(--line-strong); }
-.bar-stage .seg { background: var(--surface-2); } .bar-stage .seg button[aria-pressed='true'], .bar-stage .seg .on { background: var(--accent); color: var(--on-accent); }
+.bar-stage .seg { background: var(--surface-2); } .bar-stage .seg button[aria-pressed='true'], .bar-stage .seg .on { background: var(--primary); color: var(--on-primary); }
 .bar-hero { display: grid; gap: var(--s5); }
 @media (min-width: 900px) { .bar-hero { grid-template-columns: 1.1fr 1fr; align-items: center; } }
 .bar-hero h1 { font-size: var(--fs-display); line-height: 1; margin: 0 0 var(--s2); } .bar-hero .lead, .bar-hero p { color: var(--ink-2); }

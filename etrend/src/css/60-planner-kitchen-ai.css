@@ -61,3 +61,9 @@ main:focus { outline: 0; }
 .nd-water { gap: var(--s3); } .nd-water .stepper { justify-self: start; }
 .past .weekbars { margin-block: var(--s3); }
 .lgroup h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--fs-h4); margin-bottom: var(--s2); } .lgroup .sub { color: var(--muted); font-size: var(--fs-sm); font-weight: 600; }
+
+.logdate { width: 100%; flex-wrap: nowrap; } .logdate .btn { flex: none; min-width: 48px; padding-inline: var(--s3); } .logdate .datel { flex: 1; text-align: center; font-weight: 700; } .logdate .btn-primary { flex: none; }
+.lgroup .shop:has(.li-n) { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.lgroup .shop li:has(> .li-n) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3); padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.lgroup .li-n { display: grid; gap: 2px; min-width: 0; font-weight: 700; overflow-wrap: anywhere; } .lgroup .li-n small { font-weight: 500; color: var(--muted); font-size: var(--fs-cap); }
+.lgroup .li-a { white-space: nowrap; font-variant-numeric: tabular-nums; }
