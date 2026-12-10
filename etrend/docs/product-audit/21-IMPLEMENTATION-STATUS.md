@@ -42,7 +42,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0030 keresés | ✔ | recept-index (név, konyha, étkezés, címke, alapanyagok), memoizálás, névrelevancia; közös keresés `#/kereses` (receptek, italok, alapanyagok) a Még menüből |
 | 0043 axe a CI-ben | ✔ | `tests/vendor/axe.min.js` (MPL-2.0) |
 | 0045 közös motorok | ◐ | szöveg/perc és `aggregateNeeds`; kamra-rangsor, helyettesítők nem |
-| 0047 tesztek | ◐ | `ui.test.mjs`; az `app.js` nagy része nem egységtesztelt |
+| 0047 tesztek | ◐ | `ui.test.mjs`, `p1.test.mjs` (clock, pantryMatch, adatépség); az `app.js` nézetei továbbra is csak böngészőteszttel fedettek |
 
 ## 3. hullám (design system v2, tartalom)
 | ID | Állapot | Megjegyzés |
@@ -58,7 +58,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0041 | ✔ | `storage.persist()`, Adatmentés horgony, 30 napos emlékeztető |
 | 0042 | ✔ | gyors adagszám-gombok |
 | 0044 | ◐ | v2 paletta (meleg kő) mindkét témában, serif csak h1/lépésszám, 12 px minimum; gomb-méretek (`btn-xl`), `.stat`/`.kpi` csempe és dialógus (`dlg-h`/`dlg-b`) már egy közös helyen; a négy hero (Ma, recept, Bár, stúdió) még külön mintát használ, veszélyes-művelet gombstílus nincs |
-| 0046 | ✖ | vékony stúdiók kivezetése |
+| 0046 | ⛔ | szándékosan nem végezve: a stúdió-útvonalak megszüntetése funkcióvesztés lenne; csak aliasokkal és külön döntés után |
 
 ## Nem érintett
 A P2–P4 tételek (SPH-0048…0103) nem készültek el. A 17-es (R201–R217) roadmap-tételek sem.

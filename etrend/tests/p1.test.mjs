@@ -1,0 +1,37 @@
+// A 1. hullám (P1) és az adatok épségének tesztjei.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { clock } from '../js/core/text.js';
+import { pantryMatch } from '../js/core/filters.js';
+
+const load = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
+const recipes = load('data/recipes.json'), ingredients = load('data/ingredients.json'), drinks = load('data/drinks.json');
+const ing = Object.fromEntries(ingredients.map((i) => [i.id, i]));
+
+test('clock: p:mm kijelzés és lejárt állapot', () => {
+  assert.equal(clock(0), 'Lejárt');
+  assert.equal(clock(0, '–'), '–');
+  assert.equal(clock(5), '0:05');
+  assert.equal(clock(65), '1:05');
+  assert.equal(clock(3600), '60:00');
+});
+
+test('pantryMatch: az alaphozzávalókat nem számolja, az arány a kamrából jön', () => {
+  const r = { items: [['a', 100], ['b', 50], ['s', 1]] };
+  const g = { a: {}, b: {}, s: { staple: true } };
+  const m = pantryMatch(r, new Set(['a']), g);
+  assert.deepEqual(m.have, ['a']); assert.deepEqual(m.missing, ['b']); assert.equal(m.ratio, 0.5);
+  assert.equal(pantryMatch({ items: [['s', 1]] }, new Set(), g).ratio, 1);
+});
+
+test('adatépség: minden recept létező alapanyagra hivatkozik, azonosítók egyediek, van lépés', () => {
+  const ids = new Set();
+  for (const r of recipes) {
+    assert.ok(!ids.has(r.id), `dupla recept: ${r.id}`); ids.add(r.id);
+    assert.ok(r.steps?.length > 0, `lépés nélküli recept: ${r.id}`);
+    for (const [id, g] of r.items) { assert.ok(ing[id], `${r.id}: ismeretlen alapanyag ${id}`); assert.ok(g > 0, `${r.id}: ${id} mennyisége`); }
+  }
+  const dids = new Set();
+  for (const d of drinks) { assert.ok(!dids.has(d.id), `dupla ital: ${d.id}`); dids.add(d.id); }
+});

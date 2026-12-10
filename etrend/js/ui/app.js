@@ -19,7 +19,7 @@ import { viewAI, respond } from './views/ai.js';
 import { viewKitchen, timerRows } from './views/kitchen.js';
 import { viewExperience, viewAcademy as viewAcademyNew, viewPro, viewSocial, viewHub } from './views/studios.js';
 import { recipeCard, drinkCard as drinkCardV2, sectionHead, media as mediaOf, difficulty } from './cards.js';
-import { normalizeText, parseMinutes } from '../core/text.js';
+import { normalizeText, parseMinutes, clock } from '../core/text.js';
 import { AREAS, areaOf, buildTabbar, buildSidebar, buildMore } from './nav.js';
 import { loadDrinkPhotos, saveDrinkPhoto, removeDrinkPhoto, clearDrinkPhotos, recipePhotoId } from './drink-photos.js';
 
@@ -519,8 +519,6 @@ function viewRecipe(id) {
 
 let cookTicker;
 const timeLeft = (endsAt) => Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
-/** Egységes időkijelzés (p:mm) minden időzítőhöz; 0 másodpercnél a megadott szöveg. */
-const clock = (sec, done = 'Lejárt') => (sec ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : done);
 
 function refreshCookTimer() {
   const endsAt = S.cookDraft?.endsAt;
