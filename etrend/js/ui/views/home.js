@@ -64,6 +64,7 @@ export function balanceWidget(c, { large = false } = {}) {
     <div class="balance-main">${ring(tot.kcal, t.kcal, { size: large ? 104 : 84, kind: 'k', label: 'Napi energia', unit: 'kcal' })}
       <div class="balance-side"><p class="balance-left"><b class="num">${num(Math.abs(left))}</b> kcal ${left < 0 ? 'a cél felett' : 'maradt'}</p><p class="muted num">${num(t.kcal)} kcal napi cél</p>
         <button id="today-water" class="btn btn-sm" data-act="water" data-v="1" data-today="true" aria-label="${num(water * .25, 2)} l · +1 pohár – egy pohár víz hozzáadása ma"${water >= 30 ? ' disabled' : ''}>${icon('viz', 'ic-sm')} ${num(water * .25, 2)} l · +1 pohár</button></div></div>
+    <div class="goal-chips" role="group" aria-label="Napi cél">${Object.entries(GOALS).map(([k, g]) => `<button class="chip" data-act="goalchip" data-v="${k}" aria-pressed="${c.S.goal === k}">${esc(g.name)}</button>`).join('')}</div>
     <div class="balance-bars">${bar('Fehérje', tot.p, t.p, 'p')}${bar('Szénhidrát', tot.c, t.c, 'c', 'g', 'max')}${bar('Zsír', tot.f, t.f, 'f')}</div></section>`;
 }
 

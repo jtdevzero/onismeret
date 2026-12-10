@@ -1367,6 +1367,13 @@ const ACTIONS = {
     return false;
   },
   catopen: ({ key }) => { ui.catOpen[key] = !ui.catOpen[key]; render({ keepFocus: true }); return false; },
+  goalchip: ({ v }) => {
+    if (!(v in GOALS)) return false;
+    const followed = S.kcal === energyNeed(S).kcal; // csak akkor igazítjuk a napi célt, ha eddig a számított értéket követte
+    S.goal = v;
+    if (followed) { S.kcal = energyNeed(S).kcal; toast(`Cél: ${GOALS[v].name} · napi cél ${num(S.kcal)} kcal`); }
+    else toast(`Cél: ${GOALS[v].name}. Az egyéni napi kcal-célod nem változott; a Profilban újraszámolhatod.`);
+  },
   moreDrinks: () => {
     const previous = ui.barLimit;
     ui.barLimit += 48;

@@ -25,7 +25,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0012 | ✔ | Ma · Receptek · Terv · Konyha · Még |
 | 0013 | ◐ | Terv/Konyha almenü mobilon; a Még lap csoportosítása nincs |
 | 0014 | ✔ | háromkérdéses onboarding |
-| 0015 | ◐ | Folytatás és Mai terv kártya; célcsipek nincsenek |
+| 0015 | ✔ | Folytatás, Mai terv kártya és célcsipek (a számított napi célt követik, az egyéni kcal-célt nem írják felül) |
 | 0016 | ✔ | főzés lezárása: napló, kamra-levonás kérésre |
 | 0017 | ◐ | eszközsor felül, „Ébren tartás” elérhető; teljes v2 nincs |
 | 0018 | ◐ | globális mini-sáv; a két tároló belül külön |

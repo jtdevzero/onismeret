@@ -88,6 +88,20 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
         await page.waitForURL(new RegExp(`${href.replace('/', '\\/')}$`));
         await page.locator(`#nav a[data-area=${area}][aria-current=page]`).waitFor();
       }
+      // Célcsipek a Ma képernyőn: egyéni napi cél érintetlen, számított cél követi a célt
+      await go(page, '#/');
+      const kcalGoal = async () => (await page.locator('.balance-side .muted').first().innerText()).replace(/\D/g, '');
+      const before = await kcalGoal();
+      await page.locator('.goal-chips [data-v=fogyas]').click();
+      await page.locator('.goal-chips [data-v=fogyas][aria-pressed=true]').waitFor();
+      assert.equal(await kcalGoal(), before, 'az egyéni kcal-cél nem íródik felül');
+      await go(page, '#/profil');
+      await page.locator('[data-act=usecalc]').click();
+      await go(page, '#/');
+      const calc = await kcalGoal();
+      await page.locator('.goal-chips [data-v=szinten]').click();
+      await page.locator('.goal-chips [data-v=szinten][aria-pressed=true]').waitFor();
+      assert.ok(Number(await kcalGoal()) > Number(calc), 'a számított napi cél követi a szinten tartás célt');
       // „Még” lap: a nem fő területek és a téma váltása
       await page.locator('#more-open').click();
       await page.locator('#more[open]').waitFor();
