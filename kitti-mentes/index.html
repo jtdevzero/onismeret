@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8fafc">
+<meta name="robots" content="noindex">
+<title>Kitti-mentes Övezet · Országos Nyugalmi Hivatal</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <header class="masthead">
+    <p class="agency"><span class="crest" aria-hidden="true">✦</span> Országos Nyugalmi Hivatal <span class="crest" aria-hidden="true">✦</span></p>
+    <p class="docno">Hivatalos közlemény · Iktatószám: <span id="docno">ONH/2026/KM-001</span></p>
+  </header>
+
+  <section class="hero" aria-labelledby="title">
+    <div class="stamp" aria-hidden="true"><span>KITTI-<br>MENTES<br>ÖVEZET</span></div>
+    <h1 id="title">Ennyi ideje tart a <em>nyugalom</em></h1>
+
+    <div class="counter" role="timer" aria-live="off">
+      <div class="days">
+        <span class="days-num" id="days">0</span>
+        <span class="days-label" id="daysLabel">nap</span>
+      </div>
+      <div class="clock" aria-label="óra, perc, másodperc">
+        <div><b id="hh">00</b><small>óra</small></div>
+        <span class="sep">:</span>
+        <div><b id="mm">00</b><small>perc</small></div>
+        <span class="sep">:</span>
+        <div><b id="ss">00</b><small>mp</small></div>
+      </div>
+    </div>
+
+    <p class="since">Utolsó észlelt Kitti-incidens: <strong id="since">2026. december 7.</strong></p>
+  </section>
+
+  <section class="card meter" aria-labelledby="meterTitle">
+    <div class="meter-head">
+      <h2 id="meterTitle">Nyugalmi index</h2>
+      <span class="level" id="level">Óvatos optimizmus</span>
+    </div>
+    <div class="bar" role="progressbar" aria-labelledby="meterTitle" aria-valuemin="0" aria-valuemax="100" id="bar">
+      <span class="fill" id="fill"></span>
+    </div>
+    <div class="bar-scale" aria-hidden="true"><span>remeg a levegő</span><span>zen</span><span>megvilágosodás</span></div>
+    <p class="next" id="next"></p>
+  </section>
+
+  <section class="card report" aria-labelledby="reportTitle">
+    <h2 id="reportTitle"><span class="dot" aria-hidden="true"></span> Napi helyzetjelentés</h2>
+    <p class="quote" id="quote">Váratlan csend észlelve. Nem kell aggódni, ez a normális.</p>
+    <button class="ghost" id="nextQuote" type="button">Új jelentés kérése</button>
+  </section>
+
+  <section class="stats" aria-label="Statisztika">
+    <div class="stat"><span class="stat-num" id="hours">0</span><span class="stat-label">nyugodt óra összesen</span></div>
+    <div class="stat"><span class="stat-num" id="coffees">0</span><span class="stat-label">kávé, ami melegen fogyott el</span></div>
+    <div class="stat"><span class="stat-num" id="record">0</span><span class="stat-label">napos rekord</span></div>
+  </section>
+
+  <section class="card badges-card" aria-labelledby="badgesTitle">
+    <h2 id="badgesTitle">Kitüntetések</h2>
+    <ul class="badges" id="badges"></ul>
+  </section>
+
+  <footer class="foot">
+    <p>Ez a közlemény baráti ugratás. Kittit szeretjük, csak… néha jólesik a csend. 💛</p>
+    <button class="seal" id="seal" type="button" aria-label="Hivatali beállítások">§</button>
+  </footer>
+</main>
+
+<dialog id="admin" aria-labelledby="adminTitle">
+  <form method="dialog" class="admin">
+    <h2 id="adminTitle">Hivatali beállítások</h2>
+    <p class="muted">Csak illetékeseknek. Kittinek nem mutatjuk meg. 🤫</p>
+    <label for="startInput">Az utolsó incidens időpontja</label>
+    <input type="datetime-local" id="startInput">
+    <div class="admin-actions">
+      <button type="button" class="primary" id="saveStart">Mentés</button>
+      <button type="button" class="danger" id="reset">🚨 Kitti visszatért – nullázás</button>
+      <button type="button" class="ghost" id="restore">Alapdátum (dec. 7.)</button>
+      <button value="cancel" class="ghost">Bezárás</button>
+    </div>
+    <p class="confirm" id="confirm" hidden>
+      Biztos? A mostani sorozat a rekordok közé kerül.
+      <button type="button" class="danger" id="confirmYes">Igen, nullázd</button>
+      <button type="button" class="ghost" id="confirmNo">Mégse</button>
+    </p>
+  </form>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<script src="app.js?v=1"></script>
+</body>
+</html>
