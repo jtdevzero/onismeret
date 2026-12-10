@@ -1,6 +1,6 @@
 /* SPARHELT service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-48dfa00590';
+const SHELL = 'etrend-shell-3cdee64593';
 const IMG = 'etrend-img-c4677a0fd6';
 const PRECACHE = [
 "./",
@@ -58,6 +58,9 @@ const PRECACHE = [
 "data/recipes-extra.json",
 "data/recipes.json"
 ];
+/* Képgyorsítótár korlát (SPH-0102): legfeljebb MAX_IMG bejegyzés, a legrégebbiek törlődnek. */
+const MAX_IMG = 600;
+const trim = c => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - MAX_IMG)).map(k => c.delete(k))));
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });
@@ -69,7 +72,7 @@ self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.includes('/assets/img/')) {
-    e.respondWith(caches.open(IMG).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    e.respondWith(caches.open(IMG).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()).then(() => trim(c)); return r; }))));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() => (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));

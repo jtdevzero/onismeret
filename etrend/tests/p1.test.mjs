@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
 import { pantryMatch, dietBadges } from '../js/core/filters.js';
-import { emptyPlan, emptySlots, emptySlotsMessage } from '../js/core/plan.js';
+import { emptyPlan, emptySlots, emptySlotsMessage, planText } from '../js/core/plan.js';
 import { weightSummary } from '../js/core/log.js';
 import { licenseUrl } from '../js/core/credit.js';
 import { sanitize, save, listSnapshots, readSnapshot } from '../js/ui/store.js';
@@ -93,4 +93,16 @@ test('SPH-0085: súlyösszegzés és tisztítás', () => {
   assert.equal(s.last, 79); assert.equal(s.delta, -1); assert.equal(s.avg7, 79.5); assert.equal(s.rows.length, 3);
   const d = sanitize({ weights: { '2026-01-01': 80.123, 'rossz': 70, '2026-01-02': 5, '2026-01-03': 500 } }, new Set(), new Set());
   assert.deepEqual(d.weights, { '2026-01-01': 80.1 });
+});
+
+test('SPH-0054: az értékelések tisztítása (ismeretlen recept, érvénytelen érték kiesik)', () => {
+  const d = sanitize({ ratings: { a: 1, b: -1, c: 2, x: 1 } }, new Set(), new Set(['a', 'b', 'c']));
+  assert.deepEqual(d.ratings, { a: 1, b: -1 });
+});
+
+test('SPH-0083: a heti terv szöveges változata', () => {
+  const plan = emptyPlan(); plan[0].ebed = 'a'; plan[2].vacsora = 'b';
+  const text = planText(plan, { a: { name: 'Leves' }, b: { name: 'Saláta' } });
+  assert.equal(text, 'Heti terv\n\nHétfő\n  Ebéd: Leves\n\nSzerda\n  Vacsora: Saláta');
+  assert.equal(planText(emptyPlan(), {}), '');
 });

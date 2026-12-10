@@ -98,3 +98,13 @@ export function emptySlotsMessage(plan) {
   if (!total) return '';
   return `${total} étkezéshez nem találtunk a profilodnak és a tápanyaghatároknak megfelelő receptet (${Object.entries(e).map(([s, n]) => `${SLOT_NAMES[s].toLowerCase()}: ${n}`).join(', ')}). A Profilban lazíthatsz a szűrőkön.`;
 }
+
+/** A heti terv szöveges változata megosztáshoz és másoláshoz (SPH-0083). */
+export function planText(plan, byId) {
+  const lines = ['Heti terv'];
+  plan.forEach((day, i) => {
+    const meals = SLOTS.filter((s) => day[s] && byId[day[s]]).map((s) => `  ${SLOT_NAMES[s]}: ${byId[day[s]].name}`);
+    if (meals.length) lines.push('', DAYS[i], ...meals);
+  });
+  return lines.length > 1 ? lines.join('\n') : '';
+}

@@ -1,7 +1,7 @@
 // SPARHELT – belépési pont: adatbetöltés, útválasztás, nézetek, eseménykezelés.
 import { macrosOf, targetsFor, fmtAmount, zero, add, energyNeed, costOf, ACTIVITY, GOALS } from '../core/nutrition.js';
 import { dietBadges, ingredientViolations, violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
-import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan, emptySlotsMessage } from '../core/plan.js';
+import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan, emptySlotsMessage, planText } from '../core/plan.js';
 import { aggregateNeeds, shoppingList, splitList, sources, listText, costSummary, CATS } from '../core/shopping.js';
 import { $, $$, esc, num, toast, icon } from './dom.js';
 import { load, save, sanitize, defaults, loadStatus, STORAGE_KEY, SCHEMA, migrate, THEMES, emptyPlateDraft, validExpiry, listSnapshots, readSnapshot } from './store.js';
@@ -167,7 +167,8 @@ function viewPlan() {
     : `<div class="week" data-view="week">${S.plan.map((d, di) => dayCard(di, d, map, days, tg, todayIndex)).join('')}</div>`;
   return `<header class="head"><div><p class="kicker">${S.people.length} fő · ${num(nPortions(), 2)} adag étkezésenként</p><h1>Heti terv</h1></div>
       <div class="acts plan-actions"><button class="btn btn-primary" data-act="auto">${icon('ai', 'ic-sm')} Töltsd ki a hetet</button>
-        <details class="plan-options"><summary class="btn">Műveletek</summary><div class="plan-options-actions"><button class="btn" data-act="reroll">Új hét tervezése</button><button class="btn btn-quiet" data-act="clear">Hét ürítése</button><a class="btn btn-quiet" href="#/lista">Bevásárlólista</a></div></details></div></header>
+        <details class="plan-options"><summary class="btn">Műveletek</summary><div class="plan-options-actions"><button class="btn" data-act="reroll">Új hét tervezése</button><button class="btn" data-act="planshare">Terv megosztása</button><button class="btn" data-act="plancopy">Terv másolása</button><button class="btn" data-act="print">Terv nyomtatása</button><button class="btn btn-quiet" data-act="clear">Hét ürítése</button><a class="btn btn-quiet" href="#/lista">Bevásárlólista</a></div></details></div></header>
+    <p id="offline-ready" class="muted" role="status"></p>
     <div class="plan-bar"><div class="seg" role="tablist" aria-label="Nézet">${[['day', 'Nap'], ['week', 'Hét'], ['month', 'Naptár (sablon)']].map(([v, l]) => `<button role="tab" data-act="set" data-k="planView" data-v="${v}" aria-selected="${v === view}">${l}</button>`).join('')}</div>${who}</div>
     ${filled ? `<section class="plan-summary" aria-label="Heti összesítés"><dl class="kpis"><div class="kpi"><dt>Napi átlag</dt><dd>${num(avg.kcal)}<small> kcal</small></dd><small>${filled} megtervezett nap</small></div><div class="kpi"><dt>Fehérje / nap</dt><dd>${num(avg.p)}<small> g</small></dd><small>cél: ${tg('p') ? `${num(tg('p'))} g` : '–'}</small></div><div class="kpi"><dt>Heti költség</dt><dd>≈ ${ft(weekCost)}</dd><small>becsült, ${num(nPortions(), 2)} adaggal</small></div></dl></section>` : ''}
     ${body}`;
@@ -327,7 +328,8 @@ function viewRecipes() {
   const collection = COLLECTIONS.find(([id]) => id === ui.collection) || COLLECTIONS[0];
   if (collection[0]) list = list.filter((entry) => collection[2](entry, seasonal));
   const featured = (id) => featuredOrder.get(id) ?? FEATURED_RECIPES.length;
-  const recommended = (a, b) => featured(a.r.id) - featured(b.r.id) || Number(Boolean(b.r.img)) - Number(Boolean(a.r.img)) || a.r.name.localeCompare(b.r.name, 'hu');
+  const rated = (r) => S.ratings[r.id] || 0;
+  const recommended = (a, b) => rated(b.r) - rated(a.r) || featured(a.r.id) - featured(b.r.id) || Number(Boolean(b.r.img)) - Number(Boolean(a.r.img)) || a.r.name.localeCompare(b.r.name, 'hu');
   const sorts = { featured: recommended, ft: (a, b) => cost(a.r) - cost(b.r), p: (a, b) => b.m.p - a.m.p, ratio: (a, b) => b.m.p / b.m.kcal - a.m.p / a.m.kcal, c: (a, b) => a.m.c - b.m.c, time: (a, b) => (a.r.time || Infinity) - (b.r.time || Infinity), pantry: (a, b) => b.pm.ratio - a.pm.ratio, kcal: (a, b) => a.m.kcal - b.m.kcal };
   if (ui.sort === 'new') list.reverse();
   else if (terms.length && ui.sort === 'featured') {
@@ -501,7 +503,7 @@ function viewRecipe(id) {
       <div class="rp-title"><p class="kicker">${esc(cu?.name || 'Recept')} · ${r.meals.map((s) => SLOT_NAMES[s]).join(' · ')}</p><h1>${esc(r.name)}</h1><p class="rp-intro">${esc(intro)}</p>${(() => { const b = dietBadges(r, ING); return b.length ? `<ul class="diet-badges" aria-label="Étrendi jelzések az alapanyag-adatok alapján">${b.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; })()}
         <dl class="rp-facts"><div><dt>Idő</dt><dd>${r.time ? `${r.time} perc` : '–'}</dd></div><div><dt>Adag</dt><dd>${num(n, 2)}</dd></div><div><dt title="Becslés a lépésszámból és az időből">Nehézség</dt><dd>${difficulty(r)}</dd></div><div><dt>Költség</dt><dd>≈ ${ft(cost1)}<small>/adag</small></dd></div></dl>
         <div class="rp-actions no-print">${r.steps.length ? `<button id="recipe-cook" class="btn btn-accent btn-lg" data-act="cook" data-id="${esc(r.id)}">${icon('lejatsz')} ${S.cookDraft?.id === r.id ? 'Főzés folytatása' : 'Főzés indítása'}</button>` : ''}
-          <div class="rp-secondary">${favoriteButton('recipe', r.id)}<button class="btn" data-act="planadd" data-id="${esc(r.id)}">${icon('terv')} Tervhez adom</button><button class="btn" data-act="${inList ? 'listdel' : 'listadd'}" data-id="${esc(r.id)}" aria-pressed="${inList}">${icon(inList ? 'pipa' : 'kosar')} ${inList ? 'A listán van' : 'Listára'}</button></div></div>
+          <div class="rp-secondary">${favoriteButton('recipe', r.id)}<button class="btn" data-act="rate" data-id="${esc(r.id)}" data-v="1" aria-pressed="${S.ratings[r.id] === 1}">Nagyon tetszett</button><button class="btn" data-act="rate" data-id="${esc(r.id)}" data-v="-1" aria-pressed="${S.ratings[r.id] === -1}" title="Nem kerül be az automatikus tervbe">Nem kérem többet</button><button class="btn" data-act="planadd" data-id="${esc(r.id)}">${icon('terv')} Tervhez adom</button><button class="btn" data-act="${inList ? 'listdel' : 'listadd'}" data-id="${esc(r.id)}" aria-pressed="${inList}">${icon(inList ? 'pipa' : 'kosar')} ${inList ? 'A listán van' : 'Listára'}</button></div></div>
       </div></header>
     ${w.length ? `<div class="alert no-print" role="note"><strong>Nem fér bele a profilodba.</strong><ul>${w.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <div class="rp-cols">
@@ -862,6 +864,11 @@ function viewPlate() {
 }
 
 // ---------- Bevásárlólista ----------
+/** A heti lista szövege a kézi tételekkel együtt. */
+function fullListText() {
+  const base = listText(listFor(weekPlan(), byId(), nPortions())), manual = S.manualList.filter((x) => !x.done).map((x) => `- ${x.n}`);
+  return manual.length ? `${base}${base ? '\n\n' : ''}SAJÁT TÉTELEK\n${manual.join('\n')}` : base;
+}
 function viewList() {
   const items = listFor(weekPlan(), byId(), nPortions());
   const { buy, check, home } = splitList(items), done = new Set(S.checked);
@@ -933,9 +940,28 @@ function viewProfile() {
           <button class="ban" data-act="bancat" data-c="${c}" aria-pressed="${allOff}">${allOff ? 'Az egész kategória visszaengedése' : 'Az egész kategória kizárása'}</button>
           <button type="button" class="btn btn-sm btn-quiet" data-act="catopen" data-key="b-${c}" aria-expanded="${Boolean(ui.catOpen['b-' + c])}">${ui.catOpen['b-' + c] ? 'Csak a kizártak' : `Mind megjelenítése (${items.length})`}</button>
           <div class="chipset">${(ui.catOpen['b-' + c] ? items : items.filter((i) => pr.banned.includes(i.id))).map((i) => `<label class="chip chip-no"><input type="checkbox" id="ban-${i.id}" data-act="dislike" data-id="${i.id}"${pr.banned.includes(i.id) ? ' checked' : ''}><span>${em(i.emoji)} ${esc(i.name)}</span></label>`).join('')}</div></fieldset>`; }).join('')}</section>
+    <section class="panel" aria-labelledby="fb-t"><h2 id="fb-t">Visszajelzés</h2><p class="muted">Hibát találtál, vagy van ötleted? Írd meg a projekt nyilvános hibakövetőjében (GitHub-fiók kell hozzá). Az appból semmilyen adatod nem kerül át automatikusan.</p><a class="btn" href="https://github.com/jtdevzero/onismeret/issues/new?title=SPARHELT%20visszajelz%C3%A9s" target="_blank" rel="noopener noreferrer">Visszajelzés küldése ${icon('kulso', 'ic-sm')}</a></section>
     <section class="panel" id="mentes" tabindex="-1"><h2>Mentés és visszaállítás</h2><p class="muted">A terved, a kamrád és a saját ételeid fájlba menthetők, és másik készüléken visszatölthetők.</p>
       <div class="acts"><button class="btn" data-act="export">Mentés fájlba</button><label class="btn">Visszatöltés fájlból<input type="file" id="import" accept="application/json,.json" class="sr"></label><button class="btn btn-quiet" data-act="reset">Minden adat törlése</button></div>
       ${(() => { const snaps = listSnapshots(); return snaps.length ? `<h3>Automatikus pillanatképek</h3><p class="muted">Az eszköz naponta egyszer, az első módosítás előtt megőrzi az előző állapotot (legfeljebb 3 nap). Visszaállításkor a mostani adatok felülíródnak.</p><ul class="snaps">${snaps.map((x) => `<li><span>${esc(x.at)} · ${x.kb} KB</span> <button class="btn btn-sm" data-act="snaprestore" data-i="${x.i}">Visszaállítás</button></li>`).join('')}</ul>` : '<p class="muted">Automatikus pillanatkép az első módosítás után, naponta egyszer készül.</p>'; })()}</section>`;
+}
+
+// SPH-0063: a heti terv receptfotói előre a gyorsítótárba kerülnek (a service worker kezeli), hogy offline is látszanak.
+const prefetched = new Set();
+async function prefetchPlanImages() {
+  if (!navigator.onLine || navigator.connection?.saveData || !('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+  const map = byId(), files = new Set();
+  for (const day of S.plan) for (const slot of SLOTS) { const f = map[day[slot]]?.img?.file; if (f) files.add(f); }
+  let ready = 0;
+  for (const f of files) {
+    for (const url of [`assets/img/${f}`, `assets/img/t/${f}`]) {
+      if (prefetched.has(url)) continue;
+      try { const r = await fetch(url); if (r.ok) prefetched.add(url); } catch { /* offline: később újra */ }
+    }
+    if (prefetched.has(`assets/img/${f}`)) ready++;
+  }
+  const el = $('#offline-ready');
+  if (el && files.size) el.textContent = `Offline kész: ${ready} / ${files.size} fotó a heti tervből.`;
 }
 
 // ---------- Útválasztás ----------
@@ -1239,6 +1265,7 @@ function render({ keepFocus = false, keepPosition = false } = {}) {
     }
   } else scrollTo(0, y);
   if (cuisines && $('.cuis')) $('.cuis').scrollLeft = cuisines;
+  if (tab === 'terv') prefetchPlanImages();
   if (active) { const el = document.getElementById(active.id); if (el) { el.focus({ preventScroll: true }); try { el.setSelectionRange(active.pos, active.pos); } catch { /* nem szöveges mező */ } } }
 }
 
@@ -1375,10 +1402,10 @@ const ACTIONS = {
   moveslot: ({ d, s }) => { openMove(+d, s); return false; },
   moveto: (d) => { const ok = swapSlots(+d.fromD, d.fromS, +d.d, d.s); $('#dlg').close(); if (ok) toast('Az étel áthelyezve.'); },
   auto: () => {
-    S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), plan: S.plan, seed: S.seed });
+    S.plan = autoPlan({ recipes: okRecipes().filter((r) => S.ratings[r.id] !== -1), ing: ING, targets: scaled(), plan: S.plan, seed: S.seed });
     toast(emptySlotsMessage(S.plan) || 'A heti terv minden helye ki van töltve.');
   },
-  reroll: () => { if (S.plan.some((d) => SLOTS.some((s) => d[s])) && !confirm('Az egész hét újratervezése felülírja a mostani tervet. Mehet?')) return false; S.seed = (S.seed * 31 + 7) % 1e9; S.plan = autoPlan({ recipes: okRecipes(), ing: ING, targets: scaled(), keep: false, seed: S.seed }); const msg = emptySlotsMessage(S.plan); if (msg) toast(msg); },
+  reroll: () => { if (S.plan.some((d) => SLOTS.some((s) => d[s])) && !confirm('Az egész hét újratervezése felülírja a mostani tervet. Mehet?')) return false; S.seed = (S.seed * 31 + 7) % 1e9; S.plan = autoPlan({ recipes: okRecipes().filter((r) => S.ratings[r.id] !== -1), ing: ING, targets: scaled(), keep: false, seed: S.seed }); const msg = emptySlotsMessage(S.plan); if (msg) toast(msg); },
   clear: () => { if (!confirm('Biztosan kiüríted az egész hetet?')) return false; S.plan = emptyPlan(); },
   pick: (d) => { openPicker(+d.d, d.s); return false; },
   choose: (d) => { S.plan[+d.d][d.s] = d.id; $('#dlg').close(); },
@@ -1459,8 +1486,8 @@ const ACTIONS = {
   banclear: () => { S.profile.banned = []; },
   bancat: (d) => { const ids = INGS.filter((i) => i.cat === d.c).map((i) => i.id), all = ids.every((id) => S.profile.banned.includes(id)); S.profile.banned = all ? S.profile.banned.filter((id) => !ids.includes(id)) : [...new Set([...S.profile.banned, ...ids])]; pruned(); },
   platedel: (d) => { S.plateDraft.items.splice(+d.i, 1); },
-  share: async () => { const text = listText(listFor(weekPlan(), byId(), nPortions())); if (!text) return toast('A lista üres.'), false; try { if (navigator.share) await navigator.share({ title: 'Bevásárlólista', text }); else { await navigator.clipboard.writeText(text); toast('A lista a vágólapra került.'); } } catch { /* a megosztást megszakították */ } return false; },
-  copy: async () => { const text = listText(listFor(weekPlan(), byId(), nPortions())); try { await navigator.clipboard.writeText(text); toast(text ? 'A lista a vágólapra került.' : 'A lista üres.'); } catch { toast('A másolás nem sikerült; próbáld a nyomtatást.'); } return false; },
+  share: async () => { const text = fullListText(); if (!text) return toast('A lista üres.'), false; try { if (navigator.share) await navigator.share({ title: 'Bevásárlólista', text }); else { await navigator.clipboard.writeText(text); toast('A lista a vágólapra került.'); } } catch { /* a megosztást megszakították */ } return false; },
+  copy: async () => { const text = fullListText(); try { await navigator.clipboard.writeText(text); toast(text ? 'A lista a vágólapra került.' : 'A lista üres.'); } catch { toast('A másolás nem sikerült; próbáld a nyomtatást.'); } return false; },
   shareRecipe: ({ id }) => copyTextField(new URL(recipeUrl(id), new URL(location.pathname, location.origin)).href, '#recipe-link-field', '#recipe-link', 'A receptlink a vágólapra került.'),
   shareGuest: () => {
     const menu = getGuestMenu($('[data-guest-country]')?.dataset.guestCountry);
@@ -1484,6 +1511,13 @@ const ACTIONS = {
     scheduleCookTimer(); ui.menuDraft = null; prunePlan();
     toast('A pillanatkép visszaállítva.');
   },
+  rate: ({ id, v }) => {
+    if (!byId()[id] || !['1', '-1'].includes(v)) return false;
+    if (S.ratings[id] === +v) delete S.ratings[id]; else S.ratings[id] = +v;
+    toast(S.ratings[id] === 1 ? 'Megjegyeztem: ebből többet ajánlok.' : S.ratings[id] === -1 ? 'Megjegyeztem: az automatikus terv nem választja ezt.' : 'Az értékelés törölve.');
+  },
+  planshare: async () => { const text = planText(S.plan, byId()); if (!text) return toast('A terv üres.'), false; try { if (navigator.share) await navigator.share({ title: 'Heti terv', text }); else { await navigator.clipboard.writeText(text); toast('A terv a vágólapra került.'); } } catch { /* a megosztást megszakították */ } return false; },
+  plancopy: async () => { const text = planText(S.plan, byId()); if (!text) return toast('A terv üres.'), false; try { await navigator.clipboard.writeText(text); toast('A terv a vágólapra került.'); } catch { toast('A másolás nem sikerült; próbáld a nyomtatást.'); } return false; },
   uncheck: () => { S.checked = []; S.manualList.forEach((x) => { x.done = false; }); },
   manualdel: ({ i }) => { S.manualList.splice(+i, 1); },
   // SPH-0052: a kipipált (megvett) tételek a kamrába kerülnek, a pipa törlődik

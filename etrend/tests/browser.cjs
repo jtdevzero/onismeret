@@ -218,6 +218,13 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.click('[data-act=serv][data-v="-0.25"]');
     await page.click('[data-act=serv][data-v="-0.25"]');
     assert.equal(await grams(), ingBefore);
+    // SPH-0054: értékelés
+    await page.click(`[data-act=rate][data-v="1"]`);
+    assert.equal((await state(page)).ratings[RECIPE.id], 1);
+    await page.click(`[data-act=rate][data-v="-1"]`);
+    assert.equal((await state(page)).ratings[RECIPE.id], -1);
+    await page.click(`[data-act=rate][data-v="-1"]`);
+    assert.equal((await state(page)).ratings[RECIPE.id], undefined, 'újabb kattintás törli');
     // Receptlista
     await page.click('[data-act=listadd]');
     assert.ok((await state(page)).listExtras.includes(RECIPE.id));
@@ -726,6 +733,22 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.locator('#main').waitFor();
     await page.waitForTimeout(100);
     assert.ok((await page.locator('#main').innerText()).trim().length > 5);
+    await page.close();
+  }
+
+  // ---------- SPH-0014: háromkérdéses indulás (az allergia lenyitható részben van) ----------
+  {
+    const page = await newPage({ width: 320, height: 568 });
+    await page.goto(base + '#/');
+    await page.locator('.onboard').waitFor();
+    assert.ok(!(await page.locator('.onboard-allergy').evaluate((d) => d.open)), 'az allergia alapból összecsukva');
+    await page.locator('.onboard-allergy summary').click();
+    await page.locator('.onboard input[name=allergens][value=hal]').check();
+    await page.click('.onboard form button.btn-primary');
+    await page.waitForFunction(() => !document.querySelector('.onboard'));
+    const st = await state(page);
+    assert.equal(st.onboarded, true);
+    assert.ok(st.profile.allergens.includes('hal'), 'a kijelölt allergén a profilba került');
     await page.close();
   }
 

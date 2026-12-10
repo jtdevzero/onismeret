@@ -156,7 +156,7 @@ function onboardCard(c) {
       <label class="field"><span>1. Mi a célod?</span><select name="goal">${goals}</select></label>
       <label class="field"><span>2. Étrend</span><select name="diet"><option value="">Mindent eszem</option>${diets}</select></label>
       <label class="field"><span>3. Hány főre főzöl?</span><select name="people">${[1, 2, 3, 4].map((n) => `<option value="${n}"${n === c.S.people.length ? ' selected' : ''}>${n} fő</option>`).join('')}</select></label></div>
-      <fieldset class="chips"><legend>Allergia, érzékenység</legend>${allergens}</fieldset>
+      <details class="onboard-allergy"><summary>Allergia, érzékenység megadása (nem kötelező)</summary><fieldset class="chips"><legend class="sr">Allergia, érzékenység</legend>${allergens}</fieldset></details>
       <div class="acts"><button class="btn btn-primary">Mentés</button><button type="button" class="btn btn-quiet" data-act="onboardSkip">Most kihagyom</button></div>
       <p class="muted">Ezek csak ezen a készüléken tárolódnak, és később a Profilban módosíthatók. A szűrés tájékoztató, nem orvosi tanács.</p></form></section>`;
 }
