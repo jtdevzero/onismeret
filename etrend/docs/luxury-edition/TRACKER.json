@@ -45,14 +45,24 @@
     {
       "id": "W3-ai",
       "scope": "AI-séf réz",
-      "status": "IN_PROGRESS",
-      "note": "csak modul-fény; elrendezés hátra"
+      "status": "IMPLEMENTED",
+      "note": "réz anyag, buborékok, küldés-gomb; strukturált kártyák a meglévő ai-card-ra"
     },
     {
       "id": "W4-bar",
       "scope": "Bár borostyán",
       "status": "IN_PROGRESS",
       "note": "csak modul-fény; elrendezés hátra"
+    },
+    {
+      "id": "W1-brand",
+      "scope": "új S/láng jel: SVG + PWA/favicon/maszkolható PNG",
+      "files": [
+        "icons/*",
+        "src/shell.html",
+        "js/ui/nav.js"
+      ],
+      "status": "TESTED"
     }
   ],
   "blocked": [
