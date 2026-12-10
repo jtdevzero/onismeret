@@ -22,7 +22,7 @@ Külön figyelmeztetés a keresési eredményekből: a források nagy része aff
 
 - 1000 recept (128 + 872, `data/recipes*.json`), 23 konyhaazonosító, **165 fotós** (16,5%), 128 videólinkes; átlag **2,7 lépés/recept**; 600 ital, ebből 32 fotós. Alapanyagok: 1000.
 - Alsó tabsáv: Felfedezés, Tervezés, Konyha, AI-séf, Még (`js/ui/nav.js`); 9 terület, 40+ útvonal (`app.js:1044`).
-- Kezdőlap első nézete: napszak szerinti fotós „Mai ajánlat" hero, 4 fókuszkapcsoló (Gasztro/Fitnesz/Háztartás/Profi) (`screenshots/positioning/home-390.png`, `home-1440.png`).
+- Kezdőlap első nézete: napszak szerinti fotós „Mai ajánlat" hero, 4 fókuszkapcsoló (Gasztro/Fitnesz/Háztartás/Profi) (`screenshots/positioning/home-390.webp`, `home-1440.png`).
 - Főzőmód: teljes képernyős, egy lépés, nagy tipó, időzítő, felolvasás, ébren tartás, hangparancs (`cookmode-390.png`).
 - Nincs onboarding: induláskor csendben alapértelmezett profil (80 kg, férfi, 35 év, 2000 kcal; `store.js:19-26`), a Napló üres gyűrűvel indul (`naplo-390.png`).
 - Az AI-séf helyi szabálymotor, ezt ki is írja (`ai-390.png`, `ai.js:1-2`).

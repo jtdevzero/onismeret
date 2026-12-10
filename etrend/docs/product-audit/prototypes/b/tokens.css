@@ -1,0 +1,53 @@
+/* Concept B – Culinary Editorial: saját tokenek (színek, betűméretek, térközök).
+   Az app tokenjeit (src/css/00-tokens.css) nem érinti; izolált prototípus. */
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(../../../../assets/fonts/fraunces-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(../../../../assets/fonts/fraunces-latin-wght-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(../../../../assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(../../../../assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* Felületek */
+  --paper:#f7f2e8;      /* oldalháttér: meleg papír */
+  --paper-2:#eee6d4;    /* kiemelt sáv */
+  --card:#fffdf8;       /* kártya/panel */
+  --night:#18150f;      /* főzési mód háttér, sötét sáv */
+  --night-2:#26211a;    /* sötét panel */
+  --olive:#34422a;      /* mély olíva sáv */
+  /* Szöveg */
+  --ink:#1d1a16;
+  --ink-2:#3b362e;
+  --muted:#5b5446;
+  --accent:#9a3818;     /* terrakotta, szövegként is AA */
+  --on-accent:#ffffff;
+  --on-night:#f4ecdc;
+  --on-night-muted:#c4b9a1;
+  --on-olive:#f4ecdc;
+  --saffron:#e3ad45;    /* csak sötét felületen szövegként, vagy díszként */
+  --warn-banner:#ffd84d; /* prototípus-felirat háttere */
+  --on-warn-banner:#1d1a16;
+  /* Vonalak, jelzések (nem szöveg) */
+  --rule:#d6cbb4;
+  --rule-strong:#8a806b;   /* beviteli mező keret: >=3:1 */
+  --protein:#2f6d4b; --carb:#a8690c; --fat:#6a55b8;
+  --focus:#1f5fbf;
+  /* Betűcsaládok */
+  --serif:Fraunces,'Iowan Old Style',Georgia,serif;
+  --sans:Manrope,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  /* Betűméret-skála (px; 1,25 arány körül; mobil/asztal két érték) */
+  --fs-12:.75rem; --fs-14:.875rem; --fs-16:1rem; --fs-18:1.125rem; --fs-22:1.375rem;
+  --fs-28:1.75rem; --fs-36:2.25rem; --fs-48:3rem; --fs-64:4rem; --fs-88:5.5rem;
+  --lh-tight:1.05; --lh-head:1.15; --lh-body:1.55;
+  /* Térköz (4 px alap) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --r-1:4px; --r-2:10px; --r-pill:999px;
+  --gutter:20px; --maxw:1200px;
+}
+@media (min-width:1000px){ :root{ --gutter:48px } }

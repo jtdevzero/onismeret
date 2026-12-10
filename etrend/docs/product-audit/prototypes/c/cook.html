@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Főzési mód – 2. lépés – Concept C prototípus</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="c.css">
+<style></style></head>
+<body class=""><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chef" viewBox="0 0 24 24"><path d="M6 14a4 4 0 01-1-7.7A4.5 4.5 0 0112 4a4.5 4.5 0 017 2.3A4 4 0 0118 14v6H6z"/><path d="M6 17h12"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 002 2h0V21M5 3v6M9 3v6M17 21V3c-2 1-3 4-3 8h3"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+</defs></svg><div class="proto" role="note">Prototípus – a vezérlők nem működnek<small>Concept C · Cinematic Kitchen OS · statikus HTML+CSS, nincs JS</small></div>
+<div class="cook"><div class="cook-m cook"><header class="cook-top"><a class="icon-btn" href="recipe.html" aria-label="Kilépés a főzési módból"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a><div class="t"><b>Shakshuka</b><span>2. lépés / 4</span></div><span class="icon-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span></header><div class="pager" aria-hidden="true"><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i></div>
+<div class="cook-body"><div><div class="step-no">2. lépés</div><p class="step-text">Öntsd fel a passzírozott paradicsommal, és főzd <mark>8–10 percig</mark>.</p></div>
+<div class="timer-card"><div class="ring" style="--pct:87"><div><b style="font-size:.9rem">Szósz</b></div></div>
+<div><div class="digits">08:42</div><div class="lbl">Szósz főzése · 8–10 perc</div>
+<div class="timer-ctl"><span class="btn btn-ghost"><svg class="ic ic-s" aria-hidden="true"><use href="#i-x"/></svg>Időzítő törlése</span></div></div></div>
+<div><h2 class="kicker" style="margin-bottom:10px">Ehhez a lépéshez</h2><div class="ing-chips"><span class="ing-chip"><span class="e" aria-hidden="true">🍅</span>Passzírozott paradicsom <b>200 g</b></span></div></div>
+<div class="next-up">Következő lépés<b>Készíts mélyedéseket a szószban, üsd beléjük a tojásokat, és fedő alatt főzd 5–6 percig.</b></div></div>
+<div class="cook-nav"><a class="btn btn-ghost" href="#" aria-label="Előző lépés"><svg class="ic" aria-hidden="true"><use href="#i-l"/></svg></a><a class="btn btn-primary" href="#">Következő lépés<svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></a></div></div><div class="cook-desk"><aside><div class="brand" style="margin-bottom:20px"><i></i>SPARHELT</div><ol class="rail-steps" style="padding:0;margin:0;list-style:none"><li class="done"><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Dinszteld meg az olajon a felkockázott hagymát és paprikát, add …</span></li><li class="now"><span class="n">2</span><span>Öntsd fel a passzírozott paradicsommal, és főzd 8–10 percig.</span></li><li class=""><span class="n">3</span><span>Készíts mélyedéseket a szószban, üsd beléjük a tojásokat, és fed…</span></li><li class=""><span class="n">4</span><span>Morzsold rá a fetát.</span></li></ol></aside>
+<section class="cook-center"><div class="step-no" style="font-size:1.375rem">2. lépés / 4</div><p class="step-text">Öntsd fel a passzírozott paradicsommal, és főzd <mark>8–10 percig</mark>.</p>
+<div style="margin-top:24px"><div class="timer-card"><div class="ring" style="--pct:87"><div><b style="font-size:.9rem">Szósz</b></div></div>
+<div><div class="digits">08:42</div><div class="lbl">Szósz főzése · 8–10 perc</div>
+<div class="timer-ctl"><span class="btn btn-ghost"><svg class="ic ic-s" aria-hidden="true"><use href="#i-x"/></svg>Időzítő törlése</span></div></div></div></div>
+<div class="cook-nav-d"><a class="btn btn-ghost" href="#"><svg class="ic" aria-hidden="true"><use href="#i-l"/></svg>Előző</a><a class="btn btn-primary" href="#">Következő lépés<svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></a></div></section>
+<aside><div class="tile"><h2 class="h2">Hozzávalók</h2><ul class="check" style="padding:0;margin:0;list-style:none"><li class=""><span class="box"></span><span class="n">Tojás</span><span class="q">110 g</span></li><li class=""><span class="box"></span><span class="n">Passzírozott paradicsom</span><span class="q">200 g</span></li><li class="on"><span class="box"><svg class="ic ic-s" aria-hidden="true"><use href="#i-check"/></svg></span><span class="n">Kaliforniai paprika</span><span class="q">80 g</span></li><li class="on"><span class="box"><svg class="ic ic-s" aria-hidden="true"><use href="#i-check"/></svg></span><span class="n">Vöröshagyma</span><span class="q">40 g</span></li><li class="on"><span class="box"><svg class="ic ic-s" aria-hidden="true"><use href="#i-check"/></svg></span><span class="n">Fokhagyma</span><span class="q">5 g</span></li><li class="on"><span class="box"><svg class="ic ic-s" aria-hidden="true"><use href="#i-check"/></svg></span><span class="n">Extra szűz olívaolaj</span><span class="q">8 g</span></li><li class=""><span class="box"></span><span class="n">Feta sajt</span><span class="q">25 g</span></li><li class="on"><span class="box"><svg class="ic ic-s" aria-hidden="true"><use href="#i-check"/></svg></span><span class="n">Őrölt római kömény</span><span class="q">1 g</span></li><li class="on"><span class="box"><svg class="ic ic-s" aria-hidden="true"><use href="#i-check"/></svg></span><span class="n">Fűszerpaprika (őrölt)</span><span class="q">2 g</span></li></ul></div><div class="next-up" style="margin-top:16px">Következő lépés<b>Készíts mélyedéseket a szószban, üsd beléjük a tojásokat, és fedő alatt főzd 5–6 percig.</b></div></aside></div></div>
+</body></html>

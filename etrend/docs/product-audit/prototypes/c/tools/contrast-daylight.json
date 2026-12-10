@@ -1,0 +1,194 @@
+[
+ {
+  "fg": "#1a1511",
+  "bg": "#fbf7f0",
+  "name": "text / bg",
+  "ratio": 16.96,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#1a1511",
+  "bg": "#f1ebe0",
+  "name": "text / s2",
+  "ratio": 15.27,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#1a1511",
+  "bg": "#e6dccb",
+  "name": "text / s3",
+  "ratio": 13.34,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#4a4036",
+  "bg": "#fbf7f0",
+  "name": "t2 / bg",
+  "ratio": 9.46,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#4a4036",
+  "bg": "#ffffff",
+  "name": "t2 / s1",
+  "ratio": 10.11,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#4a4036",
+  "bg": "#f1ebe0",
+  "name": "t2 / s2",
+  "ratio": 8.52,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#4a4036",
+  "bg": "#e6dccb",
+  "name": "t2 / s3",
+  "ratio": 7.44,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#6a5e51",
+  "bg": "#fbf7f0",
+  "name": "t3 / bg",
+  "ratio": 5.9,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#6a5e51",
+  "bg": "#ffffff",
+  "name": "t3 / s1",
+  "ratio": 6.3,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#6a5e51",
+  "bg": "#f1ebe0",
+  "name": "t3 / s2",
+  "ratio": 5.31,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#6a5e51",
+  "bg": "#e6dccb",
+  "name": "t3 / s3",
+  "ratio": 4.64,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#a8380a",
+  "bg": "#fbf7f0",
+  "name": "embertext / bg",
+  "ratio": 6.08,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#a8380a",
+  "bg": "#ffffff",
+  "name": "embertext / s1",
+  "ratio": 6.49,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#a8380a",
+  "bg": "#f1ebe0",
+  "name": "embertext / s2",
+  "ratio": 5.47,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#a8380a",
+  "bg": "#e6dccb",
+  "name": "embertext / s3",
+  "ratio": 4.78,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#ffffff",
+  "bg": "#c2410c",
+  "name": "onember / ember",
+  "ratio": 5.18,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#c2410c",
+  "bg": "#fbf7f0",
+  "name": "ember / bg",
+  "ratio": 4.85,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#c2410c",
+  "bg": "#f1ebe0",
+  "name": "ember / s2",
+  "ratio": 4.36,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#17683a",
+  "bg": "#fbf7f0",
+  "name": "ok / bg",
+  "ratio": 6.39,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#17683a",
+  "bg": "#dcefe2",
+  "name": "ok / ok_bg",
+  "ratio": 5.68,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#7a5200",
+  "bg": "#fbeabb",
+  "name": "warn / warn_bg",
+  "ratio": 5.8,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#b42318",
+  "bg": "#fbf7f0",
+  "name": "danger / bg",
+  "ratio": 6.16,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#8a7d6d",
+  "bg": "#fbf7f0",
+  "name": "linestrong / bg",
+  "ratio": 3.76,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#8a7d6d",
+  "bg": "#f1ebe0",
+  "name": "linestrong / s2",
+  "ratio": 3.38,
+  "min": 3,
+  "pass_": true
+ }
+]

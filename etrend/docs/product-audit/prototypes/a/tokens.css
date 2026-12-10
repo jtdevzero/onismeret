@@ -1,0 +1,75 @@
+/* Concept A – Contemporary Culinary Studio: tokenek.
+   A színpárok WCAG 2.2 kontrasztja a NOTES.md-ben és az a_contrast.json-ben (python, relatív luminancia). */
+@font-face { font-family: Manrope; font-weight: 200 800; font-display: swap; src: url(../../../../assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Manrope; font-weight: 200 800; font-display: swap; src: url(../../../../assets/fonts/manrope-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  color-scheme: light;
+  /* Szín – világos (meleg kő) */
+  --bg: #F3F0EA;
+  --surface: #FBFAF7;
+  --surface-2: #E9E4DA;
+  --ink: #1C1B18;
+  --ink-2: #45413A;
+  --muted: #615D54;
+  --line: #CFC9BD;
+  --line-strong: #8A8478;
+  --accent: #9A3716;
+  --on-accent: #FFFFFF;
+  --accent-tint: #F0DACE;
+  --protein: #2B6648;
+  --carb: #7F5A10;
+  --fat: #6A4A8C;
+  --ok: #2B6648;
+  --warn: #8A5A00;
+  --err: #A3262A;
+  --inverse-bg: #1C1B18; --inverse-ink: #F3EFE7; --inverse-muted: #BDB6A8; /* sötét panelek mindkét témában */
+  --scrim: rgb(20 19 17 / .55);
+
+  /* Betűtípus */
+  --font: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-caption: .8125rem;   /* 13 */
+  --fs-small: .875rem;      /* 14 */
+  --fs-body: 1rem;          /* 16 */
+  --fs-lead: 1.125rem;      /* 18 */
+  --fs-h3: 1.25rem;         /* 20 */
+  --fs-h2: 1.625rem;        /* 26 */
+  --fs-h1: 2.25rem;         /* 36 */
+  --fs-display: clamp(2.5rem, 1.6rem + 2.4vw, 3.75rem); /* 40 -> 60 */
+  --fs-num: 2rem;           /* 32, tabular */
+  --lh-tight: 1.08; --lh-head: 1.2; --lh-body: 1.55;
+  --tr-display: -.035em; --tr-head: -.02em; --tr-ui: 0;
+
+  /* Térköz (4 px alap) */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem;
+  --gutter: 1.25rem;   /* mobil oldalszél */
+
+  /* Forma */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  --h-control: 2.75rem;  /* 44 – elsődleges, mobil */
+  --h-chip: 2.5rem;      /* 40 */
+  --h-compact: 2.25rem;  /* 36 – asztali másodlagos */
+  --hairline: 1px solid var(--line);
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+  --sidebar: 15.5rem;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141311;
+  --surface: #1D1B18;
+  --surface-2: #282520;
+  --ink: #F3EFE7;
+  --ink-2: #D3CCBF;
+  --muted: #A8A194;
+  --line: #3C382F;
+  --line-strong: #7D7769;
+  --accent: #E8916B;
+  --on-accent: #1B0D06;
+  --accent-tint: #3B241A;
+  --protein: #7FCB9E;
+  --carb: #E2B65A;
+  --fat: #BFA2E6;
+  --ok: #7FCB9E;
+  --warn: #E2B65A;
+  --err: #F08A8C;
+}

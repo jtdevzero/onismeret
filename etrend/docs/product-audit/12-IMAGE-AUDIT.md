@@ -8,9 +8,9 @@ Audit fázis F/J (fotó). Dátum: 2026-12-10. Hatókör: `etrend/assets/img/*.we
 - **Nem ellenőrizhető:** a licenc és a szerző **valódi** egyezése a Wikimedia Commons oldalával (BLOCKED: nincs hálózat) – a licenc-állítások végig METAADAT-szintűek, UNVERIFIED_ORIGIN-ként kezelendők, amíg valaki a forrásoldalt nem nézi meg.
 
 Bizonyíték-képernyőképek (relatív útvonal a `product-audit/` alatt):
-- `screenshots/12-image-wrong-dish-duplicate.jpg` – az összes WRONG_DISH és DUPLICATE kép (19 db).
-- `screenshots/12-image-low-quality.jpg` – az összes LOW_QUALITY kép (20 db).
-- `screenshots/12-image-premium-sample.jpg` – PREMIUM minta (20 db).
+- `screenshots/12-image-wrong-dish-duplicate.webp` – az összes WRONG_DISH és DUPLICATE kép (19 db).
+- `screenshots/12-image-low-quality.webp` – az összes LOW_QUALITY kép (20 db).
+- `screenshots/12-image-premium-sample.webp` – PREMIUM minta (20 db).
 - Teljes osztályozás soronként: `/tmp/claude-0/s/332131126910/scratchpad/audit/image_classification.csv` (197 sor; id, osztály, jelölők, indoklás, felbontás, KB, élesség, fényerő, licenc).
 
 ## 1. Lefedettség (METAADAT, VERIFIED)

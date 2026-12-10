@@ -1,0 +1,4907 @@
+{
+  "document": "18-ENGINEERING-BACKLOG",
+  "product": "SPARHELT (etrend/)",
+  "generated": "2026-12-10",
+  "language": "Szabad szövegek magyarul, kulcsok és azonosítók angolul.",
+  "idScheme": "SPH-NNNN: stabil, soha nem használjuk újra; a sorrend a létrehozáskori priorizálást tükrözi, nem a végrehajtási sorrendet (azt a 16-os dokumentum és a dependencies mező adja).",
+  "evidenceRules": {
+    "VERIFIED": "ebben az auditban futtatott mérés/teszt/kódolvasás vagy megnyitott kép",
+    "DOCUMENTED_ONLY": "csak a repó dokumentációja vagy külső háttértudás állítja",
+    "INFERRED": "kódból/adatból következtetett, nem futtatva",
+    "PROPOSED": "javaslat, nem állítás a jelenlegi állapotról",
+    "NOT_VERIFIED": "itt nem ellenőrizhető",
+    "BLOCKED": "külső ok akadályozza (éles környezet, hálózat, kulcs)"
+  },
+  "evidenceStatusField": "A tétel probléma-állításának legalacsonyabb bizonyítási szintje; a proposedSolution minden esetben PROPOSED.",
+  "priorityDefinitions": {
+    "P0": "Kritikus: törött működés, adatvesztés, biztonság, blokkoló infrastruktúra, súlyos használhatóság",
+    "P1": "Alapélmény: navigáció, főoldal, receptfelfedezés/-részlet, tervező, főzési mód, közös design system",
+    "P2": "Termékintelligencia: Konyha-OS, kamra, bevásárlás, perszonalizáció, AI, integrált folyamatok",
+    "P3": "Élménybővítés: Bár, Akadémia, Pro, Közösség",
+    "P4": "Tartalom és finomítás"
+  },
+  "severityScale": [
+    "critical",
+    "high",
+    "medium",
+    "low"
+  ],
+  "maturityScale": "0 hiányzik, 1 váz/link-elosztó, 2 részleges vagy gyengén tesztelt, 3 működik korlátokkal, 4 működik, integrált, tesztelt; 5 (éles igazolt) itt egyetlen tételre sem adható.",
+  "complexityScale": "XS <= 0,5 nap, S 0,5–1,5 nap, M 2–5 nap, L 1–3 hét, XL > 3 hét (becslés, nem mért; egy fejlesztőre, tesztekkel).",
+  "currentStatusValues": [
+    "broken",
+    "partial",
+    "missing",
+    "works_with_gaps",
+    "dead_code",
+    "not_wired",
+    "unknown"
+  ],
+  "screenshotRoot": "etrend/docs/product-audit/ (a screenshotReferences útvonalai ehhez relatívak)",
+  "items": [
+    {
+      "id": "SPH-0001",
+      "slug": "subst-profile",
+      "title": "Alapanyag-helyettesítés: a profil szűrőinek (étrend, állapot, jelzők) érvényesítése",
+      "category": "functional-safety",
+      "priority": "P0",
+      "severity": "high",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §3.4a (probe: vegetáriánus+sertésmentes+vérnyomás+köszvény profilnál a Csirkemellfilé helyettesítője Főtt sonka, Bölényhús) [VERIFIED]",
+        "js/ui/app.js:427-439 substitutes(): csak kcal/fehérje/allergén-részhalmaz szűrés, a flags mezőt nem nézi [VERIFIED]",
+        "js/core/filters.js:31 violations() már létezik, de a helyettesítő nem használja [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md #19 IMPROVE [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/ai.js",
+        "js/core/filters.js",
+        "js/core/nutrition.js"
+      ],
+      "affectedRoutes": [
+        "#/recept/<id>",
+        "#/ai"
+      ],
+      "userProblem": "A felhasználó étrendi vagy egészségi szűrőit megsértő alapanyagot kap helyettesítőként (pl. vegetáriánus profilnál sonka). A felület máshol helyesen figyelmeztet, ezért az ellentmondás bizalomrontó.",
+      "proposedSolution": "Egyetlen core/-beli substituteFor(ingredientId, profile) függvény: a jelöltet egy egy-tételes pszeudo-recepten átfuttatja a violations() szabályain; a receptoldal és az AI-motor is ezt hívja. Ha nincs megfelelő jelölt, a szakasz elrejtődik vagy „Nincs a profilodnak megfelelő csere\" üzenetet ad.",
+      "expectedBenefit": "Étrendi/egészségi szűrő nem kerülhető meg; egy implementáció két helyett (a halott viewPremiumLab-ban egy harmadik).",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Vegetáriánus+sertésmentes+vérnyomás+köszvény profilnál a csirke-brokkoli receptoldalon egyetlen helyettesítő sem sérti a profilt.",
+        "A receptoldal és az AI ugyanazt a függvényt használja (grep: nincs második implementáció).",
+        "Egység-teszt: minden alapanyagra és legalább 6 profilkombinációra a javasolt csere violations()-mentes."
+      ],
+      "requiredTests": [
+        "unit: substituteFor × profilmátrix",
+        "e2e: receptoldal helyettesítő szakasz profilváltás után"
+      ],
+      "screenshotReferences": [
+        "screenshots/recept/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "05#19",
+        "16:STR-29",
+        "15:QW-01"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0002",
+      "slug": "corrupt-backup",
+      "title": "Sérült mentés megőrzése felülírás előtt",
+      "category": "data-integrity",
+      "priority": "P0",
+      "severity": "high",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §5.3: sérült JSON -> defaults(), az első művelet felülírja, másolat nincs [VERIFIED, tabs.cjs]",
+        "js/ui/store.js:155-176 load(): a catch ág defaults()-t ad vissza [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/store.js",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "minden útvonal (indulás)"
+      ],
+      "userProblem": "Ha a mentett állapot sérül (kvótahiba, megszakadt írás, kézi szerkesztés), a következő művelet véglegesen felülírja, a felhasználó észrevétlenül mindent elveszít.",
+      "proposedSolution": "A sérült nyers értéket a load() átmásolja etrend.v1.corrupt.<időbélyeg> kulcsra (legfeljebb 2 példány), és a felületen egyszeri, érthető értesítés jelenik meg „Visszaállítás fájlba\" gombbal.",
+      "expectedBenefit": "A visszafordíthatatlan adatvesztés visszafordíthatóvá válik.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Szándékosan rontott etrend.v1 érték után az indulás megőrzi a nyers értéket a corrupt kulcson.",
+        "A felhasználó értesítést kap, és a másolatot fájlba mentheti.",
+        "A corrupt kulcsok száma legfeljebb 2; a kvótahiba nem dönti el az indulást."
+      ],
+      "requiredTests": [
+        "unit: load() sérült bemenetre",
+        "e2e: sérült localStorage + értesítés"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§5.3",
+        "16:STR-01",
+        "15:QW-02"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0003",
+      "slug": "schema-version",
+      "title": "Séma-verzió és migrációs lánc a felhasználói állapothoz",
+      "category": "data-architecture",
+      "priority": "P0",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §5.1: v mindig 1, a sanitize nem olvassa [VERIFIED]",
+        "js/ui/store.js:21 defaults v:1; js/ui/store.js:34-150 sanitize [VERIFIED]",
+        "A három régi kulcs egyszeri, ad hoc migrációja működik (store.js:156-175) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/store.js",
+        "tests/core.test.mjs"
+      ],
+      "affectedRoutes": [
+        "indulás"
+      ],
+      "userProblem": "Minden jövőbeli adatmodell-változtatás (dátumos terv, értékelések, időbélyegek) csendben értelmetlenné teheti a régi mentéseket.",
+      "proposedSolution": "A mentésbe valódi v számláló kerül; a load() migrations[v] láncot futtat; a függvények egyenként tesztelhetők; régi (v1) minta-fixture a tesztben.",
+      "expectedBenefit": "Biztonságos alap minden későbbi adatmodell-fejlesztéshez.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A mentés v mezője a tényleges séma-verziót hordozza, a load() a bemenet v-jét olvassa.",
+        "Legalább egy példa-migráció (v1 -> v2) tesztelt fixture-rel.",
+        "Ismeretlen, magasabb v esetén az app nem ír, hanem figyelmeztet."
+      ],
+      "requiredTests": [
+        "unit: migrációs lánc v1 fixture-ekre",
+        "unit: magasabb v védelme"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§5.1",
+        "16:STR-01"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0004",
+      "slug": "silent-drop",
+      "title": "Ismeretlen azonosítók ne vesszenek el csendben (árva-gyűjtő és alias-tábla)",
+      "category": "data-integrity",
+      "priority": "P0",
+      "severity": "high",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §5.2: favoriteRecipes:[\"removed-recipe-id\",\"shakshuka\"] egy művelet után [\"shakshuka\",…] [VERIFIED, tabs.cjs]",
+        "js/ui/store.js:34-150 sanitize: ok.has szűrők a kedvencekre, tervre, naplóra, kamrára, szakácskönyvre [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/store.js",
+        "data/aliases.json (új)",
+        "tests/core.test.mjs"
+      ],
+      "affectedRoutes": [
+        "indulás",
+        "#/receptek",
+        "#/terv",
+        "#/naplo"
+      ],
+      "userProblem": "Katalógus-karbantartáskor (azonosító átnevezése, duplikátum összevonása) a felhasználó kedvencei, terve és naplója észrevétlenül eltűnik.",
+      "proposedSolution": "A sanitize az ismeretlen azonosítókat nem dobja el, hanem etrend.orphans gyűjtőbe teszi; data/aliases.json (régi id -> új id) feloldja az átnevezéseket; CI-teszt: katalógus-változtatás nem hagyhat alias nélküli eltűnt azonosítót.",
+      "expectedBenefit": "A katalógus bővíthető és tisztítható felhasználói adatvesztés nélkül.",
+      "dependencies": [
+        "SPH-0003"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Egy törölt receptazonosítóval mentett kedvenc nem tűnik el, hanem az árva-gyűjtőben marad.",
+        "Alias-táblával átnevezett azonosító a kedvencekben, tervben, naplóban feloldódik.",
+        "A CI-teszt buktatja a katalógusból eltűnt, alias nélküli azonosítót az utolsó kiadáshoz képest."
+      ],
+      "requiredTests": [
+        "unit: sanitize árva-gyűjtő",
+        "unit: alias feloldás",
+        "CI: azonosító-regresszió"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§5.2",
+        "16:STR-01"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0005",
+      "slug": "multi-tab-overwrite",
+      "title": "Több lap/ablak egyidejű használata: utolsó írás nyer, adat elvész",
+      "category": "data-integrity",
+      "priority": "P0",
+      "severity": "medium",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §5.4: A lapon kedvenc, B lapon (újratöltés nélkül) másik -> csak B-é marad [VERIFIED]",
+        "js/ui/app.js:42 commit() közvetlenül save(S)-t hív, storage esemény, BroadcastChannel, navigator.locks nincs [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/store.js"
+      ],
+      "affectedRoutes": [
+        "minden útvonal"
+      ],
+      "userProblem": "Telepített PWA és böngészőlap egyidejű használatakor az egyik fél módosításai csendben elvesznek.",
+      "proposedSolution": "Írás előtt a commit() ellenőrzi a tárolt revíziót (egy rev számláló az állapotban); eltérésnél beolvassa a tároltat és összefésüli a lista-típusú mezőket; storage esemény frissíti a nézetet.",
+      "expectedBenefit": "Biztonságos párhuzamos használat; alap a későbbi szinkron-összefésüléshez.",
+      "dependencies": [
+        "SPH-0003"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Két lapon váltott kedvencjelölés után mindkét módosítás megvan.",
+        "A másik lapon végzett mentés után a nyitott lap értesül és frissít.",
+        "Nincs végtelen frissítési ciklus; a teljesítmény nem romlik mérhetően."
+      ],
+      "requiredTests": [
+        "e2e: két Playwright-lap párhuzamos írás",
+        "unit: mezőnkénti összefésülés"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§5.4",
+        "16:STR-01"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0006",
+      "slug": "empty-list-link",
+      "title": "Üres bevásárlólista: az „Ugrás a heti tervhez\" a kezdőlapra visz",
+      "category": "broken-link",
+      "priority": "P0",
+      "severity": "medium",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "js/ui/app.js:797 href=\"#/\" a #/terv helyett [VERIFIED]",
+        "03-UX-AUDIT.md wf09, N8; screenshots/ux/wf09-list-empty-link-result.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/lista"
+      ],
+      "userProblem": "A felhasználó az üres listáról a terv helyett a kezdőlapra kerül; a fő folyamat (terv -> lista) megszakad.",
+      "proposedSolution": "A hivatkozás #/terv legyen; a szöveg „Tervezd meg a hetet\" CTA-gombbal, a Töltsd ki a hetet gyorsművelettel.",
+      "expectedBenefit": "A terv -> lista lánc első érintkezése működik.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Az üres listán a hivatkozás #/terv-re visz.",
+        "A tests/browser.cjs ellenőrzi a hivatkozás célját."
+      ],
+      "requiredTests": [
+        "e2e: üres lista hivatkozás célja"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf09-list-empty-link-result.webp",
+        "screenshots/ux/wf09-list-empty.webp"
+      ],
+      "roadmapReferences": [
+        "03#N8",
+        "15:QW-03"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0007",
+      "slug": "timers-alert-persist",
+      "title": "Időzítők: perzisztencia és hang/rezgés/értesítés lejáratkor",
+      "category": "broken-function",
+      "priority": "P0",
+      "severity": "high",
+      "currentStatus": "partial",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §3.10 (pont 4/10) és F17: a konyhai időzítők memóriában élnek, újratöltés után 0 (probe) [VERIFIED]",
+        "js/ui/app.js:892-914 kitchenTimers Map; js/ui/app.js:505 csak toast lejáratkor; grep vibrate|Notification|Audio: 0 találat [VERIFIED]",
+        "03-UX-AUDIT.md wf13 ✖→◐; screenshots/ux/wf13-timers-two.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/kitchen.js"
+      ],
+      "affectedRoutes": [
+        "#/idozitok",
+        "#/konyha",
+        "főzési mód"
+      ],
+      "userProblem": "Főzés közben a lejáró időzítő zárolt képernyőn vagy háttérlapon észrevétlen, és az oldal újratöltése minden időzítőt töröl: ételek égnek le.",
+      "proposedSolution": "A kitchenTimers állapota localStorage-ba kerül (end időbélyeggel), betöltéskor helyreáll; lejáratkor Web Audio sípolás + navigator.vibrate + dokumentumcím-villogás, engedély után Notification; a felület nyitva-tartás esetére garantál, háttérre őszintén jelzi a böngésző korlátait.",
+      "expectedBenefit": "Megbízható időzítés valós főzésnél; a legsúlyosabb használhatósági hiba megszűnik.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Időzítő indítása, oldal újratöltése után az időzítő a hátralévő idővel tovább fut.",
+        "Lejáratkor hang és rezgés (támogatott eszközön) jelez; kikapcsolható a Profilban.",
+        "A Notification csak kifejezett engedély után működik, elutasításnál nem zaklat."
+      ],
+      "requiredTests": [
+        "e2e: időzítő túléli az újratöltést",
+        "unit: lejárati számítás",
+        "NOT_VERIFIED: valós mobil háttér/zárolt képernyő"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf13-timers-two.webp",
+        "screenshots/_allapotok/aktiv-fozes/fozesi-mod-idozitovel-390x844-dark.webp"
+      ],
+      "roadmapReferences": [
+        "05#22",
+        "03#N5",
+        "16:STR-11",
+        "15:QW-04"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0008",
+      "slug": "recipe-overflow-1024",
+      "title": "Receptoldal vízszintes túlcsordulása 900–1099 px között",
+      "category": "layout-bug",
+      "priority": "P0",
+      "severity": "high",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-001: docW 1067 > 1024 px; screenshots/recept/1024x1366/light.webp [VERIFIED]",
+        "02-VISUAL-AUDIT.md §5 (töréspontok), 23 különböző @media [VERIFIED]",
+        "src/css/50-catalog-recipe.css (hero rács) [INFERRED az ok]"
+      ],
+      "affectedFiles": [
+        "src/css/50-catalog-recipe.css",
+        "src/css/30-shell.css"
+      ],
+      "affectedRoutes": [
+        "#/recept/<id>"
+      ],
+      "userProblem": "Álló táblagépen (iPad, 1024 px) a receptoldal vízszintesen görgethető, a hosszú címszavak kilógnak.",
+      "proposedSolution": "A hero h1-re overflow-wrap:anywhere + clamp() méret; a 2 oszlopos hero töréspontja a 84 px-es ikonsávot figyelembe véve; Playwright-ellenőrzés 900/1000/1024/1099 px-en.",
+      "expectedBenefit": "Táblagépen törés nélküli receptoldal.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "900, 1000, 1024, 1099 px-en documentElement.scrollWidth <= innerWidth a „fehérjepalacsinta\" receptoldalon.",
+        "A browser.cjs új ellenőrzése a négy szélességen."
+      ],
+      "requiredTests": [
+        "e2e: túlcsordulás-ellenőrzés 4 szélességen"
+      ],
+      "screenshotReferences": [
+        "screenshots/recept/1024x1366/light.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-001",
+        "15:QW-05"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0009",
+      "slug": "etcsoki-vegan-flag",
+      "title": "Étcsokoládé: tej-allergén de nincs animal jelző (vegán szűrő átengedi)",
+      "category": "data-quality",
+      "priority": "P0",
+      "severity": "medium",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §4 Allergén↔jelző konzisztencia: kivétel etcsoki [VERIFIED, data_audit.py]",
+        "data/ingredients.json (id: etcsoki) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/ingredients.json",
+        "tests/core.test.mjs"
+      ],
+      "affectedRoutes": [
+        "#/receptek",
+        "#/terv",
+        "#/profil"
+      ],
+      "userProblem": "Vegán profilnál a szűrő átengedhet egy tejet tartalmazó alapanyagot; étrendi szűrő megbízhatósága sérül.",
+      "proposedSolution": "Az etcsoki rekordhoz animal jelző vagy – ha valóban tejmentes – a tej allergén javítása forrással; új CI-szabály: minden tej/tojás/hal/rák/puhatestű/laktóz allergénű alapanyag animal jelzős.",
+      "expectedBenefit": "A vegán/vegetáriánus szűrő konzisztens az allergén-adattal.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Az etcsoki vagy animal jelzős, vagy nincs tej allergénje, a döntés forrással dokumentált.",
+        "A CI-teszt a szabályt minden alapanyagra ellenőrzi és 0 kivételt mutat."
+      ],
+      "requiredTests": [
+        "unit: allergén/animal konzisztencia"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§4",
+        "16:STR-29",
+        "15:QW-06"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0010",
+      "slug": "ai-cost-cap",
+      "title": "AI-végpontok napi/globális költséghatára és kvótája (kapu a szerver bekötése előtt)",
+      "category": "infrastructure",
+      "priority": "P0",
+      "severity": "high",
+      "currentStatus": "not_wired",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "11-AI-INFRASTRUCTURE-AUDIT.md §5.4: globális/napi költséghatár nincs; 12 kérés/perc/IP = 17 280 kérés/nap/IP elméleti [INFERRED, aritmetika]",
+        "worker/index.mjs rate limit; data/backend.json origin:null (ma letiltott) [VERIFIED]",
+        "Egyetlen megosztott APP_ACCESS_KEY (11 §5.3) [VERIFIED a kódból]"
+      ],
+      "affectedFiles": [
+        "worker/index.mjs",
+        "worker/wrangler.toml"
+      ],
+      "affectedRoutes": [
+        "#/online"
+      ],
+      "userProblem": "Éles bekötés után egy kiszivárgott közös kód vagy automata a szolgáltatói számlát korlátlanul terhelheti.",
+      "proposedSolution": "Durable Object alapú napi token- és kérésszámláló (globális + kód szerinti), szolgáltatói oldali költséglimit és riasztás; túllépésnél 429 magyar üzenettel.",
+      "expectedBenefit": "Kiszámítható költség; az éles bekötés feltétele teljesül.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "high",
+      "acceptanceCriteria": [
+        "A napi globális keret túllépése után minden AI-végpont 429-et ad érthető üzenettel.",
+        "A számláló UTC-napra nullázódik; Worker-teszt hamis órával.",
+        "A szolgáltatói költséglimit beállítása a telepítési ellenőrzőlistán szerepel."
+      ],
+      "requiredTests": [
+        "Worker unit: keret és nullázás",
+        "NOT_VERIFIED: éles szolgáltatói számlázás"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "11§7.1",
+        "16:STR-16"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0011",
+      "slug": "ai-consent",
+      "title": "Kifejezett beleegyezés az AI-küldés előtt (szöveg és fotó)",
+      "category": "privacy",
+      "priority": "P0",
+      "severity": "high",
+      "currentStatus": "missing",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "11-AI-INFRASTRUCTURE-AUDIT.md §5.5: a chef-űrlap semmit nem jelez, a scan egy mondatot; nincs jelölőnégyzet/első használati megerősítés [VERIFIED]",
+        "js/ui/cloud-studio.js (űrlapok) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/cloud-studio.js",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/online"
+      ],
+      "userProblem": "A felhasználó szabad szövegbe allergiát vagy betegséget írhat, a fotó külső szolgáltatóhoz kerül, tájékoztatás és beleegyezés nélkül.",
+      "proposedSolution": "Első használatkor és minden fotóküldés előtt jól látható összefoglaló (mi, kinek, meddig) + kötelező megerősítés; az elfogadás időbélyeggel tárolt, visszavonható; rövid adatkezelési tájékoztató oldal.",
+      "expectedBenefit": "Adatvédelmi megfelelés és bizalom; kapu az éles bekötéshez.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Beleegyezés nélkül a küldés gomb inaktív.",
+        "A beleegyezés visszavonható a Profilban; a visszavonás után nem megy kérés.",
+        "A jogi szöveget jogász lektorálja (NOT_VERIFIED: nem jogi tanács)."
+      ],
+      "requiredTests": [
+        "e2e: beleegyezés-kapu",
+        "unit: tárolt beleegyezés sanitize"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "11§7.2",
+        "16:STR-16",
+        "15:QW-07"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0012",
+      "slug": "nav-receptek-tab",
+      "title": "Receptek mint elsődleges mobil-tab (a Felfedezés jelenleg a kezdőlapra visz)",
+      "category": "navigation",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md N1 (Magas): a Receptek mobilon nem tab és nem „Még\" csempe [VERIFIED]",
+        "js/ui/nav.js:8 AREAS; js/ui/nav.js:38 Még gomb [VERIFIED]",
+        "07-INFORMATION-ARCHITECTURE.md §5.5 A modell ajánlás [PROPOSED]"
+      ],
+      "affectedFiles": [
+        "js/ui/nav.js",
+        "js/ui/app.js",
+        "tests/browser.cjs"
+      ],
+      "affectedRoutes": [
+        "#/",
+        "#/receptek"
+      ],
+      "userProblem": "A termék magja (1000 recept) mobilon két koppintás mélyen van; a „Felfedezés\" tab nem a katalógusra visz.",
+      "proposedSolution": "A tabsáv: Ma · Receptek · Terv · Konyha · Még; a Felfedezés a Ma képernyő része; az AI-séf a Ma/Receptek gyorsparancsa és a Még hub tagja; régi útvonalak aliasolva.",
+      "expectedBenefit": "A leggyakoribb feladat (recept keresése) egy koppintás.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Mobilon a Receptek tab egy koppintással a katalógusra visz.",
+        "Minden régi útvonal (tests/browser.cjs ~70 hivatkozás) továbbra is betölt.",
+        "A tabsor kiosztása a fókuszmódokban változatlan."
+      ],
+      "requiredTests": [
+        "e2e: 25 munkafolyamat újrafuttatása",
+        "e2e: alias-regresszió"
+      ],
+      "screenshotReferences": [
+        "screenshots/positioning/home-390.webp"
+      ],
+      "roadmapReferences": [
+        "03#N1",
+        "07§5.5",
+        "16:STR-03"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0013",
+      "slug": "nav-meg-hub",
+      "title": "Mobil terület-almenü és csoportosított „Még\" hub (3 oldal csak a Funkciótérképről érhető el)",
+      "category": "navigation",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md N2 (Magas): Magazin, Shopping Optimizer, Recipe Remix mobilon csak a Funkciótérképről érhető el [VERIFIED, crawl.json]",
+        "04-FUNCTIONAL-AUDIT.md §2.1: #/academy árva; 5 tematikus stúdió csak chipből elérhető [VERIFIED]",
+        "js/ui/nav.js:38-44 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/nav.js",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/terv",
+        "#/lista",
+        "#/naplo",
+        "#/konyha",
+        "#/kamra",
+        "#/idozitok"
+      ],
+      "userProblem": "Testvéroldalak (Terv-Lista-Napló, Konyha-Kamra-Időzítők) között mobilon csak oldalba ágyazott linkek visznek; több oldal elérhetetlen.",
+      "proposedSolution": "Szegmentált belső almenü a Terv és a Konyha tetején; a „Még\" lap csoportosított (Tanulás, Italok, Vendégség, Profi, Profil); funkcióterkép keresővel.",
+      "expectedBenefit": "Árva és mélyen eltemetett oldalak megszűnnek; kevesebb koppintás.",
+      "dependencies": [
+        "SPH-0012"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Árva útvonal száma 0 (crawl.json újrafuttatás).",
+        "Terv/Lista/Napló között 1 koppintással váltható.",
+        "Billentyűzettel és képernyőolvasóval is használható almenü (axe 0 új hiba)."
+      ],
+      "requiredTests": [
+        "e2e: útvonal-elérhetőség crawl",
+        "axe: almenü"
+      ],
+      "screenshotReferences": [
+        "screenshots/konyha/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "03#N2",
+        "07§5",
+        "16:STR-03"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0014",
+      "slug": "onboarding-profile",
+      "title": "Háromkérdéses onboarding a profil kitöltéséhez (cél, étrend/allergia, háztartás)",
+      "category": "onboarding",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "01-PRODUCT-AUDIT.md észrevétel 3: nincs onboarding, 80 kg/férfi/35 év/2000 kcal alapérték, a „Neked ajánljuk\" üres profilnál nem személyes [VERIFIED/INFERRED]",
+        "03-UX-AUDIT.md wf01 ◐; js/ui/store.js:19-26 [VERIFIED]",
+        "06-COMPETITIVE-ANALYSIS.md §4/2 (Mealime/Lifesum: 60 mp onboarding) [DOCUMENTED_ONLY]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/home.js",
+        "js/ui/store.js"
+      ],
+      "affectedRoutes": [
+        "#/",
+        "#/profil"
+      ],
+      "userProblem": "Az első megnyitáskor egy kitalált profil (80 kg, férfi, 2000 kcal, 2 fő) érvényes; az allergiák és célok nincsenek beállítva, így az ajánlás, a terv és a makrók nem a felhasználóra szólnak.",
+      "proposedSolution": "Kihagyható, 3 lépéses vezetett beállítás a meglévő profil-mezőkre (cél és kcal-javaslat, étrend/allergia/kizárás, háztartás létszám); a végén személyre szabott első ajánlat. Állapotjelző: „Alapértékekkel használod\" a Profilban, amíg nem készült el.",
+      "expectedBenefit": "Személyes első élmény; helyes biztonsági szűrők már az első tervnél.",
+      "dependencies": [
+        "SPH-0003"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Új profilnál az első indításkor az onboarding megjelenik, bármely lépés kihagyható.",
+        "Az allergia/étrend lépés eredménye azonnal érvényesül a Receptek és a Terv oldalon.",
+        "Visszatérő felhasználónál nem jelenik meg újra; a Profilból újraindítható."
+      ],
+      "requiredTests": [
+        "e2e: onboarding teljes út + kihagyás",
+        "unit: kcal-javaslat"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf01-home-top.webp",
+        "screenshots/positioning/home-390.webp"
+      ],
+      "roadmapReferences": [
+        "03#wf01",
+        "01§3",
+        "16:STR-05",
+        "17:R201"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0015",
+      "slug": "ma-screen",
+      "title": "A „Ma\" képernyő: célcsipek, Folytatás és Mai terv kártya",
+      "category": "home",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md N7: a Folytatás csak a Konyha oldalon jelenik meg; wf25: nincs „Folytatás\" és „Mai terv\" a kezdőlapon [VERIFIED]",
+        "07-INFORMATION-ARCHITECTURE.md §5.5: C-modell beépítése (célcsipek) [PROPOSED]",
+        "js/ui/views/home.js:25-50 heroPicks/forYou [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/views/home.js",
+        "js/ui/views/kitchen.js"
+      ],
+      "affectedRoutes": [
+        "#/"
+      ],
+      "userProblem": "Visszatérő felhasználó a kezdőlapon nem látja a félbehagyott főzést és a mai tervet; a fókuszmódok mobilon nem érezhetők.",
+      "proposedSolution": "Felül: Folytatás (ha van cookDraft), Mai étkezések a tervből, alatta gyors célcsipek (Gyors, Kamrából, Olcsón, Vendégek); a fókuszmód a csipek sorrendjét és a hero tartalmát módosítja.",
+      "expectedBenefit": "Napi visszatérés egy koppintással; a fókuszmód láthatóvá válik.",
+      "dependencies": [
+        "SPH-0012"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Aktív főzés mellett a kezdőlap tetején Folytatás kártya van.",
+        "Van mai terv: a kártya a mai étkezéseket mutatja Főzés/Naplózás gombbal.",
+        "A Fitnesz/Háztartás/Profi fókusz mobilon is látható különbséget ad."
+      ],
+      "requiredTests": [
+        "e2e: Folytatás és Mai terv állapotok"
+      ],
+      "screenshotReferences": [
+        "screenshots/fooldal/390x844/light.webp",
+        "screenshots/positioning/home-focus-fitnesz-390.webp",
+        "screenshots/ux/wf12-kitchen-resume.webp"
+      ],
+      "roadmapReferences": [
+        "03#N7",
+        "07§5.5",
+        "16:STR-05",
+        "17:R202"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0016",
+      "slug": "cook-done-log",
+      "title": "Főzés befejezése: „Naplózom / Megettem\" lezáró lépés (jelenleg zsákutca)",
+      "category": "workflow",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "partial",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §4.2 és F04: cookDone csak törli a piszkozatot; probe: log 0->0, pantry 0->0 [VERIFIED]",
+        "js/ui/app.js:1184 cookDone; js/ui/app.js:545 „Kész\" gomb [VERIFIED]",
+        "03-UX-AUDIT.md wf14 ◐, N6; screenshots/ux/wf14-after-done.webp [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md #31 IMPROVE [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/log.js"
+      ],
+      "affectedRoutes": [
+        "főzési mód",
+        "#/naplo"
+      ],
+      "userProblem": "A felhasználó végigfőz egy receptet, de a „Kész\" után nem történik semmi: a naplóba külön kell felvenni, a következő lépés nincs felajánlva.",
+      "proposedSolution": "A „Kész\" után lezáró lap: Megettem (adag-választóval, naplóba), Nem ettem meg, Újra főznék/Kedvenc, Vissza a Konyhára; a naplózás a háztartás tagjaira is.",
+      "expectedBenefit": "A tervezés-főzés-napló lánc záródik; kevesebb kézi bevitel.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A „Kész\" után lezáró lap jelenik meg a Megettem akcióval.",
+        "A Megettem után a napló a recept kcal/makró értékeivel és a választott adaggal tartalmazza az ételt.",
+        "Az akciók kihagyhatók, a piszkozat ekkor is törlődik."
+      ],
+      "requiredTests": [
+        "e2e: főzés végigvitele + naplóbejegyzés"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf14-after-done.webp"
+      ],
+      "roadmapReferences": [
+        "04§4.2",
+        "05#31",
+        "16:STR-09",
+        "15:QW-08"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0017",
+      "slug": "cook-mode-ui-fixes",
+      "title": "Főzési mód mobil UI: Ébren tartás gomb takarása és kétértelmű „Leállítás\"",
+      "category": "ui-bug",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-010: az „Ébren tartás\" gomb a rögzített alsó sáv alá csúszik 390x844-en; „Leállítás\" két jelentésben egy képernyőn [VERIFIED]",
+        "js/ui/app.js:528-545 showCookStep [VERIFIED]",
+        "screenshots/_allapotok/aktiv-fozes/fozesi-mod-idozitovel-390x844-dark.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "src/css/50-catalog-recipe.css"
+      ],
+      "affectedRoutes": [
+        "főzési mód"
+      ],
+      "userProblem": "Főzés közben a hasznos Ébren tartás gomb nem érhető el, és a „Leállítás\" kétféle művelet (felolvasás, időzítő) lehet.",
+      "proposedSolution": "Az eszköztár a rögzített sáv fölé kerül (padding-bottom a sáv magasságával); a feliratok: „Felolvasás kikapcsolása\", „Időzítő leállítása\".",
+      "expectedBenefit": "Teljes használhatóság 390x844-en; egyértelmű vezérlés.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "390x844-en minden gomb a rögzített sáv fölött, elérhető.",
+        "A két „Leállítás\" felirat egyértelműen megkülönböztethető."
+      ],
+      "requiredTests": [
+        "e2e: elementFromPoint ellenőrzés a főzési módban"
+      ],
+      "screenshotReferences": [
+        "screenshots/_allapotok/aktiv-fozes/fozesi-mod-idozitovel-390x844-dark.webp",
+        "screenshots/fozesi-mod/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-010",
+        "16:STR-09",
+        "15:QW-09"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0018",
+      "slug": "timer-service",
+      "title": "Egységes időzítő-szolgáltatás és globális mini-sáv (két párhuzamos rendszer összevonása)",
+      "category": "architecture",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "partial",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md §3 #7, N5: kitchenTimers (memória) + cookDraft.endsAt (tartós) két rendszer [VERIFIED]",
+        "js/ui/app.js:892-914 és js/ui/app.js:515-551 [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md #22 REFACTOR [VERIFIED]",
+        "07-INFORMATION-ARCHITECTURE.md §5.5 beépítés (1) [PROPOSED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/kitchen.js",
+        "js/core/timers.js (új)"
+      ],
+      "affectedRoutes": [
+        "#/idozitok",
+        "#/konyha",
+        "főzési mód",
+        "globális sáv"
+      ],
+      "userProblem": "A főzési módbeli időzítő nem jelenik meg az Időzítők oldalon; több párhuzamos lépés kezelése nehézkes.",
+      "proposedSolution": "core/timers.js: egy tartós időzítő-tár (névvel, recept/lépés-hivatkozással); minden felület ezt olvassa; globális mini-sáv a futó időzítőkkel minden oldalon.",
+      "expectedBenefit": "Egy forrás, egy viselkedés; főzés közben bárhonnan látható a hátralévő idő.",
+      "dependencies": [
+        "SPH-0007"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A főzési módban indított időzítő megjelenik az Időzítők oldalon és a mini-sávban.",
+        "Legalább 3 egyidejű időzítő kezelhető és túléli az újratöltést.",
+        "A kitchenTimers és cookDraft.endsAt kód egyetlen szolgáltatásra cserélve."
+      ],
+      "requiredTests": [
+        "unit: timers.js",
+        "e2e: főzési mód -> időzítők oldal"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf13-timers-two.webp"
+      ],
+      "roadmapReferences": [
+        "05#22",
+        "03#N5",
+        "16:STR-11"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0019",
+      "slug": "search-focus-ai-link",
+      "title": "Keresés ikon fókusza és az AI-gyorslink automatikus futtatása",
+      "category": "ux-bug",
+      "priority": "P1",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md wf02 (a keresés ikon nem fókuszálja a mezőt), wf19 (a gyorslink csak kitölt) [VERIFIED]",
+        "screenshots/ux/wf02-search-csirke.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/ai.js"
+      ],
+      "affectedRoutes": [
+        "#/receptek",
+        "#/ai"
+      ],
+      "userProblem": "A kereső ikon koppintása után a felhasználónak még külön kattintania kell a mezőre; az AI gyorslink csak kitölti a kérdést.",
+      "proposedSolution": "Az ikon a mezőre fókuszál (mobilon billentyűzet nyílik); az AI ?q= paraméterű link azonnal lefuttatja a kérdést.",
+      "expectedBenefit": "Két felesleges koppintás megszűnik.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A keresés ikon után a mező aktív.",
+        "A „Mit főzzek ma?\" gyorsgomb azonnal választ ad."
+      ],
+      "requiredTests": [
+        "e2e: ikon fókusz",
+        "e2e: AI ?q= automatikus futás"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf02-search-csirke.webp",
+        "screenshots/ai/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "03#wf02",
+        "03#wf19",
+        "16:STR-03",
+        "15:QW-10"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0020",
+      "slug": "ai-naming",
+      "title": "A két „AI-séf\" összekeveredésének megszüntetése (helyi motor vs szerveres generatív)",
+      "category": "naming",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "11-AI-INFRASTRUCTURE-AUDIT.md §3: a helyi szabálymotor és a szerveres stúdió ugyanazt a nevet viseli [VERIFIED]",
+        "js/ui/views/ai.js:1-2; js/ui/nav.js (AI tab accent) [VERIFIED]",
+        "01-PRODUCT-AUDIT.md észrevétel 7 (AI-címke kockázat) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/nav.js",
+        "js/ui/views/ai.js",
+        "js/ui/cloud-studio.js"
+      ],
+      "affectedRoutes": [
+        "#/ai",
+        "#/online"
+      ],
+      "userProblem": "A felhasználó generatív AI-t vár, a helyi, szabályalapú motor érkezik; a szerveres generatív funkciónak ugyanaz a neve.",
+      "proposedSolution": "Helyi motor: „Recept-asszisztens\"; szerveres: „AI-séf (szerver)\" „AI-generált – ellenőrizd\" jelöléssel; az accent-kiemelés a helyi motoron megszűnik, amíg nincs generatív szerver.",
+      "expectedBenefit": "Őszinte, félreérthetetlen ígéret.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A UI-ban nincs két azonos nevű AI-funkció.",
+        "A generatív kimenet minden megjelenítésén AI-generált jelölés van."
+      ],
+      "requiredTests": [
+        "e2e: címke-ellenőrzés",
+        "szöveg-lektorálás"
+      ],
+      "screenshotReferences": [
+        "screenshots/positioning/ai-390.webp"
+      ],
+      "roadmapReferences": [
+        "11§3",
+        "01#7",
+        "16:STR-16",
+        "15:QW-11"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0021",
+      "slug": "toast-placement",
+      "title": "Toast: ne takarja a CTA-t; akció/visszavonás támogatása",
+      "category": "ux-bug",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-009: mobilon a toast a tabbar fölött középen eltakarja az alatta lévő CTA-gombokat [VERIFIED]",
+        "src/css/20-components.css:95 [VERIFIED]",
+        "screenshots/_allapotok/toast/recept-listahoz-390x844-light.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/20-components.css",
+        "js/ui/dom.js",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "A visszajelzés eltakarja a következő akciót; törlésnél nincs „Visszavonás\".",
+      "proposedSolution": "A toast a tabbar+safe-area fölött, a tartalom alatt/oldalt jelenik meg, sorba állítva, opcionális akciógombbal (Visszavonás), role=status.",
+      "expectedBenefit": "Nem blokkolja a munkát; hibás törlés visszafordítható.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Toast alatt az alatta lévő gomb 390 px-en koppintható.",
+        "Kamra/Hét ürítésnél van Visszavonás akció 6 mp-ig."
+      ],
+      "requiredTests": [
+        "e2e: toast takarás",
+        "axe: role=status"
+      ],
+      "screenshotReferences": [
+        "screenshots/_allapotok/toast/recept-listahoz-390x844-light.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-009",
+        "16:STR-08",
+        "15:QW-12"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0022",
+      "slug": "a11y-focus-obscured",
+      "title": "Billentyűzet-fókusz ne csússzon a fix alsó tabsor alá (WCAG 2.4.11)",
+      "category": "accessibility",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "13-ACCESSIBILITY-AUDIT.md A2: 3–9/45 tabulátor-megálló takarva mobilon; obscured2.cjs [VERIFIED]",
+        "src/css/10-base.css:2 csak scroll-padding-top [VERIFIED]",
+        "screenshots/13-focus-obscured-mobile.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/10-base.css",
+        "tests/browser.cjs"
+      ],
+      "affectedRoutes": [
+        "mobil minden oldal"
+      ],
+      "userProblem": "Billentyűzettel (vagy külső klaviatúrával) a fókuszált elem a tabsor mögött eltűnik, a fókuszjelző nem látszik.",
+      "proposedSolution": "html { scroll-padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 12px) } mobilon; regressziós Playwright-teszt elementFromPoint-tal.",
+      "expectedBenefit": "WCAG 2.2 AA 2.4.11 teljesül mobilon.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A 13-as dokumentum obscured2.cjs mérése 0 takart megállót ad.",
+        "A browser.cjs új ellenőrzése fut CI-ben."
+      ],
+      "requiredTests": [
+        "e2e: fókusz-takarás regresszió"
+      ],
+      "screenshotReferences": [
+        "screenshots/13-focus-obscured-mobile.webp"
+      ],
+      "roadmapReferences": [
+        "13#A2",
+        "16:STR-26",
+        "15:QW-13"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0023",
+      "slug": "a11y-more-label",
+      "title": "A „Még\" gomb hozzáférhető neve kezdődjön a látható címkével (WCAG 2.5.3)",
+      "category": "accessibility",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "13-ACCESSIBILITY-AUDIT.md A1: axe label-content-name-mismatch, 44 útvonalon [VERIFIED]",
+        "js/ui/nav.js:38 aria-label=\"További funkciók\" vs látható „Még\" [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/nav.js"
+      ],
+      "affectedRoutes": [
+        "mobil minden oldal"
+      ],
+      "userProblem": "Hangvezérlést (Voice Control) használó nem tudja kimondani a látható „Még\" feliratot.",
+      "proposedSolution": "aria-label=„Még – további funkciók\" vagy az aria-label elhagyása.",
+      "expectedBenefit": "Az egyetlen globális serious axe-hiba megszűnik.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "axe label-content-name-mismatch 0 találat a 44 útvonalon."
+      ],
+      "requiredTests": [
+        "axe: teljes útvonal-futás"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "13#A1",
+        "16:STR-26",
+        "15:QW-14"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0024",
+      "slug": "a11y-ing-detail-focus",
+      "title": "Alapanyag-részlet párbeszédablak görgethető területe legyen billentyűzettel elérhető",
+      "category": "accessibility",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "13-ACCESSIBILITY-AUDIT.md A3: axe scrollable-region-focusable (Akadémia -> modal) 390 és 1280 px [VERIFIED]",
+        "js/ui/app.js:608 .ing-detail [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "src/css/20-components.css"
+      ],
+      "affectedRoutes": [
+        "#/akademia",
+        "recept (alapanyag-info)"
+      ],
+      "userProblem": "Billentyűzettel nem görgethető a hosszú alapanyag-leírás.",
+      "proposedSolution": "tabindex=\"0\" + role=\"region\" + aria-label, vagy a modal egésze görgessen.",
+      "expectedBenefit": "Billentyűzettel olvasható tartalom (WCAG 2.1.1).",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "axe scrollable-region-focusable 0 találat az állapot-futtatásban."
+      ],
+      "requiredTests": [
+        "axe: modal-állapotok"
+      ],
+      "screenshotReferences": [
+        "screenshots/akademia/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "13#A3",
+        "16:STR-26",
+        "15:QW-15"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0025",
+      "slug": "pager-bar",
+      "title": "Bár: lapozás/„Továbbiak\" (600 ital egyszerre, 131 képernyőnyi oldal)",
+      "category": "performance-ux",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-002: Bár 111 258 px (131,8 képernyő); 14-PERFORMANCE-AUDIT.md §2: 13 231 DOM-elem, layout 460 ms desktop / 2 117 ms fojtott mobil [VERIFIED]",
+        "js/ui/app.js:707-733 viewBar; PAGE_SIZE = 24 a receptlistán már létezik (js/ui/app.js:29) [VERIFIED]",
+        "screenshots/bar/390x844/light.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "src/css/70-bar-studios.css"
+      ],
+      "affectedRoutes": [
+        "#/bar"
+      ],
+      "userProblem": "A Bár oldal megnyitása lassú, a görgetés végtelen, a tartalom nem tájékozódható.",
+      "proposedSolution": "A receptlista PAGE_SIZE/„Továbbiak\" mintájának átvétele (24/oldal), a szűrő és keresés megőrzésével; közös lista-lapozó komponens.",
+      "expectedBenefit": "DOM 13 ezerről kb. 1 ezerre; mobil layout 2,1 s -> várhatóan <0,3 s (BECSÜLT).",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A Bár első megnyitásakor <= 24 itallap-kártya a DOM-ban.",
+        "A szűrés/keresés/„Továbbiak\" működik, a pozíció megmarad.",
+        "DOM-elemszám <= 2 000 (méréssel)."
+      ],
+      "requiredTests": [
+        "e2e: bár lapozás",
+        "perf: DOM-elemszám és layout idő"
+      ],
+      "screenshotReferences": [
+        "screenshots/bar/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-002",
+        "14§7#2",
+        "16:STR-08",
+        "15:QW-16"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0026",
+      "slug": "pager-akademia",
+      "title": "Akadémia: alapanyag-lista lapozása/keresőre építése (1019 gomb, 82 013 px)",
+      "category": "performance-ux",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-002; 04-FUNCTIONAL-AUDIT.md §2.1: #/akademia 1019 gomb, 51 ezer karakter [VERIFIED]",
+        "js/ui/views/studios.js:28 viewAcademy [VERIFIED]",
+        "screenshots/akademia/390x844/light.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/views/studios.js"
+      ],
+      "affectedRoutes": [
+        "#/akademia"
+      ],
+      "userProblem": "A tanulás oldal 97 képernyőnyi; a leckék elvesznek az alapanyag-lista alatt.",
+      "proposedSolution": "A leckék legyenek felül; az alapanyag-ismertető keresőmezővel és kategória-szűrővel, 24/oldal lapozással.",
+      "expectedBenefit": "Gyors, áttekinthető Akadémia; DOM 4 375 -> ~600 elem.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A leckék első képernyőn láthatók.",
+        "Az alapanyag-lista keresővel/kategóriával szűrhető, lapozott."
+      ],
+      "requiredTests": [
+        "e2e: akadémia keresés/lapozás"
+      ],
+      "screenshotReferences": [
+        "screenshots/akademia/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-002",
+        "16:STR-08",
+        "15:QW-17"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0027",
+      "slug": "pantry-profile-picker",
+      "title": "Kamra és Profil: 1000 jelölőnégyzet helyett kereshető kiválasztó",
+      "category": "performance-ux",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md wf10: 1000 jelölőnégyzet, 45 774 px, nincs tömeges bevitel [VERIFIED]",
+        "14-PERFORMANCE-AUDIT.md §2: #/kamra 4 346, #/profil 4 568 DOM-elem [VERIFIED]",
+        "js/ui/app.js:735 viewPantry; js/ui/app.js:811 viewProfile [VERIFIED]",
+        "screenshots/kamra/390x844/dark-full.webp; screenshots/profil/390x844/light-full.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "src/css/20-components.css"
+      ],
+      "affectedRoutes": [
+        "#/kamra",
+        "#/profil"
+      ],
+      "userProblem": "A kamra kitöltése és a tiltott alapanyagok kiválasztása 50 ezer pixel görgetést jelent; a legfontosabb beállítási felületek a leglassabbak.",
+      "proposedSolution": "Kereső mező + találati lista + kiválasztott elemek chip-sorban; „Gyakori alapanyagok\" gyorsválasztó; lejárat/gramm csak a kiválasztott tételen.",
+      "expectedBenefit": "Gyors kamrakezelés, kisebb DOM, jobb mobil élmény.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Egy alapanyag felvétele <= 3 koppintás a kereső segítségével.",
+        "A Kamra és a Profil DOM-elemszáma <= 1 500 (méréssel).",
+        "A meglévő pantry/pantryDetails adatok változatlanul betöltődnek."
+      ],
+      "requiredTests": [
+        "e2e: kamra felvétel/keresés",
+        "perf: DOM-elemszám",
+        "unit: sanitize változatlan"
+      ],
+      "screenshotReferences": [
+        "screenshots/kamra/390x844/dark-full.webp",
+        "screenshots/profil/390x844/light-full.webp",
+        "screenshots/ux/wf10-pantry-top.webp"
+      ],
+      "roadmapReferences": [
+        "03#wf10",
+        "02#VF-002",
+        "16:STR-13"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0028",
+      "slug": "data-lazy-notes",
+      "title": "Alapanyag-jegyzetek, italok és receptlépések lusta betöltése (−177 KB gzip az első betöltésből)",
+      "category": "performance",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "14-PERFORMANCE-AUDIT.md §3: ingredient-notes 87,7 KB gzip, italok 53,7 KB, lépések 35 KB; mind induláskor, minden útvonalon betöltődik [VERIFIED]",
+        "14-PERFORMANCE-AUDIT.md §7#1 (−63 % az adatból) [PROPOSED]",
+        "sw.js precache (build.py) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/store.js",
+        "build.py",
+        "sw.js"
+      ],
+      "affectedRoutes": [
+        "minden útvonal"
+      ],
+      "userProblem": "A #/terv megnyitásához is letöltődik az összes alapanyag-jegyzet és ital; lassú mobilhálózaton az LCP 4–7 s.",
+      "proposedSolution": "Első lépés: az ingredient-notes.json és a drinks*.json betöltése csak az igénylő útvonalon/dialóguson (dinamikus fetch), a SW továbbra is előgyorsítótárazza; második lépés (STR-07): recept-index és részletek szétválasztása.",
+      "expectedBenefit": "Várhatóan -88 KB gzip minden útvonalon; gyorsabb első festés lassú hálózaton (BECSÜLT).",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A #/terv hálózati kérései között nincs ingredient-notes és drinks.",
+        "Az alapanyag-részlet dialógus és a Bár változatlanul működik, offline is.",
+        "Az offline teszt (sw2.cjs) 0 JS-hibával fut."
+      ],
+      "requiredTests": [
+        "perf: kérések útvonalanként",
+        "e2e: alapanyag-dialógus",
+        "offline: SW teszt"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "14§7#1",
+        "16:STR-07",
+        "15:QW-18"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0029",
+      "slug": "search-debounce",
+      "title": "Receptkereső debounce (nincs késleltetés, minden billentyű teljes újrarenderelést indít)",
+      "category": "performance",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "14-PERFORMANCE-AUDIT.md §4: 27–63 ms desktop, mobilon BECSÜLT 100–250 ms/billentyű; js/ui/app.js:1456 input handler debounce nélkül [VERIFIED/BECSÜLT]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/receptek"
+      ],
+      "userProblem": "Gépelés közben lassú eszközön akadozik a mező.",
+      "proposedSolution": "120–150 ms debounce és requestAnimationFrame-alapú egyszeri újrarenderelés.",
+      "expectedBenefit": "Folyékony gépelés lassú telefonon.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Gyors gépelésnél legfeljebb egy újrarenderelés/150 ms.",
+        "A találatszám élő régió továbbra is frissül; a fókusz marad a mezőben."
+      ],
+      "requiredTests": [
+        "e2e: keresés + találatszám",
+        "perf: keresési késleltetés"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf02-search-csirke.webp"
+      ],
+      "roadmapReferences": [
+        "14§7#3",
+        "16:STR-06",
+        "15:QW-19"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0030",
+      "slug": "search-index-relevance",
+      "title": "Keresési index, relevancia-rangsor és részleges frissítés",
+      "category": "search",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §3.1 (7/10): nincs relevancia-rangsor, „tej\" -> „tejföl\" is [VERIFIED]",
+        "14-PERFORMANCE-AUDIT.md §4: O(N), minden billentyűre teljes main.innerHTML újraépül; recipeMatches index nélkül [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md #10 IMPROVE [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/search.js (új)"
+      ],
+      "affectedRoutes": [
+        "#/receptek"
+      ],
+      "userProblem": "A találatok nem relevancia szerint rendeződnek; nincs szinonima és „… nélkül\" kizárás; nagyobb katalógusnál lassul.",
+      "proposedSolution": "Egyszeri, idle-időben épített normalizált index (név, alapanyag, konyha, címke); pontozás (név-egyezés > alapanyag > címke); csak a lista frissüljön.",
+      "expectedBenefit": "Jobb találatok, <30 ms 5000 receptnél (BECSÜLT).",
+      "dependencies": [
+        "SPH-0029"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A „csirke\" keresésnél a névben csirkét tartalmazó receptek a lista elején vannak.",
+        "A keresés 5000 receptes szintetikus katalógussal <= 30 ms (mért).",
+        "Az ékezetfüggetlenség és az 1 elütés tűrése megmarad."
+      ],
+      "requiredTests": [
+        "unit: relevancia",
+        "perf: szintetikus 5000 recept",
+        "e2e: meglévő keresés"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf02-search-csirke.webp"
+      ],
+      "roadmapReferences": [
+        "05#10",
+        "14§7#3",
+        "16:STR-06"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0031",
+      "slug": "i18n-english-labels",
+      "title": "Felesleges angol feliratok magyarítása és egységes terminológia",
+      "category": "content-copy",
+      "priority": "P1",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md §5.1 (18 útvonalcím + 5 egyéb angol címke) és §5.2 (10 következetlen fogalom) [VERIFIED]",
+        "js/ui/app.js:758 „Smart Fridge · Készletáttekintés\", js/ui/app.js:868 „Meal Prep Studio\" [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/nav.js",
+        "js/ui/views/studios.js",
+        "tests/browser.cjs"
+      ],
+      "affectedRoutes": [
+        "44 útvonal"
+      ],
+      "userProblem": "Egy magyar termékben „Budget Chef\", „Leftover Chef\", „Chef Mode\" és „Smart Fridge\" (szenzor nincs) címkék félrevezetnek; ugyanaz a fogalom négy néven szerepel.",
+      "proposedSolution": "A 03 §5.1 és §5.2 táblázata szerinti átnevezés a menüben, címben és h1-ben; „Készlet\", „Napló\", „Tervbe\", „Időzítők\" egységesen; nav/title/h1 egyezés teszttel védve.",
+      "expectedBenefit": "Egyértelmű, magyar, következetes nyelv.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A 03 §5.1 felsorolt címkéi nem szerepelnek a felületen.",
+        "Minden útvonalon a nav-címke, a <title> és a h1 azonos fogalmat használ (teszt).",
+        "Anyanyelvi lektor átnézi."
+      ],
+      "requiredTests": [
+        "e2e: nav/title/h1 egyezés"
+      ],
+      "screenshotReferences": [
+        "screenshots/positioning/coffee-390.webp",
+        "screenshots/positioning/shoppingoptimizer-390.webp"
+      ],
+      "roadmapReferences": [
+        "03§5",
+        "16:STR-03",
+        "15:QW-20"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0032",
+      "slug": "theme-default-system",
+      "title": "Alapértelmezett téma: „Rendszer szerint\" a „Light\" helyett",
+      "category": "ux",
+      "priority": "P1",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md wf22: alapértelmezés „Light\" [VERIFIED]",
+        "js/ui/store.js:27 theme: 'light' [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/store.js",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "Sötét módot használó rendszeren is világos téma nyílik meg.",
+      "proposedSolution": "Új felhasználóknál theme: system; a meglévő választás megmarad.",
+      "expectedBenefit": "Rendszerbeállításhoz igazodó első benyomás.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Új profilnál a prefers-color-scheme szerint választ.",
+        "Meglévő mentés témaválasztása változatlan."
+      ],
+      "requiredTests": [
+        "unit: defaults",
+        "e2e: színséma emuláció"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "03#wf22",
+        "16:STR-08",
+        "15:QW-21"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0033",
+      "slug": "plan-template-label",
+      "title": "A heti terv sablon jellegének kimondása (nem naptári dátum)",
+      "category": "ux-copy",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md N9: a „Tervhez adom: Csütörtök\" minden csütörtökre vonatkozik; a Hónap nézet a sablon ismétlése [VERIFIED]",
+        "js/ui/app.js:98-180 viewPlan/monthView; 10-DATA-ARCHITECTURE.md §5.7 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/terv"
+      ],
+      "userProblem": "A felhasználó dátumhoz kötött tervre számít, de a terv hétről hétre ismétlődő sablon.",
+      "proposedSolution": "Rövid kimondás a tervbe tételkor és a Hónap nézetben („Heti sablon: minden héten ismétlődik\"); a „Hónap\" átnevezése „Naptár (sablon)\"; hosszabb távon STR-10.",
+      "expectedBenefit": "Félreértés megszüntetése a valódi dátumos terv megvalósításáig.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A tervbe tételi párbeszéd és a Hónap nézet rövid magyarázatot ad."
+      ],
+      "requiredTests": [
+        "e2e: szöveg jelenléte"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf08-plan-month.webp"
+      ],
+      "roadmapReferences": [
+        "03#N9",
+        "16:STR-10",
+        "15:QW-22"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0034",
+      "slug": "kitchen-empty-copy",
+      "title": "Konyha üres tervnél: hamis „A heti tervhez minden megvan\" üzenet",
+      "category": "ux-copy",
+      "priority": "P1",
+      "severity": "low",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md §5.4: üres tervnél az üzenet nem igaz; screenshots/ux/wfD-desktop-kitchen.webp [VERIFIED]",
+        "js/ui/views/kitchen.js [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/views/kitchen.js"
+      ],
+      "affectedRoutes": [
+        "#/konyha"
+      ],
+      "userProblem": "Üres tervnél a Konyha azt állítja, hogy minden megvan.",
+      "proposedSolution": "Üres terv esetén: „Még nincs heti terved\" + Töltsd ki a hetet CTA; a „minden megvan\" csak nem üres, teljesen fedett tervnél.",
+      "expectedBenefit": "Igaz üres állapot, cselekvésre hív.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Üres tervnél nincs „minden megvan\" üzenet, CTA van."
+      ],
+      "requiredTests": [
+        "e2e: Konyha üres állapot"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wfD-desktop-kitchen.webp",
+        "screenshots/konyha/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "03§5.4",
+        "16:STR-13",
+        "15:QW-23"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0035",
+      "slug": "ph-none-editorial",
+      "title": "Szerkesztői helykitöltő a fotó nélküli receptekhez (a kártyák ~84%-ánál üres hatás)",
+      "category": "visual",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-011: a terv- és konyhakártyák többsége csíkozott villa-kés placeholdert kap [VERIFIED]",
+        "src/css/20-components.css:87 .ph-none; 12-IMAGE-AUDIT.md §1: 835/1000 recept fotó nélkül [VERIFIED]",
+        "06-COMPETITIVE-ANALYSIS.md §4/1 [PROPOSED]"
+      ],
+      "affectedFiles": [
+        "src/css/20-components.css",
+        "js/ui/cards.js"
+      ],
+      "affectedRoutes": [
+        "#/terv",
+        "#/konyha",
+        "#/receptek"
+      ],
+      "userProblem": "A kártyák többsége fotótlan és „kitöltetlennek\" hat, ami rontja a prémium-érzetet.",
+      "proposedSolution": "Konyha/étkezés szerint színezett, monogramos vagy tipográfiai kártya (soha nem hamis ételfotó); az ételcsoport-emoji/ikon opcionális.",
+      "expectedBenefit": "Egységes, tudatos megjelenés fotó nélkül is.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Fotó nélküli kártyán nincs csíkozott ikon-placeholder; a kártya konyhaszínű tipográfiai háttérrel jelenik meg.",
+        "Kontraszt >= 4,5:1 a szövegre mindkét témában."
+      ],
+      "requiredTests": [
+        "vizuális: képernyőkép-összevetés",
+        "axe: color-contrast"
+      ],
+      "screenshotReferences": [
+        "screenshots/terv/1440x900/light.webp",
+        "screenshots/receptek/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-011",
+        "12§1",
+        "16:STR-17",
+        "15:QW-24"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0036",
+      "slug": "wrong-dish-images",
+      "title": "Hibás ételt mutató receptfotók eltávolítása (18 db, 9 teljesen más étel)",
+      "category": "content-trust",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "broken",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "12-IMAGE-AUDIT.md §4: 18 WRONG_DISH (VIZUÁLIS); az első 9 nem hasonló, hanem más étel/alapanyag (pl. sertesszuz-zoldbab: nyers zöldbab; tonhalsalata: tojássaláta) [VERIFIED]",
+        "screenshots/12-image-wrong-dish-duplicate.webp [VERIFIED]",
+        "data/recipes.json, data/recipes-extra.json img mezők [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/recipes.json",
+        "data/recipes-extra.json",
+        "assets/img",
+        "tests/core.test.mjs"
+      ],
+      "affectedRoutes": [
+        "#/receptek",
+        "#/recept/<id>",
+        "#/"
+      ],
+      "userProblem": "A recept neve és a képe eltér; halat vagy más alapanyagot mutató kép étrendi/allergén szempontból is félrevezető.",
+      "proposedSolution": "A 9 teljes eltérésű képet az img mezőből el kell távolítani (a placeholder lép a helyére); a 9 részleges eltérést szerkesztői döntéssel cserélni vagy elhagyni; a fájlok archiválhatók.",
+      "expectedBenefit": "Bizalom a tartalomban; nem hazudó vizuális réteg.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A 12-es dokumentum 18 WRONG_DISH azonosítója egyikén sincs hibás kép.",
+        "A core.test.mjs képfájl- és metaadat-tesztjei zöldek."
+      ],
+      "requiredTests": [
+        "unit: képmetaadat",
+        "vizuális: kártya-ellenőrzés"
+      ],
+      "screenshotReferences": [
+        "screenshots/12-image-wrong-dish-duplicate.webp"
+      ],
+      "roadmapReferences": [
+        "12§4",
+        "16:STR-17",
+        "15:QW-25"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0037",
+      "slug": "license-unverified-images",
+      "title": "Nem szabványos licenc-jelölésű 4 kép: ellenőrzés vagy eltávolítás",
+      "category": "legal",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "unknown",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "12-IMAGE-AUDIT.md §3: csirke-curry („Attribution\"), toltott-cukkini („Copyrighted free use\"), taco-salatalevelben („CC BY-SA 2.0 kr\"), ital cosmopolitan [VERIFIED metaadat; forrás NOT_VERIFIED/BLOCKED]",
+        "data_audit.json img_licenses [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/recipes-extra.json",
+        "data/drinks-extra.json",
+        "assets/img"
+      ],
+      "affectedRoutes": [
+        "#/recept/<id>",
+        "#/bar"
+      ],
+      "userProblem": "Bizonytalan felhasználási feltételű kép publikálása jogi kockázat.",
+      "proposedSolution": "A négy kép Commons-oldalának kézi ellenőrzése (hálózaton), dokumentált döntés; ha nem igazolható, kép eltávolítása.",
+      "expectedBenefit": "Jogi kockázat csökkentése.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Mind a 4 képnél dokumentált forrásoldal-ellenőrzés vagy eltávolítás.",
+        "A licenc-mező szabványos azonosítót használ."
+      ],
+      "requiredTests": [
+        "unit: licenc-mező érvényesség"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "12§3",
+        "16:STR-28",
+        "15:QW-26"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0038",
+      "slug": "naplo-layout",
+      "title": "Napló: összecsúszó bejegyzéssorok és háromsoros dátumnavigáció (390 px)",
+      "category": "ui-bug",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-003: „eperrel1,00 adag\", „Kávé tejjelkézzel beírva\", dátumnav három sor [VERIFIED]",
+        "js/ui/app.js:204 viewLog; src/css/60-planner-kitchen-ai.css [VERIFIED]",
+        "screenshots/naplo/390x844/light-full.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "src/css/60-planner-kitchen-ai.css"
+      ],
+      "affectedRoutes": [
+        "#/naplo"
+      ],
+      "userProblem": "A napló a napi használat egyik fő oldala, mégis olvashatatlan sorokat és terjedelmes navigációt mutat.",
+      "proposedSolution": "Sor: név (egy sor, ellipsis) + metaadatok külön soron; dátumnavigáció egy sorban (←  Ma  →); emoji-ikon helyett Lucide.",
+      "expectedBenefit": "Olvasható napló, kevesebb görgetés.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A bejegyzéssorokban a név és a mennyiség elkülönül, nincs szöveg-összecsúszás.",
+        "A dátumnavigáció egy sorban van 390 px-en."
+      ],
+      "requiredTests": [
+        "vizuális: képernyőkép-összevetés",
+        "e2e: napló betöltés"
+      ],
+      "screenshotReferences": [
+        "screenshots/naplo/390x844/light-full.webp",
+        "screenshots/positioning/naplo-390.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-003",
+        "16:STR-08",
+        "15:QW-27"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0039",
+      "slug": "design-tokens-breakpoints",
+      "title": "Töréspontok és tokenek egységesítése (23 féle @media)",
+      "category": "design-system",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-008: 23 @media feltétel (359–1560 px), a tokenek csak 768/1100 px-et ismerik; 1024 px-en az ikonsáv és a 900 px-es töréspont ütközik [VERIFIED]",
+        "src/css/00-tokens.css; 02-VISUAL-AUDIT.md §6.1 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/00-tokens.css",
+        "src/css/*.css",
+        "build.py"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "Kiszámíthatatlan reszponzív viselkedés, sok kivétel, nehéz karbantartás.",
+      "proposedSolution": "4–5 kanonikus töréspont (360/600/768/1100/1440) tokenként dokumentálva; a CSS-ben egységes használat; build-ellenőrzés az új @media értékekre.",
+      "expectedBenefit": "Kevesebb reszponzív hiba; gyorsabb UI-munka.",
+      "dependencies": [
+        "SPH-0008"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A styles.css legfeljebb 5 különböző @media szélességet tartalmaz.",
+        "A VISUAL-QA 8 méretű képernyőkép-összevetése regressziómentes."
+      ],
+      "requiredTests": [
+        "vizuális regresszió 8 szélességen",
+        "e2e: browser.cjs"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "02#VF-008",
+        "16:STR-08"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0040",
+      "slug": "bar-theme-integration",
+      "title": "Bár: sötét sziget világos témában (20 hardcoded szín) és eltérő belső margó",
+      "category": "design-system",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-004: 20 hex a 70-bar-studios.css-ben, a témaváltó hatástalan, 312 vs 280 px belső margó [VERIFIED]",
+        "screenshots/bar/390x844/light.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/70-bar-studios.css",
+        "src/css/00-tokens.css"
+      ],
+      "affectedRoutes": [
+        "#/bar",
+        "#/homebar"
+      ],
+      "userProblem": "A Bár nem követi a téma- és margószabályokat, ezért idegennek hat.",
+      "proposedSolution": "A színek tokenekre cserélése, közös .page margó; a „Bár-hangulat\" akcentusként tokenezve.",
+      "expectedBenefit": "Egységes téma- és margókezelés.",
+      "dependencies": [
+        "SPH-0039"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A Bár világos és Noir témában is helyesen jelenik meg; a hex-értékek száma a fájlban 0.",
+        "A kontraszt-eszköz minden használt párra megfelel."
+      ],
+      "requiredTests": [
+        "vizuális: két téma",
+        "tools/contrast.py"
+      ],
+      "screenshotReferences": [
+        "screenshots/bar/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-004",
+        "16:STR-08"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0041",
+      "slug": "persist-backup-anchor",
+      "title": "Adatmentés láthatósága: storage.persist(), Mentés-horgony a Profilban, emlékeztető",
+      "category": "data-safety",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §5.6: storage.persist() hiánya [VERIFIED]",
+        "03-UX-AUDIT.md N10: a mentés a ~45 000 px-es Profil alján; #/profil/izles horgony van, mentésre nincs [VERIFIED]",
+        "js/ui/app.js:849, js/ui/app.js:1330 export [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/store.js"
+      ],
+      "affectedRoutes": [
+        "#/profil"
+      ],
+      "userProblem": "Az egyetlen védelem (fájlmentés) rejtett, és a böngésző szűkös tárhelynél kiürítheti az adatokat.",
+      "proposedSolution": "navigator.storage.persist() kérése az első érdemi mentés után; #/profil/mentes horgony és a menüből link; 30 naponként finom emlékeztető a fájlmentésre.",
+      "expectedBenefit": "Kevesebb adatvesztés, könnyen megtalálható mentés.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A Profilban a Mentés szakasz horgonnyal közvetlenül elérhető.",
+        "persist() hívás megtörténik és az eredmény megjelenik a Profilban.",
+        "Az emlékeztető elhalasztható és kikapcsolható."
+      ],
+      "requiredTests": [
+        "e2e: horgony",
+        "unit: emlékeztető-logika"
+      ],
+      "screenshotReferences": [
+        "screenshots/profil/390x844/light-full.webp"
+      ],
+      "roadmapReferences": [
+        "10§5.6",
+        "03#N10",
+        "16:STR-01",
+        "15:QW-28"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0042",
+      "slug": "servings-quick",
+      "title": "Adagváltó: gyorsgombok és érthető kiindulás (2,25 adag, 8 koppintás)",
+      "category": "ux",
+      "priority": "P1",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md wf06: ±0,25 lépés, 8 koppintás 2 adagnyi változáshoz; 2,25 kiindulás [VERIFIED]",
+        "screenshots/ux/wf06-servings-8taps.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/recept/<id>"
+      ],
+      "userProblem": "Az adag módosítása fárasztó, a 2,25 adag a háztartás-szorzóból ered, de nem magyarázott.",
+      "proposedSolution": "1/2/4/6 fős gyorsgombok; a „2 fő = 2,25 adag\" magyarázat egy mondatban; lépés 0,5 a ±gombokon.",
+      "expectedBenefit": "Gyors adagolás, érthető számok.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Egy koppintással beállítható a 4 fős adag.",
+        "A kiindulási adag oka látható."
+      ],
+      "requiredTests": [
+        "e2e: adag-gyorsgombok"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf06-servings-8taps.webp"
+      ],
+      "roadmapReferences": [
+        "03#wf06",
+        "16:STR-09",
+        "15:QW-29"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0043",
+      "slug": "qa-axe-ci",
+      "title": "Axe-futtatás a CI-ben és modál-állapotokra (0 új hiba kapu)",
+      "category": "quality",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "13-ACCESSIBILITY-AUDIT.md §5#5: axe nincs beépítve a tests/browser.cjs-be [VERIFIED]",
+        ".github/workflows/test.yml:127-128 csak unit + browser.cjs [VERIFIED]",
+        "04-FUNCTIONAL-AUDIT.md §1 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "tests/browser.cjs",
+        ".github/workflows/test.yml",
+        "package.json (dev)"
+      ],
+      "affectedRoutes": [
+        "44 útvonal"
+      ],
+      "userProblem": "Az akadálymentességi hibák visszatérhetnek, mert semmi nem fogja meg őket.",
+      "proposedSolution": "axe-core a kulcsútvonalakra és modál-állapotokra; ismert kivételek listája; 0 új serious/critical hiba kapu; fókusz-takarás Playwright-teszt.",
+      "expectedBenefit": "A javított a11y-hibák nem térnek vissza.",
+      "dependencies": [
+        "SPH-0023",
+        "SPH-0022",
+        "SPH-0024"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A CI buktatja az új serious/critical axe-hibát.",
+        "A 13-as dokumentum axe_all.cjs futásával egyező lefedettség."
+      ],
+      "requiredTests": [
+        "CI: axe kapu"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "13§5#5",
+        "16:STR-24"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0044",
+      "slug": "design-system-comp",
+      "title": "Közös komponensek: gomb-hierarchia, KPI-csempe, dialógus-sablonok, 4 hero egységesítése",
+      "category": "design-system",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "02-VISUAL-AUDIT.md §6.1: kétféle fő gomb (btn-primary vs btn-accent) szerepe nincs rögzítve; ≥4 hero; 3 dialógus-sablon; KPI-csempe 4 féle padding [VERIFIED]",
+        "src/css/20-components.css; docs/COMPONENT-LIBRARY.md [VERIFIED]",
+        "screenshots/recept/390x844/light.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/20-components.css",
+        "js/ui/cards.js",
+        "docs/COMPONENT-LIBRARY.md"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "Egy képernyőn is több egyenrangúnak tűnő fő gomb; a hero- és csempeváltozatok következetlenek.",
+      "proposedSolution": "Szabály: egy képernyőn egy elsődleges (accent) akció; közös .stat és .hero variánsok; dialógus-sablon egységesítése; a COMPONENT-LIBRARY.md frissítése.",
+      "expectedBenefit": "Következetes hierarchia, gyorsabb UI-fejlesztés.",
+      "dependencies": [
+        "SPH-0039"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Minden fő képernyőn pontosan egy elsődleges akció.",
+        "Komponens-dokumentáció és a CSS egyezik (osztály-audit)."
+      ],
+      "requiredTests": [
+        "vizuális regresszió",
+        "CSS-használat audit"
+      ],
+      "screenshotReferences": [
+        "screenshots/recept/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "02§6",
+        "16:STR-08"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0045",
+      "slug": "core-consolidation",
+      "title": "Közös core-motorok: alapanyag-aggregáció, kamra-rangsor, percértelmező, szövegnormalizáló",
+      "category": "architecture",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §5#4: 3 aggregáció, 5 pantryMatch-rangsor, 3 helyettesítő, 3 normalizáló, 2 percértelmező [VERIFIED]",
+        "js/ui/app.js:61; js/core/party.js:4; js/ui/views/ai.js:19-21 [VERIFIED]",
+        "04-FUNCTIONAL-AUDIT.md §3.7: Meal Prep nem számolja a listára tett recepteket [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/core/shopping.js",
+        "js/core/text.js (új)",
+        "js/core/pantry.js (új)",
+        "js/ui/app.js",
+        "js/ui/views/*.js"
+      ],
+      "affectedRoutes": [
+        "#/lista",
+        "#/mealprep",
+        "#/kamra",
+        "#/leftover",
+        "#/ai"
+      ],
+      "userProblem": "Ugyanaz a számítás több helyen, eltérő eredménnyel (pl. Meal Prep vs Lista); javítások többszörösen szükségesek.",
+      "proposedSolution": "core/ moduljai: aggregate(), rankByPantry(), normalizeText(), parseMinutes(); az összes hívó átáll; régi implementációk törlése; tesztek.",
+      "expectedBenefit": "Egységes számok, kevesebb hiba, kisebb app.js.",
+      "dependencies": [],
+      "estimatedComplexity": "L",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "grep: egy normalizáló, egy aggregáció, egy kamra-rangsor, egy percértelmező a js/ alatt.",
+        "A lista, a Meal Prep és a vendég-lista azonos tételekre azonos összesítést ad."
+      ],
+      "requiredTests": [
+        "unit: core modulok",
+        "e2e: lista/mealprep egyezés"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "04§5#4",
+        "16:STR-02"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0046",
+      "slug": "studio-collections",
+      "title": "Vékony stúdiók kivezetése: Kollekciók/szűrő-előbeállítások aliasokkal",
+      "category": "navigation",
+      "priority": "P1",
+      "severity": "high",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md N3 (Magas) és §3: 16–17 vékony stúdió (szűrt lista/link-elosztó); 14 átfedés-ítélet [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md §5#3: MERGE #40–44, #50, #46, #36, #41 [VERIFIED]",
+        "js/ui/app.js:1028-1043 [VERIFIED]",
+        "screenshots/positioning/coffee-390.webp; screenshots/positioning/shoppingoptimizer-390.webp; screenshots/positioning/foodmatch-390.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/nav.js",
+        "js/ui/views/studios.js",
+        "tests/browser.cjs"
+      ],
+      "affectedRoutes": [
+        "#/bbq",
+        "#/breakfast",
+        "#/street",
+        "#/dessert",
+        "#/family",
+        "#/sauces",
+        "#/coffee",
+        "#/shoppingoptimizer",
+        "#/remix",
+        "#/academy",
+        "#/datenight"
+      ],
+      "userProblem": "A „Prémium\" ígéretet a formázatlan lista-oldalak hiteltelenítik; az azonos súlyú menüpontok elrejtik a valódi funkciókat.",
+      "proposedSolution": "A tematikus stúdiók a Receptek „Kollekciók\" sávjába szűrő-előbeállításként; #/academy és #/shoppingoptimizer átirányítás; #/remix a receptoldal „Hasonló receptek\"; a régi útvonalak aliasként megmaradnak.",
+      "expectedBenefit": "8–10 útvonal kerül ki a „stúdió\" listából funkcióvesztés nélkül.",
+      "dependencies": [
+        "SPH-0012"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Minden régi útvonal alias; árva útvonal 0.",
+        "A kollekciók a Receptekben ugyanazt a találatszámot adják, mint a régi stúdiók (BBQ 44, Reggeli 100, Street 118, Desszert 57).",
+        "A Funkciótérkép és a README frissül."
+      ],
+      "requiredTests": [
+        "e2e: alias-regresszió",
+        "e2e: kollekció-találatszámok"
+      ],
+      "screenshotReferences": [
+        "screenshots/positioning/coffee-390.webp",
+        "screenshots/positioning/shoppingoptimizer-390.webp",
+        "screenshots/positioning/foodmatch-390.webp"
+      ],
+      "roadmapReferences": [
+        "03#N3",
+        "05§5#3",
+        "16:STR-04"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0047",
+      "slug": "qa-app-tests",
+      "title": "app.js egységtesztek és a futó kód összehangolása a tesztelttel",
+      "category": "quality",
+      "priority": "P1",
+      "severity": "medium",
+      "currentStatus": "partial",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §5#5: a logikát hordozó app.js-nek nincs egységtesztje; dailyOffers tesztelt de halott [VERIFIED]",
+        "js/core/offers.js:12; js/ui/app.js:11 [VERIFIED]",
+        "tests/core.test.mjs (24), tests/cloud.test.mjs (5) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "tests/*.test.mjs",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "–"
+      ],
+      "userProblem": "A hibák (pl. helyettesítés) azért maradtak észrevétlenek, mert a futó logika nem tesztelt.",
+      "proposedSolution": "A tisztán számító függvények (substitutes, list, plan nézet-logika) core/-ba emelése és unit-tesztelése; a halott tesztelt kód törlése vagy bekötése.",
+      "expectedBenefit": "A kritikus logikát teszt védi.",
+      "dependencies": [
+        "SPH-0045"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A helyettesítés, a lista és az ajánló-pontozás unit-tesztelt.",
+        "Nincs olyan teszt, amely halott kódot fed."
+      ],
+      "requiredTests": [
+        "unit: új tesztek",
+        "CI"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "04§5#5",
+        "16:STR-24"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0048",
+      "slug": "plan-engine-thresholds",
+      "title": "Automatikus tervező: a rejtett fitnessMeal küszöbök ne írják felül a profilt; vegán reggeli hiány",
+      "category": "planner",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §3.5 és F09: fitnessMeal (szénhidrát <=45 g, fehérje >=17 g) felülírja a carbMax-ot; vegán profil: reggeli 1 db/0 jogosult -> 21/28 slot [VERIFIED, e2.mjs]",
+        "js/core/plan.js:47 fitnessMeal; js/core/plan.js:63 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/core/plan.js",
+        "tests/core.test.mjs"
+      ],
+      "affectedRoutes": [
+        "#/terv"
+      ],
+      "userProblem": "Vegán vagy szigorú profilnál a „Töltsd ki a hetet\" üres helyeket hagy; a felhasználó szénhidrát-plafonja nem az, amit a motor követ.",
+      "proposedSolution": "A küszöbök a profilból (carbMax, cél) származzanak; ha egy slotra nincs jogosult recept, a motor fokozatosan lazít és jelzi; az üres slotok okát a felület kimondja.",
+      "expectedBenefit": "Megbízható, profilhű heti terv minden étrendi profilra.",
+      "dependencies": [
+        "SPH-0049"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Vegán profilnál a heti terv 28/28 slotja kitölt vagy minden üres slotnál okot jelez.",
+        "A carbMax a motor tényleges plafonja (teszt).",
+        "A determinizmus (seed) megmarad."
+      ],
+      "requiredTests": [
+        "unit: plan vegán/profilmátrix",
+        "unit: carbMax"
+      ],
+      "screenshotReferences": [
+        "screenshots/terv/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "04§3.5",
+        "16:STR-10"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0049",
+      "slug": "plan-empty-slots-warning",
+      "title": "Automatikus terv: üresen maradt slotok jelzése és oka",
+      "category": "planner",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F09: vegán profilnál 7/28 üres slot, jelzés nélkül [VERIFIED]",
+        "js/ui/app.js:123 viewPlan [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/plan.js"
+      ],
+      "affectedRoutes": [
+        "#/terv"
+      ],
+      "userProblem": "A felhasználó nem tudja, miért maradtak lyukak a tervben.",
+      "proposedSolution": "Toast + tervsávi összegzés: „7 étkezéshez nem találtunk a profilodnak megfelelő receptet (reggeli)\"; link a szűrők módosításához.",
+      "expectedBenefit": "Átlátható tervezés.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Üres slot esetén az összegzés megnevezi az étkezést és az okot."
+      ],
+      "requiredTests": [
+        "e2e: vegán profil autoPlan"
+      ],
+      "screenshotReferences": [
+        "screenshots/terv/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "04F09",
+        "16:STR-10",
+        "15:QW-30"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0050",
+      "slug": "list-extras-visible",
+      "title": "Bevásárlólista: a „Listára\" tett receptek legyenek láthatók és törölhetők a Listán",
+      "category": "shopping",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "partial",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F10 és §4.1: a listExtras receptek a Listán nem látszanak, csak a receptoldalon törölhetők [VERIFIED]",
+        "js/ui/app.js:783 viewList [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/lista"
+      ],
+      "userProblem": "A lista tartalmaz tételeket, amelyek forrását és eltávolítását a felhasználó nem találja.",
+      "proposedSolution": "„Listán lévő receptek\" szakasz a lista tetején eltávolítás gombbal és a tételek forrás-jelölésével.",
+      "expectedBenefit": "Átlátható, kezelhető lista.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A listára tett recept megjelenik a Listán és onnan eltávolítható.",
+        "Az összesítés az eltávolítás után frissül."
+      ],
+      "requiredTests": [
+        "e2e: recept listára -> lista -> eltávolítás"
+      ],
+      "screenshotReferences": [
+        "screenshots/lista/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "04F10",
+        "16:STR-12",
+        "15:QW-31"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0051",
+      "slug": "mealprep-uses-list",
+      "title": "Meal Prep: a közös bevásárlási aggregációt használja (a listára tett receptekkel)",
+      "category": "integration",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "partial",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F12 és §3.7: mealprepMentionsExtra=false (probe) [VERIFIED]",
+        "js/ui/app.js:853 viewMealPrep saját aggregáció [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/shopping.js"
+      ],
+      "affectedRoutes": [
+        "#/mealprep",
+        "#/lista"
+      ],
+      "userProblem": "A Meal Prep és a Lista eltérő számokat ad ugyanarra a hétre.",
+      "proposedSolution": "A Meal Prep a shoppingList()/weekPlan() kimenetére épül; a megjelenítés adag- és tárolási nézet.",
+      "expectedBenefit": "Egyetlen igazság a heti mennyiségekre.",
+      "dependencies": [
+        "SPH-0045"
+      ],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A Meal Prep és a Lista azonos alapanyag-mennyiségeket mutat azonos állapotban (teszt)."
+      ],
+      "requiredTests": [
+        "unit: aggregáció-egyezés"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "04§3.7",
+        "05#12",
+        "16:STR-12",
+        "15:QW-32"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0052",
+      "slug": "list-bought-to-pantry",
+      "title": "Vásárlás beérkeztetése a kamrába („Megvettem\" -> készlet)",
+      "category": "integration",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §4.1: lista -> kamra HIÁNYZIK; a pipa (S.checked) csak megjelölés [VERIFIED]",
+        "js/core/shopping.js; js/ui/app.js:783 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/shopping.js",
+        "js/core/pantry.js (új)"
+      ],
+      "affectedRoutes": [
+        "#/lista",
+        "#/kamra"
+      ],
+      "userProblem": "Bevásárlás után a készletet kézzel kell újra felvinni; a kamra elavul, az ajánló és a lista pontatlan.",
+      "proposedSolution": "A kipipált tételekből „Mindent a kamrába\" művelet (gramm, tipikus lejárat az alapanyagból), visszavonható.",
+      "expectedBenefit": "A bevásárlás -> kamra -> főzés kör záródik.",
+      "dependencies": [
+        "SPH-0045"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A kipipált tételek egy koppintással a kamrába kerülnek mennyiséggel.",
+        "A következő heti lista levonja őket."
+      ],
+      "requiredTests": [
+        "unit: beérkeztetés",
+        "e2e: lista -> kamra"
+      ],
+      "screenshotReferences": [
+        "screenshots/lista/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "04§4.1",
+        "16:STR-12",
+        "17:R207"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0053",
+      "slug": "cook-pantry-deduct",
+      "title": "Főzés/naplózás után kamra-levonás",
+      "category": "integration",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F13, F16, §4.2: probe: főzés után pantry 0->0; nincs fogyasztás-levonás [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md #13 IMPROVE [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/pantry.js (új)"
+      ],
+      "affectedRoutes": [
+        "főzési mód",
+        "#/kamra"
+      ],
+      "userProblem": "A kamra nem tükrözi a valóságot; az „Ebből főzhetsz\" elavult készletből ajánl.",
+      "proposedSolution": "A lezáró lapon (cook-done-log) „Levonás a kamrából\" (alapértelmezés: be, ha van mennyiség); mennyiség nélküli tételnél csak jelölés.",
+      "expectedBenefit": "Pontos készlet kézi karbantartás nélkül.",
+      "dependencies": [
+        "SPH-0016",
+        "SPH-0045"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Főzés után a kamra mennyisége csökken a recept szerint; nem megy negatívba.",
+        "Kikapcsolható, visszavonható."
+      ],
+      "requiredTests": [
+        "unit: levonás",
+        "e2e: főzés -> kamra"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "05#13",
+        "04§4.2",
+        "16:STR-13"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0054",
+      "slug": "rating-recommender",
+      "title": "Értékelés és tanuló ajánló (nem kérem többet, nagyon tetszett)",
+      "category": "personalization",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §4.2: nincs értékelés/visszajelzés, a kedvenc bináris; az ajánló nem tanul [VERIFIED]",
+        "01-PRODUCT-AUDIT.md §2 hosszú távú megtartás #2 [PROPOSED]",
+        "js/ui/views/home.js:25-31 ajánlópontozás [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/views/home.js",
+        "js/core/recommend.js (új)",
+        "js/ui/store.js"
+      ],
+      "affectedRoutes": [
+        "#/",
+        "#/receptek",
+        "főzés lezárása"
+      ],
+      "userProblem": "Az ajánlás nem javul a használattal: ugyanazt kapja minden nap, akit nem érdekel.",
+      "proposedSolution": "Főzés után opcionális 1–3 csillag/jelzés; „Nem kérem többet\" kiszűrés; a pontozás a visszajelzéseket súlyozza; minden helyben (adatvédelem).",
+      "expectedBenefit": "Valódi személyre szabás adatgyűjtés nélkül.",
+      "dependencies": [
+        "SPH-0016",
+        "SPH-0003"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Egy „nem kérem\" jelölés után a recept nem szerepel az ajánlóban.",
+        "A pontozás determinisztikus és unit-tesztelt."
+      ],
+      "requiredTests": [
+        "unit: pontozás",
+        "e2e: jelzés -> ajánló"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "01§2",
+        "04§4.2",
+        "16:STR-14",
+        "17:R204"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0055",
+      "slug": "global-search",
+      "title": "Globális kereső (receptek, italok, alapanyagok, leckék, funkciók)",
+      "category": "search",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md N11: a keresés csak receptekben működik; az italok, leckék, alapanyagok külön listák [VERIFIED]",
+        "07-INFORMATION-ARCHITECTURE.md §8 (AI-tab kompenzáció) [PROPOSED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/search.js (új)"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "A felhasználónak előre tudnia kell, hol keressen; funkciók (pl. „időzítő\") nem találhatók keresővel.",
+      "proposedSolution": "Egy kereső az appbar-ban: találatcsoportok (Receptek, Italok, Alapanyagok, Leckék, Funkciók).",
+      "expectedBenefit": "Egy hely mindenhez; segít a konszolidáció utáni felfedezhetőségben.",
+      "dependencies": [
+        "SPH-0030",
+        "SPH-0012"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A „gin\" keresés italt, a „időzítő\" a funkciót találja meg.",
+        "Billentyűzettel és képernyőolvasóval használható."
+      ],
+      "requiredTests": [
+        "e2e: globális keresés",
+        "axe"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "03#N11",
+        "16:STR-06",
+        "17:R205"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0056",
+      "slug": "collections-unify",
+      "title": "Gyűjtemények: kedvencek és szakácskönyvek egy fogalomban, mentés a receptoldalról",
+      "category": "collections",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md wf16 és §3#14: a szakácskönyv a receptoldalról nem érhető el; külön koncepció a kedvencektől [VERIFIED]",
+        "js/ui/app.js:959 viewCookbooks; js/ui/app.js:1230 kedvencek [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/store.js"
+      ],
+      "affectedRoutes": [
+        "#/szakacskonyvek",
+        "#/recept/<id>",
+        "#/receptek"
+      ],
+      "userProblem": "Két mentési fogalom, egyik sem elérhető egy koppintással a receptről.",
+      "proposedSolution": "„Mentés gyűjteménybe\" gomb a receptoldalon; Kedvencek az alapértelmezett gyűjtemény; export külön gyűjteményként.",
+      "expectedBenefit": "Egyszerű, egységes mentési modell.",
+      "dependencies": [
+        "SPH-0003"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A receptoldalról gyűjteménybe menthető és onnan kivehető.",
+        "A régi kedvencek és szakácskönyvek veszteség nélkül átkerülnek."
+      ],
+      "requiredTests": [
+        "unit: migráció",
+        "e2e: gyűjtemény-kezelés"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "03§3#14",
+        "16:STR-04",
+        "17:R206"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0057",
+      "slug": "weekly-summary-reminders",
+      "title": "Heti összegzés és opt-in emlékeztetők (tervezés, lejáró készlet)",
+      "category": "retention",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "01-PRODUCT-AUDIT.md észrevétel 8 és §2 napi/heti visszatérési okok: nincs értesítés, heti összegzés, emlékeztető [VERIFIED kód-keresés]",
+        "04-FUNCTIONAL-AUDIT.md F16: nincs automatikus lejárat-emlékeztető [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/home.js",
+        "js/core/summary.js (új)"
+      ],
+      "affectedRoutes": [
+        "#/",
+        "#/naplo",
+        "#/kamra"
+      ],
+      "userProblem": "Nincs természetes visszatérési ok a megnyitáson túl; a lejáró készlet észrevétlen marad.",
+      "proposedSolution": "Vasárnapi „Heti összefoglaló\" kártya (kcal, fehérje, költség a terv/napló alapján); opt-in helyi emlékeztetők (Notification, ahol támogatott) a tervezésre és a lejáró készletre; streak/gamifikáció nélkül.",
+      "expectedBenefit": "Nyugodt, hasznos visszatérési ritmus.",
+      "dependencies": [
+        "SPH-0007"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A heti összegzés a napló és a terv adataiból számolt, tesztelt értékeket mutat.",
+        "Emlékeztető csak engedéllyel és kikapcsolható; a nem támogató eszközön a kártya ad értesítést."
+      ],
+      "requiredTests": [
+        "unit: összegzés",
+        "NOT_VERIFIED: háttér-értesítés valós eszközön"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "01§2",
+        "16:STR-15",
+        "17:R208"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0058",
+      "slug": "auto-snapshots",
+      "title": "Automatikus helyi pillanatképek (forgó biztonsági másolat) és visszaállítás",
+      "category": "data-safety",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §5.3, §5.6: egyetlen mentési példány, kézi fájlmentés az egyetlen védelem [VERIFIED]",
+        "11-AI-INFRASTRUCTURE-AUDIT.md §5.5 helyreállítás hiánya (szinkron) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/store.js",
+        "js/ui/app.js",
+        "js/ui/snapshots.js (új)"
+      ],
+      "affectedRoutes": [
+        "#/profil"
+      ],
+      "userProblem": "Hibás művelet (törlés, import) után nincs visszalépés.",
+      "proposedSolution": "Naponta egy, legfeljebb 5 forgó pillanatkép IndexedDB-ben; Profil > Visszaállítás listával; a kritikus műveletek (import, ürítés, törlés) előtt kötelező pillanatkép.",
+      "expectedBenefit": "Visszafordítható hibák; kevesebb adatvesztési eset.",
+      "dependencies": [
+        "SPH-0002",
+        "SPH-0003"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Az import előtt automatikus pillanatkép készül; a visszaállítás a korábbi állapotot adja.",
+        "A pillanatképek száma korlátos; a tárhely-használat látható."
+      ],
+      "requiredTests": [
+        "unit: forgatás",
+        "e2e: import -> visszaállítás"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§5.3",
+        "16:STR-01",
+        "17:R209"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0059",
+      "slug": "dietary-badges",
+      "title": "Étrendi megfelelőségi jelvények a receptkártyán és oldalon (vegán, laktózmentes, …)",
+      "category": "dietary-safety",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §4: az allergén/jelző adat konzisztens, a recept-allergén levezetett [VERIFIED]",
+        "10-DATA-ARCHITECTURE.md §4 szemantikai rés: parmezan/pecorino/ghi tej, de nem laktóz [VERIFIED]",
+        "js/core/filters.js:31 violations [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/cards.js",
+        "js/ui/app.js",
+        "js/core/filters.js"
+      ],
+      "affectedRoutes": [
+        "#/receptek",
+        "#/recept/<id>"
+      ],
+      "userProblem": "A felhasználónak minden receptnél külön ki kell találnia, megfelel-e a profiljának.",
+      "proposedSolution": "A recept levezetett jellemzői („Vegán\", „Gluténmentes\", „Laktózmentes\", „<5 g szénhidrát\") jelvényként, a profilnak nem megfelelő szakasz jelzése; a szabálykészlet dokumentált és tesztelt.",
+      "expectedBenefit": "Gyors biztonsági tájékozódás; alapja az AI-utóellenőrzésnek.",
+      "dependencies": [
+        "SPH-0060"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A jelvények minden receptre a violations() szabályaiból számolódnak (nincs külön tárolt adat).",
+        "Az allergén-jelvény mellett kötelező felelősség-kizárás szöveg."
+      ],
+      "requiredTests": [
+        "unit: jelvény-szabályok × 1000 recept"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§4",
+        "16:STR-29",
+        "17:R210"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0060",
+      "slug": "laktoz-rule",
+      "title": "Laktóz-szabály tisztázása (parmezán, pecorino, ghí) és dokumentálása",
+      "category": "data-quality",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "unknown",
+      "maturityLevel": 2,
+      "evidenceStatus": "INFERRED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §4: parmezan, pecorino, ghi tej-allergénű, de nem laktóz; szakmailag vitatható, nincs dokumentálva [VERIFIED/INFERRED]",
+        "data/ingredients.json [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/ingredients.json",
+        "js/core/filters.js"
+      ],
+      "affectedRoutes": [
+        "#/profil",
+        "#/receptek"
+      ],
+      "userProblem": "Laktózérzékeny profil olyan sajtot engedhet át, amelyet a felhasználó kerülni szeretne.",
+      "proposedSolution": "Szakmai döntés (dietetikus) a kemény sajtok és a ghí besorolásáról; a döntés a profil leírásában és az adatban is látszik; teszt a szabályra.",
+      "expectedBenefit": "Átlátható, megbízható laktóz-szűrés.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A besorolás dokumentált, a profil magyarázó szövege tartalmazza.",
+        "A teszt a döntést rögzíti."
+      ],
+      "requiredTests": [
+        "unit: szabály"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§4",
+        "16:STR-29"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0061",
+      "slug": "plan-dated-calendar",
+      "title": "Dátumhoz kötött naptári terv, előző hét másolása, terv-sablonok",
+      "category": "planner",
+      "priority": "P2",
+      "severity": "high",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md N9, wf07/wf08: a terv hétről hétre ismétlődő sablon; nincs előző hét másolás [VERIFIED]",
+        "04-FUNCTIONAL-AUDIT.md F08: hónapnézet a heti sablon ismétlése; nincs ismétlés-/előző-hét másolás, nincs terv-sablon mentés [VERIFIED]",
+        "10-DATA-ARCHITECTURE.md §5.7: nincs múltbeli terv, nincs terv-előzmény [VERIFIED]",
+        "js/ui/app.js:98-180 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/store.js",
+        "js/core/plan.js",
+        "js/core/log.js"
+      ],
+      "affectedRoutes": [
+        "#/terv",
+        "#/lista",
+        "#/konyha"
+      ],
+      "userProblem": "Nem lehet konkrét hétre vagy napra tervezni, terv-előzmény nincs, a napló és a terv nem kapcsolódik dátumhoz.",
+      "proposedSolution": "Dátumkulcsos terv (ISO hét), előző/következő hét navigáció, hét másolása, sablonok mentése; régi sablon a „Minta hét\"-be migrál.",
+      "expectedBenefit": "A tervezés valós naptárhoz kötődik; alap a heti összegzéshez és a tervvel való naplózáshoz.",
+      "dependencies": [
+        "SPH-0003",
+        "SPH-0033"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "high",
+      "acceptanceCriteria": [
+        "A terv dátumhoz kötött; a következő hét külön tervezhető.",
+        "A régi mentések sablonja hiba nélkül migrál (fixture).",
+        "A lista és a Konyha a kiválasztott hét tervét használja."
+      ],
+      "requiredTests": [
+        "unit: migráció és dátumkezelés",
+        "e2e: hét-váltás, másolás"
+      ],
+      "screenshotReferences": [
+        "screenshots/ux/wf08-plan-month.webp",
+        "screenshots/terv/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "03#N9",
+        "04F08",
+        "10§5.7",
+        "16:STR-10",
+        "17:R203"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0062",
+      "slug": "list-manual-items-order",
+      "title": "Bevásárlólista: kézi tétel és bolti sorrend/kategória-átrendezés",
+      "category": "shopping",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F10: nincs kézi tétel, nincs tételkategória-átrendezés [VERIFIED]",
+        "js/core/shopping.js; js/ui/app.js:783 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/shopping.js",
+        "js/ui/store.js"
+      ],
+      "affectedRoutes": [
+        "#/lista"
+      ],
+      "userProblem": "Egy bevásárlás nem csak receptekből áll (háztartási cikkek); a lista sorrendje nem a bolt útvonalát követi.",
+      "proposedSolution": "Szabad szöveges kézi tételek (listán belül, a sanitize-ban korlátozva); kategóriasorrend áthúzással/gombbal, mentve.",
+      "expectedBenefit": "A lista valóban az egyetlen bevásárlási felület.",
+      "dependencies": [
+        "SPH-0050"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Kézi tétel felvehető, kipipálható, törölhető.",
+        "A kategóriasorrend megmarad újratöltés után."
+      ],
+      "requiredTests": [
+        "unit: sanitize kézi tétel",
+        "e2e: lista"
+      ],
+      "screenshotReferences": [
+        "screenshots/lista/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "04F10",
+        "16:STR-12",
+        "17:R213"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0063",
+      "slug": "offline-week-images",
+      "title": "A hét tervezett receptjeinek képei offline is (előtöltés)",
+      "category": "pwa",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "14-PERFORMANCE-AUDIT.md §5: offline a korábban nem látott receptlap hero-képe hiányzik (0 px) [VERIFIED, sw2.cjs]",
+        "03-UX-AUDIT.md wf24 [VERIFIED]",
+        "screenshots/_allapotok/offline/receptek-390x844-light.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "sw.js",
+        "build.py",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/terv",
+        "#/recept/<id>"
+      ],
+      "userProblem": "Bolt vagy konyha gyenge térerejénél a tervezett receptek képei hiányozhatnak.",
+      "proposedSolution": "A terv módosításakor (wifi esetén) a heti receptek hero- és bélyegképeinek előgyorsítótárazása a SW-vel; látható „Offline kész\" jelzés.",
+      "expectedBenefit": "Megbízhatóbb offline főzés.",
+      "dependencies": [
+        "SPH-0064"
+      ],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A heti terv receptjeinek hero-képe offline betöltődik.",
+        "A gyorsítótár mérete korlátos (LRU)."
+      ],
+      "requiredTests": [
+        "offline: SW teszt (sw2.cjs bővítve)"
+      ],
+      "screenshotReferences": [
+        "screenshots/_allapotok/offline/receptek-390x844-light.webp"
+      ],
+      "roadmapReferences": [
+        "14§5",
+        "16:STR-27",
+        "17:R211"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0064",
+      "slug": "sw-update-indicator",
+      "title": "Service worker: „Új verzió elérhető\" és „Offline\" jelzés",
+      "category": "pwa",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "14-PERFORMANCE-AUDIT.md §5: nincs frissítés-értesítés; visual-findings.json VF-012: nincs offline-jelzés [VERIFIED/INFERRED]",
+        "js/ui/app.js:1641 SW regisztráció [VERIFIED]",
+        "sw.js skipWaiting + clients.claim [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "sw.js"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "Az új verzió a következő betöltéskor él; a felhasználó nem tudja, hogy offline vagy elavult.",
+      "proposedSolution": "Diszkrét sáv: „Új verzió elérhető – Frissítés\"; „Offline vagy\" státusz; a frissítés megerősítésre történik (nem tör meg futó főzést).",
+      "expectedBenefit": "Ellenőrizhető frissülés, őszinte offline állapot.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Új SW-verzió telepítésekor megjelenik a frissítés-értesítés.",
+        "Offline állapotban jelzés látszik; aktív főzés közben nincs automatikus újratöltés."
+      ],
+      "requiredTests": [
+        "e2e: SW frissítés (https helyi szerverrel)",
+        "NOT_VERIFIED: éles GitHub Pages viselkedés"
+      ],
+      "screenshotReferences": [
+        "screenshots/_allapotok/offline/receptek-390x844-light.webp"
+      ],
+      "roadmapReferences": [
+        "14§7#7",
+        "02#VF-012",
+        "16:STR-27",
+        "15:QW-33"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0065",
+      "slug": "data-split-index",
+      "title": "Recept- és italadatok szétbontása (index + részletek) és JS-csomagolás",
+      "category": "performance",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "14-PERFORMANCE-AUDIT.md §7#1 és #4: 25 modul-kérés (modulvízesés), 1,6 MB JSON előre [VERIFIED/PROPOSED]",
+        "14-PERFORMANCE-AUDIT.md §6: 5000 recept 474 KB gzip, mobil LCP +1,5–2 s (BECSÜLT) [BECSÜLT]",
+        "build.py [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "build.py",
+        "js/ui/app.js",
+        "js/ui/store.js",
+        "data/*.json"
+      ],
+      "affectedRoutes": [
+        "minden útvonal"
+      ],
+      "userProblem": "A mobil LCP 4–7 s; a katalógus növekedésével romlik.",
+      "proposedSolution": "Build-lépés: recept-index (név, konyha, étkezés, idő, tételek, kép) + részletek (lépések, videó) külön; JS: mag + lusta stúdió-nézetek, 25 -> 1–3 kérés; modulepreload.",
+      "expectedBenefit": "Gyorsabb első betöltés és skálázhatóság 5000 receptig.",
+      "dependencies": [
+        "SPH-0028",
+        "SPH-0030"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Kezdeti kérések <= 10 db; első betöltésnél nincs recept-lépés és ital-adat.",
+        "Mobil fojtott LCP <= 3 s a #/receptek útvonalon (mérés).",
+        "Az offline teszt zöld."
+      ],
+      "requiredTests": [
+        "perf: kérések és LCP",
+        "offline: SW teszt"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "14§7#1,#4",
+        "16:STR-07"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0066",
+      "slug": "app-split",
+      "title": "app.js (1710 sor) szétbontása nézet-modulokra",
+      "category": "architecture",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "js/ui/app.js 1710 sor; 04-FUNCTIONAL-AUDIT.md §5#5 [VERIFIED]",
+        "js/ui/views/ már létezik 4 modullal (home, kitchen, studios, ai) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/*.js"
+      ],
+      "affectedRoutes": [
+        "–"
+      ],
+      "userProblem": "Nehezen áttekinthető és tesztelhető; minden módosítás egy fájlban ütközik.",
+      "proposedSolution": "Nézetenként modul (terv, napló, kamra, lista, profil, bár, recept), ACTIONS szétosztása; viselkedés változatlan; a browser.cjs védi.",
+      "expectedBenefit": "Karbantarthatóság, tesztelhetőség.",
+      "dependencies": [
+        "SPH-0045"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "app.js <= 400 sor (router + közös); a browser.cjs zöld.",
+        "Nincs funkcionális változás."
+      ],
+      "requiredTests": [
+        "e2e: browser.cjs"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "04§5#5",
+        "16:STR-25"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0067",
+      "slug": "dead-code-cleanup",
+      "title": "Halott kód és árva útvonalak törlése (viewPremiumLab, dailyOffers, #/academy)",
+      "category": "tech-debt",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "dead_code",
+      "maturityLevel": 1,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §3.9, F47, F40: dailyOffers halott (egyetlen import js/ui/app.js:11), viewPremiumLab bent maradt (js/ui/app.js:872), #/academy árva (js/ui/app.js:1039) [VERIFIED]",
+        "js/core/offers.js:12; js/ui/app.js:11 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/offers.js",
+        "tests/core.test.mjs"
+      ],
+      "affectedRoutes": [
+        "#/academy"
+      ],
+      "userProblem": "A tesztelt logika nem az, ami fut; a halott kód félrevezeti a fejlesztőt.",
+      "proposedSolution": "viewPremiumLab törlése; dailyOffers bekötése a hero-ajánlóba vagy törlése a tesztjével; #/academy -> #/akademia átirányítás.",
+      "expectedBenefit": "Kisebb, őszinte kódbázis.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "grep: nincs viewPremiumLab; dailyOffers vagy bekötött, vagy nincs.",
+        "#/academy a #/akademia-ra irányít."
+      ],
+      "requiredTests": [
+        "e2e: átirányítás",
+        "unit: ajánló"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "04§3.9",
+        "05#16",
+        "05#47",
+        "16:STR-25",
+        "15:QW-34"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0068",
+      "slug": "worker-user-tickets",
+      "title": "Szerver: felhasználónkénti jegy a megosztott belépőkód helyett; minimális kódhossz",
+      "category": "security",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "not_wired",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "11-AI-INFRASTRUCTURE-AUDIT.md §5.3: egyetlen megosztott APP_ACCESS_KEY; equalSecret csak felső korlátot szab; sync tetszőleges 43 karakteres tokennel háztartást hoz létre [VERIFIED]",
+        "worker/index.mjs [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "worker/index.mjs",
+        "js/ui/cloud-studio.js"
+      ],
+      "affectedRoutes": [
+        "#/online"
+      ],
+      "userProblem": "Kiszivárgásnál az egész szolgáltatás kitett; nem visszavonható egyénenként.",
+      "proposedSolution": "Aláírt, lejáró felhasználói jegyek (egyenként visszavonhatók); kötelező minimális kódhossz; sync-létrehozás korlátozása.",
+      "expectedBenefit": "Biztonságos, kontrollálható hozzáférés.",
+      "dependencies": [
+        "SPH-0010"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Jegy visszavonása után a kérések 401-et kapnak.",
+        "A Worker-tesztek lefedik a lejárat és visszavonás eseteit."
+      ],
+      "requiredTests": [
+        "Worker unit",
+        "NOT_VERIFIED: éles"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "11§7.5",
+        "16:STR-16"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0069",
+      "slug": "worker-ai-postcheck",
+      "title": "AI-recept determinisztikus utóellenőrzése a profil ellen, „AI-generált\" jelölés",
+      "category": "ai-safety",
+      "priority": "P2",
+      "severity": "high",
+      "currentStatus": "not_wired",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "11-AI-INFRASTRUCTURE-AUDIT.md §4: a mogyorós receptet a Worker változtatás nélkül visszaadja [VERIFIED, worker_probe.mjs]",
+        "11-AI-INFRASTRUCTURE-AUDIT.md §5.6 [VERIFIED]",
+        "js/ui/cloud-studio.js; js/core/filters.js [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/cloud-studio.js",
+        "js/core/filters.js",
+        "worker/index.mjs"
+      ],
+      "affectedRoutes": [
+        "#/online"
+      ],
+      "userProblem": "Mogyoróallergiásnak mogyorós AI-recept jelenhet meg figyelmeztetés nélkül.",
+      "proposedSolution": "A szabad szöveges hozzávalók katalógus-megfeleltetése (fuzzy + felhasználói jóváhagyás), a violations() futtatása; sérelem esetén tiltó figyelmeztetés; minden AI-kimenet „AI-generált – ellenőrizd\" jelzéssel.",
+      "expectedBenefit": "Az AI nem ronthatja el a biztonsági szűrést.",
+      "dependencies": [
+        "SPH-0001",
+        "SPH-0059"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A mogyorós minta-válasz mogyoróallergiás profilnál tiltó jelzést kap.",
+        "Mentés előtt kötelező felhasználói jóváhagyás."
+      ],
+      "requiredTests": [
+        "unit: utóellenőrzés minták",
+        "injekciós tesztminták"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "11§7.3",
+        "16:STR-16",
+        "16:STR-29"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0070",
+      "slug": "worker-observability",
+      "title": "Worker: strukturált naplózás, költség- és hibaarány-riasztás",
+      "category": "infrastructure",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "11-AI-INFRASTRUCTURE-AUDIT.md §5.9: nincs console, metrika, riasztás a Workerben [VERIFIED]",
+        "worker/index.mjs [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "worker/index.mjs",
+        "worker/wrangler.toml"
+      ],
+      "affectedRoutes": [
+        "#/online"
+      ],
+      "userProblem": "Incidens vagy költséganomália észrevétlen maradna.",
+      "proposedSolution": "Személyes adat nélküli strukturált naplósorok (végpont, státusz, token-szám), Workers Analytics/Logpush, riasztási küszöbök.",
+      "expectedBenefit": "Üzemeltethetőség és költségkontroll.",
+      "dependencies": [
+        "SPH-0010"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Minden végpont státuszkód és token-szám naplóz; a log nem tartalmaz felhasználói szöveget."
+      ],
+      "requiredTests": [
+        "Worker unit: naplósorok"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "11§7.1",
+        "16:STR-16"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0071",
+      "slug": "worker-status-narrow",
+      "title": "/v1/status szűkítése (import-hosztlista hitelesítés nélkül)",
+      "category": "security",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "11-AI-INFRASTRUCTURE-AUDIT.md §2, §5.9: a /v1/status hitelesítés nélkül adja az import-hosztlistát [VERIFIED]",
+        "worker/index.mjs [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "worker/index.mjs",
+        "tests/cloud.test.mjs"
+      ],
+      "affectedRoutes": [
+        "#/online"
+      ],
+      "userProblem": "Szükségtelen információ-kiadás.",
+      "proposedSolution": "Csak képesség-jelzők (ai, sync, import: bool); a hosztlista hitelesített végpontra.",
+      "expectedBenefit": "Kisebb támadási felület.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A /v1/status válasz nem tartalmaz hosztlistát; a kliens változatlanul működik."
+      ],
+      "requiredTests": [
+        "Worker unit"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "11§5.9",
+        "16:STR-16",
+        "15:QW-35"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0072",
+      "slug": "worker-deploy-smoke",
+      "title": "A szerveres réteg élesítési ellenőrzőlistája és füstteszt (backend.json origin: null)",
+      "category": "infrastructure",
+      "priority": "P2",
+      "severity": "high",
+      "currentStatus": "not_wired",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §5#7: data/backend.json origin: null, minden szerveres gomb letiltva [VERIFIED]",
+        "11-AI-INFRASTRUCTURE-AUDIT.md §8: éles Worker, Durable Object, LIMITER binding NOT_VERIFIED/BLOCKED [BLOCKED]",
+        "worker/wrangler.toml namespace_id=\"16301\" helyőrző jellegű [VERIFIED/NOT_VERIFIED]"
+      ],
+      "affectedFiles": [
+        "worker/wrangler.toml",
+        "data/backend.json",
+        "worker/README (új)"
+      ],
+      "affectedRoutes": [
+        "#/online",
+        "#/kozosseg"
+      ],
+      "userProblem": "Öt nagy funkció (generatív AI, fotóelemzés, URL-import, felhőszinkron, közös háztartás) kód- és tesztszinten kész, de a felhasználóknak nem elérhető.",
+      "proposedSolution": "Telepítési ellenőrzőlista (titkok, LIMITER, ALLOWED_ORIGINS, költséglimit, megfigyelés), automatizált füstteszt a telepített Workeren, majd a backend.json origin kitöltése; a P0 kapuk teljesülése után.",
+      "expectedBenefit": "A kész kód valós felhasználói értékké válik.",
+      "dependencies": [
+        "SPH-0010",
+        "SPH-0011",
+        "SPH-0070"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "high",
+      "acceptanceCriteria": [
+        "A füstteszt zöld a telepített Workeren (status, chef, scan, import, sync).",
+        "Az éles ALLOWED_ORIGINS és a LIMITER binding igazolt (szkript-kimenet)."
+      ],
+      "requiredTests": [
+        "füstteszt: éles Worker (jelenleg BLOCKED: nincs hozzáférés)"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "04§5#7",
+        "05#11",
+        "16:STR-16"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0073",
+      "slug": "licenses-sharealike",
+      "title": "CC BY-SA/GFDL (120 kép) feltételeinek teljesítése: módosítás-jelzés, licenc-URL",
+      "category": "legal",
+      "priority": "P2",
+      "severity": "medium",
+      "currentStatus": "unknown",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "12-IMAGE-AUDIT.md §3: 120/197 kép copyleft; átméretezés = adaptáció; nincs „módosítva\" jelzés és licenc-URL [VERIFIED metaadat; jogi értékelés NOT_VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/recipes*.json",
+        "data/drinks*.json",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/recept/<id>",
+        "#/bar"
+      ],
+      "userProblem": "A licenc-feltételek teljesítése bizonytalan; a kép-adatmodellben nincs licenc-URL és ellenőrzési dátum.",
+      "proposedSolution": "Új mezők: licenseUrl, modified, verifiedAt, alt; a UI jelzi „méretre vágva\"; jogi áttekintés (nem jogi tanács).",
+      "expectedBenefit": "Jogi kockázat csökkentése, dokumentált forrás.",
+      "dependencies": [
+        "SPH-0037"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Minden képhez van licenc-URL és ellenőrzési dátum.",
+        "A képmegjelenítés tartalmazza a szerzőt, licencet és a módosítás jelzését."
+      ],
+      "requiredTests": [
+        "unit: képmetaadat-séma"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "12§3",
+        "16:STR-28"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0074",
+      "slug": "seasonal-data",
+      "title": "Szezonális adat kiterjesztése: kézzel írt ~20 azonosító/hó helyett teljes alapanyag-szezonalitás",
+      "category": "content-data",
+      "priority": "P2",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F06; 05-ROADMAP-RECONCILIATION.md #24: ~20 kézzel írt azonosító havonta (core/offers.js:4-8) [VERIFIED]",
+        "10-DATA-ARCHITECTURE.md §4: 862/1000 alapanyag egyetlen receptben sem [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/core/offers.js",
+        "data/seasons.json (új)"
+      ],
+      "affectedRoutes": [
+        "#/szezon",
+        "#/"
+      ],
+      "userProblem": "A szezonalitás (a márka differenciálója) vékony: kevés alapanyagot fed.",
+      "proposedSolution": "Alapanyagonkénti szezon-hónapok (data/seasons.json), szerkesztői forrással; a receptek és a hero a szezonlefedettség szerint pontoznak.",
+      "expectedBenefit": "Valódi helyi szezonalitás-élmény.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Legalább 200 alapanyaghoz havi szezon-adat; teszt a hónapok érvényességére.",
+        "A #/szezon a teljes adatból épül."
+      ],
+      "requiredTests": [
+        "unit: szezon-séma"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "05#24",
+        "16:STR-14"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0075",
+      "slug": "bar-structured-items",
+      "title": "Italok strukturált hozzávalói (alapanyag-azonosító + mennyiség + egység)",
+      "category": "data-architecture",
+      "priority": "P3",
+      "severity": "medium",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md §4.4: az ital items szabad szöveges tömb (typeof drinks[0].items[0] === \"string\"); data_audit.json items_type: str 2462 [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md #2/#14/#35 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/drinks.json",
+        "data/drinks-extra.json",
+        "js/ui/app.js",
+        "js/core/shopping.js"
+      ],
+      "affectedRoutes": [
+        "#/bar",
+        "#/homebar"
+      ],
+      "userProblem": "Az italok hozzávalói nem kapcsolhatók a kamrához és a bevásárlólistához; a Home Bar csak az alapot hasonlítja.",
+      "proposedSolution": "Strukturált items [[alapanyag-id, mennyiség, egység]] migrációs szkripttel és kézi átnézéssel; az alapanyag-katalógus italalap-bővítése.",
+      "expectedBenefit": "A Bár valódi része a Konyha-OS-nek (készlet, lista).",
+      "dependencies": [
+        "SPH-0003"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "600 italból legalább 95% strukturált, a maradék jelölt.",
+        "Az új adatra épülő teszt: minden hivatkozott alapanyag létezik."
+      ],
+      "requiredTests": [
+        "unit: ital-séma",
+        "unit: hivatkozások"
+      ],
+      "screenshotReferences": [
+        "screenshots/bar/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "04§4.4",
+        "16:STR-19"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0076",
+      "slug": "homebar-full-check",
+      "title": "Home Bar: teljes hozzávaló-ellenőrzés és hiánylista",
+      "category": "bar",
+      "priority": "P3",
+      "severity": "medium",
+      "currentStatus": "partial",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F36 és §4.4: csak az base mezőt hasonlítja (232 érték), nem listázza a hiányt [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md #35 IMPROVE [VERIFIED]",
+        "06-COMPETITIVE-ANALYSIS.md §4/5 (Cocktail Flow-minta) [DOCUMENTED_ONLY]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/drinks.js"
+      ],
+      "affectedRoutes": [
+        "#/homebar"
+      ],
+      "userProblem": "A felhasználó nem tudja meg, mi hiányzik egy itaihoz.",
+      "proposedSolution": "Az itallapon „Elkészíthető / 1 hiányzik / 2 hiányzik\" szűrő és hiánylista, a bevásárlólistára küldéssel.",
+      "expectedBenefit": "Használható bárkészlet-élmény.",
+      "dependencies": [
+        "SPH-0075"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Az „1 hiányzik\" szűrő a megfelelő italokat adja; a hiány a listára küldhető."
+      ],
+      "requiredTests": [
+        "unit: ital-elérhetőség"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "05#35",
+        "06§4#5",
+        "16:STR-19"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0077",
+      "slug": "academy-content",
+      "title": "Akadémia tartalmi bővítése (8 szöveges lecke) és a technikák a lépéseknél",
+      "category": "content",
+      "priority": "P3",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F39: 8 lecke csak szöveg; 05-ROADMAP-RECONCILIATION.md #47 COMPLETE [VERIFIED]",
+        "03-UX-AUDIT.md §3#8 [PROPOSED]"
+      ],
+      "affectedFiles": [
+        "js/ui/views/studios.js",
+        "data/lessons.json (új)"
+      ],
+      "affectedRoutes": [
+        "#/akademia"
+      ],
+      "userProblem": "A „tanulás\" kínálata vékony; a lépés-szintű technikai segítség hiányzik.",
+      "proposedSolution": "Leckék adatfájlba, 20+ lecke (technikák, alapanyag-ismeret), lépéshez kapcsolt „Technika\" hivatkozás a főzési módban.",
+      "expectedBenefit": "Valódi tanulási érték, főzés közbeni súgó.",
+      "dependencies": [
+        "SPH-0026"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Legalább 20 lecke; a főzési mód lépésein Technika link."
+      ],
+      "requiredTests": [
+        "e2e: lecke megjelenés és haladás"
+      ],
+      "screenshotReferences": [
+        "screenshots/akademia/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "05#47",
+        "16:STR-20",
+        "17:R216"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0078",
+      "slug": "pro-supplier-prices",
+      "title": "Pro: beszállítói ár és árhistória a food cost-hoz (csak ha a Profi fókusz marad)",
+      "category": "pro",
+      "priority": "P3",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "INFERRED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F42: becsült árak a kiszerelésből, nincs beszállítói ár/árhistória (kiírva) [VERIFIED]",
+        "01-PRODUCT-AUDIT.md §2: a Profi felhasználó „későbbi/nem cél most\" [PROPOSED]"
+      ],
+      "affectedFiles": [
+        "js/ui/views/studios.js",
+        "js/core/nutrition.js"
+      ],
+      "affectedRoutes": [
+        "#/pro"
+      ],
+      "userProblem": "A food cost becsült árakon számol; éles üzemben nem használható.",
+      "proposedSolution": "Felhasználó által adható alapanyag-ár felülírás (helyben mentve), árváltozás-jelzés; a Pro csak akkor fejlesztendő, ha a Profi fókusz mellett döntünk.",
+      "expectedBenefit": "A Pro hitelessé válhat; a termékfókusztól függő döntés.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Árfelülírás mentődik, a food cost ezt használja.",
+        "Termékdöntés dokumentálva a fejlesztés előtt."
+      ],
+      "requiredTests": [
+        "unit: costOf felülírás"
+      ],
+      "screenshotReferences": [
+        "screenshots/pro/1440x900/light.webp"
+      ],
+      "roadmapReferences": [
+        "04F42",
+        "01§2",
+        "16:STR-21"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0079",
+      "slug": "sync-live-merge",
+      "title": "Felhőszinkron: összefésülés, többféle adat, QR/háztartási kód folyamat, helyreállítás",
+      "category": "sync",
+      "priority": "P3",
+      "severity": "medium",
+      "currentStatus": "not_wired",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §5.8: nincs összefésülés, csak teljes lecserélés; a szinkronizált 6 mező nem tartalmaz kedvenceket/szakácskönyvet [VERIFIED]",
+        "11-AI-INFRASTRUCTURE-AUDIT.md §5.5: elvesztett kód = adatvesztés [VERIFIED]",
+        "js/core/cloud.js; js/ui/cloud-studio.js [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/core/cloud.js",
+        "js/ui/cloud-studio.js",
+        "worker/index.mjs"
+      ],
+      "affectedRoutes": [
+        "#/kozosseg",
+        "#/online"
+      ],
+      "userProblem": "A közös háztartás szűk (6 mező), a konfliktus a másik fél adatát törli, a kód elvesztése végleges.",
+      "proposedSolution": "Entitás-szintű összefésülés időbélyegekkel (a schema-version és auto-snapshots után), kedvencek/gyűjtemények szinkron, QR-os megosztás, helyreállítási kód.",
+      "expectedBenefit": "Valódi háztartási együttműködés.",
+      "dependencies": [
+        "SPH-0072",
+        "SPH-0003",
+        "SPH-0058"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "high",
+      "acceptanceCriteria": [
+        "Két eszköz párhuzamos módosítása nem veszít adatot (teszt).",
+        "Kedvencek és gyűjtemények szinkronizálódnak."
+      ],
+      "requiredTests": [
+        "unit: összefésülés",
+        "NOT_VERIFIED: éles többeszközös próba"
+      ],
+      "screenshotReferences": [
+        "screenshots/kozosseg/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "10§5.8",
+        "16:STR-22"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0080",
+      "slug": "vendegvacsora-merge",
+      "title": "Vendégvacsora egységesítés: Országmenük + Vendégmenü + Restaurant at Home + Date Night + Bulikalkulátor",
+      "category": "workflow",
+      "priority": "P3",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md §3#4–#5, wf17: Restaurant at Home nem ment, kétféle útvonal; Date Night két link [VERIFIED]",
+        "04-FUNCTIONAL-AUDIT.md §4.3: menü -> idővonal RÉSZBEN; esemény HIÁNYZIK [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md §5#5 (#15, #33, #40 MERGE) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/menus.js",
+        "js/core/party.js"
+      ],
+      "affectedRoutes": [
+        "#/menuk",
+        "#/vendegmenu",
+        "#/etterem",
+        "#/datenight",
+        "#/bar"
+      ],
+      "userProblem": "A vendégség szétszórt négy helyen; a kész menü nem ad időrendi főzési tervet és közös listát.",
+      "proposedSolution": "Egy „Vendégvacsora\" folyamat: vendégszám, menü (országmenü vagy szabad), ital, bevásárlólista, főzési idővonal; a Date Night sablon; a régi útvonalak aliasok.",
+      "expectedBenefit": "A hosting használati eset teljes értékű.",
+      "dependencies": [
+        "SPH-0046",
+        "SPH-0045"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "A Restaurant at Home tartalma országmenü-alapon menthető.",
+        "A menüből egy koppintással időrendi főzési idővonal készül."
+      ],
+      "requiredTests": [
+        "e2e: vendégvacsora folyamat"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "05§5#5",
+        "03§3#4",
+        "16:STR-23"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0081",
+      "slug": "rum-optin",
+      "title": "Opt-in, adatvédelem-barát teljesítménymérés (web-vitals) és hibajelentés",
+      "category": "measurement",
+      "priority": "P3",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "14-PERFORMANCE-AUDIT.md §7#10: RUM nincs, az éles LCP/INP nem mérhető [VERIFIED]",
+        "01-PRODUCT-AUDIT.md §4: nincs elérhető analitika (BLOCKED) [BLOCKED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "worker/index.mjs"
+      ],
+      "affectedRoutes": [
+        "–"
+      ],
+      "userProblem": "Az éles teljesítmény és a valós használat nem ismert; a priorizálás találgatás.",
+      "proposedSolution": "Alapból kikapcsolt, kifejezett beleegyezéssel bekapcsolható, személyes adat nélküli aggregált mérés (LCP/INP, útvonal-használat) és hibajelentés.",
+      "expectedBenefit": "Adatvezérelt priorizálás a márka ígéretének megsértése nélkül.",
+      "dependencies": [
+        "SPH-0072",
+        "SPH-0011"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Beleegyezés nélkül nem megy kérés.",
+        "A gyűjtött mezők dokumentáltak, nincs azonosító."
+      ],
+      "requiredTests": [
+        "e2e: beleegyezés",
+        "unit: payload-séma"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "14§7#10",
+        "16:STR-30"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0082",
+      "slug": "feedback-channel",
+      "title": "Visszajelzés-csatorna a felhasználóktól",
+      "category": "measurement",
+      "priority": "P3",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "01-PRODUCT-AUDIT.md §4: felhasználói interjú/analitika nincs; a hipotézisek nem validáltak [VERIFIED]",
+        "js/ui/app.js (nincs visszajelzés funkció, grep) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/studios.js"
+      ],
+      "affectedRoutes": [
+        "#/profil"
+      ],
+      "userProblem": "A felhasználó nem tud hibát jelezni vagy kérést mondani; a termék nem tanul.",
+      "proposedSolution": "Profil > „Visszajelzés\": előre kitöltött mailto/GitHub issue-sablon az app verziójával (személyes adat nélkül).",
+      "expectedBenefit": "Valós felhasználói jelek.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A visszajelzés gomb előkészített üzenetet nyit verzióval; nem küld adatot automatikusan."
+      ],
+      "requiredTests": [
+        "e2e: link"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "01§4",
+        "16:STR-30",
+        "17:R217"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0083",
+      "slug": "share-print-plan",
+      "title": "A heti terv megosztása és nyomtatása (a lista már megosztható)",
+      "category": "sharing",
+      "priority": "P3",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md wf20: a lista jó, a terv nem osztható [VERIFIED]",
+        "js/ui/app.js (nyomtatás a listán/receptoldalon) [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "src/css/60-planner-kitchen-ai.css"
+      ],
+      "affectedRoutes": [
+        "#/terv"
+      ],
+      "userProblem": "A heti terv nem küldhető el a párnak vagy nyomtatható a hűtőre.",
+      "proposedSolution": "Terv megosztása szövegként/linkként és nyomtatható nézet (print stílus).",
+      "expectedBenefit": "Közös tervezés külön szerver nélkül.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A terv szövegként másolható, nyomtatható; a nyomtatott nézet olvasható A4-en."
+      ],
+      "requiredTests": [
+        "e2e: nyomtatási nézet"
+      ],
+      "screenshotReferences": [
+        "screenshots/terv/390x844/light.webp"
+      ],
+      "roadmapReferences": [
+        "03#wf20",
+        "16:STR-22",
+        "17:R212"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0084",
+      "slug": "paste-import",
+      "title": "Receptimport szövegbeillesztésből (helyi, szerver nélkül)",
+      "category": "import",
+      "priority": "P3",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "INFERRED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F51: az URL-import UI szerverfüggő, backend.json origin:null miatt letiltott [VERIFIED]",
+        "11-AI-INFRASTRUCTURE-AUDIT.md §5.8: külső receptek szövegének tárolása jogi kérdés [VERIFIED/NOT_VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/core/import.js (új)"
+      ],
+      "affectedRoutes": [
+        "#/tanyer",
+        "#/szakacskonyvek"
+      ],
+      "userProblem": "A felhasználó saját/családi receptjeit nem tudja gyorsan bevinni; az import ma elérhetetlen.",
+      "proposedSolution": "Beillesztett szövegből hozzávaló-sorok felismerése (fuzzy a katalógus alapanyagaira), felhasználói megerősítés; saját receptként mentve (a meglévő custom korlátokkal).",
+      "expectedBenefit": "A saját recept bevitele lehetővé válik szerver nélkül is.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "medium",
+      "acceptanceCriteria": [
+        "Egy 8 soros hozzávaló-szöveg felismerése legalább 6 sort alapanyaghoz párosít, a többit jelzi.",
+        "A mentett recept a sanitize korlátain belül marad."
+      ],
+      "requiredTests": [
+        "unit: parser",
+        "e2e: import folyamat"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "04F51",
+        "16:STR-22",
+        "17:R214"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0085",
+      "slug": "weight-trend",
+      "title": "Súlykövetés és trend a naplóban",
+      "category": "tracking",
+      "priority": "P3",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "INFERRED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F11: nincs súlykövetés/trend [VERIFIED]",
+        "06-COMPETITIVE-ANALYSIS.md §2.3 (követők: DOCUMENTED_ONLY); felhasználói igény NOT_VERIFIED [INFERRED]"
+      ],
+      "affectedFiles": [
+        "js/core/log.js",
+        "js/ui/app.js",
+        "js/ui/charts.js",
+        "js/ui/store.js"
+      ],
+      "affectedRoutes": [
+        "#/naplo"
+      ],
+      "userProblem": "Aki célra (fogyás/tömeg) eszik, a súlyváltozást külön eszközben követi; a profil súlya statikus.",
+      "proposedSolution": "Opcionális heti súlybejegyzés és trendvonal (a charts.js-ben), a Profil súlyát frissíti; kihagyható.",
+      "expectedBenefit": "A cél-visszacsatolás zárul.",
+      "dependencies": [
+        "SPH-0003"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A súlybejegyzés mentődik és trendet rajzol; a profil kcal-javaslata frissíthető."
+      ],
+      "requiredTests": [
+        "unit: trend",
+        "e2e: bejegyzés"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "04F11",
+        "16:STR-14",
+        "17:R215"
+      ],
+      "quickWin": false,
+      "isNewFeature": true
+    },
+    {
+      "id": "SPH-0086",
+      "slug": "content-steps-depth",
+      "title": "Receptlépések mélyítése (átlag 2,7 lépés; 80 sablonos azonos lépéssorú csoport)",
+      "category": "content",
+      "priority": "P4",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "01-PRODUCT-AUDIT.md §3#4: átlag 2,7 lépés/recept [VERIFIED]",
+        "10-DATA-ARCHITECTURE.md §4: 80 csoport (219 recept) azonos lépéssorral [VERIFIED, data_audit.json recipe_identical_steps_groups: 80]"
+      ],
+      "affectedFiles": [
+        "data/recipes.json",
+        "data/recipes-extra.json",
+        "docs/BOVITES.md"
+      ],
+      "affectedRoutes": [
+        "#/recept/<id>",
+        "főzési mód"
+      ],
+      "userProblem": "A főzési mód értéke a lépéstartalomtól függ; a sablonos lépések kevéssé segítenek.",
+      "proposedSolution": "Szerkesztői átnézés: a legnépszerűbb 200 recept részletes, időzítős lépésekkel; a sablonos csoportok egyedi lépésekre bontása.",
+      "expectedBenefit": "Jobb főzési élmény, hitelesebb tartalom.",
+      "dependencies": [],
+      "estimatedComplexity": "XL",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A 200 legnépszerűbb recept legalább 5 lépést és lépésenkénti időzítő-javaslatot tartalmaz.",
+        "Az azonos lépéssorú csoportok száma a felére csökken."
+      ],
+      "requiredTests": [
+        "unit: lépés-validáció"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "01§3#4",
+        "10§4",
+        "16:STR-18"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0087",
+      "slug": "content-hungarian-cuisine",
+      "title": "Magyar konyha bővítése (51/1000 recept, 5,1%)",
+      "category": "content",
+      "priority": "P4",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "01-PRODUCT-AUDIT.md §4: magyar 51 recept (5,1%); a fitnesz 328, olasz 67 [VERIFIED]",
+        "data/recipes*.json cuisine mező [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/recipes-extra.json",
+        "docs/BOVITES.md"
+      ],
+      "affectedRoutes": [
+        "#/receptek/magyar"
+      ],
+      "userProblem": "A „magyar otthoni konyha\" ígéret tartalmi fedezete gyenge.",
+      "proposedSolution": "Legalább 150 magyar recept (a BOVITES.md folyamatával), egyedi fotóval a legjobbaknak.",
+      "expectedBenefit": "A pozicionálás tartalmi alapot kap.",
+      "dependencies": [],
+      "estimatedComplexity": "XL",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A magyar konyhai receptek száma >= 150, a core tesztek zöldek."
+      ],
+      "requiredTests": [
+        "unit: katalógus-tesztek"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "01§4",
+        "16:STR-18"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0088",
+      "slug": "photo-program",
+      "title": "Fotóprogram: stílusirány, a legjobb 40–60 kiemelése, a fitnesz-konyha fotói (15/328)",
+      "category": "content-visual",
+      "priority": "P4",
+      "severity": "medium",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "12-IMAGE-AUDIT.md §1: 165/1000 recept, 32/600 ital fotó; fitnesz 15/328 (4,6%) [VERIFIED]",
+        "12-IMAGE-AUDIT.md §4: 42 PREMIUM, 116 ACCEPTABLE, 20 LOW_QUALITY [VERIFIED]",
+        "screenshots/12-image-premium-sample.webp; screenshots/12-image-low-quality.webp [VERIFIED]",
+        "05-ROADMAP-RECONCILIATION.md #3 COMPLETE [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "assets/img",
+        "data/recipes*.json",
+        "js/ui/views/home.js"
+      ],
+      "affectedRoutes": [
+        "#/",
+        "#/receptek"
+      ],
+      "userProblem": "A fotók stílusa vegyes, a legnagyobb konyha szinte fotó nélküli.",
+      "proposedSolution": "Stílus-útmutató; a kezdőlap hero-i és sínek csak PREMIUM/ACCEPTABLE képekből; a 20 LOW_QUALITY csere; bővítés új, szabad vagy saját fotókkal a fitnesz-receptekhez.",
+      "expectedBenefit": "Egységesebb, hitelesebb vizuális réteg.",
+      "dependencies": [
+        "SPH-0036"
+      ],
+      "estimatedComplexity": "XL",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A hero-ban csak PREMIUM/ACCEPTABLE kép szerepel (teszt a hero-lista osztályaira).",
+        "A fitnesz-konyha fotólefedettsége >= 25%."
+      ],
+      "requiredTests": [
+        "unit: hero-kép-lista",
+        "vizuális"
+      ],
+      "screenshotReferences": [
+        "screenshots/12-image-premium-sample.webp",
+        "screenshots/12-image-low-quality.webp",
+        "screenshots/positioning/home-focus-fitnesz-390.webp"
+      ],
+      "roadmapReferences": [
+        "12§1,§4",
+        "05#3",
+        "16:STR-17"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0089",
+      "slug": "lowq-images",
+      "title": "20 LOW_QUALITY és 21 alacsony felbontású kép cseréje",
+      "category": "content-visual",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "12-IMAGE-AUDIT.md §2, §4: 20 LOW_QUALITY (életlen: americano, jeges-proteinkave, cosmopolitan, french-75…), 21 kép <800 px [VERIFIED]",
+        "screenshots/12-image-low-quality.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "assets/img",
+        "data/recipes*.json",
+        "data/drinks*.json"
+      ],
+      "affectedRoutes": [
+        "#/bar",
+        "#/receptek"
+      ],
+      "userProblem": "Életlen vagy kicsi képek rontják a prémium benyomást a nagy felületeken.",
+      "proposedSolution": "Csere jobb forrásképre vagy eltávolítás; a 960 px alatti képek ne kerüljenek hero-ba.",
+      "expectedBenefit": "Egységesebb képminőség.",
+      "dependencies": [],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A 20 kép cserélve vagy eltávolítva; a hero-ban nincs <800 px kép."
+      ],
+      "requiredTests": [
+        "unit: kép-metaadat"
+      ],
+      "screenshotReferences": [
+        "screenshots/12-image-low-quality.webp"
+      ],
+      "roadmapReferences": [
+        "12§4",
+        "16:STR-17"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0090",
+      "slug": "orphan-duplicate-images",
+      "title": "Árva kép törlése és a caprese duplikált kép feloldása",
+      "category": "data-hygiene",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "12-IMAGE-AUDIT.md §2: caprese-csirke és caprese-nyars azonos md5; árva ital-uborkas-limonade.webp [VERIFIED]",
+        "data_audit.json img_orphans [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "assets/img",
+        "data/recipes-extra.json",
+        "tests/core.test.mjs"
+      ],
+      "affectedRoutes": [
+        "#/recept/caprese-csirke",
+        "#/recept/caprese-nyars"
+      ],
+      "userProblem": "Két különböző recept ugyanazt a fotót mutatja; árva fájl növeli a repót.",
+      "proposedSolution": "A duplikáció-teszt kiterjesztése tartalom-hash-re; az egyik caprese kép eltávolítása/cseréje; az árva fájl törlése.",
+      "expectedBenefit": "Tisztább adat.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A teszt md5-alapon is buktat azonos képfájlt két rekordon.",
+        "Nincs árva képfájl."
+      ],
+      "requiredTests": [
+        "unit: kép md5"
+      ],
+      "screenshotReferences": [
+        "screenshots/12-image-wrong-dish-duplicate.webp"
+      ],
+      "roadmapReferences": [
+        "12§2",
+        "16:STR-17",
+        "15:QW-36"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0091",
+      "slug": "ingredient-id-babérlevel",
+      "title": "Az ékezetes alapanyag-azonosító (babérlevel) kivezetése aliasszal",
+      "category": "data-hygiene",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "10-DATA-ARCHITECTURE.md §4: az egyetlen eltérés az [a-z0-9-]+ formától; data_audit.json ing_id_pattern_bad [\"babérlevel\"] [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/ingredients.json",
+        "data/ingredient-notes.json",
+        "data/aliases.json (új)"
+      ],
+      "affectedRoutes": [
+        "#/kamra"
+      ],
+      "userProblem": "Az ékezetes azonosító URL-ekben, exportban és tesztekben hibaforrás.",
+      "proposedSolution": "Új azonosító babérlevél → babarlevel, alias a régire; a mentések az alias-táblával feloldódnak.",
+      "expectedBenefit": "Egységes azonosító-forma.",
+      "dependencies": [
+        "SPH-0004"
+      ],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Az ing_id_pattern_bad lista üres; a régi azonosítóval mentett kamra feloldódik."
+      ],
+      "requiredTests": [
+        "unit: alias"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "10§4",
+        "16:STR-01"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0092",
+      "slug": "readme-positioning",
+      "title": "README és app ugyanazt mondja (a README első mondata még a régi étkezéstervező)",
+      "category": "docs",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "01-PRODUCT-AUDIT.md észrevétel 1: README.md 1. sor vs. home-390.png [VERIFIED]",
+        "README.md:1 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "README.md"
+      ],
+      "affectedRoutes": [
+        "–"
+      ],
+      "userProblem": "Az első találkozás (README, store-leírás) más terméket ígér, mint az app.",
+      "proposedSolution": "A README első bekezdése a 01-es dokumentum pozicionálási mondata szerint; a funkciólista és a képernyőképek frissítése.",
+      "expectedBenefit": "Következetes termékígéret.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A README első mondata a jóváhagyott pozicionálást tartalmazza."
+      ],
+      "requiredTests": [
+        "szöveg-lektorálás"
+      ],
+      "screenshotReferences": [
+        "screenshots/positioning/home-390.webp"
+      ],
+      "roadmapReferences": [
+        "01#1",
+        "16:STR-18",
+        "15:QW-37"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0093",
+      "slug": "fraunces-decision",
+      "title": "Fraunces serif: használat vagy eltávolítás (126 KB, ~16 elemen látszik)",
+      "category": "typography",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-005: 126 KB (2 woff2), ~16 mért elemen jelenik meg [VERIFIED]",
+        "src/css/00-tokens.css:5-8 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/00-tokens.css",
+        "src/css/40-cards-home.css",
+        "assets/fonts"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "Egy nehéz betűtípus, amely alig látszik; a típus-hierarchia nem használja ki.",
+      "proposedSolution": "Döntés: display/h1 szinten következetes használat a 02 §3.1 skála szerint, vagy eltávolítás (−126 KB).",
+      "expectedBenefit": "Tudatos tipográfia vagy kisebb letöltés.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A Fraunces vagy minden h1/display szinten szerepel, vagy a font nincs betöltve."
+      ],
+      "requiredTests": [
+        "vizuális",
+        "perf: betűtípus-kérések"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "02#VF-005",
+        "16:STR-08",
+        "15:QW-38"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0094",
+      "slug": "contrast-faint",
+      "title": "A „--faint\" és az accent szöveg-használatának szabályozása világos témán",
+      "category": "accessibility",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-007: --faint 3,04:1, accent #d85d39 a háttéren 3,60:1, fehér az accent-en 3,79:1; a tools/contrast.py nem ellenőrzi [VERIFIED]",
+        "src/css/00-tokens.css:12,16 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/00-tokens.css",
+        "tools/contrast.py"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "Kis szövegek alacsony kontraszttal (WCAG 1.4.3 4,5:1 alatt) használhatók.",
+      "proposedSolution": "--faint csak ikonra/nem-szövegre; szöveghez --muted; a contrast.py bővítése a faint/accent párokra és tiltás szövegen.",
+      "expectedBenefit": "Kontraszt-biztos szövegek.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A contrast.py minden szöveges párra >= 4,5:1; a faint nincs szöveg-osztályban."
+      ],
+      "requiredTests": [
+        "tools/contrast.py"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "02#VF-007",
+        "16:STR-26",
+        "15:QW-39"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0095",
+      "slug": "a11y-headings-landmarks",
+      "title": "Címsor-sorrend (Élmények) és egyedi régió-nevek (Pro)",
+      "category": "accessibility",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "13-ACCESSIBILITY-AUDIT.md A4 (heading-order, #/elmeny), A5 (landmark-unique, #/pro) [VERIFIED]",
+        "screenshots/elmeny/390x844/light-full.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/views/studios.js"
+      ],
+      "affectedRoutes": [
+        "#/elmeny",
+        "#/pro"
+      ],
+      "userProblem": "Képernyőolvasós navigációs zavar két oldalon.",
+      "proposedSolution": "h2 az Élmények kártyacsoportok előtt; a Pro táblázatok egyedi aria-label-t kapnak.",
+      "expectedBenefit": "Kisebb a11y-adósság.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "axe heading-order és landmark-unique 0 találat."
+      ],
+      "requiredTests": [
+        "axe"
+      ],
+      "screenshotReferences": [
+        "screenshots/elmeny/390x844/light-full.webp"
+      ],
+      "roadmapReferences": [
+        "13#A4",
+        "13#A5",
+        "16:STR-26",
+        "15:QW-40"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0096",
+      "slug": "a11y-tabbar-font",
+      "title": "Mobil tabsor-feliratok 11 px-ről legalább 12 px-re",
+      "category": "accessibility",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "13-ACCESSIBILITY-AUDIT.md A6; src/css/30-shell.css:14 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/30-shell.css"
+      ],
+      "affectedRoutes": [
+        "mobil minden oldal"
+      ],
+      "userProblem": "Apró feliratok kisebb látású felhasználóknak.",
+      "proposedSolution": "font-size >= 12 px, a feliratok rövidítése, hogy beférjenek 320 px-en.",
+      "expectedBenefit": "Jobb olvashatóság.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A tabsor feliratai >= 12 px; 320 px-en nem csonkul."
+      ],
+      "requiredTests": [
+        "vizuális 320 px"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "13#A6",
+        "16:STR-26",
+        "15:QW-41"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0097",
+      "slug": "a11y-forced-colors-alt",
+      "title": "forced-colors/prefers-contrast támogatás és informatív képleírás (alt) mező",
+      "category": "accessibility",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "missing",
+      "maturityLevel": 0,
+      "evidenceStatus": "INFERRED",
+      "evidence": [
+        "13-ACCESSIBILITY-AUDIT.md §4, §5#7–8: forced-colors nincs a stíluslapokban; a képek alt=\"\" [VERIFIED/INFERRED]",
+        "12-IMAGE-AUDIT.md §2: nincs alt mező [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/*.css",
+        "data/recipes*.json"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "Windows nagy kontrasztnál elveszhet a fókusz/keret; a képek információ nélküliek képernyőolvasónak.",
+      "proposedSolution": "@media (forced-colors: active) szabályok; a hero-képeknek rövid alt (szerkesztett adatmező), a kártyákon marad dekoratív.",
+      "expectedBenefit": "Szélesebb körű hozzáférhetőség.",
+      "dependencies": [
+        "SPH-0022"
+      ],
+      "estimatedComplexity": "M",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Forced-colors módban minden interaktív elem látható szegélyt kap (kézi teszt).",
+        "A hero-képeknek alt-ja van az adatmodellben."
+      ],
+      "requiredTests": [
+        "kézi teszt: Windows High Contrast (NOT_VERIFIED eddig)"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "13§5#7-8",
+        "16:STR-26"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0098",
+      "slug": "copy-fixes",
+      "title": "Mikroszöveg-javítások (tükörfordítások, E/1, fejlesztői szóhasználat)",
+      "category": "content-copy",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "03-UX-AUDIT.md §5.3–5.4: „Fogyaszd felelősséggel.\", „Segíts megmenteni ezt az ételt.\", „Nem fér bele a profilodba.\", „A menüt elmentettem.\", „Szerver nincs bekötve\" [VERIFIED/INFERRED]",
+        "js/ui/app.js:731; js/ui/views/ai.js:15; js/ui/app.js:472 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/views/ai.js",
+        "js/ui/cloud-studio.js"
+      ],
+      "affectedRoutes": [
+        "több"
+      ],
+      "userProblem": "Idegenül ható vagy fejlesztői megfogalmazások rontják a hangot.",
+      "proposedSolution": "A 03 §5.3 javaslatai szerinti szövegcserék és hibaüzenetek javítási útmutatóval; anyanyelvi lektor.",
+      "expectedBenefit": "Egységes, természetes magyar hang.",
+      "dependencies": [],
+      "estimatedComplexity": "XS",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A 03 §5.3 felsorolt szövegei lecserélve; lektor jóváhagyta."
+      ],
+      "requiredTests": [
+        "szöveg-lektorálás"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "03§5.3",
+        "16:STR-18",
+        "15:QW-42"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0099",
+      "slug": "photo-topic-mismatch",
+      "title": "Oldalfejléc-fotók témához igazítása (Kamra: babsaláta, Profil: zabkása, Élmények: salátatál)",
+      "category": "visual",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-013 [VERIFIED]",
+        "screenshots/kamra/390x844/light.webp; screenshots/profil/390x844/light-full.webp; screenshots/elmeny/390x844/light-full.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/views/studios.js",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/kamra",
+        "#/profil",
+        "#/elmeny"
+      ],
+      "userProblem": "A fejléc-fotók nem a tartalomhoz illenek.",
+      "proposedSolution": "Témához illő (polcos kamra, tányér, vendégasztal) fotó vagy tipográfiai fejléc; csak a PREMIUM osztályból.",
+      "expectedBenefit": "Hihetőbb vizuális réteg.",
+      "dependencies": [
+        "SPH-0088"
+      ],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A Kamra, Profil és Élmények fejléce témához illő vagy fotó nélküli."
+      ],
+      "requiredTests": [
+        "vizuális"
+      ],
+      "screenshotReferences": [
+        "screenshots/elmeny/390x844/light-full.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-013",
+        "16:STR-17"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0100",
+      "slug": "emoji-vs-icons",
+      "title": "Emoji és vonalikon keveredésének megszüntetése; favicon 16/32 px",
+      "category": "visual",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-006 (emoji + Lucide), VF-017 (favicon 32 px-en elmosódik) [VERIFIED]",
+        "icons/favicon-32.png; src/shell.html:5 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "js/ui/app.js",
+        "js/ui/icons.js",
+        "icons/"
+      ],
+      "affectedRoutes": [
+        "#/naplo",
+        "#/profil",
+        "#/kamra"
+      ],
+      "userProblem": "Platformfüggő megjelenés, levágott emoji-glyphek; a favicon nem olvasható.",
+      "proposedSolution": "Egységes ikonkészlet a felületi elemekre (az alapanyag-emoji megmaradhat jelölőként, ha tudatos); egyszerűsített 16/32 px favicon.",
+      "expectedBenefit": "Következetes vizuális nyelv.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A felületi elemeken nincs emoji; a favicon 32 px-en felismerhető."
+      ],
+      "requiredTests": [
+        "vizuális"
+      ],
+      "screenshotReferences": [
+        "screenshots/naplo/390x844/light-full.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-006",
+        "02#VF-017",
+        "16:STR-08"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0101",
+      "slug": "sauces-real-content",
+      "title": "Szószkönyvtár valódi szószrecepttel (ma 18 szószos étel)",
+      "category": "content",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 2,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "04-FUNCTIONAL-AUDIT.md F41: nem külön szószrecept, hanem szószos ételek; 05-ROADMAP-RECONCILIATION.md #45 REPLACE [VERIFIED]",
+        "js/ui/app.js:1037 [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "data/recipes-extra.json",
+        "js/ui/app.js"
+      ],
+      "affectedRoutes": [
+        "#/sauces"
+      ],
+      "userProblem": "A „Szószkönyvtár\" nem szószokat tartalmaz.",
+      "proposedSolution": "Valódi szószrecept-kategória (alap- és kísérő szószok), a Receptek kollekciója.",
+      "expectedBenefit": "A cím és a tartalom egyezik.",
+      "dependencies": [
+        "SPH-0046"
+      ],
+      "estimatedComplexity": "L",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "Legalább 30 szószrecept külön kollekcióban."
+      ],
+      "requiredTests": [
+        "unit: katalógus"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "05#45",
+        "16:STR-18"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0102",
+      "slug": "sw-image-lru",
+      "title": "Képgyorsítótár korlátja (LRU, max N MB)",
+      "category": "pwa",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "INFERRED",
+      "evidence": [
+        "14-PERFORMANCE-AUDIT.md §5: a képgyorsítótárnak nincs felső korlátja; ma <= ~18 MB [INFERRED a kódból]",
+        "sw.js [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "sw.js",
+        "build.py"
+      ],
+      "affectedRoutes": [
+        "minden"
+      ],
+      "userProblem": "Több ezer képnél a gyorsítótár korlátlanul nő.",
+      "proposedSolution": "LRU-kiürítés 60–100 MB felett.",
+      "expectedBenefit": "Biztonságos tárhelyhasználat.",
+      "dependencies": [],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "A gyorsítótár mérete a korlát alatt marad szintetikus 2000 képes teszten."
+      ],
+      "requiredTests": [
+        "offline: SW teszt"
+      ],
+      "screenshotReferences": [],
+      "roadmapReferences": [
+        "14§5",
+        "16:STR-27",
+        "15:QW-43"
+      ],
+      "quickWin": true,
+      "isNewFeature": false
+    },
+    {
+      "id": "SPH-0103",
+      "slug": "home-1440-right-column",
+      "title": "Kezdőlap: 1440 px-en üres jobb oszlop és 320 px-es fold",
+      "category": "layout",
+      "priority": "P4",
+      "severity": "low",
+      "currentStatus": "works_with_gaps",
+      "maturityLevel": 3,
+      "evidenceStatus": "VERIFIED",
+      "evidence": [
+        "visual-findings.json VF-018: a jobb oszlop a „Mai egyenleg\" alatt üres; 320x568-on a CTA a fold alatt [VERIFIED]",
+        "screenshots/fooldal/1440x900/light.webp; screenshots/fooldal/320x568/light.webp [VERIFIED]"
+      ],
+      "affectedFiles": [
+        "src/css/40-cards-home.css",
+        "js/ui/views/home.js"
+      ],
+      "affectedRoutes": [
+        "#/"
+      ],
+      "userProblem": "Asztali nézeten kihasználatlan terület; kis telefonon a fő akció nem látszik.",
+      "proposedSolution": "A jobb oszlopba Folytatás/Mai terv/Víz kártyák; 320 px-en kompaktabb hero.",
+      "expectedBenefit": "Jobb helykihasználás.",
+      "dependencies": [
+        "SPH-0015"
+      ],
+      "estimatedComplexity": "S",
+      "technicalRisk": "low",
+      "acceptanceCriteria": [
+        "1440 px-en a jobb oszlop nem üres; 320x568-on a CTA a fold fölött."
+      ],
+      "requiredTests": [
+        "vizuális 320/1440"
+      ],
+      "screenshotReferences": [
+        "screenshots/fooldal/1440x900/light.webp",
+        "screenshots/fooldal/320x568/light.webp"
+      ],
+      "roadmapReferences": [
+        "02#VF-018",
+        "16:STR-05"
+      ],
+      "quickWin": false,
+      "isNewFeature": false
+    }
+  ]
+}

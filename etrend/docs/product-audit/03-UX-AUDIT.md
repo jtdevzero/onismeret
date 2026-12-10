@@ -18,10 +18,10 @@ Bizonyíték-konvenciók: a képernyőképek relatív útvonala a `product-audit
 ### 2.1 A jelenlegi struktúra (VERIFIED: `js/ui/nav.js`, `js/ui/app.js:1044-1096`)
 
 - **9 terület + Profil** (`AREAS`, `nav.js:6-28`): Felfedezés, Tervezés, Konyha, AI-séf (ezek a mobil tabok), Élmények, Bár, Akadémia, Professional, Közösség, Profil.
-- **Mobil:** 4 tab + „Még” gomb (`buildTabbar`, `nav.js:33-36`); a „Még” lap 9 csempét mutat (Élmények, Bár, Akadémia, Professional, Közösség, Profil, Táplálkozás, Bevásárlás, Funkciótérkép) és egy témaváltót (`buildMore`, `nav.js:46-52`). Képernyőkép: `screenshots/ux/wf18-more-open.png`.
+- **Mobil:** 4 tab + „Még” gomb (`buildTabbar`, `nav.js:33-36`); a „Még” lap 9 csempét mutat (Élmények, Bár, Akadémia, Professional, Közösség, Profil, Táplálkozás, Bevásárlás, Funkciótérkép) és egy témaváltót (`buildMore`, `nav.js:46-52`). Képernyőkép: `screenshots/ux/wf18-more-open.webp`.
 - **Mobil almenü nincs:** az almenüt (`sub`) csak az asztali oldalsáv rendereli, és csak az aktív területnél (`buildSidebar`, `nav.js:38-44`). Mobilon egy területen belül a testvéroldalakhoz csak az oldalakba ágyazott linkek vezetnek.
 - **Appbar:** Keresés ikon (`#/receptek?kereses`), témaváltó, Profil (`app.js:71-80`).
-- **Asztal:** oldalsáv minden területtel, az aktív terület almenüjével (`screenshots/ux/wfD-desktop-kitchen.png`).
+- **Asztal:** oldalsáv minden területtel, az aktív terület almenüjével (`screenshots/ux/wfD-desktop-kitchen.webp`).
 - **Útvonalak:** 41 `ROUTES`-kulcs + `#/recept/<id>`. Közülük 18 útvonal címe (document.title / h1) angol, lásd 5. szakasz.
 
 ### 2.2 Útvonal-leltár és elérhetőség (VERIFIED, `crawl.json`)
@@ -73,7 +73,7 @@ Az „Elérés” oszlop a legkevesebb koppintás a kezdőlaptól (globális mob
 - **Legnagyobb mélység: 3 koppintás** a kezdőlaptól, tehát az útvonalak nem „mélyek”. A gond a **felfedezhetőség**: a Receptek, az Országmenük, a Magazin, a Bevásárlás-optimalizáló, a Recipe Remix, a Szakácskönyvek mobilon nincs a tab-sávban és nincs „Még” csempe; a Receptek csak a keresés ikonon vagy egy kezdőlapi szekció-linken át érhető el.
 - **Árva oldal:** `#/academy` (0 bejövő link, nincs menüben); `#/vendegmenu/<ország>` feltételesen elérhető. Kvázi-árva (csak a Funkciótérképről mobilon): `#/magazin`, `#/shoppingoptimizer`, `#/remix`.
 - **Holt kód:** `viewPremiumLab()` (`app.js:872`) nincs bekötve a `ROUTES`-ba; régi stúdiócímkéket (Cocktail Lab, Party & Hosting, Fitness Kitchen) hordoz (VERIFIED: nincs hivatkozás).
-- **Zsákutcák (VERIFIED):** (a) a főzés „Kész” gombja után a felhasználó a receptoldalon marad, nincs naplózási vagy következő lépés felajánlás (wf14); (b) a Szerveres stúdió összes gombja letiltva („Az éles SPARHELT-szerver még nincs bekötve”), az AI-séf mégis ide irányít a szabad szöveges kérdésekhez (wf19); (c) a Date Night két linkből áll, a Restaurant at Home eredménye sehová nem menthető (wf17); (d) az üres bevásárlólista „Ugrás a heti tervhez” linkje a kezdőlapra (`#/`) visz a tervoldal helyett (`app.js:797`, wf09, `screenshots/ux/wf09-list-empty-link-result.png`).
+- **Zsákutcák (VERIFIED):** (a) a főzés „Kész” gombja után a felhasználó a receptoldalon marad, nincs naplózási vagy következő lépés felajánlás (wf14); (b) a Szerveres stúdió összes gombja letiltva („Az éles SPARHELT-szerver még nincs bekötve”), az AI-séf mégis ide irányít a szabad szöveges kérdésekhez (wf19); (c) a Date Night két linkből áll, a Restaurant at Home eredménye sehová nem menthető (wf17); (d) az üres bevásárlólista „Ugrás a heti tervhez” linkje a kezdőlapra (`#/`) visz a tervoldal helyett (`app.js:797`, wf09, `screenshots/ux/wf09-list-empty-link-result.webp`).
 - **Rejtett funkciók (VERIFIED):** a bevásárlólista link a heti tervben a „Műveletek” lenyíló alatt van (`<details>`); a „Rendszer szerint” téma csak a Profilban érhető el; az adatmentés/visszatöltés a 44 984 px hosszú Profil alján; a Recept „Link másolása” gombja a 3 853 px hosszú receptoldal legalján; a Kedvencek csak szűrőgombként létezik a Receptek oldalon (nincs önálló belépő); a szűrők alapból összecsukottak.
 
 ### 2.3 Duplikált belépési pontok (VERIFIED, `crawl.json`)
@@ -97,7 +97,7 @@ A számok koppintások a kezdőlapról indulva, görgetés nélkül; „m” = a
 | Feladat | Ma | Megjegyzés |
 |---|---|---|
 | Főzés indítása az ajánlott receptből | 1 (m) | A hero gombja; másik ajánlat +1 |
-| „Mit főzzek ma?” gyorslinkről válasz | 2 (m) | A link csak kitölti a beviteli mezőt („mit fozzek”, ékezet nélkül), nem küldi el: +1 „Küldés” (`home.js:53`, `ai.js:84`, `screenshots/ux/wf19-ai-from-home.png`) |
+| „Mit főzzek ma?” gyorslinkről válasz | 2 (m) | A link csak kitölti a beviteli mezőt („mit fozzek”, ékezet nélkül), nem küldi el: +1 „Küldés” (`home.js:53`, `ai.js:84`, `screenshots/ux/wf19-ai-from-home.webp`) |
 | Recept keresése névre | 3 (b) | ikon (1), mező megérintése (2), gépelés (3); az ikon után a fókusz a `main`-en van, nem a mezőn (m) |
 | Heti terv automatikus kitöltése | 2 (m) | Tervezés tab + „Töltsd ki a hetet” |
 | Bevásárlólista megnyitása a tervből | 3 (m) | Műveletek → Bevásárlólista; a kezdőlap gyorslinkjével 1 |
@@ -124,7 +124,7 @@ A számok koppintások a kezdőlapról indulva, görgetés nélkül; „m” = a
 | N5 | **Két időzítő-rendszer** (főzőmód: tartós, egy darab; konyhai időzítők: memóriában, több) nincs összekötve. | Magas | wf13, `app.js:892`, `app.js:1184` |
 | N6 | A főzés befejezése után nincs „Naplózom / Megettem / Értékelem” lépés; a megfőzött étel nem kerül a naplóba. | Közepes | wf14 |
 | N7 | A **Folytatás** (félbehagyott főzés) csak a Konyha oldalon jelenik meg, a kezdőlapon nem. | Közepes | wf12, wf25 |
-| N8 | **Üres állapot hibás linkje** és félrevezető szöveg: lista üres → „Ugrás a heti tervhez” a kezdőlapra visz; Konyha: üres tervnél „A heti tervhez minden megvan”. | Közepes | wf09, `screenshots/ux/wfD-desktop-kitchen.png` |
+| N8 | **Üres állapot hibás linkje** és félrevezető szöveg: lista üres → „Ugrás a heti tervhez” a kezdőlapra visz; Konyha: üres tervnél „A heti tervhez minden megvan”. | Közepes | wf09, `screenshots/ux/wfD-desktop-kitchen.webp` |
 | N9 | **A heti terv sablon, nem naptár** (hétfő…vasárnap, hétről hétre ismétlődik); a „Hónap” nézet ugyanezt mutatja. A „Tervhez adom: Csütörtök” minden csütörtökre vonatkozik. Ezt a UI nem mondja ki a tervbe tételkor. | Közepes | wf07, wf08, `app.js:111-119` (`monthView`) |
 | N10 | Az **adatmentés** a Profil alján, ~45 000 px-es oldalon; nincs horgony (`#/profil/izles` létezik, mentésre nem). | Közepes | wf21, wf23 |
 | N11 | A **keresés** csak a receptekben működik; nincs globális kereső (italok, leckék, alapanyagok külön listák). | Alacsony | wf02 |
@@ -204,7 +204,7 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Alapértelmezések (VERIFIED, `store.js:20-28`):** 2 fő („Én” 1,25×, „Társam” 1,00×), 2000 kcal, férfi, 35 év, 80 kg, 178 cm; ezek a Mai egyenleg widgetben „napi célként” jelennek meg, mintha a felhasználó állította volna be.
 - **Mobil:** nincs vízszintes túlcsordulás; a kezdőlap tab-sávja olvasható.
 - **Javaslat (PROPOSED):** kihagyható 2 lépéses „Kik főznek? / Mit kerülsz?” első indításkor; az alapértelmezett adagok kimondása a hero mellett („2,25 adag – módosítás”).
-- **Bizonyíték:** `screenshots/ux/wf01-home-top.png`, `wf01-home-scrolled.png`, `wf01-first-cook.png`.
+- **Bizonyíték:** `screenshots/ux/wf01-home-top.webp`, `wf01-home-scrolled.png`, `wf01-first-cook.png`.
 
 #### wf02 – Recept keresése
 - **Kiinduló:** kezdőlap.
@@ -215,7 +215,7 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Adatmegmaradás:** a keresés a memóriában marad vissza-navigáció után (`queryKeptAfterBack: "csirke"`), újratöltéskor törlődik.
 - **Mobil:** jó; a találatok kártyák.
 - **Javaslat:** a `?kereses` paraméter fókuszálja a mezőt; globális kereső (receptek + italok + leckék, N11).
-- **Bizonyíték:** `screenshots/ux/wf02-search-csirke.png`, `wf02-search-empty.png`.
+- **Bizonyíték:** `screenshots/ux/wf02-search-csirke.webp`, `wf02-search-empty.png`.
 
 #### wf03 – Szűrés
 - **Kiinduló:** `#/receptek`.
@@ -227,7 +227,7 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Adatmegmaradás:** csak memóriában.
 - **Mobil:** a gombok 38 px magasak (77x38, 86x38, 113x40; 44 px alatt).
 - **Javaslat:** aktív szűrők összesítő sora „Törlés” gombbal; nyitott szűrőpanel kézi tömörítésig; görgetés-visszaállítás.
-- **Bizonyíték:** `screenshots/ux/wf03-filters-closed.png`, `wf03-filters-open.png`, `wf03-filters-applied.png`.
+- **Bizonyíték:** `screenshots/ux/wf03-filters-closed.webp`, `wf03-filters-open.png`, `wf03-filters-applied.png`.
 
 #### wf04 – Kedvenc mentése és visszakeresése
 - **Lépések:** recept megnyitása → „Mentés” → vissza a katalógushoz → „Kedvencek” szűrő.
@@ -236,7 +236,7 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Adatmegmaradás:** `favoriteRecipes` a `localStorage`-ban marad újratöltés után (VERIFIED).
 - **Mobil:** a „Kedvencek” szűrő 126x40.
 - **Javaslat:** „Kedvenc” felirat, „Gyűjteményeim” belépő (14. átfedés).
-- **Bizonyíték:** `screenshots/ux/wf04-fav-saved.png`, `wf04-fav-filter.png`.
+- **Bizonyíték:** `screenshots/ux/wf04-fav-saved.webp`, `wf04-fav-filter.png`.
 
 #### wf05 – Recept megnyitása
 - **Lépések:** kezdőlap hero cím → receptoldal.
@@ -245,13 +245,13 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Zavaró címke:** „Nehézség: Közepes/Könnyű” becslés (tooltip: „Becslés a lépésszámból és az időből”) – nem kimondott a kártyán.
 - **Adatmegmaradás:** –. **Mobil:** a fotó ~290 px a hajtás fölött.
 - **Javaslat:** rögzített akciósáv (Főzés / Terv / Lista) vagy a hozzávalók előrébb hozása; a tab-sáv ne takarjon akciót (alsó `padding`).
-- **Bizonyíték:** `screenshots/ux/wf05-recipe-top.png`, `wf05-recipe-mid.png`, `wf24-offline-recipe.png` (ugyanaz az elrendezés).
+- **Bizonyíték:** `screenshots/ux/wf05-recipe-top.webp`, `wf05-recipe-mid.png`, `wf24-offline-recipe.png` (ugyanaz az elrendezés).
 
 #### wf06 – Adag módosítása
 - **Tényleges:** kiindulás „2,25 adag” (2 főből: 1,25+1,00), a stepper ±0,25. **8 koppintás** 2,25 → 4,25; a mennyiségek helyesen skálázódnak (416 g → 786 g). A lépésszövegek adagja nem változik (statikus szöveg). Az adagszám újratöltés után visszaáll 2,25-re.
 - **Interakció:** 9. **Zavaró:** „2,25 adag” magyarázat nélkül; a „Kevesebb adag / Több adag” felirat csak aria-label.
 - **Javaslat:** számmező vagy gyors választók (1, 2, 4, 6); „2 fő” felirat „2,25 adag” helyett (a háztartási szorzó magyarázva).
-- **Bizonyíték:** `screenshots/ux/wf06-servings-8taps.png`, `app.js:1250` (`serv`).
+- **Bizonyíték:** `screenshots/ux/wf06-servings-8taps.webp`, `app.js:1250` (`serv`).
 
 #### wf07 – Recept tervbe tétele
 - **Lépések:** „Tervhez adom” → párbeszéd (Nap, Étkezés) → „Hozzáadás a heti tervhez”.
@@ -259,7 +259,7 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Interakció:** 3. **Zavaró címkék:** „Tervhez adom” (gomb) / „Tervhez adás” (párbeszéd címe) / „Hozzáadás a heti tervhez” (gomb) / „Tervbe teszem” (kezdőlap) / „bekerült a mai tervbe” (toast) – öt megfogalmazás ugyanarra.
 - **Felesleges döntés:** a nap neve (hétfő…vasárnap) **minden hétre** ismétlődik (N9); ezt a párbeszéd nem mondja ki.
 - **Adatmegmaradás:** igen. **Mobil:** rendben.
-- **Bizonyíték:** `screenshots/ux/wf07-planadd-dialog.png`, `wf07-plan-after-add.png`.
+- **Bizonyíték:** `screenshots/ux/wf07-planadd-dialog.webp`, `wf07-plan-after-add.png`.
 
 #### wf08 – Heti terv összeállítása
 - **Kiinduló:** üres terv (28 „Választás” hely).
@@ -269,7 +269,7 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Zavaró:** „Töltsd ki a hetet” jó, de a „Műveletek” általános; a „Hónap” nézet nem hónap.
 - **Adatmegmaradás:** 28 hely újratöltés után (VERIFIED).
 - **Mobil:** Áthelyezés ikon 36x44, Hónap gomb 68x38 (kicsi).
-- **Bizonyíték:** `screenshots/ux/wf08-plan-empty.png`, `wf08-plan-auto.png`, `wf08-plan-move-dialog.png`, `wf08-plan-month.png`.
+- **Bizonyíték:** `screenshots/ux/wf08-plan-empty.webp`, `wf08-plan-auto.png`, `wf08-plan-move-dialog.png`, `wf08-plan-month.png`.
 
 #### wf09 – Bevásárlólista
 - **Lépések:** üres lista → „Ugrás a heti tervhez” → terv kitöltése → Műveletek → Bevásárlólista.
@@ -278,7 +278,7 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Zavaró címke:** „Amit erre a hétre venni kell” (h1) vs menü „Bevásárlólista”.
 - **Adatmegmaradás:** a lista a tervből számolt; a pipák külön (`S.checked`).
 - **Javaslat:** az üres állapot `#/terv` linkkel és „Töltsd ki a hetet” gombbal.
-- **Bizonyíték:** `screenshots/ux/wf09-list-empty.png`, `wf09-list-empty-link-result.png`, `wf09-list-filled.png`.
+- **Bizonyíték:** `screenshots/ux/wf09-list-empty.webp`, `wf09-list-empty-link-result.png`, `wf09-list-filled.png`.
 
 #### wf10 – Kamra kezelése
 - **Tényleges:** az oldal 1000 jelölőnégyzetet renderel 10 kategóriában (45 774 px); a keresés szűr; jelölés után megjelenik tételenként gramm és lejárati dátum mező. 4 névre keresett alapanyag (csirkemell, tojás, paradicsom, hagyma első találata) bejelölése után az „Ebből főzhetsz” 8 receptet ajánl, **köztük olyat, amelynek a fő alapanyaga hiányzik** (pl. „Mustáros lazac…: Hiányzik: Lazacfilé, Csiperkegomba”) – az „Ebből főzhetsz” cím és a „Hiányzik” sor ellentmond. Nincs tömeges bevitel vagy „alapkészlet” sablon. „Kamra ürítése” **megerősítés nélkül** töröl (`app.js:1252`, nincs `confirm`, nincs visszavonás).
@@ -286,13 +286,13 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Zavaró címkék:** „Kamra” / „Mi van otthon?” / „Smart Fridge · Készletáttekintés” / „Hűtőkészlet” / „Kamra és hűtő”; „Konyhai stúdiók” gomb (a holt `viewPremiumLab` címe) a Funkciótérképre mutat.
 - **Mobil:** a jelölőnégyzet 22x22, de a címke-felület 358x44 (a koppintható terület rendben, wf11 mérés).
 - **Adatmegmaradás:** `S.pantry` (VERIFIED, 3 tétel mentve).
-- **Bizonyíték:** `screenshots/ux/wf10-pantry-top.png`, `wf10-pantry-search.png`, `wf10-pantry-recommend.png`.
+- **Bizonyíték:** `screenshots/ux/wf10-pantry-top.webp`, `wf10-pantry-search.png`, `wf10-pantry-recommend.png`.
 
 #### wf11 – Bevásárlás kipipálása
 - **Tényleges:** 2 tétel kipipálva → „2 / 69 tétel a kosárban”, `is-done` stílus, a pipák újratöltés után megmaradnak; a sorrend nem változik. Címke-felület 358x44.
 - **Interakció:** 2. **Hibák:** nincs. **Zavaró:** „kosárban” a pipa jelentésére (ide: „megvettem”); „Pipák törlése” bizalmas stílus.
 - **Mobil:** kényelmes; a lista hosszú (9 823 px), **rögzített folyamatjelző** nincs (NOT_VERIFIED, nem találtam).
-- **Bizonyíték:** `screenshots/ux/wf11-list-checked.png`.
+- **Bizonyíték:** `screenshots/ux/wf11-list-checked.webp`.
 
 #### wf12 – Főzési mód
 - **Tényleges:** teljes képernyős párbeszéd, szegmentált folyamatjelző, nagy lépés-szöveg, előre kitöltött időzítő (a lépés szövegéből vagy 5 perc), „Következő” 56 px magas nagy gomb, „Összes hozzávaló” lenyíló, eszközök: Felolvasás / Leállítás / Hangparancs / Ébren tartás. A bezárás (X) megőrzi a piszkozatot (`cookDraft.index=1`). Folytatás: Konyha oldalon („Aktív főzés / Főzés folytatása”), **a kezdőlapon nincs**.
@@ -300,7 +300,7 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Zavaró:** „Leállítás” (mit állít le? a felolvasást); „Hangparancs”, „Ébren tartás” kiegészítők magyarázat nélkül; a lépés mellett nem látszik az adag/hozzávaló összefoglaló, csak a lenyílóban.
 - **Mobil:** jó, a legjobb képernyő a teszt során.
 - **Javaslat:** „Leállítás” → „Felolvasás leállítása”; Folytatás a kezdőlapra.
-- **Bizonyíték:** `screenshots/ux/wf12-cook-step1.png`, `wf12-cook-step2.png`, `wf12-kitchen-resume.png`.
+- **Bizonyíték:** `screenshots/ux/wf12-cook-step1.webp`, `wf12-cook-step2.png`, `wf12-kitchen-resume.png`.
 
 #### wf13 – Időzítők
 - **Tényleges:** a Konyha „5 perc” gombja elindít egy memóriabeli időzítőt (megjelenik az Időzítők oldalon is), az Időzítők oldalon név+perc+Indítás több időzítőt indít. **Újratöltés után az összes elvész** (`(üres)`; az oldal ezt kimondja: „A lap bezárásakor az időzítők elvesznek”). A főzőmód időzítője **külön, tartós rendszer** (`cookDraft.endsAt`), és **nem jelenik meg** az Időzítők oldalon (`timersPageShowsCookTimer: nem jelenik meg`). A receptlépés „N perces időzítő” gombja a memóriabeli rendszerbe ír. Lejáratkor **csak toast/szöveg**; hang, rezgés, Notification API nincs (`grep`: 0 találat).
@@ -309,14 +309,14 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Zavaró címkék:** „Chef Mode” kicker, „Főzési időzítők” / „Időzítők”.
 - **Mobil:** a gyorsgomb 89x36.
 - **Javaslat:** egy tartós, `endsAt` alapú szolgáltatás, hang/rezgés, globális mini-sáv (3. szakasz, 7. sor).
-- **Bizonyíték:** `screenshots/ux/wf13-kitchen.png`, `wf13-timers-two.png`, `wf13-cook-timer.png`.
+- **Bizonyíték:** `screenshots/ux/wf13-kitchen.webp`, `wf13-timers-two.png`, `wf13-cook-timer.png`.
 
 #### wf14 – Főzés befejezése
 - **Tényleges:** az utolsó lépésben „Kész” gomb; megnyomás után a párbeszéd bezárul, a `cookDraft` törlődik, a felhasználó a receptoldalon marad, **nincs naplózás-felajánlás, értékelés vagy következő lépés**; a napló üres (`log: {}`).
 - **Interakció:** 5 (3 lépéses receptnél). **Hiba (UX-zsákutca):** a „Megettem ma” gomb a receptoldal alján van, a „Kész” után nem emeli ki semmi.
 - **Zavaró:** „Kész” (a főzés vagy a napló kész?).
 - **Javaslat:** a „Kész” után kis lap: „Naplózod? / Értékeled? / Maradék a Készletbe?”.
-- **Bizonyíték:** `screenshots/ux/wf14-cook-last.png`, `wf14-after-done.png`.
+- **Bizonyíték:** `screenshots/ux/wf14-cook-last.webp`, `wf14-after-done.png`.
 
 #### wf15 – Napló
 - **Tényleges:** a napi gyűrű, makrók, víz; gyors bevitel („éttermi ebéd”, 750 kcal) → „1250 kcal maradt”; víz +1 pohár; az adat újratöltés után megmarad. A „Recept” fül egy **~1000 elemű natív legördülő** (kereshetetlen). Gyors bevitelnél a makrók 0 g-ként kerülnek mentésre (P/C/F nincs megadva).
@@ -324,13 +324,13 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Zavaró címkék:** nav „Táplálkozás”, title „Napló”, h1 „Mai napló”, kicker „Táplálkozás”; gombok „Naplózom” / „Megettem” / „Megettem ma”.
 - **Mobil:** „Gyors bevitel” fül 111x38.
 - **Javaslat:** kereshető választó a receptekhez; egy elnevezés („Napló”).
-- **Bizonyíték:** `screenshots/ux/wf15-log-top.png`, `wf15-log-entry.png`.
+- **Bizonyíték:** `screenshots/ux/wf15-log-top.webp`, `wf15-log-entry.png`.
 
 #### wf16 – Szakácskönyv
 - **Tényleges:** a szakácskönyv létrehozható (név + Létrehozás), recept hozzáadható egy ~1000 elemű legördülőből; a **receptoldalon nincs „Hozzáadás szakácskönyvhöz”** (VERIFIED: `recipePageHasCookbookButton: false`). Mobilon 3 koppintás távolság (Még → Közösség → Szakácskönyvek).
 - **Interakció:** 4. **Zavaró:** két párhuzamos mentési fogalom (Kedvencek vs Szakácskönyvek).
 - **Javaslat:** „Mentés gyűjteménybe” a receptoldalon (14. átfedés).
-- **Bizonyíték:** `screenshots/ux/wf16-cookbooks-empty.png`, `wf16-cookbook-added.png`.
+- **Bizonyíték:** `screenshots/ux/wf16-cookbooks-empty.webp`, `wf16-cookbook-added.png`.
 
 #### wf17 – Vacsora-esemény
 - **Útvonal A (Országmenük):** a menü a kezdőlap „Prémium menüsorok” szekcióján át érhető el (nem tab/Még) → „Menü mentése” → „Vendégmenü” (meghívó) → vendégszám → „Menülink másolása” (toast: „A menülink a vágólapra került.”); a vendégoldal menükártyát, italpárosítást és bevásárlólistát ad (13 alapanyag 6 főre). **Útvonal B (Date Night → Menütervezés → Restaurant at Home):** három legördülő + vendégszám → eredmény, **nem menthető**, nincs menükártya, nincs link.
@@ -338,25 +338,25 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Zavaró:** két párhuzamos eszköz ugyanarra a feladatra; „Vacsora otthon” (menü) vs „Restaurant at Home” (cím); toast „A menüt elmentettem.” E/1 (a rendszer beszél).
 - **Mobil:** a vendégkártya szövegsorai sűrűek („Kezdőfogás Caprese-nyársak” egy sorban, `wf17-guest-menu.png`) és az italgombok szövege duplázódik („Hibiszkuszos fizz” gomb + félkövér szöveg) – vizuális minőség, a 02/DESIGN fázis tárgya.
 - **Javaslat:** egy „Vendégvacsora” belépő (3. szakasz, 4–5. sor).
-- **Bizonyíték:** `screenshots/ux/wf17-more-sheet.png`, `wf17-menuk.png`, `wf17-menu-saved.png`, `wf17-guest-menu.png`, `wf17-datenight.png`, `wf17-etterem.png`.
+- **Bizonyíték:** `screenshots/ux/wf17-more-sheet.webp`, `wf17-menuk.png`, `wf17-menu-saved.png`, `wf17-guest-menu.png`, `wf17-datenight.png`, `wf17-etterem.png`.
 
 #### wf18 – Koktél keresése
 - **Tényleges:** Még → Bár → keresés „gin” → 60 ital (a keresés az összetevőkre is illeszkedik: „virgin” is „gin”-t tartalmaz → a 60 találat nem mind gin-alapú; a találat-relevancia NOT_VERIFIED) → ital megnyitása (Gin Tonic: 170 kcal, 13 g szénh., Naplózom/Mentés/Új kép). Az alaplista **600 kártyát lapozás nélkül** rendel (a receptek 24-esével lapoznak). A Home Bar (`#/homebar`) az „italalapokat” listázza ismétlődő, nem normalizált elemekkel (Campari / Campari és prosecco / Campari és vermut / alkoholmentes…) és **nem kapcsolódik a Kamra készletéhez** (`S.barStock` külön).
 - **Interakció:** 4. **Zavaró címkék:** „Bár” (menü) / „Itallap” (h1) / „Bar Studio” (kicker); „Kávé” / „Coffee Lab”; „Bulikalkulátor”.
 - **Javaslat:** lapozás vagy virtualizálás; „Mit tudok kikeverni a meglévőkből” a Készlet adataiból (JTBD 9, `07`).
-- **Bizonyíték:** `screenshots/ux/wf18-more-open.png`, `wf18-bar-search.png`, `wf18-drink-dialog.png`.
+- **Bizonyíték:** `screenshots/ux/wf18-more-open.webp`, `wf18-bar-search.png`, `wf18-drink-dialog.png`.
 
 #### wf19 – AI-séf
-- **Tényleges:** a kezdőlap „Mit főzzek ma?” gyorslinkje az AI-séf oldalra visz és a beviteli mezőt **„mit fozzek” szöveggel (ékezet nélkül, slug) tölti ki, de nem küldi el** (`screenshots/ux/wf19-ai-from-home.png`). A „Mi van a hűtőmben?” üres kamránál érthető választ ad és a Kamra felé terel. A szabad szöveg („mivel helyettesíthetem a tejfölt”) **működik** (alapanyag-helyettesítés a katalógusból). Ismeretlen kérdésre: „Erre a kérdésre a helyi receptmotor nem tud válaszolni… a szerveres AI-séf szükséges” + link. A **Szerveres stúdió összes gombja letiltva** („Az éles SPARHELT-szerver még nincs bekötve”, toast ugyanez).
+- **Tényleges:** a kezdőlap „Mit főzzek ma?” gyorslinkje az AI-séf oldalra visz és a beviteli mezőt **„mit fozzek” szöveggel (ékezet nélkül, slug) tölti ki, de nem küldi el** (`screenshots/ux/wf19-ai-from-home.webp`). A „Mi van a hűtőmben?” üres kamránál érthető választ ad és a Kamra felé terel. A szabad szöveg („mivel helyettesíthetem a tejfölt”) **működik** (alapanyag-helyettesítés a katalógusból). Ismeretlen kérdésre: „Erre a kérdésre a helyi receptmotor nem tud válaszolni… a szerveres AI-séf szükséges” + link. A **Szerveres stúdió összes gombja letiltva** („Az éles SPARHELT-szerver még nincs bekötve”, toast ugyanez).
 - **Interakció:** 3. **Átláthatóság:** az oldal kimondja, hogy „Helyi receptmotor… generatív AI a szerveres stúdióban” (jó). Ugyanakkor az **„AI-séf” név és az „AI” ikon a tab-sávban kiemelt helyen** (`tabbar-ai`) szabályalapú, nem generatív rendszert jelöl: elvárás-eltérés (INFERRED).
 - **Javaslat:** a gyorslink azonnal futtassa a „today” szándékot; a szerveres rész elrejtése, amíg nincs bekötve; az „AI” címke csak a szerveres módhoz.
-- **Bizonyíték:** `screenshots/ux/wf19-ai-from-home.png`, `wf19-ai-fridge-empty.png`, `wf19-ai-freetext.png`, `wf19-online-studio.png`, `wf19-online-result.png`.
+- **Bizonyíték:** `screenshots/ux/wf19-ai-from-home.webp`, `wf19-ai-fridge-empty.png`, `wf19-ai-freetext.png`, `wf19-online-studio.png`, `wf19-online-result.png`.
 
 #### wf20 – Megosztás
 - **Tényleges:** a lista „Megosztás” `navigator.share`-t használ (szimulált: cím „Bevásárlólista”, 3 356 karakter, kategóriák szerint csoportosítva), egyébként vágólapra másol (VERIFIED: a vágólap tartalma). A „Másolás” gomb külön. A recept „Link másolása” (`shareRecipe`) a receptoldal **legalján** van. A vendégmenü-link működik (wf17). A heti terv és a szakácskönyv **nem osztható**.
 - **Interakció:** 3. **Zavaró:** „Megosztás” és „Másolás” két gomb ugyanarra, ha a böngésző nem tud megosztani.
 - **Mobil:** a valódi rendszer-megosztólap NOT_VERIFIED (emulált `navigator.share`).
-- **Bizonyíték:** `screenshots/ux/wf20-recipe-share-buttons.png`.
+- **Bizonyíték:** `screenshots/ux/wf20-recipe-share-buttons.webp`.
 
 #### wf21 – Háztartási adatok
 - **Tényleges:** a Profil az appbar ikonjáról 1 koppintás; „Kik esznek?” a lap tetején (név, adagszorzó 0,25 lépésben, hozzáadás/törlés, max 8 fő); új fő alapértelmezett szorzója 1, a teszt után 0,75; az összesítés „3,00 adag étkezésenként”. Allergia bejelölése → „803 recept választható a 1000-ből”. A Profil **44 984 px hosszú** (ezer kizárható alapanyag-chip). A Közösség oldal ugyanezt a listát olvasásra mutatja, a szinkron „Szerver nincs bekötve”.
@@ -364,31 +364,31 @@ Mezők: **Kiinduló állapot · Lépések · Várt / Tényleges · Interakció �
 - **Adatmegmaradás:** igen (people, allergens).
 - **Mobil:** az allergia-jelölő input 22x22 (a chip-címke mérete NOT_VERIFIED).
 - **Javaslat:** háztartás-lépés az onboardingban; a „Nem szeretem” lista kereshető/összecsukott.
-- **Bizonyíték:** `screenshots/ux/wf21-profile-top.png`, `wf21-profile-people.png`, `wf21-community.png`.
+- **Bizonyíték:** `screenshots/ux/wf21-profile-top.webp`, `wf21-profile-people.png`, `wf21-community.png`.
 
 #### wf22 – Téma váltása
 - **Tényleges:** az appbar hold/nap ikon 1 koppintással vált világos↔sötét, ez **felülírja a rendszerbeállítást**; a „Rendszer szerint” csak a Profil legördülőjében van. Alapértelmezett téma `light` (`store.js:27`), nem „rendszer”: sötét módú eszközön is világos indul (VERIFIED forrásból, vizuálisan nem mértem). A témanevek: „SPARHELT Light / SPARHELT Noir / Rendszer szerint”; a gomb aria-felirata „Sötét téma”.
 - **Interakció:** 1 (appbar). **Adatmegmaradás:** `theme: "system"` megmarad újratöltés után.
-- **Bizonyíték:** `screenshots/ux/wf22-dark-home.png`.
+- **Bizonyíték:** `screenshots/ux/wf22-dark-home.webp`.
 
 #### wf23 – Export / import
 - **Tényleges:** „Mentés fájlba” letölti az `etrend-mentes.json`-t (33 kulcs, 2 020 bájt egy kitöltött tervvel); „Minden adat törlése” natív `confirm()`; „Visszatöltés fájlból” helyreállítja a tervet (28 hely); hibás fájlra: „Ez a fájl nem olvasható SPARHELT-mentésként; az adataid nem változtak.” (jó hibaüzenet). A mentés `JSON.stringify(S)` (`app.js:1330`) → a **saját fotók (IndexedDB `etrend-media`) nincsenek benne** (VERIFIED forrásból), erről a felület nem tájékoztat.
 - **Interakció:** 2 + a Profil alja (~45 000 px). **Hibák:** nincs.
 - **Javaslat:** horgony `#/profil/mentes`; figyelmeztetés a fotókról; „Mentés” menüpont a Még lapon.
-- **Bizonyíték:** `screenshots/ux/wf23-profile-backup.png`, `wf23-after-import.png`, `wf23-bad-import.png`.
+- **Bizonyíték:** `screenshots/ux/wf23-profile-backup.webp`, `wf23-after-import.png`, `wf23-bad-import.png`.
 
 #### wf24 – Offline használat
 - **Kiinduló és módszer:** az alkalmazás csak **https** alatt regisztrál service workert (`app.js:1641`), ezért http-n (a teszt fő környezete) nincs offline mód (VERIFIED). Külön, önaláírt tanúsítványú https helyi szerveren (`offline.cjs`) manuálisan regisztráltam az `sw.js`-t; a **gyártási automatikus regisztráció ellenőrzése itt BLOCKED** (nincs hozzáférés az éles környezethez, a proxy tiltja).
 - **Tényleges (SW aktív):** offline újratöltés 200, `Receptek / 1000 találat`; a heti terv (28 hely) offline is látszik; főzési mód nyílik; a víz-napló offline is ment. A gyorsítótár: 52 shell-elem, 43 kép (csak a már megnézett fotók). **Egy korábban nem látott recept fotója offline hiányzik** (törött kép ikon a fotó helyén). **Nincs offline jelzés** (nincs sáv/figyelmeztetés). A Szerveres stúdió a kapcsolattól függetlenül le van tiltva.
 - **Interakció:** –. **Mobil:** valódi mobilböngészőn NOT_VERIFIED.
 - **Javaslat:** offline jelzés; a törött kép helyett helyőrző; az első indításkor opcionális „Képek letöltése offline-hoz”.
-- **Bizonyíték:** `screenshots/ux/wf24-offline-recipes.png`, `wf24-offline-plan.png`, `wf24-offline-recipe.png`, `wf24-offline-online-studio.png`; nyers adat: `offline.json`.
+- **Bizonyíték:** `screenshots/ux/wf24-offline-recipes.webp`, `wf24-offline-plan.png`, `wf24-offline-recipe.png`, `wf24-offline-online-studio.png`; nyers adat: `offline.json`.
 
 #### wf25 – Visszatérés (másnap)
 - **Módszer:** ugyanabban a böngészőkontextusban a rendszeridőt +1 nappal eltoltam (`addInitScript`), a `localStorage` megmaradt: kitöltött terv, kedvenc, félbehagyott főzés (2. lépés).
 - **Tényleges:** a kezdőlapon új hero („Gulyásleves burgonya nélkül · MA EBÉDRE · MAGYAR”), „Mai egyenleg” nullázva (0 kcal, 2000 maradt), **nincs „Főzés folytatása” és nincs „Mai terv”** a kezdőlapon (a Heti terv „Péntek” napot jelöli „Ma”-ként). Nincs sorozat/emlékeztető/újdonság-jelzés.
 - **Javaslat:** „Ma” blokk a kezdőlapon: mai terv, folytatás, lejáró készlet.
-- **Bizonyíték:** `screenshots/ux/wf25-return-home.png`, `wf25-return-plan.png`.
+- **Bizonyíték:** `screenshots/ux/wf25-return-home.webp`, `wf25-return-plan.png`.
 
 #### Kiegészítés: asztali nézet
 1440x900: az oldalsáv az aktív terület almenüjét mutatja, így az asztali elérés 2 kattintás; az árva és kvázi-árva oldalak asztalon sem érhetők el menüből (`wfD-desktop-home.png`, `wfD-desktop-kitchen.png`, `wfD-desktop-recipes.png`, `wfD-desktop-plan.png`). Asztali teljesen végigmért munkafolyamatot nem futtattam (NOT_VERIFIED).
@@ -456,7 +456,7 @@ Forrás: a `main` szövegei, `TITLES` (`app.js:1045`), `nav.js`, toastok (`grep 
 ### 5.4 Hibaüzenetek és üres állapotok (VERIFIED)
 - **Jó példa:** „Ez a fájl nem olvasható SPARHELT-mentésként; az adataid nem változtak.” (mi történt + mi nem romlott el).
 - **Gyenge:** „Adj meg 1–720 egész percet.” jó, de a mező nincs jelölve hibaállapotban (toast, nem mezőközeli); „Érvénytelen dátum.” (nincs javítási útmutatás); „A mentés nem sikerült: a böngésző tárhelye nem érhető el.” (nincs teendő: pl. „Szabadíts fel helyet, vagy ments fájlba”).
-- **Félrevezető üres állapot:** Konyha, üres terv: „A heti tervhez minden megvan” (0 beszerzendő tétel) – üres tervnél nem igaz állítás (`screenshots/ux/wfD-desktop-kitchen.png`).
+- **Félrevezető üres állapot:** Konyha, üres terv: „A heti tervhez minden megvan” (0 beszerzendő tétel) – üres tervnél nem igaz állítás (`screenshots/ux/wfD-desktop-kitchen.webp`).
 - **Hibás üres állapot linkje:** lista (wf09).
 - **Megerősítés:** „Kamra ürítése” megerősítés nélkül; „Hét ürítése” megerősítéssel (következetlen).
 
