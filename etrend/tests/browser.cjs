@@ -650,6 +650,24 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.close();
   }
 
+  // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
+  {
+    const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
+    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai'];
+    for (const scheme of ['light', 'dark']) for (const width of [390, 1280]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, serviceWorkers: 'block', bypassCSP: true });
+      const page = await ctx.newPage();
+      for (const route of axeRoutes) {
+        await page.goto(base + 'index.html' + route);
+        await page.locator('main .page').waitFor();
+        await page.evaluate(axeSource);
+        const violations = await page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`));
+        if (violations.length) errors.push(`axe ${scheme} ${width} ${route}: ${violations.join('; ')}`);
+      }
+      await ctx.close();
+    }
+  }
+
   await browser.close();
   server.close();
   assert.deepEqual(errors, []);

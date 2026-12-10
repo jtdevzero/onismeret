@@ -63,7 +63,7 @@ export function balanceWidget(c, { large = false } = {}) {
   return `<section class="widget balance${large ? ' balance-lg' : ''}" aria-labelledby="bal-t"><div class="widget-h"><h2 id="bal-t">Mai egyenleg</h2><a class="sec-more" href="#/naplo">Részletek ${icon('jobbra', 'ic-sm')}</a></div>
     <div class="balance-main">${ring(tot.kcal, t.kcal, { size: large ? 104 : 84, kind: 'k', label: 'Napi energia', unit: 'kcal' })}
       <div class="balance-side"><p class="balance-left"><b class="num">${num(Math.abs(left))}</b> kcal ${left < 0 ? 'a cél felett' : 'maradt'}</p><p class="muted num">${num(t.kcal)} kcal napi cél</p>
-        <button id="today-water" class="btn btn-sm" data-act="water" data-v="1" data-today="true" aria-label="Egy pohár víz hozzáadása ma"${water >= 30 ? ' disabled' : ''}>${icon('viz', 'ic-sm')} ${num(water * .25, 2)} l · +1 pohár</button></div></div>
+        <button id="today-water" class="btn btn-sm" data-act="water" data-v="1" data-today="true" aria-label="${num(water * .25, 2)} l · +1 pohár – egy pohár víz hozzáadása ma"${water >= 30 ? ' disabled' : ''}>${icon('viz', 'ic-sm')} ${num(water * .25, 2)} l · +1 pohár</button></div></div>
     <div class="balance-bars">${bar('Fehérje', tot.p, t.p, 'p')}${bar('Szénhidrát', tot.c, t.c, 'c', 'g', 'max')}${bar('Zsír', tot.f, t.f, 'f')}</div></section>`;
 }
 

@@ -1,6 +1,6 @@
 /* SPARHELT service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-28a71279c0';
+const SHELL = 'etrend-shell-a3cf6b64b1';
 const IMG = 'etrend-img-0230e9715c';
 const PRECACHE = [
 "./",
