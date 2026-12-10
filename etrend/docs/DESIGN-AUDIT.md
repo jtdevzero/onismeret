@@ -15,7 +15,7 @@ Alap: a `main` ágon élő „Étrend" app (https://jtdevzero.github.io/onismere
 | Teljesítmény (mért) | Kezdőlap LCP 564 ms, 1422 KB, 32 kérés; katalógus 3667 KB, 68 kérés; recept LCP 728 ms | Az eredeti képek 960×960 px-esek, bélyegkép nincs |
 
 ## Megőrzendő
-Adatok és logika (1000 recept, 138 alapanyag, ~200 ital), a `localStorage` séma (`etrend.v1`, visszafelé kompatibilis), útvonalak és mélylinkek, szigorú CSP (nincs inline stílus/szkript), a kamra/lista/napló/felhőszinkron logika.
+Adatok és logika (1000 recept, 138 alapanyag, ~200 ital az audit idején; azóta 1000 alapanyag és 600 ital), a `localStorage` séma (`etrend.v1`, visszafelé kompatibilis), útvonalak és mélylinkek, szigorú CSP (nincs inline stílus/szkript), a kamra/lista/napló/felhőszinkron logika.
 
 ## Ismert korlátok (nem szimuláljuk)
 - 1000 receptből csak 165-nek van licencelt fotója (Wikimedia Commons), a többi ikonos helyőrzőt kap.

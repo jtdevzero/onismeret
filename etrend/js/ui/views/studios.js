@@ -32,15 +32,16 @@ const PATHS = [['kezdo', 'Kezdő útvonal', 'A főzés alapjai: előkészítés,
 
 export function viewAcademy(c) {
   const done = new Set(c.S.academy), q = (c.ui.spiceQ || '').toLocaleLowerCase('hu');
-  const spices = c.INGS.filter((i) => i.cat === 'fuszer' && (!q || i.name.toLocaleLowerCase('hu').includes(q)));
+  const list = c.INGS.filter((i) => (!c.ui.ingCat || i.cat === c.ui.ingCat) && (!q || i.name.toLocaleLowerCase('hu').includes(q)));
   return `<header class="head"><div><p class="kicker">Akadémia</p><h1>Főzési akadémia</h1><p class="lead">Rövid leckék tanulási útvonalakban. Az előrehaladásod ezen az eszközön marad.</p></div><p class="count num">${done.size} / ${LESSONS.length} lecke kész</p></header>
     ${PATHS.map(([pid, name, text]) => { const ls = LESSONS.filter((l) => l[2] === pid), n = ls.filter((l) => done.has(l[0])).length;
       return `<section class="panel" aria-labelledby="path-${pid}"><div class="panel-h"><div><h2 id="path-${pid}">${name}</h2><p class="muted">${text}</p></div><span class="tag ${n === ls.length ? 'tag-ok' : ''}">${n} / ${ls.length}</span></div><progress max="${ls.length}" value="${n}" aria-label="${name} előrehaladása"></progress>
         <ul class="lessons">${ls.map(([id, title, , body]) => `<li class="lesson${done.has(id) ? ' is-done' : ''}"><details><summary><span class="lesson-n">${done.has(id) ? icon('pipa', 'ic-sm') : ''}</span>${esc(title)}</summary><p>${esc(body)}</p><button class="btn btn-sm" data-act="lesson" data-id="${id}" aria-pressed="${done.has(id)}">${done.has(id) ? 'Jelölés visszavonása' : 'Kész, megtanultam'}</button></details></li>`).join('')}</ul></section>`; }).join('')}
-    <section class="panel" aria-labelledby="sp-t"><div class="panel-h"><h2 id="sp-t">Alapanyagok és fűszerek</h2><span class="count">${c.INGS.length} alapanyag</span></div>
-      <label class="search"><span class="sr">Fűszer keresése</span>${icon('kereses')}<input type="search" id="spice-q" value="${esc(c.ui.spiceQ || '')}" placeholder="Fűszer neve" autocomplete="off"></label>
-      <ul class="spices">${spices.map((i) => `<li><b>${esc(i.name)}</b><small>${esc(i.pack?.label || '')}</small></li>`).join('') || '<li class="muted">Nincs találat.</li>'}</ul>
-      <p class="muted">Tápérték és allergén az alapanyagok adatlapján szerepel; a receptoldalakon ezekből számolunk.</p></section>
+    <section class="panel" aria-labelledby="sp-t"><div class="panel-h"><h2 id="sp-t">Alapanyag-ismertető</h2><span class="count">${list.length} / ${c.INGS.length} alapanyag</span></div>
+      <p class="muted">Leírás, felhasználás, tárolás és tápérték (100 g-ra) minden alapanyaghoz. Érintsd meg a nevét.</p>
+      <label class="search"><span class="sr">Alapanyag keresése</span>${icon('kereses')}<input type="search" id="spice-q" value="${esc(c.ui.spiceQ || '')}" placeholder="Alapanyag neve" autocomplete="off"></label>
+      <div class="chips" role="group" aria-label="Kategória">${[['', 'Mind'], ...Object.entries(CATS)].map(([k, n]) => `<button class="chip" data-act="ingcat" data-v="${k}" aria-pressed="${(c.ui.ingCat || '') === k}">${esc(n)}</button>`).join('')}</div>
+      <ul class="spices">${list.map((i) => `<li><button class="spice-b" data-act="ingopen" data-id="${esc(i.id)}"><b>${esc(i.name)}</b><small>${esc(CATS[i.cat] || '')} · ${num(i.kcal)} kcal/100 g</small></button></li>`).join('') || '<li class="muted">Nincs találat.</li>'}</ul></section>
     <div class="acts"><a class="btn" href="#/sauces">Szószkönyvtár</a><a class="btn" href="#/idozitok">Időzítők</a></div>`;
 }
 

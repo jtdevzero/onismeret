@@ -18,12 +18,12 @@ const uniqueAmounts = (catalog) => new Set(catalog.map(({ items }) => JSON.strin
 
 test('a bővített katalógus eléri a céldarabszámokat és nincsenek egyező összetevőlisták', () => {
   assert.ok(recipes.length >= 1000);
-  assert.ok(drinks.length >= 200);
+  assert.ok(drinks.length >= 600);
   assert.equal(uniqueAmounts(recipes), recipes.length);
   assert.equal(new Set(recipes.map(({ items }) => items.map(([id]) => id).sort().join(','))).size, recipes.length);
   assert.equal(uniqueAmounts(drinks), drinks.length);
   assert.ok(recipes.filter(({ img }) => img).length >= 165);
-  assert.ok(ingredients.length >= 138);
+  assert.ok(ingredients.length >= 1000);
 });
 
 
@@ -238,8 +238,8 @@ test('italok és buli: az adatok teljesek, a szűrés és a bulikalkulátor műk
   assert.ok(filterDrinks(drinks, 'mentes').every((d) => d.strength === 0));
   assert.ok(filterDrinks(drinks, 'light').length >= 5);
   assert.equal(filterDrinks(drinks, '').length, drinks.length);
-  assert.deepEqual(filterDrinks(drinks, 'mentes', 'grepfrut rozmaring').map((drink) => drink.id), ['rozmaringos-grepfrut-szoda']);
-  assert.deepEqual(filterDrinks(drinks, 'koktel', 'grepfrut rozmaring'), []);
+  assert.deepEqual(filterDrinks(drinks, 'mentes', 'grepfrut rozmaring szoda').map((drink) => drink.id), ['rozmaringos-grepfrut-szoda']);
+  assert.deepEqual(filterDrinks(drinks, 'koktel', 'grepfrut rozmaring szoda'), []);
   assert.ok('light' in DRINK_KINDS);
   const p = partyPlan(6, 4);
   assert.equal(p.drinks, 30);
@@ -331,4 +331,16 @@ test('a fitness-tervező az étkezéshez alkalmazza a küszöböket', () => {
   const r = { id: 'tojas-falat', items: [['tojas', 30]], meals: ['ebed', 'snack'] };
   const plan = autoPlan({ recipes: [r], ing, targets: { p: 100, c: 100, kcal: 2000 } });
   assert.ok(plan.every((day) => day.ebed === null && day.snack === r.id));
+});
+
+test('minden alapanyaghoz van leírás, felhasználás és tárolási tipp, és nincs árva bejegyzés', async () => {
+  const { readFileSync } = await import('node:fs');
+  const ings = JSON.parse(readFileSync(new URL('../data/ingredients.json', import.meta.url), 'utf8'));
+  const notes = JSON.parse(readFileSync(new URL('../data/ingredient-notes.json', import.meta.url), 'utf8'));
+  const ids = new Set(ings.map((i) => i.id));
+  for (const i of ings) {
+    const n = notes[i.id];
+    assert.ok(n && n.l && n.h && n.t && n.z && Array.isArray(n.m) && n.m.length >= 2, `hiányzó leírás: ${i.id}`);
+  }
+  for (const id of Object.keys(notes)) assert.ok(ids.has(id), `árva bejegyzés: ${id}`);
 });
