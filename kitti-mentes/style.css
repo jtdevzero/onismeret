@@ -178,3 +178,5 @@ body{background:repeating-linear-gradient(117deg,#00000003 0 1px,transparent 1px
 
 /* Native progress element: no inline styles under strict CSP. */
 .fill{width:164px;height:18px;position:absolute;left:0;top:0;transform:translateY(145px) rotate(-90deg);background:none}.fill::-webkit-progress-bar{background:transparent}.seal:focus-visible{opacity:1}.badge:not(.on) .ico{filter:grayscale(1) brightness(.35);opacity:.65}.hero h1{font-weight:900}.clock b{min-width:2.6ch}
+
+body{background:linear-gradient(#ffffff35,#ffffff20),url("assets/funny-bg.svg") center top/520px 520px repeat; background-color:#e9ece8}
