@@ -30,7 +30,7 @@ const ROUTES = ['#/', '#/receptek', '#/receptek/olasz', '#/recept/' + RECIPE.id,
   '#/elmeny', '#/datenight', '#/bbq', '#/breakfast', '#/street', '#/dessert', '#/family', '#/gasztro', '#/foodmatch', '#/etterem',
   '#/bar', '#/homebar', '#/coffee', '#/akademia', '#/academy', '#/sauces', '#/pro', '#/kozosseg', '#/szakacskonyvek', '#/profil', '#/premium'];
 
-const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['ai', '#/ai']];
+const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['konyha', '#/konyha']];
 
 (async () => {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -68,8 +68,8 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     if (wide) {
       assert.ok(await page.locator('#side').isVisible(), 'asztali nézeten az oldalsáv látszik');
       assert.ok(!(await page.locator('#nav').isVisible()), 'asztali nézeten nincs alsó sáv');
-      assert.equal(await page.locator('#side .side-link').count(), 10);
-      assert.equal(await page.locator('#side .side-link[aria-current=page]').getAttribute('data-area'), 'felfedez');
+      assert.equal(await page.locator('#side .side-link').count(), 11);
+      assert.equal(await page.locator('#side .side-link[aria-current=page]').getAttribute('data-area'), 'ma');
       await page.locator('#side .side-link[data-area=terv]').click();
       await page.waitForURL(/#\/terv$/);
       await page.locator('#side .side-link[data-area=terv][aria-current=page]').waitFor();
@@ -88,10 +88,24 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
         await page.waitForURL(new RegExp(`${href.replace('/', '\\/')}$`));
         await page.locator(`#nav a[data-area=${area}][aria-current=page]`).waitFor();
       }
+      // Célcsipek a Ma képernyőn: egyéni napi cél érintetlen, számított cél követi a célt
+      await go(page, '#/');
+      const kcalGoal = async () => (await page.locator('.balance-side .muted').first().innerText()).replace(/\D/g, '');
+      const before = await kcalGoal();
+      await page.locator('.goal-chips [data-v=fogyas]').click();
+      await page.locator('.goal-chips [data-v=fogyas][aria-pressed=true]').waitFor();
+      assert.equal(await kcalGoal(), before, 'az egyéni kcal-cél nem íródik felül');
+      await go(page, '#/profil');
+      await page.locator('[data-act=usecalc]').click();
+      await go(page, '#/');
+      const calc = await kcalGoal();
+      await page.locator('.goal-chips [data-v=szinten]').click();
+      await page.locator('.goal-chips [data-v=szinten][aria-pressed=true]').waitFor();
+      assert.ok(Number(await kcalGoal()) > Number(calc), 'a számított napi cél követi a szinten tartás célt');
       // „Még” lap: a nem fő területek és a téma váltása
       await page.locator('#more-open').click();
       await page.locator('#more[open]').waitFor();
-      assert.equal(await page.locator('#more .more-grid a[data-area]').count(), 6);
+      assert.equal(await page.locator('#more .more-grid a[data-area]').count(), 7);
       await page.locator('#more a[data-area=bar]').click();
       await page.waitForURL(/#\/bar$/);
       assert.ok(!(await page.locator('#more').evaluate((d) => d.open)), 'a Még lap navigáláskor bezárul');
@@ -145,10 +159,27 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     assert.ok((await found.count()) >= 1);
     assert.match(await found.first().innerText(), /bableves/i);
     assert.equal(await page.inputValue('#q'), 'bableves', 'a keresőmező megtartja a fókuszt és az értéket');
+    await page.fill('#q', 'reggeli');
+    await page.waitForFunction((n) => { const c = document.querySelectorAll('.catalog-cards .rc-link').length; return c > 0 && c < n; }, total);
+    await page.fill('#q', 'ebed');
+    await page.waitForFunction(() => document.querySelectorAll('.catalog-cards .rc-link').length > 0);
     await page.fill('#q', 'xxxxnincsilyen');
     await page.waitForFunction(() => !document.querySelector('.catalog-cards .rc-link'));
     await page.fill('#q', '');
     await page.waitForFunction((n) => document.querySelectorAll('.catalog-cards .rc-link').length === n, total);
+    // Közös keresés: receptek, italok, alapanyagok
+    await go(page, '#/kereses');
+    await page.fill('#gq', 'citrom');
+    await page.locator('#gs-results .gs-sec').nth(2).waitFor();
+    assert.equal(await page.locator('#gs-results .gs-sec').count(), 3);
+    assert.ok((await page.locator('#gs-results .gs-list a').count()) >= 1, 'recept-találat van');
+    await page.locator('#gs-results [data-act=ingopen]').first().click();
+    await page.locator('#dlg[open]').waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await page.inputValue('#gq'), 'citrom', 'a keresés megmarad a dialógus után');
+    await page.fill('#gq', 'xxxxnincsilyen');
+    await page.waitForFunction(() => document.querySelectorAll('#gs-results .gs-list').length === 0);
+    await go(page, '#/receptek');
     // Konyhaszűrő: olasz
     await page.click('#cuisine-olasz');
     await page.waitForURL(/#\/receptek\/olasz$/);
@@ -285,13 +316,18 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
 
     // ---------- Kamra ----------
     await go(page, '#/kamra');
+    // SPH-0027: alapból csak a kijelölt tételek látszanak; keresésre vagy „Mind megjelenítése” gombra a teljes lista
+    assert.ok(await page.locator('input[data-act=pantry]').count() < 20, 'a kamra nem rendereli az 1000 jelölőnégyzetet');
+    await page.fill('#pq', 'csirkemell');
     await page.check('input[data-act=pantry][data-id=csirkemell]');
     assert.deepEqual((await state(page)).pantry, ['csirkemell']);
+    await page.fill('#pq', '');
+    await page.waitForFunction(() => document.querySelectorAll('input[data-act=pantry]').length < 20);
     await page.waitForFunction(() => document.querySelector('#pantry-recommendations .cooklist li'));
     assert.match(await page.locator('#pantry-recommendations').innerText(), /alapanyag|Hiányzik|meg van/i);
     await page.fill('#pq', 'tojás');
-    await page.waitForFunction(() => document.querySelectorAll('input[data-act=pantry]').length < 20);
-    assert.ok(await page.locator('input[data-act=pantry][data-id=tojas]').count());
+    await page.locator('input[data-act=pantry][data-id=tojas]').waitFor();
+    assert.ok(await page.locator('input[data-act=pantry]').count() < 20);
     await page.fill('#pq', '');
     await page.reload();
     assert.equal(await page.locator('input[data-act=pantry][data-id=csirkemell]').isChecked(), true);
@@ -353,6 +389,12 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     for (let i = 1; i < RECIPE.steps.length; i++) await dlg.locator('[data-cook-direction=next]').click();
     assert.equal(await dlg.locator('#cook-mode-step').innerText(), RECIPE.steps.at(-1));
     await dlg.locator('[data-act=cookDone]').click();
+    // SPH-0016: a lezárás nem zsákutca – naplózás kérésre
+    await dlg.locator('[data-act=cookLog]').waitFor();
+    const logBefore = Object.values((await state(page)).log).flat().length;
+    await dlg.locator('[data-act=cookLog]').click();
+    assert.equal(Object.values((await state(page)).log).flat().length, logBefore + 1, 'a főzés naplózódott');
+    await dlg.locator('[data-act=cookClose]').click();
     await page.waitForFunction(() => !document.querySelector('#dlg[open]'));
     assert.equal((await state(page)).cookDraft ?? null, null);
     await page.waitForFunction(() => /Főzés indítása/.test(document.querySelector('#recipe-cook')?.textContent || ''));
@@ -440,6 +482,10 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     const drinks = page.locator('.drink-cards > li');
     const nDrinks = await drinks.count();
     assert.ok(nDrinks > 10);
+    // SPH-0025: az itallap lapozott, a „További italok” gomb bővíti a listát
+    assert.ok(nDrinks <= 48, 'az itallap egyszerre legfeljebb 48 italt mutat');
+    await page.click('#drinks-more');
+    await page.waitForFunction((n) => document.querySelectorAll('.drink-cards > li').length > n, nDrinks);
     await page.fill('#bar-query', 'negroni');
     await page.waitForFunction((n) => document.querySelectorAll('.drink-cards > li').length < n, nDrinks);
     await page.fill('#bar-query', '');
@@ -458,11 +504,12 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await df.click();
     assert.equal(await df.getAttribute('aria-pressed'), 'true');
     assert.deepEqual((await state(page)).favoriteDrinks, [drinkId]);
+    const logBeforeDrink = Object.values((await state(page)).log).flat().length;
     await page.click(`#dlg [data-act=drank][data-id="${drinkId}"]:not([data-light])`);
     await page.waitForFunction(() => !document.querySelector('#dlg[open]'));
     assert.match(await toast(page).innerText(), /kcal a mai naplóban/);
     const logged = Object.values((await state(page)).log).flat();
-    assert.equal(logged.length, 1);
+    assert.equal(logged.length, logBeforeDrink + 1);
     await page.click('[data-act=randdrink]');
     await page.locator('#dlg[open] .drink-title').waitFor();
     await page.click('#dlg .dlg-h button');
@@ -558,7 +605,7 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     assert.ok(await page.locator('.people li').count());
     assert.ok(await page.locator('.bento .widget').count() >= 4);
     await go(page, '#/premium');
-    assert.equal(await page.locator('.hub .widget').count(), 10);
+    assert.equal(await page.locator('.hub .widget').count(), 11);
     assert.ok(await page.locator('.hub a[href="#/pro"]').count());
 
     // ---------- Profil: téma választó, kizárás hatása ----------
@@ -578,6 +625,31 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await page.uncheck('[data-act=prof][data-k=allergens][data-v=hal]');
     await noOverflow('profil');
 
+    // ---------- SPH-0008: hosszú című recept 900–1100 px között sem csordulhat túl ----------
+    const longName = recipes.reduce((a, r) => (Math.max(...r.name.split(' ').map((w) => w.length)) > Math.max(...a.name.split(' ').map((w) => w.length)) ? r : a));
+    for (const width of [900, 1024, 1099, 1100]) {
+      await page.setViewportSize({ width, height: 900 });
+      await go(page, '#/recept/' + longName.id);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `recept túlcsordul ${width} px-en`);
+    }
+    await page.setViewportSize({ width: W, height: 900 });
+
+    // ---------- Mentés fájlba → visszatöltés (a 2-es séma és a régi 1-es fájl is) ----------
+    if (!wide) {
+      await go(page, '#/profil');
+      const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-act=export]')]);
+      const exportPath = require('node:path').join(require('node:os').tmpdir(), `sparhelt-export-${process.pid}.json`);
+      await download.saveAs(exportPath);
+      const exported = JSON.parse(require('node:fs').readFileSync(exportPath, 'utf8'));
+      assert.equal(exported.v, 2);
+      for (const [version, weight] of [[2, 77], [1, 66]]) {
+        require('node:fs').writeFileSync(exportPath, JSON.stringify({ ...exported, v: version, weight }));
+        await page.setInputFiles('#import', exportPath);
+        await page.waitForFunction((w) => JSON.parse(localStorage.getItem('etrend.v1')).weight === w, weight);
+      }
+      require('node:fs').unlinkSync(exportPath);
+    }
+
     // ---------- Mélylink újratöltéssel, adatmegmaradás ----------
     await go(page, '#/recept/' + RECIPE.id);
     await page.reload();
@@ -588,7 +660,7 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await go(page, '#/recept/' + RECIPE.id + '?adag=2');
     assert.match(await page.locator('#main').innerText(), /2 adag|2,00|2 fő/);
     const saved = await state(page);
-    assert.equal(saved.v, 1);
+    assert.equal(saved.v, 2);
     assert.ok(saved.plan[0][RECIPE.meals[0]] === RECIPE.id, 'a terv megmaradt');
     assert.ok(saved.listExtras.includes(RECIPE.id));
     assert.ok(saved.favoriteDrinks.length === 1);
@@ -607,6 +679,24 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await page.waitForTimeout(100);
     assert.ok((await page.locator('#main').innerText()).trim().length > 5);
     await page.close();
+  }
+
+  // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
+  {
+    const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
+    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai'];
+    for (const scheme of ['light', 'dark']) for (const width of [390, 1280]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, serviceWorkers: 'block', bypassCSP: true });
+      const page = await ctx.newPage();
+      for (const route of axeRoutes) {
+        await page.goto(base + 'index.html' + route);
+        await page.locator('main .page').waitFor();
+        await page.evaluate(axeSource);
+        const violations = await page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`));
+        if (violations.length) errors.push(`axe ${scheme} ${width} ${route}: ${violations.join('; ')}`);
+      }
+      await ctx.close();
+    }
   }
 
   await browser.close();

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readRecipePage } from '../worker/recipe.mjs';
-import { createWorker, Household } from '../worker/index.mjs';
+import { createWorker, Household, Quota } from '../worker/index.mjs';
 import { backendOrigin, encryptHousehold, decryptHousehold, householdKeys, newHouseholdCode } from '../js/core/cloud.js';
 
 const url = 'https://worker.example';
@@ -67,7 +67,9 @@ test('AI-végpontok korlátai, szolgáltatóhívás és hibás válaszok kezelé
       : { title: 'Sült paprika', ingredients: ['200 g paprika'], steps: ['Vágd fel.', 'Süsd meg.'], note: '' };
     return Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] });
   });
-  const configured = { ...env, MODEL: 'provider-model', OPENAI_API_KEY: 'provider-fixture' };
+  const quotaStore = new Map();
+  const QUOTA = { idFromName: (n) => n, get: (n) => { if (!quotaStore.has(n)) { const room = new Map(); const storage = { get: (k) => room.get(k), put: (k, v) => room.set(k, v), transaction: (cb) => cb(storage) }; quotaStore.set(n, new Quota({ storage })); } return quotaStore.get(n); } };
+  const configured = { ...env, MODEL: 'provider-model', OPENAI_API_KEY: 'provider-fixture', QUOTA };
   const chef = await client.fetch(call('/v1/chef', 'POST', { question: 'Sült zöldséget szeretnék.' }), configured);
   assert.equal(chef.status, 200);
   assert.equal((await chef.json()).steps.length, 2);
@@ -79,6 +81,12 @@ test('AI-végpontok korlátai, szolgáltatóhívás és hibás válaszok kezelé
   assert.equal((await invalid.fetch(call('/v1/chef', 'POST', { question: 'Vacsora?' }), configured)).status, 502);
   const limited = await client.fetch(call('/v1/chef', 'POST', { question: 'Vacsora?' }), { ...configured, LIMITER: { limit: async () => ({ success: false }) } });
   assert.equal(limited.status, 429);
+  // SPH-0010: napi költséghatár; kapu nélkül (QUOTA hiányában) az AI nem hívható
+  const { QUOTA: _q, ...noQuota } = configured;
+  assert.equal((await client.fetch(call('/v1/chef', 'POST', { question: 'Vacsora?' }), noQuota)).status, 503);
+  const tight = { ...configured, AI_IP_DAILY_LIMIT: '1', QUOTA: { ...QUOTA, idFromName: (n) => 'tight-' + n } };
+  assert.equal((await client.fetch(call('/v1/chef', 'POST', { question: 'Egy' }), tight)).status, 200);
+  assert.equal((await client.fetch(call('/v1/chef', 'POST', { question: 'Kettő' }), tight)).status, 429);
 });
 
 test('két készülék titkosított háztartása, elkülönített hozzáférés és verzióütközés', async () => {

@@ -9,17 +9,18 @@
 - Védőtér: a monogram magasságának ¼-e; minimum méret 16 px (favicon) / wordmark 96 px.
 - Tilos: nyújtás, színezés a palettán kívüli árnyalatra, árnyék a logón.
 
-## Színek
+## Színek (design system v2 – „meleg kő”)
 | Token | Light | Noir |
 |---|---|---|
-| Háttér | `#FAF9F6` | `#101211` |
-| Felület | `#FFFFFF` | `#1D211F` |
-| Elsődleges (tinta) | `#18251F` | `#F5F2EB` |
-| Akcent (tűz) | `#D85D39` (gombon `#C24D2A`, szövegen `#B0401D`) | `#FF8055` |
-| Másodlagos (arany) | `#E9B96E` | `#E9B96E` / zsálya `#A7C6A0` |
-| Halk szöveg | `#5D665F` | `#A8AFA9` |
+| Háttér | `#F3F0EA` | `#141311` |
+| Felület | `#FBFAF7` | `#1C1B18` |
+| Tinta | `#1C1B18` | `#F3F0EA` |
+| Másodlagos szöveg | `#45413A` | `#CFC9BD` |
+| Halk szöveg (szövegként is, ≥ 4,5:1) | `#615D54` | `#A8A194` |
+| Akcent (agyag) | `#9A3716` (hover `#7F2C10`) | `#E8916B` |
+| Vezérlőkeret | `#857F72` | `#7D7769` |
 
-Az akcent `#D85D39` fehér szöveggel 3,8:1 volt, ezért a kitöltött gombok és a szövegben használt akcent külön, sötétebb tokent kapnak (4,7–5,8:1). Az összes pár ellenőrzése: `python3 tools/contrast.py` (lásd VISUAL-QA.md).
+A v2 egyetlen akcentot használ szövegre és kitöltésre; a `--faint` halk szöveggé egyesült (VF-007). Az összes pár ellenőrzése: `python3 tools/contrast.py` és az axe-kapu a böngészőtesztben (0 szabálysértés mindkét témában). A forrás: `docs/product-audit/09-DESIGN-SYSTEM-V2.md` 3. szakasz.
 
 ## Hang
 Magyar, tegező, tömör; nem túlígérő. Ha egy funkció helyi szabálymotor (pl. AI-séf), ezt kimondjuk.

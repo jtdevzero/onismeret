@@ -5,15 +5,25 @@ compatibility_date = "2026-09-01"
 [vars]
 ALLOWED_ORIGINS = "https://jtdevzero.github.io"
 MODEL = "gpt-4.1-mini"
+AI_DAILY_LIMIT = "200"
+AI_IP_DAILY_LIMIT = "20"
 IMPORT_HOSTS = "www.nosalty.hu,nosalty.hu,www.mindmegette.hu,mindmegette.hu,streetkitchen.hu"
 
 [[durable_objects.bindings]]
 name = "HOUSEHOLDS"
 class_name = "Household"
 
+[[durable_objects.bindings]]
+name = "QUOTA"
+class_name = "Quota"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Household"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Quota"]
 
 [[ratelimits]]
 name = "LIMITER"

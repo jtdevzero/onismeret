@@ -1,0 +1,298 @@
+[
+ {
+  "fg": "#f5f0e9",
+  "bg": "#0f0e0d",
+  "name": "Elsődleges szöveg / alapfelület",
+  "ratio": 17.01,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#181614",
+  "name": "Elsődleges szöveg / kártya",
+  "ratio": 15.92,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#221f1c",
+  "name": "Elsődleges szöveg / emelt felület",
+  "ratio": 14.46,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#2c2824",
+  "name": "Elsődleges szöveg / legmagasabb felület",
+  "ratio": 12.9,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#c3b9ac",
+  "bg": "#0f0e0d",
+  "name": "Másodlagos szöveg / alap",
+  "ratio": 9.97,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#c3b9ac",
+  "bg": "#181614",
+  "name": "Másodlagos szöveg / kártya",
+  "ratio": 9.33,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#c3b9ac",
+  "bg": "#221f1c",
+  "name": "Másodlagos szöveg / emelt",
+  "ratio": 8.48,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#c3b9ac",
+  "bg": "#2c2824",
+  "name": "Másodlagos szöveg / legmagasabb",
+  "ratio": 7.56,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#9d9488",
+  "bg": "#0f0e0d",
+  "name": "Halvány szöveg / alap",
+  "ratio": 6.45,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#9d9488",
+  "bg": "#181614",
+  "name": "Halvány szöveg / kártya",
+  "ratio": 6.04,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#9d9488",
+  "bg": "#221f1c",
+  "name": "Halvány szöveg / emelt",
+  "ratio": 5.49,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#9d9488",
+  "bg": "#2c2824",
+  "name": "Halvány szöveg / legmagasabb",
+  "ratio": 4.89,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#ffa070",
+  "bg": "#0f0e0d",
+  "name": "Akcentus-szöveg / alap",
+  "ratio": 9.66,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#ffa070",
+  "bg": "#181614",
+  "name": "Akcentus-szöveg / kártya",
+  "ratio": 9.04,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#ffa070",
+  "bg": "#221f1c",
+  "name": "Akcentus-szöveg / emelt",
+  "ratio": 8.21,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#ffa070",
+  "bg": "#2c2824",
+  "name": "Akcentus-szöveg / legmagasabb",
+  "ratio": 7.32,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#1c0e06",
+  "bg": "#ff8f55",
+  "name": "Elsődleges gomb szövege / akcentus",
+  "ratio": 8.35,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#ff8f55",
+  "bg": "#0f0e0d",
+  "name": "Akcentus (grafika, fókuszgyűrű) / alap",
+  "ratio": 8.55,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#ff8f55",
+  "bg": "#221f1c",
+  "name": "Akcentus (grafika) / emelt",
+  "ratio": 7.27,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#86d6a0",
+  "bg": "#0f0e0d",
+  "name": "Siker-szöveg / alap",
+  "ratio": 11.15,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#86d6a0",
+  "bg": "#1d3326",
+  "name": "Siker-szöveg / siker-chip",
+  "ratio": 7.81,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f4c95d",
+  "bg": "#3a2f12",
+  "name": "Figyelmeztetés-szöveg / chip",
+  "ratio": 8.37,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f4c95d",
+  "bg": "#0f0e0d",
+  "name": "Figyelmeztetés / alap",
+  "ratio": 12.27,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#ff8a80",
+  "bg": "#0f0e0d",
+  "name": "Hiba-szöveg / alap",
+  "ratio": 8.45,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#7a7064",
+  "bg": "#0f0e0d",
+  "name": "Vezérlő-keret / alap",
+  "ratio": 3.98,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#7a7064",
+  "bg": "#181614",
+  "name": "Vezérlő-keret / kártya",
+  "ratio": 3.72,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#7a7064",
+  "bg": "#221f1c",
+  "name": "Vezérlő-keret / emelt",
+  "ratio": 3.38,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#9d9488",
+  "bg": "#0f0e0d",
+  "name": "Halvány ikon (nem szöveg) / alap",
+  "ratio": 6.45,
+  "min": 3,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#7b7a7a",
+  "name": "Kép-fedőszöveg: scrim 0.55 / fehér fotó",
+  "ratio": 3.77,
+  "min": 4.5,
+  "pass_": false
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#6a6253",
+  "name": "Kép-fedőszöveg: scrim 0.55 / világos bézs fotó",
+  "ratio": 5.32,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#424141",
+  "name": "Kép-fedőszöveg: scrim 0.55 / közép szürke fotó",
+  "ratio": 8.97,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#575656",
+  "name": "Kép-fedőszöveg: scrim 0.7 / fehér fotó",
+  "ratio": 6.45,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#4c463c",
+  "name": "Kép-fedőszöveg: scrim 0.7 / világos bézs fotó",
+  "ratio": 8.24,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#313030",
+  "name": "Kép-fedőszöveg: scrim 0.7 / közép szürke fotó",
+  "ratio": 11.61,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#3a3939",
+  "name": "Kép-fedőszöveg: scrim 0.82 / fehér fotó",
+  "ratio": 10.15,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#333029",
+  "name": "Kép-fedőszöveg: scrim 0.82 / világos bézs fotó",
+  "ratio": 11.61,
+  "min": 4.5,
+  "pass_": true
+ },
+ {
+  "fg": "#f5f0e9",
+  "bg": "#232322",
+  "name": "Kép-fedőszöveg: scrim 0.82 / közép szürke fotó",
+  "ratio": 13.88,
+  "min": 4.5,
+  "pass_": true
+ }
+]

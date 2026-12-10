@@ -5,6 +5,11 @@ import { ACTIVITY, GOALS } from '../core/nutrition.js';
 import { validCountryMenu, validGuestCount, guestMenuTitle, MAX_MENU_GUESTS } from '../core/menus.js';
 
 const KEY = 'etrend.v1';
+export const SCHEMA = 2;
+export const STORAGE_KEY = KEY;
+/** Az utolsó betöltés állapota: a felület ebből jelzi, ha sérült mentést kellett félretenni. */
+export const loadStatus = { corrupt: false, newer: false, backupKey: '' };
+const BACKUP_KEY = 'etrend.v1.backup';
 const legacyStudioKeys = {
   cookbooks: 'etrend-premium-cookbooks-v1', passport: 'etrend-studio-passport', barStock: 'etrend-studio-bar',
 };
@@ -18,13 +23,13 @@ export const validExpiry = (value) => {
 
 export function defaults() {
   return {
-    v: 1,
+    v: SCHEMA, rev: 0, orphans: {}, onboarded: false,
     people: [{ name: 'Én', share: 1.25 }, { name: 'Társam', share: 1 }],
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
     pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
-    theme: 'light', focus: 'gasztro', listExtras: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
+    theme: 'system', focus: 'gasztro', listExtras: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
 
@@ -34,6 +39,18 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   if (!raw || typeof raw !== 'object') return d;
   const numIn = (v, lo, hi, def) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : def);
   const strs = (a, ok) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === 'string' && ok(x)))] : []);
+  // Ismeretlen azonosítók (pl. kivezetett katalóguselem) nem vesznek el: árva-gyűjtőbe kerülnek, és visszaállnak, ha újra érvényesek.
+  const idLike = (x) => typeof x === 'string' && /^[\w-]{1,80}$/.test(x);
+  const prevOrphans = raw.orphans && typeof raw.orphans === 'object' ? raw.orphans : {};
+  const keep = (field, list, ok) => {
+    const all = [...(Array.isArray(list) ? list : []), ...(Array.isArray(prevOrphans[field]) ? prevOrphans[field] : [])];
+    const accepted = strs(all, ok);
+    const lost = [...new Set(all.filter((x) => idLike(x) && !accepted.includes(x) && !ok(x)))].slice(0, 100);
+    if (lost.length) d.orphans[field] = lost;
+    return accepted;
+  };
+  d.rev = Math.trunc(numIn(raw.rev, 0, 1e12, 0));
+  d.onboarded = raw.onboarded === true;
   if (Array.isArray(raw.people) && raw.people.length) {
     d.people = raw.people.slice(0, 8).map((p, i) => ({ name: String(p?.name ?? `${i + 1}. fő`).slice(0, 30), share: numIn(p?.share, 0.25, 3, 1) }));
   }
@@ -49,9 +66,9 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   const p = raw.profile || {};
   d.profile = {
     allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),
-    conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: strs(p.banned, (x) => ingIds.has(x)),
+    conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: keep('banned', p.banned, (x) => ingIds.has(x)),
   };
-  d.pantry = strs(raw.pantry, (x) => ingIds.has(x));
+  d.pantry = keep('pantry', raw.pantry, (x) => ingIds.has(x));
   for (const id of d.pantry) {
     const item = raw.pantryDetails?.[id];
     if (!item || typeof item !== 'object') continue;
@@ -105,10 +122,10 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
       pausedLeft: !endsAt && Number.isFinite(+cook.pausedLeft) && +cook.pausedLeft >= 1 && +cook.pausedLeft <= 10800 ? Math.trunc(+cook.pausedLeft) : null,
     };
   }
-  d.favoriteRecipes = strs(raw.favoriteRecipes, (id) => ok.has(id));
+  d.favoriteRecipes = keep('favoriteRecipes', raw.favoriteRecipes, (id) => ok.has(id));
   d.academy = strs(raw.academy, (id) => /^[a-z]{2,12}$/.test(id)).slice(0, 40);
-  d.listExtras = strs(raw.listExtras, (id) => ok.has(id)).slice(0, 30);
-  d.favoriteDrinks = strs(raw.favoriteDrinks, (id) => drinkIds.has(id));
+  d.listExtras = keep('listExtras', raw.listExtras, (id) => ok.has(id)).slice(0, 30);
+  d.favoriteDrinks = keep('favoriteDrinks', raw.favoriteDrinks, (id) => drinkIds.has(id));
   if (typeof raw.theme === 'string' && Object.hasOwn(THEMES, raw.theme)) d.theme = raw.theme;
   if (['gasztro', 'fitnesz', 'haztartas', 'pro'].includes(raw.focus)) d.focus = raw.focus;
   for (const [country, eligible] of countryRecipes) {
@@ -152,9 +169,31 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   return d;
 }
 
+/** Séma-migrációk: minden lépés egy verziót emel; a régi mentés tartalma nem vész el. */
+const MIGRATIONS = {
+  1: (raw) => ({ ...raw, v: 2 }), // 1→2: verziószám, revízió és árva-gyűjtő bevezetése
+};
+export function migrate(raw) {
+  let cur = raw && typeof raw === 'object' ? raw : {};
+  let v = Number.isInteger(cur.v) && cur.v >= 1 ? cur.v : 1;
+  while (v < SCHEMA && MIGRATIONS[v]) { cur = MIGRATIONS[v](cur); v = cur.v; }
+  return cur;
+}
+
 export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
+  loadStatus.corrupt = false; loadStatus.newer = false; loadStatus.backupKey = '';
+  let text = null;
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY)) || {};
+    text = localStorage.getItem(KEY);
+    const parsed = text === null ? {} : JSON.parse(text);
+    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('nem objektum');
+    const raw = parsed;
+    if (Number.isInteger(raw.v) && raw.v > SCHEMA) {
+      // Újabb verzióval mentett adat: másolat készül, hogy egy régi lap ne rontsa el.
+      loadStatus.newer = true;
+      try { localStorage.setItem(BACKUP_KEY + '.v' + raw.v, text); loadStatus.backupKey = BACKUP_KEY + '.v' + raw.v; } catch { /* nincs hely */ }
+    }
+    const before = raw.v;
     const migrated = [];
     for (const [field, key] of Object.entries(legacyStudioKeys)) {
       if (Object.hasOwn(raw, field)) continue;
@@ -165,18 +204,28 @@ export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
         migrated.push(key);
       } catch { /* csak a sérült régi mező marad ki */ }
     }
-    const state = sanitize(raw, ingIds, recipeIds, drinkIds, countryRecipes);
-    if (migrated.length && save(state)) {
+    if (text !== null && before !== SCHEMA && !loadStatus.newer) {
+      try { localStorage.setItem(BACKUP_KEY + '.v' + (Number.isInteger(before) ? before : 1), text); } catch { /* nincs hely */ }
+    }
+    const state = sanitize(migrate(raw), ingIds, recipeIds, drinkIds, countryRecipes);
+    if ((migrated.length || before !== SCHEMA) && save(state)) {
       for (const key of migrated) localStorage.removeItem(key);
     }
     return state;
   } catch {
+    // Sérült mentés: nem írjuk felül, előbb félretesszük.
+    if (text) {
+      loadStatus.corrupt = true;
+      const key = BACKUP_KEY + '.corrupt';
+      try { localStorage.setItem(key, text); loadStatus.backupKey = key; } catch { /* nincs hely */ }
+    }
     return defaults();
   }
 }
 
 export function save(state) {
   try {
+    state.rev = (Number.isSafeInteger(state.rev) ? state.rev : 0) + 1;
     localStorage.setItem(KEY, JSON.stringify(state));
     return true;
   } catch {

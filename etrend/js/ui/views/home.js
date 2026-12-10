@@ -3,6 +3,8 @@ import { esc, num, icon } from '../dom.js';
 import { recipeCard, cuisineCard, sectionHead, media, recipeUrl, difficulty } from '../cards.js';
 import { CUISINES, cuisineList } from '../../core/cuisines.js';
 import { seasonalIngredients } from '../../core/offers.js';
+import { ALLERGENS, DIETS } from '../../core/filters.js';
+import { GOALS } from '../../core/nutrition.js';
 import { pantryMatch } from '../../core/filters.js';
 import { dayTotal, keyDate } from '../../core/log.js';
 import { SLOTS, SLOT_NAMES } from '../../core/plan.js';
@@ -50,7 +52,7 @@ function hero(c) {
 }
 
 const QUICK = [
-  ['Mit főzzek ma?', 'konyha', '#/ai?q=mit-fozzek'], ['AI-séf', 'ai', '#/ai'], ['Heti terv', 'terv', '#/terv'], ['Hűtőm', 'kamra', '#/kamra'], ['Bevásárlás', 'kosar', '#/lista'],
+  ['Mit főzzek ma?', 'konyha', '#/ai?q=mit-fozzek'], ['Recept-asszisztens', 'ai', '#/ai'], ['Heti terv', 'terv', '#/terv'], ['Hűtőm', 'kamra', '#/kamra'], ['Bevásárlás', 'kosar', '#/lista'],
 ];
 const quick = () => `<nav class="quick" aria-label="Gyorsműveletek">${QUICK.map(([n, i, h]) => `<a class="quick-a" href="${h}"><span class="quick-i">${icon(i)}</span><span>${n}</span></a>`).join('')}</nav>`;
 
@@ -61,7 +63,8 @@ export function balanceWidget(c, { large = false } = {}) {
   return `<section class="widget balance${large ? ' balance-lg' : ''}" aria-labelledby="bal-t"><div class="widget-h"><h2 id="bal-t">Mai egyenleg</h2><a class="sec-more" href="#/naplo">Részletek ${icon('jobbra', 'ic-sm')}</a></div>
     <div class="balance-main">${ring(tot.kcal, t.kcal, { size: large ? 104 : 84, kind: 'k', label: 'Napi energia', unit: 'kcal' })}
       <div class="balance-side"><p class="balance-left"><b class="num">${num(Math.abs(left))}</b> kcal ${left < 0 ? 'a cél felett' : 'maradt'}</p><p class="muted num">${num(t.kcal)} kcal napi cél</p>
-        <button id="today-water" class="btn btn-sm" data-act="water" data-v="1" data-today="true" aria-label="Egy pohár víz hozzáadása ma"${water >= 30 ? ' disabled' : ''}>${icon('viz', 'ic-sm')} ${num(water * .25, 2)} l · +1 pohár</button></div></div>
+        <button id="today-water" class="btn btn-sm" data-act="water" data-v="1" data-today="true" aria-label="${num(water * .25, 2)} l · +1 pohár – egy pohár víz hozzáadása ma"${water >= 30 ? ' disabled' : ''}>${icon('viz', 'ic-sm')} ${num(water * .25, 2)} l · +1 pohár</button></div></div>
+    <div class="goal-chips" role="group" aria-label="Napi cél">${Object.entries(GOALS).map(([k, g]) => `<button class="chip" data-act="goalchip" data-v="${k}" aria-pressed="${c.S.goal === k}">${esc(g.name)}</button>`).join('')}</div>
     <div class="balance-bars">${bar('Fehérje', tot.p, t.p, 'p')}${bar('Szénhidrát', tot.c, t.c, 'c', 'g', 'max')}${bar('Zsír', tot.f, t.f, 'f')}</div></section>`;
 }
 
@@ -142,6 +145,39 @@ function proWidgets(c) {
 const highProtein = (c) => c.okRecipes().filter((r) => r.img).map((r) => ({ r, k: c.mac(r) })).filter((x) => x.k.kcal > 0).sort((a, b) => b.k.p / b.k.kcal - a.k.p / a.k.kcal).slice(0, 8).map((x) => x.r);
 const cheap = (c) => c.okRecipes().filter((r) => r.img && r.meals.some((s) => s === 'ebed' || s === 'vacsora')).sort((a, b) => c.cost(a) - c.cost(b)).slice(0, 8);
 
+/** Háromkérdéses indulás: cél, étrend/allergia, háztartás. Kihagyható; később a Profilban módosítható. */
+function onboardCard(c) {
+  if (c.S.onboarded) return '';
+  const goals = Object.entries(GOALS).map(([k, g]) => `<option value="${k}"${k === c.S.goal ? ' selected' : ''}>${esc(g.name)}</option>`).join('');
+  const diets = ['vegetarianus', 'vegan', 'peszketarianus', 'sertesmentes'].map((k) => `<option value="${k}">${esc(DIETS[k].name)}</option>`).join('');
+  const allergens = Object.entries(ALLERGENS).map(([k, n]) => `<label class="chip"><input type="checkbox" name="allergens" value="${k}"> ${esc(n)}</label>`).join('');
+  return `<section class="panel onboard" aria-labelledby="onboard-t"><h2 id="onboard-t">Három kérdés, hogy az ajánlások rád szóljanak</h2>
+    <form data-form="onboard"><div class="grid2">
+      <label class="field"><span>1. Mi a célod?</span><select name="goal">${goals}</select></label>
+      <label class="field"><span>2. Étrend</span><select name="diet"><option value="">Mindent eszem</option>${diets}</select></label>
+      <label class="field"><span>3. Hány főre főzöl?</span><select name="people">${[1, 2, 3, 4].map((n) => `<option value="${n}"${n === c.S.people.length ? ' selected' : ''}>${n} fő</option>`).join('')}</select></label></div>
+      <fieldset class="chips"><legend>Allergia, érzékenység</legend>${allergens}</fieldset>
+      <div class="acts"><button class="btn btn-primary">Mentés</button><button type="button" class="btn btn-quiet" data-act="onboardSkip">Most kihagyom</button></div>
+      <p class="muted">Ezek csak ezen a készüléken tárolódnak, és később a Profilban módosíthatók. A szűrés tájékoztató, nem orvosi tanács.</p></form></section>`;
+}
+
+const SLOT_LABEL = { reggeli: 'Reggeli', ebed: 'Ebéd', vacsora: 'Vacsora', snack: 'Snack' };
+/** „Mai terv”: a mai nap tervezett étkezései, vagy felhívás a terv kitöltésére. */
+function todayPlanCard(c) {
+  const day = c.S.plan[c.weekday()], map = c.byId();
+  const items = Object.entries(SLOT_LABEL).filter(([k]) => day[k] && map[day[k]]);
+  const goal = GOALS[c.S.goal]?.name || '';
+  if (!items.length) return `<section class="panel today-plan" aria-labelledby="tp-t"><div><h2 id="tp-t">Mai terv</h2><p class="muted">Még nincs mára tervezett étkezés. Cél: ${esc(goal)}.</p></div><a class="btn btn-primary" href="#/terv">Töltsd ki a hetet</a></section>`;
+  return `<section class="panel today-plan" aria-labelledby="tp-t"><div class="panel-h"><h2 id="tp-t">Mai terv</h2><a class="sec-more" href="#/terv">Heti terv ${icon('jobbra', 'ic-sm')}</a></div><ul class="tp-list">${items.map(([k, label]) => `<li><span class="muted">${label}</span><a href="${recipeUrl(day[k])}">${esc(map[day[k]].name)}</a></li>`).join('')}</ul></section>`;
+}
+
+/** „Folytatás”: megkezdett főzés és a mai terv, ha van. */
+function resumeCard(c) {
+  const d = c.S.cookDraft, r = d && c.byId()[d.id];
+  if (!r) return '';
+  return `<section class="panel resume" aria-label="Folytatás"><div><p class="kicker">Folytatás</p><h2>${esc(r.name)}</h2><p class="muted">${d.index + 1}. lépés / ${r.steps.length}</p></div><button class="btn btn-primary" data-act="cook" data-id="${esc(r.id)}">Főzés folytatása</button></section>`;
+}
+
 export function viewHome(c) {
   const h = new Date().getHours(), focus = FOCUS[c.S.focus] ? c.S.focus : 'gasztro', name = c.S.people[0]?.name;
   const who = name && name !== 'Én' ? `, ${esc(name)}` : '';
@@ -155,6 +191,7 @@ export function viewHome(c) {
   }[focus];
   return `<div class="home">
     <header class="home-head"><div><p class="kicker">${esc(keyDate(c.today()).toLocaleDateString('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><p class="home-hello">${greeting(h)}${who}!</p></div>${seg}</header>
+    ${resumeCard(c)}${onboardCard(c)}${c.S.onboarded ? todayPlanCard(c) : ''}${c.backupDue() ? '<p class="alert" role="note">Már több mint 30 napja nem mentettél fájlba. Az adataid csak ezen a készüléken vannak. <a href="#/profil/mentes">Mentés fájlba</a></p>' : ''}
     <div class="home-top">${hero(c)}<div class="home-side">${quick()}${side}</div></div>
     ${rails.join('')}</div>`;
 }

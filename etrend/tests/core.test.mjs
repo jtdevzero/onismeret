@@ -22,7 +22,7 @@ test('a bővített katalógus eléri a céldarabszámokat és nincsenek egyező 
   assert.equal(uniqueAmounts(recipes), recipes.length);
   assert.equal(new Set(recipes.map(({ items }) => items.map(([id]) => id).sort().join(','))).size, recipes.length);
   assert.equal(uniqueAmounts(drinks), drinks.length);
-  assert.ok(recipes.filter(({ img }) => img).length >= 165);
+  assert.ok(recipes.filter(({ img }) => img).length >= 156) // 165 − 9: SPH-0036, a más ételt mutató fotók eltávolítva;
   assert.ok(ingredients.length >= 1000);
 });
 

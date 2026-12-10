@@ -3,6 +3,7 @@
 import { esc, num, icon } from '../dom.js';
 import { recipeUrl, media } from '../cards.js';
 import { CUISINES, cuisineList } from '../../core/cuisines.js';
+import { normalizeText, parseMinutes } from '../../core/text.js';
 import { pantryMatch } from '../../core/filters.js';
 import { fmtAmount } from '../../core/nutrition.js';
 import { suggestCountryMenu, COURSES } from '../../core/menus.js';
@@ -15,8 +16,8 @@ export const PROMPTS = [
   ['weekend', 'Készíts hétvégi menüt.', 'lufi'], ['rescue', 'Segíts megmenteni ezt az ételt.', 'level'],
 ];
 
-const minutesIn = (s) => Number(s.match(/(?<![\d,.])(\d{1,3})(?:\s*[-–]\s*\d{1,3})?\s*perc/iu)?.[1]) || 0;
-const norm = (t) => t.toLocaleLowerCase('hu').normalize('NFD').replace(/\p{M}/gu, '');
+const minutesIn = parseMinutes;
+const norm = normalizeText;
 
 const recipeMini = (c, r, note = '') => `<li class="ai-recipe"><a href="${recipeUrl(r.id)}"><span class="ai-thumb">${media(r, { w: 160, h: 160 })}</span><span><b>${esc(r.name)}</b><small>${r.time ? `${r.time} perc · ` : ''}${esc(CUISINES[r.cuisine]?.name || '')} · ${num(c.mac(r).kcal)} kcal${note ? ` · ${esc(note)}` : ''}</small></span></a>
   <span class="ai-acts">${r.steps.length ? `<button class="btn btn-sm" data-act="cook" data-id="${esc(r.id)}">${icon('lejatsz', 'ic-sm')} Főzés</button>` : ''}<button class="btn btn-sm" data-act="planadd" data-id="${esc(r.id)}">${icon('terv', 'ic-sm')} Terv</button><button class="btn btn-sm" data-act="listadd" data-id="${esc(r.id)}">${icon('kosar', 'ic-sm')} Lista</button></span></li>`;
@@ -82,7 +83,7 @@ export function respond(c, intent, text = '') {
 export function viewAI(c) {
   const chat = c.ui.chat;
   const q = new URLSearchParams(location.hash.split('?')[1] || '').get('q');
-  return `<div class="ai"><header class="ai-head"><div><p class="kicker">Személyes séf</p><h1>AI-séf</h1><p class="muted">Helyi receptmotor: a kamrád, a kizárásaid és a katalógus alapján válaszol. Szabad szöveges generatív AI a <a href="#/online">szerveres stúdióban</a> érhető el.</p></div></header>
+  return `<div class="ai"><header class="ai-head"><div><p class="kicker">Személyes séf</p><h1>Recept-asszisztens</h1><p class="muted">Helyi receptmotor: a kamrád, a kizárásaid és a katalógus alapján válaszol. Szabad szöveges generatív AI a <a href="#/online">szerveres stúdióban</a> érhető el.</p></div></header>
     <div class="ai-quick chips" role="group" aria-label="Gyorsindítók">${PROMPTS.map(([k, t, ic]) => `<button class="chip" data-act="aiask" data-intent="${k}" data-text="${esc(t)}">${icon(ic, 'ic-sm')} ${esc(t)}</button>`).join('')}</div>
     <div class="ai-thread" role="log" aria-live="polite" aria-label="Beszélgetés">${chat.length ? chat.map((m) => m.role === 'user' ? `<div class="msg msg-user"><p>${esc(m.text)}</p></div>` : `<div class="msg msg-chef"><span class="msg-av">${icon('ai', 'ic-sm')}</span><div class="msg-body">${m.loading ? '<div class="skeleton ai-skel"></div><div class="skeleton ai-skel short"></div>' : `<p>${esc(m.text)}</p>${m.html || ''}${(m.chips || []).length ? `<div class="chips ai-chips">${m.chips.map(([k, t]) => `<button class="chip" data-act="aiask" data-intent="${esc(k)}" data-text="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}`}</div></div>`).join('') : `<div class="state"><span aria-hidden="true">${icon('ai')}</span><h2>Miben segíthetek?</h2><p>Válassz egy gyorsindítót, vagy írd le, mit keresel.</p></div>`}</div>
     <form class="ai-form" data-form="aichat"><label class="sr" for="ai-input">Kérdés a séfnek</label><input id="ai-input" name="q" maxlength="200" autocomplete="off" placeholder="Pl.: csirke, vagy: mivel helyettesítsem a tejfölt?" value="${esc(q ? q.replace(/-/g, ' ') : '')}" enterkeyhint="send"><button class="btn btn-primary" aria-label="Küldés">${icon('nyil')}</button></form>

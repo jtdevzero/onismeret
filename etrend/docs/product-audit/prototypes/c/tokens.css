@@ -1,0 +1,62 @@
+/* Concept C – Cinematic Kitchen OS: saját tokenek (nem az app tokenjei).
+   Csak a repóban lévő betűtípusok (assets/fonts, OFL) és rendszerbetűtípus-tartalék.
+   Kontrasztértékek: NOTES.md (python-nal számolva, WCAG 2.x relatív fénysűrűség-képlet). */
+
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url("../../../../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url("../../../../assets/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("../../../../assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("../../../../assets/fonts/fraunces-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  /* Felületek: meleg „sült-fekete", négy emelési szint */
+  --c-bg:#0f0e0d; --c-s1:#181614; --c-s2:#221f1c; --c-s3:#2c2824;
+  --c-line:#3a352f;            /* dekoratív elválasztó (nem UI-határ) */
+  --c-line-strong:#7a7064;     /* vezérlők kerete: >= 3:1 */
+  /* Szöveg */
+  --c-text:#f5f0e9; --c-text-2:#c3b9ac; --c-text-3:#9d9488;
+  /* Akcentus: parázs */
+  --c-ember:#ff8f55; --c-on-ember:#1c0e06; --c-ember-text:#ffa070;
+  --c-ember-soft:rgba(255,143,85,.14);
+  /* Állapotok */
+  --c-ok:#86d6a0; --c-ok-bg:#1d3326; --c-warn:#f4c95d; --c-warn-bg:#3a2f12; --c-danger:#ff8a80;
+  /* Prototípus-sáv */
+  --c-proto-bg:#f4c95d; --c-proto-text:#1c1403;
+  /* Kép-fedés (szöveg fotón csak ezen a scrimen) */
+  --c-scrim:linear-gradient(to top,rgba(15,14,13,.88) 0%,rgba(15,14,13,.78) 38%,rgba(15,14,13,0) 100%);
+
+  /* Tipográfia */
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-display:clamp(2.125rem,1.6rem + 2.2vw,3.5rem);
+  --fs-h1:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);
+  --fs-h2:1.375rem; --fs-h3:1.125rem; --fs-body:1rem; --fs-sm:.875rem; --fs-cap:.8125rem;
+  --fs-cook:clamp(1.625rem,1.3rem + 1.6vw,2.5rem);      /* főzési lépés szövege */
+  --fs-timer:clamp(3.5rem,2.6rem + 4vw,6rem);           /* időzítő számlap */
+  --lh-tight:1.12; --lh-body:1.55; --lh-cook:1.4;
+
+  /* Méret, ritmus */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-pill:999px;
+  --tap:48px;          /* alap érintési cél (WCAG 2.2 AA minimum 24 CSS px) */
+  --tap-cook:64px;     /* főzési mód gombjai */
+  --shadow-lift:0 18px 40px rgba(0,0,0,.45);
+  --focus:3px solid var(--c-ember);
+}
+
+/* Napfényes változat (nappali/konyhaablak): ugyanazok a tokenek, világos kiosztás */
+.theme-daylight{
+  --c-bg:#fbf7f0; --c-s1:#ffffff; --c-s2:#f1ebe0; --c-s3:#e6dccb;
+  --c-line:#d9cfbe; --c-line-strong:#8a7d6d;
+  --c-text:#1a1511; --c-text-2:#4a4036; --c-text-3:#6a5e51;
+  --c-ember:#c2410c; --c-on-ember:#ffffff; --c-ember-text:#a8380a; --c-ember-soft:rgba(194,65,12,.1);
+  --c-ok:#17683a; --c-ok-bg:#dcefe2; --c-warn:#7a5200; --c-warn-bg:#fbeabb; --c-danger:#b42318;
+  --shadow-lift:0 12px 28px rgba(60,40,10,.18);
+}

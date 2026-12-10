@@ -27,6 +27,16 @@ export function emptyProfile() {
   return { allergens: [], diets: [], conditions: [], banned: [] };
 }
 
+/** Egy alapanyag miért nem fér bele a profilba? (allergén, kizárt alapanyag, étrendi/állapot jelzők). */
+export function ingredientViolations(i, profile) {
+  const why = [];
+  const rules = [...profile.diets.map((d) => DIETS[d]), ...profile.conditions.map((c) => CONDITIONS[c])].filter(Boolean);
+  for (const a of i.allergens) if (profile.allergens.includes(a)) why.push(`${ALLERGENS[a]}: ${i.name}`);
+  if (profile.banned.includes(i.id)) why.push(`Kizárt alapanyag: ${i.name}`);
+  for (const r of rules) for (const fl of r.banFlags || []) if (i.flags.includes(fl)) why.push(`${r.name}: ${i.name}`);
+  return why;
+}
+
 /** Miért nem fér bele a recept a profilba? Üres tömb, ha belefér. */
 export function violations(recipe, profile, ing) {
   const why = new Set();
@@ -34,9 +44,7 @@ export function violations(recipe, profile, ing) {
   for (const [id] of recipe.items) {
     const i = ing[id];
     if (!i) throw new Error('Ismeretlen alapanyag: ' + id);
-    for (const a of i.allergens) if (profile.allergens.includes(a)) why.add(`${ALLERGENS[a]}: ${i.name}`);
-    if (profile.banned.includes(id)) why.add(`Kizárt alapanyag: ${i.name}`);
-    for (const r of rules) for (const fl of r.banFlags || []) if (i.flags.includes(fl)) why.add(`${r.name}: ${i.name}`);
+    for (const w of ingredientViolations(i, profile)) why.add(w);
   }
   const m = macrosOf(recipe.items, ing);
   for (const r of rules) {

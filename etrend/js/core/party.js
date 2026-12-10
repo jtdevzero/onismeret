@@ -1,7 +1,8 @@
 // Bár és buli: italok szűrése, bulikalkulátor. Tiszta függvények.
+import { normalizeText } from './text.js';
 export const DRINK_KINDS = { '': 'Összes', koktel: 'Koktélok', mentes: 'Alkoholmentes', light: '≤ 3 g szénh.' };
 
-const searchText = (value) => value.toLocaleLowerCase('hu').normalize('NFD').replace(/\p{M}/gu, '');
+const searchText = normalizeText;
 
 export function filterDrinks(drinks, kind, query = '') {
   const words = searchText(query).trim().split(/\s+/).filter(Boolean);
