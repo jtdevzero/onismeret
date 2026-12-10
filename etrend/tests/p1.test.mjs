@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
-import { pantryMatch } from '../js/core/filters.js';
+import { pantryMatch, dietBadges } from '../js/core/filters.js';
 
 const load = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const recipes = load('data/recipes.json'), ingredients = load('data/ingredients.json'), drinks = load('data/drinks.json');
@@ -34,4 +34,12 @@ test('adatépség: minden recept létező alapanyagra hivatkozik, azonosítók e
   }
   const dids = new Set();
   for (const d of drinks) { assert.ok(!dids.has(d.id), `dupla ital: ${d.id}`); dids.add(d.id); }
+});
+
+test('dietBadges: vegán, vegetáriánus, gluténmentes, laktózmentes az alapanyag-adatokból', () => {
+  const g = { z: { flags: [], allergens: [] }, t: { flags: ['animal'], allergens: ['tej', 'laktoz'] }, h: { flags: ['animal', 'meat'], allergens: ['gluten'] } };
+  assert.deepEqual(dietBadges({ items: [['z', 1]] }, g), ['Vegán', 'Gluténmentes', 'Laktózmentes']);
+  assert.deepEqual(dietBadges({ items: [['z', 1], ['t', 1]] }, g), ['Vegetáriánus', 'Gluténmentes']);
+  assert.deepEqual(dietBadges({ items: [['h', 1]] }, g), ['Laktózmentes']);
+  assert.deepEqual(dietBadges({ items: [] }, g), []);
 });

@@ -68,3 +68,16 @@ export function pantryMatch(recipe, pantry, ing) {
   const total = have.length + missing.length;
   return { have, missing, ratio: total ? have.length / total : 1 };
 }
+
+/** Étrendi jelvények az alapanyag-adatok alapján (tájékoztató, nem orvosi vagy allergén-garancia). */
+export function dietBadges(recipe, ing) {
+  const items = recipe.items.map(([id]) => ing[id]).filter(Boolean);
+  if (!items.length) return [];
+  const flags = new Set(items.flatMap((i) => i.flags || [])), allergens = new Set(items.flatMap((i) => i.allergens || []));
+  const out = [];
+  if (!flags.has('animal')) out.push('Vegán');
+  else if (!flags.has('meat') && !flags.has('fish')) out.push('Vegetáriánus');
+  if (!allergens.has('gluten')) out.push('Gluténmentes');
+  if (!allergens.has('laktoz') && !allergens.has('tej')) out.push('Laktózmentes');
+  return out;
+}
