@@ -868,7 +868,7 @@ function viewList() {
   return `<header class="head">${banner('lista')}<div><p class="eyebrow">Bevásárlólista</p><h1>Amit erre a hétre venni kell</h1>
       <p class="lead">${meals} étkezés, ${num(nPortions(), 2)} adaggal számolva (${esc(S.people.map((p) => `${p.name} ${num(p.share, 2)}×`).join(', '))}). A mennyiségek a bolti kiszerelésre felfelé kerekítve is láthatók.</p></div>
       <div class="acts no-print"><button class="btn btn-primary" data-act="share">Megosztás</button><button class="btn" data-act="copy">Másolás</button><button class="btn" data-act="print">Nyomtatás</button><button class="btn btn-quiet" data-act="uncheck">Pipák törlése</button></div></header>
-    ${items.length ? `${costPanel(costSummary(items, meals, nPortions()))}<p class="count" role="status">${buy.filter((i) => done.has(i.id)).length} / ${buy.length} tétel a kosárban</p><div class="lgroups">${groups}</div>
+    ${items.length ? `${costPanel(costSummary(items, meals, nPortions()))}<p class="count" role="status">${buy.filter((i) => done.has(i.id)).length} / ${buy.length} tétel a kosárban</p>${buy.some((i) => done.has(i.id)) ? `<div class="acts no-print"><button class="btn" data-act="stockbought">${icon('pipa', 'ic-sm')} Megvettem: kamrába teszem a kipipáltakat</button></div>` : ''}<div class="lgroups">${groups}</div>
       ${check.length ? `<section class="panel"><h2>Alapkészlet</h2><p class="muted">Ezekből kevés kell, és általában van otthon. Vásárlás előtt nézd meg: ${esc(check.map((i) => i.name).join(', '))}.</p></section>` : ''}
       ${home.length ? `<section class="panel"><h2>Otthon megvan</h2><p class="muted">A kamrád szerint nem kell megvenni; a szükséges mennyiséget azért ellenőrizd.</p><ul class="homelist">${home.map((i) => `<li>${esc(i.name)} <b>${esc(fmtAmount(i.grams, ING[i.id]))}</b></li>`).join('')}</ul></section>` : ''}`
       : '<p class="empty">A heti terv még üres. Tervezd meg a hetet, és a lista magától összeáll. <a href="#/terv">Ugrás a heti tervhez</a></p>'}`;
@@ -1487,6 +1487,14 @@ const ACTIONS = {
   },
   print: () => { print(); return false; },
   uncheck: () => { S.checked = []; },
+  // SPH-0052: a kipipált (megvett) tételek a kamrába kerülnek, a pipa törlődik
+  stockbought: () => {
+    const bought = splitList(listFor(weekPlan(), byId(), nPortions())).buy.filter((i) => S.checked.includes(i.id)).map((i) => i.id);
+    if (!bought.length) return false;
+    S.pantry = [...new Set([...S.pantry, ...bought])];
+    S.checked = S.checked.filter((id) => !bought.includes(id));
+    toast(`${bought.length} tétel a kamrába került.`);
+  },
   party: (d) => { const lim = d.k === 'guests' ? [1, 60] : [1, 12]; ui[d.k] = Math.min(lim[1], Math.max(lim[0], ui[d.k] + +d.v)); },
   partyjump: () => { const panel = $('#bar-party'); panel.scrollIntoView(); panel.focus({ preventScroll: true }); return false; },
   partytag: () => { ui.tag = 'buli'; ui.cuisine = ''; ui.meal = ''; ui.collection = ''; ui.recipeLimit = PAGE_SIZE; ui.recipeFavorites = false; location.hash = '#/receptek'; },
@@ -1880,7 +1888,15 @@ async function start() {
   addEventListener('hashchange', () => render());
   systemDark.addEventListener('change', applyTheme);
   render();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    // SPH-0064: új verzió jelzése (csak ha már volt aktív vezérlő, azaz nem az első telepítés)
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) toast('Új verzió érhető el. Az újratöltés után él.'); });
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  // SPH-0064: kapcsolat jelzése; a mentett adatok offline is működnek, az AI-séf és a külső képek nem
+  window.addEventListener('offline', () => toast('Nincs internetkapcsolat. A mentett receptek és a terv elérhető, az AI-séf nem.'));
+  window.addEventListener('online', () => toast('Újra van kapcsolat.'));
 }
 start();
 

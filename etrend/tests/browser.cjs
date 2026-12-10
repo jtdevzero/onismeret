@@ -311,6 +311,15 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.reload();
     await page.locator('input[data-act=check]').first().waitFor();
     assert.equal(await page.locator(`input[data-act=check][data-id="${itemId}"]`).isChecked(), true, 'a pipa újratöltés után megmarad');
+    // SPH-0052: Megvettem -> kamra
+    await page.click('[data-act=stockbought]');
+    await page.waitForFunction((id) => !document.querySelector(`input[data-act=check][data-id="${id}"]`) || !document.querySelector(`input[data-act=check][data-id="${id}"]`).checked, itemId);
+    const afterBuy = await state(page);
+    assert.ok(afterBuy.pantry.includes(itemId), 'a megvett tétel a kamrába került');
+    assert.ok(!afterBuy.checked.includes(itemId), 'a pipa törlődött');
+    await page.evaluate((id) => { const k = 'etrend.v1', d = JSON.parse(localStorage.getItem(k)); d.pantry = d.pantry.filter((x) => x !== id); localStorage.setItem(k, JSON.stringify(d)); }, itemId);
+    await page.reload();
+    await page.locator('#main h1').waitFor();
     await page.click('[data-act=uncheck]');
     assert.equal(await page.locator('input[data-act=check]:checked').count(), 0);
 
