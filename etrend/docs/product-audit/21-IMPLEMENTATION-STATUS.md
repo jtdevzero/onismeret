@@ -57,7 +57,7 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0039 | ✔ | 23 → 9 `@media` feltétel; söprés 12 szélesség × 16 útvonal: 0 túlcsordulás |
 | 0041 | ✔ | `storage.persist()`, Adatmentés horgony, 30 napos emlékeztető |
 | 0042 | ✔ | gyors adagszám-gombok |
-| 0044 | ◐ | v2 paletta (meleg kő) mindkét témában, serif csak h1/lépésszám, 12 px minimum; komponens-egységesítés (gomb-hierarchia, KPI, dialógus, hero) nincs |
+| 0044 | ◐ | v2 paletta (meleg kő) mindkét témában, serif csak h1/lépésszám, 12 px minimum; gomb-méretek (`btn-xl`), `.stat`/`.kpi` csempe és dialógus (`dlg-h`/`dlg-b`) már egy közös helyen; a négy hero (Ma, recept, Bár, stúdió) még külön mintát használ, veszélyes-művelet gombstílus nincs |
 | 0046 | ✖ | vékony stúdiók kivezetése |
 
 ## Nem érintett
