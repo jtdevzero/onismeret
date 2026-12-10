@@ -175,3 +175,6 @@ body{background:repeating-linear-gradient(117deg,#00000003 0 1px,transparent 1px
 /* Finish instrument layout and keep the mascot inside its viewport. */
 .hero{background:radial-gradient(circle at 8px 8px,#aaa 0 3px,#555 4px,transparent 5px),radial-gradient(circle at calc(100% - 8px) 8px,#aaa 0 3px,#555 4px,transparent 5px),radial-gradient(circle at 8px calc(100% - 8px),#aaa 0 3px,#555 4px,transparent 5px),radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#aaa 0 3px,#555 4px,transparent 5px),linear-gradient(145deg,#fff,#f2f1e7)}
 .mascot-card svg{overflow:hidden}.alarm .nervous .potato{animation:none;transform:translateY(160px)}.bar-scale{font-size:.65rem}.side h2{overflow-wrap:anywhere}.quote{font-family:"Comic Sans MS","Cardo",cursive;font-style:italic}.clock b{display:block}.fill::after{display:none}
+
+/* Native progress element: no inline styles under strict CSP. */
+.fill{width:164px;height:18px;position:absolute;left:0;top:0;transform:translateY(145px) rotate(-90deg);background:none}.fill::-webkit-progress-bar{background:transparent}.seal:focus-visible{opacity:1}.badge:not(.on) .ico{filter:grayscale(1) brightness(.35);opacity:.65}.hero h1{font-weight:900}.clock b{min-width:2.6ch}
