@@ -23,7 +23,7 @@ export const validExpiry = (value) => {
 
 export function defaults() {
   return {
-    v: SCHEMA, rev: 0, orphans: {},
+    v: SCHEMA, rev: 0, orphans: {}, onboarded: false,
     people: [{ name: 'Én', share: 1.25 }, { name: 'Társam', share: 1 }],
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
@@ -50,6 +50,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     return accepted;
   };
   d.rev = Math.trunc(numIn(raw.rev, 0, 1e12, 0));
+  d.onboarded = raw.onboarded === true;
   if (Array.isArray(raw.people) && raw.people.length) {
     d.people = raw.people.slice(0, 8).map((p, i) => ({ name: String(p?.name ?? `${i + 1}. fő`).slice(0, 30), share: numIn(p?.share, 0.25, 3, 1) }));
   }

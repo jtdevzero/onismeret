@@ -3,6 +3,8 @@ import { esc, num, icon } from '../dom.js';
 import { recipeCard, cuisineCard, sectionHead, media, recipeUrl, difficulty } from '../cards.js';
 import { CUISINES, cuisineList } from '../../core/cuisines.js';
 import { seasonalIngredients } from '../../core/offers.js';
+import { ALLERGENS, DIETS } from '../../core/filters.js';
+import { GOALS } from '../../core/nutrition.js';
 import { pantryMatch } from '../../core/filters.js';
 import { dayTotal, keyDate } from '../../core/log.js';
 import { SLOTS, SLOT_NAMES } from '../../core/plan.js';
@@ -142,6 +144,29 @@ function proWidgets(c) {
 const highProtein = (c) => c.okRecipes().filter((r) => r.img).map((r) => ({ r, k: c.mac(r) })).filter((x) => x.k.kcal > 0).sort((a, b) => b.k.p / b.k.kcal - a.k.p / a.k.kcal).slice(0, 8).map((x) => x.r);
 const cheap = (c) => c.okRecipes().filter((r) => r.img && r.meals.some((s) => s === 'ebed' || s === 'vacsora')).sort((a, b) => c.cost(a) - c.cost(b)).slice(0, 8);
 
+/** Háromkérdéses indulás: cél, étrend/allergia, háztartás. Kihagyható; később a Profilban módosítható. */
+function onboardCard(c) {
+  if (c.S.onboarded) return '';
+  const goals = Object.entries(GOALS).map(([k, g]) => `<option value="${k}"${k === c.S.goal ? ' selected' : ''}>${esc(g.name)}</option>`).join('');
+  const diets = ['vegetarianus', 'vegan', 'peszketarianus', 'sertesmentes'].map((k) => `<option value="${k}">${esc(DIETS[k].name)}</option>`).join('');
+  const allergens = Object.entries(ALLERGENS).map(([k, n]) => `<label class="chip"><input type="checkbox" name="allergens" value="${k}"> ${esc(n)}</label>`).join('');
+  return `<section class="panel onboard" aria-labelledby="onboard-t"><h2 id="onboard-t">Három kérdés, hogy az ajánlások rád szóljanak</h2>
+    <form data-form="onboard"><div class="grid2">
+      <label class="field"><span>1. Mi a célod?</span><select name="goal">${goals}</select></label>
+      <label class="field"><span>2. Étrend</span><select name="diet"><option value="">Mindent eszem</option>${diets}</select></label>
+      <label class="field"><span>3. Hány főre főzöl?</span><select name="people">${[1, 2, 3, 4].map((n) => `<option value="${n}"${n === c.S.people.length ? ' selected' : ''}>${n} fő</option>`).join('')}</select></label></div>
+      <fieldset class="chips"><legend>Allergia, érzékenység</legend>${allergens}</fieldset>
+      <div class="acts"><button class="btn btn-primary">Mentés</button><button type="button" class="btn btn-quiet" data-act="onboardSkip">Most kihagyom</button></div>
+      <p class="muted">Ezek csak ezen a készüléken tárolódnak, és később a Profilban módosíthatók. A szűrés tájékoztató, nem orvosi tanács.</p></form></section>`;
+}
+
+/** „Folytatás”: megkezdett főzés és a mai terv, ha van. */
+function resumeCard(c) {
+  const d = c.S.cookDraft, r = d && c.byId()[d.id];
+  if (!r) return '';
+  return `<section class="panel resume" aria-label="Folytatás"><div><p class="kicker">Folytatás</p><h2>${esc(r.name)}</h2><p class="muted">${d.index + 1}. lépés / ${r.steps.length}</p></div><button class="btn btn-primary" data-act="cook" data-id="${esc(r.id)}">Főzés folytatása</button></section>`;
+}
+
 export function viewHome(c) {
   const h = new Date().getHours(), focus = FOCUS[c.S.focus] ? c.S.focus : 'gasztro', name = c.S.people[0]?.name;
   const who = name && name !== 'Én' ? `, ${esc(name)}` : '';
@@ -155,6 +180,7 @@ export function viewHome(c) {
   }[focus];
   return `<div class="home">
     <header class="home-head"><div><p class="kicker">${esc(keyDate(c.today()).toLocaleDateString('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><p class="home-hello">${greeting(h)}${who}!</p></div>${seg}</header>
+    ${resumeCard(c)}${onboardCard(c)}
     <div class="home-top">${hero(c)}<div class="home-side">${quick()}${side}</div></div>
     ${rails.join('')}</div>`;
 }

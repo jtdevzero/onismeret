@@ -3,8 +3,10 @@
 import { icon, esc } from './dom.js';
 
 export const AREAS = [
-  { id: 'felfedez', name: 'Felfedezés', icon: 'felfedez', href: '#/', tab: true, text: 'Receptek, konyhák, szezonális ajánlók és a gasztronómiai magazin.',
-    routes: ['', 'receptek', 'recept', 'menuk', 'vendegmenu', 'szezon', 'magazin'],
+  { id: 'ma', name: 'Ma', icon: 'home', href: '#/', tab: true, text: 'A mai nap: terv, folytatás, ajánlók és gyors indulás.',
+    routes: [''], sub: [] },
+  { id: 'felfedez', name: 'Receptek', icon: 'receptek', href: '#/receptek', tab: true, text: 'Receptek, konyhák, szezonális ajánlók és a gasztronómiai magazin.',
+    routes: ['receptek', 'recept', 'menuk', 'vendegmenu', 'szezon', 'magazin'],
     sub: [['Receptkatalógus', '#/receptek'], ['Országmenük', '#/menuk'], ['Szezonális konyha', '#/szezon'], ['Magazin', '#/magazin']] },
   { id: 'terv', name: 'Tervezés', icon: 'terv', href: '#/terv', tab: true, text: 'Heti és havi étrend, bevásárlás, költségkeret, meal prep és a táplálkozási napló.',
     routes: ['terv', 'lista', 'naplo', 'mealprep', 'budgetchef', 'shoppingoptimizer'],
@@ -12,7 +14,7 @@ export const AREAS = [
   { id: 'konyha', name: 'Konyha', icon: 'konyha', href: '#/konyha', tab: true, text: 'Mai főzés, kamra és hűtő, időzítők, saját tányér és maradékhasznosítás.',
     routes: ['konyha', 'kamra', 'idozitok', 'tanyer', 'leftover'],
     sub: [['Konyhai vezérlőpult', '#/konyha'], ['Kamra és hűtő', '#/kamra'], ['Időzítők', '#/idozitok'], ['Saját tányér', '#/tanyer'], ['Maradékok', '#/leftover']] },
-  { id: 'ai', name: 'AI-séf', icon: 'ai', href: '#/ai', tab: true, text: 'Beszélgetés a személyes séffel: ötletek, menük, helyettesítések és fotóelemzés.',
+  { id: 'ai', name: 'AI-séf', icon: 'ai', href: '#/ai', text: 'Beszélgetés a személyes séffel: ötletek, menük, helyettesítések és fotóelemzés.',
     routes: ['ai', 'online', 'remix'], sub: [['AI-séf', '#/ai'], ['Szerveres stúdió', '#/online'], ['Recept-remix', '#/remix']] },
   { id: 'elmeny', name: 'Élmények', icon: 'lufi', href: '#/elmeny', text: 'Date Night, tematikus vacsorák, gasztronómiai utazások és családi főzés.',
     routes: ['elmeny', 'datenight', 'bbq', 'breakfast', 'street', 'dessert', 'family', 'gasztro', 'foodmatch', 'etterem'],
@@ -34,7 +36,7 @@ const link = (a, cls, current, label = a.name) => `<a class="${cls}" href="${a.h
 
 export function buildTabbar(current) {
   const more = !TAB_AREAS.some((a) => a.id === current);
-  return TAB_AREAS.map((a) => link(a, a.id === 'ai' ? 'tabbar-ai' : '', current)).join('')
+  return TAB_AREAS.map((a) => link(a, '', current)).join('')
     + `<button type="button" id="more-open" aria-haspopup="dialog" aria-label="Még – további funkciók"${more ? ' aria-current="true"' : ''}>${icon('tobb')}<span>Még</span></button>`;
 }
 

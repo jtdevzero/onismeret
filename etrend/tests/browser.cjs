@@ -30,7 +30,7 @@ const ROUTES = ['#/', '#/receptek', '#/receptek/olasz', '#/recept/' + RECIPE.id,
   '#/elmeny', '#/datenight', '#/bbq', '#/breakfast', '#/street', '#/dessert', '#/family', '#/gasztro', '#/foodmatch', '#/etterem',
   '#/bar', '#/homebar', '#/coffee', '#/akademia', '#/academy', '#/sauces', '#/pro', '#/kozosseg', '#/szakacskonyvek', '#/profil', '#/premium'];
 
-const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['ai', '#/ai']];
+const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['konyha', '#/konyha']];
 
 (async () => {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -68,8 +68,8 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     if (wide) {
       assert.ok(await page.locator('#side').isVisible(), 'asztali nézeten az oldalsáv látszik');
       assert.ok(!(await page.locator('#nav').isVisible()), 'asztali nézeten nincs alsó sáv');
-      assert.equal(await page.locator('#side .side-link').count(), 10);
-      assert.equal(await page.locator('#side .side-link[aria-current=page]').getAttribute('data-area'), 'felfedez');
+      assert.equal(await page.locator('#side .side-link').count(), 11);
+      assert.equal(await page.locator('#side .side-link[aria-current=page]').getAttribute('data-area'), 'ma');
       await page.locator('#side .side-link[data-area=terv]').click();
       await page.waitForURL(/#\/terv$/);
       await page.locator('#side .side-link[data-area=terv][aria-current=page]').waitFor();
@@ -91,7 +91,7 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
       // „Még” lap: a nem fő területek és a téma váltása
       await page.locator('#more-open').click();
       await page.locator('#more[open]').waitFor();
-      assert.equal(await page.locator('#more .more-grid a[data-area]').count(), 6);
+      assert.equal(await page.locator('#more .more-grid a[data-area]').count(), 7);
       await page.locator('#more a[data-area=bar]').click();
       await page.waitForURL(/#\/bar$/);
       assert.ok(!(await page.locator('#more').evaluate((d) => d.open)), 'a Még lap navigáláskor bezárul');
@@ -565,7 +565,7 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     assert.ok(await page.locator('.people li').count());
     assert.ok(await page.locator('.bento .widget').count() >= 4);
     await go(page, '#/premium');
-    assert.equal(await page.locator('.hub .widget').count(), 10);
+    assert.equal(await page.locator('.hub .widget').count(), 11);
     assert.ok(await page.locator('.hub a[href="#/pro"]').count());
 
     // ---------- Profil: téma választó, kizárás hatása ----------

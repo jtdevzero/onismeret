@@ -47,3 +47,9 @@ test('SPH-0004: az ismeretlen azonosítók árva-gyűjtőbe kerülnek, és vissz
   assert.deepEqual(s2.favoriteRecipes, ['r9']);
   assert.equal(s2.orphans.pantry, undefined);
 });
+
+test('SPH-0014: az onboarding jelző megmarad, alapértelmezetten hamis', () => {
+  assert.equal(defaults().onboarded, false);
+  assert.equal(sanitize({ onboarded: true }, ids([]), ids([])).onboarded, true);
+  assert.equal(sanitize({ onboarded: 'igen' }, ids([]), ids([])).onboarded, false);
+});

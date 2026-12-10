@@ -1265,6 +1265,7 @@ const ACTIONS = {
     $('[data-act=cookPantry]')?.setAttribute('disabled', '');
     return false;
   },
+  onboardSkip: () => { S.onboarded = true; },
   cookClose: () => { $('#dlg').close(); return false; },
   todaypick: ({ s }) => { openPicker(weekdayOf(today()), s); return false; },
   offernext: () => { ui.offerIndex += 1; },
@@ -1595,6 +1596,18 @@ document.addEventListener('submit', (e) => {
     }
     render();
     return toast('A menüt elmentettem.');
+  }
+  if (kind === 'onboard') {
+    const goal = fd.get('goal'), diet = fd.get('diet'), n = Math.min(4, Math.max(1, +fd.get('people') || 1));
+    if (goal in GOALS) S.goal = goal;
+    S.profile.diets = Object.hasOwn(DIETS, diet) ? [diet] : [];
+    S.profile.allergens = fd.getAll('allergens').filter((a) => Object.hasOwn(ALLERGENS, a));
+    S.people = Array.from({ length: n }, (_, i) => S.people[i] || { name: `${i + 1}. fő`, share: 1 });
+    S.onboarded = true;
+    pruned();
+    commit();
+    render();
+    return toast('Beállítások mentve. A Profilban bármikor módosíthatod őket.');
   }
   if (kind === 'aichat') { const q = String(fd.get('q')).trim(); if (q) { f.reset(); askChef('free', q); } return; }
   if (kind === 'addplan') { const di = +fd.get('d'), s = fd.get('s'); S.plan[di][s] = f.dataset.id; if ($('#dlg').open) $('#dlg').close(); toast(`Bekerült a tervbe: ${DAYS[di]}, ${SLOT_NAMES[s]}.`); }
