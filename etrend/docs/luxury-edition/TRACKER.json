@@ -39,8 +39,8 @@
     {
       "id": "W2-detail",
       "scope": "receptoldal",
-      "status": "IMPLEMENTED",
-      "note": "erdő CTA; teljes elrendezés még hátra"
+      "status": "TESTED",
+      "note": "desktop képernyőkép a látványterv szintjén; mobil is rendben"
     },
     {
       "id": "W3-ai",
@@ -51,7 +51,7 @@
     {
       "id": "W4-bar",
       "scope": "Bár borostyán",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "note": "csak modul-fény; elrendezés hátra"
     },
     {
@@ -63,6 +63,26 @@
         "js/ui/nav.js"
       ],
       "status": "TESTED"
+    },
+    {
+      "id": "W3-cooking",
+      "status": "TESTED",
+      "note": "obszidián, réz haladás, serif utasítás"
+    },
+    {
+      "id": "W4-bar-layout",
+      "status": "TESTED",
+      "note": "hero fény, portré kóstoló-pár (korábban stílus nélkül)"
+    },
+    {
+      "id": "W4-head-photo-band",
+      "status": "TESTED",
+      "note": "kamra/lista/tányér/profil fotósáv (korábban stílus nélküli <img>)"
+    },
+    {
+      "id": "W5-light-theme-check",
+      "status": "IMPLEMENTED",
+      "note": "receptek+kezdőlap képernyőkép ellenőrizve; teljes átnézés hátra"
     }
   ],
   "blocked": [
