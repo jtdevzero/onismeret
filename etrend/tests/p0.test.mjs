@@ -63,3 +63,15 @@ test('SPH-0045: közös szövegnormalizáló és percértelmező', () => {
   assert.equal(parseMinutes('Sütés 240 percig'), 0);
   assert.equal(parseMinutes('Keverd össze'), 0);
 });
+
+import { aggregateNeeds, shoppingList } from '../js/core/shopping.js';
+test('SPH-0045: az aggregáció egyetlen motorból jön, a lista és az előfőzés ugyanazt számolja', () => {
+  const [a, b] = ingredients.slice(0, 2);
+  const byId = { r1: { id: 'r1', name: 'R1', items: [[a.id, 100], [b.id, 50]] }, r2: { id: 'r2', name: 'R2', items: [[a.id, 40]] } };
+  const plan = [{ reggeli: 'r1' }, { ebed: 'r2' }];
+  const need = aggregateNeeds(plan, byId, 2);
+  assert.equal(need.get(a.id).grams, 280);
+  assert.deepEqual([...need.get(a.id).uses].sort(), ['R1', 'R2']);
+  const list = shoppingList(plan, byId, ing, 2);
+  assert.equal(list.find((x) => x.id === a.id).requiredGrams, 280);
+});

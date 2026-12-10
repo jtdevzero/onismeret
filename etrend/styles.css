@@ -449,6 +449,11 @@ dialog.cook-dlg[open] { display: grid; grid-template-rows: auto auto 1fr auto; a
 .search input[type=search] { padding-left: 44px; min-height: 52px; font-size: 1.0625rem; border-radius: var(--r-md); }
 .cook-finish-actions { display: grid; gap: var(--s3); max-width: 480px; margin-block: var(--s5); }
 @media (min-width: 768px) and (max-width: 1099px) { .rp-photo { aspect-ratio: auto; height: min(52vh, 460px); margin-inline: 0; border-radius: var(--r-lg); } }
+/* Főzési mód v2 (SPH-0017): az eszközsor a lépés fölött, egy sorban görgethető; az „Ébren tartás” mindig elérhető */
+.cook-body > .cook-tools { order: -2; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--s5) * -1); padding-inline: var(--s5); } .cook-body > .cook-tools .btn { flex: none; }
+.cook-body > .cook-status { order: -1; margin-top: calc(var(--s3) * -1); }
+.cook-body { grid-auto-rows: max-content; } .cook-body > .cook-tools { min-height: 44px; }
+#cook-wake { order: -1; }
 /* ---------- Tervező ---------- */
 .plan-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
 .plan-options { position: relative; } .plan-options summary { list-style: none; } .plan-options summary::after { display: none; }

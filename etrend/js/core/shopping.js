@@ -11,7 +11,8 @@ export const CATS = {
  * portions: hány adag fogy étkezésenként. pantry: az otthon meglévő alapanyagok halmaza.
  * Visszaad kategóriánként rendezett tételeket: { id, name, cat, grams, packs, packLabel, have, staple, uses }.
  */
-export function shoppingList(plan, byId, ing, portions, pantry = new Set(), stock = {}, date = '') {
+/** Egyetlen aggregációs motor: a terv összes receptjének alapanyagigénye (gramm és felhasználó receptek). */
+export function aggregateNeeds(plan, byId, portions) {
   const need = new Map();
   for (const day of plan) {
     for (const s of SLOTS) {
@@ -25,6 +26,11 @@ export function shoppingList(plan, byId, ing, portions, pantry = new Set(), stoc
       }
     }
   }
+  return need;
+}
+
+export function shoppingList(plan, byId, ing, portions, pantry = new Set(), stock = {}, date = '') {
+  const need = aggregateNeeds(plan, byId, portions);
   const items = [];
   for (const [id, e] of need) {
     const i = ing[id];

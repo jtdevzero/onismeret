@@ -2,7 +2,7 @@
 import { macrosOf, targetsFor, fmtAmount, zero, add, energyNeed, costOf, ACTIVITY, GOALS } from '../core/nutrition.js';
 import { ingredientViolations, violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan } from '../core/plan.js';
-import { shoppingList, splitList, sources, listText, costSummary, CATS } from '../core/shopping.js';
+import { aggregateNeeds, shoppingList, splitList, sources, listText, costSummary, CATS } from '../core/shopping.js';
 import { $, $$, esc, num, toast, icon } from './dom.js';
 import { load, save, sanitize, defaults, loadStatus, STORAGE_KEY, SCHEMA, migrate, THEMES, emptyPlateDraft, validExpiry } from './store.js';
 import { donut, bar, legend, weekBars, ring, trend } from './charts.js';
@@ -907,13 +907,14 @@ function viewProfile() {
 // ---------- Útválasztás ----------
 function viewMealPrep() {
   const map = byId(), batches = new Map(), needs = new Map(), portions = nPortions();
-  for (const day of S.plan) for (const slot of SLOTS) {
+  const plan = weekPlan();
+  for (const day of plan) for (const slot of SLOTS) {
     const r = map[day[slot]];
     if (!r) continue;
     const batch = batches.get(r.id) || { r, count: 0 };
     batch.count++; batches.set(r.id, batch);
-    for (const [id, grams] of r.items) needs.set(id, (needs.get(id) || 0) + grams * portions);
   }
+  for (const [id, e] of aggregateNeeds(plan, map, portions)) needs.set(id, e.grams);
   const rows = [...needs].filter(([id]) => ING[id]).map(([id, grams]) => {
     const item = S.pantry.includes(id) ? S.pantryDetails?.[id] : null;
     const flagged = item?.expiry && item.expiry <= today();
