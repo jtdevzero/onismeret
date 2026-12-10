@@ -311,6 +311,17 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.reload();
     await page.locator('input[data-act=check]').first().waitFor();
     assert.equal(await page.locator(`input[data-act=check][data-id="${itemId}"]`).isChecked(), true, 'a pipa újratöltés után megmarad');
+    // SPH-0050: a listára tett receptek látszanak és levehetők
+    await page.locator('.list-extras').waitFor();
+    assert.ok((await page.locator('.list-extras a').allInnerTexts()).some((t) => t.includes(RECIPE.name)), 'a listára tett recept látszik');
+    const extrasBefore = (await state(page)).listExtras.length;
+    await page.locator(`.list-extras [data-act=listdel][data-id="${RECIPE.id}"]`).click();
+    assert.equal((await state(page)).listExtras.length, extrasBefore - 1, 'a levétel után az összesítés frissül');
+    await go(page, `#/recept/${RECIPE.id}`);
+    await page.click('[data-act=listadd]');
+    await go(page, '#/lista');
+    await page.locator('input[data-act=check]').first().waitFor();
+    await page.locator('input[data-act=check]').first().check();
     // SPH-0052: Megvettem -> kamra
     await page.click('[data-act=stockbought]');
     await page.waitForFunction((id) => !document.querySelector(`input[data-act=check][data-id="${id}"]`) || !document.querySelector(`input[data-act=check][data-id="${id}"]`).checked, itemId);
