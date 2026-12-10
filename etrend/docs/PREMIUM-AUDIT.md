@@ -5,7 +5,7 @@ A [#163-as fejlesztési terv](https://github.com/jtdevzero/onismeret/issues/163)
 | # | Fejlesztés | Állapot |
 |---|---|---|
 | 1 | 1000 egyedi recept | **Ellenőrzött.** 1000 különböző azonosítójú, nevű és alapanyaglistájú bejegyzés. Három egyező összetevőjű receptpárt külön elkészítési módszerrel dolgoztunk át. |
-| 2 | 200 ital és koktél | **Ellenőrzött.** 200 különböző nevű és összetevőlistájú ital, köztük koktélok és alkoholmentes receptek. |
+| 2 | 200 ital és koktél (az audit idején; azóta 600) | **Ellenőrzött.** 200 különböző nevű és összetevőlistájú ital, köztük koktélok és alkoholmentes receptek. |
 | 3 | Licencelt receptfotók | **Részleges.** 165 recepthez van fájl és forrásmegjelölés, köztük 7 új, ellenőrzött Wikimedia Commons fotó. 835 recepthez nincs katalógusfotó. A fájlokat és a meglévő metaadatmezőket ellenőrzi a teszt. |
 | 4 | Alapanyag-adatbázis bővítése | **Ellenőrzött.** 35 új alapanyag, összesen 138. A puhatestűek külön allergénként jelölhetők. Az italhozzávalók szövegesek. |
 | 5 | Duplikációszűrés | **Ellenőrzött.** Azonosítók, ékezetfüggetlen nevek és a sorrendtől független összetevőlisták ellenőrzése tesztben. A közeli ízváltozatok szerkesztői átnézése folytatható. |
