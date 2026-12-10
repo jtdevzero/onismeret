@@ -97,31 +97,34 @@
   }
 
   var lastDays = -1;
+  function flip(node, value) { if (node.textContent === value) return; node.textContent = value; node.classList.remove('flip'); void node.offsetWidth; node.classList.add('flip'); }
   function tick() {
     var diff = Math.max(0, Date.now() - startDate().getTime());
     var days = Math.floor(diff / DAY);
     var rest = diff - days * DAY;
     var h = Math.floor(rest / 3600000), m = Math.floor(rest / 60000) % 60, s = Math.floor(rest / 1000) % 60;
 
-    el.hh.textContent = pad(h);
-    el.mm.textContent = pad(m);
-    el.ss.textContent = pad(s);
+    flip(el.hh, pad(h));
+    flip(el.mm, pad(m));
+    flip(el.ss, pad(s));
+    var pct = Math.min(100, Math.round(Math.log(1 + diff / DAY) / Math.log(101) * 100));
+    el.fill.value = pct; el.bar.setAttribute('aria-valuenow', String(pct));
     el.hours.textContent = fmt(Math.floor(diff / 3600000));
     el.coffees.textContent = fmt(Math.floor((diff / DAY) * 2.5));
 
     if (days !== lastDays) {
       lastDays = days;
-      el.days.textContent = fmt(days);
-      el.daysLabel.textContent = 'nap';
+      flip(el.days, String(days).padStart(3, '0'));
+      $('mascot').setAttribute('class', days >= 30 ? 'enlightened' : days >= 7 ? 'zen' : days === 0 ? 'nervous' : '');
+      $('mascotText').textContent = days >= 30 ? 'Szent Krumpli, a béke őre.' : days >= 7 ? 'Om… krumpli… om…' : days === 0 ? 'A krumpli is remeg.' : 'A krumpli már fellélegzett.';
+      el.daysLabel.textContent = 'NAPJA';
       document.title = days + ' nap nyugalom · Kitti-mentes Övezet';
 
       var lvl = LEVELS[0];
       LEVELS.forEach(function (l) { if (days >= l.d) lvl = l; });
       el.level.textContent = lvl.t;
 
-      var pct = Math.min(100, Math.round((Math.log(1 + days + rest / DAY) / Math.log(101)) * 100));
-      el.fill.style.width = Math.max(3, pct) + '%';
-      el.bar.setAttribute('aria-valuenow', String(pct));
+
 
       var nxt = null;
       for (var i = 0; i < MILESTONES.length; i++) { if (days < MILESTONES[i].d) { nxt = MILESTONES[i]; break; } }
@@ -141,7 +144,7 @@
       // új mérföldkő → konfetti (egyszer)
       var fresh = MILESTONES.filter(function (mm) { return days >= mm.d && state.seen.indexOf(mm.d) < 0; });
       if (fresh.length) {
-        fresh.forEach(function (mm) { state.seen.push(mm.d); });
+        fresh.forEach(function (mm) { state.seen.push(mm.d); el.badges.children[MILESTONES.indexOf(mm)].classList.add('fresh'); });
         save();
         var top = fresh[fresh.length - 1];
         setTimeout(function () { confetti(); toast(top.ico + ' Új kitüntetés: ' + top.n + '!'); }, 700);
@@ -231,9 +234,21 @@
   $('confirmYes').addEventListener('click', function () {
     var cur = Math.floor((Date.now() - startDate().getTime()) / DAY);
     if (cur > state.record) state.record = cur;
-    applyStart(toLocalInput(new Date()), '🚨 Kitti visszatért. A számláló nullázva. Kitartást!');
+    document.body.classList.add('alarm');
+    applyStart(new Date().toISOString(), '🚨 Kitti visszatért. A krumpli fedezékbe vonult!');
+    clearTimeout(alarmTimer); alarmTimer = setTimeout(function () { document.body.classList.remove('alarm'); }, 4200);
   });
 
+  var alarmTimer, radarTimer, swingTimer;
+  $('radar').addEventListener('click', function () {
+    clearTimeout(radarTimer); this.classList.add('scanning');
+    $('radarStatus').textContent = 'Gyanús objektum!';
+    radarTimer = setTimeout(function () { $('radar').classList.remove('scanning'); $('radarStatus').textContent = 'Téves riasztás: csak egy galamb 🕊️'; }, 1000);
+  });
+  var hero = document.querySelector('.hero');
+  function swing() { if (reduce || hero.classList.contains('swing')) return; hero.classList.add('swing'); clearTimeout(swingTimer); swingTimer = setTimeout(function () { hero.classList.remove('swing'); }, 850); }
+  hero.addEventListener('click', swing);
+  window.addEventListener('scroll', swing, { passive: true });
   el.since.textContent = sinceText(startDate());
   tick();
   setInterval(tick, 1000);
