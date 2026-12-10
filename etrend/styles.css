@@ -702,3 +702,16 @@ html[data-theme='dark'] .hero h1 { font-family: var(--font-serif); font-weight: 
   html[data-theme='dark'] .hero h1 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem); line-height: 1.05; }
 }
 @media (min-width: 1100px) { html[data-theme='dark'] .hero { grid-template-columns: 1fr; } html[data-theme='dark'] .hero-media { aspect-ratio: auto; } }
+.head > .acts { display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: flex-end; }
+/* Grafit felületek: finom fény felül, mély árnyék alul (csiszolt fém hatás, szöveg mögött tömör) */
+html[data-theme='dark'] .panel, html[data-theme='dark'] .widget, html[data-theme='dark'] .kd-card, html[data-theme='dark'] .stat { background: linear-gradient(165deg, #212221 0%, #181918 70%); border-color: #34322C; box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), var(--shadow-1); }
+/* AI-séf: réz környezeti fény, buborékok, kerek réz küldés-gomb */
+html[data-theme='dark'] .ai-head { margin: calc(var(--s4) * -1) calc(var(--pad) * -1) 0; padding: var(--s6) var(--pad) var(--s5); background: radial-gradient(60% 140% at 85% 0, rgb(183 122 80 / .28), transparent 70%), linear-gradient(180deg, #1b1411, var(--bg)); border-bottom: 1px solid rgb(183 122 80 / .35); }
+html[data-theme='dark'] .ai-head h1 { font-size: var(--fs-display); line-height: 1; }
+html[data-theme='dark'] .msg-user p { background: #2a211c; color: var(--ink); border: 1px solid rgb(183 122 80 / .4); font-weight: 500; }
+html[data-theme='dark'] .msg-av { border-radius: 50%; background: radial-gradient(circle at 30% 25%, #C98B5E, #8a5535); color: #17100b; }
+html[data-theme='dark'] .ai-form { border: 1px solid rgb(183 122 80 / .55); border-radius: 999px; background: #17120f; padding: 6px 6px 6px var(--s4); }
+html[data-theme='dark'] .ai-form button { border-radius: 50%; background: linear-gradient(180deg, #D49064, #B77A50); color: #17100b; border-color: transparent; }
+html[data-theme='dark'] .ai-card, html[data-theme='dark'] .ai-recipe { border-color: rgb(183 122 80 / .35); background: linear-gradient(165deg, #211915, #171310); }
+html[data-theme='dark'] .ai-quick { background: var(--bg); }
+html[data-theme='dark'] .ai-form input:not([type=checkbox]) { background: transparent; box-shadow: none; border: 0; }
