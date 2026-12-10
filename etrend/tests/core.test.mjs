@@ -23,7 +23,7 @@ test('a bővített katalógus eléri a céldarabszámokat és nincsenek egyező 
   assert.equal(new Set(recipes.map(({ items }) => items.map(([id]) => id).sort().join(','))).size, recipes.length);
   assert.equal(uniqueAmounts(drinks), drinks.length);
   assert.ok(recipes.filter(({ img }) => img).length >= 165);
-  assert.ok(ingredients.length >= 226);
+  assert.ok(ingredients.length >= 500);
 });
 
 
