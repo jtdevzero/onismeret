@@ -179,8 +179,16 @@ export class Household {
   }
 }
 
+/** SPH-0070: személyes adat nélküli naplósor (végpont, módszer, státusz, idő). Szöveget, IP-t, kulcsot nem naplóz. */
+function logRequest(request, status, started) {
+  try {
+    const path = new URL(request.url).pathname;
+    console.log(JSON.stringify({ evt: 'req', path: ['/v1/sync', '/v1/import', '/v1/chef', '/v1/scan', '/v1/status'].includes(path) ? path : '/other', method: request.method, status, ms: Date.now() - started }));
+  } catch { /* a naplózás sosem törheti el a kérést */ }
+}
+
 export function createWorker(fetcher = fetch) {
-  return {
+  const worker = {
     async fetch(request, env) {
       const origin = request.headers.get('Origin');
       const headers = { 'Cache-Control': 'no-store', Vary: 'Origin' };
@@ -194,7 +202,7 @@ export function createWorker(fetcher = fetch) {
       try {
         const path = new URL(request.url).pathname;
         if (path === '/v1/status' && request.method === 'GET') {
-          return json({ ai: Boolean(env.OPENAI_API_KEY && env.MODEL && env.APP_ACCESS_KEY && env.LIMITER && env.QUOTA), importHosts: env.APP_ACCESS_KEY && env.LIMITER ? list(env.IMPORT_HOSTS) : [], sync: Boolean(env.HOUSEHOLDS && env.LIMITER) }, 200, headers);
+          return json({ ai: Boolean(env.OPENAI_API_KEY && env.MODEL && env.APP_ACCESS_KEY && env.LIMITER && env.QUOTA), import: Boolean(env.APP_ACCESS_KEY && env.LIMITER && list(env.IMPORT_HOSTS).length), sync: Boolean(env.HOUSEHOLDS && env.LIMITER) }, 200, headers);
         }
         if (!['/v1/sync', '/v1/import', '/v1/chef', '/v1/scan'].includes(path)) throw new RequestError(404, 'Ismeretlen végpont.');
         if (!env.LIMITER) throw new RequestError(503, 'A szolgáltatás nincs konfigurálva.');
@@ -222,6 +230,14 @@ export function createWorker(fetcher = fetch) {
         const known = error instanceof RequestError;
         return json({ error: known ? error.message : 'A kérés most nem teljesíthető.' }, known ? error.status : 502, headers);
       }
+    },
+  };
+  return {
+    async fetch(request, env) {
+      const started = Date.now();
+      const response = await worker.fetch(request, env);
+      logRequest(request, response.status, started);
+      return response;
     },
   };
 }

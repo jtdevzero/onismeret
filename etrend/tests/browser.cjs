@@ -346,6 +346,9 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.click('[data-act=uncheck]');
     assert.equal(await page.locator('input[data-act=check]:checked').count(), 0);
 
+    // SPH-0058: automatikus pillanatkép látszik a Mentés szakaszban
+    await go(page, '#/profil/mentes');
+    await page.locator('#mentes .snaps li').first().waitFor();
     // ---------- Kamra ----------
     await go(page, '#/kamra');
     // SPH-0027: alapból csak a kijelölt tételek látszanak; keresésre vagy „Mind megjelenítése” gombra a teljes lista

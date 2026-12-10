@@ -1,6 +1,6 @@
 # SPARHELT (korábban Étrend)
 
-Heti étkezéstervező magas fehérjetartalmú, alacsony szénhidráttartalmú receptekkel. Az alapfunkciók a böngészőben futnak, az app telepíthető (PWA) és offline is működik. Az opcionális szerverfunkciók külön bekötést igényelnek. [Étrend szerver](worker/README.md)
+Konyhai asszisztens: 1000 alapanyag, receptek, heti terv, bevásárlólista, kamra, főzés mód, napló és italkatalógus (Bár). Az alapfunkciók a böngészőben futnak, az app telepíthető (PWA) és offline is működik. Az opcionális szerverfunkciók külön bekötést igényelnek. [Étrend szerver](worker/README.md)
 
 ## Mit tud
 

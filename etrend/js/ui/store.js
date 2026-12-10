@@ -224,9 +224,35 @@ export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
   }
 }
 
+const SNAP_KEY = 'etrend.snapshots', SNAP_MAX = 3, SNAP_BYTES = 900_000;
+
+/** Napi forgó pillanatkép: az új nap első mentésekor a mentés ELŐTTI állapotot őrzi meg (SPH-0058). */
+function rotateSnapshot(previousRaw, day) {
+  if (!previousRaw || previousRaw.length > SNAP_BYTES) return;
+  try {
+    const list = JSON.parse(localStorage.getItem(SNAP_KEY) || '[]');
+    const snaps = Array.isArray(list) ? list.filter((x) => typeof x?.at === 'string' && typeof x?.data === 'string') : [];
+    if (snaps.at(-1)?.at === day) return;
+    snaps.push({ at: day, data: previousRaw });
+    localStorage.setItem(SNAP_KEY, JSON.stringify(snaps.slice(-SNAP_MAX)));
+  } catch { /* nincs hely: a pillanatkép kimarad, a mentés nem */ }
+}
+
+export function listSnapshots() {
+  try {
+    const list = JSON.parse(localStorage.getItem(SNAP_KEY) || '[]');
+    return (Array.isArray(list) ? list : []).map((x, i) => ({ i, at: String(x?.at || ''), kb: Math.round(String(x?.data || '').length / 1024) })).filter((x) => x.at).reverse();
+  } catch { return []; }
+}
+
+export function readSnapshot(i) {
+  try { return JSON.parse(JSON.parse(localStorage.getItem(SNAP_KEY) || '[]')[i].data); } catch { return null; }
+}
+
 export function save(state) {
   try {
     state.rev = (Number.isSafeInteger(state.rev) ? state.rev : 0) + 1;
+    rotateSnapshot(localStorage.getItem(KEY), new Date().toISOString().slice(0, 10));
     localStorage.setItem(KEY, JSON.stringify(state));
     return true;
   } catch {

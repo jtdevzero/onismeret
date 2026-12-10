@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
 import { pantryMatch, dietBadges } from '../js/core/filters.js';
 import { emptyPlan, emptySlots, emptySlotsMessage } from '../js/core/plan.js';
-import { sanitize } from '../js/ui/store.js';
+import { licenseUrl } from '../js/core/credit.js';
+import { sanitize, save, listSnapshots, readSnapshot } from '../js/ui/store.js';
 
 const load = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const recipes = load('data/recipes.json'), ingredients = load('data/ingredients.json'), drinks = load('data/drinks.json');
@@ -58,4 +59,29 @@ test('SPH-0049: az üres tervhelyek étkezésenként megnevezve', () => {
   assert.match(emptySlotsMessage(plan), /reggeli: 7/);
   plan.forEach((d) => { d.reggeli = 'x'; d.ebed = 'x'; d.vacsora = 'x'; d.snack = 'x'; });
   assert.equal(emptySlotsMessage(plan), '');
+});
+
+test('SPH-0073: a CC BY / BY-SA / GFDL fotók licenc-URL-t kapnak', () => {
+  const NO_URL = new Set(['Public domain', 'Attribution', 'Copyrighted free use']);
+  for (const x of [...recipes, ...drinks]) {
+    if (!x.img) continue;
+    const l = x.img.license;
+    assert.ok(NO_URL.has(l) || licenseUrl(l).startsWith('https://'), `${x.id}: nincs licenc-URL (${l})`);
+  }
+});
+
+test('SPH-0058: napi forgó pillanatkép az első mentés ELŐTTI állapotról, legfeljebb 3 nap', () => {
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)) };
+  const RealDate = Date;
+  const at = (iso) => { globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [iso])); } static now() { return new RealDate(iso).getTime(); } }; };
+  try {
+    at('2026-01-01T10:00:00Z'); save({ v: 2, marker: 'A' }); assert.equal(listSnapshots().length, 0, 'az első mentés előtt nincs mit őrizni');
+    save({ v: 2, marker: 'B' }); assert.equal(listSnapshots().length, 1, 'a második mentés az A állapotot őrzi');
+    assert.equal(readSnapshot(0).marker, 'A');
+    save({ v: 2, marker: 'C' }); assert.equal(listSnapshots().length, 1, 'ugyanazon a napon nem készül újabb');
+    for (const [d, m] of [['2026-01-02', 'D'], ['2026-01-03', 'E'], ['2026-01-04', 'F'], ['2026-01-05', 'G']]) { at(d + 'T10:00:00Z'); save({ v: 2, marker: m }); }
+    assert.equal(listSnapshots().length, 3, 'legfeljebb 3 pillanatkép');
+    assert.equal(listSnapshots()[0].at, '2026-01-05');
+  } finally { globalThis.Date = RealDate; delete globalThis.localStorage; }
 });

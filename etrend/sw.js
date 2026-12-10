@@ -1,6 +1,6 @@
 /* SPARHELT service worker. GENERÁLT FÁJL (etrend/build.py), ne szerkeszd kézzel.
    A váz, a kód és az adatok telepítéskor a gyorsítótárba kerülnek; a receptfotók az első megtekintéskor. */
-const SHELL = 'etrend-shell-ffa2c2b16f';
+const SHELL = 'etrend-shell-c2d1036e46';
 const IMG = 'etrend-img-c4677a0fd6';
 const PRECACHE = [
 "./",
@@ -24,6 +24,7 @@ const PRECACHE = [
 "assets/fonts/manrope-latin-ext-wght-normal.woff2",
 "assets/fonts/manrope-latin-wght-normal.woff2",
 "js/core/cloud.js",
+"js/core/credit.js",
 "js/core/cuisines.js",
 "js/core/drinks.js",
 "js/core/filters.js",
