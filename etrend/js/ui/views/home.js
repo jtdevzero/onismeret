@@ -160,6 +160,16 @@ function onboardCard(c) {
       <p class="muted">Ezek csak ezen a készüléken tárolódnak, és később a Profilban módosíthatók. A szűrés tájékoztató, nem orvosi tanács.</p></form></section>`;
 }
 
+const SLOT_LABEL = { reggeli: 'Reggeli', ebed: 'Ebéd', vacsora: 'Vacsora', snack: 'Snack' };
+/** „Mai terv”: a mai nap tervezett étkezései, vagy felhívás a terv kitöltésére. */
+function todayPlanCard(c) {
+  const day = c.S.plan[c.weekday()], map = c.byId();
+  const items = Object.entries(SLOT_LABEL).filter(([k]) => day[k] && map[day[k]]);
+  const goal = GOALS[c.S.goal]?.name || '';
+  if (!items.length) return `<section class="panel today-plan" aria-labelledby="tp-t"><div><h2 id="tp-t">Mai terv</h2><p class="muted">Még nincs mára tervezett étkezés. Cél: ${esc(goal)}.</p></div><a class="btn btn-primary" href="#/terv">Töltsd ki a hetet</a></section>`;
+  return `<section class="panel today-plan" aria-labelledby="tp-t"><div class="panel-h"><h2 id="tp-t">Mai terv</h2><a class="sec-more" href="#/terv">Heti terv ${icon('jobbra', 'ic-sm')}</a></div><ul class="tp-list">${items.map(([k, label]) => `<li><span class="muted">${label}</span><a href="${recipeUrl(day[k])}">${esc(map[day[k]].name)}</a></li>`).join('')}</ul></section>`;
+}
+
 /** „Folytatás”: megkezdett főzés és a mai terv, ha van. */
 function resumeCard(c) {
   const d = c.S.cookDraft, r = d && c.byId()[d.id];
@@ -180,7 +190,7 @@ export function viewHome(c) {
   }[focus];
   return `<div class="home">
     <header class="home-head"><div><p class="kicker">${esc(keyDate(c.today()).toLocaleDateString('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><p class="home-hello">${greeting(h)}${who}!</p></div>${seg}</header>
-    ${resumeCard(c)}${onboardCard(c)}${c.backupDue() ? '<p class="alert" role="note">Már több mint 30 napja nem mentettél fájlba. Az adataid csak ezen a készüléken vannak. <a href="#/profil/mentes">Mentés fájlba</a></p>' : ''}
+    ${resumeCard(c)}${onboardCard(c)}${c.S.onboarded ? todayPlanCard(c) : ''}${c.backupDue() ? '<p class="alert" role="note">Már több mint 30 napja nem mentettél fájlba. Az adataid csak ezen a készüléken vannak. <a href="#/profil/mentes">Mentés fájlba</a></p>' : ''}
     <div class="home-top">${hero(c)}<div class="home-side">${quick()}${side}</div></div>
     ${rails.join('')}</div>`;
 }

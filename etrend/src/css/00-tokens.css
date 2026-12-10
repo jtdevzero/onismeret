@@ -9,7 +9,7 @@
   color-scheme: light;
   /* Felületek */
   --bg: #faf9f6; --surface: #ffffff; --surface-2: #f2f1ec; --surface-3: #e9e8e1;
-  --ink: #18251f; --ink-2: #364039; --muted: #5d665f; --faint: #8a928b;
+  --ink: #18251f; --ink-2: #364039; --muted: #5d665f; --faint: #6b746d;
   --line: #e7e8e2; --line-strong: #cdd0c7; --field-line: #7d867f;
   /* Márka */
   --accent: #d85d39; --accent-strong: #c24d2a; --accent-ink: #b0401d; --accent-soft: #fbe9e2; --on-accent: #ffffff;
