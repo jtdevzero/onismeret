@@ -519,13 +519,15 @@ function viewRecipe(id) {
 
 let cookTicker;
 const timeLeft = (endsAt) => Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+/** Egységes időkijelzés (p:mm) minden időzítőhöz; 0 másodpercnél a megadott szöveg. */
+const clock = (sec, done = 'Lejárt') => (sec ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : done);
 
 function refreshCookTimer() {
   const endsAt = S.cookDraft?.endsAt;
   if (!endsAt) return;
   const seconds = timeLeft(endsAt), output = $('#cook-timer-display');
   if (output) {
-    output.textContent = seconds ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : 'Lejárt';
+    output.textContent = clock(seconds);
     output.classList.toggle('is-done', !seconds);
     if (!seconds) $('[data-act=cookTimerClear]').textContent = 'Törlés';
   }
@@ -574,7 +576,7 @@ function showCookStep(recipe, index) {
   const timer = draft.endsAt
     ? `<div class="cook-timer is-running"><span><small>Időzítő · ${draft.timerStep + 1}. lépés</small><strong id="cook-timer-display" class="num" role="timer" aria-label="Hátralévő idő"></strong></span><div class="acts"><button class="btn" data-act="cookTimerPause">${icon('szunet')} Szünet</button><button class="btn btn-quiet" data-act="cookTimerClear">${timeLeft(draft.endsAt) ? 'Időzítő leállítása' : 'Törlés'}</button></div></div>`
     : draft.pausedLeft
-      ? `<div class="cook-timer is-paused"><span><small>Szüneteltetve · ${draft.timerStep + 1}. lépés</small><strong class="num">${Math.floor(draft.pausedLeft / 60)}:${String(draft.pausedLeft % 60).padStart(2, '0')}</strong></span><div class="acts"><button class="btn btn-primary" data-act="cookTimerResume">${icon('lejatsz')} Folytatás</button><button class="btn btn-quiet" data-act="cookTimerClear">Törlés</button></div></div>`
+      ? `<div class="cook-timer is-paused"><span><small>Szüneteltetve · ${draft.timerStep + 1}. lépés</small><strong class="num">${clock(draft.pausedLeft)}</strong></span><div class="acts"><button class="btn btn-primary" data-act="cookTimerResume">${icon('lejatsz')} Folytatás</button><button class="btn btn-quiet" data-act="cookTimerClear">Törlés</button></div></div>`
       : `<form class="cook-timer" data-form="cookTimer"><label class="field"><span>Időzítő (perc)</span><input id="cook-minutes" name="minutes" type="number" min="1" max="180" inputmode="numeric" step="1" value="${suggested}" required></label><button class="btn btn-primary">${icon('idozito')} Indítás</button></form>`;
   dlg.classList.add('cook-dlg');
   dlg.innerHTML = `<form method="dialog" class="cook-h"><button class="icon-btn" aria-label="Főzőmód bezárása">${icon('x')}</button><div class="cook-title"><h2 id="dlg-title">${esc(recipe.name)}</h2><p class="num">${index + 1} / ${recipe.steps.length}. lépés</p></div><span class="cook-spacer"></span></form>
@@ -979,14 +981,14 @@ function alertDone(name) {
 function startTimer(name, minutes) { kitchenTimers.set(++kitchenTimerId, { name: String(name).slice(0, 60) || 'Időzítő', end: Date.now() + minutes * 60_000 }); persistTimers(); askNotifyOnce(); }
 function askNotifyOnce() { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch { /* nem támogatott */ } }
 function viewKitchenTimers() {
-  return `<header class="head"><div><p class="eyebrow">Chef Mode</p><h1>Főzési időzítők</h1><p class="lead">Indíts több időzítőt egymás mellett. A lap bezárásakor az időzítők elvesznek.</p></div></header>
+  return `<header class="head"><div><p class="eyebrow">Chef Mode</p><h1>Főzési időzítők</h1><p class="lead">Indíts több időzítőt egymás mellett. Az időzítők megmaradnak újratöltés után is; hang és rezgés jelez, ha lejár az idő, de a lap bezárása után a böngésző nem tud jelezni.</p></div></header>
   <section class="panel"><h2>Új időzítő</h2><label class="field"><span>Megnevezés</span><input id="kt-name" maxlength="60" placeholder="Például: sütő"></label><label class="field"><span>Perc</span><input id="kt-min" type="number" min="1" max="720" value="10"></label><button class="btn" id="kt-add">Indítás</button><ul id="kt-list" aria-live="off"></ul></section>`;
 }
 function updateTimerCells() {
   for (const el of $$('[data-kt-time]')) {
     const timer = kitchenTimers.get(Number(el.dataset.ktTime));
     if (!timer) continue;
-    const seconds = timeLeft(timer.end), display = seconds ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') : 'Lejárt';
+    const seconds = timeLeft(timer.end), display = clock(seconds);
     if (el.textContent !== display) el.textContent = display;
   }
 }
@@ -999,7 +1001,7 @@ function refreshKitchenTimers({ rebuild = false } = {}) {
   }
   for (const [id, timer] of kitchenTimers) {
     const seconds = timeLeft(timer.end);
-    const display = seconds ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') : 'Lejárt';
+    const display = clock(seconds);
     const target = document.getElementById(`kt-time-${id}`);
     if (target.textContent !== display) target.textContent = display;
   }
@@ -1049,7 +1051,7 @@ function updateTimerBar() {
   const sec = timeLeft(next.end);
   const label = running.length > 1 ? `${next.name} (+${running.length - 1})` : next.name;
   if ($('#timer-bar-name').textContent !== label) $('#timer-bar-name').textContent = label;
-  $('#timer-bar-time').textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  $('#timer-bar-time').textContent = clock(sec);
 }
 setInterval(() => {
   updateTimerBar();
