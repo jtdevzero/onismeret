@@ -607,7 +607,7 @@ function showIngredient(id) {
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${esc(i.name)}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
     <div class="dlg-b ing-detail"><p class="kicker">${esc(CATS[i.cat] || '')} · ${diet}</p>
       ${n.l ? `<p class="lead">${esc(n.l)}</p>` : '<p class="muted">Ehhez az alapanyaghoz még nincs leírás.</p>'}
-      ${n.h ? `<h3>Felhasználás</h3><p>${esc(n.h)}</p>` : ''}${n.t ? `<h3>Tárolás</h3><p>${esc(n.t)}</p>` : ''}
+      ${n.z ? `<p class="ing-taste"><b>Íz:</b> ${esc(n.z)}</p>` : ''}${n.m?.length ? `<h3>Elkészítési és felhasználási módok</h3><ul class="ing-modes">${n.m.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${n.h ? `<h3>Tipp</h3><p>${esc(n.h)}</p>` : ''}${n.t ? `<h3>Tárolás</h3><p>${esc(n.t)}</p>` : ''}
       <h3>Tápérték 100 g-ra</h3><dl class="rp-facts"><div><dt>Energia</dt><dd>${num(i.kcal)} kcal</dd></div><div><dt>Fehérje</dt><dd>${num(i.p, 1)} g</dd></div><div><dt>Szénhidrát</dt><dd>${num(i.c, 1)} g</dd></div><div><dt>Zsír</dt><dd>${num(i.f, 1)} g</dd></div><div><dt>Rost</dt><dd>${num(i.fiber, 1)} g</dd></div></dl>
       ${i.allergens.length ? `<p><b>Allergén:</b> ${i.allergens.map((a) => esc(ALLERGENS[a] || a)).join(', ')}</p>` : ''}
       <p class="muted">Kiszerelés a költségbecsléshez: ${esc(i.pack.label)}, kb. ${num(i.pack.ft)} Ft (becsült ár).</p>

@@ -340,7 +340,7 @@ test('minden alapanyaghoz van leírás, felhasználás és tárolási tipp, és 
   const ids = new Set(ings.map((i) => i.id));
   for (const i of ings) {
     const n = notes[i.id];
-    assert.ok(n && n.l && n.h && n.t, `hiányzó leírás: ${i.id}`);
+    assert.ok(n && n.l && n.h && n.t && n.z && Array.isArray(n.m) && n.m.length >= 2, `hiányzó leírás: ${i.id}`);
   }
   for (const id of Object.keys(notes)) assert.ok(ids.has(id), `árva bejegyzés: ${id}`);
 });

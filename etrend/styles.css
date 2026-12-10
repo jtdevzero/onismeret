@@ -595,3 +595,5 @@ label.search input:not([type=checkbox]):not([type=radio]):not([type=range]):not(
 .spices li:has(.spice-b:hover) { background: var(--surface-3); }
 .ing-detail h3 { margin: var(--s4) 0 var(--s1); font-size: var(--fs-h4); } .ing-detail .lead { font-size: var(--fs-lg); }
 .panel .chips { margin-block: var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2); }
+.ing-taste { margin: var(--s2) 0 0; } .ing-modes { list-style: none; padding: 0; margin: var(--s2) 0; display: grid; gap: var(--s2); }
+.ing-modes li { padding: var(--s2) var(--s3); background: var(--surface-2); border-radius: var(--r-sm); font-size: var(--fs-sm); }
