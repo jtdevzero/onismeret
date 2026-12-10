@@ -1,6 +1,6 @@
 // SPARHELT – belépési pont: adatbetöltés, útválasztás, nézetek, eseménykezelés.
 import { macrosOf, targetsFor, fmtAmount, zero, add, energyNeed, costOf, ACTIVITY, GOALS } from '../core/nutrition.js';
-import { dietBadges, ingredientViolations, violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
+import { byPantryRank, dietBadges, ingredientViolations, violations, pantryMatch, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan, emptySlotsMessage, planText } from '../core/plan.js';
 import { aggregateNeeds, shoppingList, splitList, sources, listText, costSummary, CATS } from '../core/shopping.js';
 import { $, $$, esc, num, toast, icon } from './dom.js';
@@ -202,7 +202,7 @@ function swapSlots(d1, s1, d2, s2) {
 
 function openPicker(di, s) {
   const p = pantry();
-  const list = okRecipes().filter((r) => r.meals.includes(s)).map((r) => ({ r, m: mac(r), pm: pantryMatch(r, p, ING) })).sort((a, b) => b.pm.ratio - a.pm.ratio || b.m.p - a.m.p);
+  const list = okRecipes().filter((r) => r.meals.includes(s)).map((r) => ({ r, m: mac(r), pm: pantryMatch(r, p, ING) })).sort((a, b) => byPantryRank(a.pm, b.pm) || b.m.p - a.m.p);
   const dlg = $('#dlg');
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${DAYS[di]} · ${SLOT_NAMES[s]}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
     <div class="dlg-b">${list.length ? `<ul class="picklist">${list.map(({ r, m, pm }) => `<li><button data-act="choose" data-d="${di}" data-s="${s}" data-id="${esc(r.id)}">${thumb(r, 'slot-ph')}<span class="slot-t"><span class="slot-n">${esc(r.name)}</span><span class="slot-m">${num(m.kcal)} kcal · ${num(m.p)} g fehérje · ${num(m.c)} g szénh.${S.pantry.length ? ` · otthon ${pm.have.length}/${pm.have.length + pm.missing.length}` : ''}</span></span></button></li>`).join('')}</ul>` : '<p class="empty">Ehhez az étkezéshez a mostani kizárások mellett nincs választható recept. Lazíts a szűrőkön a Profil oldalon.</p>'}</div>`;
@@ -331,7 +331,7 @@ function viewRecipes() {
   const featured = (id) => featuredOrder.get(id) ?? FEATURED_RECIPES.length;
   const rated = (r) => S.ratings[r.id] || 0;
   const recommended = (a, b) => rated(b.r) - rated(a.r) || featured(a.r.id) - featured(b.r.id) || Number(Boolean(b.r.img)) - Number(Boolean(a.r.img)) || a.r.name.localeCompare(b.r.name, 'hu');
-  const sorts = { featured: recommended, ft: (a, b) => cost(a.r) - cost(b.r), p: (a, b) => b.m.p - a.m.p, ratio: (a, b) => b.m.p / b.m.kcal - a.m.p / a.m.kcal, c: (a, b) => a.m.c - b.m.c, time: (a, b) => (a.r.time || Infinity) - (b.r.time || Infinity), pantry: (a, b) => b.pm.ratio - a.pm.ratio, kcal: (a, b) => a.m.kcal - b.m.kcal };
+  const sorts = { featured: recommended, ft: (a, b) => cost(a.r) - cost(b.r), p: (a, b) => b.m.p - a.m.p, ratio: (a, b) => b.m.p / b.m.kcal - a.m.p / a.m.kcal, c: (a, b) => a.m.c - b.m.c, time: (a, b) => (a.r.time || Infinity) - (b.r.time || Infinity), pantry: (a, b) => byPantryRank(a.pm, b.pm), kcal: (a, b) => a.m.kcal - b.m.kcal };
   if (ui.sort === 'new') list.reverse();
   else if (terms.length && ui.sort === 'featured') {
     // Relevancia: a névben szereplő találat előzze meg az alapanyag-találatot.
@@ -518,7 +518,7 @@ function viewRecipe(id) {
     ${subs.length ? `<section class="panel" aria-labelledby="sub-t"><h2 id="sub-t">Helyettesítések</h2><p class="muted">Hasonló tápértékű alapanyagok, amelyek nem hoznak be új allergént. A főzési időt és az ízt ellenőrizd.</p><ul class="subs">${subs.map(({ from, to }) => `<li><b>${esc(from.name)}</b><span>${icon('jobbra', 'ic-sm')}</span><span>${to.map((o) => esc(o.name)).join(' · ')}</span></li>`).join('')}</ul></section>` : ''}
     ${dr ? `<section class="panel" aria-labelledby="dr-t"><h2 id="dr-t">Italpárosítás</h2>${pairingTiles(pairings)}<dl class="pairing-note"><dt>Alkoholmentes alternatíva</dt><dd>${esc(dr.na)}</dd>${dr.alc ? `<dt>Másik ital</dt><dd>${esc(dr.alc)}</dd>` : ''}</dl><p class="muted">${esc(dr.note)}</p></section>` : ''}
     ${rel.length ? `<section class="sec" aria-labelledby="rel-t">${sectionHead('Kapcsolódó receptek').replace('<h2>', '<h2 id="rel-t">')}<ul class="rail">${rel.map((x) => card({ r: x, m: mac(x), w: [] })).join('')}</ul></section>` : ''}
-    <footer class="rp-foot no-print"><div class="acts"><label class="btn btn-sm photo-upload">${icon('kamera', 'ic-sm')} Saját ételfotó<input class="sr" id="recipe-photo-file" data-id="${esc(r.id)}" type="file" accept="image/jpeg,image/png,image/webp,image/avif"${pendingPhotos.has(photoId) ? ' disabled' : ''}></label>${ownPhoto ? `<button class="btn btn-sm btn-quiet" data-act="recipephotoremove" data-id="${esc(r.id)}">Saját fotó eltávolítása</button>` : ''}${r.custom ? '' : `<button class="btn btn-sm btn-quiet" data-act="shareRecipe" data-id="${esc(r.id)}">${icon('megosztas', 'ic-sm')} Link másolása</button>`}<button class="btn btn-sm btn-quiet" data-act="print">${icon('nyomtat', 'ic-sm')} Nyomtatás</button>
+    <footer class="rp-foot no-print"><div class="acts cb-save"><label class="field"><span>Szakácskönyvbe</span><select id="cb-pick">${S.cookbooks.map((b, i) => `<option value="${i}">${esc(b.name)}${b.ids.includes(r.id) ? ' ✓' : ''}</option>`).join('')}<option value="new">Új könyv: Kedvenceim</option></select></label><button class="btn" data-act="cbsave" data-id="${esc(r.id)}">Mentés a könyvbe</button></div><div class="acts"><label class="btn btn-sm photo-upload">${icon('kamera', 'ic-sm')} Saját ételfotó<input class="sr" id="recipe-photo-file" data-id="${esc(r.id)}" type="file" accept="image/jpeg,image/png,image/webp,image/avif"${pendingPhotos.has(photoId) ? ' disabled' : ''}></label>${ownPhoto ? `<button class="btn btn-sm btn-quiet" data-act="recipephotoremove" data-id="${esc(r.id)}">Saját fotó eltávolítása</button>` : ''}${r.custom ? '' : `<button class="btn btn-sm btn-quiet" data-act="shareRecipe" data-id="${esc(r.id)}">${icon('megosztas', 'ic-sm')} Link másolása</button>`}<button class="btn btn-sm btn-quiet" data-act="print">${icon('nyomtat', 'ic-sm')} Nyomtatás</button>
       ${r.video ? `<a class="btn btn-sm btn-quiet" href="${esc(r.video.url)}" target="_blank" rel="noopener noreferrer">${icon('video', 'ic-sm')} ${r.video.title ? 'Videó a YouTube-on' : 'Videók keresése'}</a>` : ''}</div>
       ${r.custom ? '' : '<label class="field recipe-link-field" id="recipe-link-field" hidden><span>Másolható receptlink</span><input id="recipe-link" type="url" readonly></label>'}
       ${r.source ? `<p><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Importált recept forrása</a></p>` : ''}
@@ -1388,16 +1388,30 @@ const ACTIONS = {
     const fin = finishedCook, r = fin && byId()[fin.id];
     if (!r) return false;
     let touched = 0, emptied = 0;
+    fin.undo = {}; // SPH-0053: az érintett tételek előző állapota a visszavonáshoz
     for (const [id, g] of r.items) {
       const det = S.pantryDetails[id];
       if (!S.pantry.includes(id) || !det || det.grams == null) continue;
+      fin.undo[id] = { ...det };
       det.grams = Math.round((det.grams - g * fin.servings) * 10) / 10;
       touched++;
       if (det.grams <= 0) { S.pantry = S.pantry.filter((x) => x !== id); delete S.pantryDetails[id]; emptied++; }
     }
     commit();
     toast(touched ? `Kamra frissítve: ${touched} tétel csökkent${emptied ? `, ${emptied} elfogyott` : ''}.` : 'Nincs a kamrában mennyiséggel megadott alapanyag, így nem volt mit levonni.');
-    $('[data-act=cookPantry]')?.setAttribute('disabled', '');
+    const btn = $('[data-act=cookPantry]');
+    if (btn && touched) { btn.setAttribute('disabled', ''); btn.insertAdjacentHTML('afterend', `<button class="btn btn-xl btn-quiet" data-act="cookPantryUndo">${icon('ujra')}<span>Visszavonás</span></button>`); } else btn?.setAttribute('disabled', '');
+    return false;
+  },
+  cookPantryUndo: () => {
+    const fin = finishedCook;
+    if (!fin?.undo) return false;
+    for (const [id, det] of Object.entries(fin.undo)) { if (!S.pantry.includes(id)) S.pantry = [...S.pantry, id]; S.pantryDetails[id] = det; }
+    fin.undo = null;
+    commit();
+    toast('A kamra levonása visszavonva.');
+    $('[data-act=cookPantryUndo]')?.remove();
+    $('[data-act=cookPantry]')?.removeAttribute('disabled');
     return false;
   },
   onboardSkip: () => { S.onboarded = true; },
@@ -1526,6 +1540,22 @@ const ACTIONS = {
   },
   planshare: async () => { const text = planText(S.plan, byId()); if (!text) return toast('A terv üres.'), false; try { if (navigator.share) await navigator.share({ title: 'Heti terv', text }); else { await navigator.clipboard.writeText(text); toast('A terv a vágólapra került.'); } } catch { /* a megosztást megszakították */ } return false; },
   plancopy: async () => { const text = planText(S.plan, byId()); if (!text) return toast('A terv üres.'), false; try { await navigator.clipboard.writeText(text); toast('A terv a vágólapra került.'); } catch { toast('A másolás nem sikerült; próbáld a nyomtatást.'); } return false; },
+  // SPH-0056: mentés szakácskönyvbe közvetlenül a receptoldalról
+  cbsave: ({ id }) => {
+    if (!byId()[id]) return false;
+    const pick = $('#cb-pick')?.value;
+    if (pick === 'new') {
+      if (S.cookbooks.length >= 50) { toast('Legfeljebb 50 könyv menthető.'); return false; }
+      S.cookbooks = [...S.cookbooks, { name: 'Kedvenceim', ids: [id] }];
+      toast('Új könyv: Kedvenceim. A recept bekerült.');
+      return;
+    }
+    const i = Number(pick), book = S.cookbooks[i];
+    if (!book) return false;
+    if (book.ids.includes(id)) { toast('Ez a recept már a könyvben van.'); return false; }
+    S.cookbooks = S.cookbooks.map((b, j) => (j === i ? { ...b, ids: [...b.ids, id] } : b));
+    toast(`A recept bekerült: ${book.name}.`);
+  },
   uncheck: () => { S.checked = []; S.manualList.forEach((x) => { x.done = false; }); },
   manualdel: ({ i }) => { S.manualList.splice(+i, 1); },
   // SPH-0052: a kipipált (megvett) tételek a kamrába kerülnek, a pipa törlődik

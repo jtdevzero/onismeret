@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
-import { pantryMatch, dietBadges, textViolations, emptyProfile } from '../js/core/filters.js';
+import { byPantryRank, pantryMatch, dietBadges, textViolations, emptyProfile } from '../js/core/filters.js';
 import { mealLimits, fitnessMeal, emptyPlan, emptySlots, emptySlotsMessage, planText } from '../js/core/plan.js';
 import { weightSummary, weeklySummary } from '../js/core/log.js';
 import { seasonalIngredients, setSeasonData } from '../js/core/offers.js';
@@ -160,4 +160,9 @@ test('SPH-0074: a szezon-adat hónapjai érvényesek, az azonosítók léteznek,
   setSeasonData(seasons);
   assert.ok(seasonalIngredients('2026-07-10').has('cukkini'));
   setSeasonData({});
+});
+
+test('SPH-0045: byPantryRank a nagyobb lefedettséget, azonos aránynál a kevesebb hiányt részesíti előnyben', () => {
+  const a = { ratio: 1, missing: [] }, b = { ratio: 0.5, missing: ['x'] }, c = { ratio: 0.5, missing: ['x', 'y'] };
+  assert.deepEqual([c, b, a].sort(byPantryRank), [a, b, c]);
 });

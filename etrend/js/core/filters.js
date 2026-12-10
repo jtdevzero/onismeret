@@ -60,6 +60,9 @@ export function allowed(recipes, profile, ing) {
 }
 
 /** Mi van meg otthon a recepthez? Az alapkészlet (fűszer, olaj) nem számít hiánynak. */
+/** Kamra-rangsor (SPH-0045): magasabb lefedettség előre, azonos arány esetén kevesebb hiányzó hozzávaló. A pantryMatch() eredményein működik. */
+export const byPantryRank = (a, b) => b.ratio - a.ratio || a.missing.length - b.missing.length;
+
 export function pantryMatch(recipe, pantry, ing) {
   const have = [], missing = [];
   for (const [id] of recipe.items) {

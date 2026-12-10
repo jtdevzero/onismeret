@@ -218,6 +218,12 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.click('[data-act=serv][data-v="-0.25"]');
     await page.click('[data-act=serv][data-v="-0.25"]');
     assert.equal(await grams(), ingBefore);
+    // SPH-0056: mentés szakácskönyvbe a receptoldalról
+    await page.selectOption('#cb-pick', 'new');
+    await page.click('[data-act=cbsave]');
+    await page.waitForFunction(() => document.querySelector('#cb-pick option')?.textContent.includes('Kedvenceim'));
+    const books = (await state(page)).cookbooks;
+    assert.ok(books.length >= 1 && books.at(-1).ids.includes(RECIPE.id), 'a recept a könyvben van');
     // SPH-0054: értékelés
     await page.click(`[data-act=rate][data-v="1"]`);
     assert.equal((await state(page)).ratings[RECIPE.id], 1);

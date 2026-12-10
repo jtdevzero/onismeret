@@ -405,6 +405,7 @@ progress.is-over::-webkit-progress-value { background: var(--error); } progress.
 .goal-chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
 .onboard-allergy { margin: var(--s3) 0; } .onboard-allergy summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; } .onboard-allergy .chips { margin-top: var(--s2); }
 @media (max-width: 480px) { .onboard .grid2 { gap: var(--s2); } }
+.diet-chip { padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--fs-cap); font-weight: 600; color: var(--ink-2); }
 /* ---------- Katalógus ---------- */
 .catalog-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s3); }
 .recipe-tools { display: grid; gap: var(--s3); }

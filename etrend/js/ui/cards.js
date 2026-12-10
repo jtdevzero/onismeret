@@ -1,6 +1,7 @@
 // SPARHELT kártyakomponensek: recept, ital, konyha. Minden szöveg az esc() függvényen megy át.
 import { esc, num, icon } from './dom.js';
 import { CUISINES } from '../core/cuisines.js';
+import { dietBadges } from '../core/filters.js';
 
 export const photoOf = (r) => (r?.img ? `assets/img/${r.img.file}` : '');
 // Kártyákhoz 480 px-es bélyegkép (assets/img/t/), nagy felületre az eredeti.
@@ -33,7 +34,8 @@ export function recipeCard(c, entry, { variant = 'grid', meta = '' } = {}) {
   const r = entry.r || entry, m = entry.m || c.mac(r), banned = entry.w || [];
   const cuisine = CUISINES[r.cuisine];
   const time = r.time ? `<span>${icon('ido', 'ic-sm')} ${r.time} perc</span>` : '';
-  const facts = meta || `${time}<span>${num(m.kcal)} kcal</span>`;
+  const diet = (c.ING ? dietBadges(r, c.ING) : []).find((b) => b === 'Vegán' || b === 'Vegetáriánus');
+  const facts = meta || `${time}<span>${num(m.kcal)} kcal</span>${diet ? `<span class="diet-chip">${diet}</span>` : ''}`;
   const origin = esc(cuisine?.name || (r.custom ? 'Saját recept' : 'Recept'));
   return `<li class="rc rc-${variant}${banned.length ? ' is-banned' : ''}${r.img ? '' : ' rc-noimg'}"><a class="rc-link" href="${recipeUrl(r.id)}">
     <div class="rc-media">${media(r, { w: variant === 'tall' ? 480 : 640, h: variant === 'tall' ? 640 : 480 })}</div>
