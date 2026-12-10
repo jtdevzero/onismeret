@@ -10,8 +10,13 @@
 <meta name="theme-color" content="#f8fafc">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
-<script>window.AK={kurzusok:[],add:function(k){this.kurzusok.push(k)}};</script>
+<script>window.AK={kurzusok:[],add:function(k){for(var i=0;i<this.kurzusok.length;i++){if(this.kurzusok[i].id===k.id){this.kurzusok[i].leckek=this.kurzusok[i].leckek.concat(k.leckek);return}}this.kurzusok.push(k)}};</script>
 <script src="kurzusok/k01-memoria.js"></script>
+<script src="kurzusok/k01b-agent.js"></script>
+<script src="kurzusok/k02-llm.js"></script>
+<script src="kurzusok/k03-rag.js"></script>
+<script src="kurzusok/k04-mcp.js"></script>
+<script src="kurzusok/k05-biztonsag.js"></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body>

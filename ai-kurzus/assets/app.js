@@ -107,7 +107,8 @@ function edgePath(a,b,L,hasRev){
   return 'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}
 function drawScene(svg,l,L,sc){
   var E=edgesOf(l),set={},on={},go=sc.go||[];
-  E.forEach(function(e){set[e[0]+'>'+e[1]]=1});
+  E=E.slice();E.forEach(function(e){set[e[0]+'>'+e[1]]=1});
+  go.forEach(function(g){if(!set[g[0]+'>'+g[1]]){set[g[0]+'>'+g[1]]=1;E.push([g[0],g[1]])}});
   (sc.on||[]).forEach(function(i){on[i]=1});
   go.forEach(function(g){on[g[0]]=1;on[g[1]]=1});
   var any=Object.keys(on).length>0;
@@ -124,7 +125,8 @@ function drawScene(svg,l,L,sc){
     var lh=L.fs*1.2,sub=n[2]?1:0,th=lines.length*lh+(sub?L.fs*.95:0),y0=p[1]-th/2+lh*.78;
     h+='<g class="n k-'+(n[3]||'x')+(hot?' hot':'')+'"><rect x="'+(p[0]-L.nw/2)+'" y="'+(p[1]-L.nh/2)+'" width="'+L.nw+'" height="'+L.nh+'" rx="14"/>';
     lines.forEach(function(t,i){h+='<text class="l" x="'+p[0]+'" y="'+(y0+i*lh).toFixed(1)+'" font-size="'+L.fs+'">'+esc(t)+'</text>'});
-    if(sub)h+='<text class="s" x="'+p[0]+'" y="'+(y0+lines.length*lh+L.fs*.1).toFixed(1)+'" font-size="'+(L.fs*.78).toFixed(1)+'">'+esc(n[2])+'</text>';
+    if(sub){var sf=Math.max(L.fs*.62,Math.min(L.fs*.78,(L.nw-14)/(n[2].length*.55)));
+      h+='<text class="s" x="'+p[0]+'" y="'+(y0+lines.length*lh+L.fs*.1).toFixed(1)+'" font-size="'+sf.toFixed(1)+'">'+esc(n[2])+'</text>'}
     h+='</g>'});
   h+='</g>';
   go.forEach(function(g,gi){
