@@ -18,7 +18,7 @@ const uniqueAmounts = (catalog) => new Set(catalog.map(({ items }) => JSON.strin
 
 test('a bővített katalógus eléri a céldarabszámokat és nincsenek egyező összetevőlisták', () => {
   assert.ok(recipes.length >= 1000);
-  assert.ok(drinks.length >= 400);
+  assert.ok(drinks.length >= 600);
   assert.equal(uniqueAmounts(recipes), recipes.length);
   assert.equal(new Set(recipes.map(({ items }) => items.map(([id]) => id).sort().join(','))).size, recipes.length);
   assert.equal(uniqueAmounts(drinks), drinks.length);
