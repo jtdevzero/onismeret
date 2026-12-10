@@ -11,7 +11,7 @@ import { AREAS } from '../nav.js';
 
 export function viewExperience(c) {
   const visited = c.S.passport.length, total = Object.keys(CUISINES).filter((id) => CUISINES[id].country).length;
-  const themes = [['Date Night', '#/datenight', 'randi'], ['BBQ Master', '#/bbq', 'lang'], ['Breakfast Club', '#/breakfast', 'kave'], ['Street Food', '#/street', 'glob'], ['Desszert', '#/dessert', 'alma'], ['Családi konyha', '#/family', 'haz'], ['Food Match', '#/foodmatch', 'szavaz']];
+  const themes = [['Randivacsora', '#/datenight', 'randi'], ['Grillmester', '#/bbq', 'lang'], ['Reggeliklub', '#/breakfast', 'kave'], ['Street Food', '#/street', 'glob'], ['Desszert', '#/dessert', 'alma'], ['Családi konyha', '#/family', 'haz'], ['Ételpárosító', '#/foodmatch', 'szavaz']];
   return `<header class="head"><div><p class="kicker">Élménystúdió</p><h1>Élmények</h1><p class="lead">Tematikus esték háromfogásos menüvel, vendégszámra skálázott bevásárlólistával és italpárosítással.</p></div></header>
     <ul class="xc-grid">${experienceTiles(c)}</ul>
     <section class="sec">${sectionHead('Tematikus válogatások')}<div class="chips">${themes.map(([n, h, i]) => `<a class="chip" href="${h}">${icon(i, 'ic-sm')} ${n}</a>`).join('')}</div></section>
@@ -82,7 +82,7 @@ export function viewSocial(c) {
     <div class="bento">
       <section class="widget bento-wide"><div class="widget-h"><h2>Háztartás</h2><a class="sec-more" href="#/profil">Szerkesztés ${icon('jobbra', 'ic-sm')}</a></div><ul class="people">${c.S.people.map((p, i) => `<li><span class="avatar avatar-${i % 4}" aria-hidden="true">${esc(p.name.slice(0, 1).toUpperCase())}</span><span><b>${esc(p.name)}</b><small>${num(p.share, 2)}× adag</small></span></li>`).join('')}</ul><p class="muted num">${c.S.people.length} fő · ${num(c.nPortions(), 2)} adag étkezésenként</p></section>
       <section class="widget"><div class="widget-h"><h2>Szakácskönyvek</h2><a class="sec-more" href="#/szakacskonyvek">Mind ${icon('jobbra', 'ic-sm')}</a></div><p class="kd-big num">${books.length}<small> könyv</small></p><ul class="kd-list">${books.slice(0, 3).map((b) => `<li><span>${esc(b.name)}</span><span class="muted num">${b.ids.length} recept</span></li>`).join('') || '<li class="muted">Még nincs szakácskönyv.</li>'}</ul></section>
-      <section class="widget"><div class="widget-h"><h2>Közös választás</h2></div><p class="muted">Két egymást követő választás egy készüléken; a közös találatokból lesz a vacsora.</p><a class="btn" href="#/foodmatch">Food Match indítása</a></section>
+      <section class="widget"><div class="widget-h"><h2>Közös választás</h2></div><p class="muted">Két egymást követő választás egy készüléken; a közös találatokból lesz a vacsora.</p><a class="btn" href="#/foodmatch">Ételpárosító indítása</a></section>
       <section class="widget bento-wide"><div class="widget-h"><h2>Mi osztható meg?</h2><span class="tag ${origin ? 'tag-ok' : ''}">${origin ? 'Szerver bekötve' : 'Szerver nincs bekötve'}</span></div>
         <div class="grid2"><div><h3><span class="tag tag-info">Megosztott</span></h3><p class="muted">Heti terv, háztartási adagok, kamra, saját receptek (titkosított háztartási mentés).</p></div><div><h3><span class="tag">Privát</span></h3><p class="muted">Napló, egészségi profil, fotók és kedvencek: ezen az eszközön maradnak.</p></div></div>
         <a class="btn" href="#/online">Felhőszinkron és háztartási kód</a></section></div>

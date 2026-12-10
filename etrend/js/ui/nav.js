@@ -16,18 +16,18 @@ export const AREAS = [
     sub: [['Konyhai vezérlőpult', '#/konyha'], ['Kamra és hűtő', '#/kamra'], ['Időzítők', '#/idozitok'], ['Saját tányér', '#/tanyer'], ['Maradékok', '#/leftover']] },
   { id: 'ai', name: 'Recept-asszisztens', icon: 'ai', href: '#/ai', text: 'Helyi, szabályalapú recept-asszisztens: ötletek, menük és helyettesítések a katalógusból. A generatív AI-séf és a fotóelemzés a szerver bekötése után érhető el.',
     routes: ['ai', 'online', 'remix'], sub: [['Recept-asszisztens', '#/ai'], ['AI-séf (szerver)', '#/online'], ['Recept-remix', '#/remix']] },
-  { id: 'elmeny', name: 'Élmények', icon: 'lufi', href: '#/elmeny', text: 'Date Night, tematikus vacsorák, gasztronómiai utazások és családi főzés.',
+  { id: 'elmeny', name: 'Élmények', icon: 'lufi', href: '#/elmeny', text: 'Randivacsora, tematikus vacsorák, gasztronómiai utazások és családi főzés.',
     routes: ['elmeny', 'datenight', 'bbq', 'breakfast', 'street', 'dessert', 'family', 'gasztro', 'foodmatch', 'etterem'],
-    sub: [['Élménystúdió', '#/elmeny'], ['Date Night', '#/datenight'], ['Gasztroútlevél', '#/gasztro'], ['Food Match', '#/foodmatch'], ['Vacsora otthon', '#/etterem']] },
+    sub: [['Élménystúdió', '#/elmeny'], ['Randivacsora', '#/datenight'], ['Gasztroútlevél', '#/gasztro'], ['Ételpárosító', '#/foodmatch'], ['Vacsora otthon', '#/etterem']] },
   { id: 'bar', name: 'Bár', icon: 'ital', href: '#/bar', text: 'Koktélok, alkoholmentes italok, kávé, italpárosítás és bulikalkulátor.',
-    routes: ['bar', 'homebar', 'coffee'], sub: [['Itallap', '#/bar'], ['Home Bar', '#/homebar'], ['Kávé', '#/coffee']] },
+    routes: ['bar', 'homebar', 'coffee'], sub: [['Itallap', '#/bar'], ['Házi bár', '#/homebar'], ['Kávé', '#/coffee']] },
   { id: 'akademia', name: 'Akadémia', icon: 'akademia', href: '#/akademia', text: 'Főzési technikák, szószok, alapanyag- és fűszerismeret.',
     routes: ['akademia', 'academy', 'sauces'], sub: [['Akadémia', '#/akademia'], ['Szószkönyvtár', '#/sauces']] },
   { id: 'pro', name: 'Professional', icon: 'pro', href: '#/pro', text: 'Food cost, allergénmátrix, technológiai adatlapok és nyomtatható menük.',
     routes: ['pro'], sub: [['Professional Studio', '#/pro']] },
   { id: 'kozosseg', name: 'Közösség', icon: 'kozosseg', href: '#/kozosseg', text: 'Háztartás, közös szakácskönyvek, közös választás és felhőszinkron.',
     routes: ['kozosseg', 'szakacskonyvek'], sub: [['Háztartás és közösség', '#/kozosseg'], ['Szakácskönyvek', '#/szakacskonyvek']] },
-  { id: 'profil', name: 'Profil', icon: 'profil', href: '#/profil', text: 'Célok, kizárások, háztartás, megjelenés és adatmentés.', routes: ['profil', 'premium'], sub: [] },
+  { id: 'profil', name: 'Profil', icon: 'profil', href: '#/profil', text: 'Célok, kizárások, háztartás, megjelenés és adatmentés.', routes: ['profil', 'premium'], sub: [['Profil és célok', '#/profil'], ['Adatmentés', '#/profil/mentes']] },
 ];
 export const TAB_AREAS = AREAS.filter((a) => a.tab);
 export const areaOf = (tab) => AREAS.find((a) => a.routes.includes(tab));
