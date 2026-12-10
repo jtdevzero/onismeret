@@ -285,6 +285,10 @@ progress.is-over::-webkit-progress-value { background: var(--error); } progress.
   .side-sub a[aria-current] { color: var(--ink); font-weight: 800; }
   .side-foot-note { display: block; margin-top: auto; padding: var(--s3); font-size: var(--fs-cap); color: var(--muted); }
 }
+
+.timer-bar { position: fixed; left: 50%; translate: -50% 0; z-index: 45; bottom: calc(var(--tabbar-h) + var(--safe-b) + var(--s3)); display: flex; gap: var(--s3); align-items: center; padding: var(--s2) var(--s4); border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-size: var(--fs-sm); box-shadow: var(--shadow-2, 0 4px 16px rgb(0 0 0 / .25)); max-width: 92vw; }
+.timer-bar[hidden] { display: none; }
+@media (min-width: 768px) { .timer-bar { bottom: var(--s5); left: auto; right: var(--s5); translate: 0 0; } }
 /* ---------- Kártyák ---------- */
 .rc { position: relative; min-width: 0; }
 .rc-link { display: grid; gap: var(--s2); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }

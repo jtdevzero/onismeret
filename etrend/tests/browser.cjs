@@ -598,6 +598,22 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     }
     await page.setViewportSize({ width: W, height: 900 });
 
+    // ---------- Mentés fájlba → visszatöltés (a 2-es séma és a régi 1-es fájl is) ----------
+    if (!wide) {
+      await go(page, '#/profil');
+      const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-act=export]')]);
+      const exportPath = require('node:path').join(require('node:os').tmpdir(), `sparhelt-export-${process.pid}.json`);
+      await download.saveAs(exportPath);
+      const exported = JSON.parse(require('node:fs').readFileSync(exportPath, 'utf8'));
+      assert.equal(exported.v, 2);
+      for (const [version, weight] of [[2, 77], [1, 66]]) {
+        require('node:fs').writeFileSync(exportPath, JSON.stringify({ ...exported, v: version, weight }));
+        await page.setInputFiles('#import', exportPath);
+        await page.waitForFunction((w) => JSON.parse(localStorage.getItem('etrend.v1')).weight === w, weight);
+      }
+      require('node:fs').unlinkSync(exportPath);
+    }
+
     // ---------- Mélylink újratöltéssel, adatmegmaradás ----------
     await go(page, '#/recept/' + RECIPE.id);
     await page.reload();

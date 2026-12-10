@@ -4,7 +4,7 @@ import { ingredientViolations, violations, pantryMatch, ALLERGENS, DIETS, CONDIT
 import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan } from '../core/plan.js';
 import { shoppingList, splitList, sources, listText, costSummary, CATS } from '../core/shopping.js';
 import { $, $$, esc, num, toast, icon } from './dom.js';
-import { load, save, sanitize, defaults, loadStatus, STORAGE_KEY, THEMES, emptyPlateDraft, validExpiry } from './store.js';
+import { load, save, sanitize, defaults, loadStatus, STORAGE_KEY, SCHEMA, migrate, THEMES, emptyPlateDraft, validExpiry } from './store.js';
 import { donut, bar, legend, weekBars, ring, trend } from './charts.js';
 import { CUISINES, cuisineList } from '../core/cuisines.js';
 import { drinkFor, catalogPairings } from '../core/drinks.js';
@@ -611,9 +611,17 @@ function viewTasting() {
     </section>`;
 }
 
-function showIngredient(id) {
+// Az alapanyag-leírások (324 KB) csak az első megnyitáskor töltődnek be (SPH-0028).
+let notesPromise;
+function ensureNotes() {
+  notesPromise ||= fetch('data/ingredient-notes.json').then((r) => (r.ok ? r.json() : {})).then((n) => { NOTES = n && typeof n === 'object' ? n : {}; }).catch(() => { notesPromise = undefined; });
+  return notesPromise;
+}
+
+async function showIngredient(id) {
   const i = ING[id];
   if (!i) return;
+  await ensureNotes();
   const n = NOTES[id] || {};
   const dlg = $('#dlg');
   const diet = i.flags.includes('animal') ? (i.flags.includes('meat') || i.flags.includes('fish') ? 'Állati eredetű (hús/hal)' : 'Állati eredetű') : 'Növényi eredetű';
@@ -993,7 +1001,24 @@ document.addEventListener('drop', (e) => {
   const from = dragFrom; dragFrom = null;
   if (swapSlots(from.d, from.s, +li.dataset.d, li.dataset.s)) { commit(); render({ keepPosition: true }); toast('Az étel áthelyezve.'); }
 });
+/** Egyetlen globális sáv: a legközelebb lejáró konyhai vagy főzési időzítő (SPH-0018). */
+function updateTimerBar() {
+  const bar = $('#timer-bar');
+  if (!bar || !S) return;
+  const running = [...kitchenTimers.values()].filter((t) => timeLeft(t.end) > 0).map((t) => ({ name: t.name, end: t.end }));
+  const cook = S.cookDraft?.endsAt && timeLeft(S.cookDraft.endsAt) > 0 ? { name: 'Főzés', end: S.cookDraft.endsAt } : null;
+  if (cook) running.push(cook);
+  running.sort((a, b) => a.end - b.end);
+  const next = running[0];
+  bar.hidden = !next;
+  if (!next) return;
+  const sec = timeLeft(next.end);
+  const label = running.length > 1 ? `${next.name} (+${running.length - 1})` : next.name;
+  if ($('#timer-bar-name').textContent !== label) $('#timer-bar-name').textContent = label;
+  $('#timer-bar-time').textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+}
 setInterval(() => {
+  updateTimerBar();
   for (const timer of kitchenTimers.values()) {
     if (!timer.notified && timer.end <= Date.now()) {
       timer.notified = true;
@@ -1705,8 +1730,8 @@ async function importFile(file) {
   if (!file) return;
   try {
     const raw = JSON.parse(await file.text());
-    if (!raw || typeof raw !== 'object' || raw.v !== 1) throw new Error('nem SPARHELT-mentés');
-    if (!storeState(readState(raw))) return;
+    if (!raw || typeof raw !== 'object' || !Number.isInteger(raw.v) || raw.v < 1 || raw.v > SCHEMA) throw new Error('nem SPARHELT-mentés');
+    if (!storeState(readState(migrate(raw)))) return;
     forgetCloudHousehold();
     scheduleCookTimer();
     ui.menuDraft = null;
@@ -1724,12 +1749,10 @@ async function start() {
   try {
     const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.json(); };
     const opt = (f) => get(f).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
-    const [ings, base, extra, drinks, drinksExtra, photos, backend, notes] = await Promise.all([
+    const [ings, base, extra, drinks, drinksExtra, photos, backend] = await Promise.all([
       get('data/ingredients.json'), get('data/recipes.json'), opt('data/recipes-extra.json'), opt('data/drinks.json'),
       opt('data/drinks-extra.json'), loadDrinkPhotos().catch(() => new Map()), get('data/backend.json').catch(() => null),
-      get('data/ingredient-notes.json').catch(() => ({})),
     ]);
-    NOTES = notes && typeof notes === 'object' ? notes : {};
     configureCloud(backend?.origin); cloudOrigin = backend?.origin || null;
     INGS = ings; RECIPES = [...base, ...extra.filter((r) => !base.some((b) => b.id === r.id))];
     const catalogue = [...drinksExtra, ...drinks];
