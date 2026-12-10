@@ -55,10 +55,10 @@ A recepttár hagyományos fogásokkal is bővíthető. Az automatikus heti terve
 
 ## Képek
 
-- **Csak szabad licencű kép** kerülhet be (Wikimedia Commons: CC BY, CC BY-SA, CC0, közkincs). TikTokról, Pinterestről, Google-képtalálatból, éttermi oldalról **nem** lehet képet átvenni: azok szerzői jog alatt állnak. Inspirációnak jók, forrásnak nem.
-- **AI-val generált kép nem kerülhet be.**
+- **Átvett fotó csak szabad licenccel** kerülhet be (Wikimedia Commons: CC BY, CC BY-SA, CC0, közkincs). TikTokról, Pinterestről, Google-képtalálatból, éttermi oldalról **nem** lehet képet átvenni: azok szerzői jog alatt állnak. Inspirációnak jók, forrásnak nem.
+- **AI-kép csak a SPARHELT fotóstúdióban, vizuális ellenőrzés és külön PR-felülvizsgálat mellett kerülhet be.** Eredeti illusztráció, nem Commons-fotó és nem kap kitalált szerzőt vagy licencet. Az általános bővítőfolyamat nem generál képet. [Fotóstúdió](PHOTO-STUDIO.md)
 - Formátum: WebP, 960 képpont széles (ha az eredeti kisebb, akkor a legnagyobb elérhető), kb. 74-es minőség.
-- A szerzőt, a licencet és a Commons-oldal címét az `img` mezőben fel kell tüntetni.
+- Átvett fotónál a szerzőt, a licencet és a Commons-oldal címét az `img` mezőben fel kell tüntetni.
 - Ha nincs jó szabad kép, hagyd el az `img` mezőt: az app ilyenkor színes helykitöltőt mutat.
 
 ## Ellenőrzés beküldés előtt
@@ -93,7 +93,7 @@ Kötött szabályok:
 4. Az id legyen egyedi: előbb nézd meg az etrend/data/recipes.json és a recipes-extra.json azonosítóit.
 5. Kép csak Wikimedia Commonsról jöhet, szabad licenccel, szerzővel, licenccel és forráscímmel az img mezőben;
    WebP, 960 képpont széles, etrend/assets/img/<id>.webp néven. TikTok-, Pinterest-, Google- vagy éttermi kép
-   és AI-val generált kép tilos. Ha nincs megfelelő kép, hagyd el az img mezőt.
+   és ebben az általános bővítőfolyamatban ne generálj AI-képet. Ha nincs megfelelő kép, hagyd el az img mezőt; a Fotóstúdió külön dolgozik rajta.
 6. A szöveg magyar, természetes, felszólító módú, legalább 2 lépéssel.
 7. A végén futtasd: python3 etrend/build.py && node --test etrend/tests/*.test.mjs && node etrend/tests/browser.cjs
    Csak akkor commitolj, ha mind hibátlan.

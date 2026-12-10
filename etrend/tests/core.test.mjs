@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { validImageCredit } from '../js/core/credit.js';
 import { macrosOf, energySplit, targetsFor, fmtAmount, energyNeed, costOf, ACTIVITY, GOALS } from '../js/core/nutrition.js';
 import { violations, allowed, pantryMatch, emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../js/core/filters.js';
 import { autoPlan, fitnessMeal, emptyPlan, dayMacros, portions, SLOTS } from '../js/core/plan.js';
@@ -50,7 +51,7 @@ test('adatok: a kép és a videó mezői érvényesek, a képfájl létezik', ()
   for (const r of recipes) {
     if (r.img) {
       assert.ok(existsSync(new URL('assets/img/' + r.img.file, dir)), r.id);
-      assert.ok(r.img.license && r.img.author && r.img.source.startsWith('https://commons.wikimedia.org/'), r.id);
+      assert.ok(validImageCredit(r.img, `${r.id}.webp`), r.id);
     }
     if (r.video) assert.match(r.video.url, /^https:\/\/www\.youtube\.com\/(watch\?v=[\w-]{11}|results\?search_query=)/, r.id);
   }
@@ -232,7 +233,7 @@ test('italok és buli: az adatok teljesek, a szűrés és a bulikalkulátor műk
     assert.ok(d.kcal >= 0 && d.kcal <= 400 && d.c >= 0 && d.light.tip && d.light.kcal <= d.kcal && d.light.c <= d.c, d.id);
     if (d.img) {
       assert.ok(existsSync(new URL('assets/img/' + d.img.file, dir)), d.id);
-      assert.ok(d.img.license && d.img.author && d.img.source.startsWith('https://commons.wikimedia.org/'), d.id);
+      assert.ok(validImageCredit(d.img, `ital-${d.id}.webp`), d.id);
     }
   }
   assert.ok(filterDrinks(drinks, 'mentes').every((d) => d.strength === 0));

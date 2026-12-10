@@ -7,7 +7,7 @@ import { byPantryRank, pantryMatch, dietBadges, textViolations, emptyProfile } f
 import { mealLimits, fitnessMeal, emptyPlan, emptySlots, emptySlotsMessage, planText } from '../js/core/plan.js';
 import { weightSummary, weeklySummary } from '../js/core/log.js';
 import { seasonalIngredients, setSeasonData } from '../js/core/offers.js';
-import { licenseUrl } from '../js/core/credit.js';
+import { isGeneratedImage, licenseUrl } from '../js/core/credit.js';
 import { sanitize, save, listSnapshots, readSnapshot } from '../js/ui/store.js';
 
 const load = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
@@ -66,7 +66,7 @@ test('SPH-0049: az üres tervhelyek étkezésenként megnevezve', () => {
 test('SPH-0073: a CC BY / BY-SA / GFDL fotók licenc-URL-t kapnak', () => {
   const NO_URL = new Set(['Public domain', 'Attribution', 'Copyrighted free use']);
   for (const x of [...recipes, ...drinks]) {
-    if (!x.img) continue;
+    if (!x.img || isGeneratedImage(x.img)) continue;
     const l = x.img.license;
     assert.ok(NO_URL.has(l) || licenseUrl(l).startsWith('https://'), `${x.id}: nincs licenc-URL (${l})`);
   }
