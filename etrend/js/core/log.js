@@ -52,3 +52,11 @@ export function frequentEntries(log, key, eligible, limit = 5) {
   return [...counts.values()].filter((item) => item.days > 1)
     .sort((a, b) => b.days - a.days || b.date.localeCompare(a.date)).slice(0, limit);
 }
+
+/** Súlykövetés (SPH-0085): rendezett bejegyzések, utolsó érték, változás az első látható értékhez és 7 bejegyzéses átlag. */
+export function weightSummary(weights, limit = 14) {
+  const rows = Object.entries(weights || {}).filter(([, v]) => Number.isFinite(v)).sort(([a], [b]) => a.localeCompare(b)).slice(-limit);
+  if (!rows.length) return null;
+  const last = rows.at(-1)[1], first = rows[0][1], tail = rows.slice(-7);
+  return { rows, last, delta: Math.round((last - first) * 10) / 10, avg7: Math.round(tail.reduce((s, [, v]) => s + v, 0) / tail.length * 10) / 10 };
+}

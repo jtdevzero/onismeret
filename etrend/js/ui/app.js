@@ -11,7 +11,7 @@ import { drinkFor, catalogPairings } from '../core/drinks.js';
 import { seasonalIngredients } from '../core/offers.js';
 import { COURSES, validCountryMenu, suggestCountryMenu, validGuestCount, guestMenuTitle, readGuestMenu, writeGuestMenu, MAX_MENU_GUESTS } from '../core/menus.js';
 import { DRINK_KINDS, filterDrinks, partyPlan } from '../core/party.js';
-import { dayKey, keyDate, shiftDay, weekdayOf, entryMacros, entryName, dayTotal, lastDays, streak, slotByHour, frequentEntries } from '../core/log.js';
+import { dayKey, keyDate, shiftDay, weekdayOf, entryMacros, entryName, dayTotal, lastDays, streak, slotByHour, frequentEntries, weightSummary } from '../core/log.js';
 import { combineHouseholdRecipes, newRecipeId } from '../core/cloud.js';
 import { configureCloud, forgetCloudHousehold, initCloudStudio, viewCloudStudio } from './cloud-studio.js';
 import { viewHome, balanceWidget } from './views/home.js';
@@ -260,6 +260,9 @@ function viewLog() {
     ${planned ? `<section class="panel"><h2>A terv erre a napra</h2><ul class="cooklist planlog">${planned}</ul></section>` : ''}
     <section class="panel"><div class="panel-h"><h2>Új bejegyzés</h2><div class="seg" role="group" aria-label="Bejegyzés típusa">${[['r', 'Recept'], ['i', 'Alapanyag'], ['q', 'Gyors bevitel']].map(([v, l]) => `<button data-act="set" data-k="logTab" data-v="${v}" aria-pressed="${ui.logTab === v}">${l}</button>`).join('')}</div></div>${forms[ui.logTab] || forms.r}</section>
     ${groups ? `<div class="lgroups" id="log-entries" tabindex="-1">${groups}</div>` : '<p class="empty">Erre a napra még nincs bejegyzés.</p>'}
+    ${(() => { const ws = weightSummary(S.weights); return `<section class="panel" aria-labelledby="w-t"><h2 id="w-t">Testsúly</h2>
+      <form class="addrow" data-form="weightadd"><label class="field grow"><span>Mai súly (kg)</span><input name="kg" type="number" inputmode="decimal" min="20" max="400" step="0.1" required value="${S.weights[key] ?? ''}"></label><button class="btn btn-primary">Rögzítés</button></form>
+      ${ws ? `<ul class="wlist">${ws.rows.slice(-7).reverse().map(([d, v]) => `<li><span>${esc(d)}</span><b class="num">${num(v, 1)} kg</b></li>`).join('')}</ul><p class="muted">Utolsó: <b>${num(ws.last, 1)} kg</b> · 7 bejegyzés átlaga: <b>${num(ws.avg7, 1)} kg</b> · változás a látható időszakban: <b>${ws.delta > 0 ? '+' : ''}${num(ws.delta, 1)} kg</b>. Egy-egy mérés ingadozhat, a trendet érdemes nézni.</p>` : '<p class="muted">Még nincs rögzített mérés.</p>'}</section>`; })()}
     <section class="panel"><h2>Heti trend</h2>${trend(days.map((d) => ({ label: DAYS[weekdayOf(d.key)].slice(0, 2), v: d.kcal })), t.kcal, { unit: 'kcal' })}
       <p class="muted">${logged.length ? `Átlag a naplózott napokon: <b>${num(logged.reduce((a, d) => a + d.kcal, 0) / logged.length)} kcal</b> és <b>${num(logged.reduce((a, d) => a + d.p, 0) / logged.length)} g fehérje</b>. A szaggatott vonal a napi célod.` : 'Itt látod majd a heti alakulást.'}</p>
       <details class="past"><summary>Korábbi időszakok</summary>${weekBars(days.map((d) => ({ label: DAYS[weekdayOf(d.key)].slice(0, 2), kcal: d.kcal, on: d.key === key })), t.kcal)}<div class="acts">${[7, 14, 30].map((n) => `<a class="btn btn-sm" href="#/naplo/${shiftDay(key, -n)}">${n} nappal korábbi</a>`).join('')}</div></details></section>`;
@@ -1745,6 +1748,13 @@ document.addEventListener('submit', (e) => {
     }
     render();
     return toast('A menüt elmentettem.');
+  }
+  if (kind === 'weightadd') {
+    const kg = Math.round(Number(String(fd.get('kg')).replace(',', '.')) * 10) / 10;
+    if (!(kg >= 20 && kg <= 400)) return toast('Ide 20 és 400 közötti kg érték írható.');
+    S.weights[ui.logDate || today()] = kg;
+    commit(); render({ keepFocus: false });
+    return toast('A súly rögzítve.');
   }
   if (kind === 'manualadd') {
     const n = String(fd.get('n') || '').trim().slice(0, 60);

@@ -28,7 +28,7 @@ export function defaults() {
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, favoriteRecipes: [], favoriteDrinks: [],
+    pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, weights: {}, favoriteRecipes: [], favoriteDrinks: [],
     theme: 'system', focus: 'gasztro', listExtras: [], manualList: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
@@ -166,6 +166,9 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   }
   if (raw.water && typeof raw.water === 'object') {
     for (const k of Object.keys(raw.water).filter(isDay).sort().slice(-120)) { const n = numIn(raw.water[k], 1, 30, 0); if (n) d.water[k] = Math.round(n); }
+  }
+  if (raw.weights && typeof raw.weights === 'object') {
+    for (const k of Object.keys(raw.weights).filter(isDay).sort().slice(-400)) { const n = numIn(raw.weights[k], 20, 400, 0); if (n) d.weights[k] = Math.round(n * 10) / 10; }
   }
   return d;
 }

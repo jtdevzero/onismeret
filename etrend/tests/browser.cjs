@@ -349,6 +349,12 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     // SPH-0058: automatikus pillanatkép látszik a Mentés szakaszban
     await go(page, '#/profil/mentes');
     await page.locator('#mentes .snaps li').first().waitFor();
+    // SPH-0085: súlykövetés a naplóban
+    await go(page, '#/naplo');
+    await page.fill('form[data-form=weightadd] input[name=kg]', '80.5');
+    await page.click('form[data-form=weightadd] button');
+    await page.locator('.wlist li b', { hasText: '80,5' }).waitFor();
+    assert.equal(Object.values((await state(page)).weights)[0], 80.5);
     // ---------- Kamra ----------
     await go(page, '#/kamra');
     // SPH-0027: alapból csak a kijelölt tételek látszanak; keresésre vagy „Mind megjelenítése” gombra a teljes lista

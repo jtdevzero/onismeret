@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
 import { pantryMatch, dietBadges } from '../js/core/filters.js';
 import { emptyPlan, emptySlots, emptySlotsMessage } from '../js/core/plan.js';
+import { weightSummary } from '../js/core/log.js';
 import { licenseUrl } from '../js/core/credit.js';
 import { sanitize, save, listSnapshots, readSnapshot } from '../js/ui/store.js';
 
@@ -84,4 +85,12 @@ test('SPH-0058: napi forgó pillanatkép az első mentés ELŐTTI állapotról, 
     assert.equal(listSnapshots().length, 3, 'legfeljebb 3 pillanatkép');
     assert.equal(listSnapshots()[0].at, '2026-01-05');
   } finally { globalThis.Date = RealDate; delete globalThis.localStorage; }
+});
+
+test('SPH-0085: súlyösszegzés és tisztítás', () => {
+  assert.equal(weightSummary({}), null);
+  const s = weightSummary({ '2026-01-01': 80, '2026-01-02': 79.5, '2026-01-03': 79 });
+  assert.equal(s.last, 79); assert.equal(s.delta, -1); assert.equal(s.avg7, 79.5); assert.equal(s.rows.length, 3);
+  const d = sanitize({ weights: { '2026-01-01': 80.123, 'rossz': 70, '2026-01-02': 5, '2026-01-03': 500 } }, new Set(), new Set());
+  assert.deepEqual(d.weights, { '2026-01-01': 80.1 });
 });
