@@ -35,7 +35,7 @@ const link = (a, cls, current, label = a.name) => `<a class="${cls}" href="${a.h
 export function buildTabbar(current) {
   const more = !TAB_AREAS.some((a) => a.id === current);
   return TAB_AREAS.map((a) => link(a, a.id === 'ai' ? 'tabbar-ai' : '', current)).join('')
-    + `<button type="button" id="more-open" aria-haspopup="dialog" aria-label="További funkciók"${more ? ' aria-current="true"' : ''}>${icon('tobb')}<span>Még</span></button>`;
+    + `<button type="button" id="more-open" aria-haspopup="dialog" aria-label="Még – további funkciók"${more ? ' aria-current="true"' : ''}>${icon('tobb')}<span>Még</span></button>`;
 }
 
 export function buildSidebar(current, route) {

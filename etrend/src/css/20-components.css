@@ -92,8 +92,8 @@ details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
 /* ---------- Avatar, toast ---------- */
 .avatar { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-ink); font-weight: 800; font-size: var(--fs-sm); flex: none; }
 .avatar-0 { background: var(--accent-soft); color: var(--accent-ink); } .avatar-1 { background: var(--success-soft); color: var(--success); } .avatar-2 { background: var(--info-soft); color: var(--info); } .avatar-3 { background: var(--gold-soft); color: var(--gold-ink); }
-#toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + var(--safe-b) + var(--s4)); translate: -50% 0; z-index: 90; max-width: min(92vw, 460px); padding: var(--s3) var(--s4); border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); font-weight: 600; box-shadow: var(--shadow-2); animation: toast-in var(--t-med) var(--ease); }
-@media (min-width: 768px) { #toast { bottom: var(--s6); } }
+#toast { position: fixed; left: 50%; top: calc(var(--appbar-h) + var(--safe-t, 0px) + var(--s3)); bottom: auto; pointer-events: none; translate: -50% 0; z-index: 90; max-width: min(92vw, 460px); padding: var(--s3) var(--s4); border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); font-weight: 600; box-shadow: var(--shadow-2); animation: toast-in var(--t-med) var(--ease); }
+@media (min-width: 768px) { #toast { top: var(--s5); } }
 @keyframes toast-in { from { opacity: 0; translate: -50% 12px; } }
 /* ---------- Dialógus, lap (bottom sheet) ---------- */
 dialog { padding: 0; border: 0; border-radius: var(--r-lg); background: var(--surface); color: var(--ink); width: min(640px, calc(100vw - 24px)); max-height: min(86dvh, 860px); box-shadow: var(--shadow-2); overscroll-behavior: contain; }

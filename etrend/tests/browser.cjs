@@ -353,6 +353,12 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     for (let i = 1; i < RECIPE.steps.length; i++) await dlg.locator('[data-cook-direction=next]').click();
     assert.equal(await dlg.locator('#cook-mode-step').innerText(), RECIPE.steps.at(-1));
     await dlg.locator('[data-act=cookDone]').click();
+    // SPH-0016: a lezárás nem zsákutca – naplózás kérésre
+    await dlg.locator('[data-act=cookLog]').waitFor();
+    const logBefore = Object.values((await state(page)).log).flat().length;
+    await dlg.locator('[data-act=cookLog]').click();
+    assert.equal(Object.values((await state(page)).log).flat().length, logBefore + 1, 'a főzés naplózódott');
+    await dlg.locator('[data-act=cookClose]').click();
     await page.waitForFunction(() => !document.querySelector('#dlg[open]'));
     assert.equal((await state(page)).cookDraft ?? null, null);
     await page.waitForFunction(() => /Főzés indítása/.test(document.querySelector('#recipe-cook')?.textContent || ''));
@@ -458,11 +464,12 @@ const TABS = [['felfedez', '#/'], ['terv', '#/terv'], ['konyha', '#/konyha'], ['
     await df.click();
     assert.equal(await df.getAttribute('aria-pressed'), 'true');
     assert.deepEqual((await state(page)).favoriteDrinks, [drinkId]);
+    const logBeforeDrink = Object.values((await state(page)).log).flat().length;
     await page.click(`#dlg [data-act=drank][data-id="${drinkId}"]:not([data-light])`);
     await page.waitForFunction(() => !document.querySelector('#dlg[open]'));
     assert.match(await toast(page).innerText(), /kcal a mai naplóban/);
     const logged = Object.values((await state(page)).log).flat();
-    assert.equal(logged.length, 1);
+    assert.equal(logged.length, logBeforeDrink + 1);
     await page.click('[data-act=randdrink]');
     await page.locator('#dlg[open] .drink-title').waitFor();
     await page.click('#dlg .dlg-h button');

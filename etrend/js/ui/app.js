@@ -513,6 +513,19 @@ function scheduleCookTimer() {
   if (S.cookDraft?.endsAt && timeLeft(S.cookDraft.endsAt)) cookTicker = setInterval(refreshCookTimer, 1000);
 }
 
+let finishedCook = null;
+/** A főzés lezárása: naplózás és kamra-levonás kérésre (soha nem automatikusan). */
+function showCookFinish(recipe) {
+  const dlg = $('#dlg');
+  dlg.innerHTML = `<form method="dialog" class="cook-h"><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button><div class="cook-title"><h2 id="dlg-title">Elkészült: ${esc(recipe.name)}</h2><p class="num">${num(finishedCook.servings, 2)} adag</p></div></form>
+    <div class="cook-body"><p class="lead">Jó étvágyat! Ha szeretnéd, rögzítsd az elkészült ételt.</p>
+      <div class="cook-finish-actions"><button class="btn btn-xl btn-primary" data-act="cookLog">${icon('grafikon')}<span>Naplózom a mai napra</span></button>
+      <button class="btn btn-xl" data-act="cookPantry">${icon('kamra')}<span>Levonás a kamrából</span></button>
+      <button class="btn btn-xl btn-quiet" data-act="cookClose"><span>Bezárás</span></button></div>
+      <p class="muted">A kamrából csak azok az alapanyagok vonódnak le, amelyeknél megadtad a mennyiséget.</p></div>`;
+  $('[data-act=cookLog]', dlg)?.focus();
+}
+
 function showCookStep(recipe, index) {
   const dlg = $('#dlg');
   const draft = S.cookDraft;
@@ -529,7 +542,7 @@ function showCookStep(recipe, index) {
   const button = (to, label, cls = '') => `<button class="btn btn-xl ${cls}" data-act="cook" data-id="${esc(recipe.id)}" data-step="${to}" data-cook-direction="${to < index ? 'previous' : 'next'}">${icon(to < index ? 'balra' : 'jobbra')}<span>${label}</span></button>`;
   const amount = (id, grams) => ING[id].cat === 'fuszer' && grams <= 3 ? 'ízlés szerint' : fmtAmount(grams * draft.servings, ING[id]);
   const timer = draft.endsAt
-    ? `<div class="cook-timer is-running"><span><small>Időzítő · ${draft.timerStep + 1}. lépés</small><strong id="cook-timer-display" class="num" role="timer" aria-label="Hátralévő idő"></strong></span><div class="acts"><button class="btn" data-act="cookTimerPause">${icon('szunet')} Szünet</button><button class="btn btn-quiet" data-act="cookTimerClear">${timeLeft(draft.endsAt) ? 'Leállítás' : 'Törlés'}</button></div></div>`
+    ? `<div class="cook-timer is-running"><span><small>Időzítő · ${draft.timerStep + 1}. lépés</small><strong id="cook-timer-display" class="num" role="timer" aria-label="Hátralévő idő"></strong></span><div class="acts"><button class="btn" data-act="cookTimerPause">${icon('szunet')} Szünet</button><button class="btn btn-quiet" data-act="cookTimerClear">${timeLeft(draft.endsAt) ? 'Időzítő leállítása' : 'Törlés'}</button></div></div>`
     : draft.pausedLeft
       ? `<div class="cook-timer is-paused"><span><small>Szüneteltetve · ${draft.timerStep + 1}. lépés</small><strong class="num">${Math.floor(draft.pausedLeft / 60)}:${String(draft.pausedLeft % 60).padStart(2, '0')}</strong></span><div class="acts"><button class="btn btn-primary" data-act="cookTimerResume">${icon('lejatsz')} Folytatás</button><button class="btn btn-quiet" data-act="cookTimerClear">Törlés</button></div></div>`
       : `<form class="cook-timer" data-form="cookTimer"><label class="field"><span>Időzítő (perc)</span><input id="cook-minutes" name="minutes" type="number" min="1" max="180" inputmode="numeric" step="1" value="${suggested}" required></label><button class="btn btn-primary">${icon('idozito')} Indítás</button></form>`;
@@ -539,7 +552,7 @@ function showCookStep(recipe, index) {
     <div class="cook-body"><p class="cook-mode-step" id="cook-mode-step" tabindex="-1">${esc(step)}</p>
       ${needed.length ? `<div class="cook-needed"><h3>Ehhez a lépéshez</h3><ul>${needed.map(([id, g]) => `<li><b>${esc(ING[id].name)}</b><span class="num">${esc(amount(id, g))}</span></li>`).join('')}</ul></div>` : ''}
       ${timer}
-      <div class="cook-tools no-print"><button class="btn btn-sm" id="chef-read" type="button">${icon('hang', 'ic-sm')} Felolvasás</button><button class="btn btn-sm btn-quiet" id="chef-stop" type="button">Leállítás</button><button class="btn btn-sm" id="chef-voice" type="button">${icon('mikrofon', 'ic-sm')} Hangparancs</button><button class="btn btn-sm btn-quiet" id="cook-wake" type="button" data-act="cookWake" aria-pressed="${Boolean(wakeLock)}">${icon('nap', 'ic-sm')} Ébren tartás</button></div>
+      <div class="cook-tools no-print"><button class="btn btn-sm" id="chef-read" type="button">${icon('hang', 'ic-sm')} Felolvasás</button><button class="btn btn-sm btn-quiet" id="chef-stop" type="button">Felolvasás leállítása</button><button class="btn btn-sm" id="chef-voice" type="button">${icon('mikrofon', 'ic-sm')} Hangparancs</button><button class="btn btn-sm btn-quiet" id="cook-wake" type="button" data-act="cookWake" aria-pressed="${Boolean(wakeLock)}">${icon('nap', 'ic-sm')} Ébren tartás</button></div>
       <p id="chef-status" class="muted cook-status" role="status">${'wakeLock' in navigator ? '' : 'A böngésző nem támogatja a kijelző ébren tartását.'}</p>
       <details class="cook-ingredients"${ingredientsOpen ? ' open' : ''}><summary>Összes hozzávaló · ${num(draft.servings, 2)} adag</summary><ul>${recipe.items.map(([id, grams]) => `<li><label><input type="checkbox" data-cook-check="${esc(id)}"${draft.checked.includes(id) ? ' checked' : ''}><span>${esc(ING[id].name)}</span><b class="num">${esc(amount(id, grams))}</b></label></li>`).join('')}</ul></details></div>
     <div class="cook-foot">${next ? `<p class="cook-next"><small>Következő</small>${esc(next.length > 90 ? `${next.slice(0, 88)}…` : next)}</p>` : '<p class="cook-next"><small>Utolsó lépés</small>Tálald, és jó étvágyat!</p>'}
@@ -606,7 +619,7 @@ function showIngredient(id) {
   const diet = i.flags.includes('animal') ? (i.flags.includes('meat') || i.flags.includes('fish') ? 'Állati eredetű (hús/hal)' : 'Állati eredetű') : 'Növényi eredetű';
   const uses = RECIPES.filter((r) => r.items.some(([x]) => x === id)).length;
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${esc(i.name)}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
-    <div class="dlg-b ing-detail"><p class="kicker">${esc(CATS[i.cat] || '')} · ${diet}</p>
+    <div class="dlg-b ing-detail" tabindex="0" role="region" aria-labelledby="dlg-title"><p class="kicker">${esc(CATS[i.cat] || '')} · ${diet}</p>
       ${n.l ? `<p class="lead">${esc(n.l)}</p>` : '<p class="muted">Ehhez az alapanyaghoz még nincs leírás.</p>'}
       ${n.z ? `<p class="ing-taste"><b>Íz:</b> ${esc(n.z)}</p>` : ''}${n.m?.length ? `<h3>Elkészítési és felhasználási módok</h3><ul class="ing-modes">${n.m.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${n.h ? `<h3>Tipp</h3><p>${esc(n.h)}</p>` : ''}${n.t ? `<h3>Tárolás</h3><p>${esc(n.t)}</p>` : ''}
       <h3>Tápérték 100 g-ra</h3><dl class="rp-facts"><div><dt>Energia</dt><dd>${num(i.kcal)} kcal</dd></div><div><dt>Fehérje</dt><dd>${num(i.p, 1)} g</dd></div><div><dt>Szénhidrát</dt><dd>${num(i.c, 1)} g</dd></div><div><dt>Zsír</dt><dd>${num(i.f, 1)} g</dd></div><div><dt>Rost</dt><dd>${num(i.fiber, 1)} g</dd></div></dl>
@@ -1217,12 +1230,42 @@ const ACTIONS = {
   listdel: ({ id }) => { S.listExtras = S.listExtras.filter((x) => x !== id); },
   planadd: ({ id }) => { openPlanAdd(id); return false; },
   cookDone: () => {
+    const draft = S.cookDraft, recipe = draft && byId()[draft.id];
     S.cookDraft = null;
     scheduleCookTimer();
     commit();
-    $('#dlg').close();
+    if (!recipe) { $('#dlg').close(); return false; }
+    finishedCook = { id: recipe.id, servings: draft.servings };
+    showCookFinish(recipe);
     return false;
   },
+  cookLog: () => {
+    const fin = finishedCook, r = fin && byId()[fin.id];
+    if (!r) return false;
+    const h = slotByHour(new Date().getHours());
+    logAdd(today(), { t: 'r', id: r.id, n: fin.servings, s: r.meals.includes(h) ? h : r.meals[0] });
+    commit();
+    toast('Bekerült a mai naplóba.');
+    $('[data-act=cookLog]')?.setAttribute('disabled', '');
+    return false;
+  },
+  cookPantry: () => {
+    const fin = finishedCook, r = fin && byId()[fin.id];
+    if (!r) return false;
+    let touched = 0, emptied = 0;
+    for (const [id, g] of r.items) {
+      const det = S.pantryDetails[id];
+      if (!S.pantry.includes(id) || !det || det.grams == null) continue;
+      det.grams = Math.round((det.grams - g * fin.servings) * 10) / 10;
+      touched++;
+      if (det.grams <= 0) { S.pantry = S.pantry.filter((x) => x !== id); delete S.pantryDetails[id]; emptied++; }
+    }
+    commit();
+    toast(touched ? `Kamra frissítve: ${touched} tétel csökkent${emptied ? `, ${emptied} elfogyott` : ''}.` : 'Nincs a kamrában mennyiséggel megadott alapanyag, így nem volt mit levonni.');
+    $('[data-act=cookPantry]')?.setAttribute('disabled', '');
+    return false;
+  },
+  cookClose: () => { $('#dlg').close(); return false; },
   todaypick: ({ s }) => { openPicker(weekdayOf(today()), s); return false; },
   offernext: () => { ui.offerIndex += 1; },
   quicktimer: ({ min }) => { startTimer(`${min} perces időzítő`, Number(min)); const el = $('#kd-timers'); if (el) el.innerHTML = timerRows(ctx); refreshKitchenTimers(); return false; },

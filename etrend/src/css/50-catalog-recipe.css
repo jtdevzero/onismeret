@@ -57,3 +57,4 @@ dialog.cook-dlg[open] { display: grid; grid-template-rows: auto auto 1fr auto; a
 @media (orientation: landscape) and (max-height: 520px) { .cook-mode-step { font-size: 1.5rem; } .btn-xl { min-height: 52px; } .cook-body { padding-top: var(--s3); } }
 .ing-where ul { display: grid; gap: var(--s2); } .ing-where li { display: grid; gap: 2px; font-size: var(--fs-sm); }
 .search input[type=search] { padding-left: 44px; min-height: 52px; font-size: 1.0625rem; border-radius: var(--r-md); }
+.cook-finish-actions { display: grid; gap: var(--s3); max-width: 480px; margin-block: var(--s5); }

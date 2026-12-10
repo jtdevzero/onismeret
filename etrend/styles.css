@@ -53,7 +53,7 @@ html[data-theme='dark'] {
 @media (min-width: 1100px) { :root { --pad: 32px; --side-w: 248px; } }
 @media (prefers-reduced-motion: reduce) { :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; } }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--appbar-h) + var(--safe-t) + 12px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--appbar-h) + var(--safe-t) + 12px); scroll-padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 16px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--fs-body)/1.55 var(--font); font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; min-height: 100dvh; overflow-wrap: break-word; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
@@ -181,8 +181,8 @@ details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
 /* ---------- Avatar, toast ---------- */
 .avatar { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-ink); font-weight: 800; font-size: var(--fs-sm); flex: none; }
 .avatar-0 { background: var(--accent-soft); color: var(--accent-ink); } .avatar-1 { background: var(--success-soft); color: var(--success); } .avatar-2 { background: var(--info-soft); color: var(--info); } .avatar-3 { background: var(--gold-soft); color: var(--gold-ink); }
-#toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + var(--safe-b) + var(--s4)); translate: -50% 0; z-index: 90; max-width: min(92vw, 460px); padding: var(--s3) var(--s4); border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); font-weight: 600; box-shadow: var(--shadow-2); animation: toast-in var(--t-med) var(--ease); }
-@media (min-width: 768px) { #toast { bottom: var(--s6); } }
+#toast { position: fixed; left: 50%; top: calc(var(--appbar-h) + var(--safe-t, 0px) + var(--s3)); bottom: auto; pointer-events: none; translate: -50% 0; z-index: 90; max-width: min(92vw, 460px); padding: var(--s3) var(--s4); border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); font-weight: 600; box-shadow: var(--shadow-2); animation: toast-in var(--t-med) var(--ease); }
+@media (min-width: 768px) { #toast { top: var(--s5); } }
 @keyframes toast-in { from { opacity: 0; translate: -50% 12px; } }
 /* ---------- Dialógus, lap (bottom sheet) ---------- */
 dialog { padding: 0; border: 0; border-radius: var(--r-lg); background: var(--surface); color: var(--ink); width: min(640px, calc(100vw - 24px)); max-height: min(86dvh, 860px); box-shadow: var(--shadow-2); overscroll-behavior: contain; }
@@ -262,7 +262,7 @@ progress.is-over::-webkit-progress-value { background: var(--error); } progress.
   .tabbar { display: none; }
   .appbar { margin-left: var(--side-w); }
   main, .site-foot { margin-left: var(--side-w); }
-  #toast { bottom: var(--s6); }
+  #toast { top: var(--s5); bottom: auto; }
   .sidebar { position: fixed; z-index: 35; top: 0; left: 0; bottom: 0; width: var(--side-w); display: flex; flex-direction: column; gap: var(--s2); padding: calc(var(--safe-t) + var(--s4)) var(--s2) var(--s4); background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; }
   .side-brand { display: grid; place-items: center; min-height: 48px; margin-bottom: var(--s2); color: var(--ink); text-decoration: none; }
   .side-brand .wm { display: none !important; }
@@ -437,6 +437,7 @@ dialog.cook-dlg[open] { display: grid; grid-template-rows: auto auto 1fr auto; a
 @media (orientation: landscape) and (max-height: 520px) { .cook-mode-step { font-size: 1.5rem; } .btn-xl { min-height: 52px; } .cook-body { padding-top: var(--s3); } }
 .ing-where ul { display: grid; gap: var(--s2); } .ing-where li { display: grid; gap: 2px; font-size: var(--fs-sm); }
 .search input[type=search] { padding-left: 44px; min-height: 52px; font-size: 1.0625rem; border-radius: var(--r-md); }
+.cook-finish-actions { display: grid; gap: var(--s3); max-width: 480px; margin-block: var(--s5); }
 /* ---------- Tervező ---------- */
 .plan-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
 .plan-options { position: relative; } .plan-options summary { list-style: none; } .plan-options summary::after { display: none; }
