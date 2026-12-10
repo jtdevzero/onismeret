@@ -1,17 +1,68 @@
 {
   "program": "Black Marble Luxury Edition",
-  "baseline": {"main": "e2624c8", "tests": "64 egység + böngészőteszt zöld"},
+  "baseline": {
+    "main": "e2624c8",
+    "tests": "64 egység + böngészőteszt zöld"
+  },
   "tasks": [
-    {"id": "W1-tokens", "scope": "sötét/világos tokenek spec szerint", "files": ["src/css/00-tokens.css"], "status": "TESTED", "evidence": "böngészőteszt (axe) zöld"},
-    {"id": "W1-marble", "scope": "eredeti márvány-textúra + rétegek", "files": ["tools/gen_marble.py", "assets/tex/*", "src/css/80-luxury.css"], "status": "TESTED"},
-    {"id": "W2-recipes-cards", "scope": "kétoszlopos keretes receptkártya", "status": "IMPLEMENTED", "note": "böngészőteszt a következő kapunál"},
-    {"id": "W2-home", "scope": "kezdőlap hero", "status": "TODO"},
-    {"id": "W2-detail", "scope": "receptoldal", "status": "TODO"},
-    {"id": "W3-ai", "scope": "AI-séf réz", "status": "TODO"},
-    {"id": "W4-bar", "scope": "Bár borostyán", "status": "TODO"}
+    {
+      "id": "W1-tokens",
+      "scope": "sötét/világos tokenek spec szerint",
+      "files": [
+        "src/css/00-tokens.css"
+      ],
+      "status": "TESTED",
+      "evidence": "böngészőteszt (axe) zöld"
+    },
+    {
+      "id": "W1-marble",
+      "scope": "eredeti márvány-textúra + rétegek",
+      "files": [
+        "tools/gen_marble.py",
+        "assets/tex/*",
+        "src/css/80-luxury.css"
+      ],
+      "status": "TESTED"
+    },
+    {
+      "id": "W2-recipes-cards",
+      "scope": "kétoszlopos keretes receptkártya",
+      "status": "TESTED",
+      "note": "böngészőteszt zöld; hero + étel-első sorrend"
+    },
+    {
+      "id": "W2-home",
+      "scope": "kezdőlap hero",
+      "status": "TESTED",
+      "note": "böngészőteszt zöld; hero + étel-első sorrend"
+    },
+    {
+      "id": "W2-detail",
+      "scope": "receptoldal",
+      "status": "IMPLEMENTED",
+      "note": "erdő CTA; teljes elrendezés még hátra"
+    },
+    {
+      "id": "W3-ai",
+      "scope": "AI-séf réz",
+      "status": "IN_PROGRESS",
+      "note": "csak modul-fény; elrendezés hátra"
+    },
+    {
+      "id": "W4-bar",
+      "scope": "Bár borostyán",
+      "status": "IN_PROGRESS",
+      "note": "csak modul-fény; elrendezés hátra"
+    }
   ],
   "blocked": [
-    {"id": "images", "reason": "nincs képgeneráló eszköz ebben a környezetben; 1000 recept képe nem generálható"},
-    {"id": "live-verify", "reason": "az éles oldal nem érhető el a sandboxból"}
+    {
+      "id": "images",
+      "reason": "nincs képgeneráló eszköz ebben a környezetben; 1000 recept képe nem generálható"
+    },
+    {
+      "id": "live-verify",
+      "reason": "az éles oldal nem érhető el a sandboxból"
+    }
   ]
 }
