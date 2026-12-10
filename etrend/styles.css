@@ -588,3 +588,10 @@ label.search input:not([type=checkbox]):not([type=radio]):not([type=range]):not(
 .table-wrap { position: relative; }
 .home, .home > *, .home-head > * { min-width: 0; }
 @media (max-width: 480px) { .focus-seg { width: 100%; } .focus-seg button .ic { display: none; } .focus-seg button { justify-content: center; } }
+/* Alapanyag-ismertető */
+.ing { display: flex; align-items: center; gap: var(--s2); } .ing .ing-r { flex: 1; min-width: 0; }
+.ing-i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted); border-radius: var(--r-sm); } .ing-i:hover { background: var(--surface-2); color: var(--ink); }
+.spice-b { all: unset; box-sizing: border-box; display: grid; gap: 2px; width: 100%; cursor: pointer; } .spice-b:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--r-sm); }
+.spices li:has(.spice-b:hover) { background: var(--surface-3); }
+.ing-detail h3 { margin: var(--s4) 0 var(--s1); font-size: var(--fs-h4); } .ing-detail .lead { font-size: var(--fs-lg); }
+.panel .chips { margin-block: var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2); }

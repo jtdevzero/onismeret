@@ -1,0 +1,692 @@
+{
+"afonya": {
+"l": "Savanykás, apró bogyó, antocianinban gazdag.",
+"h": "Reggelihez, sütemények, turmix. Fagyasztva is használható.",
+"t": "Hűtőben, néhány napig; fagyasztható."
+},
+"alaple": {
+"l": "Csirkealaplé, folyékony alap levesekhez, rizshez, szószokhoz.",
+"h": "Főzéshez víz helyett. Ellenőrizd a sótartalmát.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben, a címke szerint."
+},
+"alma": {
+"l": "Ropogós, édes-savanykás gyümölcs, sok rosttal.",
+"h": "Nyersen, sütve, süteménybe, salátába.",
+"t": "Hűvös helyen vagy hűtőben, hetekig."
+},
+"avokado": {
+"l": "Krémes állagú, zsírban gazdag, enyhe ízű gyümölcs.",
+"h": "Szendvicsre, salátába, guacamole-hoz. Citromlével megóvhatod a barnulástól.",
+"t": "Éretlenül szobahőn; megérve hűtőben, néhány napig."
+},
+"balzsamecet": {
+"l": "Sűrű, édes-savanykás szőlőből készült olasz ecet.",
+"h": "Salátaöntetbe, pecsenyékhez, zöldségekre csöpögtetve.",
+"t": "Sötét, hűvös helyen, lezárva."
+},
+"barna-lencse": {
+"l": "Száraz lencse, a főzés után is megtartja az alakját.",
+"h": "Levesbe, főzelékbe, salátába; 25–30 perc alatt megfő.",
+"t": "Száraz, hűvös helyen, hosszan eláll."
+},
+"bazsalikom": {
+"l": "Friss, illatos, édeskés levél, a mediterrán konyha alapja.",
+"h": "Salátákba, pestóba, tésztára; főzés végén add hozzá, hogy megmaradjon az illata.",
+"t": "Szobahőn, pohár vízben; hűtőben megfeketedik."
+},
+"bors": {
+"l": "Őrölt fekete bors, csípős, melegítő íz.",
+"h": "Majdnem mindenhez; frissen őrölve a legaromásabb.",
+"t": "Száraz, sötét helyen, lezárva."
+},
+"brokkoli": {
+"l": "Zöld keresztesvirágú zöldség, rostban és C-vitaminban gazdag.",
+"h": "Párolva, sütve, wokba, levesbe. Rövid főzés (3–5 perc) után marad élénkzöld és roppanós.",
+"t": "Hűtőben, néhány napig."
+},
+"bulgur": {
+"l": "Előfőzött, tört búza, gyorsan áztatható vagy főzhető.",
+"h": "Köretnek, salátába (tabbouleh), töltelékként.",
+"t": "Száraz, hűvös helyen."
+},
+"burgonya": {
+"l": "Keményítőben gazdag gumó, sokoldalú köret és alap.",
+"h": "Főzve, sütve, pürének, levesbe. A fajtától függően kemény vagy rágós állagú lesz.",
+"t": "Hűvös, sötét helyen, hónapokig; ne hűtsd."
+},
+"cekla": {
+"l": "Édeskés, földes ízű gyökér, élénk lila színű.",
+"h": "Sütve, főzve, salátába, levesbe. Festi a kezed és a deszkát.",
+"t": "Hűtőben, hetekig."
+},
+"chiamag": {
+"l": "Apró mag, vízben megduzzad és géles állagú lesz; rostban gazdag.",
+"h": "Chia-pudingba, zabkásába, turmixba. Áztatva fogyaszd.",
+"t": "Száraz helyen, hosszan eláll."
+},
+"chilipehely": {
+"l": "Szárított, apróra tört csilipaprika, csípős.",
+"h": "Ételekhez ízlés szerint; kis mennyiség is erős lehet.",
+"t": "Száraz, sötét helyen."
+},
+"citromle": {
+"l": "Savanykás, friss citrusz-lé; színezi és élénkíti az ételeket.",
+"h": "Salátaöntetbe, halhoz, pácba, süteményekhez. Hőre aromája csökken, ezért a végén add hozzá.",
+"t": "Hűtőben, néhány napig; kész palackos termék a címke szerint."
+},
+"cottage": {
+"l": "Szemcsés, lágy friss sajt, enyhe íz, kevés zsír.",
+"h": "Reggelire, salátába, szendvicsre, sütéshez.",
+"t": "Hűtőben, felbontás után 2–3 napig."
+},
+"csicseri": {
+"l": "Konzerv csicseriborsó, kész, enyhén diós, tápláló hüvelyes.",
+"h": "Salátába, curryba, pürének (hummusz), sütve ropogósra. Öblítsd le.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben, 2–3 napig."
+},
+"csicseriliszt": {
+"l": "Csicseriborsóból őrölt gluténmentes liszt, diós íz.",
+"h": "Palacsintába, lángosba, farinatához, pánírozáshoz.",
+"t": "Száraz, hűvös helyen."
+},
+"csirkecomb": {
+"l": "Szaftosabb, zsírosabb húsrész, mint a mell; bőr nélkül is sokáig puha marad.",
+"h": "Sütőben, lassú főzésben, pörköltben, serpenyőben. Csonttalanul gyorsabban sül.",
+"t": "Hűtőben 1–2 napig; fagyasztható."
+},
+"csirkemaj": {
+"l": "Vitamin- és vasgazdag belsőség, jellegzetes, kissé édeskés íz.",
+"h": "Serpenyőben, hagymával pirítva, pástétomhoz. Rövid ideig süsd, különben szemcsés lesz, de belül ne maradjon nyers.",
+"t": "Hűtőben legfeljebb 1 napig; fagyasztható."
+},
+"csirkemell": {
+"l": "Sovány, enyhe ízű baromfihús; a legfehérjedúsabb hétköznapi húsok egyike. Könnyen kiszárad.",
+"h": "Serpenyőben, sütőben, grillen; vékonyra klopfolva gyorsan sül. Sütés után pihentesd pár percig.",
+"t": "Hűtőben 1–2 napig; fagyasztva több hónapig. Nyersen külön deszkán vágd."
+},
+"cukkini": {
+"l": "Magas víztartalmú, enyhe ízű tök, kevés kalória.",
+"h": "Sütve, grillezve, tésztaként spirálozva, rakottasba. Sózva leereszti a vizét.",
+"t": "Hűtőben, egy hétig."
+},
+"cukor": {
+"l": "Kristálycukor, tiszta szacharóz, édesítő.",
+"h": "Sütéshez, karamellhez, italokhoz. Nem tartalmaz tápanyagot, csak energiát.",
+"t": "Száraz helyen, hosszan eláll."
+},
+"curry": {
+"l": "Fűszerkeverék (pl. kurkuma, koriander, kömény), enyhén csípős.",
+"h": "Currykhez, pácokhoz, rizshez. Olajban rövid pirítás megnyitja az aromáját.",
+"t": "Száraz, sötét helyen, lezárva."
+},
+"darpulyka": {
+"l": "Sovány, enyhe ízű darált hús; magas fehérje, kevés zsír mellett.",
+"h": "Fasírtba, húsgolyóba, raguba, töltött zöldségbe; fűszerezd bátran, mert maga ízszegény.",
+"t": "Hűtőben legfeljebb 1 napig, ezért hamar használd fel; fagyasztható."
+},
+"datolya": {
+"l": "Aszalt, nagyon édes gyümölcs, természetes édesítő.",
+"h": "Édesítésre, sütemények, golyók. Magozva vásárold, vagy távolítsd el a magot.",
+"t": "Szobahőn vagy hűtőben, hosszan eláll."
+},
+"dio": {
+"l": "Kesernyés, zsírban gazdag dióbél.",
+"h": "Süteménybe, salátába, tésztára. Avasodhat, ezért zárt dobozban tárold.",
+"t": "Hűvös helyen, lezárva; hűtőben tovább."
+},
+"edamame": {
+"l": "Éretlen szójabab, fagyasztva; édeskés, fehérjedús.",
+"h": "Párolva sóval, salátába, rizsbe. Pár perc alatt megfő.",
+"t": "Fagyasztva."
+},
+"edesburgonya": {
+"l": "Édeskés, narancssárga húsú gumó, béta-karotinban gazdag.",
+"h": "Sütve, pürének, levesbe. Héjastól is sütheted.",
+"t": "Hűvös, sötét helyen, hetekig."
+},
+"edeskom": {
+"l": "Ánizsos illatú, ropogós gumó; főzve megszelídül.",
+"h": "Salátába vékonyra szeletelve, sütve, levesbe.",
+"t": "Hűtőben, egy hétig."
+},
+"eper": {
+"l": "Édes, illatos bogyó; érett állapotban a legízletesebb.",
+"h": "Reggelihez, desszertekhez, salátába.",
+"t": "Hűtőben, 2–3 napig, mosatlanul."
+},
+"eritrit": {
+"l": "Cukoralkohol, hozzávetőlegesen a cukor édességének 60–70%-a, alig tartalmaz kalóriát.",
+"h": "Sütéshez, italokhoz cukor helyett. Nagyobb mennyiségben hasmenést okozhat.",
+"t": "Száraz helyen, lezárva."
+},
+"etcsoki": {
+"l": "Magas kakaótartalmú (85%) étcsokoládé, kevés cukorral.",
+"h": "Desszertekbe, olvasztva, reszelve. Alacsony hőn olvaszd.",
+"t": "Hűvös, száraz helyen."
+},
+"fahej": {
+"l": "Őrölt fahéj, édeskés, melegítő fűszer.",
+"h": "Zabkásához, süteményekhez, desszertekhez, húsokhoz kis mennyiségben.",
+"t": "Száraz, sötét helyen."
+},
+"feherbab": {
+"l": "Konzerv fehérbab, puha, krémes állagú.",
+"h": "Levesbe, salátába, pürének, párolva. Öblítsd le.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben, 2–3 napig."
+},
+"feherjepor": {
+"l": "Tejsavóból nyert, ízesítetlen fehérjekoncentrátum, porformában.",
+"h": "Turmixba, zabkásába, sütemények fehérjetartalmának növelésére. Forró folyadékban csomósodhat.",
+"t": "Száraz, hűvös helyen, jól lezárva."
+},
+"feketebab": {
+"l": "Konzerv fekete bab, földes, kissé édeskés íz.",
+"h": "Mexikói ételekhez, salátába, burritóba. Öblítsd le.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben, 2–3 napig."
+},
+"feta": {
+"l": "Sós, morzsálódó birkatejes sajt; markáns íz.",
+"h": "Salátába, tésztába, sütőben olívaolajjal. Sós, ezért óvatosan sózz mellé.",
+"t": "Sós lében hűtőben; felbontva egy hétig is eláll."
+},
+"fokhagyma": {
+"l": "Erőteljes illatú és ízű hagymaféle; főzve édesebb.",
+"h": "Szószokba, pácba, sütve. Pirításkor könnyen megég és keserű lesz.",
+"t": "Száraz, hűvös helyen, hetekig."
+},
+"frisskoriander": {
+"l": "Friss, intenzív, citrusos zöldfűszer; egyeseknek szappanos íze van.",
+"h": "Curryhez, salsába, tésztákhoz, levesbe. A végén adagold.",
+"t": "Hűtőben, pohár vízben vagy nedves papírba csavarva."
+},
+"fustoltlazac": {
+"l": "Hidegen füstölt, sózott lazac, kész étel, selymes állag.",
+"h": "Szendvicsre, tojás mellé, salátába, krémsajttal. Nem kell főzni.",
+"t": "Felbontva hűtőben, néhány napon belül fogyaszd el."
+},
+"garnela": {
+"l": "Apró tengeri rák, tisztítva; édeskés, gyorsan sülő.",
+"h": "Serpenyőben fokhagymával, tésztába, wokba. 2–3 perc alatt kész; túlsütve gumis lesz.",
+"t": "Fagyasztva tárolják; hűtőben felolvasztva 1 napon belül használd."
+},
+"gochujang": {
+"l": "Koreai erjesztett paprikapaszta, csípős-édes, umamis.",
+"h": "Pácba, szószba, rizs mellé. Tartalmazhat cukrot és búzát.",
+"t": "Felbontva hűtőben."
+},
+"gomba": {
+"l": "Enyhe, földes ízű, kevés kalóriájú gomba.",
+"h": "Serpenyőben forrón pirítva, levesbe, szószba. Ne mosd, csak töröld meg, mert magába szívja a vizet.",
+"t": "Hűtőben, papírzacskóban, néhány napig."
+},
+"gorogjoghurt": {
+"l": "Szűrt, sűrű, savanykás joghurt; magas fehérjetartalmú.",
+"h": "Reggelihez, szószokba, tejföl helyett, marinádba.",
+"t": "Hűtőben a lejáratig; felbontva néhány napig."
+},
+"gyomber": {
+"l": "Csípős, éles, citrusos illatú gyökér.",
+"h": "Wokba, levesbe, teába, pácba. Reszelve a legintenzívebb.",
+"t": "Hűtőben, hetekig; fagyasztható."
+},
+"hagyma": {
+"l": "Éles, édeskés alapzöldség; főzve megszelídül.",
+"h": "Szószokhoz, pörkölthöz, nyersen salátába. Lassú pirítással édes lesz.",
+"t": "Száraz, hűvös, sötét helyen, hetekig."
+},
+"hajdina": {
+"l": "Gluténmentes mag, diós, földes íz; nem a búzával rokon.",
+"h": "Köretnek, kásának, pirítva. Kb. 15 perc alatt megfő.",
+"t": "Száraz, hűvös helyen."
+},
+"halloumi": {
+"l": "Ciprusi, félkemény sajt, sós; sütve sem olvad el, kívül aranybarna lesz.",
+"h": "Serpenyőben, grillen szeletelve, salátába. Sós, ezért sózni nem kell.",
+"t": "Hűtőben, folyadékában; felbontva néhány napig."
+},
+"halszosz": {
+"l": "Erjesztett halból készült sós, intenzív ízű, thai/vietnami szósz.",
+"h": "Wokhoz, pácba, öntetekbe. Nagyon sós és erős; kevés kell belőle.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben."
+},
+"hatszin": {
+"l": "Szép érésű, finom szálú marhahús, rövid sütésre való.",
+"h": "Steaknek: erős hőn, kívül pirosra, belül kívánt fokra sütve. Vágás előtt pihentesd, szálakra merőlegesen szeleteld.",
+"t": "Hűtőben 2–3 napig; fagyasztható."
+},
+"kagylo": {
+"l": "Tisztított kékkagylóhús, tengeri, kissé édeskés íz.",
+"h": "Tésztába, levesbe, rizottóba, serpenyőben fokhagymával. Gyorsan megfő.",
+"t": "Fagyasztva tárolják; felolvasztás után hamar használd."
+},
+"kakaopor": {
+"l": "Cukrozatlan kakaópor, intenzív, kesernyés csokoládéíz.",
+"h": "Sütésbe, turmixba, forró italba. Folyadékkal simára keverd.",
+"t": "Száraz, hűvös helyen."
+},
+"kapor": {
+"l": "Friss, finom, ánizsos illatú zöldfűszer.",
+"h": "Főzelékekbe, halakhoz, salátákba, tejföles szószokba.",
+"t": "Hűtőben, nedves papírba csavarva."
+},
+"kaposzta": {
+"l": "Alap káposztaféle; nyersen ropogós, főzve édeskés.",
+"h": "Salátába, párolva, töltve, levesbe.",
+"t": "Hűtőben, hetekig."
+},
+"kapribogyo": {
+"l": "Apró, sós lében eltett virágbimbó, savanykás, kesernyés íz.",
+"h": "Halakhoz, salátába, tésztára. Lecsepegtetve, szükség esetén átmosva használd.",
+"t": "Felbontva hűtőben, a lében."
+},
+"karfiol": {
+"l": "Fehér, enyhe ízű káposztaféle; sokféleképpen elkészíthető.",
+"h": "Sütve, pürének, rizs helyett reszelve, rántva.",
+"t": "Hűtőben, egy hétig."
+},
+"kecskesajt": {
+"l": "Lágy, krémes, savanykás kecsketejsajt.",
+"h": "Salátába, melegen sütve, szendvicsre, tésztába.",
+"t": "Hűtőben, felbontás után néhány napig."
+},
+"kelkaposzta": {
+"l": "Fodros levelű, enyhén édes káposzta.",
+"h": "Főzelékbe, levesbe, párolva.",
+"t": "Hűtőben, egy hétig."
+},
+"kokuszolaj": {
+"l": "Szilárd, kókuszos illatú növényi zsír; telített zsírsavakban gazdag.",
+"h": "Sütésre, curryhez, desszertekhez. Szobahőn lágy, hűtve szilárd.",
+"t": "Szobahőn vagy hűvösen."
+},
+"kokusztej": {
+"l": "Sűrű, kókuszos, zsíros főzőtej konzervben.",
+"h": "Curryhez, levesbe, desszertekbe. Rázd fel használat előtt.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben, 2–3 napig."
+},
+"koles": {
+"l": "Apró, gluténmentes szemes gabona, enyhén édeskés.",
+"h": "Köretnek, kásának, tölteléknek. Átmosva, pirítva főzd.",
+"t": "Száraz, hűvös helyen."
+},
+"komeny": {
+"l": "Őrölt római kömény, földes, melegítő, kissé csípős.",
+"h": "Curryhez, babokhoz, marinádokhoz. Pirítva aromásabb.",
+"t": "Száraz, sötét helyen, lezárva."
+},
+"korte": {
+"l": "Édes, lédús, finom állagú gyümölcs.",
+"h": "Nyersen, sütve, sajt mellé, desszertekbe.",
+"t": "Éretlenül szobahőn; érve hűtőben, néhány napig."
+},
+"kremsajt": {
+"l": "Lágy, kenhető, enyhén savanykás friss sajt.",
+"h": "Kenyérre, szószba sűrítésnek, süteménykrémhez.",
+"t": "Hűtőben a lejáratig; felbontva néhány napig."
+},
+"lazac": {
+"l": "Zsíros, rózsaszín halhús; omega-3 zsírsavakban gazdag, jellegzetes íz.",
+"h": "Serpenyőben bőrös felével lefelé, sütőben, pácolva. Közepesen átsütve a legszaftosabb.",
+"t": "Hűtőben 1–2 napig; fagyasztható."
+},
+"limele": {
+"l": "Friss lime leve, savanykás, intenzív citrusíz.",
+"h": "Szószokba, pácba, italokba, salsába.",
+"t": "Hűtőben, néhány napig."
+},
+"makrela": {
+"l": "Füstölt, zsíros halhús, erős, sós íz.",
+"h": "Pástétomba, salátába, kenyérre. Kész étel.",
+"t": "Hűtőben, néhány napig."
+},
+"malna": {
+"l": "Törékeny, édes-savanykás bogyó.",
+"h": "Reggelihez, desszertekhez, turmixba.",
+"t": "Hűtőben, 1–2 napig, mosatlanul; fagyasztható."
+},
+"mandula": {
+"l": "Ropogós, enyhén édes dióféle, E-vitaminban gazdag.",
+"h": "Reggelihez, salátába, süteménybe, pirítva. Pirítva mélyebb az íze.",
+"t": "Száraz, hűvös helyen; sokáig eláll."
+},
+"mandulatej": {
+"l": "Cukrozatlan növényi ital mandulából; enyhe, diós íz, kevés kalória, kevés fehérje.",
+"h": "Müzlihez, turmixba, kávéba tej helyett. Főzéshez inkább csak melegítsd, ne forrald.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben, néhány napig."
+},
+"mango": {
+"l": "Édes, krémes, trópusi gyümölcs.",
+"h": "Salátába, turmixba, salsába, desszertekbe.",
+"t": "Éretlenül szobahőn; érve hűtőben, néhány napig."
+},
+"marhadar": {
+"l": "Sovány darált marhahús, erőteljesebb ízű, mint a baromfi.",
+"h": "Raguba, chilibe, hamburgerbe, töltött zöldségbe. Forró serpenyőben morzsolva pirítsd, ne párold.",
+"t": "Hűtőben legfeljebb 1 napig; fagyasztható."
+},
+"marhagulyas": {
+"l": "Kötőszövetben gazdag marhahús (pl. lábszár, lapocka), lassú főzésre való.",
+"h": "Gulyáshoz, pörkölthöz, raguhoz: hosszú, lassú főzés közben puhul meg.",
+"t": "Hűtőben 2–3 napig; fagyasztható."
+},
+"mogyorovaj": {
+"l": "100%-os mogyorókrém, nem tartalmaz hozzáadott cukrot vagy olajat.",
+"h": "Reggelihez, turmixba, szószba, sütésbe. Az olaj leválhat, keverd el.",
+"t": "Szobahőn vagy hűtőben, felbontás után."
+},
+"mozzarella": {
+"l": "Lágy, rugalmas friss sajt; enyhe, tejes íz, jól olvad.",
+"h": "Salátába paradicsommal, pizzára, sütőben gratinálva. A sós lében tartott golyót csepegtesd le.",
+"t": "Hűtőben, felbontás után néhány napig."
+},
+"mustar": {
+"l": "Dijoni mustár, éles, savanykás fűszerpaszta.",
+"h": "Öntetbe, páchoz, szószokba, szendvicsre.",
+"t": "Felbontva hűtőben."
+},
+"narancs": {
+"l": "Édes-savanykás citrusféle, C-vitaminban gazdag.",
+"h": "Nyersen, salátába, lekvárba, szószba. A héja is használható, ha kezeletlen.",
+"t": "Szobahőn vagy hűtőben, hetekig."
+},
+"olajbogyo": {
+"l": "Magozott olajbogyó, sós, markáns, kesernyés íz.",
+"h": "Salátába, tésztába, pizzára, sültek mellé.",
+"t": "Felbontva hűtőben, a lében."
+},
+"olivaolaj": {
+"l": "Extra szűz olívaolaj, gyümölcsös, növényi zsír; hidegen hozzáadva is élvezhető.",
+"h": "Salátaöntetbe, főzés végén csöpögtetve, mérsékelt hőn sütéshez.",
+"t": "Sötét, hűvös helyen, jól lezárva."
+},
+"oregano": {
+"l": "Szárított, illatos, kissé keserű mediterrán fűszernövény.",
+"h": "Pizzára, szószokba, grillezett húsokhoz.",
+"t": "Száraz, sötét helyen."
+},
+"padlizsan": {
+"l": "Szivacsos húsú, enyhe ízű zöldség; sok olajat szív magába.",
+"h": "Sütve, grillezve, krémnek (pl. baba ghanoush), rakottasba. Sütőben kevesebb olaj kell hozzá.",
+"t": "Hűvös helyen vagy hűtőben, néhány napig."
+},
+"panko": {
+"l": "Japán típusú, ropogós kenyérmorzsa.",
+"h": "Pánírozáshoz, gratinálásra, sütőben ropogós bevonathoz.",
+"t": "Száraz, hűvös helyen, lezárva."
+},
+"paprika": {
+"l": "Édes, ropogós zöldség; sárga és piros érettebb és édesebb, mint a zöld.",
+"h": "Nyersen, sütve, töltve, lecsóba.",
+"t": "Hűtőben, egy-két hétig."
+},
+"paradicsom": {
+"l": "Savanykás-édes, lédús gyümölcszöldség; érésével ízesebb.",
+"h": "Salátába, szószba, sütve. Ne tárold hűtőben, ha lehet; elveszti az ízét.",
+"t": "Szobahőn, napfénytől védve, néhány napig."
+},
+"parmezan": {
+"l": "Hosszan érlelt, kemény, sós, umamis sajt.",
+"h": "Reszelve tésztára, rizottóba, salátába. Kis mennyiség is sok ízt ad.",
+"t": "Hűtőben, fóliába csomagolva, hosszan eláll."
+},
+"passata": {
+"l": "Passzírozott, sima paradicsompüré, szószok alapja.",
+"h": "Tésztaszószba, levesbe, raguba, pizzaszószba.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben, néhány napig."
+},
+"pecorino": {
+"l": "Kemény, sós, erős ízű olasz juhsajt.",
+"h": "Reszelve tésztára (pl. carbonara), salátára. Sós, óvatosan sózz.",
+"t": "Hűtőben, jól becsomagolva."
+},
+"pesto": {
+"l": "Bazsalikomos olasz szósz, jellemzően bazsalikom, sajt, olaj és mogyoró vagy fenyőmag.",
+"h": "Tésztára, szendvicsre, zöldségekre. Melegítve nem forrald, mert összeomlik.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben, olajréteggel fedve."
+},
+"petrezselyem": {
+"l": "Friss, mosott zöldfűszer, könnyű, zöld íz.",
+"h": "Főzés végén adagold, levesekbe, salátákba, szószokba.",
+"t": "Hűtőben, pohár vízben vagy nedves papírba csavarva."
+},
+"pirospaprika": {
+"l": "Őrölt paprika, a magyar konyha alapfűszere; lehet édes vagy csípős.",
+"h": "Pörkölthöz, gulyáshoz, tojáshoz. Főzés közben forró zsírban ne hagyd megégni, mert keserű lesz.",
+"t": "Száraz, sötét helyen, lezárva."
+},
+"pisztacia": {
+"l": "Héj nélküli pisztácia, zöldes, enyhén édes dióféle.",
+"h": "Süteménybe, salátába, kérgekbe, pirítva.",
+"t": "Száraz, hűvös helyen."
+},
+"pisztrang": {
+"l": "Édesvízi hal finom, enyhe ízű, rózsás hússal.",
+"h": "Sütve, párolva, egészben vagy filéként. Citrommal, zöldfűszerekkel.",
+"t": "Hűtőben 1–2 napig; fagyasztható."
+},
+"pore": {
+"l": "Enyhébb, édeskésebb hagymaféle, a szára is használható.",
+"h": "Levesbe, sütőbe, tésztába. Alaposan mosd át, mert homok marad a rétegek között.",
+"t": "Hűtőben, 1–2 hétig."
+},
+"pulykamell": {
+"l": "Nagyon sovány, enyhe ízű szárnyashús, a csirkemellhez hasonlóan könnyen kiszárad.",
+"h": "Szeletelve serpenyőben, rakottasba, tekercsként; pácolva puhább marad.",
+"t": "Hűtőben 1–2 napig; fagyasztható."
+},
+"quinoa": {
+"l": "Apró, gluténmentes maghéjas mag, teljes értékű növényi fehérje.",
+"h": "Köretnek, salátába. Főzés előtt öblítsd le a keserű szaponin miatt; kb. 15 perc.",
+"t": "Száraz, hűvös helyen."
+},
+"retek": {
+"l": "Csípős, ropogós, apró gyökérzöldség.",
+"h": "Nyersen, salátába, vajas kenyérre.",
+"t": "Hűtőben, néhány napig."
+},
+"ricotta": {
+"l": "Lágy, enyhén édeskés, krémes savófehérje-sajt.",
+"h": "Palacsintába, tésztába töltelékként, desszertekhez.",
+"t": "Hűtőben, felbontás után 2–3 napig."
+},
+"rizs": {
+"l": "Hosszú szemű fehér rizs, főzve laza, szemcsés marad.",
+"h": "Köretnek, curry mellé, wokba. Öblítsd át, hogy kevésbé ragadjon.",
+"t": "Száraz helyen, hosszan eláll."
+},
+"rozskenyer": {
+"l": "Sötét, savanykás, tömör kenyér rozslisztből.",
+"h": "Szendvicsre, pirítósnak, reggelihez.",
+"t": "Szobahőn, vászonzacskóban pár napig; szeletelve fagyasztható."
+},
+"rukkola": {
+"l": "Borsos, kesernyés zöld levél.",
+"h": "Pizzára, tésztára, salátába, steak mellé. Hőre lankad, ezért a végén add hozzá.",
+"t": "Hűtőben, 2–3 napig."
+},
+"salata": {
+"l": "Vegyes zöld levelek készre mosva, gyors köret vagy alap.",
+"h": "Salátának öntettel; ne öntsd le korán, különben elázik.",
+"t": "Hűtőben, a csomagoláson jelzett ideig."
+},
+"sargarepa": {
+"l": "Édeskés, ropogós gyökérzöldség, béta-karotinban gazdag.",
+"h": "Nyersen, levesbe, sütve, főzelékbe. Zsírral jobban hasznosul a karotin.",
+"t": "Hűtőben, hetekig."
+},
+"savanyukaposzta": {
+"l": "Erjesztett káposzta; savanykás, sós, probiotikus hatású lehet.",
+"h": "Levesbe, töltött káposztába, köretnek. A leve savas, ezért ízlés szerint öblítsd.",
+"t": "Hűtőben, a saját levében."
+},
+"sertesszuz": {
+"l": "A sertés legzsírszegényebb, legfinomabb húsrésze, nagyon puha.",
+"h": "Egészben sütve, szeletelve, medalionként. Ne süsd túl, különben száraz lesz.",
+"t": "Hűtőben 1–2 napig; fagyasztható."
+},
+"skyr": {
+"l": "Izlandi típusú, nagyon sűrű, fehérjedús savanyú tejtermék.",
+"h": "Reggelihez gyümölccsel, turmixba, krémekhez.",
+"t": "Hűtőben a lejáratig; felbontva néhány napig."
+},
+"so": {
+"l": "Alapfűszer, ételek ízének kiemelője.",
+"h": "Főzéshez, sütéshez; fokozatosan adagold és kóstolj. A túlzott só egészségtelen.",
+"t": "Száraz helyen, hosszan eláll."
+},
+"soba": {
+"l": "Japán tészta hajdinalisztből, diós íz; csak hajdinából készült változat gluténmentes lehet.",
+"h": "Hidegen szószban, levesbe, wokba. Rövid ideig főzd, majd öblítsd át.",
+"t": "Száraz, hűvös helyen."
+},
+"sonka": {
+"l": "Főzött, sózott sertéshús szeletelve; sós íz, kész hús.",
+"h": "Szendvicsbe, omlettbe, salátába, tekercsbe. Kész étel, ezért nem kell sütni.",
+"t": "Felbontva hűtőben, néhány napon belül fogyaszd el."
+},
+"sparga": {
+"l": "Zsenge, szezonális zöldség, jellegzetes íz.",
+"h": "Párolva, sütve, grillezve. Alsó, fás végét törd le.",
+"t": "Hűtőben, nedves ruhába csavarva, 2–3 napig."
+},
+"spenot": {
+"l": "Zsenge, enyhe ízű levélzöld; nyersen és főzve is jó.",
+"h": "Salátába, omlettbe, levesbe. Melegítve összeesik, ezért sok kell belőle.",
+"t": "Hűtőben, 2–3 napig."
+},
+"sutotok": {
+"l": "Édeskés, narancssárga húsú tök, krémes sütve.",
+"h": "Krémlevesbe, sütve, rizottóba, pürének.",
+"t": "Egészben hűvös helyen hetekig; felvágva hűtőben."
+},
+"szezammag": {
+"l": "Apró mag, pirítva diós, jellegzetes íz.",
+"h": "Ételek szórására, szószokba, péksüteményekbe. Pirítva intenzívebb.",
+"t": "Száraz, hűvös helyen, lezárva."
+},
+"szezamolaj": {
+"l": "Pirított szezámmagból nyert, erős illatú olaj.",
+"h": "Íz fokozására, wokba a végén, szószokba. Kevés elég belőle.",
+"t": "Sötét, hűvös helyen."
+},
+"szojaszosz": {
+"l": "Erjesztett szójából készült, sós, umamis szósz.",
+"h": "Páchoz, wokhoz, szószokba. Nagyon sós, ezért óvatosan adagold.",
+"t": "Bontatlanul szobahőn; felbontva hűtőben."
+},
+"tahini": {
+"l": "Szezámmagpaszta, krémes, kissé keserű és diós íz.",
+"h": "Hummuszba, szószokba, öntetbe, desszertekbe. Keverd el használat előtt.",
+"t": "Szobahőn vagy hűtőben, felbontás után."
+},
+"tej": {
+"l": "Alap tejtermék, 1,5%-os; enyhe, édeskés íz.",
+"h": "Reggelihez, szószokba, süteményekbe, turmixba.",
+"t": "Hűtőben, felbontás után néhány napig."
+},
+"tejfol": {
+"l": "Savanykás, sűrű tejtermék, hazai konyhák alapja.",
+"h": "Főzelékbe, levesbe, mártásba, töltött káposztába. Forralva összeugorhat, ezért simára keverve add hozzá.",
+"t": "Hűtőben a lejáratig; felbontva néhány napig."
+},
+"tejszin": {
+"l": "Főzésre való, 20% zsírtartalmú tejszín.",
+"h": "Mártásokba, levesekbe, tésztaszószba. Magas hőn is jobban bírja, mint a tej.",
+"t": "Hűtőben, felbontás után 2–3 napig."
+},
+"tempeh": {
+"l": "Erjesztett szójabab tömbben; diós, kissé erős íz, tömör állag.",
+"h": "Pácolva sütve, grillezve, felaprítva raguba. Előfőzés csökkenti a keserűségét.",
+"t": "Hűtőben a lejáratig; fagyasztható."
+},
+"teszta": {
+"l": "Durumbúza-száraztészta, a feldolgozás miatt rugalmas, jól tartja az alakját.",
+"h": "Sok, sós vízben főzd al dente-ra, a csomagoláson jelzett idő szerint.",
+"t": "Száraz, hűvös helyen, hosszan eláll."
+},
+"tofu": {
+"l": "Alvasztott szójatej préselve; semleges íz, felveszi a fűszerek ízét.",
+"h": "Pácolva sütve, wokban, rántottaként morzsolva. Préseld ki a felesleges vizet a sütés előtt.",
+"t": "Hűtőben a lejáratig; felbontva vízben, 2–3 napig."
+},
+"tojas": {
+"l": "Teljes értékű fehérje, sokoldalú: főzhető, sütőben, kötőanyagként is használható.",
+"h": "Főzve, rántottaként, omlettként, süteménybe. Keményre főzve forrástól kb. 10–11 perc.",
+"t": "Hűtőben, a csomagoláson jelzett dátumig. Ne mosd meg tárolás előtt."
+},
+"tojasfeherje": {
+"l": "Pasztőrözött folyékony tojásfehérje; szinte zsírmentes fehérjeforrás.",
+"h": "Rántottába, omlettbe, sütésbe. Habbá verhető.",
+"t": "Hűtőben, felbontás után a csomagoláson jelzett ideig."
+},
+"tokehal": {
+"l": "Fehér húsú, szálkamentes tengeri hal; enyhe íz, kevés zsír.",
+"h": "Sütve, párolva, sütőben zöldséggel. Gyorsan megsül, ne hagyd túl.",
+"t": "Hűtőben 1–2 napig; fagyasztható."
+},
+"tokmag": {
+"l": "Hántolt tökmag, enyhén diós, lágy íz.",
+"h": "Salátába, kenyérbe, zabkásába, pirítva.",
+"t": "Száraz, hűvös helyen."
+},
+"tonhal": {
+"l": "Konzerv tonhal sós lében; kész, hosszan tárolható halfehérje.",
+"h": "Salátába, szendvicsbe, tésztába. A lét csepegtesd le, mert sós.",
+"t": "Bontatlanul szobahőn a lejáratig; felbontva hűtőben, 1–2 napig."
+},
+"tortilla": {
+"l": "Vékony, lágy búzalepény.",
+"h": "Wrapnek, burritónak, quesadillának. Melegítve hajlékonyabb.",
+"t": "Zárva szobahőn vagy hűtőben a címke szerint."
+},
+"trappista": {
+"l": "Szeletelhető, enyhe, félkemény magyar sajt.",
+"h": "Szendvicsre, rántva, gratinálva, reszelve.",
+"t": "Hűtőben, jól becsomagolva."
+},
+"turo": {
+"l": "Sovány friss sajt, morzsás állag, enyhén savanykás.",
+"h": "Reggelihez, krémekhez, túrós tésztába, rakottasba.",
+"t": "Hűtőben, felbontás után 2–3 napig."
+},
+"uborka": {
+"l": "Vizes, ropogós, enyhe ízű zöldség.",
+"h": "Salátába, tzatzikibe, szendvicsre.",
+"t": "Hűtőben, egy hétig."
+},
+"ujhagyma": {
+"l": "Zsenge zöld hagyma, enyhébb íz, hagymapálcával együtt fogyasztható.",
+"h": "Salátába, díszítésnek, wokba, omlettbe.",
+"t": "Hűtőben, néhány napig."
+},
+"vaj": {
+"l": "Tejzsír, gazdag, tejes íz; pirítva diós aromát kap.",
+"h": "Sütésre, szószba, főzés végén bolygatva. Magas hőn könnyen megég.",
+"t": "Hűtőben hetekig; fagyasztható."
+},
+"voroslencse": {
+"l": "Hántolt, gyorsan főző száraz lencse, főve szétesik.",
+"h": "Levesbe, dalhoz, krémlevesbe; kb. 15–20 perc alatt megfő, áztatás nem kell.",
+"t": "Száraz, hűvös helyen, hosszan eláll."
+},
+"zabpehely": {
+"l": "Teljes kiőrlésű zabból készült pehely, rostban (béta-glükán) gazdag.",
+"h": "Zabkásához, müzlibe, sütésbe, turmixba. A kiszerelés szerint vannak apró- és nagyszemű fajták.",
+"t": "Száraz, hűvös helyen, lezárva."
+},
+"zeller": {
+"l": "Illatos, ropogós szár, enyhén sós, kesernyés íz.",
+"h": "Levesbe alapként, salátába, nyersen mártogatósnak.",
+"t": "Hűtőben, egy-két hétig."
+},
+"zoldbab": {
+"l": "Fagyasztott zöldbab, enyhén édeskés, roppanós.",
+"h": "Párolva, főzelékbe, wokba, köretnek.",
+"t": "Fagyasztva."
+},
+"zoldborso": {
+"l": "Fagyasztott zöldborsó, édeskés és puha.",
+"h": "Levesbe, rizsbe, főzelékbe. Néhány perc alatt megfő.",
+"t": "Fagyasztva."
+}
+}

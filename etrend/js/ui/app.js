@@ -23,7 +23,7 @@ import { AREAS, areaOf, buildTabbar, buildSidebar, buildMore } from './nav.js';
 import { loadDrinkPhotos, saveDrinkPhoto, removeDrinkPhoto, clearDrinkPhotos, recipePhotoId } from './drink-photos.js';
 
 let cloudOrigin = null;
-let ING = {}, INGS = [], RECIPES = [], DRINKS = [], S;
+let ING = {}, INGS = [], RECIPES = [], DRINKS = [], NOTES = {}, S;
 let drinkPhotos = new Map();
 const pendingPhotos = new Set();
 const PAGE_SIZE = 24;
@@ -454,7 +454,7 @@ function viewRecipe(id) {
   const intro = `${cu ? `${cu.name} konyha` : 'Saját recept'}${r.time ? `, ${r.time} perc alatt elkészíthető` : ''}. Fő alapanyagai: ${main.length > 1 ? `${main.slice(0, -1).join(', ')} és ${main.at(-1)}` : main[0]}.`;
   const rows = r.items.map(([iid, g]) => {
     const i = ING[iid], home = p.has(iid);
-    return `<li class="ing${home ? ' is-home' : ''}"><label class="ing-r"><input type="checkbox" aria-label="${esc(i.name)} előkészítve"><span class="ing-n">${esc(i.name)}${home ? ' <span class="tag tag-ok">otthon van</span>' : ''}</span><span class="ing-a num">${i.cat === 'fuszer' && g <= 3 ? 'ízlés szerint' : esc(fmtAmount(g * n, i))}</span></label></li>`;
+    return `<li class="ing${home ? ' is-home' : ''}"><label class="ing-r"><input type="checkbox" aria-label="${esc(i.name)} előkészítve"><span class="ing-n">${esc(i.name)}${home ? ' <span class="tag tag-ok">otthon van</span>' : ''}</span><span class="ing-a num">${i.cat === 'fuszer' && g <= 3 ? 'ízlés szerint' : esc(fmtAmount(g * n, i))}</span></label><button class="ing-i" data-act="ingopen" data-id="${esc(iid)}" aria-label="${esc(i.name)}: leírás és tápérték">${icon('info', 'ic-sm')}</button></li>`;
   }).join('');
   const where = `<details class="ing-where"><summary>Hol kapható?</summary><ul>${r.items.map(([iid]) => { const src = sources(ING[iid]); return `<li><b>${esc(ING[iid].name)}</b><span class="src">${src.online.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ${icon('kulso', 'ic-sm')}</a>`).join('')}</span></li>`; }).join('')}</ul><p class="muted">Személyesen: piac, diszkont- és hipermarketek, szaküzletek.</p></details>`;
   const steps = r.steps.map((s, i) => { const min = stepMinutes(s); return `<li class="step"><span class="step-n num">${i + 1}</span><div><p>${esc(s)}</p>${min ? `<button class="btn btn-sm" data-act="steptimer" data-min="${min}" data-name="${esc(`${r.name} · ${i + 1}. lépés`)}">${icon('idozito', 'ic-sm')} ${min} perces időzítő</button>` : ''}</div></li>`; }).join('');
@@ -595,6 +595,24 @@ function viewTasting() {
     <div class="tasting-pair">${drinks.map((drink) => `<button class="tasting-drink" data-act="drinkopen" data-id="${drink.id}">
       ${drinkImg(drink)}<span class="tasting-drink-copy"><small>${drink.kind === 'mentes' ? 'Alkoholmentes' : 'Koktél'}</small><strong>${esc(drink.name)}</strong><span>${num(drink.kcal)} kcal · ${num(drink.c, 1)} g szénh.</span></span></button>`).join('')}</div>
     </section>`;
+}
+
+function showIngredient(id) {
+  const i = ING[id];
+  if (!i) return;
+  const n = NOTES[id] || {};
+  const dlg = $('#dlg');
+  const diet = i.flags.includes('animal') ? (i.flags.includes('meat') || i.flags.includes('fish') ? 'Állati eredetű (hús/hal)' : 'Állati eredetű') : 'Növényi eredetű';
+  const uses = RECIPES.filter((r) => r.items.some(([x]) => x === id)).length;
+  dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${esc(i.name)}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
+    <div class="dlg-b ing-detail"><p class="kicker">${esc(CATS[i.cat] || '')} · ${diet}</p>
+      ${n.l ? `<p class="lead">${esc(n.l)}</p>` : '<p class="muted">Ehhez az alapanyaghoz még nincs leírás.</p>'}
+      ${n.h ? `<h3>Felhasználás</h3><p>${esc(n.h)}</p>` : ''}${n.t ? `<h3>Tárolás</h3><p>${esc(n.t)}</p>` : ''}
+      <h3>Tápérték 100 g-ra</h3><dl class="rp-facts"><div><dt>Energia</dt><dd>${num(i.kcal)} kcal</dd></div><div><dt>Fehérje</dt><dd>${num(i.p, 1)} g</dd></div><div><dt>Szénhidrát</dt><dd>${num(i.c, 1)} g</dd></div><div><dt>Zsír</dt><dd>${num(i.f, 1)} g</dd></div><div><dt>Rost</dt><dd>${num(i.fiber, 1)} g</dd></div></dl>
+      ${i.allergens.length ? `<p><b>Allergén:</b> ${i.allergens.map((a) => esc(ALLERGENS[a] || a)).join(', ')}</p>` : ''}
+      <p class="muted">Kiszerelés a költségbecsléshez: ${esc(i.pack.label)}, kb. ${num(i.pack.ft)} Ft (becsült ár).</p>
+      <div class="acts">${uses ? `<button class="btn btn-accent" data-act="ingrecipes" data-id="${esc(id)}">${uses} recept ezzel</button>` : ''}</div></div>`;
+  dlg.showModal();
 }
 
 function showDrink(d, random = false) {
@@ -1257,6 +1275,9 @@ const ACTIONS = {
   party: (d) => { const lim = d.k === 'guests' ? [1, 60] : [1, 12]; ui[d.k] = Math.min(lim[1], Math.max(lim[0], ui[d.k] + +d.v)); },
   partyjump: () => { const panel = $('#bar-party'); panel.scrollIntoView(); panel.focus({ preventScroll: true }); return false; },
   partytag: () => { ui.tag = 'buli'; ui.cuisine = ''; ui.meal = ''; ui.collection = ''; ui.recipeLimit = PAGE_SIZE; ui.recipeFavorites = false; location.hash = '#/receptek'; },
+  ingopen: (d) => { showIngredient(d.id); return false; },
+  ingrecipes: (d) => { const i = ING[d.id]; ui.q = i ? i.name : ''; ui.recipeLimit = PAGE_SIZE; $('#dlg').close(); location.hash = '#/receptek'; return false; },
+  ingcat: (d) => { ui.ingCat = d.v; },
   drinkopen: (d) => { showDrink(drinkById(d.id)); return false; },
   drinkphoto: (d) => { showDrinkPhoto(drinkById(d.id)); return false; },
   photocopy: async () => {
@@ -1589,10 +1610,12 @@ async function start() {
   try {
     const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.json(); };
     const opt = (f) => get(f).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
-    const [ings, base, extra, drinks, drinksExtra, photos, backend] = await Promise.all([
+    const [ings, base, extra, drinks, drinksExtra, photos, backend, notes] = await Promise.all([
       get('data/ingredients.json'), get('data/recipes.json'), opt('data/recipes-extra.json'), opt('data/drinks.json'),
       opt('data/drinks-extra.json'), loadDrinkPhotos().catch(() => new Map()), get('data/backend.json').catch(() => null),
+      get('data/ingredient-notes.json').catch(() => ({})),
     ]);
+    NOTES = notes && typeof notes === 'object' ? notes : {};
     configureCloud(backend?.origin); cloudOrigin = backend?.origin || null;
     INGS = ings; RECIPES = [...base, ...extra.filter((r) => !base.some((b) => b.id === r.id))];
     const catalogue = [...drinksExtra, ...drinks];

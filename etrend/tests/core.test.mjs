@@ -332,3 +332,15 @@ test('a fitness-tervező az étkezéshez alkalmazza a küszöböket', () => {
   const plan = autoPlan({ recipes: [r], ing, targets: { p: 100, c: 100, kcal: 2000 } });
   assert.ok(plan.every((day) => day.ebed === null && day.snack === r.id));
 });
+
+test('minden alapanyaghoz van leírás, felhasználás és tárolási tipp, és nincs árva bejegyzés', async () => {
+  const { readFileSync } = await import('node:fs');
+  const ings = JSON.parse(readFileSync(new URL('../data/ingredients.json', import.meta.url), 'utf8'));
+  const notes = JSON.parse(readFileSync(new URL('../data/ingredient-notes.json', import.meta.url), 'utf8'));
+  const ids = new Set(ings.map((i) => i.id));
+  for (const i of ings) {
+    const n = notes[i.id];
+    assert.ok(n && n.l && n.h && n.t, `hiányzó leírás: ${i.id}`);
+  }
+  for (const id of Object.keys(notes)) assert.ok(ids.has(id), `árva bejegyzés: ${id}`);
+});
