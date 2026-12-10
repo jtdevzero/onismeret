@@ -34,9 +34,18 @@ export function defaults() {
 }
 
 /** Bármilyen bemenetből (mentés, importált fájl) érvényes állapotot készít; az ismeretlen részeket eldobja. */
+// Átnevezett azonosítók (SPH-0091): a régi mentések és exportok hivatkozásai automatikusan az újra mutatnak.
+const ID_ALIASES = { 'babérlevel': 'baberlevel' };
+const applyAliases = (raw) => {
+  let text = JSON.stringify(raw);
+  for (const [from, to] of Object.entries(ID_ALIASES)) text = text.replaceAll(JSON.stringify(from), JSON.stringify(to));
+  return JSON.parse(text);
+};
+
 export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRecipes = new Map()) {
   const d = defaults();
   if (!raw || typeof raw !== 'object') return d;
+  raw = applyAliases(raw);
   const numIn = (v, lo, hi, def) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : def);
   const strs = (a, ok) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === 'string' && ok(x)))] : []);
   // Ismeretlen azonosítók (pl. kivezetett katalóguselem) nem vesznek el: árva-gyűjtőbe kerülnek, és visszaállnak, ha újra érvényesek.

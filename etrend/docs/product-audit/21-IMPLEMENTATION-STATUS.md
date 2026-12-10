@@ -60,10 +60,18 @@ Jelölés: ✔ kész · ◐ részben · ✖ nem készült · ⛔ blokkolt.
 | 0044 | ◐ | v2 paletta (meleg kő) mindkét témában, serif csak h1/lépésszám, 12 px minimum; gomb-méretek (`btn-xl`), `.stat`/`.kpi` csempe és dialógus (`dlg-h`/`dlg-b`) már egy közös helyen; a négy hero (Ma, recept, Bár, stúdió) még külön mintát használ, veszélyes-művelet gombstílus nincs |
 | 0046 | ⛔ | szándékosan nem végezve: a stúdió-útvonalak megszüntetése funkcióvesztés lenne; csak aliasokkal és külön döntés után |
 
-## Nem érintett
-P2 (részben): SPH-0049 ✔ (az üres tervhelyek étkezésenként megnevezve az automatikus és az újratervezés után; egységteszt), SPH-0060 ◐ (dokumentálva a `22-LAKTOZ-SZABALY.md`-ben és a Profil szövegében; az érlelt sajtok és a ghí besorolása dietetikusi döntésre vár, adatot nem módosítottam), SPH-0062 ◐ (kézi tételek a Listán: felvétel, pipa, törlés, mentés; a bolti sorrend átrendezése és a megosztott szövegbe vétel nincs), SPH-0067 ◐ (a halott `viewPremiumLab` és a nem használt `dailyOffers` import törölve; az `#/academy` és `#/sauces` útvonal megmaradt), SPH-0059 ◐ (étrendi jelvények a receptoldalon az alapanyag-adatokból; a kártyán nincs), SPH-0050 ✔ („Listára tett receptek” szakasz levétellel, böngészőteszt), SPH-0053 ◐ (főzés utáni kamra-levonás megvolt; a visszavonás és a kikapcsolás nincs), SPH-0052 ✔ (Megvettem → kamra, böngészőteszt), SPH-0055 ✔ (közös keresés `#/kereses`), SPH-0064 ✔ (offline és „új verzió" jelzés; böngészőben csak az offline esemény kipróbálva). A többi P2–P4 tétel (SPH-0048…0103) nem készült el. A 17-es (R201–R217) roadmap-tételek sem.
+## P2–P4 állapot (frissítve)
+
+Döntések indoklása: `22-DONTESEK.md`. Élesítési lista: `worker/DEPLOY-CHECKLIST.md`.
+
+**✔ kész (teszttel):** SPH-0049, 0050, 0052, 0054, 0055, 0058, 0062 (kézi tétel; a bolti sorrend átrendezése nincs), 0064 (az új verzió jelzése élő frissítéssel nem próbálva), 0069, 0070, 0071, 0073, 0083, 0084, 0085, 0091, 0092, 0094, 0095, 0098 (lektor nélkül), 0102, 0103 (kompakt kezdő kártya).
+**◐ részben:** SPH-0048 (profilfüggő küszöbök; üres hely marad), 0051 (Meal Prep a közös aggregációt használja, a listára tett receptekkel; külön teszt nincs), 0053 (visszavonás nincs), 0057 (heti összefoglaló kártya; az opt-in emlékeztetők nincsenek), 0059 (jelvények a receptoldalon, kártyán nincs), 0060 (dokumentálva, dietetikusi döntés kell), 0063 (offline előtöltés és jelzés; valódi offline üzemben nem próbálva), 0067, 0072 (ellenőrzőlista, élő füstteszt nincs), 0093 (megtartva), 0097 (forced-colors CSS kézi teszt nélkül; az alt-mező nincs).
+**✖ nem készült:** SPH-0056, 0061, 0065, 0066 (app.js szétbontása), 0068, 0074, 0075–0082 (kivéve 0082 ✔ visszajelzés-link), 0086–0090, 0096 (már 12 px: ✔), 0099–0101.
+**⛔ nem végezhető el vagy döntés kell:** SPH-0037, 0046, 0090 (töröl, visszafordíthatatlan), 0072 élő része, 0068.
 
 ## Ismert korlátok és kockázatok
 - A paletta cseréje (agyag akcentus, meleg háttér) látványos: élő eszközön, valódi felhasználóval nem próbáltam.
 - A böngészőteszt futásideje az axe miatt nőtt (kb. 3–4 perc).
 - A tartós időzítő-jelzés csak megnyitott lapnál szól (böngészőkorlát).
+
+A 17-es roadmap R201–R217 tételei nem készültek el.

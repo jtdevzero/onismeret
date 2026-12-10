@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
 import { pantryMatch, dietBadges, textViolations, emptyProfile } from '../js/core/filters.js';
 import { mealLimits, fitnessMeal, emptyPlan, emptySlots, emptySlotsMessage, planText } from '../js/core/plan.js';
-import { weightSummary } from '../js/core/log.js';
+import { weightSummary, weeklySummary } from '../js/core/log.js';
 import { licenseUrl } from '../js/core/credit.js';
 import { sanitize, save, listSnapshots, readSnapshot } from '../js/ui/store.js';
 
@@ -123,4 +123,25 @@ test('SPH-0069: az AI-szöveg ütközése a profil kizárásaival', () => {
   assert.ok(hits.some((n) => n.includes('dió')), 'a dióallergia jelez');
   assert.deepEqual(textViolations(['1 ek. olívaolaj', '100 g paradicsom'], profile, ingredientsList), []);
   assert.deepEqual(textViolations(['tojás'], emptyProfile(), ingredientsList), []);
+});
+
+test('SPH-0057: heti összegzés csak legalább 3 naplózott napnál, a naplózott napok átlagából', () => {
+  const ing = { a: { id: 'a', kcal: 100, p: 10, c: 0, f: 0, fiber: 0 } };
+  const entry = (g) => ({ t: 'i', id: 'a', g });
+  const log = { '2026-03-01': [entry(1000)], '2026-03-02': [entry(2000)] };
+  assert.equal(weeklySummary(log, '2026-03-07', {}, ing, 2000), null, '2 nap kevés');
+  log['2026-03-03'] = [entry(3000)];
+  const w = weeklySummary(log, '2026-03-07', {}, ing, 2000);
+  assert.equal(w.days, 3);
+  assert.equal(w.kcal, 2000);
+  assert.equal(w.near, 1);
+  assert.equal(weeklySummary(log, '2026-03-30', {}, ing, 2000), null, 'a régi napok nem számítanak');
+});
+
+test('SPH-0091: az ékezetes babérlevél-azonosító aliassal él tovább a régi mentésekben', () => {
+  assert.ok(ingredients.some((i) => i.id === 'baberlevel'));
+  assert.ok(ingredients.every((i) => i.id.isAscii?.() ?? /^[\x00-\x7f]+$/.test(i.id)), 'minden azonosító ASCII');
+  const d = sanitize({ pantry: ['babérlevel'], checked: ['babérlevel'] }, new Set(['baberlevel']), new Set());
+  assert.deepEqual(d.pantry, ['baberlevel']);
+  assert.deepEqual(d.checked, ['baberlevel']);
 });
