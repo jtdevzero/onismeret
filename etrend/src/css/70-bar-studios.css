@@ -29,7 +29,7 @@
 .dc > .fav, .dc > .icon-btn { position: absolute; top: var(--s2); right: var(--s2); }
 .drink-menu, .cooklist { display: grid; gap: var(--s2); padding: 0; list-style: none; }
 .party { display: grid; gap: var(--s4); } .pp { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); } .pp-s { color: var(--muted); font-size: var(--fs-sm); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s3); } .stat { background: var(--surface-2); border-radius: var(--r-md); padding: var(--s3); display: grid; gap: 2px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s3); } .stat { display: grid; gap: 2px; }
 .slot-t { font-weight: 700; } .slot-m { color: var(--muted); font-size: var(--fs-sm); } .slot-n { font-size: var(--fs-sm); }
 
 /* Élmény, akadémia, közösség, funkciótérkép */

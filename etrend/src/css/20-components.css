@@ -6,10 +6,10 @@
 .btn-primary:hover { --b-bg: var(--primary-hover); }
 .btn-accent { --b-bg: var(--accent-strong); --b-fg: var(--on-accent); --b-bd: var(--accent-strong); }
 .btn-accent:hover { --b-bg: var(--accent-ink); }
-html[data-theme='dark'] .btn-accent:hover { --b-bg: #ff946f; }
 .btn-quiet { --b-bg: transparent; --b-bd: transparent; --b-fg: var(--ink-2); }
 .btn-quiet:hover { --b-bg: var(--surface-2); }
 .btn-lg { min-height: 52px; padding: 0 var(--s6); font-size: var(--fs-body); border-radius: var(--r-md); }
+.btn-xl { min-height: 64px; padding: 0 var(--s6); font-size: 1.125rem; border-radius: var(--r-md); } .btn-xl .ic { width: 24px; height: 24px; }
 .btn-sm { min-height: 36px; padding: 0 var(--s3); font-size: var(--fs-label); }
 .btn[aria-pressed='true'] { --b-bg: var(--primary); --b-fg: var(--on-primary); --b-bd: var(--primary); }
 .btn.is-loading { pointer-events: none; opacity: .7; }

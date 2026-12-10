@@ -95,10 +95,10 @@ progress { accent-color: var(--accent); }
 .btn-primary:hover { --b-bg: var(--primary-hover); }
 .btn-accent { --b-bg: var(--accent-strong); --b-fg: var(--on-accent); --b-bd: var(--accent-strong); }
 .btn-accent:hover { --b-bg: var(--accent-ink); }
-html[data-theme='dark'] .btn-accent:hover { --b-bg: #ff946f; }
 .btn-quiet { --b-bg: transparent; --b-bd: transparent; --b-fg: var(--ink-2); }
 .btn-quiet:hover { --b-bg: var(--surface-2); }
 .btn-lg { min-height: 52px; padding: 0 var(--s6); font-size: var(--fs-body); border-radius: var(--r-md); }
+.btn-xl { min-height: 64px; padding: 0 var(--s6); font-size: 1.125rem; border-radius: var(--r-md); } .btn-xl .ic { width: 24px; height: 24px; }
 .btn-sm { min-height: 36px; padding: 0 var(--s3); font-size: var(--fs-label); }
 .btn[aria-pressed='true'] { --b-bg: var(--primary); --b-fg: var(--on-primary); --b-bd: var(--primary); }
 .btn.is-loading { pointer-events: none; opacity: .7; }
@@ -443,7 +443,7 @@ dialog.cook-dlg[open] { display: grid; grid-template-rows: auto auto 1fr auto; a
 .cook-ingredients { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); padding: 0 var(--s4); } .cook-ingredients li label { display: grid; grid-template-columns: 24px 1fr auto; gap: var(--s3); align-items: center; min-height: 52px; font-size: var(--fs-lg); } .cook-ingredients li { border-top: 1px solid var(--line); } .cook-ingredients input:checked + span { text-decoration: line-through; color: var(--faint); }
 .cook-foot { padding: var(--s3) var(--s4) calc(var(--s3) + var(--safe-b)); background: var(--surface); border-top: 1px solid var(--line); display: grid; gap: var(--s3); } .cook-next { max-width: 880px; width: 100%; margin-inline: auto; font-size: var(--fs-sm); color: var(--ink-2); } .cook-next small { display: block; font-size: var(--fs-cap); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .cook-mode-actions { display: flex; gap: var(--s3); max-width: 880px; width: 100%; margin-inline: auto; } .cook-mode-actions .btn { flex: 1; }
-.btn-xl { min-height: 64px; font-size: 1.125rem; border-radius: var(--r-md); } .btn-xl .ic { width: 24px; height: 24px; }
+
 @media (max-width: 480px) { .cook-mode-actions { flex-direction: column-reverse; } }
 @media (orientation: landscape) and (max-height: 520px) { .cook-mode-step { font-size: 1.5rem; } .btn-xl { min-height: 52px; } .cook-body { padding-top: var(--s3); } }
 .ing-where ul { display: grid; gap: var(--s2); } .ing-where li { display: grid; gap: 2px; font-size: var(--fs-sm); }
@@ -555,7 +555,7 @@ main:focus { outline: 0; }
 .dc > .fav, .dc > .icon-btn { position: absolute; top: var(--s2); right: var(--s2); }
 .drink-menu, .cooklist { display: grid; gap: var(--s2); padding: 0; list-style: none; }
 .party { display: grid; gap: var(--s4); } .pp { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); } .pp-s { color: var(--muted); font-size: var(--fs-sm); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s3); } .stat { background: var(--surface-2); border-radius: var(--r-md); padding: var(--s3); display: grid; gap: 2px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s3); } .stat { display: grid; gap: 2px; }
 .slot-t { font-weight: 700; } .slot-m { color: var(--muted); font-size: var(--fs-sm); } .slot-n { font-size: var(--fs-sm); }
 
 /* Élmény, akadémia, közösség, funkciótérkép */
