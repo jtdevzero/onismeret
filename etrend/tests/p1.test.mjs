@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clock } from '../js/core/text.js';
 import { pantryMatch, dietBadges } from '../js/core/filters.js';
+import { emptyPlan, emptySlots, emptySlotsMessage } from '../js/core/plan.js';
 import { sanitize } from '../js/ui/store.js';
 
 const load = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
@@ -49,4 +50,12 @@ test('SPH-0062: a kézi bevásárlótételek tisztítása (üres, hosszú, rossz
   const d = sanitize({ manualList: [{ n: '  sajt ', done: true }, { n: '' }, { n: 'x'.repeat(100) }, null, { n: 5 }] }, new Set(), new Set());
   assert.deepEqual(d.manualList.map((x) => x.n.length), [4, 60, 1]);
   assert.equal(d.manualList[0].done, true);
+});
+
+test('SPH-0049: az üres tervhelyek étkezésenként megnevezve', () => {
+  const plan = emptyPlan();
+  assert.equal(emptySlots(plan).reggeli, 7);
+  assert.match(emptySlotsMessage(plan), /reggeli: 7/);
+  plan.forEach((d) => { d.reggeli = 'x'; d.ebed = 'x'; d.vacsora = 'x'; d.snack = 'x'; });
+  assert.equal(emptySlotsMessage(plan), '');
 });

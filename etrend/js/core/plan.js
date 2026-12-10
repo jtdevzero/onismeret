@@ -84,3 +84,17 @@ export function autoPlan({ recipes, ing, targets, plan = emptyPlan(), keep = tru
   });
   return out;
 }
+
+/** Üresen maradt helyek étkezésenként: { reggeli: 2, ... } (csak a nem nulla értékek). */
+export function emptySlots(plan) {
+  const out = {};
+  for (const d of plan) for (const s of SLOTS) if (!d[s]) out[s] = (out[s] || 0) + 1;
+  return out;
+}
+
+/** Üzenet az üres helyekről az étkezés nevével; üres szöveg, ha nincs üres hely. */
+export function emptySlotsMessage(plan) {
+  const e = emptySlots(plan), total = Object.values(e).reduce((a, b) => a + b, 0);
+  if (!total) return '';
+  return `${total} étkezéshez nem találtunk a profilodnak és a tápanyaghatároknak megfelelő receptet (${Object.entries(e).map(([s, n]) => `${SLOT_NAMES[s].toLowerCase()}: ${n}`).join(', ')}). A Profilban lazíthatsz a szűrőkön.`;
+}
