@@ -20,7 +20,7 @@ import { viewAI, respond } from './views/ai.js';
 import { viewKitchen, timerRows } from './views/kitchen.js';
 import { viewExperience, viewAcademy as viewAcademyNew, viewPro, viewSocial, viewHub } from './views/studios.js';
 import { recipeCard, drinkCard as drinkCardV2, sectionHead, media as mediaOf, difficulty } from './cards.js';
-import { licenseUrl, MODIFIED } from '../core/credit.js';
+import { AI_CREDIT, licenseUrl, MODIFIED } from '../core/credit.js';
 const licenseLink = (name) => { const u = licenseUrl(name); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer license">${esc(name)}</a>` : esc(name); };
 import { normalizeText, parseMinutes, clock } from '../core/text.js';
 import { AREAS, areaOf, buildTabbar, buildSidebar, buildMore } from './nav.js';
@@ -498,7 +498,7 @@ function showDrink(d, random = false) {
       <div class="acts"><button class="btn btn-primary" data-act="drank" data-id="${esc(d.id)}">${icon('plusz')} Naplózom</button>${favoriteButton('drink', d.id)}${photoButton(d)}</div>
       <details><summary>Hozzávalók és elkészítés</summary><ul class="dr-items">${d.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><ol class="dr-steps">${d.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
         ${lighter ? `<div class="drink-light"><strong>Könnyített változat</strong><p>${esc(d.light.tip)}.</p><p>Kb. <b>${num(d.light.kcal)} kcal</b> és ${num(d.light.c)} g szénhidrát</p></div><button class="btn btn-quiet" data-act="drank" data-id="${esc(d.id)}" data-light="1">Könnyített változat a naplóba</button>` : ''}</details>
-      ${d.img ? `<p class="credit">Katalógusfotó: ${esc(d.img.author)}, ${licenseLink(d.img.license)}, <a href="${esc(d.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED}</p>` : ''}</div>`;
+      ${d.img?.ai ? `<p class="credit">${AI_CREDIT}</p>` : d.img ? `<p class="credit">Katalógusfotó: ${esc(d.img.author)}, ${licenseLink(d.img.license)}, <a href="${esc(d.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED}</p>` : ''}</div>`;
   dlg.showModal();
 }
 

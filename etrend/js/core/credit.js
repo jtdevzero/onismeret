@@ -8,3 +8,4 @@ const LICENSES = {
 };
 export const licenseUrl = (name) => LICENSES[name] || '';
 export const MODIFIED = 'A képet átméreteztük és WebP formátumra alakítottuk.';
+export const AI_CREDIT = 'AI-generált illusztráció: a kép nem valódi fotó, az étel ettől eltérhet.';

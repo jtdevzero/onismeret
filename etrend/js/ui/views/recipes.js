@@ -1,5 +1,5 @@
 // GENERÁLT SZÉTBONTÁS (SPH-0066): az app.js nézetei; a közös állapotot a `c` (ctx) adja.
-import { MODIFIED } from '../../core/credit.js';
+import { AI_CREDIT, MODIFIED } from '../../core/credit.js';
 import { CUISINES, cuisineList } from '../../core/cuisines.js';
 import { catalogPairings, drinkFor } from '../../core/drinks.js';
 import { byPantryRank, dietBadges, pantryMatch } from '../../core/filters.js';
@@ -113,7 +113,7 @@ export function viewRecipe(c, id) {
       ${r.video ? `<a class="btn btn-sm btn-quiet" href="${esc(r.video.url)}" target="_blank" rel="noopener noreferrer">${icon('video', 'ic-sm')} ${r.video.title ? 'Videó a YouTube-on' : 'Videók keresése'}</a>` : ''}</div>
       ${r.custom ? '' : '<label class="field recipe-link-field" id="recipe-link-field" hidden><span>Másolható receptlink</span><input id="recipe-link" type="url" readonly></label>'}
       ${r.source ? `<p><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Importált recept forrása</a></p>` : ''}
-      ${ownPhoto ? '<p class="credit">Saját fotó · ezen az eszközön tárolva</p>' : r.img ? `<p class="credit">Fotó: ${esc(r.img.author)}, ${licenseLink(r.img.license)}, <a href="${esc(r.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED} A kép illusztráció, az étel ettől eltérhet.</p>` : ''}</footer></article>`;
+      ${ownPhoto ? '<p class="credit">Saját fotó · ezen az eszközön tárolva</p>' : r.img?.ai ? `<p class="credit">${AI_CREDIT}</p>` : r.img ? `<p class="credit">Fotó: ${esc(r.img.author)}, ${licenseLink(r.img.license)}, <a href="${esc(r.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED} A kép illusztráció, az étel ettől eltérhet.</p>` : ''}</footer></article>`;
 }
 
 export function viewMenus(c, country) {
