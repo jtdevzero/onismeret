@@ -64,9 +64,10 @@ test('SPH-0049: az üres tervhelyek étkezésenként megnevezve', () => {
 });
 
 test('SPH-0073: a CC BY / BY-SA / GFDL fotók licenc-URL-t kapnak', () => {
-  const NO_URL = new Set(['Public domain', 'Attribution', 'Copyrighted free use']);
+  const NO_URL = new Set(['Public domain', 'Attribution', 'Copyrighted free use', 'AI-illusztráció']);
   for (const x of [...recipes, ...drinks]) {
     if (!x.img) continue;
+    if (x.img.ai) { assert.equal(x.img.license, 'AI-illusztráció', `${x.id}: AI-kép jelölése`); continue; }
     const l = x.img.license;
     assert.ok(NO_URL.has(l) || licenseUrl(l).startsWith('https://'), `${x.id}: nincs licenc-URL (${l})`);
   }
