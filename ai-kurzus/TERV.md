@@ -2,7 +2,7 @@
 
 Cél: saját magyar tananyag, kb. 12 kurzus. Egy lecke = 6–8 jelenet, rövid narráció, 3 megjegyzendő pont, egy ellenőrző kérdés. A leckelista saját tervezésű, külső kurzus listáját nem követi.
 
-Jelölés: ✅ kész, ⬜ tervezett. Kész: 266 lecke (33 kurzus; ebből az SAP-sorozat 6 kurzus, 48 lecke; a 23–27.: szoftvertervezés, API-k, webes biztonság, AI a gyakorlatban, vállalati IT és ERP).
+Jelölés: ✅ kész, ⬜ tervezett. Kész: 346 lecke (43 kurzus; ebből az SAP-sorozat 6 kurzus, 48 lecke; a 23–27.: szoftvertervezés, API-k, webes biztonság, AI a gyakorlatban, vállalati IT és ERP).
 
 ## 1. Agentek és memória (`agent`)
 ✅ Az agent memóriája: megjegyez, felejt, véd · ✅ Az agent-ciklus: gondolkodik, cselekszik, megfigyel · ✅ A kontextusablak: mi fér be a modell elé? · ✅ MCP: egy közös dugalj az eszközöknek · ✅ RAG: válasz a saját dokumentumaidból · ✅ Több agent együtt: vezérlő és specialisták · ✅ Eszközleírás és séma: hogyan „tudja” a modell, mit hívhat? · ✅ Tervezés és feladatbontás · ✅ Emberi jóváhagyás: mit szabad magától? · ✅ Prompt injection: amikor az adat utasításnak álcázza magát · ✅ Agent kiértékelése: honnan tudod, hogy jobb lett? · ✅ Költség- és lépéshatár: hogy ne fusson el a ciklus
