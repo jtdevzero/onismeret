@@ -122,3 +122,4 @@ textarea{min-height:90px;resize:vertical}
  .sheet *{color:#000!important;-webkit-text-fill-color:#000!important}
  .sheet th,.sheet td{border-color:#999!important}
 }
+[data-theme=light]{--gold:#6b5712;--gold2:#6b5712}
