@@ -138,6 +138,11 @@
       "id": "W4-party",
       "status": "TESTED",
       "note": "Party: arany ünnepi panelek"
+    },
+    {
+      "id": "V-blueprints",
+      "scope": "22 képernyő mobil + 8 desktop + 6 világos képernyőkép, manifest, összevetés a 5 koncepcióval, COMPARISON.md; kezdőlapi Konyhai státusz widget valós adatból",
+      "status": "TESTED"
     }
   ],
   "blocked": [

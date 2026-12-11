@@ -1,0 +1,346 @@
+{
+ "generated": "2026-12-11",
+ "note": "Az elkészült alkalmazás képernyőképei, nem jóváhagyott látványtervek; a referenciák: luxury-spec/REFERENCE-MANIFEST.json. intelligence: nincs külön képernyő (MISSING).",
+ "items": [
+  {
+   "slug": "home",
+   "file": "home-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "home",
+   "file": "home-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "recipes",
+   "file": "recipes-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/receptek",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "recipes",
+   "file": "recipes-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/receptek",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "recipe-detail",
+   "file": "recipe-detail-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/recept/bableves",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "recipe-detail",
+   "file": "recipe-detail-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/recept/bableves",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "cooking",
+   "file": "cooking-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/recept/:id (főzőmód)",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "cooking",
+   "file": "cooking-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/recept/:id (főzőmód)",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "kitchen",
+   "file": "kitchen-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/konyha",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "kitchen",
+   "file": "kitchen-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/konyha",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "inventory",
+   "file": "inventory-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/kamra",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "shopping",
+   "file": "shopping-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/lista",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "planner",
+   "file": "planner-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/terv",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "planner",
+   "file": "planner-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/terv",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "budget",
+   "file": "budget-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/budgetchef",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "ai-chef",
+   "file": "ai-chef-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/ai?q=csirke",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "ai-chef",
+   "file": "ai-chef-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/ai?q=csirke",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "bar",
+   "file": "bar-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/bar",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "bar",
+   "file": "bar-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/bar",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "drink-detail",
+   "file": "drink-detail-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/bar (italoldal)",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "fine-dining",
+   "file": "fine-dining-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/etterem",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "date-night",
+   "file": "date-night-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/datenight",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "party",
+   "file": "party-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/vendegmenu",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "world",
+   "file": "world-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/gasztro",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "academy",
+   "file": "academy-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/akademia",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "nutrition",
+   "file": "nutrition-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/naplo",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "professional",
+   "file": "professional-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/pro",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "professional",
+   "file": "professional-desktop.png",
+   "theme": "dark",
+   "viewport": "1440x900",
+   "route": "#/pro",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "social",
+   "file": "social-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/kozosseg",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "profile",
+   "file": "profile-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/profil",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "magazine",
+   "file": "magazine-mobile.png",
+   "theme": "dark",
+   "viewport": "390x844",
+   "route": "#/magazin",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "home",
+   "file": "home-mobile-light.png",
+   "theme": "light",
+   "viewport": "390x844",
+   "route": "#/",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "recipes",
+   "file": "recipes-mobile-light.png",
+   "theme": "light",
+   "viewport": "390x844",
+   "route": "#/receptek",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "recipe-detail",
+   "file": "recipe-detail-mobile-light.png",
+   "theme": "light",
+   "viewport": "390x844",
+   "route": "#/recept/bableves",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "kitchen",
+   "file": "kitchen-mobile-light.png",
+   "theme": "light",
+   "viewport": "390x844",
+   "route": "#/konyha",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "planner",
+   "file": "planner-mobile-light.png",
+   "theme": "light",
+   "viewport": "390x844",
+   "route": "#/terv",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "slug": "ai-chef",
+   "file": "ai-chef-mobile-light.png",
+   "theme": "light",
+   "viewport": "390x844",
+   "route": "#/ai?q=csirke",
+   "origin": "valós alkalmazás böngészőképe (Playwright, katalógusadat)",
+   "status": "IMPLEMENTED"
+  }
+ ],
+ "missing": [
+  {
+   "slug": "intelligence",
+   "status": "MISSING",
+   "reason": "nincs önálló Elemzések nézet; a heti összegző a kezdőlapon/naplóban van"
+  }
+ ]
+}
