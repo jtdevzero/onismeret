@@ -39,3 +39,32 @@ Jelölés: ✅ kész, ⬜ tervezett. Kész: 218 lecke (27 kurzus; a 23–27.: sz
 
 ## 12. Szoftverfejlesztési életciklus (k12)
 ✅ Hagyományos életciklus · ✅ Agilis sprint · ✅ Kódáttekintés · ✅ Tesztpiramis · ✅ Agentekkel támogatott fejlesztés · ✅ Technikai adósság
+
+---
+
+## Bővítési terv (2. kör, 2026-12)
+
+**Állapot:** 27 kurzus, 218 lecke kész és élesben (PR #179).
+
+### Funkciók (ebben az ágban, `ai-kurzus-2`)
+- Kvíz-ismétlés (Leitner-dobozok: 1, 3, 7, 21 nap), esedékes kérdések oldala (`#/ismetles`).
+- Napi sorozat és „folytasd / következő lecke” kártya a kezdőlapon.
+- Tanulási útvonalak (AI-építő, háttérrendszer és felhő, biztonság, vezető és tanácsadó, programozói alapok), haladássávval.
+- Könyvjelzők, kurzusonkénti haladásgyűrű, javasolt következő lecke a kurzus végén.
+- Haladás mentése és betöltése fájlból (csak ismert leckékre vonatkozó, ellenőrzött adatot veszi át).
+
+### Dizájn
+- Új nyitóoldal: hero számokkal, akciókártyák, útvonalak; jewel tone és arany kiemelés, csak világos mód.
+- Mobil: 44 px-es érintési célok, kétoszlopos számok, szűkebb fejléc.
+
+### Tartalom (következő körök, soronként ~40 lecke)
+1. **Adat és elemzés:** SQL gyakorlat, statisztika-alapok, A/B tesztelés mélyebben, vizualizáció, idősorok.
+2. **Mobil és kliens:** natív és webes app, offline-first, push, app-teljesítmény, hozzáférhetőség.
+3. **AI haladó:** agent-minták, memória-tervezés, kiértékelés mélyebben, multimodális, helyi modellek.
+4. **Üzlet és vezetés:** termékstratégia, árazás, OKR, csapatvezetés, szerződéses alapok (általános tájékoztatás, nem jogi tanács).
+5. **SAP és ERP mélyebben:** FI/CO, MM, PP folyamatok, S/4HANA átállás, Basis alapok (a szakmai pontosságot szakértő nézze át).
+
+### Minőség és üzemeltetés
+- Lecke-szintű szakmai átnézés jelölése (⬜ átnézve) a TERV.md-ben; hang tesztelése valódi telefonon.
+- Szerkesztői ellenőrző szkript (validate.js) bekerül a repóba, CI-ben futtatva.
+- Telepítés csak jóváhagyással.
