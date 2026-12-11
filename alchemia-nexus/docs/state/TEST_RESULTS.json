@@ -4,11 +4,21 @@
  "note": "Ténylegesen lefuttatott eredmények. Az e2e kézzel indított Playwright futás (Chromium) eredménye.",
  "unit": {
   "runner": "vitest",
-  "total": 60,
-  "passed": 60,
+  "total": 81,
+  "passed": 81,
   "failed": 0,
   "skipped": 0,
   "files": [
+   {
+    "file": "packages/core/test/contract.test.ts",
+    "passed": 6,
+    "failed": 0
+   },
+   {
+    "file": "packages/core/test/journal.test.ts",
+    "passed": 15,
+    "failed": 0
+   },
    {
     "file": "packages/core/test/knowledge.test.ts",
     "passed": 15,
@@ -39,17 +49,24 @@
  "e2e": {
   "runner": "playwright smoke (packages/web/e2e/smoke.cjs)",
   "result": "passed",
-  "scenarios": 11
+  "scenarios": 12
  },
  "typecheck": {
   "core": "passed",
   "web": "passed (tsc a build részeként)"
  },
  "notExecuted": [
-  "CI (nincs távoli repó)",
-  "hozzáférhetőségi automata teszt",
+  "GitHub Actions futás (még nem történt push-eseményre)",
+  "akadálymentességi automata teszt",
   "teljesítménymérés",
   "biztonsági szkennerek",
   "mobil/desktop buildek"
- ]
+ ],
+ "api": {
+  "runner": "pytest (services/api)",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "note": "Python 3.13; a TestClient mellett a valódi uvicorn szervert is kipróbáltam curl-lel (health, plants, 403 a klinikai végponton, openapi)."
+ }
 }

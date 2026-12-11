@@ -125,12 +125,15 @@
   },
   {
    "id": "T-012",
-   "title": "FastAPI backend, adatbázis-migrációk",
-   "status": "pending",
+   "title": "FastAPI backend váz (nyilvános tudásbázis): kész. Hátra: adatbázis, migrációk, hitelesítés, rate limit",
+   "status": "done",
    "requirements": [
     "REQ-DATA-39"
    ],
-   "evidence": []
+   "evidence": [
+    "services/api/tests/test_api.py",
+    "packages/core/test/contract.test.ts"
+   ]
   },
   {
    "id": "T-013",
@@ -144,6 +147,16 @@
     "packages/core/test/journal.test.ts",
     "packages/web/e2e/smoke.cjs"
    ]
+  },
+  {
+   "id": "T-014",
+   "title": "Backend bővítés: SQLAlchemy+Alembic, hitelesítés, rate limiting (privát adat előtt kötelező)",
+   "status": "pending",
+   "requirements": [
+    "REQ-DATA-39",
+    "REQ-SEC-82"
+   ],
+   "evidence": []
   }
  ]
 }
