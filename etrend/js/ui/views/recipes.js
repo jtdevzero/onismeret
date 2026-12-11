@@ -1,5 +1,5 @@
 // GENERÁLT SZÉTBONTÁS (SPH-0066): az app.js nézetei; a közös állapotot a `c` (ctx) adja.
-import { AI_CREDIT, MODIFIED } from '../../core/credit.js';
+import { AI_CREDIT, isGeneratedImage, MODIFIED } from '../../core/credit.js';
 import { CUISINES, cuisineList } from '../../core/cuisines.js';
 import { catalogPairings, drinkFor } from '../../core/drinks.js';
 import { byPantryRank, dietBadges, pantryMatch } from '../../core/filters.js';
@@ -90,7 +90,7 @@ export function viewRecipe(c, id) {
   const cost1 = cost(r), inList = S.listExtras.includes(r.id);
   return `<article class="recipe">
     <header class="rp-hero">
-      <div class="rp-photo">${photo ? `<img src="${esc(photo)}" alt="" width="960" height="720" fetchpriority="high" decoding="async">` : `<div class="ph ph-none" aria-hidden="true">${icon('receptek')}</div>`}
+      <div class="rp-photo">${photo ? `<img src="${esc(photo)}" alt="${ownPhoto ? '' : esc(r.img?.alt || '')}" width="960" height="720" fetchpriority="high" decoding="async">` : `<div class="ph ph-none" aria-hidden="true">${icon('receptek')}</div>`}
         <a class="icon-btn rp-back no-print" href="${catalogUrl(ui.cuisine)}" aria-label="Vissza a receptekhez">${icon('balra')}</a>${favoriteButton('recipe', r.id, `${r.name} · mentés`)}</div>
       <div class="rp-title"><p class="kicker">${esc(cu?.name || 'Recept')} · ${r.meals.map((s) => SLOT_NAMES[s]).join(' · ')}</p><h1>${esc(r.name)}</h1><p class="rp-intro">${esc(intro)}</p>${(() => { const b = dietBadges(r, ING); return b.length ? `<ul class="diet-badges" aria-label="Étrendi jelzések az alapanyag-adatok alapján">${b.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; })()}
         <dl class="rp-facts"><div><dt>Idő</dt><dd>${r.time ? `${r.time} perc` : '–'}</dd></div><div><dt>Adag</dt><dd>${num(n, 2)}</dd></div><div><dt title="Becslés a lépésszámból és az időből">Nehézség</dt><dd>${difficulty(r)}</dd></div><div><dt>Költség</dt><dd>≈ ${ft(cost1)}<small>/adag</small></dd></div></dl>
@@ -113,7 +113,7 @@ export function viewRecipe(c, id) {
       ${r.video ? `<a class="btn btn-sm btn-quiet" href="${esc(r.video.url)}" target="_blank" rel="noopener noreferrer">${icon('video', 'ic-sm')} ${r.video.title ? 'Videó a YouTube-on' : 'Videók keresése'}</a>` : ''}</div>
       ${r.custom ? '' : '<label class="field recipe-link-field" id="recipe-link-field" hidden><span>Másolható receptlink</span><input id="recipe-link" type="url" readonly></label>'}
       ${r.source ? `<p><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Importált recept forrása</a></p>` : ''}
-      ${ownPhoto ? '<p class="credit">Saját fotó · ezen az eszközön tárolva</p>' : r.img?.ai ? `<p class="credit">${AI_CREDIT}</p>` : r.img ? `<p class="credit">Fotó: ${esc(r.img.author)}, ${licenseLink(r.img.license)}, <a href="${esc(r.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED} A kép illusztráció, az étel ettől eltérhet.</p>` : ''}</footer></article>`;
+      ${ownPhoto ? '<p class="credit">Saját fotó · ezen az eszközön tárolva</p>' : isGeneratedImage(r.img) ? `<p class="credit">${AI_CREDIT}</p>` : r.img ? `<p class="credit">Fotó: ${esc(r.img.author)}, ${licenseLink(r.img.license)}, <a href="${esc(r.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED} A kép illusztráció, az étel ettől eltérhet.</p>` : ''}</footer></article>`;
 }
 
 export function viewMenus(c, country) {

@@ -20,7 +20,7 @@ import { viewAI, respond } from './views/ai.js';
 import { viewKitchen, timerRows } from './views/kitchen.js';
 import { viewExperience, viewAcademy as viewAcademyNew, viewPro, viewSocial, viewHub } from './views/studios.js';
 import { recipeCard, drinkCard as drinkCardV2, sectionHead, media as mediaOf, difficulty } from './cards.js';
-import { AI_CREDIT, licenseUrl, MODIFIED } from '../core/credit.js';
+import { AI_CREDIT, isGeneratedImage, licenseUrl, MODIFIED } from '../core/credit.js';
 const licenseLink = (name) => { const u = licenseUrl(name); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer license">${esc(name)}</a>` : esc(name); };
 import { normalizeText, parseMinutes, clock } from '../core/text.js';
 import { AREAS, areaOf, buildTabbar, buildSidebar, buildMore } from './nav.js';
@@ -446,11 +446,21 @@ const TASTINGS = {
 };
 const barMatches = () => filterDrinks(ui.drinkFavorites ? DRINKS.filter(({ id }) => S.favoriteDrinks.includes(id)) : DRINKS, ui.barKind, ui.barQuery);
 const drinkById = (id) => DRINKS.find((drink) => drink.id === id);
-const drinkPhotoSrc = (d) => drinkPhotos.get(d.id) || (d.img ? `assets/img/${d.img.file}` : '');
+const drinkPhotoSrc = (d, detail) => drinkPhotos.get(d.id) ||
+  (d.img ? `assets/img/${!detail && d.img.origin === 'ai-generated' ? 't/' : ''}${d.img.file}` : '');
+const drinkPhotoAlt = (d, detail) => detail && !drinkPhotos.get(d.id) ? d.img?.alt || '' : '';
 
-function drinkImg(d, eager = false) {
-  const src = drinkPhotoSrc(d);
-  return `<span class="drink-visual drink-visual-${esc(d.kind)}" data-drink-photo="${esc(d.id)}"><img alt="" loading="${eager ? 'eager' : 'lazy'}" width="960" height="768"${src ? ` src="${esc(src)}"` : ' hidden'}><span class="drink-placeholder" aria-hidden="true"${src ? ' hidden' : ''}>${icon('kep')}</span></span>`;
+function drinkCredit(d) {
+  if (drinkPhotos.get(d.id)) return 'Saját fotó · ezen az eszközön tárolva';
+  if (isGeneratedImage(d.img)) return AI_CREDIT;
+  return d.img ? `Katalógusfotó: ${esc(d.img.author)}, ${licenseLink(d.img.license)}, <a href="${esc(d.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED}` : '';
+}
+
+function drinkImg(d, eager = false, detail = false) {
+  const src = drinkPhotoSrc(d, detail);
+  const dimensions = d.img?.origin === 'ai-generated' && !drinkPhotos.get(d.id)
+    ? (detail ? 'width="720" height="960"' : 'width="360" height="480"') : 'width="960" height="768"';
+  return `<span class="drink-visual drink-visual-${esc(d.kind)}" data-drink-photo="${esc(d.id)}" data-photo-detail="${detail}"><img alt="${esc(drinkPhotoAlt(d, detail))}" loading="${eager ? 'eager' : 'lazy'}" ${dimensions}${src ? ` src="${esc(src)}"` : ' hidden'}><span class="drink-placeholder" aria-hidden="true"${src ? ' hidden' : ''}>${icon('kep')}</span></span>`;
 }
 
 const photoButton = (d) => `<button class="btn" data-act="drinkphoto" data-id="${esc(d.id)}" aria-label="Új kép ehhez: ${esc(d.name)}">${icon('kep')} Új kép</button>`;
@@ -491,14 +501,15 @@ function showDrink(d, random = false) {
   if (!d) return;
   const dlg = $('#dlg');
   const lighter = d.light.kcal < d.kcal || d.light.c < d.c;
+  const credit = drinkCredit(d);
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${random ? 'Italajánló' : esc(d.name)}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
-    <div class="dlg-b drink-detail">${drinkImg(d, true)}${random ? `<h3 class="drink-title">${esc(d.name)}</h3>` : ''}
+    <div class="dlg-b drink-detail">${drinkImg(d, true, true)}${random ? `<h3 class="drink-title">${esc(d.name)}</h3>` : ''}
       <p class="card-meta">${esc(d.base)} · ${esc(d.vibe)}</p>
       <dl class="drink-nutrition"><div><dt>Energia</dt><dd>${num(d.kcal)} <small>kcal</small></dd></div><div><dt>Szénhidrát</dt><dd>${num(d.c)} <small>g</small></dd></div></dl>
       <div class="acts"><button class="btn btn-primary" data-act="drank" data-id="${esc(d.id)}">${icon('plusz')} Naplózom</button>${favoriteButton('drink', d.id)}${photoButton(d)}</div>
       <details><summary>Hozzávalók és elkészítés</summary><ul class="dr-items">${d.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><ol class="dr-steps">${d.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
         ${lighter ? `<div class="drink-light"><strong>Könnyített változat</strong><p>${esc(d.light.tip)}.</p><p>Kb. <b>${num(d.light.kcal)} kcal</b> és ${num(d.light.c)} g szénhidrát</p></div><button class="btn btn-quiet" data-act="drank" data-id="${esc(d.id)}" data-light="1">Könnyített változat a naplóba</button>` : ''}</details>
-      ${d.img?.ai ? `<p class="credit">${AI_CREDIT}</p>` : d.img ? `<p class="credit">Katalógusfotó: ${esc(d.img.author)}, ${licenseLink(d.img.license)}, <a href="${esc(d.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED}</p>` : ''}</div>`;
+      <p class="credit" data-drink-credit="${esc(d.id)}"${credit ? '' : ' hidden'}>${credit}</p></div>`;
   dlg.showModal();
 }
 
@@ -530,7 +541,7 @@ function showDrinkPhoto(d) {
   const prompt = `Készíts fotórealisztikus, prémium étlapfotót erről az italról: ${d.name}. Összetevők: ${d.items.join(', ')}. Egyetlen pohár legyen a főtéma, természetes oldalvilágítással, meleg, semleges háttérrel. A pohár férjen bele a középre vágott 5:4-es kompozícióba. Ne legyen szöveg vagy logó.`;
   dlg.dataset.drinkId = d.id;
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="photo-title">Új kép</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
-    <div class="dlg-b photo-body"><h3>${esc(d.name)}</h3>${drinkImg(d, true)}
+    <div class="dlg-b photo-body"><h3>${esc(d.name)}</h3>${drinkImg(d, true, true)}
       <a class="btn btn-primary" href="https://chatgpt.com/?q=${esc(encodeURIComponent(prompt))}" target="_blank" rel="noopener noreferrer">Kép kérése a ChatGPT-ben ${icon('kulso')}</a>
       <div class="photo-options"><label class="btn photo-upload">Saját kép feltöltése<input class="sr" id="drink-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"${pendingPhotos.has(d.id) ? ' disabled' : ''}></label>
         <button class="btn btn-quiet" data-act="photocopy">Képleírás másolása</button></div>
@@ -556,14 +567,22 @@ async function changeDrinkPhoto(id, operation) {
     const src = await operation();
     if (src) drinkPhotos.set(id, src);
     else drinkPhotos.delete(id);
-    const url = drinkPhotoSrc(drink);
     for (const media of $$('[data-drink-photo]')) {
       if (media.dataset.drinkPhoto !== id) continue;
+      const detail = media.dataset.photoDetail === 'true';
+      const url = drinkPhotoSrc(drink, detail);
       const img = $('img', media);
+      img.alt = drinkPhotoAlt(drink, detail);
       if (url) img.src = url;
       else img.removeAttribute('src');
       img.hidden = !url;
       $('.drink-placeholder', media).hidden = Boolean(url);
+    }
+    const creditEl = $('[data-drink-credit]');
+    if (creditEl?.dataset.drinkCredit === id) {
+      const credit = drinkCredit(drink);
+      creditEl.innerHTML = credit;
+      creditEl.hidden = !credit;
     }
     if (currentDialog()) {
       $('[data-act=photorestore]', dlg).hidden = !src;

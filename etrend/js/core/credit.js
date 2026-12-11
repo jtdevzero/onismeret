@@ -8,4 +8,27 @@ const LICENSES = {
 };
 export const licenseUrl = (name) => LICENSES[name] || '';
 export const MODIFIED = 'A képet átméreteztük és WebP formátumra alakítottuk.';
-export const AI_CREDIT = 'AI-generált illusztráció: a kép nem valódi fotó, az étel ettől eltérhet.';
+
+// Generated illustrations have their own provenance; they are never attributed to Commons.
+export const isGeneratedImage = (image) => image?.origin === 'ai-generated' || image?.ai === true;
+export const AI_CREDIT = 'AI-generált illusztráció · a kész étel vagy ital ettől eltérhet.';
+
+export function validImageCredit(image, aiFile) {
+  if (!image || typeof image.file !== 'string' || !/^[a-z0-9][a-z0-9-]*\.webp$/.test(image.file)) return false;
+  if (!isGeneratedImage(image)) {
+    return !image.origin && typeof image.license === 'string' && Boolean(image.license) &&
+      typeof image.author === 'string' && Boolean(image.author) &&
+      typeof image.source === 'string' && image.source.startsWith('https://commons.wikimedia.org/');
+  }
+  if (!image.origin && image.ai === true) {
+    return image.file === aiFile && image.author === 'AI-generált illusztráció' &&
+      image.license === 'AI-illusztráció' && image.source === '';
+  }
+  return image.ai === undefined && image.origin === 'ai-generated' &&
+    image.file === aiFile && image.provider === 'ChatGPT Image Generation' &&
+    /^sparhelt-editorial-v[1-9]\d*$/.test(image.style || '') &&
+    /^\d{4}-\d{2}-\d{2}$/.test(image.generatedOn || '') &&
+    /^[0-9a-f]{64}$/.test(image.recipeFingerprint || '') &&
+    typeof image.alt === 'string' && image.alt.length >= 8 && image.alt.length <= 180 &&
+    !/[<>]/.test(image.alt) && !('license' in image || 'source' in image || 'author' in image);
+}
