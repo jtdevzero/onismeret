@@ -9,6 +9,8 @@ import { Settings } from './ui/Settings';
 import { Compare } from './ui/Compare';
 import { Scope } from './scope/Scope';
 import { Lab } from './lab/Lab';
+import { Immune } from './ui/Immune';
+import { Stories } from './ui/Stories';
 import { href, useHashRoute } from './ui/useHashRoute';
 import type { MsgKey } from './i18n';
 
@@ -19,6 +21,8 @@ const NAV: { page: string; key: MsgKey }[] = [
   { page: 'zoom', key: 'nav.zoom' },
   { page: 'scope', key: 'nav.scope' },
   { page: 'lab', key: 'nav.lab' },
+  { page: 'immune', key: 'nav.immune' },
+  { page: 'stories', key: 'nav.stories' },
   { page: 'quiz', key: 'nav.quiz' },
   { page: 'settings', key: 'nav.settings' },
 ];
@@ -49,6 +53,8 @@ function Shell() {
         {route.page === 'quiz' && <Quiz />}
         {route.page === 'scope' && <Scope />}
         {route.page === 'lab' && <Lab id={route.arg} />}
+        {route.page === 'immune' && <Immune />}
+        {route.page === 'stories' && <Stories id={route.arg} />}
         {route.page === 'compare' && <Compare />}
         {route.page === 'settings' && <Settings />}
       </main>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- Új: MicroLab 15 téma (8 új absztrakt modell: sejtosztódás, sejtszerkezet, fermentáció, kézhigiénia, szelekció, közösségi diverzitás, tápanyagkörforgás, kristályképződés + két átirányítás)
+- Új: Immune Nexus (lépésenkénti immunválasz, ellenanyag-görbe, oltási elv), MicroStories (6 elágazó mese, mese/tény külön jelölve), MiniQuiz
+- Mentés: `storiesDone`; 99 teszt, axe 0 találat, offline e2e OK
+
 ## 0.3.0
 - Új: MicroScope (virtuális mikroszkóp, 4 mód, fókusz, mérés, képrögzítés), MicroLab (5 szimuláció)
 - Javítva: összehasonlító táblázat billentyűzetes görgethetősége (axe)

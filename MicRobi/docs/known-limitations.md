@@ -11,5 +11,5 @@
 - Teljesítmény (LCP/INP/CLS) és eszközkompatibilitás **nincs mérve**. Az automatikus axe-core ellenőrzés 0 találatot ad, de az automata eszközök a WCAG-problémáknak csak egy részét fogják meg: képernyőolvasós és kézi billentyűzetes audit nem történt, így WCAG 2.2 AA megfelelőséget nem állítok.
 - A jogi megfelelőség (GDPR, gyermekvédelem) nincs vizsgálva.
 - MicroScope: a preparátumok generáltak (nem valódi felvételek), a módok vizuális utánzatok egyszerűsített optikai modellel; nincs elektronmikroszkóp, konfokális mód, felvétel-összehasonlítás, annotáció. A képélesség-elmosás a böngésző canvas-szűrőjére épül (Safari-ban tartalék, gyengébb hatás), nem tesztelt minden böngészőben. A kép-letöltés a claude.ai-beágyazott példányban tiltott lehet.
-- MicroLab: 5 a 15 tervezett szimulációból; a modellek szándékosan egyszerűek (lásd az oldalakon a „modell korlátai” részt). Genetikai szimuláció nem alkalmas egészségügyi vagy családi kockázat becslésére.
+- MicroLab: 13 szimuláció + 2 átirányítás; a modellek szándékosan egyszerűek (lásd az oldalakon a „modell korlátai” részt). Genetikai szimuláció nem alkalmas egészségügyi vagy családi kockázat becslésére.
 - Kamera, mikrofon, AR, digitális mikroszkóp, multiplayer, licenc, CMS, opcionális AI: nincs implementálva.

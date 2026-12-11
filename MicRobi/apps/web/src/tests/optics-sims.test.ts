@@ -141,7 +141,7 @@ describe('genetics', () => {
 
 describe('lab texts', () => {
   it('are complete in both languages with valid quizzes', () => {
-    expect(SIM_TEXTS).toHaveLength(5);
+    expect(SIM_TEXTS).toHaveLength(13);
     for (const s of SIM_TEXTS) {
       for (const f of [s.title, s.goal, s.intro, s.explain, s.limits]) { expect(f.hu.length).toBeGreaterThan(3); expect(f.en.length).toBeGreaterThan(3); }
       for (const q of s.quiz) { expect(q.correct).toBeLessThan(q.options.length); expect(q.why.hu).not.toBe(''); expect(q.why.en).not.toBe(''); }

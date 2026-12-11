@@ -104,12 +104,12 @@ describe('App (vertical slice)', () => {
     expect(screen.queryByTestId('scope-distance')).toBeNull();
   });
 
-  it('lab: lists five simulations, runs genetics and awards quiz xp only once', async () => {
+  it('lab: lists fifteen topics, runs genetics and awards quiz xp only once', async () => {
     const storage = mem();
     const user = userEvent.setup();
     render(<App storage={storage} />);
     await user.click(screen.getByRole('link', { name: 'MicroLab' }));
-    expect(screen.getAllByRole('link').filter((a) => a.classList.contains('card'))).toHaveLength(5);
+    expect(screen.getAllByRole('link').filter((a) => a.classList.contains('card'))).toHaveLength(15);
     await user.click(screen.getByRole('link', { name: /Genetikai öröklődés/ }));
     expect(screen.getByTestId('punnett')).toBeInTheDocument();
     expect(screen.getByText(/domináns jelleg 75%/)).toBeInTheDocument();
@@ -156,5 +156,42 @@ describe('App (vertical slice)', () => {
     storage.setItem(STORAGE_KEY, serialize({ ...defaultSave(), xp: 50 }));
     await user.click(screen.getByRole('button', { name: /Összes helyi adat törlése/ }));
     expect(storage.getItem(STORAGE_KEY)).toBeNull();
+  });
+});
+
+describe('stories, immune and new lab sims', () => {
+  it('reads a story to the end and awards story xp once', async () => {
+    const storage = mem();
+    const user = userEvent.setup();
+    render(<App storage={storage} />);
+    await user.click(screen.getByRole('link', { name: 'MicroStories' }));
+    await user.click(screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('#/stories/'))[0]!);
+    for (let i = 0; i < 4; i++) {
+      const list = screen.queryByRole('list', { name: 'Válassz utat' });
+      const choices = list ? Array.from(list.querySelectorAll('button')) : [];
+      if (!choices.length) break;
+      await user.click(choices[0]!);
+    }
+    const radio = screen.getAllByRole('radio');
+    await user.click(radio[0]!);
+    await user.click(screen.getByRole('button', { name: /Ellenőrzés|Check/ }));
+    await waitFor(() => expect(loadSave(storage).data.storiesDone).toHaveLength(1));
+    const xp = loadSave(storage).data.xp;
+    expect(xp).toBeGreaterThanOrEqual(10);
+  });
+  it('immune page renders its cast and quiz', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getByRole('link', { name: 'Immune Nexus' }));
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+  });
+  it('runs the cell structure sim', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getByRole('link', { name: 'MicroLab' }));
+    await user.click(screen.getByRole('link', { name: /Sejtszerkezet/ }));
+    await user.click(screen.getByRole('button', { name: 'Növényi sejt' }));
+    await user.click(screen.getByRole('button', { name: 'Kloroplasztisz' }));
+    expect(screen.getByTestId('organelle-info').textContent).toMatch(/fotoszintézis/);
   });
 });

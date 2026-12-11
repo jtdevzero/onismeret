@@ -8,6 +8,8 @@ import {
 } from './sims';
 import { SIM_TEXTS, type SimText } from './texts';
 import { href } from '../ui/useHashRoute';
+import { MiniQuiz } from '../ui/MiniQuiz';
+import { Communities, Crystals, Division, Fermentation, Hygiene, Nutrients, Selection, Structure } from './Lab2';
 
 const SEED = 20240611; // fixed seed: "deterministic test mode" is the default for reproducibility
 
@@ -31,6 +33,8 @@ export function Lab({ id }: { id?: string }) {
               <a className="card" href={href('lab', s.id)}><strong>{s.title[lang]}</strong><span>{s.goal[lang]}</span></a>
             </li>
           ))}
+          <li><a className="card" href={href('scope')}><strong>{lang === 'hu' ? 'Mikroszkópos megfigyelés' : 'Microscope observation'}</strong><span>{lang === 'hu' ? 'A MicroScope modulban.' : 'In the MicroScope module.'}</span></a></li>
+          <li><a className="card" href={href('immune')}><strong>{lang === 'hu' ? 'Immunválasz' : 'Immune response'}</strong><span>{lang === 'hu' ? 'Az Immune Nexus modulban.' : 'In the Immune Nexus module.'}</span></a></li>
         </ul>
       </section>
     );
@@ -55,6 +59,14 @@ function SimPage({ sim }: { sim: SimText }) {
         {sim.id === 'photosynthesis' && <Photo lang={lang} />}
         {sim.id === 'ecology' && <Ecology lang={lang} />}
         {sim.id === 'genetics' && <Genetics lang={lang} />}
+        {sim.id === 'division' && <Division lang={lang} />}
+        {sim.id === 'structure' && <Structure lang={lang} />}
+        {sim.id === 'fermentation' && <Fermentation lang={lang} />}
+        {sim.id === 'hygiene' && <Hygiene lang={lang} />}
+        {sim.id === 'selection' && <Selection lang={lang} />}
+        {sim.id === 'communities' && <Communities lang={lang} />}
+        {sim.id === 'nutrients' && <Nutrients lang={lang} />}
+        {sim.id === 'crystals' && <Crystals lang={lang} />}
       </div>
       <div className="row"><button type="button" onClick={() => setResetKey((k) => k + 1)}>{tx.reset}</button></div>
       <p className="muted">{tx.det}</p>
@@ -68,33 +80,8 @@ function SimPage({ sim }: { sim: SimText }) {
   );
 }
 
-function SimQuiz({ sim, idx, lang, onDone }: { sim: SimText; idx: number; lang: Lang; onDone: (xp: number) => void }) {
-  const q = sim.quiz[idx]!;
-  const tx = L(lang);
-  const { save, update } = useStore();
-  const key = `lab_${sim.id}_${idx}`;
-  const [chosen, setChosen] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
-  const check = () => {
-    setChecked(true);
-    if (chosen === q.correct && !(save.quizBest[key] ?? 0)) {
-      onDone(5);
-      update({ quizBest: { ...save.quizBest, [key]: 5 } }); // 5 points once per question: no farming
-    }
-  };
-  return (
-    <fieldset>
-      <legend>{q.q[lang]}</legend>
-      {q.options.map((o, i) => (
-        <label key={i} className={`opt ${checked ? (i === q.correct ? 'right' : i === chosen ? 'wrong' : '') : ''}`}>
-          <input type="radio" name={key} checked={chosen === i} disabled={checked} onChange={() => setChosen(i)} />
-          {o[lang]}
-        </label>
-      ))}
-      {!checked ? <button type="button" disabled={chosen === null} onClick={check}>{tx.check}</button>
-        : <p role="status"><strong>{chosen === q.correct ? tx.right : tx.wrong}</strong>{q.why[lang]}</p>}
-    </fieldset>
-  );
+function SimQuiz({ sim, idx }: { sim: SimText; idx: number; lang: Lang; onDone: (xp: number) => void }) {
+  return <MiniQuiz qkey={`lab_${sim.id}_${idx}`} item={sim.quiz[idx]!} />;
 }
 
 /* ---- individual simulations ---- */

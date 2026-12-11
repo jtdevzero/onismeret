@@ -1,7 +1,7 @@
 const { readFileSync } = require('node:fs');
 const { withPreview } = require('./helpers.cjs');
 const axeSrc = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const PAGES = ['', 'compare', 'scope', 'lab', 'lab/diffusion', 'lab/osmosis', 'lab/photosynthesis', 'lab/ecology', 'lab/genetics', 'dex', 'dex/tardigrade', 'zoo', 'zoom', 'quiz', 'settings'];
+const PAGES = ['', 'compare', 'scope', 'lab', 'lab/diffusion', 'lab/osmosis', 'lab/photosynthesis', 'lab/ecology', 'lab/genetics', 'lab/division', 'lab/structure', 'lab/fermentation', 'lab/hygiene', 'lab/selection', 'lab/communities', 'lab/nutrients', 'lab/crystals', 'immune', 'stories', 'stories/story_tardigrade', 'dex', 'dex/tardigrade', 'zoo', 'zoom', 'quiz', 'settings'];
 withPreview(async (browser, base) => {
   let total = 0;
   for (const theme of ['wonder', 'science', 'nexus']) {

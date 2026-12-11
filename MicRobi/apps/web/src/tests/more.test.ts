@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import { entityById } from '../core/content';
+import { isEnd, nextNode, reachable, stories } from '../core/stories';
+import { PRIMARY, SECONDARY, antibodyLevel, antibodySeries, peakOf } from '../core/immune';
+import {
+  crystalSizeIndex, crystalYield, cycleSeries, diversity, enzymeRate, gasSeries, logistic, logisticSeries, organellesFor,
+  poolTotal, remainingFraction, selectionSeries, solubility,
+} from '../lab/sims2';
+
+describe('stories', () => {
+  it('are valid, bilingual graphs with an ending question', () => {
+    expect(stories.length).toBeGreaterThanOrEqual(6);
+    for (const s of stories) {
+      expect(s.nodes.start).toBeDefined();
+      const r = reachable(s);
+      expect(r.size).toBe(Object.keys(s.nodes).length);
+      for (const [id, n] of Object.entries(s.nodes)) {
+        expect(n.text.hu.length, `${s.id}/${id}`).toBeGreaterThan(3);
+        expect(n.text.en.length).toBeGreaterThan(3);
+        for (const c of n.choices ?? []) expect(s.nodes[c.next], `${s.id}/${id}->${c.next}`).toBeDefined();
+        if (isEnd(s, id)) expect(n.question).toBeDefined();
+        if (n.question) expect(n.question.options[n.question.correct]).toBeDefined();
+      }
+      for (const e of s.entityIds) expect(entityById(e), e).toBeDefined();
+    }
+  });
+  it('navigates by choice and rejects bad input', () => {
+    const s = stories[0]!;
+    const first = s.nodes.start!.choices![0]!.next;
+    expect(nextNode(s, 'start', 0)).toBe(first);
+    expect(nextNode(s, 'start', 99)).toBeNull();
+    expect(nextNode(s, 'nope', 0)).toBeNull();
+  });
+});
+
+describe('immune model', () => {
+  it('secondary response is faster and larger', () => {
+    expect(SECONDARY.lag).toBeLessThan(PRIMARY.lag);
+    const one = antibodySeries([0], 120);
+    const two = antibodySeries([0, 40], 120);
+    expect(peakOf(two, 40)).toBeGreaterThan(peakOf(one) * 2);
+    expect(antibodyLevel(-1, [0])).toBe(0);
+    expect(antibodyLevel(PRIMARY.lag + PRIMARY.rise, [0])).toBeCloseTo(PRIMARY.peak);
+    expect(peakOf([])).toBe(0);
+  });
+});
+
+describe('lab sims 2', () => {
+  it('logistic growth is bounded by capacity', () => {
+    expect(logistic(5, 1000, 3, 0)).toBeCloseTo(5);
+    expect(logistic(5, 1000, 3, 500)).toBeCloseTo(1000, 0);
+    expect(logistic(0, 1000, 3, 5)).toBe(0);
+    expect(logisticSeries(5, 1000, 3, 60)).toHaveLength(61);
+  });
+  it('organelles differ by cell kind', () => {
+    const ids = (k: 'plant' | 'animal') => organellesFor(k).map((o) => o.id);
+    expect(ids('plant')).toContain('chloroplast');
+    expect(ids('animal')).not.toContain('chloroplast');
+    expect(ids('animal')).toContain('lysosome');
+  });
+  it('enzyme rate peaks at the optimum and falls faster when hot', () => {
+    expect(enzymeRate(38)).toBeCloseTo(1);
+    expect(enzymeRate(55)).toBeLessThan(enzymeRate(21));
+    expect(enzymeRate(NaN)).toBe(0);
+    const g = gasSeries(38, 2);
+    expect(g[g.length - 1]!.y).toBeLessThanOrEqual(20);
+    expect(gasSeries(38, 0)[60]!.y).toBe(0);
+  });
+  it('washing removes more with soap and time', () => {
+    expect(remainingFraction(0, 1, true)).toBe(1);
+    expect(remainingFraction(10, 0.8, true)).toBeLessThan(remainingFraction(10, 0.8, false));
+    expect(remainingFraction(20, 0.8, true)).toBeLessThan(remainingFraction(5, 0.8, true));
+  });
+  it('selection raises a favourable trait and costs can drive it down', () => {
+    const up = selectionSeries(0.01, 0.5, 0.05, 40);
+    expect(up[40]!.y).toBeGreaterThan(up[0]!.y * 5);
+    const down = selectionSeries(0.5, 0, 0.2, 40);
+    expect(down[40]!.y).toBeLessThan(down[0]!.y);
+    expect(selectionSeries(0, 0.5, 0, 10)[10]!.y).toBe(0);
+  });
+  it('diversity indices', () => {
+    expect(diversity([0, 0]).richness).toBe(0);
+    expect(diversity([10, 0, 0]).shannon).toBe(0);
+    const even = diversity([25, 25, 25, 25]);
+    expect(even.evenness).toBeCloseTo(1);
+    expect(even.shannon).toBeCloseTo(Math.log(4));
+    expect(diversity([97, 1, 1, 1]).shannon).toBeLessThan(even.shannon);
+  });
+  it('nutrient cycle conserves the total and needs decomposers', () => {
+    const start = { soil: 80, producers: 10, consumers: 5, decomposers: 5 };
+    const k = { uptake: 0.3, feeding: 0.2, death: 0.1, consumerDeath: 0.2, mineralise: 0.6 };
+    const s = cycleSeries(start, k, 800);
+    expect(poolTotal(s[800]!.pools)).toBeCloseTo(100, 6);
+    const none = cycleSeries(start, { ...k, mineralise: 0 }, 800);
+    expect(none[800]!.pools.soil).toBeLessThan(s[800]!.pools.soil);
+  });
+  it('crystals', () => {
+    expect(solubility(80)).toBeGreaterThan(solubility(20));
+    expect(crystalYield(solubility(80), 80)).toBe(0);
+    expect(crystalYield(solubility(80), 20)).toBeGreaterThan(0);
+    expect(crystalSizeIndex(1)).toBeGreaterThan(crystalSizeIndex(5));
+    expect(crystalSizeIndex(0)).toBe(0);
+  });
+});

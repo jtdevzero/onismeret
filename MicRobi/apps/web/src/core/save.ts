@@ -12,6 +12,7 @@ export interface SaveData {
   favorites: string[];
   quizBest: Record<string, number>;
   journal: { at: string; entityId: string }[];
+  storiesDone: string[];
 }
 
 export interface SaveFile {
@@ -29,6 +30,7 @@ export const defaultSave = (): SaveData => ({
   favorites: [],
   quizBest: {},
   journal: [],
+  storiesDone: [],
 });
 
 /** FNV-1a over the JSON text. Detects accidental corruption; it is NOT a security measure. */
@@ -60,6 +62,7 @@ export function sanitize(raw: unknown): SaveData | null {
     d.xp = Math.min(Math.floor(r.xp), 1_000_000);
   if (isStringArray(r.discovered)) d.discovered = [...new Set(r.discovered)].slice(0, 1000);
   if (isStringArray(r.favorites)) d.favorites = [...new Set(r.favorites)].slice(0, 1000);
+  if (isStringArray(r.storiesDone)) d.storiesDone = [...new Set(r.storiesDone)].slice(0, 200);
   if (typeof r.quizBest === 'object' && r.quizBest !== null && !Array.isArray(r.quizBest)) {
     for (const [k, v] of Object.entries(r.quizBest)) {
       if (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 10000) d.quizBest[k] = v;
