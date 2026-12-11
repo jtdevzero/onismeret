@@ -93,6 +93,56 @@
       "id": "W3-planner-vault",
       "scope": "Tervező smaragd napkártyák, Készlet fieldset-kártyák (zsálya/erdő)",
       "status": "TESTED"
+    },
+    {
+      "id": "W4-experiences",
+      "status": "TESTED",
+      "note": "Élmények: márványos hero + ikonsor"
+    },
+    {
+      "id": "W4-academy",
+      "status": "TESTED",
+      "note": "Akadémia: réz hero, kétoszlopos leckék"
+    },
+    {
+      "id": "W4-magazine",
+      "status": "TESTED",
+      "note": "Magazin: szerkesztői elrendezés, nagy nyitó cikk"
+    },
+    {
+      "id": "W4-social",
+      "status": "TESTED",
+      "note": "Közösség: bronz panelek, hero"
+    },
+    {
+      "id": "W4-pro",
+      "status": "TESTED",
+      "note": "Professional: Black Ledger táblázat, arany fejléc"
+    },
+    {
+      "id": "W3-nutrition",
+      "status": "TESTED",
+      "note": "Táplálkozás: zsálya grafit panelek, hero, dátumléptető"
+    },
+    {
+      "id": "W3-kitchen",
+      "status": "TESTED",
+      "note": "Konyha: grafit-zsálya widgetek"
+    },
+    {
+      "id": "W4-fine-dining",
+      "status": "TESTED",
+      "note": "Fine Dining: pezsgő/elefántcsont, serif"
+    },
+    {
+      "id": "W4-party",
+      "status": "TESTED",
+      "note": "Party: arany ünnepi panelek"
+    },
+    {
+      "id": "V-blueprints",
+      "scope": "22 képernyő mobil + 8 desktop + 6 világos képernyőkép, manifest, összevetés a 5 koncepcióval, COMPARISON.md; kezdőlapi Konyhai státusz widget valós adatból",
+      "status": "TESTED"
     }
   ],
   "blocked": [

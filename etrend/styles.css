@@ -755,3 +755,52 @@ fieldset > legend { padding: 0 var(--s2); font-weight: 700; }
 html[data-theme='dark'][data-mod='planner'] .day { background: linear-gradient(165deg, #1D3027 0%, #141A17 75%); border-color: #2C4538; }
 html[data-theme='dark'][data-mod='planner'] .day.is-today { border-color: var(--gold); box-shadow: 0 0 0 1px rgb(197 160 99 / .35), var(--shadow-1); }
 html[data-theme='dark'][data-mod='kitchen'] fieldset { background: linear-gradient(165deg, #1E2A21 0%, #161917 80%); border-color: #2C3F31; }
+/* Élmények: márványos hero, ikonsor, nagy kártyák (Golden Atelier) */
+.xp-hero { padding: var(--s7) var(--s5); border-radius: var(--r-lg); }
+html[data-theme='dark'] .xp-hero { background: linear-gradient(90deg, rgb(16 16 16 / .9), rgb(16 16 16 / .45)), var(--marble-1); background-size: cover; border: 1px solid rgb(197 160 99 / .35); }
+.xp-hero h1 { font-size: var(--fs-display); line-height: 1; } .xp-hero .lead { max-width: 52ch; }
+.xp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--s2); margin: var(--s4) 0 var(--s5); }
+.xp-tile { display: grid; justify-items: center; gap: var(--s2); padding: var(--s3) var(--s2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--fs-label); font-weight: 700; text-align: center; }
+.xp-tile:hover { border-color: rgb(197 160 99 / .6); text-decoration: none; }
+.xp-tile .ic { width: 26px; height: 26px; color: var(--gold-ink); }
+/* Közös modul-hero a belső stúdióoldalakhoz (Akadémia, Magazin, Közösség, Professional, Költség, Profil): kvázi márvány sáv akcentus-hajszállal */
+html[data-theme='dark']:is([data-mod='kitchen'], [data-mod='nutrition'], [data-mod='fine'], [data-mod='party'], [data-mod='planner'], [data-mod='academy'], [data-mod='magazine'], [data-mod='social'], [data-mod='pro'], [data-mod='budget'], [data-mod='profile'], [data-mod='world']) #main .page > .head:first-child:not(:has(> .head-bg)) {
+  padding: var(--s7) var(--s5); border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--mod) 45%, transparent);
+  background: linear-gradient(90deg, rgb(16 16 16 / .9), rgb(16 16 16 / .5)), radial-gradient(70% 160% at 100% 0, color-mix(in srgb, var(--mod) 22%, transparent), transparent), var(--marble-2); background-size: cover; }
+#main .page > .head:first-child h1 { font-family: var(--font-serif); font-weight: 500; }
+/* Akadémia (Masterclass): leckekártyák rácsban, réz jelölés */
+html[data-mod='academy'] .lessons { grid-template-columns: 1fr; } @media (min-width: 1100px) { html[data-mod='academy'] .lessons { grid-template-columns: 1fr 1fr; align-items: start; } }
+html[data-theme='dark'][data-mod='academy'] .lesson { background: linear-gradient(165deg, #231a15, #171310); border-color: rgb(183 122 80 / .3); }
+html[data-theme='dark'][data-mod='academy'] .lesson.is-done { border-color: #83C99A; }
+html[data-theme='dark'][data-mod='academy'] progress { accent-color: #B77A50; }
+/* Magazin (Culinary Journal): szerkesztői elrendezés, az első cikk nagy */
+@media (min-width: 768px) { html[data-mod='magazine'] .catalog-cards > li:first-child { grid-column: span 2; } html[data-mod='magazine'] .catalog-cards > li:first-child .rc-media { aspect-ratio: 16 / 9; } html[data-mod='magazine'] .catalog-cards > li:first-child h3 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; } }
+html[data-mod='magazine'] .sec-h h2 { font-family: var(--font-serif); font-weight: 500; font-size: var(--fs-h1); }
+/* Professional (Black Ledger): sűrű, számtartó táblázat, arany fejléc */
+html[data-theme='dark'][data-mod='pro'] .table th { background: #17160f; color: var(--champagne); border-bottom: 1px solid rgb(197 160 99 / .45); text-transform: uppercase; letter-spacing: .04em; font-size: .6875rem; }
+html[data-theme='dark'][data-mod='pro'] .table tbody tr:nth-child(even) { background: rgb(255 255 255 / .025); }
+html[data-theme='dark'][data-mod='pro'] .table td.r { font-variant-numeric: tabular-nums; }
+html[data-theme='dark'][data-mod='pro'] .kpi { border-top: 2px solid rgb(197 160 99 / .6); }
+/* Közösség (The Table): bronz panelek */
+html[data-theme='dark'][data-mod='social'] .widget, html[data-theme='dark'][data-mod='social'] .panel { background: linear-gradient(165deg, #261e17, #181512); border-color: rgb(176 128 78 / .35); }
+html[data-theme='dark'][data-mod='social'] { --mod: #C08A55; }
+/* Fine Dining (Golden Atelier): pezsgő és elefántcsont kerámia, szerkesztői serif */
+html[data-theme='dark'][data-mod='fine'] { --mod: #E3C999; }
+html[data-theme='dark'][data-mod='fine'] .panel, html[data-theme='dark'][data-mod='fine'] .widget { background: linear-gradient(165deg, #2b2923, #1c1b18); border-color: rgb(227 201 153 / .35); }
+html[data-mod='fine'] #main :is(h2, h3) { font-family: var(--font-serif); font-weight: 500; }
+html[data-theme='dark'][data-mod='fine'] .btn:not(.btn-primary):not(.btn-accent) { border-color: rgb(227 201 153 / .5); }
+/* Party (Golden Celebration): arany keret, melegebb fény */
+html[data-theme='dark'][data-mod='party'] .panel { background: linear-gradient(165deg, #2a2216, #181510); border-color: rgb(233 185 110 / .4); }
+html[data-theme='dark'][data-mod='party'] { --mod: #E9B96E; }
+/* Táplálkozás (Vitality Lab) és Konyha (Graphite Kitchen): csendes grafit + zsálya */
+html[data-theme='dark'][data-mod='nutrition'] .panel, html[data-theme='dark'][data-mod='nutrition'] .widget { background: linear-gradient(165deg, #1f2420, #171918); border-color: #2D382F; }
+html[data-theme='dark'][data-mod='kitchen'] .widget { background: linear-gradient(165deg, #212622, #181a18); border-color: #2D382F; }
+html[data-theme='dark'][data-mod='kitchen'] .widget-h h2, html[data-theme='dark'][data-mod='kitchen'] .kd-big { color: var(--ink); }
+html[data-theme='dark'][data-mod='kitchen'] .kd-big { font-variant-numeric: tabular-nums; }
+.daynav { display: flex; align-items: center; gap: var(--s3); flex-wrap: nowrap; } .daynav .datel { min-width: 4.5em; text-align: center; font-weight: 700; }
+/* Konyhai státusz widget (kezdőlap) */
+.ks-list { display: grid; margin-top: var(--s2); } .ks-list li + li { border-top: 1px solid var(--line); }
+.ks-list a { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: var(--s3); min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: var(--fs-sm); }
+.ks-list a:hover { color: var(--accent-ink); } .ks-n { min-width: 2em; padding: 2px 10px; border-radius: 999px; background: var(--surface-3); text-align: center; font-size: var(--fs-label); }
+.ks-n.is-warn { background: var(--warning-soft); color: var(--warning); }
+.hero .acts { display: flex; flex-wrap: wrap; gap: var(--s2); }

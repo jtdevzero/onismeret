@@ -56,6 +56,17 @@ const QUICK = [
 ];
 const quick = () => `<nav class="quick" aria-label="Gyorsműveletek">${QUICK.map(([n, i, h]) => `<a class="quick-a" href="${h}"><span class="quick-i">${icon(i)}</span><span>${n}</span></a>`).join('')}</nav>`;
 
+
+/** Konyhai státusz: valós kamra-, lista- és időzítőadatok, link a megfelelő oldalra. Nincs kitalált szám. */
+export function kitchenStatus(c) {
+  const map = c.byId(), today = c.today(), stock = c.pantry();
+  const buy = splitList(shoppingList(c.weekPlan(), map, c.ING, c.nPortions(), stock, c.S.pantryDetails, today)).buy.length + (c.S.manualList || []).length;
+  const soon = c.S.pantry.filter((id) => { const d = c.S.pantryDetails[id]?.expiry; return d && Math.round((keyDate(d) - keyDate(today)) / 864e5) <= 5; }).length;
+  const timers = c.timers.list().length;
+  const rows = [['Lejáró alapanyag', soon, '#/kamra', 'kamra', soon ? 'warn' : ''], ['Bevásárlólista', buy, '#/lista', 'kosar', ''], ['Kamra', stock.size, '#/kamra', 'kamra', ''], ['Aktív időzítő', timers, '#/idozitok', 'idozito', '']];
+  return `<section class="widget ks" aria-labelledby="ks-t"><div class="widget-h"><h2 id="ks-t">Konyhai státusz</h2></div><ul class="ks-list">${rows.map(([n, v, h, i, k]) => `<li><a href="${h}">${icon(i, 'ic-sm')}<span>${n}</span><b class="ks-n${k ? ' is-warn' : ''} num">${num(v)}</b></a></li>`).join('')}</ul></section>`;
+}
+
 /** Kompakt napi egyenleg. A részletek a Táplálkozás oldalon vannak. */
 export function balanceWidget(c, { large = false } = {}) {
   const date = c.today(), t = c.targets(), entries = c.S.log[date] || [], tot = dayTotal(entries, c.byId(), c.ING), water = c.S.water[date] || 0;
@@ -189,7 +200,7 @@ export function viewHome(c) {
   const h = new Date().getHours(), focus = FOCUS[c.S.focus] ? c.S.focus : 'gasztro', name = c.S.people[0]?.name;
   const who = name && name !== 'Én' ? `, ${esc(name)}` : '';
   const seg = `<div class="seg focus-seg" role="group" aria-label="Fókusz">${Object.entries(FOCUS).map(([k, [n, ic]]) => `<button data-act="focus" data-v="${k}" aria-pressed="${k === focus}">${icon(ic, 'ic-sm')}<span>${n}</span></button>`).join('')}</div>`;
-  const side = focus === 'fitnesz' ? balanceWidget(c, { large: true }) : focus === 'haztartas' ? householdWidgets(c) : focus === 'pro' ? proWidgets(c) : balanceWidget(c);
+  const side = focus === 'fitnesz' ? balanceWidget(c, { large: true }) : focus === 'haztartas' ? householdWidgets(c) : focus === 'pro' ? proWidgets(c) : kitchenStatus(c) + balanceWidget(c);
   const rails = {
     gasztro: [rail(c, 'Neked ajánljuk', forYou(c), { id: 'sec-foryou', href: '#/receptek', label: 'Katalógus', kicker: 'Személyre szabva' }), quickDinners(c), worldKitchens(c), seasonal(c), weekend(c), fresh(c), menus(c)],
     fitnesz: [rail(c, 'Magas fehérjetartalom', highProtein(c), { id: 'sec-protein', href: '#/receptek', label: 'Szűrés', kicker: 'Fehérje / kcal szerint' }), quickDinners(c), rail(c, 'Neked ajánljuk', forYou(c), { id: 'sec-foryou' }), seasonal(c), worldKitchens(c), fresh(c)],

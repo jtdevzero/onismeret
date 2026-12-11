@@ -12,9 +12,10 @@ import { AREAS } from '../nav.js';
 export function viewExperience(c) {
   const visited = c.S.passport.length, total = Object.keys(CUISINES).filter((id) => CUISINES[id].country).length;
   const themes = [['Randivacsora', '#/datenight', 'randi'], ['Grillmester', '#/bbq', 'lang'], ['Reggeliklub', '#/breakfast', 'kave'], ['Street Food', '#/street', 'glob'], ['Desszert', '#/dessert', 'alma'], ['Családi konyha', '#/family', 'haz'], ['Ételpárosító', '#/foodmatch', 'szavaz']];
-  return `<header class="head"><div><p class="kicker">Élménystúdió</p><h1>Élmények</h1><p class="lead">Tematikus esték háromfogásos menüvel, vendégszámra skálázott bevásárlólistával és italpárosítással.</p></div></header>
+  const tiles = `<nav class="xp-tiles" aria-label="Tematikus válogatások">${themes.map(([n, h, i]) => `<a class="xp-tile" href="${h}">${icon(i)}<span>${n}</span></a>`).join('')}</nav>`;
+  return `<header class="head xp-hero"><div><p class="kicker">Élménystúdió</p><h1>Élmények</h1><p class="lead">Különleges esték a konyhádban: tematikus háromfogásos menü, vendégszámra skálázott bevásárlólista és italpárosítás.</p></div></header>
+    ${tiles}
     <h2 class="sr">Országmenük és élménymenük</h2><ul class="xc-grid">${experienceTiles(c)}</ul>
-    <section class="sec">${sectionHead('Tematikus válogatások')}<div class="chips">${themes.map(([n, h, i]) => `<a class="chip" href="${h}">${icon(i, 'ic-sm')} ${n}</a>`).join('')}</div></section>
     <section class="widget"><div class="widget-h"><h2>Gasztroútlevél</h2><a class="sec-more" href="#/gasztro">Megnyitás ${icon('jobbra', 'ic-sm')}</a></div><p class="kd-big num">${visited}<small> / ${total} ország</small></p><progress max="${total}" value="${visited}" aria-label="Megjelölt konyhák"></progress></section>`;
 }
 
