@@ -33,9 +33,19 @@ export function StoreProvider({ children, storage }: { children: ReactNode; stor
   }, [save, store]);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = save.theme;
-    document.documentElement.lang = save.lang;
-  }, [save.theme, save.lang]);
+    const root = document.documentElement;
+    root.dataset.theme = save.theme;
+    root.lang = save.lang;
+    const mq = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    const apply = () => {
+      const dark = save.mode === 'dark' || (save.mode === 'auto' && !!mq?.matches);
+      root.dataset.mode = dark ? 'dark' : 'light';
+      root.style.colorScheme = dark || save.theme === 'nexus' ? 'dark' : 'light';
+    };
+    apply();
+    mq?.addEventListener?.('change', apply);
+    return () => mq?.removeEventListener?.('change', apply);
+  }, [save.theme, save.lang, save.mode]);
 
   const update = useCallback((patch: Partial<SaveData>) => setState((s) => ({ ...s, save: { ...s.save, ...patch } })), []);
   const replace = useCallback((data: SaveData) => setState({ save: data, recovered: false }), []);

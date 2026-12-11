@@ -99,3 +99,22 @@ fieldset { border: 2px solid var(--line); border-radius: var(--radius); margin: 
 .choices { list-style: none; padding: 0; display: grid; gap: 10px; margin: 16px 0; } .choices button { width: 100%; justify-content: flex-start; text-align: left; }
 .immune-scene { width: 100%; max-width: 300px; } .actor { transition: opacity .4s; }
 .bars { display: flex; height: 28px; border-radius: var(--radius); overflow: hidden; border: 2px solid var(--line); margin: 8px 0; }
+
+/* Dark mode for the Wonder and Science themes (Nexus is dark by design). */
+[data-mode="dark"][data-theme="wonder"] {
+  --bg: #17121f; --surface: #221a31; --ink: #f3ecfb; --muted: #c4b8d6; --line: #413355;
+  --primary: #c9b3ff; --primary-ink: #1a0f33; --accent: #ffb86b; --ok: #7fe0a4; --warn: #ffd58a; --warn-bg: #2b2412; --cr-ink: #1a0f33;
+}
+[data-mode="dark"][data-theme="science"] {
+  --bg: #0e151c; --surface: #16212b; --ink: #e6eef5; --muted: #a9b9c8; --line: #34475a;
+  --primary: #7cc4ea; --primary-ink: #04121a; --accent: #5aa6c9; --ok: #7fe0a4; --warn: #ffd58a; --warn-bg: #2b2412; --cr-ink: #04121a;
+}
+[data-mode="dark"]:not([data-theme="nexus"]) a:not([aria-current="page"]) { color: var(--primary); }
+[data-mode="dark"]:not([data-theme="nexus"]) nav a[aria-current="page"] { color: var(--primary-ink); }
+[data-mode="dark"]:not([data-theme="nexus"]) button.danger { border-color: #ff8a80; }
+[data-mode="dark"]:not([data-theme="nexus"]) :focus-visible { outline-color: #c9b3ff; }
+[data-mode="dark"]:not([data-theme="nexus"]) .kind-fact { background: #12392b; color: #8df0b8; }
+[data-mode="dark"]:not([data-theme="nexus"]) .kind-artistic, [data-mode="dark"]:not([data-theme="nexus"]) .kind-model,
+[data-mode="dark"]:not([data-theme="nexus"]) .kind-fiction, [data-mode="dark"]:not([data-theme="nexus"]) .kind-hypothesis { background: #3a2f12; color: #ffd58a; }
+[data-mode="dark"]:not([data-theme="nexus"]) .review-approved, [data-mode="dark"] .opt.right { background: #12392b; color: #8df0b8; }
+[data-mode="dark"] .opt.wrong { background: #4a1c19; color: #ffc9c4; }

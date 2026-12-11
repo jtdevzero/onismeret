@@ -195,3 +195,15 @@ describe('stories, immune and new lab sims', () => {
     expect(screen.getByTestId('organelle-info').textContent).toMatch(/fotoszintézis/);
   });
 });
+
+describe('dark mode', () => {
+  it('applies the chosen color mode to the document', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getAllByRole('link', { name: /Beállítások/ })[0]!);
+    await user.selectOptions(screen.getByLabelText(/Fényesség/), 'dark');
+    expect(document.documentElement.dataset.mode).toBe('dark');
+    await user.selectOptions(screen.getByLabelText(/Fényesség/), 'light');
+    expect(document.documentElement.dataset.mode).toBe('light');
+  });
+});

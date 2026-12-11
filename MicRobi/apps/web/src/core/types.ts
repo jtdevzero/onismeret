@@ -1,6 +1,7 @@
 export type Lang = 'hu' | 'en';
 export type Bilingual = Record<Lang, string>;
 export type ThemeId = 'wonder' | 'science' | 'nexus';
+export type ColorMode = 'auto' | 'light' | 'dark';
 export type AgeMode = 'little' | 'junior' | 'young' | 'adult' | 'expert' | 'teacher';
 export type ContentAge = 'little' | 'junior' | 'young' | 'adult' | 'expert';
 export type ClaimKind = 'fact' | 'hypothesis' | 'model' | 'artistic' | 'fiction';

@@ -1,4 +1,4 @@
-import type { AgeMode, Lang, ThemeId } from './types';
+import type { AgeMode, ColorMode, Lang, ThemeId } from './types';
 
 export const SAVE_VERSION = 2;
 export const STORAGE_KEY = 'microvita.save';
@@ -6,6 +6,7 @@ export const STORAGE_KEY = 'microvita.save';
 export interface SaveData {
   lang: Lang;
   theme: ThemeId;
+  mode: ColorMode;
   ageMode: AgeMode;
   xp: number;
   discovered: string[];
@@ -24,6 +25,7 @@ export interface SaveFile {
 export const defaultSave = (): SaveData => ({
   lang: 'hu',
   theme: 'wonder',
+  mode: 'auto',
   ageMode: 'junior',
   xp: 0,
   discovered: [],
@@ -45,6 +47,7 @@ export function checksum(text: string): string {
 
 const LANGS: Lang[] = ['hu', 'en'];
 const THEMES: ThemeId[] = ['wonder', 'science', 'nexus'];
+const MODES: ColorMode[] = ['auto', 'light', 'dark'];
 const AGES: AgeMode[] = ['little', 'junior', 'young', 'adult', 'expert', 'teacher'];
 
 const isStringArray = (v: unknown): v is string[] =>
@@ -57,6 +60,7 @@ export function sanitize(raw: unknown): SaveData | null {
   const d = defaultSave();
   if (LANGS.includes(r.lang as Lang)) d.lang = r.lang as Lang;
   if (THEMES.includes(r.theme as ThemeId)) d.theme = r.theme as ThemeId;
+  if (MODES.includes(r.mode as ColorMode)) d.mode = r.mode as ColorMode;
   if (AGES.includes(r.ageMode as AgeMode)) d.ageMode = r.ageMode as AgeMode;
   if (typeof r.xp === 'number' && Number.isFinite(r.xp) && r.xp >= 0)
     d.xp = Math.min(Math.floor(r.xp), 1_000_000);

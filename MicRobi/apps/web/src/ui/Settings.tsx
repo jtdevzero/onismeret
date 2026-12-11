@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
 import { parseSave, serialize } from '../core/save';
 import { useStore } from '../core/store';
-import type { AgeMode, Lang, ThemeId } from '../core/types';
+import type { AgeMode, ColorMode, Lang, ThemeId } from '../core/types';
 import type { MsgKey } from '../i18n';
 
 const THEMES: ThemeId[] = ['wonder', 'science', 'nexus'];
+const MODES: ColorMode[] = ['auto', 'light', 'dark'];
 const AGES: AgeMode[] = ['little', 'junior', 'young', 'adult', 'expert', 'teacher'];
 
 export function Settings() {
@@ -60,6 +61,12 @@ export function Settings() {
         <span>{t('set.theme')}</span>
         <select value={save.theme} onChange={(e) => update({ theme: e.target.value as ThemeId })}>
           {THEMES.map((x) => <option key={x} value={x}>{t(`theme.${x}` as MsgKey)}</option>)}
+        </select>
+      </label>
+      <label className="field">
+        <span>{t('set.mode')}</span>
+        <select value={save.mode} onChange={(e) => update({ mode: e.target.value as ColorMode })}>
+          {MODES.map((x) => <option key={x} value={x}>{t(`mode.${x}` as MsgKey)}</option>)}
         </select>
       </label>
       <label className="field">

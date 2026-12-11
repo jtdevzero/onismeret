@@ -102,3 +102,12 @@ describe('lab sims 2', () => {
     expect(crystalSizeIndex(0)).toBe(0);
   });
 });
+
+import { defaultSave, sanitize } from '../core/save';
+describe('color mode', () => {
+  it('defaults to auto and rejects unknown values', () => {
+    expect(defaultSave().mode).toBe('auto');
+    expect(sanitize({ ...defaultSave(), mode: 'dark' })!.mode).toBe('dark');
+    expect(sanitize({ ...defaultSave(), mode: 'neon' })!.mode).toBe('auto');
+  });
+});
