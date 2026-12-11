@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {webcrypto} from "node:crypto";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+const context=vm.createContext({crypto:webcrypto,TextEncoder,TextDecoder,Uint8Array});
+vm.runInContext(readFileSync(new URL("../assets/vault.js",import.meta.url),"utf8"),context);
+const vault=context.MicrobotVault;
+test("encrypted record roundtrip and wrong password rejection",async()=>{const p="sample-password-123";const r=await vault.encrypt("sample text",p);assert.equal(await vault.decrypt(r,p),"sample text");await assert.rejects(vault.decrypt(r,"incorrect-password"));r.data[0]^=1;await assert.rejects(vault.decrypt(r,p));});
+test("reject short password",async()=>{await assert.rejects(vault.encrypt("sample","short"));});
