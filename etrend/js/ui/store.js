@@ -3,6 +3,8 @@ import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { ACTIVITY, GOALS } from '../core/nutrition.js';
 import { validCountryMenu, validGuestCount, guestMenuTitle, MAX_MENU_GUESTS } from '../core/menus.js';
+// Az adatmegőrzés felső korlátai: a teljes napló és a saját recepttár visszatölthető marad, de egy hibás import nem nőhet végtelenre.
+const MAX_DAYS = 3650, MAX_DAY_ENTRIES = 200, MAX_CUSTOM = 2000;
 
 const KEY = 'etrend.v1';
 export const SCHEMA = 2;
@@ -70,12 +72,12 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   d.age = numIn(raw.age, 14, 100, d.age);
   d.height = numIn(raw.height, 120, 230, d.height);
   if (raw.sex === 'no' || raw.sex === 'ferfi') d.sex = raw.sex;
-  if (raw.activity in ACTIVITY) d.activity = raw.activity;
-  if (raw.goal in GOALS) d.goal = raw.goal;
+  if (Object.hasOwn(ACTIVITY, raw.activity)) d.activity = raw.activity;
+  if (Object.hasOwn(GOALS, raw.goal)) d.goal = raw.goal;
   const p = raw.profile || {};
   d.profile = {
-    allergens: strs(p.allergens, (x) => x in ALLERGENS), diets: strs(p.diets, (x) => x in DIETS),
-    conditions: strs(p.conditions, (x) => x in CONDITIONS), banned: keep('banned', p.banned, (x) => ingIds.has(x)),
+    allergens: strs(p.allergens, (x) => Object.hasOwn(ALLERGENS, x)), diets: strs(p.diets, (x) => Object.hasOwn(DIETS, x)),
+    conditions: strs(p.conditions, (x) => Object.hasOwn(CONDITIONS, x)), banned: keep('banned', p.banned, (x) => ingIds.has(x)),
   };
   d.pantry = keep('pantry', raw.pantry, (x) => ingIds.has(x));
   for (const id of d.pantry) {
@@ -89,7 +91,7 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
   d.seed = numIn(raw.seed, 1, 1e9, 1);
   if (Array.isArray(raw.custom)) {
     const ids = new Set();
-    for (const recipe of raw.custom.slice(0, 100)) {
+    for (const recipe of raw.custom.slice(0, MAX_CUSTOM)) {
       if (!recipe || typeof recipe !== 'object' || !/^sajat-\d{1,15}$/.test(recipe.id) || ids.has(recipe.id)) continue;
       const meals = strs(recipe.meals, (slot) => SLOTS.includes(slot));
       const items = new Map();
@@ -170,13 +172,13 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     return null;
   };
   if (raw.log && typeof raw.log === 'object') {
-    for (const k of Object.keys(raw.log).filter(isDay).sort().slice(-120)) {
-      const list = (Array.isArray(raw.log[k]) ? raw.log[k] : []).slice(0, 40).map(entry).filter(Boolean);
+    for (const k of Object.keys(raw.log).filter(isDay).sort().slice(-MAX_DAYS)) {
+      const list = (Array.isArray(raw.log[k]) ? raw.log[k] : []).slice(0, MAX_DAY_ENTRIES).map(entry).filter(Boolean);
       if (list.length) d.log[k] = list;
     }
   }
   if (raw.water && typeof raw.water === 'object') {
-    for (const k of Object.keys(raw.water).filter(isDay).sort().slice(-120)) { const n = numIn(raw.water[k], 1, 30, 0); if (n) d.water[k] = Math.round(n); }
+    for (const k of Object.keys(raw.water).filter(isDay).sort().slice(-MAX_DAYS)) { const n = numIn(raw.water[k], 1, 30, 0); if (n) d.water[k] = Math.round(n); }
   }
   if (raw.weights && typeof raw.weights === 'object') {
     for (const k of Object.keys(raw.weights).filter(isDay).sort().slice(-400)) { const n = numIn(raw.weights[k], 20, 400, 0); if (n) d.weights[k] = Math.round(n * 10) / 10; }

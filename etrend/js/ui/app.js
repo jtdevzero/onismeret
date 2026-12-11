@@ -1249,7 +1249,7 @@ const ACTIONS = {
     ui.menuDraft = null;
   },
 };
-const logAdd = (key, e) => { (S.log[key] ||= []).push(e); if (S.log[key].length > 40) S.log[key].shift(); };
+const logAdd = (key, e) => { (S.log[key] ||= []).push(e); if (S.log[key].length > 200) S.log[key].shift(); };
 // A terv egy alapadagra készül, ezért a tervező a célt az első fő adagszorzójával osztva kapja meg.
 function scaled() { const t = targets(), k = S.people[0].share || 1; return { kcal: t.kcal / k, p: t.p / k, c: t.c / k, f: t.f / k }; }
 
