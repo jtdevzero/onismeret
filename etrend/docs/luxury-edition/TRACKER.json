@@ -118,6 +118,26 @@
       "id": "W4-pro",
       "status": "TESTED",
       "note": "Professional: Black Ledger táblázat, arany fejléc"
+    },
+    {
+      "id": "W3-nutrition",
+      "status": "TESTED",
+      "note": "Táplálkozás: zsálya grafit panelek, hero, dátumléptető"
+    },
+    {
+      "id": "W3-kitchen",
+      "status": "TESTED",
+      "note": "Konyha: grafit-zsálya widgetek"
+    },
+    {
+      "id": "W4-fine-dining",
+      "status": "TESTED",
+      "note": "Fine Dining: pezsgő/elefántcsont, serif"
+    },
+    {
+      "id": "W4-party",
+      "status": "TESTED",
+      "note": "Party: arany ünnepi panelek"
     }
   ],
   "blocked": [
