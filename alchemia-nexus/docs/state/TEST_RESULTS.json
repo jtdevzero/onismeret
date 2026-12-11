@@ -1,17 +1,17 @@
 {
  "schemaVersion": 1,
  "recordedAt": "2026-12-11",
- "note": "Ténylegesen lefuttatott eredmények. Az e2e kézzel indított Playwright futás (Chromium) eredménye.",
+ "note": "Ténylegesen lefuttatott eredmények. Az e2e és az axe kézzel/CI-ban indított Playwright futás (Chromium) eredménye.",
  "unit": {
   "runner": "vitest",
-  "total": 81,
-  "passed": 81,
+  "total": 104,
+  "passed": 104,
   "failed": 0,
   "skipped": 0,
   "files": [
    {
     "file": "packages/core/test/contract.test.ts",
-    "passed": 6,
+    "passed": 16,
     "failed": 0
    },
    {
@@ -27,6 +27,11 @@
    {
     "file": "packages/core/test/platform.test.ts",
     "passed": 17,
+    "failed": 0
+   },
+   {
+    "file": "packages/core/test/schedule.test.ts",
+    "passed": 13,
     "failed": 0
    },
    {
@@ -68,5 +73,10 @@
   "passed": 17,
   "failed": 0,
   "note": "Python 3.13; a TestClient mellett a valódi uvicorn szervert is kipróbáltam curl-lel (health, plants, 403 a klinikai végponton, openapi)."
+ },
+ "a11y": {
+  "runner": "axe-core (WCAG 2.x A/AA) via Playwright",
+  "scope": "minden oldal, sötét és világos téma",
+  "result": "0 szabálysértés"
  }
 }
