@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+- MicroScope: új megjelenítés (lámpa-fényeloszlás, látómező-szegély, szemcsék, domborító fény, ragyogás sötét látótérben és fluoreszcenciában, csillók és ostor)
+- MicroZoo: kategóriaszűrő; a féreg és a harang alakja finomítva
+
 ## 0.7.0 – grafikai frissítés
 - Új karakterrajzok: gradiens-árnyalás, fényfolt, pír, árnyék; 13 új alak (papucs, gömb, féreg, lánc, hifa, spirál, Y, bab, tüskés, ízeltlábú, ostoros, fág, harang)
 - Mind a 38 adatlaphoz saját karakter (MicroZoo, MicroDex miniatűrök)
