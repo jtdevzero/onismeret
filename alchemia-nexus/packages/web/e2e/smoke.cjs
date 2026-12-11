@@ -134,6 +134,19 @@ const PORT = 4179, URL = process.env.E2E_URL || `http://localhost:${PORT}/`;
     assert.match(await txt(), /Warfarin/); assert.match(await txt(), /DEMÓ/);
     await p.click("nav >> text=Interaction Shield");
     assert.match(await txt(), /MAJOR/i); assert.match(await txt(), /NEM jelenti, hogy a kombináció biztonságos/);
+    // Ütemező: demo-ütemezés, rögzítés, új ütemezés validációval
+    await p.click("nav >> text=Ütemező");
+    t = await txt();
+    assert.match(t, /NEM javasol adagot/); assert.match(t, /Szertralin/); assert.ok(!/kihagyott|mulasztott|megfelelőség/i.test(t.replace(/kihagyva/g, "")), "minősítő szó az ütemezőben");
+    await p.click("button:has-text('Bevettem') >> nth=0");
+    assert.match(await txt(), /bevéve/);
+    await p.click("button:has-text('Visszavonás')");
+    await p.fill("label:has-text('Időpontok') input", "25:99");
+    await p.click("button:has-text('Ütemezés mentése')");
+    assert.match(await p.textContent("form [role=alert]"), /érvénytelen időpont/);
+    await p.fill("label:has-text('Időpontok') input", "07:30, 19:30");
+    await p.click("button:has-text('Ütemezés mentése')");
+    assert.match(await txt(), /07:30, 19:30/);
     // Orvosi vizit: összefoglaló a demo-adatokból, források jelölve
     await p.click("nav >> text=Orvosi vizit");
     await p.fill("label:has-text('A vizit oka') input", "Mintakontroll");

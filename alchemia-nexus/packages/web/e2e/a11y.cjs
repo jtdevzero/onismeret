@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 const { AxeBuilder } = require("@axe-core/playwright");
 const { spawn } = require("node:child_process");
 const PORT = 4180, URL = process.env.E2E_URL || `http://localhost:${PORT}/`;
-const PAGES = ["Command Center", "Keresés", "Health Journal", "My Pharmacy", "Orvosi vizit", "Interaction Shield", "Herbarium", "PharmaVault", "Symptom Explorer", "Mentés és adatok", "Admin", "Beállítások"];
+const PAGES = ["Command Center", "Keresés", "Health Journal", "My Pharmacy", "Ütemező", "Orvosi vizit", "Interaction Shield", "Herbarium", "PharmaVault", "Symptom Explorer", "Mentés és adatok", "Admin", "Beállítások"];
 (async () => {
   const srv = process.env.E2E_URL ? { kill() {} } : spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { cwd: __dirname + "/..", stdio: "ignore" });
   let failed = 0;

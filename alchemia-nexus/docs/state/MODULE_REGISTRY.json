@@ -228,8 +228,8 @@
   {
    "id": "MOD-33",
    "name": "Doctor Visit",
-   "status": "not_started",
-   "notes": "Nincs elkezdve",
+   "status": "partial",
+   "notes": "Szerkeszthető, nyomtatható/másolható összefoglaló (gyógyszerek, allergiák, mérések, tünetjegyzetek, kérdések; forrásjelölve). Hiányzik: több vizit mentése/előzmény, kapcsolat az Ütemezővel exporthoz, PDF-sablonok, szakmai felülvizsgálat",
    "productionReady": false
   },
   {
@@ -256,8 +256,8 @@
   {
    "id": "MOD-37",
    "name": "Reminder Center",
-   "status": "not_started",
-   "notes": "Nincs elkezdve",
+   "status": "partial",
+   "notes": "Ütemező (felhasználó által megadott rend, mai teendők, bevéve/kihagyva rögzítés, 7 napos darabszám; nincs minősítés/adagjavaslat). Hiányzik: tényleges értesítések, lejárat- és készletemlékeztetők, szakmai felülvizsgálat",
    "productionReady": false
   },
   {

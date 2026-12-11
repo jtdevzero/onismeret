@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import {
   checkInteractions, validateRules, createVault, openVault, seal, MIN_PASSPHRASE_LENGTH, HU_EMERGENCY, searchSymptoms, searchPlants, searchAll,
   resolveFlags, isEnabled, expiryStatus, FLAG_DEFS, validateEntry, timeline, series, rollingAverage, detectGaps, detectDuplicates, describe, UNITS,
-  type JournalEntry, type MeasurementType, type Point,
+  validateSchedule, occurrencesOn, stateOf, recordDose, countPeriod,
+  type JournalEntry, type MeasurementType, type Point, type Schedule, type DoseEvent,
   type Entity, type InteractionRule, type RedFlagRule, type Plant, type ActiveIngredient, type SealedVault, type UnlockedVault, type InventoryItem, type FlagState, type Domain,
 } from "@alchemia/core";
 import entitiesJson from "../../../data/entities.seed.json";
@@ -13,7 +14,7 @@ import rulesJson from "../../../data/interactions.seed.json";
 import registryJson from "../../../docs/state/MODULE_REGISTRY.json";
 import { dict, type Lang } from "./i18n";
 import { useLocal } from "./store";
-import { demoInventory, demoJournal } from "./demo";
+import { demoInventory, demoJournal, demoSchedules } from "./demo";
 import { listProfiles, saveProfiles, vaultKey, newProfileId, type ProfileMeta } from "./profiles";
 
 const ENTITIES = entitiesJson as Entity[];
@@ -23,15 +24,15 @@ const INGS = ingJson as ActiveIngredient[];
 const FLAGS_DATA = flagsJson as RedFlagRule[];
 const KB = { plants: PLANTS, ingredients: INGS, entities: ENTITIES };
 
-interface UserData { inventory: InventoryItem[]; allergies: string; flags: Partial<FlagState>; journal: JournalEntry[]; visit?: { reason: string; questions: string; notes: string } }
-type Page = "command" | "visit" | "search" | "journal" | "pharmacy" | "shield" | "herbarium" | "pharmavault" | "symptoms" | "backup" | "admin" | "settings";
+interface UserData { inventory: InventoryItem[]; allergies: string; flags: Partial<FlagState>; journal: JournalEntry[]; visit?: { reason: string; questions: string; notes: string }; schedules?: Schedule[]; doseLog?: DoseEvent[] }
+type Page = "command" | "schedule" | "visit" | "search" | "journal" | "pharmacy" | "shield" | "herbarium" | "pharmavault" | "symptoms" | "backup" | "admin" | "settings";
 
 /** Régi (v0.1) formátum átemelése: shelf → inventory. */
 function normalize(raw: unknown, profileId: string): UserData {
   const r = (raw ?? {}) as Partial<UserData> & { shelf?: string[] };
   let inv = r.inventory ?? [];
   if (inv.length === 0 && r.shelf?.length) inv = r.shelf.map((id) => itemFromEntity(id, profileId)).filter((x): x is InventoryItem => !!x);
-  return { inventory: inv, allergies: r.allergies ?? "", flags: r.flags ?? {}, journal: r.journal ?? [], visit: r.visit };
+  return { inventory: inv, allergies: r.allergies ?? "", flags: r.flags ?? {}, journal: r.journal ?? [], visit: r.visit, schedules: r.schedules ?? [], doseLog: r.doseLog ?? [] };
 }
 function itemFromEntity(entityId: string, profileId: string, synthetic = false): InventoryItem | null {
   const e = ENTITIES.find((x) => x.id === entityId);
@@ -40,7 +41,7 @@ function itemFromEntity(entityId: string, profileId: string, synthetic = false):
   return { id: newProfileId(), profileId, entityId, name: e.names.hu, kind, quantity: 1, unit: "db", synthetic };
 }
 
-const ICONS: Record<string, string> = { command: "☉", search: "⌕", journal: "☽", pharmacy: "⚗", visit: "✎", shield: "⛨", herbarium: "❦", pharmavault: "℞", symptoms: "✚", backup: "⇅", admin: "⚙", settings: "☰" };
+const ICONS: Record<string, string> = { command: "☉", search: "⌕", journal: "☽", pharmacy: "⚗", visit: "✎", schedule: "◔", shield: "⛨", herbarium: "❦", pharmavault: "℞", symptoms: "✚", backup: "⇅", admin: "⚙", settings: "☰" };
 
 function Sigil({ size = 44 }: { size?: number }) {
   return (
@@ -107,7 +108,7 @@ export function App() {
   const onShelf = (entityId?: string) => !!entityId && data.inventory.some((i) => i.entityId === entityId);
   const go = (p: Page, q = "") => { setJumpQ(q); setPage(p); };
 
-  const nav: [Page, string][] = [["command", t.command], ["search", t.search], ["journal", t.journal], ["pharmacy", t.pharmacy], ["visit", lang === "hu" ? "Orvosi vizit" : "Doctor Visit"], ["shield", t.shield], ["herbarium", t.herbarium], ["pharmavault", t.pharmavault], ["symptoms", t.symptoms], ["backup", t.backup], ["admin", t.admin], ["settings", t.settings]];
+  const nav: [Page, string][] = [["command", t.command], ["search", t.search], ["journal", t.journal], ["pharmacy", t.pharmacy], ["schedule", lang === "hu" ? "Ütemező" : "Schedule"], ["visit", lang === "hu" ? "Orvosi vizit" : "Doctor Visit"], ["shield", t.shield], ["herbarium", t.herbarium], ["pharmavault", t.pharmavault], ["symptoms", t.symptoms], ["backup", t.backup], ["admin", t.admin], ["settings", t.settings]];
   const restricted = (flag: string, body: JSX.Element) =>
     isEnabled(flags, flag) ? <><div className="warn" role="note">{t.eduOnly}</div>{body}</> : <div className="warn" role="alert">{t.restricted}</div>;
 
@@ -135,6 +136,7 @@ export function App() {
         {page === "herbarium" && <HerbariumPage lang={lang} initialQ={jumpQ} onShelf={onShelf} add={addEntity} />}
         {page === "pharmavault" && <PharmaPage lang={lang} initialQ={jumpQ} onShelf={onShelf} add={addEntity} />}
         {page === "symptoms" && restricted("clinical.symptomExplorer", <SymptomPage lang={lang} />)}
+        {page === "schedule" && <SchedulePage lang={lang} profileId={profile.id} data={data} update={update} />}
         {page === "visit" && <VisitPage lang={lang} data={data} update={update} />}
         {page === "backup" && <BackupPage lang={lang} vault={vault} profile={profile} onVault={setVault} />}
         {page === "admin" && <AdminPage lang={lang} data={data} update={update} />}
@@ -182,7 +184,7 @@ function Gate({ lang, lockedNote, onUnlocked }: { lang: Lang; lockedNote: boolea
       if (creating) {
         const meta = { id: newProfileId(), label: label.trim() || `Profil ${profiles.length + 1}` };
         const initial: UserData = withDemo
-          ? { inventory: demoInventory(meta.id), allergies: "", flags: { "clinical.interactionShield": true, "clinical.symptomExplorer": true }, journal: demoJournal(meta.id) }
+          ? { inventory: demoInventory(meta.id), allergies: "", flags: { "clinical.interactionShield": true, "clinical.symptomExplorer": true }, journal: demoJournal(meta.id), schedules: demoSchedules(meta.id), doseLog: [] }
           : { inventory: [], allergies: "", flags: {}, journal: [] };
         const v = await createVault<UserData>(pw, initial);
         localStorage.setItem(vaultKey(meta.id), JSON.stringify(await seal(v)));
@@ -443,6 +445,99 @@ function SymptomPage({ lang }: { lang: Lang }) {
   );
 }
 
+const pad2 = (n: number) => String(n).padStart(2, "0");
+const localDate = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const localNow = (d: Date) => `${localDate(d)}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+
+function SchedulePage({ lang, profileId, data, update }: { lang: Lang; profileId: string; data: UserData; update: (p: Partial<UserData>) => void }) {
+  const hu = lang === "hu";
+  const schedules = data.schedules ?? [];
+  const log = data.doseLog ?? [];
+  const now = new Date();
+  const today = localDate(now);
+  const nowL = localNow(now);
+  const [itemId, setItemId] = useState(data.inventory[0]?.id ?? "");
+  const [times, setTimes] = useState("08:00");
+  const [days, setDays] = useState<number[]>([]);
+  const [start, setStart] = useState(today);
+  const [note, setNote] = useState("");
+  const [errs, setErrs] = useState<string[]>([]);
+  const nameOfSch = (id: string) => schedules.find((x) => x.id === id)?.label ?? id;
+  const dayNames = hu ? ["V", "H", "K", "Sze", "Cs", "P", "Szo"] : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  const occ = occurrencesOn(schedules, today);
+  const from = new Date(now); from.setDate(from.getDate() - 6);
+  const week = countPeriod(schedules, log, localDate(from), today, nowL);
+  const stLabel = (st: string) => ({ taken: hu ? "bevéve" : "taken", skipped: hu ? "kihagyva (általad rögzítve)" : "skipped (recorded by you)", unrecorded: hu ? "nincs rögzítve" : "not recorded", upcoming: hu ? "következik" : "upcoming" } as Record<string, string>)[st]!;
+
+  const add = (e: React.FormEvent) => {
+    e.preventDefault();
+    const item = data.inventory.find((i) => i.id === itemId);
+    const sch: Schedule = { id: newProfileId(), profileId, itemId, label: item?.name ?? "?", times: times.split(/[,;\s]+/).filter(Boolean), weekdays: days, startDate: start, active: true, ...(note.trim() ? { note: note.trim() } : {}) };
+    const er = validateSchedule(sch, profileId);
+    setErrs(er);
+    if (er.length === 0) { update({ schedules: [...schedules, sch] }); setNote(""); }
+  };
+  const rec = (o: { scheduleId: string; date: string; time: string }, st: "taken" | "skipped") => update({ doseLog: recordDose(log, o, st, profileId, new Date().toISOString()) });
+
+  return (
+    <section aria-labelledby="h-sch">
+      <h2 id="h-sch">{hu ? "Ütemező" : "Schedule"}</h2>
+      <div className="warn" role="note">{hu
+        ? "Ez a felhasználó által megadott rend követése. Az eszköz NEM javasol adagot vagy időzítést, és nem minősíti a betartást – az adagolást a kezelőorvos vagy a gyógyszerész határozza meg. Értesítést nem küld: csak megnyitott oldalon látod a teendőket."
+        : "This tracks a routine you enter. The tool does NOT suggest doses or timing and does not judge adherence – dosing is set by your doctor or pharmacist. It sends no notifications: you see items only while the page is open."}</div>
+
+      <h3>{hu ? "Mai teendők" : "Today"}</h3>
+      {occ.length === 0 ? <p className="tag">{hu ? "Mára nincs beállított időpont." : "Nothing scheduled for today."}</p> : occ.map((o) => {
+        const st = stateOf(o, log, nowL);
+        return (
+          <div className="card row" key={o.scheduleId + o.time}>
+            <div><strong>{o.time}</strong> · {nameOfSch(o.scheduleId)} <span className={"sev " + (st === "taken" ? "minor" : st === "unrecorded" ? "moderate" : "unknown")}>{stLabel(st)}</span></div>
+            <div className="bar">
+              <button className="btn" type="button" onClick={() => rec(o, "taken")}>{hu ? "Bevettem" : "Taken"}</button>
+              <button className="btn" type="button" onClick={() => rec(o, "skipped")}>{hu ? "Kihagytam" : "Skipped"}</button>
+              {(st === "taken" || st === "skipped") && <button className="btn" type="button" onClick={() => update({ doseLog: log.filter((x) => !(x.scheduleId === o.scheduleId && x.date === o.date && x.time === o.time)) })}>{hu ? "Visszavonás" : "Undo"}</button>}
+            </div>
+          </div>
+        );
+      })}
+
+      <h3>{hu ? "Elmúlt 7 nap (darabszám)" : "Last 7 days (counts)"}</h3>
+      <div className="stats">
+        <div className="stat"><span className="num">{week.planned}</span><span className="lbl">{hu ? "tervezett" : "planned"}</span></div>
+        <div className="stat"><span className="num">{week.taken}</span><span className="lbl">{hu ? "bevéve" : "taken"}</span></div>
+        <div className="stat"><span className="num">{week.skipped}</span><span className="lbl">{hu ? "kihagyva" : "skipped"}</span></div>
+        <div className="stat"><span className="num">{week.unrecorded}</span><span className="lbl">{hu ? "nincs rögzítve" : "not recorded"}</span></div>
+      </div>
+      <p className="tag">{hu ? "Csak számlálás; nincs értékelés. Ha kérdésed van a rendről, kérdezd a gyógyszerészt vagy orvost." : "Counts only; no assessment. Ask your pharmacist or doctor about your routine."}</p>
+
+      <h3>{hu ? "Új ütemezés" : "New schedule"}</h3>
+      {data.inventory.length === 0 ? <p className="tag">{hu ? "Előbb vegyél fel tételt a gyógyszertárban." : "Add an item in the pharmacy first."}</p> : (
+        <form className="card" onSubmit={add}>
+          <label>{hu ? "Készítmény" : "Item"}<select value={itemId} onChange={(e) => setItemId(e.target.value)}>{data.inventory.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>
+          <label>{hu ? "Időpontok (HH:MM, vesszővel elválasztva)" : "Times (HH:MM, comma separated)"}<input value={times} onChange={(e) => setTimes(e.target.value)} /></label>
+          <fieldset className="days"><legend>{hu ? "Napok (üres = minden nap)" : "Days (none = every day)"}</legend>
+            {dayNames.map((n, i) => <label key={i} className="check"><input type="checkbox" checked={days.includes(i)} onChange={(e) => setDays(e.target.checked ? [...days, i] : days.filter((x) => x !== i))} /> <span>{n}</span></label>)}
+          </fieldset>
+          <label>{hu ? "Kezdődátum" : "Start date"}<input type="date" value={start} onChange={(e) => setStart(e.target.value)} /></label>
+          <label>{hu ? "Megjegyzés (pl. az orvos utasítása szerint)" : "Note (e.g. as instructed by your doctor)"}<input value={note} onChange={(e) => setNote(e.target.value)} /></label>
+          {errs.length > 0 && <div className="warn" role="alert">{errs.join("; ")}</div>}
+          <button className="btn" type="submit">{hu ? "Ütemezés mentése" : "Save schedule"}</button>
+        </form>
+      )}
+
+      {schedules.map((sc) => (
+        <div className="card row" key={sc.id}>
+          <div><strong>{sc.label}</strong> · {sc.times.join(", ")} · {sc.weekdays.length ? sc.weekdays.map((d) => dayNames[d]).join(" ") : (hu ? "minden nap" : "every day")} <span className="tag">{sc.startDate}{sc.endDate ? " → " + sc.endDate : ""}{sc.note ? " · " + sc.note : ""}</span></div>
+          <div className="bar">
+            <button className="btn" type="button" onClick={() => update({ schedules: schedules.map((x) => (x.id === sc.id ? { ...x, active: !x.active } : x)) })}>{sc.active ? (hu ? "Szüneteltet" : "Pause") : (hu ? "Újraindít" : "Resume")}</button>
+            <button className="btn danger" type="button" onClick={() => update({ schedules: schedules.filter((x) => x.id !== sc.id), doseLog: log.filter((x) => x.scheduleId !== sc.id) })}>{hu ? "Törlés" : "Delete"}</button>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function VisitPage({ lang, data, update }: { lang: Lang; data: UserData; update: (p: Partial<UserData>) => void }) {
   const hu = lang === "hu";
   const t = dict(lang);
@@ -492,6 +587,7 @@ function VisitPage({ lang, data, update }: { lang: Lang; data: UserData; update:
             <tbody>{data.inventory.map((i) => <tr key={i.id}><td>{i.name}{i.synthetic ? " (DEMO)" : ""}</td><td>{i.kind}</td><td>{i.quantity} {i.unit}</td></tr>)}</tbody></table>
         )}
         <p className="tag">{hu ? "A lista a gyógyszertár-készlet; nem tartalmazza az adagolást, azt a kezelőorvos írja elő." : "This is the pharmacy inventory; dosing is not included and is set by your doctor."}</p>
+        {(data.schedules ?? []).filter((x) => x.active).length > 0 && <><h4>{hu ? "Általam követett napi rend (saját bevitel)" : "Routine I follow (self-entered)"}</h4><ul>{(data.schedules ?? []).filter((x) => x.active).map((x) => <li key={x.id}>{x.label}: {x.times.join(", ")}{x.note ? ` (${x.note})` : ""}</li>)}</ul></>}
         <h4>{hu ? "Legutóbbi mérések" : "Latest measurements"}</h4>
         {latest.length === 0 ? <p className="tag">–</p> : <ul>{latest.map((e) => <li key={e.id}>{describeEntry(e)} <span className="tag">· {e.at.slice(0, 10)} · {src(e.source)}{e.measurement?.deviceEstimate ? (hu ? " · eszközbecslés" : " · device estimate") : ""}</span></li>)}</ul>}
         {symptoms.length > 0 && <><h4>{hu ? "Legutóbbi tünetjegyzeteim" : "My recent symptom notes"}</h4><ul>{symptoms.map((e) => <li key={e.id}>{e.text} <span className="tag">· {e.at.slice(0, 10)} · {src(e.source)}</span></li>)}</ul></>}

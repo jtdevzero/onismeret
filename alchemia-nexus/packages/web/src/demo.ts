@@ -1,4 +1,4 @@
-import type { InventoryItem, JournalEntry } from "@alchemia/core";
+import type { InventoryItem, JournalEntry, Schedule } from "@alchemia/core";
 
 /**
  * Demonstrációs mintaadat – KIZÁRÓLAG szintetikus, a felületen DEMO-ként jelölt.
@@ -54,4 +54,13 @@ export function demoJournal(profileId: string): JournalEntry[] {
     { id: "demo-n2", profileId, at: day(-4, 21).toISOString(), kind: "symptom", text: "Mintajegyzet: enyhe fejfájás este (a demó része, nem valós panasz).", source: "user_reported", tags: ["demo"] },
   );
   return out;
+}
+
+/** Demo-ütemezés: kitalált, szintetikus idők – NEM adagolási minta. */
+export function demoSchedules(profileId: string): Schedule[] {
+  const start = day(-10).toISOString().slice(0, 10);
+  return [
+    { id: "demo-sch-1", profileId, itemId: "demo-inv-3", label: "Szertralin", times: ["08:00"], weekdays: [], startDate: start, active: true, note: "DEMO minta" },
+    { id: "demo-sch-2", profileId, itemId: "demo-inv-2", label: "Paracetamol", times: ["09:00", "21:00"], weekdays: [1, 3, 5], startDate: start, active: true, note: "DEMO minta" },
+  ];
 }
