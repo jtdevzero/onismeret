@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1
+- 6 új adatlap karakterrel (összesen 44): evezőlábú rák, bifidobaktérium, Nostoc, foraminifera, radiolária, vérlemezke; Academy útvonalak bővítve; 125 teszt
+
 ## 0.8.0
 - Új: Felfedezőnapló (a megnyitott adatlapok listája dátummal), 8 új kvízkérdés (20)
 

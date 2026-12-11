@@ -41,6 +41,14 @@
    {
     "type": "entity",
     "ref": "ent_streptococcus_thermophilus"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_bifidobacterium"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_nostoc"
    }
   ]
  },
@@ -90,6 +98,10 @@
    {
     "type": "story",
     "ref": "story_macrophage"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_platelet"
    }
   ]
  },
@@ -143,6 +155,18 @@
    {
     "type": "story",
     "ref": "story_daphnia"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_foraminifera"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_radiolaria"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_cyclops"
    }
   ]
  },

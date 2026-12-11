@@ -948,5 +948,155 @@
       "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
       "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
     }
+  },
+  {
+    "id": "char_bifidobacterium",
+    "entityId": "ent_bifidobacterium",
+    "shape": "rod",
+    "colors": {
+      "body": "#f8d9c4",
+      "accent": "#b5602f"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Bifidobaktérium vagyok!",
+        "A bifidobaktérium a pocakban élő, villás végű pálcika. Segít a bélben élő barátoknak.",
+        "A Bifidobacterium baktérium a bélben él. A neve onnan van, hogy a vége néha villásan elágazik."
+      ],
+      "en": [
+        "Hi, I'm Bifidobacterium!",
+        "Bifidobacterium is a fork-ended rod living in the tummy. It helps its gut neighbours.",
+        "Bifidobacterium is a bacterium living in the gut. Its name comes from the fact that its end sometimes branches like a fork."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_cyclops",
+    "entityId": "ent_cyclops",
+    "shape": "bug",
+    "colors": {
+      "body": "#d9e8cf",
+      "accent": "#5e8a45"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Evezőlábú rák (Cyclops) vagyok!",
+        "A Cyclops egy pici vízi rák, aminek egyetlen szeme van a feje közepén. Hosszú csápokkal evez a vízben.",
+        "Az evezőlábú rákok a plankton fontos részei. A nőstény gyakran két petezsákot visz maga után."
+      ],
+      "en": [
+        "Hi, I'm Copepod (Cyclops)!",
+        "Cyclops is a tiny aquatic crustacean with a single eye in the middle of its head. It paddles through the water with long antennae.",
+        "Copepods are an important part of plankton. The female often carries two egg sacs."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_foraminifera",
+    "entityId": "ent_foraminifera",
+    "shape": "sphere",
+    "colors": {
+      "body": "#f6e6d0",
+      "accent": "#a8743a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Foraminiferák (likacsoshéjúak) vagyok!",
+        "A foraminifera egy pici tengeri lény, aki szép, kamrás házat épít magának.",
+        "A foraminiferák egysejtűek. Kamrás héjat építenek, és vékony nyúlványokkal szerzik a táplálékot."
+      ],
+      "en": [
+        "Hi, I'm Foraminifera!",
+        "A foraminifer is a tiny sea creature that builds itself a beautiful, chambered house.",
+        "Foraminifera are single-celled. They build chambered shells and catch food with thin extensions."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_nostoc",
+    "entityId": "ent_nostoc",
+    "shape": "chain",
+    "colors": {
+      "body": "#b8e0c9",
+      "accent": "#2f7d5a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Nostoc (gyöngyfüzér-cianobaktérium) vagyok!",
+        "A Nostoc zöldeskék gyöngyfüzér a nedves talajon. Eső után zselészerű foltként bukkan fel.",
+        "A Nostoc cianobaktérium. Gyöngyfüzérre emlékeztető fonalakból áll, amiket zselé tart össze."
+      ],
+      "en": [
+        "Hi, I'm Nostoc (bead-chain cyanobacterium)!",
+        "Nostoc is a blue-green bead chain on damp ground. After rain it appears as a jelly-like patch.",
+        "Nostoc is a cyanobacterium. It consists of bead-like filaments held together by jelly."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_platelet",
+    "entityId": "ent_platelet",
+    "shape": "disc",
+    "colors": {
+      "body": "#e9d4f5",
+      "accent": "#8a55b0"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Vérlemezke (trombocita) vagyok!",
+        "A vérlemezke egy parányi korong a vérben. Ha megsérülsz, összetapadnak, és befoltozzák a sebet.",
+        "A vérlemezkék a vér apró darabkái, nem teljes sejtek. A sérülés helyén összecsomósodnak."
+      ],
+      "en": [
+        "Hi, I'm Platelet (thrombocyte)!",
+        "A platelet is a tiny disc in the blood. If you get hurt, they stick together and patch up the wound.",
+        "Platelets are tiny pieces of blood, not complete cells. They clump at the site of injury."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_radiolaria",
+    "entityId": "ent_radiolaria",
+    "shape": "spiky",
+    "colors": {
+      "body": "#dcecf8",
+      "accent": "#4f7fa8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Sugárállatkák (Radiolaria) vagyok!",
+        "A sugárállatkák üvegszerű, díszes csontváza olyan, mint apró csillagok vagy csipkék.",
+        "A sugárállatkák egysejtű tengeri lények. Szilíciumdioxid-vázukon hosszú tüskék vannak."
+      ],
+      "en": [
+        "Hi, I'm Radiolarians!",
+        "The glass-like, ornate skeletons of radiolarians look like tiny stars or lace.",
+        "Radiolarians are single-celled marine creatures. Their silica skeleton bears long spines."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
   }
 ]
