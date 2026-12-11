@@ -4,6 +4,7 @@ import { PLANNED_MODULES, type MsgKey } from '../i18n';
 import { useStore } from '../core/store';
 import { Creature } from '../characters/Creature';
 import { dailyIndex } from '../core/daily';
+import { HeroField } from './Art';
 import { href } from './useHashRoute';
 
 const MODULES: { page: string; key: MsgKey; desc: MsgKey }[] = [
@@ -29,8 +30,11 @@ export function Home() {
   const dailyFact = daily?.facts.find((f) => f.kind === 'fact');
   return (
     <section aria-labelledby="home-h">
-      <h1 id="home-h">{t('tagline')}</h1>
-      <p className="lead">{t('home.intro')}</p>
+      <div className="hero">
+        <HeroField />
+        <h1 id="home-h">{t('tagline')}</h1>
+        <p className="lead">{t('home.intro')}</p>
+      </div>
 
       <h2>{t('home.bubbles')}</h2>
       <ul className="microcosm" aria-label={t('home.bubbles')}>

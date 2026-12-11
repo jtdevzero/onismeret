@@ -156,3 +156,12 @@ describe('quests', () => {
 });
 import { entities } from '../core/content';
 const entityIds = () => entities.map((e) => e.id);
+
+import { characters } from '../core/content';
+describe('graphics', () => {
+  it('every entity has a character with a drawable shape', () => {
+    const shapes = new Set(['rod','bear','disc','blob','virus','slipper','sphere','worm','chain','tree','helix','ybody','bean','spiky','bug','star','phage','bell']);
+    for (const e of entities) expect(e.characterId, e.id).toBeDefined();
+    for (const c of characters) expect(shapes.has(c.shape), c.id).toBe(true);
+  });
+});

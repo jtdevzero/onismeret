@@ -173,5 +173,780 @@
       "hu": "A beszéd és a tánc mesés elem; a makrofág a test sejtje, nem önálló lény.",
       "en": "Speech and dancing are fairy-tale elements; a macrophage is a body cell, not an independent creature."
     }
+  },
+  {
+    "id": "char_amoeba",
+    "entityId": "ent_amoeba",
+    "shape": "blob",
+    "colors": {
+      "body": "#cfe8f7",
+      "accent": "#4a86b0"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Amőba vagyok!",
+        "Az amőba egy pici lény, aminek nincs állandó alakja. Mindig másmilyen!",
+        "Az amőba egysejtű. „lábacskákat” (álláb) nyújt, ezekkel mozog és körbeveszi a táplálékot."
+      ],
+      "en": [
+        "Hi, I'm Amoeba!",
+        "An amoeba is a tiny creature with no fixed shape. It is always different!",
+        "An amoeba is single-celled. It stretches out “little feet” (pseudopods) to move and to wrap around food."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_antibody",
+    "entityId": "ent_antibody",
+    "shape": "ybody",
+    "colors": {
+      "body": "#ffe0b0",
+      "accent": "#c4781b"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Ellenanyag (antitest) vagyok!",
+        "Az ellenanyag egy Y alakú kis molekula, ami „megfogja” az idegen dolgokat.",
+        "Az ellenanyag Y alakú fehérje. Mint egy kulcs a zárhoz, egy bizonyos idegen részecskéhez illeszkedik."
+      ],
+      "en": [
+        "Hi, I'm Antibody!",
+        "An antibody is a small Y-shaped molecule that “grabs” foreign things.",
+        "An antibody is a Y-shaped protein. Like a key to a lock, it fits one particular foreign particle."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_b_cell",
+    "entityId": "ent_b_cell",
+    "shape": "blob",
+    "colors": {
+      "body": "#d4e8ff",
+      "accent": "#3e78c4"
+    },
+    "lines": {
+      "hu": [
+        "Szia, B-sejt vagyok!",
+        "A B-sejt egy védő sejt, ami ellenanyagot gyárt. Megjegyzi, mit látott.",
+        "A B-sejt fehérvérsejt. Ha felismeri az idegen anyagot, ellenanyagot gyártó sejtté alakul."
+      ],
+      "en": [
+        "Hi, I'm B cell!",
+        "The B cell is a defending cell that makes antibodies. It remembers what it saw.",
+        "The B cell is a white blood cell. When it recognises a foreign substance, it turns into an antibody-making cell."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_bacillus_subtilis",
+    "entityId": "ent_bacillus_subtilis",
+    "shape": "rod",
+    "colors": {
+      "body": "#f5ddb0",
+      "accent": "#b07d27"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Szénabaktérium (Bacillus subtilis) vagyok!",
+        "A szénabaktérium egy pici pálcika a talajban. Ha nehéz idők jönnek, kis „páncélba” bújik.",
+        "A Bacillus subtilis talajlakó pálcika. Rossz körülmények közt spórává alakul, ami sokáig kibírja a szárazságot és a hőséget."
+      ],
+      "en": [
+        "Hi, I'm Hay bacillus (Bacillus subtilis)!",
+        "The hay bacillus is a tiny rod in the soil. When times get hard, it hides in a little “armour”.",
+        "Bacillus subtilis is a soil-dwelling rod. In bad conditions it turns into a spore that can survive drought and heat for a long time."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_bacteriophage",
+    "entityId": "ent_bacteriophage",
+    "shape": "phage",
+    "colors": {
+      "body": "#d8c9f5",
+      "accent": "#6d4fb5"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Bakteriofág vagyok!",
+        "A bakteriofág egy apró vírus, ami csak baktériumokat „látogat meg”.",
+        "A bakteriofág baktériumot fertőző vírus. Sok közülük olyan, mint egy kis holdraszálló: feje és lábai vannak."
+      ],
+      "en": [
+        "Hi, I'm Bacteriophage!",
+        "A bacteriophage is a tiny virus that only “visits” bacteria.",
+        "A bacteriophage is a virus that infects bacteria. Many look like a little lunar lander, with a head and legs."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_c_elegans",
+    "entityId": "ent_c_elegans",
+    "shape": "worm",
+    "colors": {
+      "body": "#f8e6c4",
+      "accent": "#b0873a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Fonálféreg (C. elegans) vagyok!",
+        "A C. elegans egy milliméteres, áttetsző kis féreg.",
+        "A C. elegans átlátszó, ezért mikroszkóp alatt a belseje is látszik."
+      ],
+      "en": [
+        "Hi, I'm Roundworm (C. elegans)!",
+        "C. elegans is a millimetre-long, see-through worm.",
+        "C. elegans is transparent, so you can see inside it under a microscope."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_chloroplast",
+    "entityId": "ent_chloroplast",
+    "shape": "bean",
+    "colors": {
+      "body": "#b6e6a8",
+      "accent": "#3f8f3a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Kloroplasztisz vagyok!",
+        "A kloroplasztisz zöld, pici „napelem” a levélben. A fényből ételt csinál.",
+        "A kloroplasztisz a növényi sejt zöld része. A klorofill nevű anyaga megfogja a fényt, így készül a cukor."
+      ],
+      "en": [
+        "Hi, I'm Chloroplast!",
+        "A chloroplast is a green, tiny “solar panel” in a leaf. It makes food from light.",
+        "The chloroplast is the green part of a plant cell. Its chlorophyll catches light, and that is how sugar is made."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_cyanobacteria",
+    "entityId": "ent_cyanobacteria",
+    "shape": "chain",
+    "colors": {
+      "body": "#a6e3d6",
+      "accent": "#2c8f80"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Cianobaktériumok vagyok!",
+        "A cianobaktériumok pici zöldeskék élőlények. A fényből „főznek” maguknak, és oxigént adnak a levegőnek.",
+        "A cianobaktériumok baktériumok, de a növényekhez hasonlóan fotoszintetizálnak. Régen kékzöld algának hívták őket."
+      ],
+      "en": [
+        "Hi, I'm Cyanobacteria!",
+        "Cyanobacteria are tiny blue-green living things. They “cook” with light and give oxygen to the air.",
+        "Cyanobacteria are bacteria, but like plants they photosynthesise. They used to be called blue-green algae."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_daphnia",
+    "entityId": "ent_daphnia",
+    "shape": "bug",
+    "colors": {
+      "body": "#e4f1f5",
+      "accent": "#4c8fa8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Vízibolha (Daphnia) vagyok!",
+        "A vízibolha egy pici, átlátszó állatka a tóban. Szinte átlát rajta az ember.",
+        "A Daphnia testén átlátszik a szív és a bél. A szíve szemmel is láthatóan, nagyon gyorsan ver."
+      ],
+      "en": [
+        "Hi, I'm Water flea (Daphnia)!",
+        "The water flea is a tiny, see-through animal in the pond. You can almost see through it.",
+        "You can see the heart and gut through the body of Daphnia. Its heart visibly beats very fast."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_diatoms",
+    "entityId": "ent_diatoms",
+    "shape": "sphere",
+    "colors": {
+      "body": "#f3e3a0",
+      "accent": "#a88b1d"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Kovamoszat vagyok!",
+        "A kovamoszat pici, üvegházban élő lény: üvegszerű dobozban lakik.",
+        "A kovamoszatok egysejtű algák. Sejtjüket kovasavas (szilícium-dioxidos) héj védi, amely gyönyörű mintázatú."
+      ],
+      "en": [
+        "Hi, I'm Diatoms!",
+        "A diatom is a tiny creature living in a glass-like box.",
+        "Diatoms are single-celled algae. A shell made of silica protects the cell, and it has beautiful patterns."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_dinoflagellates",
+    "entityId": "ent_dinoflagellates",
+    "shape": "star",
+    "colors": {
+      "body": "#ffc9b0",
+      "accent": "#c4502a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Dinoflagellátumok (ostoros moszatok) vagyok!",
+        "A dinoflagellátumok pici, ostoros úszók a tengerben. Egyesek éjszaka kéken világítanak.",
+        "A dinoflagellátumok két ostorral forognak a vízben. Egyes fajok a vízben mozgatva fénylenek, ez a „tengeri szikrázás”."
+      ],
+      "en": [
+        "Hi, I'm Dinoflagellates!",
+        "Dinoflagellates are tiny flagellated swimmers in the sea. Some glow blue at night.",
+        "Dinoflagellates spin through the water with two flagella. Some species glow when the water is disturbed, the “sea sparkle”."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_dna",
+    "entityId": "ent_dna",
+    "shape": "helix",
+    "colors": {
+      "body": "#bfe0f7",
+      "accent": "#2f6fa8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, DNS vagyok!",
+        "A DNS egy hosszú, csavart létra a sejtben. Elmondja, milyen leszel.",
+        "A DNS apró utasításkönyv a sejtben. Négy „betűből” áll, és ebből készül minden: a szemed színe is."
+      ],
+      "en": [
+        "Hi, I'm DNA!",
+        "DNA is a long, twisted ladder in the cell. It tells how you will be.",
+        "DNA is a tiny instruction book in the cell. It has four “letters” and everything is built from it: even your eye colour."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_dust_mite",
+    "entityId": "ent_dust_mite",
+    "shape": "bug",
+    "colors": {
+      "body": "#e9dccb",
+      "accent": "#8a6a44"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Poratka vagyok!",
+        "A poratka egy aprócska lény a porban. Nyolc lába van, mint a pókoknak.",
+        "A poratka a pókok rokona, de olyan kicsi, hogy szabad szemmel alig látszik. A házi porban él."
+      ],
+      "en": [
+        "Hi, I'm House dust mite!",
+        "A dust mite is a tiny creature in dust. It has eight legs, like spiders.",
+        "A dust mite is a relative of spiders, but so small it is barely visible. It lives in house dust."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_euglena",
+    "entityId": "ent_euglena",
+    "shape": "slipper",
+    "colors": {
+      "body": "#b5e69c",
+      "accent": "#3d8f2e"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Euglena vagyok!",
+        "Az Euglena egy zöld, úszó pici élőlény. Nap felé fordul!",
+        "Az Euglena egyszerre kicsit növény és kicsit állat: zöld, mint a növények, de úszik, mint az állatok."
+      ],
+      "en": [
+        "Hi, I'm Euglena!",
+        "Euglena is a green, swimming tiny creature. It turns toward the sun!",
+        "Euglena is a bit like a plant and a bit like an animal: green like plants, but it swims like animals."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_methanogenic_archaea",
+    "entityId": "ent_methanogenic_archaea",
+    "shape": "sphere",
+    "colors": {
+      "body": "#f2c6e0",
+      "accent": "#a8458a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Metanogén archeák vagyok!",
+        "Ezek az élőlények oxigén nélkül élnek, és „böfögnek” egy különleges gázt.",
+        "A metanogének az archeák közé tartoznak, ami a baktériumoktól külön ág. Metánt termelnek."
+      ],
+      "en": [
+        "Hi, I'm Methanogenic archaea!",
+        "These living things live without oxygen and “burp” a special gas.",
+        "Methanogens are archaea, a branch separate from bacteria. They produce methane."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_mitochondrion",
+    "entityId": "ent_mitochondrion",
+    "shape": "bean",
+    "colors": {
+      "body": "#ffc9a3",
+      "accent": "#c5632a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Mitokondrium vagyok!",
+        "A mitokondrium a sejt kis „erőműve”. Energiát csinál a sejtnek.",
+        "A mitokondrium a sejt energiatermelő része. Az elfogyasztott ételből készít energiát, amit a sejt használni tud."
+      ],
+      "en": [
+        "Hi, I'm Mitochondrion!",
+        "The mitochondrion is the cell's little “power plant”. It makes energy for the cell.",
+        "The mitochondrion is the cell's energy-producing part. It turns the food you eat into energy the cell can use."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_neutrophil",
+    "entityId": "ent_neutrophil",
+    "shape": "blob",
+    "colors": {
+      "body": "#e2d2f7",
+      "accent": "#7a4fb5"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Neutrofil granulocita vagyok!",
+        "A neutrofil egy gyors őrszem-sejt a vérben. Ha baj van, rohan oda.",
+        "A neutrofil fehérvérsejt: a szervezet gyors védekezője. Bekebelezi az idegen részecskéket."
+      ],
+      "en": [
+        "Hi, I'm Neutrophil!",
+        "The neutrophil is a quick sentry cell in the blood. When there is trouble, it hurries there.",
+        "The neutrophil is a white blood cell: the body’s fast responder. It engulfs foreign particles."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_paramecium",
+    "entityId": "ent_paramecium",
+    "shape": "slipper",
+    "colors": {
+      "body": "#e3e0f7",
+      "accent": "#6a62b8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Papucsállatka (Paramecium) vagyok!",
+        "A papucsállatka egy papucs alakú pici lény. Ezernyi apró szőrével úszik.",
+        "A Paramecium egysejtű, testét apró csillók borítják. A csillókkal úszik, és a táplálékot is a szájnyílása felé söpri."
+      ],
+      "en": [
+        "Hi, I'm Paramecium!",
+        "A paramecium is a tiny slipper-shaped creature. It swims with thousands of tiny hairs.",
+        "A Paramecium is single-celled and covered with tiny cilia. It swims with them and sweeps food toward its mouth groove."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_penicillium",
+    "entityId": "ent_penicillium",
+    "shape": "tree",
+    "colors": {
+      "body": "#bfe6df",
+      "accent": "#2f8a7b"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Ecsetpenész (Penicillium) vagyok!",
+        "A penész apró gomba. A régi kenyéren néha kékes-zöld foltokat csinál.",
+        "A Penicillium egy penészgomba. Hosszú fonalakból áll, és apró spórákat ereszt a levegőbe."
+      ],
+      "en": [
+        "Hi, I'm Penicillium mould!",
+        "Mould is a tiny fungus. On old bread it sometimes makes blue-green spots.",
+        "Penicillium is a mould. It is made of long threads and releases tiny spores into the air."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_pollen",
+    "entityId": "ent_pollen",
+    "shape": "spiky",
+    "colors": {
+      "body": "#ffe27a",
+      "accent": "#c28a00"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Pollen vagyok!",
+        "A pollen virágpor: pici szemcsék, amiket a méhek és a szél visz.",
+        "A pollenszemek a növények hím sejtjeit védik. A növényfajok pollenjei más-más alakúak, szinte olyanok, mint az ujjlenyomat."
+      ],
+      "en": [
+        "Hi, I'm Pollen grain!",
+        "Pollen is flower dust: tiny grains carried by bees and wind.",
+        "Pollen grains protect the male cells of plants. Each plant species has its own shape of pollen, almost like a fingerprint."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_rhizopus",
+    "entityId": "ent_rhizopus",
+    "shape": "tree",
+    "colors": {
+      "body": "#e8e0d4",
+      "accent": "#6d6252"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Kenyérpenész (Rhizopus) vagyok!",
+        "A kenyérpenész pici gombafonalakból áll. A fehér szőrös bevonat a penész „teste”.",
+        "A Rhizopus fonalakkal belenő a táplálékba, és fekete pontokat (spóratartókat) hoz létre, amikből spórák szállnak a levegőbe."
+      ],
+      "en": [
+        "Hi, I'm Bread mould (Rhizopus)!",
+        "Bread mould is made of tiny fungal threads. The white fuzzy coat is the mould’s “body”.",
+        "Rhizopus grows threads into its food and forms black dots (sporangia) from which spores float into the air."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_rotifer",
+    "entityId": "ent_rotifer",
+    "shape": "bug",
+    "colors": {
+      "body": "#d4ecf3",
+      "accent": "#3d8aa5"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Kerekesféreg vagyok!",
+        "A kerekesféreg pici állat, a szája körül kis „kerekek” forognak.",
+        "A kerekesféreg többsejtű állat, mégis alig fél milliméteres. A száj körüli csillók kerékként forognak, és táplálékot hoznak neki."
+      ],
+      "en": [
+        "Hi, I'm Rotifer!",
+        "A rotifer is a tiny animal with little “wheels” turning around its mouth.",
+        "A rotifer is a multicellular animal yet barely half a millimetre long. The cilia around its mouth turn like a wheel and bring it food."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_sars_cov_2",
+    "entityId": "ent_sars_cov_2",
+    "shape": "virus",
+    "colors": {
+      "body": "#f7c7c0",
+      "accent": "#b5483c"
+    },
+    "lines": {
+      "hu": [
+        "Szia, SARS-CoV-2 vagyok!",
+        "Ez a vírus is csak egy pici csomag. Nem látjuk, de a tudósok sok mindent megtudtak róla.",
+        "A SARS-CoV-2 egy koronavírus, kb. 100 nanométeres."
+      ],
+      "en": [
+        "Hi, I'm SARS-CoV-2!",
+        "This virus is also just a tiny package. We cannot see it, but scientists have learned a lot about it.",
+        "SARS-CoV-2 is a coronavirus, about 100 nanometres across. Its name comes from the spike proteins that look like a crown."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_spirogyra",
+    "entityId": "ent_spirogyra",
+    "shape": "helix",
+    "colors": {
+      "body": "#c3ecb5",
+      "accent": "#3a9a3d"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Spirogyra (fonalas zöldmoszat) vagyok!",
+        "A Spirogyra zöld szálakból álló moszat a tóban. Mikroszkóp alatt olyan, mintha spirális zöld szalag tekeredne benne.",
+        "A Spirogyra sejtjei hosszú fonalba kapcsolódnak. Minden sejtben spirálisan csavarodó kloroplasztisz látható."
+      ],
+      "en": [
+        "Hi, I'm Spirogyra (filamentous green alga)!",
+        "Spirogyra is an alga of green threads in the pond. Under a microscope it looks as if a green spiral ribbon coils inside.",
+        "The cells of Spirogyra link into a long filament. In each cell a spiral chloroplast is visible."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_springtail",
+    "entityId": "ent_springtail",
+    "shape": "bug",
+    "colors": {
+      "body": "#cfd9e8",
+      "accent": "#56688a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Ugróvillás vagyok!",
+        "Az ugróvillás egy pici állat, ami nagyot ugrik egy kis „villával” a hasa alatt.",
+        "Az ugróvillás rovarszerű, de nem igazi rovar. Farok-villájával elpattintja magát, ha veszély van."
+      ],
+      "en": [
+        "Hi, I'm Springtail!",
+        "A springtail is a tiny animal that jumps with a little “fork” under its belly.",
+        "A springtail looks insect-like but is not a true insect. It flicks itself away with its tail fork when in danger."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_stentor",
+    "entityId": "ent_stentor",
+    "shape": "slipper",
+    "colors": {
+      "body": "#cfe0ff",
+      "accent": "#4b6fc0"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Trombitaállatka (Stentor) vagyok!",
+        "A trombitaállatka egy trombita alakú egysejtű. Ha megzavarják, összehúzódik.",
+        "A Stentor egyetlen sejt, mégis akár milliméteres is lehet. Csillókoszorúval hajtja a táplálékot a „trombita” nyílása felé."
+      ],
+      "en": [
+        "Hi, I'm Trumpet animalcule (Stentor)!",
+        "The trumpet animalcule is a trumpet-shaped single cell. If disturbed, it curls up.",
+        "Stentor is a single cell yet can be a millimetre long. A crown of cilia drives food toward the “trumpet” opening."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_streptococcus_thermophilus",
+    "entityId": "ent_streptococcus_thermophilus",
+    "shape": "chain",
+    "colors": {
+      "body": "#fbe3ef",
+      "accent": "#c06590"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Joghurtbaktérium (Streptococcus thermophilus) vagyok!",
+        "A joghurt apró segítői közé tartozik: tejcukrot esznek, és ettől lesz a tej savanykás.",
+        "A joghurtban gömb alakú baktériumok élnek, láncokban. Tejcukorból tejsavat csinálnak, ettől sűrűsödik a tej."
+      ],
+      "en": [
+        "Hi, I'm Yoghurt bacterium (Streptococcus thermophilus)!",
+        "It is one of the yoghurt’s tiny helpers: it eats milk sugar, and that makes milk tangy.",
+        "Yoghurt contains round bacteria in chains. They turn milk sugar into lactic acid, which thickens the milk."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_streptomyces",
+    "entityId": "ent_streptomyces",
+    "shape": "tree",
+    "colors": {
+      "body": "#d9cfa8",
+      "accent": "#7a6a2a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Streptomyces (talajbaktérium) vagyok!",
+        "A Streptomyces talajban élő, fonalas baktérium. A friss föld illata részben tőle van.",
+        "A Streptomyces gombaszerű fonalakat növeszt a talajban, és spórákat képez. A földszag egyik forrása."
+      ],
+      "en": [
+        "Hi, I'm Streptomyces (soil bacterium)!",
+        "Streptomyces is a filamentous soil bacterium. The smell of fresh earth is partly from it.",
+        "Streptomyces grows fungus-like filaments in soil and forms spores. It is one source of earth smell."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_t_cell",
+    "entityId": "ent_t_cell",
+    "shape": "blob",
+    "colors": {
+      "body": "#ffd9e8",
+      "accent": "#c04a82"
+    },
+    "lines": {
+      "hu": [
+        "Szia, T-sejt vagyok!",
+        "A T-sejt egy okos őrszem a testedben. Megjegyzi, mit kell elkapni.",
+        "A T-sejt a fehérvérsejtek egyik típusa. Az immunrendszer „emlékező” katonája és vezénylője."
+      ],
+      "en": [
+        "Hi, I'm T cell!",
+        "A T cell is a clever guard in your body. It remembers what needs catching.",
+        "A T cell is a type of white blood cell. It is the immune system's “remembering” soldier and conductor."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_volvox",
+    "entityId": "ent_volvox",
+    "shape": "sphere",
+    "colors": {
+      "body": "#b9ecb0",
+      "accent": "#3e9a43"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Volvox vagyok!",
+        "A Volvox egy kerek zöld golyó, amely sok pici ostoros sejtből áll, és együtt gurul.",
+        "A Volvox egy gömb alakú telep: sok száz-ezer apró sejt dolgozik együtt, és közösen úsznak a fény felé."
+      ],
+      "en": [
+        "Hi, I'm Volvox!",
+        "Volvox is a round green ball made of many tiny flagellated cells that roll together.",
+        "Volvox is a spherical colony: hundreds to thousands of tiny cells work together and swim toward the light."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
+  },
+  {
+    "id": "char_vorticella",
+    "entityId": "ent_vorticella",
+    "shape": "bell",
+    "colors": {
+      "body": "#d9eef5",
+      "accent": "#3f8aa8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Harangállatka (Vorticella) vagyok!",
+        "A Vorticella egy kis harang, ami egy rugós száron áll. Ha megijed, a szár összecsavarodik.",
+        "A harangállatka egyetlen sejt. A szára hirtelen összehúzódik, majd lassan újra kinyúlik."
+      ],
+      "en": [
+        "Hi, I'm Bell animalcule (Vorticella)!",
+        "Vorticella is a little bell on a springy stalk. When startled, the stalk coils up.",
+        "The bell animalcule is a single cell. Its stalk contracts suddenly and then slowly extends again."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
+      "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
+    }
   }
 ]

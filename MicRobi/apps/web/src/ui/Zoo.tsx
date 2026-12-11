@@ -39,7 +39,7 @@ export function Zoo({ id }: { id?: string }) {
           const e = entityById(c.entityId);
           return (
             <button key={c.id} type="button" aria-pressed={c.id === curId} onClick={() => { setCurId(c.id); setState('idle'); setLine(''); }}>
-              {e?.name[lang] ?? c.id}
+              <Creature character={c} state="idle" size={28} title="" decorative /> {e?.name[lang] ?? c.id}
             </button>
           );
         })}

@@ -114,5 +114,6 @@
     "status": "draft",
     "lastVerified": null,
     "contentVersion": "0.2.0"
-  }
+  },
+  "characterId": "char_diatoms"
 }

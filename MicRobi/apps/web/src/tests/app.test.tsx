@@ -139,7 +139,7 @@ describe('App (vertical slice)', () => {
     render(<App storage={mem()} />);
     await user.click(screen.getByRole('link', { name: 'MicroZoo' }));
     await user.click(screen.getByRole('button', { name: 'Táncol' }));
-    expect(document.querySelector('svg.creature')).toHaveClass('st-dancing');
+    expect(document.querySelector('.stage svg.creature')).toHaveClass('st-dancing');
     await user.click(screen.getByRole('button', { name: 'Megszólaltatás' }));
     expect(screen.getByRole('status', { name: '' })).toBeDefined();
     expect(screen.getByText(/Mesés elem/)).toBeInTheDocument();

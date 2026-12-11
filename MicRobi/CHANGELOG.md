@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 – grafikai frissítés
+- Új karakterrajzok: gradiens-árnyalás, fényfolt, pír, árnyék; 13 új alak (papucs, gömb, féreg, lánc, hifa, spirál, Y, bab, tüskés, ízeltlábú, ostoros, fág, harang)
+- Mind a 38 adatlaphoz saját karakter (MicroZoo, MicroDex miniatűrök)
+- Új logó és ikon, hős-háttér a kezdőlapon, téma-specifikus háttérminták, kártya-animációk (reduced-motion tiszteletben tartva)
+- Javítva: a MicroZoo a hash-ban kapott karaktert is megnyitja
+- 118 teszt, axe 0 találat
+
 ## 0.6.0
 - Új: MicroQuest (12 küldetés, 3 ágú készségfa, a haladás a mentésből számolódik, időzítő és büntetés nélkül)
 - Új: nyomtatható kártyák (minden adatlaphoz, nyomtatási stílussal)

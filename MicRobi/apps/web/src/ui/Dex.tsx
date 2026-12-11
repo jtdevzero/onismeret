@@ -48,6 +48,7 @@ function List() {
           {found.map((e) => (
             <li key={e.id}>
               <a className="card" href={href('dex', e.slug)}>
+                {e.characterId && characterById(e.characterId) && <span className="thumb"><Creature character={characterById(e.characterId)!} state="idle" size={72} title="" decorative /></span>}
                 <strong>{e.name[save.lang]}</strong>
                 <em>{e.scientificName}</em>
                 <span>

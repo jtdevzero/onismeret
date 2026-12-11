@@ -9,6 +9,7 @@ import { Settings } from './ui/Settings';
 import { Compare } from './ui/Compare';
 import { Scope } from './scope/Scope';
 import { Lab } from './lab/Lab';
+import { Logo } from './ui/Art';
 import { Cards } from './ui/Cards';
 import { Quest } from './ui/Quest';
 import { Academy } from './ui/Academy';
@@ -40,7 +41,7 @@ function Shell() {
     <>
       <a className="skip" href="#main">{t('skip')}</a>
       <header className="top">
-        <a className="brand" href={href('home')}>{t('appName')}</a>
+        <a className="brand" href={href('home')}><Logo /> <span>{t('appName')}</span></a>
         <nav aria-label="Main">
           <ul>
             {NAV.map((n) => (
@@ -54,7 +55,7 @@ function Shell() {
       <main id="main" tabIndex={-1}>
         {route.page === 'home' && <Home />}
         {route.page === 'dex' && <Dex slug={route.arg} />}
-        {route.page === 'zoo' && <Zoo id={route.arg} />}
+        {route.page === 'zoo' && <Zoo key={route.arg ?? ''} id={route.arg} />}
         {route.page === 'zoom' && <Zoom />}
         {route.page === 'quiz' && <Quiz />}
         {route.page === 'scope' && <Scope />}
