@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+- Új: sötét mód (automatikus / világos / sötét; Wonder és Science téma), axe 0 találat mind az 5 kombinációra
+- Új: MicroAcademy (5 tanulási útvonal, a haladás a mentésből számolódik), Daily Wonder a kezdőlapon (determinisztikus, nincs követés)
+- Új: 8 új entitás (összesen 32): szénabaktérium, joghurtbaktérium, trombitaállatka, vízibolha, C. elegans, neutrofil, ellenanyag; mind draft
+- 110 teszt
+
 ## 0.4.0
 - Új: MicroLab 15 téma (8 új absztrakt modell: sejtosztódás, sejtszerkezet, fermentáció, kézhigiénia, szelekció, közösségi diverzitás, tápanyagkörforgás, kristályképződés + két átirányítás)
 - Új: Immune Nexus (lépésenkénti immunválasz, ellenanyag-görbe, oltási elv), MicroStories (6 elágazó mese, mese/tény külön jelölve), MiniQuiz

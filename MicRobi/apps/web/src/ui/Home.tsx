@@ -3,6 +3,7 @@ import { rankForXp, nextRank } from '../core/progress';
 import { PLANNED_MODULES, type MsgKey } from '../i18n';
 import { useStore } from '../core/store';
 import { Creature } from '../characters/Creature';
+import { dailyIndex } from '../core/daily';
 import { href } from './useHashRoute';
 
 const MODULES: { page: string; key: MsgKey; desc: MsgKey }[] = [
@@ -13,6 +14,7 @@ const MODULES: { page: string; key: MsgKey; desc: MsgKey }[] = [
   { page: 'lab', key: 'nav.lab', desc: 'mod.lab' },
   { page: 'immune', key: 'nav.immune', desc: 'mod.immune' },
   { page: 'stories', key: 'nav.stories', desc: 'mod.stories' },
+  { page: 'academy', key: 'nav.academy', desc: 'mod.academy' },
   { page: 'quiz', key: 'nav.quiz', desc: 'mod.quiz' },
   { page: 'settings', key: 'nav.settings', desc: 'mod.settings' },
 ];
@@ -21,6 +23,8 @@ export function Home() {
   const { t, save } = useStore();
   const rank = rankForXp(save.xp);
   const nxt = nextRank(save.xp);
+  const daily = entities[dailyIndex(new Date(), entities.length)];
+  const dailyFact = daily?.facts.find((f) => f.kind === 'fact');
   return (
     <section aria-labelledby="home-h">
       <h1 id="home-h">{t('tagline')}</h1>
@@ -41,6 +45,13 @@ export function Home() {
           );
         })}
       </ul>
+
+      {daily && dailyFact && (
+        <aside className="daily" aria-labelledby="daily-h" data-testid="daily">
+          <h2 id="daily-h">{t('home.daily')}</h2>
+          <p><span className="badge kind-fact">{save.lang === 'hu' ? 'Tudomány' : 'Science'}</span> <strong><a href={href('dex', daily.slug)}>{daily.name[save.lang]}</a></strong>: {dailyFact.text[save.lang]}</p>
+        </aside>
+      )}
 
       <dl className="stats">
         <div><dt>{t('home.xp')}</dt><dd>{save.xp}</dd></div>

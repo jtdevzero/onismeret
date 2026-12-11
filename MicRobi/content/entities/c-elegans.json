@@ -1,0 +1,118 @@
+{
+  "id": "ent_c_elegans",
+  "slug": "c-elegans",
+  "type": "organism",
+  "category": "microscopic-animals",
+  "name": {
+    "hu": "Fonálféreg (C. elegans)",
+    "en": "Roundworm (C. elegans)"
+  },
+  "scientificName": "Caenorhabditis elegans",
+  "synonyms": {
+    "hu": [
+      "fonálféreg"
+    ],
+    "en": [
+      "nematode",
+      "roundworm"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "kingdom",
+      "name": "Animalia"
+    },
+    {
+      "rank": "phylum",
+      "name": "Nematoda"
+    },
+    {
+      "rank": "genus",
+      "name": "Caenorhabditis"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.001,
+    "max": 0.0013,
+    "dimension": {
+      "hu": "felnőtt hossz",
+      "en": "adult length"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj és korhadó növényi anyag; laboratóriumi modellállat.",
+    "en": "Soil and decaying plant material; a laboratory model animal."
+  },
+  "ecologicalRole": {
+    "hu": "Talajban élő, baktériumokkal táplálkozó apró féreg.",
+    "en": "A tiny soil worm that feeds on bacteria."
+  },
+  "humanRelevance": {
+    "hu": "A biológiai kutatás egyik legfontosabb modellállata; emberre nem veszélyes. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "One of the most important model animals in biology; it is not dangerous to humans. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A C. elegans egy milliméteres, áttetsző kis féreg. Tudósok sokat tanultak róla.",
+      "en": "C. elegans is a millimetre-long, see-through worm. Scientists have learned a lot from it."
+    },
+    "junior": {
+      "hu": "A C. elegans átlátszó, ezért mikroszkóp alatt a belseje is látszik. Gyorsan nő és szaporodik, ezért kutatásra kiváló.",
+      "en": "C. elegans is transparent, so you can see inside it under a microscope. It grows and reproduces quickly, which makes it excellent for research."
+    },
+    "young": {
+      "hu": "A felnőtt C. elegans testében 959 testi sejt van (hermafrodita). A sejtek fejlődése nyomon követhető volt az első sejttől, ezzel úttörő eredmények születtek.",
+      "en": "An adult C. elegans hermaphrodite has 959 somatic cells. Development could be traced cell by cell from the first cell, leading to pioneering results."
+    },
+    "adult": {
+      "hu": "A C. elegans az első olyan állat, amelynek teljes genomját (1998) és idegrendszeri kapcsolati térképét megállapították. Az RNS-interferencia felfedezésében is szerepet játszott.",
+      "en": "C. elegans was the first animal to have its complete genome (1998) and nervous-system wiring map determined. It also played a role in discovering RNA interference."
+    },
+    "expert": {
+      "hu": "Genomja kb. 100 millió bázispár. Idegrendszere 302 neuronból áll (hermafrodita). Az átlátszó test lehetővé teszi az élő sejtek fluoreszcens követését.",
+      "en": "Its genome is about 100 million base pairs. Its nervous system has 302 neurons (hermaphrodite). The transparent body allows fluorescent tracking of living cells."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A fonálférgek (Nematoda) gyakori, sokféle állatcsoport.",
+        "en": "Roundworms (Nematoda) are a common and diverse animal group."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Modellszervezetek segítenek az általános biológiai folyamatok megértésében.",
+        "en": "Model organisms help us understand general biological processes."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A sejt- és neuronszám a hermafrodita egyedre vonatkozik.",
+    "en": "Cell and neuron counts refer to the hermaphrodite."
+  },
+  "related": [
+    "ent_dna"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

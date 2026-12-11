@@ -111,3 +111,32 @@ describe('color mode', () => {
     expect(sanitize({ ...defaultSave(), mode: 'neon' })!.mode).toBe('auto');
   });
 });
+
+import { paths, pathProgress, stepDone } from '../core/academy';
+import { dailyIndex } from '../core/daily';
+import { SIM_TEXTS } from '../lab/texts';
+describe('academy and daily', () => {
+  it('every path step points at real content and progress is derived', () => {
+    expect(paths.length).toBeGreaterThanOrEqual(5);
+    for (const p of paths) for (const s of p.steps) {
+      if (s.type === 'entity') expect(entityById(s.ref), s.ref).toBeDefined();
+      if (s.type === 'story') expect(stories.find((x) => x.id === s.ref), s.ref).toBeDefined();
+      if (s.type === 'lab') expect(SIM_TEXTS.find((x) => x.id === s.ref), s.ref).toBeDefined();
+    }
+    const save = defaultSave();
+    expect(pathProgress(paths[0]!, save).done).toBe(0);
+    save.discovered = ['ent_escherichia_coli'];
+    save.quizBest = { lab_division_0: 5 };
+    expect(stepDone({ type: 'entity', ref: 'ent_escherichia_coli' }, save)).toBe(true);
+    expect(stepDone({ type: 'lab', ref: 'division' }, save)).toBe(true);
+    expect(stepDone({ type: 'immune', ref: '0' }, save)).toBe(false);
+    expect(pathProgress(paths[0]!, save).done).toBe(2);
+  });
+  it('daily index is stable within a day and in range', () => {
+    const d = new Date(2026, 5, 1, 3);
+    expect(dailyIndex(d, 25)).toBe(dailyIndex(new Date(2026, 5, 1, 22), 25));
+    expect(dailyIndex(d, 25)).toBeGreaterThanOrEqual(0);
+    expect(dailyIndex(d, 25)).toBeLessThan(25);
+    expect(dailyIndex(d, 0)).toBe(0);
+  });
+});

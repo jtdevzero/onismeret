@@ -1,0 +1,114 @@
+{
+  "id": "ent_neutrophil",
+  "slug": "neutrophil",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "Neutrofil granulocita",
+    "en": "Neutrophil"
+  },
+  "scientificName": "Neutrophilic granulocyte",
+  "synonyms": {
+    "hu": [
+      "neutrofil"
+    ],
+    "en": [
+      "neutrophil"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "group",
+      "name": "Fehérvérsejtek"
+    },
+    {
+      "rank": "group",
+      "name": "Granulociták"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 1.2e-05,
+    "dimension": {
+      "hu": "sejtátmérő",
+      "en": "cell diameter"
+    }
+  },
+  "habitat": {
+    "hu": "A véráramban kering, és szükség esetén a szövetekbe vándorol.",
+    "en": "Circulates in the blood and migrates into tissues when needed."
+  },
+  "ecologicalRole": {
+    "hu": "A legnagyobb számú fehérvérsejt-típus; első védvonalként gyorsan a gyulladás helyére érkezik.",
+    "en": "The most numerous white-blood-cell type; it arrives quickly at the site of inflammation as a first line of defence."
+  },
+  "humanRelevance": {
+    "hu": "A gyulladásos folyamatok fontos szereplője. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "An important player in inflammation. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A neutrofil egy gyors őrszem-sejt a vérben. Ha baj van, rohan oda.",
+      "en": "The neutrophil is a quick sentry cell in the blood. When there is trouble, it hurries there."
+    },
+    "junior": {
+      "hu": "A neutrofil fehérvérsejt: a szervezet gyors védekezője. Bekebelezi az idegen részecskéket.",
+      "en": "The neutrophil is a white blood cell: the body’s fast responder. It engulfs foreign particles."
+    },
+    "young": {
+      "hu": "A neutrofilek a legnagyobb számban előforduló fehérvérsejtek az emberben. Magjuk több (általában 3–5) lebenyből áll. Fagocitózissal és enzimeikkel védekeznek.",
+      "en": "Neutrophils are the most numerous white blood cells in humans. Their nucleus has several (usually 3–5) lobes. They defend by phagocytosis and with their enzymes."
+    },
+    "adult": {
+      "hu": "A neutrofilek kemotaxissal követik a gyulladás jeleit, és hálószerű szerkezeteket (NET) is kibocsáthatnak. Élettartamuk rövid, órák-napok.",
+      "en": "Neutrophils follow inflammatory signals by chemotaxis and can also release net-like structures (NETs). Their lifespan is short, hours to days."
+    },
+    "expert": {
+      "hu": "A neutrofilek a veleszületett immunitás sejtjei. Számuk a vérképben a gyulladás és fertőzés jele lehet, de ez orvosi értékelést igényel.",
+      "en": "Neutrophils are cells of innate immunity. Their number in a blood count can reflect inflammation or infection, but this needs medical interpretation."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A neutrofilek fagocitálnak, és a veleszületett immunválasz részei.",
+        "en": "Neutrophils phagocytose and are part of the innate immune response."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A fehérvérsejtek a szervezet védelmét szolgálják.",
+        "en": "White blood cells serve the body’s defence."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A sejtméret a vérkenetben és az élő állapotban kissé eltér.",
+    "en": "Cell size differs slightly between a blood smear and the living state."
+  },
+  "related": [
+    "ent_macrophage",
+    "ent_t_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

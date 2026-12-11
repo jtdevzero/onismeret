@@ -118,3 +118,5 @@ fieldset { border: 2px solid var(--line); border-radius: var(--radius); margin: 
 [data-mode="dark"]:not([data-theme="nexus"]) .kind-fiction, [data-mode="dark"]:not([data-theme="nexus"]) .kind-hypothesis { background: #3a2f12; color: #ffd58a; }
 [data-mode="dark"]:not([data-theme="nexus"]) .review-approved, [data-mode="dark"] .opt.right { background: #12392b; color: #8df0b8; }
 [data-mode="dark"] .opt.wrong { background: #4a1c19; color: #ffc9c4; }
+.daily { border: 2px solid var(--line); border-radius: var(--radius); padding: 4px 16px; background: var(--surface); margin: 16px 0; }
+.steps li { margin: 8px 0; } progress { width: 100%; max-width: 420px; height: 14px; }

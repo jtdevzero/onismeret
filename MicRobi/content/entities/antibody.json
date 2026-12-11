@@ -1,0 +1,106 @@
+{
+  "id": "ent_antibody",
+  "slug": "antibody",
+  "type": "molecule",
+  "category": "molecules-dna",
+  "name": {
+    "hu": "Ellenanyag (antitest)",
+    "en": "Antibody"
+  },
+  "scientificName": "Immunoglobulin",
+  "synonyms": {
+    "hu": [
+      "antitest",
+      "immunglobulin"
+    ],
+    "en": [
+      "immunoglobulin"
+    ]
+  },
+  "taxonomy": [],
+  "sizeMeters": {
+    "min": 1e-08,
+    "max": 1.5e-08,
+    "dimension": {
+      "hu": "molekulaméret (IgG)",
+      "en": "molecule size (IgG)"
+    }
+  },
+  "habitat": {
+    "hu": "A vérplazmában és a nyálkahártyák váladékaiban található.",
+    "en": "Found in blood plasma and mucosal secretions."
+  },
+  "ecologicalRole": {
+    "hu": "Specifikusan kötődik egy idegen molekulához, és jelzi a védekező sejteknek, hogy távolítsák el.",
+    "en": "Binds specifically to a foreign molecule and signals defending cells to remove it."
+  },
+  "humanRelevance": {
+    "hu": "Az oltások és a fertőzések ellenanyag-választ válthatnak ki; konkrét értékeléshez orvos kell. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Vaccines and infections can trigger antibody responses; a doctor is needed for any concrete interpretation. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az ellenanyag egy Y alakú kis molekula, ami „megfogja” az idegen dolgokat.",
+      "en": "An antibody is a small Y-shaped molecule that “grabs” foreign things."
+    },
+    "junior": {
+      "hu": "Az ellenanyag Y alakú fehérje. Mint egy kulcs a zárhoz, egy bizonyos idegen részecskéhez illeszkedik.",
+      "en": "An antibody is a Y-shaped protein. Like a key to a lock, it fits one particular foreign particle."
+    },
+    "young": {
+      "hu": "Az ellenanyagot a B-sejtek (plazmasejtek) termelik. Az Y két karja köti az antigént; a szár a többi immunsejtet hívja. Az Immune Nexus oldalon a görbéjük is megnézhető.",
+      "en": "Antibodies are produced by B cells (plasma cells). The two arms of the Y bind the antigen; the stem calls other immune cells. Their curve can be viewed on the Immune Nexus page."
+    },
+    "adult": {
+      "hu": "Az IgG a legtöbb ellenanyag-típus a vérben. A második találkozás gyorsabb és erősebb ellenanyagválaszt ad, mert memóriasejtek alakultak ki.",
+      "en": "IgG is the most abundant antibody type in the blood. A second encounter gives a faster and stronger antibody response because memory cells have formed."
+    },
+    "expert": {
+      "hu": "Az ellenanyagok variábilis régiója rendkívüli sokféleséget tesz lehetővé a génátrendeződés révén; a tömeg kb. 150 kDa (IgG).",
+      "en": "The variable region allows extraordinary diversity through gene rearrangement; mass is about 150 kDa (IgG)."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az ellenanyagok az antigénekhez kötődő fehérjék.",
+        "en": "Antibodies are proteins that bind antigens."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A B-sejtek termelik az ellenanyagokat.",
+        "en": "B cells produce antibodies."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret az IgG molekulára vonatkozik; más típusok nagyobbak.",
+    "en": "The size refers to the IgG molecule; other types are larger."
+  },
+  "related": [
+    "ent_t_cell",
+    "ent_macrophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}
