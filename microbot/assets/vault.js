@@ -1,0 +1,6 @@
+"use strict";
+globalThis.MicrobotVault=Object.freeze({
+ async encrypt(text,password){if(password.length<12)throw Error("Legalább 12 karakteres jelszó szükséges.");const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const key=await this.derive(password,salt);const data=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(text));return {version:1,salt:Array.from(salt),iv:Array.from(iv),data:Array.from(new Uint8Array(data))}},
+ async derive(password,salt){const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])},
+ async decrypt(record,password){if(record.version!==1)throw Error("Ismeretlen formátum");const key=await this.derive(password,new Uint8Array(record.salt));return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(record.iv)},key,new Uint8Array(record.data)))}
+});
