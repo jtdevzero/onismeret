@@ -755,3 +755,11 @@ fieldset > legend { padding: 0 var(--s2); font-weight: 700; }
 html[data-theme='dark'][data-mod='planner'] .day { background: linear-gradient(165deg, #1D3027 0%, #141A17 75%); border-color: #2C4538; }
 html[data-theme='dark'][data-mod='planner'] .day.is-today { border-color: var(--gold); box-shadow: 0 0 0 1px rgb(197 160 99 / .35), var(--shadow-1); }
 html[data-theme='dark'][data-mod='kitchen'] fieldset { background: linear-gradient(165deg, #1E2A21 0%, #161917 80%); border-color: #2C3F31; }
+/* Élmények: márványos hero, ikonsor, nagy kártyák (Golden Atelier) */
+.xp-hero { padding: var(--s7) var(--s5); border-radius: var(--r-lg); }
+html[data-theme='dark'] .xp-hero { background: linear-gradient(90deg, rgb(16 16 16 / .9), rgb(16 16 16 / .45)), var(--marble-1); background-size: cover; border: 1px solid rgb(197 160 99 / .35); }
+.xp-hero h1 { font-size: var(--fs-display); line-height: 1; } .xp-hero .lead { max-width: 52ch; }
+.xp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--s2); margin: var(--s4) 0 var(--s5); }
+.xp-tile { display: grid; justify-items: center; gap: var(--s2); padding: var(--s3) var(--s2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--fs-label); font-weight: 700; text-align: center; }
+.xp-tile:hover { border-color: rgb(197 160 99 / .6); text-decoration: none; }
+.xp-tile .ic { width: 26px; height: 26px; color: var(--gold-ink); }

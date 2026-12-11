@@ -620,8 +620,8 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     // ---------- Élménystúdió, Akadémia, Professional, Közösség, Funkciótérkép ----------
     await go(page, '#/elmeny');
     assert.ok((await page.locator('.xc-grid li').count()) >= 3);
-    assert.ok(await page.locator('.chips a[href="#/datenight"]').isVisible());
-    await page.click('.chips a[href="#/bbq"]');
+    assert.ok(await page.locator('.xp-tiles a[href="#/datenight"]').isVisible());
+    await page.click('.xp-tiles a[href="#/bbq"]');
     await page.waitForURL(/#\/bbq$/);
 
     await go(page, '#/akademia');
