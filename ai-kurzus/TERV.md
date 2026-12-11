@@ -2,7 +2,7 @@
 
 Cél: saját magyar tananyag, kb. 12 kurzus. Egy lecke = 6–8 jelenet, rövid narráció, 3 megjegyzendő pont, egy ellenőrző kérdés. A leckelista saját tervezésű, külső kurzus listáját nem követi.
 
-Jelölés: ✅ kész, ⬜ tervezett. Kész: 86 lecke (1–10. kurzus). A 11–12. kurzus még nincs megírva.
+Jelölés: ✅ kész, ⬜ tervezett. Kész: 98 lecke (mind a 12 kurzus).
 
 ## 1. Agentek és memória (`agent`)
 ✅ Az agent memóriája: megjegyez, felejt, véd · ✅ Az agent-ciklus: gondolkodik, cselekszik, megfigyel · ✅ A kontextusablak: mi fér be a modell elé? · ✅ MCP: egy közös dugalj az eszközöknek · ✅ RAG: válasz a saját dokumentumaidból · ✅ Több agent együtt: vezérlő és specialisták · ✅ Eszközleírás és séma: hogyan „tudja” a modell, mit hívhat? · ✅ Tervezés és feladatbontás · ✅ Emberi jóváhagyás: mit szabad magától? · ✅ Prompt injection: amikor az adat utasításnak álcázza magát · ✅ Agent kiértékelése: honnan tudod, hogy jobb lett? · ✅ Költség- és lépéshatár: hogy ne fusson el a ciklus
@@ -35,7 +35,7 @@ Jelölés: ✅ kész, ⬜ tervezett. Kész: 86 lecke (1–10. kurzus). A 11–12
 ✅ Tömb és láncolt lista · ✅ Verem és sor · ✅ Hash-tábla · ✅ Fa · ✅ Gráf · ✅ Rendezés · ✅ Bináris keresés · ✅ Dinamikus programozás
 
 ## 11. MLOps (k11)
-⬜ Adat → modell → szolgáltatás · ⬜ Kísérletkövetés · ⬜ Modellverziózás · ⬜ Eltolódás (drift) figyelése · ⬜ A/B teszt · ⬜ Visszacsatolási ciklus
+✅ Adat → modell → szolgáltatás · ✅ Kísérletkövetés · ✅ Modellverziózás · ✅ Eltolódás (drift) figyelése · ✅ A/B teszt · ✅ Visszacsatolási ciklus
 
 ## 12. Szoftverfejlesztési életciklus (k12)
-⬜ Hagyományos életciklus · ⬜ Agilis sprint · ⬜ Kódáttekintés · ⬜ Tesztpiramis · ⬜ Agentekkel támogatott fejlesztés · ⬜ Technikai adósság
+✅ Hagyományos életciklus · ✅ Agilis sprint · ✅ Kódáttekintés · ✅ Tesztpiramis · ✅ Agentekkel támogatott fejlesztés · ✅ Technikai adósság
