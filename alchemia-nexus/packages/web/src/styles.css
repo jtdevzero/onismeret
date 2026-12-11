@@ -126,3 +126,4 @@ textarea{min-height:90px;resize:vertical}
 .row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}.row .bar{justify-content:flex-end}
 fieldset.days{border:1px solid var(--border);border-radius:12px;margin:.6rem 0;padding:.3rem .8rem;display:flex;flex-wrap:wrap;gap:.2rem .9rem}
 fieldset.days legend{color:var(--muted);font-size:.9rem;padding:0 .3rem}fieldset.days .check{margin:.2rem 0}
+.rem{list-style:none;margin:.4rem 0;padding:0}.rem li{padding:.5rem 0;border-bottom:1px solid var(--border)}.rem li:last-child{border:0}

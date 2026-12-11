@@ -8,7 +8,7 @@ const DEMO_ITEMS: { entityId: string; name: string; kind: InventoryItem["kind"];
   { entityId: "warfarin", name: "Warfarin", kind: "medication", q: 28, unit: "tabletta", expiryDays: 420 },
   { entityId: "ibuprofen", name: "Ibuprofen", kind: "medication", q: 12, unit: "tabletta", expiryDays: 25 },
   { entityId: "paracetamol", name: "Paracetamol", kind: "medication", q: 20, unit: "tabletta", expiryDays: 300 },
-  { entityId: "sertraline", name: "Szertralin", kind: "medication", q: 30, unit: "tabletta", expiryDays: 540 },
+  { entityId: "sertraline", name: "Szertralin", kind: "medication", q: 6, unit: "tabletta", expiryDays: 540 },
   { entityId: "hypericum_perforatum", name: "Orbáncfű tea", kind: "herb", q: 20, unit: "filter", expiryDays: -12 },
   { entityId: "grapefruit", name: "Grépfrút", kind: "supplement", q: 3, unit: "db", expiryDays: 6 },
 ];
@@ -60,7 +60,7 @@ export function demoJournal(profileId: string): JournalEntry[] {
 export function demoSchedules(profileId: string): Schedule[] {
   const start = day(-10).toISOString().slice(0, 10);
   return [
-    { id: "demo-sch-1", profileId, itemId: "demo-inv-3", label: "Szertralin", times: ["08:00"], weekdays: [], startDate: start, active: true, note: "DEMO minta" },
-    { id: "demo-sch-2", profileId, itemId: "demo-inv-2", label: "Paracetamol", times: ["09:00", "21:00"], weekdays: [1, 3, 5], startDate: start, active: true, note: "DEMO minta" },
+    { id: "demo-sch-1", profileId, itemId: "demo-inv-3", label: "Szertralin", times: ["08:00"], weekdays: [], startDate: start, active: true, unitsPerDose: 1, note: "DEMO minta" },
+    { id: "demo-sch-2", profileId, itemId: "demo-inv-2", label: "Paracetamol", times: ["09:00", "21:00"], weekdays: [1, 3, 5], startDate: start, active: true, unitsPerDose: 1, note: "DEMO minta" },
   ];
 }

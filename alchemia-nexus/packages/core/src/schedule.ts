@@ -17,6 +17,8 @@ export interface Schedule {
   endDate?: string;
   /** Szabad szöveges megjegyzés a felhasználótól (pl. „étkezés után” – az orvos utasítása szerint). */
   note?: string;
+  /** Hány darab/egység fogy egy bevételnél – KIZÁRÓLAG a készlet-számláláshoz (nem adag, nem javaslat). */
+  unitsPerDose?: number;
   active: boolean;
 }
 
@@ -49,6 +51,7 @@ export function validateSchedule(s: Schedule, profileId: string): string[] {
   for (const t of s.times) if (!TIME_RE.test(t)) e.push(`${s.id}: érvénytelen időpont: ${t}`);
   if (new Set(s.times).size !== s.times.length) e.push(`${s.id}: ismétlődő időpont`);
   for (const w of s.weekdays) if (!Number.isInteger(w) || w < 0 || w > 6) e.push(`${s.id}: érvénytelen napindex: ${w}`);
+  if (s.unitsPerDose !== undefined && (!Number.isFinite(s.unitsPerDose) || s.unitsPerDose <= 0 || s.unitsPerDose > 100)) e.push(`${s.id}: az egység/bevétel 0 és 100 közötti pozitív szám legyen`);
   if (!validDate(s.startDate)) e.push(`${s.id}: érvénytelen kezdődátum`);
   if (s.endDate !== undefined) {
     if (!validDate(s.endDate)) e.push(`${s.id}: érvénytelen záródátum`);

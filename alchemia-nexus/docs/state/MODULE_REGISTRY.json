@@ -257,7 +257,7 @@
    "id": "MOD-37",
    "name": "Reminder Center",
    "status": "partial",
-   "notes": "Ütemező (felhasználó által megadott rend, mai teendők, bevéve/kihagyva rögzítés, 7 napos darabszám; nincs minősítés/adagjavaslat). Hiányzik: tényleges értesítések, lejárat- és készletemlékeztetők, szakmai felülvizsgálat",
+   "notes": "Ütemező (felhasználói rend, mai teendők, bevéve/kihagyva, 7 napos darabszám; nincs minősítés/adagjavaslat) + lejárat- és becsült készletemlékeztetők (Command Center, Ütemező). Hiányzik: tényleges értesítések (push/helyi), szakmai felülvizsgálat",
    "productionReady": false
   },
   {
