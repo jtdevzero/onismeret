@@ -1,0 +1,50 @@
+{
+  "id": "quiz_intro",
+  "title": { "hu": "Ismerkedés a mikrovilággal", "en": "Meet the microworld" },
+  "questions": [
+    {
+      "id": "q1", "entityId": "ent_escherichia_coli",
+      "text": { "hu": "Mi igaz az E. coli baktériumra?", "en": "What is true of E. coli?" },
+      "options": [
+        { "hu": "Egysejtű élőlény, a legtöbb törzse ártalmatlan.", "en": "A single-celled organism; most strains are harmless." },
+        { "hu": "Többsejtű állat.", "en": "A multicellular animal." },
+        { "hu": "Vírus.", "en": "A virus." }
+      ],
+      "correct": 0,
+      "explanation": { "hu": "Az E. coli baktérium: egysejtű, sejtmag nélküli. A legtöbb törzs ártalmatlan.", "en": "E. coli is a bacterium: single-celled, without a nucleus. Most strains are harmless." }
+    },
+    {
+      "id": "q2", "entityId": "ent_tardigrade",
+      "text": { "hu": "Hány lába van a medveállatkának?", "en": "How many legs does a tardigrade have?" },
+      "options": [
+        { "hu": "Hat", "en": "Six" },
+        { "hu": "Nyolc", "en": "Eight" },
+        { "hu": "Tíz", "en": "Ten" }
+      ],
+      "correct": 1,
+      "explanation": { "hu": "Négy pár, azaz nyolc lába van.", "en": "Four pairs, so eight legs." }
+    },
+    {
+      "id": "q3", "entityId": "ent_red_blood_cell",
+      "text": { "hu": "Mi a vörösvérsejt fő feladata?", "en": "What is the main job of a red blood cell?" },
+      "options": [
+        { "hu": "Oxigént szállít.", "en": "It carries oxygen." },
+        { "hu": "Emészti az ételt.", "en": "It digests food." },
+        { "hu": "Gondolatokat továbbít.", "en": "It passes on thoughts." }
+      ],
+      "correct": 0,
+      "explanation": { "hu": "A hemoglobin segítségével oxigént szállít a szövetekhez.", "en": "Using haemoglobin it carries oxygen to the tissues." }
+    },
+    {
+      "id": "q4", "entityId": "ent_tardigrade",
+      "text": { "hu": "Melyik a legkisebb: vörösvérsejt, medveállatka vagy E. coli?", "en": "Which is smallest: red blood cell, tardigrade or E. coli?" },
+      "options": [
+        { "hu": "Vörösvérsejt", "en": "Red blood cell" },
+        { "hu": "Medveállatka", "en": "Tardigrade" },
+        { "hu": "E. coli", "en": "E. coli" }
+      ],
+      "correct": 2,
+      "explanation": { "hu": "Az E. coli kb. 1–2 µm, a vörösvérsejt kb. 6–8 µm, a medveállatka akár 0,1–1,2 mm.", "en": "E. coli is about 1–2 µm, a red blood cell about 6–8 µm, a tardigrade 0.1–1.2 mm." }
+    }
+  ]
+}

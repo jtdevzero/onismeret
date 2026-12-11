@@ -1,0 +1,44 @@
+[
+  {
+    "id": "char_coli",
+    "entityId": "ent_escherichia_coli",
+    "shape": "rod",
+    "colors": { "body": "#9bd6a8", "accent": "#4a9b66" },
+    "lines": {
+      "hu": ["Szia, Kóli vagyok! Pici pálcika, de nagy szívű.", "A pocakodban sok barátom él!", "Nem mind egyforma: a legtöbbünk békés."],
+      "en": ["Hi, I'm Coli! A tiny rod with a big heart.", "Lots of my friends live in your tummy!", "We're not all alike: most of us are peaceful."]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi baktérium nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; a real bacterium does not talk."
+    }
+  },
+  {
+    "id": "char_tardigrade",
+    "entityId": "ent_tardigrade",
+    "shape": "bear",
+    "colors": { "body": "#d9c3f0", "accent": "#8b6bb5" },
+    "lines": {
+      "hu": ["Én vagyok Medvi, a medveállatka!", "Nyolc lábam van, és imádom a nedves mohát.", "Ha kiszáradok, összegömbölyödöm és várok."],
+      "en": ["I'm Bearie the water bear!", "I have eight legs and love damp moss.", "When I dry out I curl up and wait."]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a „várakozás” (tun állapot) valódi, egyszerűsített jelenség.",
+      "en": "Speech and dancing are fairy-tale elements; the “waiting” (tun state) is a real, simplified phenomenon."
+    }
+  },
+  {
+    "id": "char_rbc",
+    "entityId": "ent_red_blood_cell",
+    "shape": "disc",
+    "colors": { "body": "#f4a3a3", "accent": "#c95757" },
+    "lines": {
+      "hu": ["Piri vagyok, a vörösvérsejt!", "Oxigént viszek a testednek.", "Közepem homorú, ettől vagyok ilyen ügyes."],
+      "en": ["I'm Rosie the red blood cell!", "I carry oxygen around your body.", "My middle is dented, and that helps me a lot."]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a vörösvérsejt nem önálló élőlény.",
+      "en": "Speech and dancing are fairy-tale elements; a red blood cell is not an independent organism."
+    }
+  }
+]

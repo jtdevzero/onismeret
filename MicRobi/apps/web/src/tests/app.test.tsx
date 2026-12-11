@@ -1,0 +1,107 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { App } from '../App';
+import { STORAGE_KEY, defaultSave, loadSave, serialize, type StorageLike } from '../core/save';
+
+const mem = (): StorageLike => {
+  const m = new Map<string, string>();
+  return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) };
+};
+
+beforeEach(() => { window.location.hash = ''; });
+afterEach(() => cleanup());
+
+describe('App (vertical slice)', () => {
+  it('shows the home screen, switches language and theme, and persists them', async () => {
+    const storage = mem();
+    const user = userEvent.setup();
+    render(<App storage={storage} />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Fedezd fel a láthatatlan világot!');
+    await user.click(screen.getByRole('link', { name: 'Beállítások' }));
+    await user.selectOptions(screen.getByLabelText('Nyelv'), 'en');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Settings');
+    await user.selectOptions(screen.getByLabelText('Visual theme'), 'nexus');
+    expect(document.documentElement.dataset.theme).toBe('nexus');
+    expect(document.documentElement.lang).toBe('en');
+    const saved = loadSave(storage).data;
+    expect(saved.lang).toBe('en');
+    expect(saved.theme).toBe('nexus');
+  });
+
+  it('lists the entities, opens a datasheet, awards discovery xp once and flags draft status', async () => {
+    const storage = mem();
+    const user = userEvent.setup();
+    render(<App storage={storage} />);
+    await user.click(screen.getByRole('link', { name: 'MicroDex' }));
+    expect(screen.getAllByRole('listitem').filter((li) => li.querySelector('a.card'))).toHaveLength(3);
+    await user.type(screen.getByLabelText(/Keresés/), 'medve');
+    await user.click(screen.getByRole('link', { name: /Medveállatka/ }));
+    expect(await screen.findByRole('heading', { level: 1, name: /Medveállatka/ })).toBeInTheDocument();
+    expect(screen.getByText(/Vázlat – szakmai ellenőrzésre vár/)).toBeInTheDocument();
+    expect(screen.getByText(/Új felfedezés/)).toBeInTheDocument();
+    expect(loadSave(storage).data.xp).toBe(5);
+    window.location.hash = '#/dex/tardigrade'; // revisit: no extra xp
+    await user.click(screen.getByRole('link', { name: 'Kezdőlap' }));
+    await user.click(screen.getByRole('link', { name: 'MicroDex' }));
+    await user.click(screen.getByRole('link', { name: /Medveállatka/ }));
+    expect(loadSave(storage).data.xp).toBe(5);
+  });
+
+  it('plays the quiz to the end and awards xp only for improvements', async () => {
+    const storage = mem();
+    const user = userEvent.setup();
+    render(<App storage={storage} />);
+    await user.click(screen.getByRole('link', { name: 'Kvíz' }));
+    await user.click(screen.getByRole('button', { name: 'Kvíz indítása' }));
+    for (let i = 0; i < 4; i++) {
+      const group = screen.getByRole('group');
+      const radios = within(group).getAllByRole('radio');
+      await user.click(radios[0]!); // first option: correct for some questions only
+      await user.click(screen.getByRole('button', { name: 'Ellenőrzés' }));
+      await user.click(screen.getByRole('button', { name: i === 3 ? 'Befejezés' : 'Következő' }));
+    }
+    expect(screen.getByText(/Eredmény/)).toBeInTheDocument();
+    const first = loadSave(storage).data;
+    expect(first.quizBest['quiz_intro'] ?? 0).toBe(first.xp);
+    // same quiz again can never lower the saved best
+    await user.click(screen.getByRole('button', { name: 'Újra' }));
+    expect(screen.getByText(/Kérdés 1/)).toBeInTheDocument();
+    expect(loadSave(storage).data.xp).toBe(first.xp);
+  });
+
+  it('opens the zoom scale, zooms with the slider and compares two entities', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getByRole('link', { name: 'MicroZoom' }));
+    expect(screen.getByTestId('zoom-stage')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Nagyítás' }));
+    expect(screen.getByText(/Látott szélesség/)).toBeInTheDocument();
+    expect(screen.getByTestId('compare-result').textContent).toMatch(/↔/);
+    expect(screen.getByText(/sematikus/, { selector: 'p' })).toBeInTheDocument();
+  });
+
+  it('animates a character state change in MicroZoo and shows the fairy-tale note', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getByRole('link', { name: 'MicroZoo' }));
+    await user.click(screen.getByRole('button', { name: 'Táncol' }));
+    expect(document.querySelector('svg.creature')).toHaveClass('st-dancing');
+    await user.click(screen.getByRole('button', { name: 'Megszólaltatás' }));
+    expect(screen.getByRole('status', { name: '' })).toBeDefined();
+    expect(screen.getByText(/Mesés elem/)).toBeInTheDocument();
+  });
+
+  it('recovers from a damaged save and can erase local data', async () => {
+    const storage = mem();
+    storage.setItem(STORAGE_KEY, '{broken');
+    window.confirm = () => true;
+    const user = userEvent.setup();
+    render(<App storage={storage} />);
+    await user.click(screen.getByRole('link', { name: 'Beállítások' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/sérült/);
+    storage.setItem(STORAGE_KEY, serialize({ ...defaultSave(), xp: 50 }));
+    await user.click(screen.getByRole('button', { name: /Összes helyi adat törlése/ }));
+    expect(storage.getItem(STORAGE_KEY)).toBeNull();
+  });
+});

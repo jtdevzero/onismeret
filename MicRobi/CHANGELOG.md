@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0 – első vertikális szelet
+- Új: web app (React 19, TypeScript strict, Vite), HU/EN, Wonder/Science/Nexus téma
+- Új: MicroDex (3 draft entitás), MicroZoo (3 SVG-karakter), MicroZoom, kvíz, XP/rangok
+- Új: verziózott helyi mentés ellenőrzőösszeggel, import/export, v1→v2 migráció, törlés
+- Új: 43 automatizált teszt
+- Ismert: lásd `docs/known-limitations.md`
