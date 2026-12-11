@@ -1,0 +1,47 @@
+[
+  {
+    "id": "home-desktop",
+    "path": "references/blueprints/home-desktop.png",
+    "width": 1672,
+    "height": 941,
+    "status": "CONCEPT",
+    "origin": "AI-generated visual reference",
+    "notes": "Primary shell, marble, hero, compact right rail; collapse rail on mobile."
+  },
+  {
+    "id": "recipes-concept",
+    "path": "references/blueprints/recipes-concept.png",
+    "width": 1024,
+    "height": 1536,
+    "status": "CONCEPT",
+    "origin": "AI-generated visual reference",
+    "notes": "Slate, photo cards, filters; use two columns on phones, not the pictured three."
+  },
+  {
+    "id": "kitchen-desktop",
+    "path": "references/blueprints/kitchen-desktop.png",
+    "width": 1199,
+    "height": 1312,
+    "status": "CONCEPT",
+    "origin": "AI-generated visual reference",
+    "notes": "Graphite and green, real inventory and timers; prioritize tasks on mobile."
+  },
+  {
+    "id": "ai-chef-desktop",
+    "path": "references/blueprints/ai-chef-desktop.png",
+    "width": 1199,
+    "height": 1312,
+    "status": "CONCEPT",
+    "origin": "AI-generated visual reference",
+    "notes": "Copper, structured chat and recipe detail; stack panels on mobile."
+  },
+  {
+    "id": "experiences-concept",
+    "path": "references/blueprints/experiences-concept.png",
+    "width": 1086,
+    "height": 1448,
+    "status": "CONCEPT",
+    "origin": "AI-generated visual reference",
+    "notes": "Gold marble, burgundy and candlelight; adapt grid to viewport."
+  }
+]

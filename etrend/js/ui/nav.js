@@ -9,8 +9,8 @@ export const AREAS = [
     routes: ['receptek', 'recept', 'menuk', 'vendegmenu', 'szezon', 'magazin'],
     sub: [['Receptkatalógus', '#/receptek'], ['Országmenük', '#/menuk'], ['Szezonális konyha', '#/szezon'], ['Magazin', '#/magazin']] },
   { id: 'terv', name: 'Tervezés', icon: 'terv', href: '#/terv', tab: true, text: 'Heti és havi étrend, bevásárlás, költségkeret, meal prep és a táplálkozási napló.',
-    routes: ['terv', 'lista', 'naplo', 'mealprep', 'budgetchef', 'shoppingoptimizer'],
-    sub: [['Heti terv', '#/terv'], ['Bevásárlólista', '#/lista'], ['Táplálkozás', '#/naplo'], ['Meal Prep', '#/mealprep'], ['Költségkeret', '#/budgetchef'], ['Bevásárlás-optimalizáló', '#/shoppingoptimizer']] },
+    routes: ['terv', 'lista', 'naplo', 'elemzes', 'mealprep', 'budgetchef', 'shoppingoptimizer'],
+    sub: [['Heti terv', '#/terv'], ['Bevásárlólista', '#/lista'], ['Táplálkozás', '#/naplo'], ['Elemzések', '#/elemzes'], ['Meal Prep', '#/mealprep'], ['Költségkeret', '#/budgetchef'], ['Bevásárlás-optimalizáló', '#/shoppingoptimizer']] },
   { id: 'konyha', name: 'Konyha', icon: 'konyha', href: '#/konyha', tab: true, text: 'Mai főzés, kamra és hűtő, időzítők, saját tányér és maradékhasznosítás.',
     routes: ['konyha', 'kamra', 'idozitok', 'tanyer', 'leftover'],
     sub: [['Konyhai vezérlőpult', '#/konyha'], ['Kamra és hűtő', '#/kamra'], ['Időzítők', '#/idozitok'], ['Saját tányér', '#/tanyer'], ['Maradékok', '#/leftover']] },
@@ -41,7 +41,7 @@ export function buildTabbar(current) {
 }
 
 export function buildSidebar(current, route) {
-  return `<a class="side-brand" href="#/" aria-label="SPARHELT – kezdőlap"><svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><circle class="lm-ring" cx="256" cy="256" r="150"/><path class="lm-s" d="M322 196C322 160 290 144 256 144S190 168 190 204c0 76 132 52 132 124 0 38-32 58-66 58s-70-22-70-64"/><circle class="lm-dot" cx="368" cy="144" r="22"/></svg><img class="wm wm-light" src="icons/logo-wordmark-light.svg" alt="" width="99" height="16"><img class="wm wm-dark" src="icons/logo-wordmark-dark.svg" alt="" width="99" height="16"></a>
+  return `<a class="side-brand" href="#/" aria-label="SPARHELT – kezdőlap"><svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path class="lm-flame" d="M256 40C294 88 332 116 320 164C315 185 300 198 280 202C293 176 276 160 256 146C236 160 221 178 232 202C211 196 195 178 195 156C195 110 232 88 256 40Z"/><path class="lm-s" transform="translate(256 305) scale(.78) translate(-256 -265)" d="M322 196C322 160 290 144 256 144S190 168 190 204c0 76 132 52 132 124 0 38-32 58-66 58s-70-22-70-64"/></svg><img class="wm wm-light" src="icons/logo-wordmark-light.svg" alt="" width="99" height="16"><img class="wm wm-dark" src="icons/logo-wordmark-dark.svg" alt="" width="99" height="16"></a>
     <nav class="side-nav" aria-label="Termékterületek">${AREAS.map((a) => `${link(a, 'side-link', current)}${current === a.id && a.sub.length > 1 ? `<div class="side-sub">${a.sub.map(([n, h]) => `<a href="${h}"${h === route ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('')}</div>` : ''}`).join('')}</nav>
     <p class="side-foot-note">SPARHELT · az adataid a készülékeden maradnak</p>`;
 }

@@ -4,8 +4,8 @@
 .brand { display: inline-flex; align-items: center; gap: var(--s2); color: var(--ink); text-decoration: none; min-height: 44px; }
 .brand:hover { text-decoration: none; }
 .brand-mark { width: 30px; height: 30px; flex: none; }
-.lm-ring { fill: none; stroke: var(--gold); stroke-width: 22; stroke-linecap: round; stroke-dasharray: 760 183; stroke-dashoffset: -96; }
-.lm-s { fill: none; stroke: var(--ink); stroke-width: 40; stroke-linecap: round; stroke-linejoin: round; } .lm-dot { fill: var(--accent); }
+.lm-flame { fill: var(--gold-ink); }
+.lm-s { fill: none; stroke: var(--ink); stroke-width: 42; stroke-linecap: round; stroke-linejoin: round; }
 .wm { height: 13px; width: auto; } .wm-dark { display: none; } html[data-theme='dark'] .wm-light { display: none; } html[data-theme='dark'] .wm-dark { display: block; }
 .appbar-end { display: flex; align-items: center; }
 .appbar-end .icon-btn .ic { width: 22px; height: 22px; }

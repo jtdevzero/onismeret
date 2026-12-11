@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { validImageCredit } from '../js/core/credit.js';
+import { isGeneratedImage, validImageCredit } from '../js/core/credit.js';
 
 const generated = {
   file: 'sample.webp', origin: 'ai-generated', provider: 'ChatGPT Image Generation',
@@ -17,6 +17,15 @@ test('a generált képek eredete külön áll a Commons jóváírástól', () =>
   assert.ok(!validImageCredit({ ...generated, alt: '<b>rossz</b>' }, 'sample.webp'));
   assert.ok(!validImageCredit({ ...generated, file: '../sample.webp' }, '../sample.webp'));
   assert.ok(validImageCredit({ file: 'other.webp', license: 'CC BY 4.0', author: 'Készítő', source: 'https://commons.wikimedia.org/wiki/File:Other.jpg' }));
+});
+
+test('a korábbi AI-jelölés látható, az új nem állít kitalált forrást', () => {
+  const legacy = { file: 'sample.webp', ai: true, author: 'AI-generált illusztráció',
+    license: 'AI-illusztráció', source: '' };
+  assert.ok(isGeneratedImage(legacy));
+  assert.ok(validImageCredit(legacy, 'sample.webp'));
+  assert.ok(!validImageCredit({ ...legacy, source: 'https://commons.wikimedia.org/' }, 'sample.webp'));
+  assert.ok(!validImageCredit({ ...generated, ai: true }, 'sample.webp'));
 });
 
 test('minden importált AI-illusztrációhoz valódi WebP és külön bélyeg tartozik', () => {

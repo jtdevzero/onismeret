@@ -1,0 +1,51 @@
+name: Alchemia Nexus ellenőrzés
+on:
+  push:
+    paths: ['alchemia-nexus/**', '.github/workflows/alchemia-nexus.yml']
+  pull_request:
+    paths: ['alchemia-nexus/**', '.github/workflows/alchemia-nexus.yml']
+# A munkafolyamat csak olvassa a repót; írási jogot egyik lépés sem kap.
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: alchemia-nexus
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: alchemia-nexus/package-lock.json
+      - name: Függőségek a lockfile szerint
+        run: npm ci
+      - name: Egységtesztek (adatvalidáció, motorok, projektállapot)
+        run: npm test
+      - name: Típusellenőrzés
+        run: npm run typecheck
+      - name: Webes build
+        run: npm -w @alchemia/web run build
+      - name: Böngészős füstteszt (Playwright, rögzített verzió)
+        run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          npm -w @alchemia/web run e2e
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: alchemia-nexus/services/api
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: alchemia-nexus/services/api/requirements-dev.txt
+      - name: Függőségek (rögzített verziók)
+        run: pip install -r requirements-dev.txt
+      - name: API tesztek (adatvalidáció, végpontok, TS↔Python Shield-szerződés)
+        run: python -m pytest -q

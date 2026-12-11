@@ -57,6 +57,14 @@ def make_job(catalog, r, ingredients):
     return dict(catalog=catalog, file=file, fingerprint=key, prompt=prompt, **data)
 
 
+def image_paths(job):
+    return ASSETS / job['file'], ASSETS / 't' / job['file']
+
+
+def occupied(path):
+    return path.exists() or path.is_symlink()
+
+
 def collect(kind, ids, limit):
     ingredients = {row['id']: row['name'] for row in read(ROOT / 'data/ingredients.json')}
     seen, jobs = set(), []
@@ -68,9 +76,11 @@ def collect(kind, ids, limit):
                 raise ValueError(f'Duplicate {k} id: {r["id"]}')
             seen.add((k, r['id']))
             if not r.get('img') and (kind == 'all' or kind == k) and (not ids or r['id'] in ids):
-                jobs.append(make_job(catalog, r, ingredients))
+                job = make_job(catalog, r, ingredients)
+                if not any(map(occupied, image_paths(job))):
+                    jobs.append(job)
     if ids and set(ids) != {j['id'] for j in jobs}:
-        raise ValueError('Some requested IDs do not exist or already have a picture. No overwrite.')
+        raise ValueError('Some requested IDs do not exist, already have a picture, or have an occupied destination. No overwrite.')
     return jobs[:limit]
 
 
@@ -120,13 +130,14 @@ def attach(args):
         w, h = map(int, dims[0].split())
         a, b = (3, 4) if j['kind'] == 'drink' else (4, 3)
         scale = min(w // a, h // b)
-        if scale * a < 960 or max(w, h) > 8192 or w * h > 25000000:
-            raise ValueError('Use a high-resolution source that allows a 960 px crop.')
-        targets = [(ASSETS / j['file'], 960, 200_000), (ASSETS / 't' / j['file'], 480, 70_000)]
+        widths = (720, 360) if j['kind'] == 'drink' else (960, 480)
+        if scale * a < widths[0] or max(w, h) > 8192 or w * h > 25000000:
+            raise ValueError('Use a high-resolution source that allows a crop with a 960 px long edge.')
+        targets = zip(image_paths(j), widths, (200_000, 70_000))
         out = []
         for dst, width, max_bytes in targets:
             temp = d / f'{width}.webp'
-            if dst.exists() or dst.is_symlink():
+            if occupied(dst):
                 raise ValueError(f'Will not overwrite: {dst.name}')
             for quality in (82, 77, 72):
                 subprocess.run([magick, *limits, forced_input, '-gravity', 'center',
@@ -143,7 +154,8 @@ def attach(args):
         path = ROOT / 'data' / (j['catalog'] + '.json')
         rows = read(path)
         matches = [r for r in rows if r['id'] == j['id']]
-        if len(matches) != 1 or matches[0].get('img'):
+        ingredients = {row['id']: row['name'] for row in read(ROOT / 'data/ingredients.json')}
+        if len(matches) != 1 or matches[0].get('img') or make_job(j['catalog'], matches[0], ingredients)['fingerprint'] != j['fingerprint']:
             raise ValueError('Catalog changed during work; requeue this ID.')
         original = path.read_text(encoding='utf-8')
         matches[0]['img'] = cite(j, alt)

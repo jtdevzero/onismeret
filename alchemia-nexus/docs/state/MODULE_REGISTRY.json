@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "modules": [
+  {
+   "id": "MOD-01",
+   "name": "Command Center",
+   "status": "partial",
+   "notes": "Áttekintés kártyák; hiányzik: widget-testreszabás, kedvencek, legutóbbi, emlékeztetők",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-02",
+   "name": "Herbarium",
+   "status": "partial",
+   "notes": "Séma+validáció+5 seed növény+UI; hiányzik: fotó, taxon-ID, hagyományok, atlasz",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-03",
+   "name": "PharmaVault",
+   "status": "partial",
+   "notes": "Hatóanyag+ATC és terméksémamodell; nincs termékadat-import",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-04",
+   "name": "MedTech",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-05",
+   "name": "Anatomy Nexus",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-06",
+   "name": "Symptom Explorer",
+   "status": "partial_flagged",
+   "notes": "7 unreviewed vészjelzés; feature flag mögött, alapból KI",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-07",
+   "name": "Alchemy Lab",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-08",
+   "name": "Interaction Shield",
+   "status": "partial_flagged",
+   "notes": "5 unreviewed szabály, unknown-kezelés; feature flag mögött, alapból KI",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-09",
+   "name": "Perzival AI",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-10",
+   "name": "My Pharmacy",
+   "status": "partial",
+   "notes": "Készlet: mennyiség, lejárat, tétel; hiányzik: vonalkód, fotó, emlékeztető, recall",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-11",
+   "name": "BioScan",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-12",
+   "name": "Medical Library",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-13",
+   "name": "NutriLab",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-14",
+   "name": "Botanical Garden",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-15",
+   "name": "Health Journal",
+   "status": "partial",
+   "notes": "Jegyzet/tünet/mérés, forráscímke, egységátváltás (validált), mozgóátlag, adathiány, duplikátum, idővonal-szűrés; nincs minősítés, import, export, mérés-eszközkapcsolat",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-16",
+   "name": "Vital Monitor",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-17",
+   "name": "Medical Vault",
+   "status": "partial",
+   "notes": "Titkosított tároló (PBKDF2+AES-GCM); nincs dokumentumkezelés",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-18",
+   "name": "Knowledge Nexus",
+   "status": "partial",
+   "notes": "Egyesített keresés (fuzzy, azonosító, magyarázat); nincs gráf/szemantikus keresés",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-19",
+   "name": "AR Vision",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-20",
+   "name": "Research Center",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-21",
+   "name": "Global Traditions",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-22",
+   "name": "TCM Nexus",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-23",
+   "name": "Ayurveda Nexus",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-24",
+   "name": "MycoLab",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-25",
+   "name": "Lymphatic Nexus",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-26",
+   "name": "RehabLab",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-27",
+   "name": "BreathLab",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-28",
+   "name": "Microbiome Nexus",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-29",
+   "name": "Sleep and Recovery",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-30",
+   "name": "Mental Wellness",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-31",
+   "name": "First Aid",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-32",
+   "name": "Lab Intelligence",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-33",
+   "name": "Doctor Visit",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-34",
+   "name": "Pharma Market",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-35",
+   "name": "Molecular Lab",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-36",
+   "name": "Wearable Hub",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-37",
+   "name": "Reminder Center",
+   "status": "not_started",
+   "notes": "Nincs elkezdve",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-38",
+   "name": "Family Profiles",
+   "status": "partial",
+   "notes": "Profilonként külön titkosított tároló; hiányzik: PIN/biometria, gondozói jog, audit",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-39",
+   "name": "Data and Backup Center",
+   "status": "partial",
+   "notes": "Titkosított mentés/visszatöltés, jelszócsere; nincs ütemezés/restore-teszt",
+   "productionReady": false
+  },
+  {
+   "id": "MOD-40",
+   "name": "Admin and Control Center",
+   "status": "partial",
+   "notes": "Modulállapot és feature flagek; hiányzik: connector, audit, metrikák",
+   "productionReady": false
+  }
+ ]
+}

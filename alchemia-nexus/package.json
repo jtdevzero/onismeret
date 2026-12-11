@@ -1,0 +1,10 @@
+{
+  "name": "alchemia-nexus",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "npm -w @alchemia/core run test",
+    "typecheck": "npm -w @alchemia/core run typecheck"
+  }
+}

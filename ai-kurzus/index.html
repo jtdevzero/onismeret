@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-kurzus — narrált, interaktív leckék magyarul</title>
+<meta name="description" content="Ingyenes, magyar nyelvű AI-kurzus: minden lecke egy narrált, jelenetekre bontott interaktív diagram. LLM-ek, agentek, MCP, memória, RAG, rendszertervezés. Minden adat csak a saját böngésződben marad.">
+<meta name="theme-color" content="#f8fafc">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.AK={kurzusok:[],add:function(k){for(var i=0;i<this.kurzusok.length;i++){if(this.kurzusok[i].id===k.id){this.kurzusok[i].leckek=this.kurzusok[i].leckek.concat(k.leckek);return}}this.kurzusok.push(k)}};</script>
+<script src="kurzusok/k01-memoria.js"></script>
+<script src="kurzusok/k01b-agent.js"></script>
+<script src="kurzusok/k02-llm.js"></script>
+<script src="kurzusok/k03-rag.js"></script>
+<script src="kurzusok/k04-mcp.js"></script>
+<script src="kurzusok/k05-biztonsag.js"></script>
+<script src="kurzusok/k06-rendszer.js"></script>
+<script src="kurzusok/k07-halozat.js"></script>
+<script src="kurzusok/k08-devops.js"></script>
+<script src="kurzusok/k09-felho.js"></script>
+<script src="kurzusok/k10-algo.js"></script>
+<script src="kurzusok/k11-mlops.js"></script>
+<script src="kurzusok/k12-eletciklus.js"></script>
+<script src="kurzusok/k13-adatbazis.js"></script>
+<script src="kurzusok/k14-web.js"></script>
+<script src="kurzusok/k15-kripto.js"></script>
+<script src="kurzusok/k16-git.js"></script>
+<script src="kurzusok/k17-elosztott.js"></script>
+<script src="kurzusok/k18-oprendszer.js"></script>
+<script src="kurzusok/k19-nyelvek.js"></script>
+<script src="kurzusok/k20-adatmernok.js"></script>
+<script src="kurzusok/k21-gepi-tanulas.js"></script>
+<script src="kurzusok/k22-megbizhatosag.js"></script>
+<script src="kurzusok/k23-tervezes.js"></script>
+<script src="kurzusok/k24-api.js"></script>
+<script src="kurzusok/k25-kiberbiztonsag.js"></script>
+<script src="kurzusok/k26-ai-gyakorlat.js"></script>
+<script src="kurzusok/k27-erp.js"></script>
+  <script src="kurzusok/k28-sap-alapok.js"></script>
+  <script src="kurzusok/k29-sap-fico.js"></script>
+  <script src="kurzusok/k30-sap-mm-sd.js"></script>
+  <script src="kurzusok/k31-sap-pp.js"></script>
+  <script src="kurzusok/k32-sap-basis-abap.js"></script>
+  <script src="kurzusok/k33-sap-bevezetes.js"></script>
+<script src="kurzusok/utak.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menu-btn" type="button" aria-controls="side" aria-expanded="false">☰ Leckék</button>
+  <a class="brand" href="#/">AI-<em>kurzus</em></a>
+  <a class="chip" id="streak" href="#/ismetles" hidden></a>
+  <div class="prog" aria-live="polite"><div class="bar"><i id="prog-bar" style="width:0"></i></div><span id="prog-txt">0 / 0 lecke</span></div>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Kurzusok és leckék"></nav>
+  <div class="scrim" id="scrim"></div>
+  <main class="main" id="main"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:24px">A kurzus működéséhez JavaScript szükséges.</p></noscript>
+</body>
+</html>
