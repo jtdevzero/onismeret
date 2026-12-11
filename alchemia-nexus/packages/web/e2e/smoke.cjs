@@ -19,6 +19,7 @@ const PORT = 4179, URL = process.env.E2E_URL || `http://localhost:${PORT}/`;
     const PW = "titkos-jelszo-123";
     await p.fill('input >> nth=0', "Teszt A");
     await p.fill('input[type=password] >> nth=0', PW); await p.fill('input[type=password] >> nth=1', PW);
+    await p.uncheck('input[type=checkbox]'); // üres profil: az alap (flag-tiltott) viselkedést teszteljük
     await p.click('button[type=submit]'); await p.waitForSelector("nav");
 
     // 2) kötelező sürgősségi sáv; klinikai funkciók alapból tiltottak
@@ -84,6 +85,7 @@ const PORT = 4179, URL = process.env.E2E_URL || `http://localhost:${PORT}/`;
     await p.fill('input >> nth=0', "Teszt B");
     const PW2 = "masik-jelszo-4567";
     await p.fill('input[type=password] >> nth=0', PW2); await p.fill('input[type=password] >> nth=1', PW2);
+    await p.uncheck('input[type=checkbox]');
     await p.click('button[type=submit]'); await p.waitForSelector("nav");
     await p.click("nav >> text=My Pharmacy");
     t = await txt(); assert.match(t, /Még nincs tétel/); assert.ok(!/DEMÓ|Mennyiség/.test(t), "profil-izoláció sérült");
@@ -121,6 +123,17 @@ const PORT = 4179, URL = process.env.E2E_URL || `http://localhost:${PORT}/`;
     assert.equal(await p.locator("nav").count(), 0, "az időzár nem zárolt");
 
     assert.deepEqual(errs, []);
+    // DEMO profil: mintaadatok + bekapcsolt oktatási funkciók, DEMO-jelöléssel
+    await p.evaluate(() => localStorage.removeItem("an.idleMs")); await p.reload(); await p.waitForSelector("form");
+    await p.click("form >> text=Új profil");
+    await p.fill('input >> nth=0', "Demo");
+    await p.fill('input[type=password] >> nth=0', PW); await p.fill('input[type=password] >> nth=1', PW);
+    assert.ok(await p.isChecked('input[type=checkbox]'), "demo alapból be van pipálva");
+    await p.click('button[type=submit]'); await p.waitForSelector("nav");
+    await p.click("nav >> text=My Pharmacy");
+    assert.match(await txt(), /Warfarin/); assert.match(await txt(), /DEMÓ/);
+    await p.click("nav >> text=Interaction Shield");
+    assert.match(await txt(), /MAJOR/i); assert.match(await txt(), /NEM jelenti, hogy a kombináció biztonságos/);
     await b.close(); console.log("E2E OK");
   } finally { srv.kill(); }
 })().catch((e) => { console.error(e); process.exit(1); });
