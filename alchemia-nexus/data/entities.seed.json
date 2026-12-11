@@ -1,0 +1,10 @@
+[
+  {"id":"warfarin","kind":"drug","names":{"hu":"Warfarin","en":"Warfarin"},"activeIngredients":["warfarin"],"classes":["anticoagulant","vitamin_k_antagonist"]},
+  {"id":"sertraline","kind":"drug","names":{"hu":"Szertralin","en":"Sertraline"},"activeIngredients":["sertraline"],"classes":["ssri"]},
+  {"id":"ibuprofen","kind":"drug","names":{"hu":"Ibuprofen","en":"Ibuprofen"},"activeIngredients":["ibuprofen"],"classes":["nsaid"]},
+  {"id":"acetylsalicylic_acid","kind":"drug","names":{"hu":"Acetilszalicilsav","en":"Acetylsalicylic acid"},"activeIngredients":["acetylsalicylic_acid"],"classes":["nsaid","antiplatelet"]},
+  {"id":"simvastatin","kind":"drug","names":{"hu":"Szimvasztatin","en":"Simvastatin"},"activeIngredients":["simvastatin"],"classes":["statin","cyp3a4_substrate"]},
+  {"id":"paracetamol","kind":"drug","names":{"hu":"Paracetamol","en":"Paracetamol (acetaminophen)"},"activeIngredients":["paracetamol"],"classes":["analgesic"]},
+  {"id":"hypericum_perforatum","kind":"herb","names":{"hu":"Orbáncfű (Hypericum perforatum)","en":"St John's wort (Hypericum perforatum)"},"activeIngredients":["hyperforin","hypericin"],"classes":["cyp3a4_inducer"]},
+  {"id":"grapefruit","kind":"food","names":{"hu":"Grépfrút","en":"Grapefruit"},"activeIngredients":["furanocoumarins"],"classes":["cyp3a4_inhibitor"]}
+]

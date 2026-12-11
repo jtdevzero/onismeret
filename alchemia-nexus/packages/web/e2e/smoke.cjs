@@ -1,0 +1,99 @@
+// Futtatás: npm -w @alchemia/web run build && npm -w @alchemia/web run e2e   (Playwright + Chromium szükséges)
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const PORT = 4179, URL = `http://localhost:${PORT}/`;
+(async () => {
+  const srv = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { cwd: __dirname + "/..", stdio: "ignore" });
+  try {
+    await new Promise((r) => setTimeout(r, 2500));
+    const b = await chromium.launch(); const ctx = await b.newContext(); const p = await ctx.newPage();
+    const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+    const txt = () => p.textContent("main");
+    await p.goto(URL);
+
+    // 1) első profil: rövid jelszó elutasítva, majd létrehozás
+    await p.fill('input[type=password] >> nth=0', "rovid"); await p.fill('input[type=password] >> nth=1', "rovid");
+    await p.click('button[type=submit]');
+    assert.match(await p.textContent("[role=alert]"), /10 karakter/);
+    const PW = "titkos-jelszo-123";
+    await p.fill('input >> nth=0', "Teszt A");
+    await p.fill('input[type=password] >> nth=0', PW); await p.fill('input[type=password] >> nth=1', PW);
+    await p.click('button[type=submit]'); await p.waitForSelector("nav");
+
+    // 2) kötelező sürgősségi sáv; klinikai funkciók alapból tiltottak
+    assert.match(await txt(), /112/);
+    await p.click("nav >> text=Interaction Shield");
+    assert.match(await txt(), /szakmai review nélkül alapból ki van kapcsolva/);
+    await p.click("nav >> text=Symptom Explorer");
+    assert.match(await txt(), /alapból ki van kapcsolva/);
+
+    // 3) demó készlet: lejárt tétel jelölve, DEMÓ címke
+    await p.click("nav >> text=My Pharmacy");
+    await p.click("button:has-text('Demó adatok betöltése')");
+    let t = await txt();
+    assert.match(t, /LEJÁRT/); assert.match(t, /DEMÓ/);
+    await p.selectOption("#addsel", "warfarin"); // warfarin + ibuprofen = ismert súlyos pár
+
+    // 4) Admin: flag bekapcsolás (csak oktatási mód), kötelező flag nem kapcsolható ki
+    await p.click("nav >> text=Admin");
+    assert.equal(await p.isDisabled("input[type=checkbox] >> nth=0"), true);
+    await p.check("label:has-text('clinical.interactionShield') input");
+    await p.check("label:has-text('clinical.symptomExplorer') input");
+    await p.click("nav >> text=Interaction Shield");
+    t = await txt();
+    assert.match(t, /OKTATÁSI MÓD/); assert.match(t, /major/i);
+    assert.match(t, /Korlátok/); assert.match(t, /Következő lépések/);
+    assert.match(t, /ISMERETLEN/, "hiányzó adat nem lett ismeretlenként jelölve");
+
+    // 5) Symptom Explorer (bekapcsolva)
+    await p.click("nav >> text=Symptom Explorer");
+    await p.fill("#sq", "erős mellkasi fájdalom"); await p.click("main form button[type=submit]");
+    t = await txt(); assert.match(t, /SÜRGŐS/); assert.match(t, /112/);
+
+    // 6) egyesített keresés: elgépelés fuzzy jelzéssel
+    await p.click("nav >> text=Keresés");
+    await p.fill("#gq", "orbancfo");
+    t = await txt(); assert.match(t, /Hypericum perforatum/); assert.match(t, /elgépelés-tűrő/);
+    await p.fill("#gq", "B01AA03"); assert.match(await txt(), /pontos találat/);
+
+    // 7) a tárolt adat titkosított
+    await p.waitForTimeout(300);
+    const keys = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("an.vault.")));
+    assert.equal(keys.length, 1);
+    const stored = await p.evaluate((k) => localStorage.getItem(k), keys[0]);
+    assert.ok(!stored.includes("paracetamol") && !stored.includes("DEMO"), "titkosítatlan adat a tárolóban");
+
+    // 8) mentés letöltése titkosított
+    await p.click("nav >> text=Mentés és adatok");
+    const [dl] = await Promise.all([p.waitForEvent("download"), p.click("button:has-text('Titkosított mentés')")]);
+    const body = require("node:fs").readFileSync(await dl.path(), "utf8");
+    assert.ok(!body.includes("paracetamol") && body.includes('"ct"'));
+
+    // 9) zárolás → rossz jelszó → helyes jelszó, adat megmarad
+    await p.click("text=Zárolás");
+    await p.fill("input[type=password]", "rossz-jelszo-1234"); await p.click("button[type=submit]");
+    await p.waitForSelector("[role=alert]");
+    await p.fill("input[type=password]", PW); await p.click("button[type=submit]"); await p.waitForSelector("nav");
+    await p.click("nav >> text=My Pharmacy");
+    assert.match(await txt(), /DEMÓ/); // az adat zárolás után is megvan
+
+    // 10) profil-izoláció: második profil üres, külön kulccsal
+    await p.click("text=Zárolás");
+    await p.click("button:has-text('Új profil')");
+    await p.fill('input >> nth=0', "Teszt B");
+    const PW2 = "masik-jelszo-4567";
+    await p.fill('input[type=password] >> nth=0', PW2); await p.fill('input[type=password] >> nth=1', PW2);
+    await p.click('button[type=submit]'); await p.waitForSelector("nav");
+    await p.click("nav >> text=My Pharmacy");
+    t = await txt(); assert.match(t, /Még nincs tétel/); assert.ok(!/DEMÓ|Mennyiség/.test(t), "profil-izoláció sérült");
+    // az első profil jelszavával a másodikat nem lehet megnyitni
+    await p.click("text=Zárolás");
+    await p.selectOption("select", { label: "Teszt B" });
+    await p.fill("input[type=password]", PW); await p.click("button[type=submit]");
+    await p.waitForSelector("[role=alert]");
+
+    assert.deepEqual(errs, []);
+    await b.close(); console.log("E2E OK");
+  } finally { srv.kill(); }
+})().catch((e) => { console.error(e); process.exit(1); });

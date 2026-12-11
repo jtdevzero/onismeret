@@ -1,0 +1,55 @@
+{
+ "schemaVersion": 1,
+ "recordedAt": "2026-12-11",
+ "note": "Ténylegesen lefuttatott eredmények. Az e2e kézzel indított Playwright futás (Chromium) eredménye.",
+ "unit": {
+  "runner": "vitest",
+  "total": 60,
+  "passed": 60,
+  "failed": 0,
+  "skipped": 0,
+  "files": [
+   {
+    "file": "packages/core/test/knowledge.test.ts",
+    "passed": 15,
+    "failed": 0
+   },
+   {
+    "file": "packages/core/test/platform.test.ts",
+    "passed": 17,
+    "failed": 0
+   },
+   {
+    "file": "packages/core/test/shield.test.ts",
+    "passed": 14,
+    "failed": 0
+   },
+   {
+    "file": "packages/core/test/symptoms.test.ts",
+    "passed": 8,
+    "failed": 0
+   },
+   {
+    "file": "packages/core/test/vault.test.ts",
+    "passed": 6,
+    "failed": 0
+   }
+  ]
+ },
+ "e2e": {
+  "runner": "playwright smoke (packages/web/e2e/smoke.cjs)",
+  "result": "passed",
+  "scenarios": 10
+ },
+ "typecheck": {
+  "core": "passed",
+  "web": "passed (tsc a build részeként)"
+ },
+ "notExecuted": [
+  "CI (nincs távoli repó)",
+  "hozzáférhetőségi automata teszt",
+  "teljesítménymérés",
+  "biztonsági szkennerek",
+  "mobil/desktop buildek"
+ ]
+}

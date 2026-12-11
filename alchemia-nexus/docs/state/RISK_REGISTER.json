@@ -1,0 +1,54 @@
+{
+ "schemaVersion": 1,
+ "risks": [
+  {
+   "id": "R1",
+   "title": "Hibás/hiányos interakciós adat félrevezet",
+   "impact": "high",
+   "mitigation": "unknown-kezelés, kötelező forrás/review-jelölés, feature flag alapból KI",
+   "status": "open"
+  },
+  {
+   "id": "R2",
+   "title": "Orvosi tanácsként értelmezés",
+   "impact": "high",
+   "mitigation": "állandó felelősségkizárás, sürgősségi sáv (nem kikapcsolható)",
+   "status": "mitigated_in_code"
+  },
+  {
+   "id": "R3",
+   "title": "Egészségügyi adat kiszivárgás",
+   "impact": "high",
+   "mitigation": "profilonkénti titkosítás, nincs külső küldés",
+   "status": "partial"
+  },
+  {
+   "id": "R4",
+   "title": "AI hallucináció",
+   "impact": "high",
+   "mitigation": "nincs AI; későbbi RAG+citation+privacy gateway",
+   "status": "not_applicable_yet"
+  },
+  {
+   "id": "R5",
+   "title": "Adatforrás-licenc korlátok",
+   "impact": "medium",
+   "mitigation": "forrásonkénti licencvizsgálat ingesztió előtt",
+   "status": "open"
+  },
+  {
+   "id": "R6",
+   "title": "Hiányzó jelszó-visszaállítás → adatvesztés",
+   "impact": "medium",
+   "mitigation": "UI-figyelmeztetés, titkosított mentés",
+   "status": "accepted"
+  },
+  {
+   "id": "R7",
+   "title": "Sima localStorage profilcímkék nyílt szövegben",
+   "impact": "low",
+   "mitigation": "ne használj valódi nevet címkeként; későbbi titkosított profillista",
+   "status": "open"
+  }
+ ]
+}
