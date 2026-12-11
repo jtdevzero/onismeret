@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+- Új: MicroQuest (12 küldetés, 3 ágú készségfa, a haladás a mentésből számolódik, időzítő és büntetés nélkül)
+- Új: nyomtatható kártyák (minden adatlaphoz, nyomtatási stílussal)
+- Új: 4 új mese (összesen 10), 6 új entitás (összesen 38), az Academy útvonalak bővítve
+- 117 teszt, axe 0 találat, offline e2e OK
+
 ## 0.5.0
 - Új: sötét mód (automatikus / világos / sötét; Wonder és Science téma), axe 0 találat mind az 5 kombinációra
 - Új: MicroAcademy (5 tanulási útvonal, a haladás a mentésből számolódik), Daily Wonder a kezdőlapon (determinisztikus, nincs követés)

@@ -1,0 +1,118 @@
+{
+  "id": "ent_rhizopus",
+  "slug": "rhizopus",
+  "type": "organism",
+  "category": "fungi-yeasts",
+  "name": {
+    "hu": "Kenyérpenész (Rhizopus)",
+    "en": "Bread mould (Rhizopus)"
+  },
+  "scientificName": "Rhizopus stolonifer",
+  "synonyms": {
+    "hu": [
+      "kenyérpenész"
+    ],
+    "en": [
+      "bread mould",
+      "black bread mould"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "kingdom",
+      "name": "Fungi"
+    },
+    {
+      "rank": "genus",
+      "name": "Rhizopus"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-06,
+    "max": 3e-05,
+    "dimension": {
+      "hu": "spórakezdemény-átmérő",
+      "en": "sporangium-spore size"
+    }
+  },
+  "habitat": {
+    "hu": "Nedves, szerves anyagon: kenyéren, gyümölcsön; talajban.",
+    "en": "On moist organic matter: bread, fruit; in soil."
+  },
+  "ecologicalRole": {
+    "hu": "Lebontó: szerves anyagot emészt, spórákkal terjed.",
+    "en": "A decomposer: digests organic matter and spreads by spores."
+  },
+  "humanRelevance": {
+    "hu": "Élelmiszert tönkretehet. Penészes ételt ne egyél, és ne szagolgasd közelről. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "It can spoil food. Do not eat mouldy food or sniff it up close. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A kenyérpenész pici gombafonalakból áll. A fehér szőrös bevonat a penész „teste”.",
+      "en": "Bread mould is made of tiny fungal threads. The white fuzzy coat is the mould’s “body”."
+    },
+    "junior": {
+      "hu": "A Rhizopus fonalakkal belenő a táplálékba, és fekete pontokat (spóratartókat) hoz létre, amikből spórák szállnak a levegőbe.",
+      "en": "Rhizopus grows threads into its food and forms black dots (sporangia) from which spores float into the air."
+    },
+    "young": {
+      "hu": "A Rhizopus Mucoromycota gomba. A hifák emésztőenzimeket választanak ki a környezetbe, majd a lebontott tápanyagot felszívják (külső emésztés).",
+      "en": "Rhizopus is a Mucoromycota fungus. Its hyphae secrete digestive enzymes into the environment and absorb the broken-down nutrients (external digestion)."
+    },
+    "adult": {
+      "hu": "A gombák ökológiai szerepe a lebontás; a penészedés a tápanyag-körforgás egyik megnyilvánulása. A penészes élelmiszert hulladékként kezeljük.",
+      "en": "The ecological role of fungi is decomposition; moulding is one expression of nutrient cycling. Mouldy food is treated as waste."
+    },
+    "expert": {
+      "hu": "A hifák cönocitikusak (nincs sejtválaszfal). A méretadat a spórák és spóratartók mérettartománya, tájékoztató.",
+      "en": "The hyphae are coenocytic (without cross-walls). The size given is the indicative range of spores and sporangia."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A gombák kívül emésztenek, és a tápanyagot felszívják.",
+        "en": "Fungi digest externally and absorb the nutrients."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A gombák spórákkal szaporodhatnak.",
+        "en": "Fungi can reproduce by spores."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méretek fajtól és szerkezettől függnek.",
+    "en": "Sizes depend on species and structure."
+  },
+  "related": [
+    "ent_penicillium"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

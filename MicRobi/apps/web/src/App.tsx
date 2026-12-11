@@ -9,6 +9,8 @@ import { Settings } from './ui/Settings';
 import { Compare } from './ui/Compare';
 import { Scope } from './scope/Scope';
 import { Lab } from './lab/Lab';
+import { Cards } from './ui/Cards';
+import { Quest } from './ui/Quest';
 import { Academy } from './ui/Academy';
 import { Immune } from './ui/Immune';
 import { Stories } from './ui/Stories';
@@ -25,6 +27,8 @@ const NAV: { page: string; key: MsgKey }[] = [
   { page: 'immune', key: 'nav.immune' },
   { page: 'stories', key: 'nav.stories' },
   { page: 'academy', key: 'nav.academy' },
+  { page: 'quest', key: 'nav.quest' },
+  { page: 'cards', key: 'nav.cards' },
   { page: 'quiz', key: 'nav.quiz' },
   { page: 'settings', key: 'nav.settings' },
 ];
@@ -56,6 +60,8 @@ function Shell() {
         {route.page === 'scope' && <Scope />}
         {route.page === 'lab' && <Lab id={route.arg} />}
         {route.page === 'immune' && <Immune />}
+        {route.page === 'quest' && <Quest />}
+        {route.page === 'cards' && <Cards />}
         {route.page === 'academy' && <Academy id={route.arg} />}
         {route.page === 'stories' && <Stories id={route.arg} />}
         {route.page === 'compare' && <Compare />}

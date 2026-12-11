@@ -15,6 +15,8 @@ const MODULES: { page: string; key: MsgKey; desc: MsgKey }[] = [
   { page: 'immune', key: 'nav.immune', desc: 'mod.immune' },
   { page: 'stories', key: 'nav.stories', desc: 'mod.stories' },
   { page: 'academy', key: 'nav.academy', desc: 'mod.academy' },
+  { page: 'quest', key: 'nav.quest', desc: 'mod.quest' },
+  { page: 'cards', key: 'nav.cards', desc: 'mod.cards' },
   { page: 'quiz', key: 'nav.quiz', desc: 'mod.quiz' },
   { page: 'settings', key: 'nav.settings', desc: 'mod.settings' },
 ];

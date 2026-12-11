@@ -140,3 +140,19 @@ describe('academy and daily', () => {
     expect(dailyIndex(d, 0)).toBe(0);
   });
 });
+
+import { QUESTS, isDone, treeProgress } from '../core/quests';
+describe('quests', () => {
+  it('are derived from the save and never exceed their goal', () => {
+    const s = defaultSave();
+    expect(QUESTS.every((q) => !isDone(q, s))).toBe(true);
+    s.discovered = entityIds();
+    s.xp = 150;
+    expect(isDone(QUESTS.find((q) => q.id === 'exall')!, s)).toBe(true);
+    expect(isDone(QUESTS.find((q) => q.id === 'xp100')!, s)).toBe(true);
+    expect(treeProgress('explorer', s).done).toBeGreaterThanOrEqual(3);
+    expect(new Set(QUESTS.map((q) => q.id)).size).toBe(QUESTS.length);
+  });
+});
+import { entities } from '../core/content';
+const entityIds = () => entities.map((e) => e.id);

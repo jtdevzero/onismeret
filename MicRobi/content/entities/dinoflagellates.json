@@ -1,0 +1,113 @@
+{
+  "id": "ent_dinoflagellates",
+  "slug": "dinoflagellates",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Dinoflagellátumok (ostoros moszatok)",
+    "en": "Dinoflagellates"
+  },
+  "scientificName": "Dinoflagellata",
+  "synonyms": {
+    "hu": [
+      "páncélos ostorosok"
+    ],
+    "en": [
+      "dinoflagellate"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Dinoflagellata"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 0.0002,
+    "dimension": {
+      "hu": "sejtméret",
+      "en": "cell size"
+    }
+  },
+  "habitat": {
+    "hu": "Tengerek és édesvizek planktonja.",
+    "en": "Plankton of seas and fresh waters."
+  },
+  "ecologicalRole": {
+    "hu": "Fotoszintetizálnak vagy ragadoznak; a plankton fontos része.",
+    "en": "Photosynthesise or prey; an important part of plankton."
+  },
+  "humanRelevance": {
+    "hu": "Egyes fajok virágzása a vizet színezheti, néhány toxint termel; halat és kagylót ellenőrizetlen vízből ne fogyassz. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Blooms of some species can colour water and a few produce toxins; do not eat fish or shellfish from uncontrolled waters. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A dinoflagellátumok pici, ostoros úszók a tengerben. Egyesek éjszaka kéken világítanak.",
+      "en": "Dinoflagellates are tiny flagellated swimmers in the sea. Some glow blue at night."
+    },
+    "junior": {
+      "hu": "A dinoflagellátumok két ostorral forognak a vízben. Egyes fajok a vízben mozgatva fénylenek, ez a „tengeri szikrázás”.",
+      "en": "Dinoflagellates spin through the water with two flagella. Some species glow when the water is disturbed, the “sea sparkle”."
+    },
+    "young": {
+      "hu": "A dinoflagellátumok egysejtű eukarióták, sok fajnak cellulózlemezekből álló páncélja van. Egyesek fotoszintetizálnak, mások ragadozók vagy szimbionták (pl. korallokban).",
+      "en": "Dinoflagellates are single-celled eukaryotes; many species have armour of cellulose plates. Some photosynthesise, others are predators or symbionts (for example in corals)."
+    },
+    "adult": {
+      "hu": "A biolumineszcencia egy enzimes kémiai reakción alapul. A tömeges elszaporodás (vörös dagály) kellemetlen hatású lehet.",
+      "en": "Bioluminescence is based on an enzymatic chemical reaction. A mass bloom (red tide) can have unpleasant effects."
+    },
+    "expert": {
+      "hu": "Különleges sejtmag-szerkezetük (dinokarion) van. A méret fajok szerint nagyon eltér.",
+      "en": "They have a distinctive nuclear structure (dinokaryon). Size differs greatly by species."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A plankton olyan szervezetek közössége, amelyek a vízben sodródnak.",
+        "en": "Plankton is a community of organisms drifting in water."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A protiszták gyakran fotoszintetizálnak vagy ragadoznak.",
+        "en": "Protists often photosynthesise or prey."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként több nagyságrendet ölel fel.",
+    "en": "Size varies greatly by species."
+  },
+  "related": [
+    "ent_diatoms"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

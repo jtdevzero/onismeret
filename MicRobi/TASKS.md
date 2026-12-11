@@ -1,7 +1,7 @@
 # TASKS
 
 ## Következő (javasolt sorrend)
-0. [ ] Több mese és entitás (cél: 240), nyomtatható kártyák, MicroQuest, FastAPI backend, IndexedDB tartalomcsomagok, Lighthouse-mérés
+0. [ ] Több mese és entitás (cél: 240; most 38), FastAPI backend, IndexedDB tartalomcsomagok, Lighthouse-mérés
 1. [ ] Szakmai review a 3 entitásra (forráselérés ellenőrzése, tardigrade-hez szakirodalmi forrás, licencek tisztázása) – **emberi szakértő**
 2. [ ] IndexedDB-re váltás nagyobb mentésekhez; verziózott tartalomcsomagok + letöltési menedzser + integritásellenőrzés
 3. [ ] FastAPI backend váz (`/api/v1/health`, `/entities`), OpenAPI, Alembic migráció, pytest
@@ -11,6 +11,7 @@
 7. [ ] Tartalomcsomag-integritás (aláírt manifest) tervezése
 
 ## Kész
+- [x] MicroQuest, nyomtatható kártyák, 10 mese, 38 entitás (117 teszt)
 - [x] Sötét mód, MicroAcademy, Daily Wonder, 32 entitás (110 teszt, axe 0 találat)
 - [x] MicroLab 15 téma, Immune Nexus, MicroStories (99 teszt, axe 0 találat)
 - [x] MicroScope első változat, MicroLab 5 szimuláció (85 teszt, axe 0 találat)

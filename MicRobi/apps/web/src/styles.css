@@ -120,3 +120,7 @@ fieldset { border: 2px solid var(--line); border-radius: var(--radius); margin: 
 [data-mode="dark"] .opt.wrong { background: #4a1c19; color: #ffc9c4; }
 .daily { border: 2px solid var(--line); border-radius: var(--radius); padding: 4px 16px; background: var(--surface); margin: 16px 0; }
 .steps li { margin: 8px 0; } progress { width: 100%; max-width: 420px; height: 14px; }
+.quests { list-style: none; padding: 0; display: grid; gap: 10px; } .quest { border: 2px solid var(--line); border-radius: var(--radius); padding: 10px 14px; background: var(--surface); } .quest.done { border-color: var(--ok); }
+.cardsheet { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.printcard { border: 2px dashed var(--line); border-radius: var(--radius); padding: 4px 14px; break-inside: avoid; background: var(--surface); } .printcard h2 { font-size: 1.1rem; }
+@media print { header, footer, .no-print, nav { display: none !important; } body { background: #fff !important; } .printcard { border: 1px solid #000; color: #000; background: #fff; } .printcard .muted { color: #333; } }

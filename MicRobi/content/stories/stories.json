@@ -664,5 +664,452 @@
     "entityId": "ent_diatoms"
    }
   }
+ },
+ {
+  "id": "story_daphnia",
+  "title": {
+   "hu": "Dafi, a vízibolha reggele",
+   "en": "A morning with Daffy the water flea"
+  },
+  "entityIds": [
+   "ent_daphnia",
+   "ent_diatoms"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Dafi, a vízibolha, felébred a tó szélén. Átlátszó testén át látszik a szíve, ami sebesen ver. Éhes! Merre keressen reggelit?",
+     "en": "Daffy the water flea wakes at the edge of the pond. Through her see-through body you can see her heart beating fast. She is hungry! Where should she look for breakfast?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "A zöld, algás vízben.",
+       "en": "In the green, algae-rich water."
+      },
+      "next": "algae"
+     },
+     {
+      "label": {
+       "hu": "A tiszta víz felé.",
+       "en": "Toward clearer water."
+      },
+      "next": "clear"
+     }
+    ],
+    "fact": {
+     "hu": "Ez mese: Dafi nem gondolkodik így. A vízibolhák valóban algákat legelnek.",
+     "en": "This is a story: a water flea does not think like this. Water fleas do graze on algae."
+    }
+   },
+   "algae": {
+    "text": {
+     "hu": "A zöld vízben apró algák lebegnek. Dafi lábaival vizet áramoltat maga felé, és szűri a finom falatokat.",
+     "en": "Tiny algae float in the green water. With her legs Daffy draws water toward herself and filters out the fine morsels."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a Daphnia szűrögető táplálkozású, főleg algákat és baktériumokat fogyaszt.",
+     "en": "Fact: Daphnia is a filter feeder that eats mainly algae and bacteria."
+    },
+    "entityId": "ent_daphnia"
+   },
+   "clear": {
+    "text": {
+     "hu": "A tisztább vízben kevesebb a táplálék, de Dafi így is talál egy kovamoszatot. Mindenhol akad valami, ha jól szűr az ember.",
+     "en": "In the clearer water there is less food, but Daffy still finds a diatom. There is always something if you filter well."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a kovamoszatok is szerepelnek a planktonikus állatok étrendjében.",
+     "en": "Fact: diatoms are also part of the diet of planktonic animals."
+    },
+    "entityId": "ent_diatoms"
+   },
+   "end": {
+    "text": {
+     "hu": "Jóllakottan Dafi lassan lesüllyed, majd újra felugrál. A tavi életkör egy kis része ő: algát eszik, és maga is hal eledele lehet.",
+     "en": "Full, Daffy sinks slowly and then hops up again. She is a small part of the pond’s cycle: she eats algae and can herself be food for fish."
+    },
+    "question": {
+     "q": {
+      "hu": "Mit tesz a vízibolha az algákkal?",
+      "en": "What does the water flea do with algae?"
+     },
+     "options": [
+      {
+       "hu": "Szűri és megeszi őket.",
+       "en": "Filters and eats them."
+      },
+      {
+       "hu": "Vizet készít belőlük.",
+       "en": "Makes water from them."
+      },
+      {
+       "hu": "Nem foglalkozik velük.",
+       "en": "Ignores them."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A Daphnia szűrögető táplálkozású.",
+      "en": "Daphnia is a filter feeder."
+     }
+    },
+    "entityId": "ent_daphnia"
+   }
+  }
+ },
+ {
+  "id": "story_macrophage",
+  "title": {
+   "hu": "A takarító járőr",
+   "en": "The cleaning patrol"
+  },
+  "entityIds": [
+   "ent_macrophage",
+   "ent_neutrophil"
+  ],
+  "characterId": "char_macrophage",
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "A szervezet apró „takarító járőrei” folyton keringenek. Egy nap egy kis szálka kerül a bőr alá. Ki ér oda előbb?",
+     "en": "The body’s tiny “cleaning patrols” are always on the move. One day a small splinter slips under the skin. Who arrives first?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "A gyors neutrofil.",
+       "en": "The quick neutrophil."
+      },
+      "next": "neut"
+     },
+     {
+      "label": {
+       "hu": "A nagy makrofág.",
+       "en": "The big macrophage."
+      },
+      "next": "macro"
+     }
+    ],
+    "fact": {
+     "hu": "Ez mese: a sejtek nem döntenek, kémiai jeleket követnek. A két sejttípus valódi.",
+     "en": "This is a story: cells do not decide, they follow chemical signals. Both cell types are real."
+    }
+   },
+   "neut": {
+    "text": {
+     "hu": "A neutrofil szinte azonnal ott van. Gyorsan érkezik, és az idegen részecskéket bekebelezi.",
+     "en": "The neutrophil is there almost immediately. It arrives fast and engulfs foreign particles."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a neutrofilek az elsők között érkeznek a gyulladás helyére, és fagocitálnak.",
+     "en": "Fact: neutrophils are among the first to arrive at a site of inflammation and phagocytose."
+    },
+    "entityId": "ent_neutrophil"
+   },
+   "macro": {
+    "text": {
+     "hu": "A makrofág lassabban érkezik, de nagy és kitartó: bekebelezi a törmeléket, és jeleket küld a többi védekező sejtnek.",
+     "en": "The macrophage arrives more slowly but is large and persistent: it engulfs debris and sends signals to other defending cells."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a makrofágok fagocitálnak, és jelzőanyagokkal segítik az immunválaszt.",
+     "en": "Fact: macrophages phagocytose and help the immune response with signalling molecules."
+    },
+    "entityId": "ent_macrophage"
+   },
+   "end": {
+    "text": {
+     "hu": "A munka után a terület kitisztul. A bőr begyógyul. Az aprócska járőrök további őrjáratra indulnak. (Ez nem orvosi tanács: sérülés esetén mindig kérj felnőtt vagy orvos segítséget.)",
+     "en": "After the work the area clears. The skin heals. The tiny patrols go on to their next round. (This is not medical advice: with any injury always ask an adult or a doctor for help.)"
+    },
+    "question": {
+     "q": {
+      "hu": "Mit csinál a fagocita?",
+      "en": "What does a phagocyte do?"
+     },
+     "options": [
+      {
+       "hu": "Bekebelezi az idegen részecskéket.",
+       "en": "Engulfs foreign particles."
+      },
+      {
+       "hu": "Vért termel.",
+       "en": "Makes blood."
+      },
+      {
+       "hu": "Oxigént szállít.",
+       "en": "Carries oxygen."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A fagocitózis bekebelezést jelent.",
+      "en": "Phagocytosis means engulfing."
+     }
+    },
+    "entityId": "ent_macrophage"
+   }
+  }
+ },
+ {
+  "id": "story_dna",
+  "title": {
+   "hu": "A csavart létra titka",
+   "en": "The secret of the twisted ladder"
+  },
+  "entityIds": [
+   "ent_dna",
+   "ent_mitochondrion"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Egy sejt magjában hosszú, csavart létra rejtőzik. Fokai négyféle „betűből” állnak. Mit csinálna veled a létra?",
+     "en": "Inside a cell’s nucleus hides a long, twisted ladder. Its rungs are made of four kinds of “letters”. What would you ask the ladder to do?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Másolja le magát.",
+       "en": "Copy itself."
+      },
+      "next": "copy"
+     },
+     {
+      "label": {
+       "hu": "Mondja el, milyen fehérjéket építsünk.",
+       "en": "Tell us which proteins to build."
+      },
+      "next": "read"
+     }
+    ],
+    "fact": {
+     "hu": "Ez képzeletbeli párbeszéd; a DNS nem beszél, a sejt gépezete olvassa és másolja.",
+     "en": "This is an imaginary conversation; DNA does not speak, the cell’s machinery reads and copies it."
+    }
+   },
+   "copy": {
+    "text": {
+     "hu": "A létra két szála szétnyílik, és mindkettő mellé új, illeszkedő társ épül. Két ugyanolyan létra lesz belőle.",
+     "en": "The ladder’s two strands part, and a new matching partner is built beside each. Two identical ladders result."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a DNS replikációja során mindkét szál mintául szolgál egy új szálhoz.",
+     "en": "Fact: in DNA replication each strand serves as a template for a new one."
+    },
+    "entityId": "ent_dna"
+   },
+   "read": {
+    "text": {
+     "hu": "A sejt a létra egy szakaszát (a gént) leolvassa, és a leolvasott utasítás alapján fehérjét épít.",
+     "en": "The cell reads a section of the ladder (a gene) and builds a protein based on that instruction."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a gének fehérjék felépítését kódolják.",
+     "en": "Fact: genes encode the building of proteins."
+    },
+    "entityId": "ent_dna"
+   },
+   "end": {
+    "text": {
+     "hu": "A DNS-ben négy betű van, de belőlük rengeteg „szó” kerekedik. Ez az örökítőanyag, a sejt receptkönyve.",
+     "en": "DNA has only four letters, but countless “words” are made from them. It is the genetic material, the cell’s recipe book."
+    },
+    "question": {
+     "q": {
+      "hu": "Hány féle „betű” (bázis) van a DNS-ben?",
+      "en": "How many kinds of “letters” (bases) are there in DNA?"
+     },
+     "options": [
+      {
+       "hu": "Négy",
+       "en": "Four"
+      },
+      {
+       "hu": "Kettő",
+       "en": "Two"
+      },
+      {
+       "hu": "Húsz",
+       "en": "Twenty"
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A, T, G és C: négy bázis.",
+      "en": "A, T, G and C: four bases."
+     }
+    },
+    "entityId": "ent_dna"
+   }
+  }
+ },
+ {
+  "id": "story_celegans",
+  "title": {
+   "hu": "A kis fonálféreg a laborban",
+   "en": "The little roundworm in the lab"
+  },
+  "entityIds": [
+   "ent_c_elegans"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Egy kutató a mikroszkóp alatt átlátszó, milliméteres férgeket nézeget. Honnan tudhatja a kutató, mi történik a féreg belsejében?",
+     "en": "A researcher looks at see-through, millimetre-long worms under the microscope. How can the researcher know what is going on inside a worm?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Mert a féreg átlátszó.",
+       "en": "Because the worm is transparent."
+      },
+      "next": "clear"
+     },
+     {
+      "label": {
+       "hu": "Mert fel kell vágni.",
+       "en": "Because it has to be cut open."
+      },
+      "next": "cut"
+     }
+    ],
+    "fact": {
+     "hu": "Ez mese, de a leírt tulajdonság valós: a C. elegans átlátszó.",
+     "en": "This is a story, but the described trait is real: C. elegans is transparent."
+    }
+   },
+   "clear": {
+    "text": {
+     "hu": "Pontosan! A féreg testén át a sejtek élőben megfigyelhetők, nem kell felvágni.",
+     "en": "Exactly! Through the worm’s body the cells can be watched alive, with no cutting."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a C. elegans átlátszó, ezért az élő sejtek követhetők.",
+     "en": "Fact: C. elegans is transparent, so living cells can be followed."
+    },
+    "entityId": "ent_c_elegans"
+   },
+   "cut": {
+    "text": {
+     "hu": "Nem kell! Ez a féreg éppen azért kedvelt, mert áttetszik. A felvágás helyett csak nézni kell.",
+     "en": "No need! This worm is popular precisely because it is see-through. Instead of cutting, you just look."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a C. elegans azért népszerű modellállat, mert egyszerű és átlátszó.",
+     "en": "Fact: C. elegans is a popular model animal because it is simple and transparent."
+    },
+    "entityId": "ent_c_elegans"
+   },
+   "end": {
+    "text": {
+     "hu": "A féreg kis, de nagy segítő: a tudósok rajta sok általános biológiai folyamatot megértettek.",
+     "en": "The worm is small but a great helper: scientists have understood many general biological processes through it."
+    },
+    "question": {
+     "q": {
+      "hu": "Miért jó modellállat a C. elegans?",
+      "en": "Why is C. elegans a good model animal?"
+     },
+     "options": [
+      {
+       "hu": "Kicsi, átlátszó, gyorsan szaporodik.",
+       "en": "Small, transparent, reproduces fast."
+      },
+      {
+       "hu": "Nagy és erős.",
+       "en": "Large and strong."
+      },
+      {
+       "hu": "Soha nem szaporodik.",
+       "en": "Never reproduces."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "Ezek a tulajdonságok megkönnyítik a kutatást.",
+      "en": "These traits make research easier."
+     }
+    },
+    "entityId": "ent_c_elegans"
+   }
+  }
  }
 ]

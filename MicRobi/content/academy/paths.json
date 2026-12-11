@@ -33,6 +33,14 @@
    {
     "type": "lab",
     "ref": "communities"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_bacillus_subtilis"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_streptococcus_thermophilus"
    }
   ]
  },
@@ -70,6 +78,18 @@
    {
     "type": "lab",
     "ref": "hygiene"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_neutrophil"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_antibody"
+   },
+   {
+    "type": "story",
+    "ref": "story_macrophage"
    }
   ]
  },
@@ -111,6 +131,18 @@
    {
     "type": "story",
     "ref": "story_tardigrade"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_stentor"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_daphnia"
+   },
+   {
+    "type": "story",
+    "ref": "story_daphnia"
    }
   ]
  },
@@ -148,6 +180,18 @@
    {
     "type": "lab",
     "ref": "osmosis"
+   },
+   {
+    "type": "story",
+    "ref": "story_dna"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_c_elegans"
+   },
+   {
+    "type": "story",
+    "ref": "story_celegans"
    }
   ]
  },

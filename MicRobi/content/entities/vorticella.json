@@ -1,0 +1,118 @@
+{
+  "id": "ent_vorticella",
+  "slug": "vorticella",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Harangállatka (Vorticella)",
+    "en": "Bell animalcule (Vorticella)"
+  },
+  "scientificName": "Vorticella",
+  "synonyms": {
+    "hu": [
+      "harangállatka"
+    ],
+    "en": [
+      "bell animalcule"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Ciliophora"
+    },
+    {
+      "rank": "genus",
+      "name": "Vorticella"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-05,
+    "max": 0.00015,
+    "dimension": {
+      "hu": "harang átmérője",
+      "en": "bell diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvizek; növényekhez és törmelékhez tapadva.",
+    "en": "Fresh water; attached to plants and debris."
+  },
+  "ecologicalRole": {
+    "hu": "Csillókkal baktériumokat terel a szájnyílásához.",
+    "en": "Sweeps bacteria toward its mouth with cilia."
+  },
+  "humanRelevance": {
+    "hu": "Szennyvíztisztítók iszapjában is megfigyelhető, jelzőszervezet lehet. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Also observed in wastewater sludge, where it can serve as an indicator. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Vorticella egy kis harang, ami egy rugós száron áll. Ha megijed, a szár összecsavarodik.",
+      "en": "Vorticella is a little bell on a springy stalk. When startled, the stalk coils up."
+    },
+    "junior": {
+      "hu": "A harangállatka egyetlen sejt. A szára hirtelen összehúzódik, majd lassan újra kinyúlik.",
+      "en": "The bell animalcule is a single cell. Its stalk contracts suddenly and then slowly extends again."
+    },
+    "young": {
+      "hu": "A Vorticella csillós egysejtű, a harang peremén csillókoszorú áramoltatja a vizet. A szárban lévő összehúzódó rostok (spazmonéma) hozzák létre a gyors mozgást.",
+      "en": "Vorticella is a ciliate whose crown of cilia around the bell rim drives water. Contractile fibres in the stalk (the spasmoneme) produce the fast movement."
+    },
+    "adult": {
+      "hu": "A szár összehúzódása az egyik leggyorsabb ismert sejtmozgás, kalcium-ion függő folyamat.",
+      "en": "The stalk contraction is among the fastest known cell movements and is a calcium-ion-dependent process."
+    },
+    "expert": {
+      "hu": "Méret és szárhossz fajonként változik; a telepeket alkotó rokonok (Carchesium) is hasonlóak.",
+      "en": "Size and stalk length vary by species; colonial relatives (Carchesium) look similar."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A csillósok csillókkal mozgatják a vizet és táplálékot gyűjtenek.",
+        "en": "Ciliates use cilia to move water and gather food."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A protiszták többsége egysejtű eukarióta.",
+        "en": "Most protists are single-celled eukaryotes."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méretadat a harang átmérője; a szár hossza ezen felül több.",
+    "en": "The size is the bell diameter; the stalk adds more length."
+  },
+  "related": [
+    "ent_paramecium",
+    "ent_stentor"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

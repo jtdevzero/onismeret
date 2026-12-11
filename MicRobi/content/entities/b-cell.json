@@ -1,0 +1,114 @@
+{
+  "id": "ent_b_cell",
+  "slug": "b-cell",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "B-sejt",
+    "en": "B cell"
+  },
+  "scientificName": "B lymphocyte",
+  "synonyms": {
+    "hu": [
+      "B-limfocita"
+    ],
+    "en": [
+      "B lymphocyte"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "group",
+      "name": "Fehérvérsejtek"
+    },
+    {
+      "rank": "group",
+      "name": "Limfociták"
+    }
+  ],
+  "sizeMeters": {
+    "min": 7e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "sejtátmérő",
+      "en": "cell diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Vér, nyirokrendszer, nyirokcsomók, lép.",
+    "en": "Blood, lymphatic system, lymph nodes, spleen."
+  },
+  "ecologicalRole": {
+    "hu": "Ellenanyagot termel (plazmasejtté alakulva), és memóriasejteket hoz létre.",
+    "en": "Produces antibodies (as a plasma cell) and forms memory cells."
+  },
+  "humanRelevance": {
+    "hu": "Az oltás hatásának fontos résztvevője. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "An important participant in the effect of vaccines. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A B-sejt egy védő sejt, ami ellenanyagot gyárt. Megjegyzi, mit látott.",
+      "en": "The B cell is a defending cell that makes antibodies. It remembers what it saw."
+    },
+    "junior": {
+      "hu": "A B-sejt fehérvérsejt. Ha felismeri az idegen anyagot, ellenanyagot gyártó sejtté alakul.",
+      "en": "The B cell is a white blood cell. When it recognises a foreign substance, it turns into an antibody-making cell."
+    },
+    "young": {
+      "hu": "A B-sejtek a szerzett immunitás sejtjei. Az aktivált B-sejtből plazmasejt lesz, ami sok ellenanyagot termel, és memória B-sejtek is keletkeznek.",
+      "en": "B cells are cells of adaptive immunity. An activated B cell becomes a plasma cell that produces many antibodies, and memory B cells are also formed."
+    },
+    "adult": {
+      "hu": "A memória B-sejtek miatt gyorsabb és erősebb a második találkozáskor adott válasz; ez az oltások elvének alapja. Lásd az Immune Nexus oldalt.",
+      "en": "Because of memory B cells the response at a second encounter is faster and stronger; this is the basis of how vaccines work. See the Immune Nexus page."
+    },
+    "expert": {
+      "hu": "A B-sejt-receptor génjei átrendeződéssel jönnek létre, ez adja a nagy sokféleséget. A T-sejtek együttműködése gyakran szükséges az aktivációhoz.",
+      "en": "B-cell receptor genes arise by rearrangement, which gives great diversity. Cooperation with T cells is often needed for activation."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A B-sejtek termelik az ellenanyagokat.",
+        "en": "B cells produce antibodies."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A szerzett immunitás memóriát hoz létre.",
+        "en": "Adaptive immunity creates memory."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A sejtméret állapottól és a mérés módjától függ.",
+    "en": "Cell size depends on state and measurement method."
+  },
+  "related": [
+    "ent_antibody",
+    "ent_t_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}
