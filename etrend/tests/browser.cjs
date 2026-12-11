@@ -25,7 +25,7 @@ const RECIPE = recipes.find((r) => r.id === 'bableves' && r.steps.length > 2) ||
 
 // Minden útvonal, amelyet a navigáció (nav.js AREAS) vagy a ROUTES térkép ismer.
 const ROUTES = ['#/', '#/receptek', '#/receptek/olasz', '#/recept/' + RECIPE.id, '#/menuk', '#/vendegmenu', '#/szezon', '#/magazin',
-  '#/terv', '#/lista', '#/naplo', '#/naplo/ma', '#/mealprep', '#/budgetchef', '#/shoppingoptimizer',
+  '#/terv', '#/elemzes', '#/lista', '#/naplo', '#/naplo/ma', '#/mealprep', '#/budgetchef', '#/shoppingoptimizer',
   '#/konyha', '#/kamra', '#/idozitok', '#/tanyer', '#/leftover', '#/ai', '#/online', '#/remix',
   '#/elmeny', '#/datenight', '#/bbq', '#/breakfast', '#/street', '#/dessert', '#/family', '#/gasztro', '#/foodmatch', '#/etterem',
   '#/bar', '#/homebar', '#/coffee', '#/akademia', '#/academy', '#/sauces', '#/pro', '#/kozosseg', '#/szakacskonyvek', '#/profil', '#/premium'];
@@ -148,6 +148,10 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.goto(base + '#/nincs-ilyen');
     await page.locator('#hero-title').waitFor();
 
+    // Elemzések: üres állapot őszinte, nincs kitalált adat
+    await go(page, '#/elemzes');
+    assert.match(await page.locator('#main').innerText(), /Legalább 3 naplózott nap/);
+    assert.ok(!/AI-meglátás|javaslat:/i.test(await page.locator('#main').innerText()));
     // ---------- Receptkeresés, kedvenc, adagváltó ----------
     await go(page, '#/receptek');
     const count = async () => page.locator('.catalog-cards .rc-link').count();
@@ -777,7 +781,7 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
   // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
   {
     const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
-    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai', '#/elmeny', '#/pro', '#/kozosseg', '#/kereses', '#/mealprep'];
+    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai', '#/elmeny', '#/pro', '#/kozosseg', '#/kereses', '#/elemzes', '#/mealprep'];
     for (const scheme of ['light', 'dark']) for (const width of [390, 1280]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, serviceWorkers: 'block', bypassCSP: true });
       const page = await ctx.newPage();

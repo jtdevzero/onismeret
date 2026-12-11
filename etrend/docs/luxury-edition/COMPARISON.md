@@ -12,7 +12,7 @@ Az öt generált koncepció (home-desktop, recipes, kitchen, ai-chef, experience
 | Márvány | fotórealisztikus | eredeti procedurális Portoro-ihletésű textúra, csak keretező felületen | licenc/eredetiség, olvashatóság |
 | Márkajel | lángos S, „Kitchen OS” | egyszerűsített S + láng (SVG) | eredeti jel, monokróm változatokkal |
 | Mai menü miniatűrökkel | jobb oszlop | „Mai terv” kártya a hero alatt | meglévő funkció megőrzése |
-| Elemzések (Intelligence) | külön képernyő | nincs külön nézet | nincs hozzá deterministikus adatforrás; MISSING |
+| Elemzések (Intelligence) | külön képernyő | `#/elemzes`: csak helyi, determinisztikus mutatók | nincs kitalált AI-meglátás |
 
 ## Állapot
 Minden képernyő IMPLEMENTED a manifestben; „APPROVED/VERIFIED” csak felhasználói jóváhagyás, ill. éles ellenőrzés után lehet.
