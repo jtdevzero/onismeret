@@ -93,6 +93,31 @@
       "id": "W3-planner-vault",
       "scope": "Tervező smaragd napkártyák, Készlet fieldset-kártyák (zsálya/erdő)",
       "status": "TESTED"
+    },
+    {
+      "id": "W4-experiences",
+      "status": "TESTED",
+      "note": "Élmények: márványos hero + ikonsor"
+    },
+    {
+      "id": "W4-academy",
+      "status": "TESTED",
+      "note": "Akadémia: réz hero, kétoszlopos leckék"
+    },
+    {
+      "id": "W4-magazine",
+      "status": "TESTED",
+      "note": "Magazin: szerkesztői elrendezés, nagy nyitó cikk"
+    },
+    {
+      "id": "W4-social",
+      "status": "TESTED",
+      "note": "Közösség: bronz panelek, hero"
+    },
+    {
+      "id": "W4-pro",
+      "status": "TESTED",
+      "note": "Professional: Black Ledger táblázat, arany fejléc"
     }
   ],
   "blocked": [

@@ -763,3 +763,24 @@ html[data-theme='dark'] .xp-hero { background: linear-gradient(90deg, rgb(16 16 
 .xp-tile { display: grid; justify-items: center; gap: var(--s2); padding: var(--s3) var(--s2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--fs-label); font-weight: 700; text-align: center; }
 .xp-tile:hover { border-color: rgb(197 160 99 / .6); text-decoration: none; }
 .xp-tile .ic { width: 26px; height: 26px; color: var(--gold-ink); }
+/* Közös modul-hero a belső stúdióoldalakhoz (Akadémia, Magazin, Közösség, Professional, Költség, Profil): kvázi márvány sáv akcentus-hajszállal */
+html[data-theme='dark']:is([data-mod='academy'], [data-mod='magazine'], [data-mod='social'], [data-mod='pro'], [data-mod='budget'], [data-mod='profile'], [data-mod='world']) #main .page > .head:first-child:not(:has(> .head-bg)) {
+  padding: var(--s7) var(--s5); border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--mod) 45%, transparent);
+  background: linear-gradient(90deg, rgb(16 16 16 / .9), rgb(16 16 16 / .5)), radial-gradient(70% 160% at 100% 0, color-mix(in srgb, var(--mod) 22%, transparent), transparent), var(--marble-2); background-size: cover; }
+#main .page > .head:first-child h1 { font-family: var(--font-serif); font-weight: 500; }
+/* Akadémia (Masterclass): leckekártyák rácsban, réz jelölés */
+html[data-mod='academy'] .lessons { grid-template-columns: 1fr; } @media (min-width: 1100px) { html[data-mod='academy'] .lessons { grid-template-columns: 1fr 1fr; align-items: start; } }
+html[data-theme='dark'][data-mod='academy'] .lesson { background: linear-gradient(165deg, #231a15, #171310); border-color: rgb(183 122 80 / .3); }
+html[data-theme='dark'][data-mod='academy'] .lesson.is-done { border-color: #83C99A; }
+html[data-theme='dark'][data-mod='academy'] progress { accent-color: #B77A50; }
+/* Magazin (Culinary Journal): szerkesztői elrendezés, az első cikk nagy */
+@media (min-width: 768px) { html[data-mod='magazine'] .catalog-cards > li:first-child { grid-column: span 2; } html[data-mod='magazine'] .catalog-cards > li:first-child .rc-media { aspect-ratio: 16 / 9; } html[data-mod='magazine'] .catalog-cards > li:first-child h3 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; } }
+html[data-mod='magazine'] .sec-h h2 { font-family: var(--font-serif); font-weight: 500; font-size: var(--fs-h1); }
+/* Professional (Black Ledger): sűrű, számtartó táblázat, arany fejléc */
+html[data-theme='dark'][data-mod='pro'] .table th { background: #17160f; color: var(--champagne); border-bottom: 1px solid rgb(197 160 99 / .45); text-transform: uppercase; letter-spacing: .04em; font-size: .6875rem; }
+html[data-theme='dark'][data-mod='pro'] .table tbody tr:nth-child(even) { background: rgb(255 255 255 / .025); }
+html[data-theme='dark'][data-mod='pro'] .table td.r { font-variant-numeric: tabular-nums; }
+html[data-theme='dark'][data-mod='pro'] .kpi { border-top: 2px solid rgb(197 160 99 / .6); }
+/* Közösség (The Table): bronz panelek */
+html[data-theme='dark'][data-mod='social'] .widget, html[data-theme='dark'][data-mod='social'] .panel { background: linear-gradient(165deg, #261e17, #181512); border-color: rgb(176 128 78 / .35); }
+html[data-theme='dark'][data-mod='social'] { --mod: #C08A55; }
