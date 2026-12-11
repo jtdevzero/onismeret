@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   checkInteractions, validateRules, createVault, openVault, seal, MIN_PASSPHRASE_LENGTH, HU_EMERGENCY, searchSymptoms, searchPlants, searchAll,
   resolveFlags, isEnabled, expiryStatus, FLAG_DEFS, validateEntry, timeline, series, rollingAverage, detectGaps, detectDuplicates, describe, UNITS,
-  validateSchedule, occurrencesOn, stateOf, recordDose, countPeriod,
+  buildReminders, validateSchedule, occurrencesOn, stateOf, recordDose, countPeriod,
   type JournalEntry, type MeasurementType, type Point, type Schedule, type DoseEvent,
   type Entity, type InteractionRule, type RedFlagRule, type Plant, type ActiveIngredient, type SealedVault, type UnlockedVault, type InventoryItem, type FlagState, type Domain,
 } from "@alchemia/core";
@@ -241,6 +241,7 @@ function CommandPage({ lang, data, flags, go }: { lang: Lang; data: UserData; fl
         <div className="stat"><span className="num">{ENTITIES.length}</span><span className="lbl">{t.ents}</span></div>
         <div className="stat"><span className="num">{RULES.length}</span><span className="lbl">{t.rules}</span></div>
       </div>
+      <Reminders lang={lang} data={data} />
       <div className="grid modules">
         {tiles.map((m) => (
           <button key={m.k} className="tile" onClick={() => go(m.to)}>
@@ -449,6 +450,20 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
 const localDate = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 const localNow = (d: Date) => `${localDate(d)}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 
+function Reminders({ lang, data }: { lang: Lang; data: UserData }) {
+  const hu = lang === "hu";
+  const list = useMemo(() => buildReminders(data.inventory, data.schedules ?? [], new Date()), [data.inventory, data.schedules]);
+  return (
+    <div className="card" aria-labelledby="h-rem">
+      <h3 id="h-rem">{hu ? "Emlékeztetők (lejárat, készlet)" : "Reminders (expiry, stock)"}</h3>
+      {list.length === 0 ? <p className="tag">{hu ? "Most nincs teendő. (A „nem járt le” nem jelenti, hogy a készítmény biztonságos.)" : "Nothing to do now. (“Not expired” does not mean a product is safe.)"}</p> : (
+        <ul className="rem">{list.map((r) => <li key={r.id}><span className={"sev " + (r.kind === "expired" || r.kind === "stock_empty" ? "major" : "moderate")}>{r.kind === "expired" ? (hu ? "lejárt" : "expired") : r.kind === "expiring_soon" ? (hu ? "lejár" : "expiring") : r.kind === "stock_empty" ? (hu ? "elfogyott" : "empty") : (hu ? "fogy" : "low")}</span> {hu ? r.textHu : r.textEn}</li>)}</ul>
+      )}
+      <p className="tag">{hu ? "A készlet-becslés a megadott mennyiségből és az ütemezésből számolt, nem pontos érték; tartsd naprakészen a mennyiséget." : "Stock estimates come from the quantity and schedule you entered; keep the quantity up to date."}</p>
+    </div>
+  );
+}
+
 function SchedulePage({ lang, profileId, data, update }: { lang: Lang; profileId: string; data: UserData; update: (p: Partial<UserData>) => void }) {
   const hu = lang === "hu";
   const schedules = data.schedules ?? [];
@@ -461,6 +476,7 @@ function SchedulePage({ lang, profileId, data, update }: { lang: Lang; profileId
   const [days, setDays] = useState<number[]>([]);
   const [start, setStart] = useState(today);
   const [note, setNote] = useState("");
+  const [upd, setUpd] = useState("");
   const [errs, setErrs] = useState<string[]>([]);
   const nameOfSch = (id: string) => schedules.find((x) => x.id === id)?.label ?? id;
   const dayNames = hu ? ["V", "H", "K", "Sze", "Cs", "P", "Szo"] : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -472,7 +488,7 @@ function SchedulePage({ lang, profileId, data, update }: { lang: Lang; profileId
   const add = (e: React.FormEvent) => {
     e.preventDefault();
     const item = data.inventory.find((i) => i.id === itemId);
-    const sch: Schedule = { id: newProfileId(), profileId, itemId, label: item?.name ?? "?", times: times.split(/[,;\s]+/).filter(Boolean), weekdays: days, startDate: start, active: true, ...(note.trim() ? { note: note.trim() } : {}) };
+    const sch: Schedule = { id: newProfileId(), profileId, itemId, label: item?.name ?? "?", times: times.split(/[,;\s]+/).filter(Boolean), weekdays: days, startDate: start, active: true, ...(note.trim() ? { note: note.trim() } : {}), ...(upd.trim() ? { unitsPerDose: Number(upd.replace(",", ".")) } : {}) };
     const er = validateSchedule(sch, profileId);
     setErrs(er);
     if (er.length === 0) { update({ schedules: [...schedules, sch] }); setNote(""); }
@@ -486,6 +502,7 @@ function SchedulePage({ lang, profileId, data, update }: { lang: Lang; profileId
         ? "Ez a felhasználó által megadott rend követése. Az eszköz NEM javasol adagot vagy időzítést, és nem minősíti a betartást – az adagolást a kezelőorvos vagy a gyógyszerész határozza meg. Értesítést nem küld: csak megnyitott oldalon látod a teendőket."
         : "This tracks a routine you enter. The tool does NOT suggest doses or timing and does not judge adherence – dosing is set by your doctor or pharmacist. It sends no notifications: you see items only while the page is open."}</div>
 
+      <Reminders lang={lang} data={data} />
       <h3>{hu ? "Mai teendők" : "Today"}</h3>
       {occ.length === 0 ? <p className="tag">{hu ? "Mára nincs beállított időpont." : "Nothing scheduled for today."}</p> : occ.map((o) => {
         const st = stateOf(o, log, nowL);
@@ -519,6 +536,7 @@ function SchedulePage({ lang, profileId, data, update }: { lang: Lang; profileId
             {dayNames.map((n, i) => <label key={i} className="check"><input type="checkbox" checked={days.includes(i)} onChange={(e) => setDays(e.target.checked ? [...days, i] : days.filter((x) => x !== i))} /> <span>{n}</span></label>)}
           </fieldset>
           <label>{hu ? "Kezdődátum" : "Start date"}<input type="date" value={start} onChange={(e) => setStart(e.target.value)} /></label>
+          <label>{hu ? "Egység/bevétel (opcionális, csak a készlet-számoláshoz – nem adag)" : "Units per intake (optional, only for stock counting – not a dose)"}<input inputMode="decimal" value={upd} onChange={(e) => setUpd(e.target.value)} /></label>
           <label>{hu ? "Megjegyzés (pl. az orvos utasítása szerint)" : "Note (e.g. as instructed by your doctor)"}<input value={note} onChange={(e) => setNote(e.target.value)} /></label>
           {errs.length > 0 && <div className="warn" role="alert">{errs.join("; ")}</div>}
           <button className="btn" type="submit">{hu ? "Ütemezés mentése" : "Save schedule"}</button>

@@ -4,8 +4,8 @@
  "note": "Ténylegesen lefuttatott eredmények. Az e2e és az axe kézzel/CI-ban indított Playwright futás (Chromium) eredménye.",
  "unit": {
   "runner": "vitest",
-  "total": 104,
-  "passed": 104,
+  "total": 114,
+  "passed": 114,
   "failed": 0,
   "skipped": 0,
   "files": [
@@ -27,6 +27,11 @@
    {
     "file": "packages/core/test/platform.test.ts",
     "passed": 17,
+    "failed": 0
+   },
+   {
+    "file": "packages/core/test/reminders.test.ts",
+    "passed": 10,
     "failed": 0
    },
    {
