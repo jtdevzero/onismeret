@@ -134,6 +134,13 @@ const PORT = 4179, URL = process.env.E2E_URL || `http://localhost:${PORT}/`;
     assert.match(await txt(), /Warfarin/); assert.match(await txt(), /DEMÓ/);
     await p.click("nav >> text=Interaction Shield");
     assert.match(await txt(), /MAJOR/i); assert.match(await txt(), /NEM jelenti, hogy a kombináció biztonságos/);
+    // Orvosi vizit: összefoglaló a demo-adatokból, források jelölve
+    await p.click("nav >> text=Orvosi vizit");
+    await p.fill("label:has-text('A vizit oka') input", "Mintakontroll");
+    await p.fill("label:has-text('Kérdéseim') textarea", "Mehet együtt a két szer?\nMikor kontroll?");
+    t = await txt();
+    assert.match(t, /Mintakontroll/); assert.match(t, /Warfarin \(DEMO\)/); assert.match(t, /nem diagnózis/);
+    assert.match(t, /Mikor kontroll\?/); assert.match(t, /weight:/);
     await b.close(); console.log("E2E OK");
   } finally { srv.kill(); }
 })().catch((e) => { console.error(e); process.exit(1); });
