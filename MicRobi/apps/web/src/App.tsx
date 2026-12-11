@@ -10,6 +10,7 @@ import { Compare } from './ui/Compare';
 import { Scope } from './scope/Scope';
 import { Lab } from './lab/Lab';
 import { Logo } from './ui/Art';
+import { Journal } from './ui/Journal';
 import { Cards } from './ui/Cards';
 import { Quest } from './ui/Quest';
 import { Academy } from './ui/Academy';
@@ -30,6 +31,7 @@ const NAV: { page: string; key: MsgKey }[] = [
   { page: 'academy', key: 'nav.academy' },
   { page: 'quest', key: 'nav.quest' },
   { page: 'cards', key: 'nav.cards' },
+  { page: 'journal', key: 'nav.journal' },
   { page: 'quiz', key: 'nav.quiz' },
   { page: 'settings', key: 'nav.settings' },
 ];
@@ -62,6 +64,7 @@ function Shell() {
         {route.page === 'lab' && <Lab id={route.arg} />}
         {route.page === 'immune' && <Immune />}
         {route.page === 'quest' && <Quest />}
+        {route.page === 'journal' && <Journal />}
         {route.page === 'cards' && <Cards />}
         {route.page === 'academy' && <Academy id={route.arg} />}
         {route.page === 'stories' && <Stories id={route.arg} />}

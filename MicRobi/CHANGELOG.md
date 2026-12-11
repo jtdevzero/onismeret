@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0
+- Új: Felfedezőnapló (a megnyitott adatlapok listája dátummal), 8 új kvízkérdés (20)
+
 ## 0.7.1
 - MicroScope: új megjelenítés (lámpa-fényeloszlás, látómező-szegély, szemcsék, domborító fény, ragyogás sötét látótérben és fluoreszcenciában, csillók és ostor)
 - MicroZoo: kategóriaszűrő; a féreg és a harang alakja finomítva

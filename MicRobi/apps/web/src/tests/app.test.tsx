@@ -207,3 +207,14 @@ describe('dark mode', () => {
     expect(document.documentElement.dataset.mode).toBe('light');
   });
 });
+
+describe('journal', () => {
+  it('lists an opened datasheet', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getByRole('link', { name: 'MicroDex' }));
+    await user.click(screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('#/dex/'))[0]!);
+    await user.click(screen.getAllByRole('link', { name: 'Napló' })[0]!);
+    expect(await screen.findByTestId('journal')).toBeInTheDocument();
+  });
+});

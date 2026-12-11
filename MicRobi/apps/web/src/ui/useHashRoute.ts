@@ -5,7 +5,7 @@ export type Route = { page: string; arg?: string };
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const page = parts[0] ?? 'home';
-  const known = ['home', 'dex', 'zoo', 'zoom', 'quiz', 'settings', 'compare', 'scope', 'lab', 'immune', 'stories', 'academy', 'quest', 'cards'];
+  const known = ['home', 'dex', 'zoo', 'zoom', 'quiz', 'settings', 'compare', 'scope', 'lab', 'immune', 'stories', 'academy', 'quest', 'cards', 'journal'];
   if (!known.includes(page)) return { page: 'home' };
   const arg = parts[1] ? decodeURIComponent(parts[1]) : undefined;
   return arg ? { page, arg } : { page };
