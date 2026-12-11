@@ -1,0 +1,118 @@
+{
+  "id": "ent_diatoms",
+  "slug": "diatoms",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Kovamoszat",
+    "en": "Diatoms"
+  },
+  "scientificName": "Bacillariophyta",
+  "synonyms": {
+    "hu": [
+      "kovamoszatok",
+      "diatómák"
+    ],
+    "en": [
+      "diatoms"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Stramenopiles"
+    },
+    {
+      "rank": "phylum",
+      "name": "Bacillariophyta"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 0.0002,
+    "dimension": {
+      "hu": "sejtméret (jellemző)",
+      "en": "cell size (typical)"
+    }
+  },
+  "habitat": {
+    "hu": "Tengerek, tavak, nedves felületek.",
+    "en": "Seas, lakes, damp surfaces."
+  },
+  "ecologicalRole": {
+    "hu": "Fontos fotoszintetizáló planktonok: oxigént termelnek, és a táplálékhálózat alapját adják.",
+    "en": "Important photosynthesising plankton: they release oxygen and form the base of food webs."
+  },
+  "humanRelevance": {
+    "hu": "Üveges héjuk (kovaföld) iparilag is felhasznált.",
+    "en": "Their glassy shells (diatomaceous earth) have industrial uses."
+  },
+  "explain": {
+    "little": {
+      "hu": "A kovamoszat pici, üvegházban élő lény: üvegszerű dobozban lakik.",
+      "en": "A diatom is a tiny creature living in a glass-like box."
+    },
+    "junior": {
+      "hu": "A kovamoszatok egysejtű algák. Sejtjüket kovasavas (szilícium-dioxidos) héj védi, amely gyönyörű mintázatú.",
+      "en": "Diatoms are single-celled algae. A shell made of silica protects the cell, and it has beautiful patterns."
+    },
+    "young": {
+      "hu": "Eukarióta egysejtű algák; a kettős, szilícium-dioxid héjat frusztulumnak hívják. Hatalmas mennyiségben fordulnak elő az óceánokban.",
+      "en": "Single-celled eukaryotic algae; the two-part silica shell is called a frustule. They occur in huge numbers in the oceans."
+    },
+    "adult": {
+      "hu": "A Föld oxigéntermelésének jelentős részéért felelősek. A kovaföld elhalt héjakból keletkezett üledék.",
+      "en": "They are responsible for a significant part of Earth's oxygen production. Diatomaceous earth is sediment formed from dead shells."
+    },
+    "expert": {
+      "hu": "A frusztulum mintázata alapján azonosítják a fajokat; a csoport rendkívül fajgazdag.",
+      "en": "Species are identified by frustule pattern; the group is extremely species-rich."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kovamoszatok szilícium-dioxid sejtfalú egysejtű algák.",
+        "en": "Diatoms are single-celled algae with silica cell walls."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Fotoszintézisükkel oxigént termelnek.",
+        "en": "Through photosynthesis they release oxygen."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként több nagyságrendet fog át; a tartomány a jellemző alakokra vonatkozik.",
+    "en": "Size spans orders of magnitude by species; the range covers typical forms."
+  },
+  "related": [
+    "ent_volvox"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

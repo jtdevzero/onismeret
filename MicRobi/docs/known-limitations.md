@@ -1,6 +1,6 @@
 # Ismert korlátozások (0.1.0)
 
-- **Tudományos tartalom nincs szakmailag jóváhagyva.** 3 entitás, `draft`. A források hivatkozásai nincsenek elérésre ellenőrizve (`accessed: null`), a licencmezők részben „ellenőrzendő”. A tardigrade adatlaphoz csak az NCBI Taxonomy van megadva; szakirodalmi forrás pótlandó.
+- **Tudományos tartalom nincs szakmailag jóváhagyva** (személyes használatra ez a döntés). 25 entitás, `draft`; a szöveg általánosan ismert tényekre épül, de AI írta, forrással egyenként nem lett ellenőrizve. A méretek és számok (pl. 120 nap, 3 milliárd bázispár) tájékoztatók. A források hivatkozásai nincsenek elérésre ellenőrizve (`accessed: null`), a licencmezők részben „ellenőrzendő”. A tardigrade adatlaphoz csak az NCBI Taxonomy van megadva; szakirodalmi forrás pótlandó.
 - A méretskála referencia-objektumainak értékei **közelítők**, forrásuk még nincs rögzítve.
 - Nincs backend, adatbázis, API, OpenAPI-kliens. A tartalom a buildbe csomagolt JSON.
 - Az offline mód csak az app-shellre és a buildbe csomagolt tartalomra terjed ki: nincs letölthető tartalomcsomag, letöltési menedzser, inkrementális frissítés. Az SW-t csak Chromiumban próbáltam; a telepíthetőséget (ikon: csak SVG) más böngészőkben/iOS-en nem. Nincs mobil/desktop csomag.

@@ -6,6 +6,7 @@ import { Zoo } from './ui/Zoo';
 import { Zoom } from './ui/Zoom';
 import { Quiz } from './ui/Quiz';
 import { Settings } from './ui/Settings';
+import { Compare } from './ui/Compare';
 import { href, useHashRoute } from './ui/useHashRoute';
 import type { MsgKey } from './i18n';
 
@@ -42,6 +43,7 @@ function Shell() {
         {route.page === 'zoo' && <Zoo id={route.arg} />}
         {route.page === 'zoom' && <Zoom />}
         {route.page === 'quiz' && <Quiz />}
+        {route.page === 'compare' && <Compare />}
         {route.page === 'settings' && <Settings />}
       </main>
       <footer>{t('disclaimer')}</footer>

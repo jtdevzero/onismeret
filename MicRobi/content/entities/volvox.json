@@ -1,0 +1,118 @@
+{
+  "id": "ent_volvox",
+  "slug": "volvox",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Volvox",
+    "en": "Volvox"
+  },
+  "scientificName": "Volvox",
+  "synonyms": {
+    "hu": [
+      "gömbmoszat"
+    ],
+    "en": [
+      "spheroid colonial alga"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Chlorophyta"
+    },
+    {
+      "rank": "genus",
+      "name": "Volvox"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0005,
+    "max": 0.001,
+    "dimension": {
+      "hu": "telep átmérő",
+      "en": "colony diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvizű tavak és tócsák.",
+    "en": "Freshwater ponds and puddles."
+  },
+  "ecologicalRole": {
+    "hu": "Fotoszintetizáló plankton, oxigént termel.",
+    "en": "Photosynthesising plankton, releases oxygen."
+  },
+  "humanRelevance": {
+    "hu": "Ártalmatlan; a többsejtűség evolúciójának kutatásában fontos.",
+    "en": "Harmless; important in research on the evolution of multicellularity."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Volvox egy kerek zöld golyó, amely sok pici ostoros sejtből áll, és együtt gurul.",
+      "en": "Volvox is a round green ball made of many tiny flagellated cells that roll together."
+    },
+    "junior": {
+      "hu": "A Volvox egy gömb alakú telep: sok száz-ezer apró sejt dolgozik együtt, és közösen úsznak a fény felé.",
+      "en": "Volvox is a spherical colony: hundreds to thousands of tiny cells work together and swim toward the light."
+    },
+    "young": {
+      "hu": "Zöldalga-telep, amelyben a testi sejtek és az ivarsejtek (szaporító sejtek) munkamegosztása már megjelenik.",
+      "en": "A green algal colony in which a division of labour between body cells and reproductive cells already appears."
+    },
+    "adult": {
+      "hu": "A többsejtűség kialakulásának modellje: az egysejtűek és a valódi többsejtűek közötti átmenetet szemlélteti.",
+      "en": "A model for the origin of multicellularity: it illustrates a transition between single-celled and truly multicellular life."
+    },
+    "expert": {
+      "hu": "A Volvox nemzetségen belül több faj van, eltérő sejtszámmal és szaporodásmóddal.",
+      "en": "The Volvox genus contains several species with differing cell numbers and modes of reproduction."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A Volvox telepes zöldalga, amely sok sejtből áll.",
+        "en": "Volvox is a colonial green alga made of many cells."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Fotoszintézissel oxigént termel.",
+        "en": "It releases oxygen through photosynthesis."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A telep mérete és sejtszáma fajonként eltér.",
+    "en": "Colony size and cell number differ by species."
+  },
+  "related": [
+    "ent_diatoms",
+    "ent_euglena"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

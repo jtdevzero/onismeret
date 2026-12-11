@@ -1,0 +1,110 @@
+{
+  "id": "ent_bacteriophage",
+  "slug": "bacteriophage",
+  "type": "virus",
+  "category": "viruses-phages",
+  "name": {
+    "hu": "Bakteriofág",
+    "en": "Bacteriophage"
+  },
+  "scientificName": "Bacteriophage",
+  "synonyms": {
+    "hu": [
+      "fág"
+    ],
+    "en": [
+      "phage"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "group",
+      "name": "Baktériumokat fertőző vírusok"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-08,
+    "max": 2e-07,
+    "dimension": {
+      "hu": "méret",
+      "en": "size"
+    }
+  },
+  "habitat": {
+    "hu": "Mindenhol, ahol baktériumok élnek: talaj, víz, bél.",
+    "en": "Everywhere bacteria live: soil, water, the gut."
+  },
+  "ecologicalRole": {
+    "hu": "Baktériumokat fertőző vírus; a baktériumpopulációk szabályozásában szerepet játszik.",
+    "en": "A virus that infects bacteria; it plays a role in regulating bacterial populations."
+  },
+  "humanRelevance": {
+    "hu": "Emberre nem fertőző. Kutatják antibiotikumok alternatívájaként is. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Not infectious to humans. Also studied as an alternative to antibiotics. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A bakteriofág egy apró vírus, ami csak baktériumokat „látogat meg”.",
+      "en": "A bacteriophage is a tiny virus that only “visits” bacteria."
+    },
+    "junior": {
+      "hu": "A bakteriofág baktériumot fertőző vírus. Sok közülük olyan, mint egy kis holdraszálló: feje és lábai vannak.",
+      "en": "A bacteriophage is a virus that infects bacteria. Many look like a little lunar lander, with a head and legs."
+    },
+    "young": {
+      "hu": "A fágok a Föld legelterjedtebb biológiai részecskéi közé tartoznak. A baktérium felszínéhez kötődnek, és a genetikai anyagukat bejuttatják a sejtbe.",
+      "en": "Phages are among the most abundant biological particles on Earth. They attach to the bacterial surface and inject their genetic material into the cell."
+    },
+    "adult": {
+      "hu": "A fágok szerepet játszanak a baktériumközösségek összetételében és a gének átadásában. A fágterápia kutatott terület, de nem általános gyógymód.",
+      "en": "Phages shape bacterial communities and gene transfer. Phage therapy is an active research area but not a general treatment."
+    },
+    "expert": {
+      "hu": "A fágok rendkívül változatosak (genom: DNS vagy RNS, litikus vagy lizogén életciklus). Egy méret nem jellemző mindegyikre.",
+      "en": "Phages are extremely diverse (DNA or RNA genomes, lytic or lysogenic cycles). No single size fits them all."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A bakteriofágok baktériumokat fertőző vírusok.",
+        "en": "Bacteriophages are viruses that infect bacteria."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A vírusok szaporodásához gazdasejt szükséges.",
+        "en": "Viruses need a host cell to multiply."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fágtípusonként nagyon eltér; a tartomány a gyakori farkas fágokra tájékoztató.",
+    "en": "Size varies greatly by phage type; the range is indicative for common tailed phages."
+  },
+  "related": [
+    "ent_escherichia_coli",
+    "ent_influenza_a_virus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

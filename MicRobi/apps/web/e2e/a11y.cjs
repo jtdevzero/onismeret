@@ -1,7 +1,7 @@
 const { readFileSync } = require('node:fs');
 const { withPreview } = require('./helpers.cjs');
 const axeSrc = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const PAGES = ['', 'dex', 'dex/tardigrade', 'zoo', 'zoom', 'quiz', 'settings'];
+const PAGES = ['', 'compare', 'dex', 'dex/tardigrade', 'zoo', 'zoom', 'quiz', 'settings'];
 withPreview(async (browser, base) => {
   let total = 0;
   for (const theme of ['wonder', 'science', 'nexus']) {

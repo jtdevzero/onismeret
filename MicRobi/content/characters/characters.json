@@ -3,10 +3,21 @@
     "id": "char_coli",
     "entityId": "ent_escherichia_coli",
     "shape": "rod",
-    "colors": { "body": "#9bd6a8", "accent": "#4a9b66" },
+    "colors": {
+      "body": "#9bd6a8",
+      "accent": "#4a9b66"
+    },
     "lines": {
-      "hu": ["Szia, Kóli vagyok! Pici pálcika, de nagy szívű.", "A pocakodban sok barátom él!", "Nem mind egyforma: a legtöbbünk békés."],
-      "en": ["Hi, I'm Coli! A tiny rod with a big heart.", "Lots of my friends live in your tummy!", "We're not all alike: most of us are peaceful."]
+      "hu": [
+        "Szia, Kóli vagyok! Pici pálcika, de nagy szívű.",
+        "A pocakodban sok barátom él!",
+        "Nem mind egyforma: a legtöbbünk békés."
+      ],
+      "en": [
+        "Hi, I'm Coli! A tiny rod with a big heart.",
+        "Lots of my friends live in your tummy!",
+        "We're not all alike: most of us are peaceful."
+      ]
     },
     "behaviourNote": {
       "hu": "A beszéd és a tánc mesés elem; a valódi baktérium nem beszél.",
@@ -17,10 +28,21 @@
     "id": "char_tardigrade",
     "entityId": "ent_tardigrade",
     "shape": "bear",
-    "colors": { "body": "#d9c3f0", "accent": "#8b6bb5" },
+    "colors": {
+      "body": "#d9c3f0",
+      "accent": "#8b6bb5"
+    },
     "lines": {
-      "hu": ["Én vagyok Medvi, a medveállatka!", "Nyolc lábam van, és imádom a nedves mohát.", "Ha kiszáradok, összegömbölyödöm és várok."],
-      "en": ["I'm Bearie the water bear!", "I have eight legs and love damp moss.", "When I dry out I curl up and wait."]
+      "hu": [
+        "Én vagyok Medvi, a medveállatka!",
+        "Nyolc lábam van, és imádom a nedves mohát.",
+        "Ha kiszáradok, összegömbölyödöm és várok."
+      ],
+      "en": [
+        "I'm Bearie the water bear!",
+        "I have eight legs and love damp moss.",
+        "When I dry out I curl up and wait."
+      ]
     },
     "behaviourNote": {
       "hu": "A beszéd és a tánc mesés elem; a „várakozás” (tun állapot) valódi, egyszerűsített jelenség.",
@@ -31,14 +53,125 @@
     "id": "char_rbc",
     "entityId": "ent_red_blood_cell",
     "shape": "disc",
-    "colors": { "body": "#f4a3a3", "accent": "#c95757" },
+    "colors": {
+      "body": "#f4a3a3",
+      "accent": "#c95757"
+    },
     "lines": {
-      "hu": ["Piri vagyok, a vörösvérsejt!", "Oxigént viszek a testednek.", "Közepem homorú, ettől vagyok ilyen ügyes."],
-      "en": ["I'm Rosie the red blood cell!", "I carry oxygen around your body.", "My middle is dented, and that helps me a lot."]
+      "hu": [
+        "Piri vagyok, a vörösvérsejt!",
+        "Oxigént viszek a testednek.",
+        "Közepem homorú, ettől vagyok ilyen ügyes."
+      ],
+      "en": [
+        "I'm Rosie the red blood cell!",
+        "I carry oxygen around your body.",
+        "My middle is dented, and that helps me a lot."
+      ]
     },
     "behaviourNote": {
       "hu": "A beszéd és a tánc mesés elem; a vörösvérsejt nem önálló élőlény.",
       "en": "Speech and dancing are fairy-tale elements; a red blood cell is not an independent organism."
+    }
+  },
+  {
+    "id": "char_influenza",
+    "entityId": "ent_influenza_a_virus",
+    "shape": "virus",
+    "colors": {
+      "body": "#ffd29b",
+      "accent": "#b8651b"
+    },
+    "lines": {
+      "hu": [
+        "Szia, én egy influenzavírus vagyok – nagyon pici!",
+        "Egyedül nem tudok mozogni, a sejteket használom.",
+        "A tüskéim a felszíni fehérjéim."
+      ],
+      "en": [
+        "Hi, I'm an influenza virus – very tiny!",
+        "On my own I can't move; I use cells.",
+        "My spikes are my surface proteins."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd, az arc és a tánc mesés elem; a vírus nem él önállóan és nincs arca.",
+      "en": "Speech, the face and dancing are fairy-tale elements; a virus does not live on its own and has no face."
+    }
+  },
+  {
+    "id": "char_lactobacillus",
+    "entityId": "ent_lactobacillus",
+    "shape": "rod",
+    "colors": {
+      "body": "#fff0a8",
+      "accent": "#b59b1a"
+    },
+    "lines": {
+      "hu": [
+        "Én vagyok Laci, a tejsavbaktérium!",
+        "A tejből joghurtot csinálok.",
+        "Sokan vagyunk, és a legtöbbünk hasznos."
+      ],
+      "en": [
+        "I'm Lacto, the lactic acid bacterium!",
+        "I turn milk into yoghurt.",
+        "There are many of us, and most of us are useful."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi baktérium nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; a real bacterium does not talk."
+    }
+  },
+  {
+    "id": "char_yeast",
+    "entityId": "ent_saccharomyces_cerevisiae",
+    "shape": "blob",
+    "colors": {
+      "body": "#f6d9b0",
+      "accent": "#a46a2e"
+    },
+    "lines": {
+      "hu": [
+        "Üdv, Élesz vagyok, az élesztő!",
+        "Cukrot eszem, és buborékot fújok.",
+        "A tésztát én keltetem meg."
+      ],
+      "en": [
+        "Hello, I'm Yeasty the yeast!",
+        "I eat sugar and blow bubbles.",
+        "I make the dough rise."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; az élesztő gomba, nincs arca.",
+      "en": "Speech and dancing are fairy-tale elements; yeast is a fungus and has no face."
+    }
+  },
+  {
+    "id": "char_macrophage",
+    "entityId": "ent_macrophage",
+    "shape": "blob",
+    "colors": {
+      "body": "#c9d9f5",
+      "accent": "#4b6aa8"
+    },
+    "lines": {
+      "hu": [
+        "Mak vagyok, a makrofág!",
+        "Összeszedem a szemetet a testedben.",
+        "Ha kell, szólok a többieknek."
+      ],
+      "en": [
+        "I'm Mac the macrophage!",
+        "I clean up the rubbish in your body.",
+        "If needed I alert the others."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a makrofág a test sejtje, nem önálló lény.",
+      "en": "Speech and dancing are fairy-tale elements; a macrophage is a body cell, not an independent creature."
     }
   }
 ]

@@ -1,0 +1,118 @@
+{
+  "id": "ent_euglena",
+  "slug": "euglena",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Euglena",
+    "en": "Euglena"
+  },
+  "scientificName": "Euglena",
+  "synonyms": {
+    "hu": [
+      "szemesostoros"
+    ],
+    "en": [
+      "Euglena"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Euglenozoa"
+    },
+    {
+      "rank": "genus",
+      "name": "Euglena"
+    }
+  ],
+  "sizeMeters": {
+    "min": 3e-05,
+    "max": 0.0001,
+    "dimension": {
+      "hu": "sejthossz (E. gracilis)",
+      "en": "cell length (E. gracilis)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvizű tavak és pocsolyák, tápanyagban gazdag vizek.",
+    "en": "Freshwater ponds and puddles, nutrient-rich waters."
+  },
+  "ecologicalRole": {
+    "hu": "Fényben fotoszintetizál; ha nincs fény, szerves anyagot is képes felvenni.",
+    "en": "In light it photosynthesises; without light it can also take up organic matter."
+  },
+  "humanRelevance": {
+    "hu": "Ártalmatlan. Kutatásban és vízminőségi vizsgálatokban használják.",
+    "en": "Harmless. Used in research and water-quality studies."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az Euglena egy zöld, úszó pici élőlény. Nap felé fordul!",
+      "en": "Euglena is a green, swimming tiny creature. It turns toward the sun!"
+    },
+    "junior": {
+      "hu": "Az Euglena egyszerre kicsit növény és kicsit állat: zöld, mint a növények, de úszik, mint az állatok.",
+      "en": "Euglena is a bit like a plant and a bit like an animal: green like plants, but it swims like animals."
+    },
+    "young": {
+      "hu": "Egysejtű eukarióta, kloroplasztiszokkal és egy hosszú ostorral. A szemfolt fényérzékeny, ezzel keresi a fényt.",
+      "en": "A single-celled eukaryote with chloroplasts and one long flagellum. The eyespot is light-sensitive and helps it find light."
+    },
+    "adult": {
+      "hu": "Mixotróf: fotoszintetizál, de heterotrófként is táplálkozhat. A pelikula rugalmas fehérjeréteg, amely alakváltoztatást tesz lehetővé.",
+      "en": "Mixotrophic: it photosynthesises but can also feed heterotrophically. The pellicle is a flexible protein layer that allows shape change."
+    },
+    "expert": {
+      "hu": "Az Euglenozoa csoport tagja. Az E. gracilis jól tanulmányozott; az Euglena nemzetségen belül sok faj van.",
+      "en": "A member of Euglenozoa. E. gracilis is well studied; the Euglena genus has many species."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az Euglena fotoszintetizálni képes ostoros egysejtű.",
+        "en": "Euglena is a flagellated single-celled organism capable of photosynthesis."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Egyes protiszták mixotrófok.",
+        "en": "Some protists are mixotrophs."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként és alakváltozás közben is változik.",
+    "en": "Size varies by species and with shape change."
+  },
+  "related": [
+    "ent_paramecium",
+    "ent_chloroplast"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

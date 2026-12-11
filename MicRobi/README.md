@@ -12,14 +12,15 @@ Elkészült és működik (`apps/web`):
 
 - kezdőképernyő (interaktív mikrokozmosz), HU/EN váltás
 - Wonder, Science és Nexus téma (világos/sötét hatású, `prefers-reduced-motion` támogatás)
-- MicroDex: 3 adatlap, keresés (szinonima, elgépeléstűrés), korosztályi szövegek, források, felolvasás (böngésző TTS), kedvencek
-- MicroZoo: 3 interaktív SVG-karakter, 7 animációs állapot, előre írt párbeszédek, mesés elemek jelölése
+- MicroDex: 25 adatlap (vírusok, baktériumok, gombák, egysejtűek, algák, apró állatok, sejtek, sejtalkotók, pollen, DNS), kategóriaszűrő, keresés (szinonima, elgépeléstűrés), korosztályi szövegek, források, felolvasás (böngésző TTS), kedvencek
+- Összehasonlító nézet: két adatlap egymás mellett, méretaránnyal
+- MicroZoo: 7 interaktív SVG-karakter, 7 animációs állapot, előre írt párbeszédek, mesés elemek jelölése
 - MicroZoom: logaritmikus méretskála (görgetés, csippentés, csúszka), vonalzó, összehasonlítás, sematikus jelölés
 - Kvíz (determinisztikus pontozás), XP, rangok, felfedezési napló
 - offline-first PWA: manifest, Service Worker (build-időben generált, tartalom-hash verziós precache), telepíthető; offline újratöltés böngészőben tesztelve
 - helyi mentés: verziózott formátum, ellenőrzőösszeg, import/export, migráció (v1→v2), sérült mentés felismerése, teljes törlés
 
-**Fontos:** mindhárom entitás `draft` státuszú. Szakmai (tudományos) jóváhagyás még nem történt, ezért az app is vázlatként jelzi őket. Lásd [`docs/science/sources.md`](docs/science/sources.md).
+**Fontos:** minden entitás `draft` státuszú (személyes használatra ez elég; az app így jelzi). Szakmai (tudományos) jóváhagyás még nem történt, ezért az app is vázlatként jelzi őket. Lásd [`docs/science/sources.md`](docs/science/sources.md).
 
 ## Futtatás
 
@@ -27,7 +28,7 @@ Elkészült és működik (`apps/web`):
 cd MicRobi/apps/web
 npm ci
 npm run dev          # fejlesztői szerver
-npm test             # 43 teszt
+npm test             # 67 teszt
 npm run test:coverage
 npm run typecheck
 npm run e2e:offline  # böngészős offline teszt (build + Playwright kell)

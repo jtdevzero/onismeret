@@ -5,9 +5,15 @@ import { dict } from '../i18n';
 const ages = ['little', 'junior', 'young', 'adult', 'expert'] as const;
 
 describe('content integrity', () => {
-  it('has the three vertical-slice entities and characters', () => {
-    expect(entities.map((e) => e.slug).sort()).toEqual(['escherichia-coli', 'red-blood-cell', 'tardigrade']);
-    expect(characters).toHaveLength(3);
+  it('has the expected entities, slice entities included', () => {
+    const slugs = entities.map((e) => e.slug);
+    expect(entities.length).toBeGreaterThanOrEqual(24);
+    for (const s of ['escherichia-coli', 'red-blood-cell', 'tardigrade']) expect(slugs).toContain(s);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+  it('has one entry per character and links them both ways', () => {
+    expect(characters.length).toBeGreaterThanOrEqual(7);
+    for (const c of characters) expect(entityById(c.entityId)?.characterId).toBe(c.id);
   });
   it('has unique ids', () => {
     const ids = [...entities.map((e) => e.id), ...characters.map((c) => c.id), ...sources.map((s) => s.id)];
@@ -24,7 +30,8 @@ describe('content integrity', () => {
     }
     expect(e.sizeMeters.min).toBeGreaterThan(0);
     expect(e.sizeMeters.max).toBeGreaterThanOrEqual(e.sizeMeters.min);
-    expect(characters.some((c) => c.id === e.characterId && c.entityId === e.id)).toBe(true);
+    if (e.characterId) expect(characters.some((c) => c.id === e.characterId && c.entityId === e.id)).toBe(true);
+    expect(e.sizeMeters.min).toBeLessThanOrEqual(e.sizeMeters.max);
     e.related.forEach((r) => expect(entityById(r)).toBeDefined());
   });
   it('every fact-kind statement has a resolvable source; nothing claims approval', () => {

@@ -38,14 +38,14 @@ export interface Entity {
   facts: Fact[];
   uncertainty: Bilingual;
   related: string[];
-  characterId: string;
+  characterId?: string;
   review: { status: ReviewStatus; lastVerified: string | null; contentVersion: string };
 }
 
 export interface Character {
   id: string;
   entityId: string;
-  shape: 'rod' | 'bear' | 'disc';
+  shape: 'rod' | 'bear' | 'disc' | 'blob' | 'virus';
   colors: { body: string; accent: string };
   lines: Record<Lang, string[]>;
   behaviourNote: Bilingual;

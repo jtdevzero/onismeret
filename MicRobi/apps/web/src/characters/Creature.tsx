@@ -92,6 +92,28 @@ function Body({ character }: { character: Character }) {
       </g>
     );
   }
+  if (character.shape === 'blob') {
+    return (
+      <g>
+        <path d="M100 48 C150 40 176 80 168 118 C162 156 126 170 96 166 C56 162 30 134 36 98 C42 64 66 52 100 48 Z" fill={body} stroke={accent} strokeWidth="4" />
+        <circle cx="58" cy="140" r="6" fill={accent} opacity=".3" />
+        <circle cx="146" cy="70" r="5" fill={accent} opacity=".3" />
+      </g>
+    );
+  }
+  if (character.shape === 'virus') {
+    const spikes = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6);
+    return (
+      <g>
+        {spikes.map((a) => (
+          <g key={a} stroke={accent} strokeWidth="5" strokeLinecap="round">
+            <line x1={100 + Math.cos(a) * 62} y1={106 + Math.sin(a) * 62} x2={100 + Math.cos(a) * 82} y2={106 + Math.sin(a) * 82} />
+          </g>
+        ))}
+        <circle cx="100" cy="106" r="62" fill={body} stroke={accent} strokeWidth="4" />
+      </g>
+    );
+  }
   return (
     <g>
       <circle cx="100" cy="106" r="64" fill={body} stroke={accent} strokeWidth="4" />

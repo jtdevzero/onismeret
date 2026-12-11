@@ -19,7 +19,12 @@ export function Dex({ slug }: { slug?: string }) {
 function List() {
   const { t, save } = useStore();
   const [q, setQ] = useState('');
-  const found = useMemo(() => searchEntities(entities, q, save.lang), [q, save.lang]);
+  const [cat, setCat] = useState('all');
+  const cats = useMemo(() => [...new Set(entities.map((e) => e.category))], []);
+  const found = useMemo(
+    () => searchEntities(entities, q, save.lang).filter((e) => cat === 'all' || e.category === cat),
+    [q, cat, save.lang],
+  );
   return (
     <section aria-labelledby="dex-h">
       <h1 id="dex-h">{t('dex.title')}</h1>
@@ -27,6 +32,14 @@ function List() {
         <span>{t('dex.search')}</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} maxLength={80} />
       </label>
+      <label className="field">
+        <span>{t('dex.category')}</span>
+        <select value={cat} onChange={(e) => setCat(e.target.value)}>
+          <option value="all">{t('cat.all')}</option>
+          {cats.map((c) => <option key={c} value={c}>{t(`cat.${c}` as MsgKeyLike)}</option>)}
+        </select>
+      </label>
+      <p><a className="btn" href={href('compare')}>{t('dex.compare')}</a></p>
       <p className="muted" role="status">{found.length} {t('dex.count')}</p>
       {found.length === 0 ? (
         <p>{t('dex.none')}</p>
@@ -57,7 +70,7 @@ function Detail({ entity }: { entity: Entity }) {
   const [isNew] = useState(() => !save.discovered.includes(entity.id));
   const [speaking, setSpeaking] = useState(false);
   const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
-  const character = characterById(entity.characterId);
+  const character = entity.characterId ? characterById(entity.characterId) : undefined;
   const fav = save.favorites.includes(entity.id);
   const age = ageKey(save.ageMode);
 

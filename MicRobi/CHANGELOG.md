@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.0
+- Új: 25 entitás, kategóriaszűrő, összehasonlító nézet, 4 új karakter (vírus- és blob-forma), 12 kvízkérdés; 67 teszt
+
 ## 0.1.1
 - Új: PWA (manifest, ikon, Service Worker), offline újratöltés e2e tesztelve
 - Új: axe-core e2e ellenőrzés; javítva egy kontrasztprobléma a MicroZoom címkéin (Nexus téma)

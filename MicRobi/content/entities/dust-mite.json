@@ -1,0 +1,115 @@
+{
+  "id": "ent_dust_mite",
+  "slug": "dust-mite",
+  "type": "organism",
+  "category": "tiny-arthropods",
+  "name": {
+    "hu": "Poratka",
+    "en": "House dust mite"
+  },
+  "scientificName": "Dermatophagoides pteronyssinus",
+  "synonyms": {
+    "hu": [
+      "házipor-atka"
+    ],
+    "en": [
+      "dust mite"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "kingdom",
+      "name": "Animalia"
+    },
+    {
+      "rank": "phylum",
+      "name": "Arthropoda"
+    },
+    {
+      "rank": "class",
+      "name": "Arachnida"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0002,
+    "max": 0.0005,
+    "dimension": {
+      "hu": "testhossz",
+      "en": "body length"
+    }
+  },
+  "habitat": {
+    "hu": "Lakások pora, ágynemű, szőnyeg.",
+    "en": "House dust, bedding, carpets."
+  },
+  "ecologicalRole": {
+    "hu": "Bőrpelyheket és szerves törmeléket fogyaszt, azaz lebontó.",
+    "en": "Eats skin flakes and organic debris, i.e. a decomposer."
+  },
+  "humanRelevance": {
+    "hu": "Ürülékük és testrészeik allergén hatásúak lehetnek, de maguk nem fertőznek és nem szívnak vért. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Their droppings and body parts can be allergenic, but they do not infect or bite for blood. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A poratka egy aprócska lény a porban. Nyolc lába van, mint a pókoknak.",
+      "en": "A dust mite is a tiny creature in dust. It has eight legs, like spiders."
+    },
+    "junior": {
+      "hu": "A poratka a pókok rokona, de olyan kicsi, hogy szabad szemmel alig látszik. A házi porban él.",
+      "en": "A dust mite is a relative of spiders, but so small it is barely visible. It lives in house dust."
+    },
+    "young": {
+      "hu": "Pókszabású (Arachnida) ízeltlábú. Fejlődése: pete, lárva, nimfa, felnőtt. A páratartalom erősen befolyásolja a szaporodását.",
+      "en": "An arachnid arthropod. Development: egg, larva, nymph, adult. Humidity strongly influences its reproduction."
+    },
+    "adult": {
+      "hu": "A házi poratka allergének gyakori forrása; a szellőztetés és a rendszeres takarítás csökkenti a mennyiségét. Egyéni tünetekkel orvoshoz kell fordulni.",
+      "en": "House dust mites are a common source of allergens; ventilation and regular cleaning lower their numbers. For individual symptoms, consult a doctor."
+    },
+    "expert": {
+      "hu": "Dermatophagoides pteronyssinus és D. farinae a legismertebb fajok. A méret ivartól és fejlődési szakasztól függ.",
+      "en": "Dermatophagoides pteronyssinus and D. farinae are the best-known species. Size depends on sex and developmental stage."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A poratkák ízeltlábúak, a pókszabásúak osztályába tartoznak.",
+        "en": "Dust mites are arthropods in the class Arachnida."
+      },
+      "sourceIds": [
+        "ncbi-taxonomy"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A házi poratkák az otthoni porban élnek.",
+        "en": "House dust mites live in household dust."
+      },
+      "sourceIds": [
+        "ncbi-taxonomy"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret ivarfüggő; a tartomány tájékoztató.",
+    "en": "Size is sex-dependent; the range is indicative."
+  },
+  "related": [],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  }
+}

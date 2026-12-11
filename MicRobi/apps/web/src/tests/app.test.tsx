@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
+import { entities } from '../core/content';
 import { STORAGE_KEY, defaultSave, loadSave, serialize, type StorageLike } from '../core/save';
 
 const mem = (): StorageLike => {
@@ -34,7 +35,7 @@ describe('App (vertical slice)', () => {
     const user = userEvent.setup();
     render(<App storage={storage} />);
     await user.click(screen.getByRole('link', { name: 'MicroDex' }));
-    expect(screen.getAllByRole('listitem').filter((li) => li.querySelector('a.card'))).toHaveLength(3);
+    expect(screen.getAllByRole('listitem').filter((li) => li.querySelector('a.card'))).toHaveLength(entities.length);
     await user.type(screen.getByLabelText(/Keresés/), 'medve');
     await user.click(screen.getByRole('link', { name: /Medveállatka/ }));
     expect(await screen.findByRole('heading', { level: 1, name: /Medveállatka/ })).toBeInTheDocument();
@@ -69,6 +70,19 @@ describe('App (vertical slice)', () => {
     await user.click(screen.getByRole('button', { name: 'Újra' }));
     expect(screen.getByText(/Kérdés 1/)).toBeInTheDocument();
     expect(loadSave(storage).data.xp).toBe(first.xp);
+  });
+
+  it('filters by category and compares two entries with a size ratio', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getByRole('link', { name: 'MicroDex' }));
+    await user.selectOptions(screen.getByLabelText('Kategória'), 'viruses-phages');
+    expect(screen.getAllByRole('listitem').filter((li) => li.querySelector('a.card'))).toHaveLength(3);
+    await user.click(screen.getByRole('link', { name: 'Összehasonlítás' }));
+    expect(screen.getByTestId('cmp-ratio').textContent).toMatch(/↔/);
+    await user.selectOptions(screen.getAllByRole('combobox')[1]!, 'ent_escherichia_coli');
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getByTestId('cmp-ratio').textContent).toMatch(/nagyobb|kisebb/);
   });
 
   it('opens the zoom scale, zooms with the slider and compares two entities', async () => {
