@@ -102,8 +102,8 @@
   {
    "id": "MOD-15",
    "name": "Health Journal",
-   "status": "not_started",
-   "notes": "Nincs elkezdve",
+   "status": "partial",
+   "notes": "Jegyzet/tünet/mérés, forráscímke, egységátváltás (validált), mozgóátlag, adathiány, duplikátum, idővonal-szűrés; nincs minősítés, import, export, mérés-eszközkapcsolat",
    "productionReady": false
   },
   {

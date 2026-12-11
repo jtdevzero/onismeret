@@ -1,5 +1,9 @@
 export type Lang = "hu" | "en";
 const hu = {
+    journal:"Health Journal", entryKind:"Típus", kNote:"Jegyzet", kSymptom:"Tünet", kMeasure:"Mérés", mType:"Mérés típusa", value:"Érték", value2:"Diasztolés", unitL:"Egység", device:"Eszköz",
+    deviceEst:"Eszköz-becslés (nem klinikai mérés)", when:"Időpont", textL:"Szöveg", srcUser:"Általad rögzítve", srcImp:"Importált", srcAi:"AI-összegzés", saveEntry:"Mentés", filterText:"Szűrés szövegre",
+    allKinds:"Minden típus", analysis:"Mérések elemzése", rolling:"Mozgóátlag (3)", gaps:"Adathiány (>7 nap)", dups:"Lehetséges duplikátum", describeL:"Leíró adatok", noClass:"Az értékeket nem minősítjük: nincs validált küszöb. Az időbeli egybeesés nem jelent ok-okozati összefüggést.",
+    nPoints:"db", jNone:"Még nincs bejegyzés.", chartAlt:"Idősor-grafikon (a táblázat ugyanezeket az adatokat mutatja)",
     idleLock:"Automatikus zárolás tétlenség után", idleOff:"Ki (nem ajánlott)", idleMin:"perc", locked:"Tétlenség miatt zárolva.",
     globalSearch:"Egyesített keresés", gsHint:"Név, tudományos név, hatóanyag, ATC kód…", domain:"Terület", all:"Mind", plant:"Növény", ingredient:"Hatóanyag", entity:"Entitás",
     matchFuzzy:"elgépelés-tűrő találat – ellenőrizd a nevet", matchExact:"pontos találat", openIt:"Megnyitás",
@@ -36,6 +40,10 @@ const hu = {
 };
 export type Dict = Record<keyof typeof hu, string>;
 const en: Dict = {
+    journal:"Health Journal", entryKind:"Type", kNote:"Note", kSymptom:"Symptom", kMeasure:"Measurement", mType:"Measurement type", value:"Value", value2:"Diastolic", unitL:"Unit", device:"Device",
+    deviceEst:"Device estimate (not a clinical measurement)", when:"Time", textL:"Text", srcUser:"Entered by you", srcImp:"Imported", srcAi:"AI summary", saveEntry:"Save", filterText:"Filter text",
+    allKinds:"All types", analysis:"Measurement analysis", rolling:"Rolling average (3)", gaps:"Data gaps (>7 days)", dups:"Possible duplicate", describeL:"Descriptive data", noClass:"Values are not classified: there is no validated threshold. Temporal coincidence does not imply causation.",
+    nPoints:"pts", jNone:"No entries yet.", chartAlt:"Time-series chart (the table shows the same data)",
     idleLock:"Auto-lock after inactivity", idleOff:"Off (not recommended)", idleMin:"min", locked:"Locked due to inactivity.",
     globalSearch:"Unified search", gsHint:"Name, scientific name, ingredient, ATC code…", domain:"Domain", all:"All", plant:"Plant", ingredient:"Ingredient", entity:"Entity",
     matchFuzzy:"typo-tolerant match – verify the name", matchExact:"exact match", openIt:"Open",

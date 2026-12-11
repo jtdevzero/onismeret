@@ -131,6 +131,19 @@
     "REQ-DATA-39"
    ],
    "evidence": []
+  },
+  {
+   "id": "T-013",
+   "title": "Health Journal: bejegyzések, mérések, elemzés (minősítés nélkül)",
+   "status": "done",
+   "requirements": [
+    "REQ-DATA-67",
+    "REQ-DATA-68"
+   ],
+   "evidence": [
+    "packages/core/test/journal.test.ts",
+    "packages/web/e2e/smoke.cjs"
+   ]
   }
  ]
 }

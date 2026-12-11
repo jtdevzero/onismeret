@@ -96,6 +96,24 @@ const PORT = 4179, URL = `http://localhost:${PORT}/`;
     // 11) automatikus időzár: tétlenség után a profil zárolódik
     await p.selectOption("select", { label: "Teszt A" }); // a belépő képernyőn vagyunk
     await p.fill("input[type=password]", PW); await p.click("button[type=submit]"); await p.waitForSelector("nav");
+    // 10b) Health Journal: jegyzet, mérés, lehetetlen érték elutasítása, szűrés, forráscímke
+    await p.click("nav >> text=Health Journal");
+    await p.fill("form input:not([type])", "Fejfájás reggel"); await p.click("form button[type=submit]");
+    await p.selectOption("form select >> nth=0", "measurement");
+    await p.selectOption("form select >> nth=1", "weight");
+    await p.fill("form input[type=number]", "9999"); await p.click("form button[type=submit]");
+    assert.match(await p.textContent("form [role=alert]"), /lehetetlen/);
+    await p.fill("form input[type=number]", "82"); await p.click("form button[type=submit]");
+    t = await txt();
+    assert.match(t, /Fejfájás reggel/); assert.match(t, /weight: 82 kg/); assert.match(t, /Általad rögzítve/);
+    assert.match(t, /nincs validált küszöb/);
+    await p.fill("input[placeholder='Szűrés szövegre']", "fejfajas");
+    t = await txt(); assert.ok(!/weight: 82 kg/.test(t.split("Szűrés")[1] ?? ""), "a szűrő nem szűkítette a listát");
+    // a napló is titkosítva él
+    await p.waitForTimeout(300);
+    const ks = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("an.vault.")));
+    for (const k of ks) assert.ok(!(await p.evaluate((x) => localStorage.getItem(x), k)).includes("Fejfájás"), "nyílt napló a tárolóban");
+
     await p.evaluate(() => localStorage.setItem("an.idleMs", "1500"));
     await p.reload();                       // az időzár-beállítás újratöltéskor lép életbe
     await p.fill("input[type=password]", PW); await p.click("button[type=submit]"); await p.waitForSelector("nav");

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   checkInteractions, validateRules, createVault, openVault, seal, MIN_PASSPHRASE_LENGTH, HU_EMERGENCY, searchSymptoms, searchPlants, searchAll,
-  resolveFlags, isEnabled, expiryStatus, FLAG_DEFS,
+  resolveFlags, isEnabled, expiryStatus, FLAG_DEFS, validateEntry, timeline, series, rollingAverage, detectGaps, detectDuplicates, describe, UNITS,
+  type JournalEntry, type MeasurementType, type Point,
   type Entity, type InteractionRule, type RedFlagRule, type Plant, type ActiveIngredient, type SealedVault, type UnlockedVault, type InventoryItem, type FlagState, type Domain,
 } from "@alchemia/core";
 import entitiesJson from "../../../data/entities.seed.json";
@@ -21,15 +22,15 @@ const INGS = ingJson as ActiveIngredient[];
 const FLAGS_DATA = flagsJson as RedFlagRule[];
 const KB = { plants: PLANTS, ingredients: INGS, entities: ENTITIES };
 
-interface UserData { inventory: InventoryItem[]; allergies: string; flags: Partial<FlagState> }
-type Page = "command" | "search" | "pharmacy" | "shield" | "herbarium" | "pharmavault" | "symptoms" | "backup" | "admin" | "settings";
+interface UserData { inventory: InventoryItem[]; allergies: string; flags: Partial<FlagState>; journal: JournalEntry[] }
+type Page = "command" | "search" | "journal" | "pharmacy" | "shield" | "herbarium" | "pharmavault" | "symptoms" | "backup" | "admin" | "settings";
 
 /** Régi (v0.1) formátum átemelése: shelf → inventory. */
 function normalize(raw: unknown, profileId: string): UserData {
   const r = (raw ?? {}) as Partial<UserData> & { shelf?: string[] };
   let inv = r.inventory ?? [];
   if (inv.length === 0 && r.shelf?.length) inv = r.shelf.map((id) => itemFromEntity(id, profileId)).filter((x): x is InventoryItem => !!x);
-  return { inventory: inv, allergies: r.allergies ?? "", flags: r.flags ?? {} };
+  return { inventory: inv, allergies: r.allergies ?? "", flags: r.flags ?? {}, journal: r.journal ?? [] };
 }
 function itemFromEntity(entityId: string, profileId: string, synthetic = false): InventoryItem | null {
   const e = ENTITIES.find((x) => x.id === entityId);
@@ -90,7 +91,7 @@ export function App() {
   const onShelf = (entityId?: string) => !!entityId && data.inventory.some((i) => i.entityId === entityId);
   const go = (p: Page, q = "") => { setJumpQ(q); setPage(p); };
 
-  const nav: [Page, string][] = [["command", t.command], ["search", t.search], ["pharmacy", t.pharmacy], ["shield", t.shield], ["herbarium", t.herbarium], ["pharmavault", t.pharmavault], ["symptoms", t.symptoms], ["backup", t.backup], ["admin", t.admin], ["settings", t.settings]];
+  const nav: [Page, string][] = [["command", t.command], ["search", t.search], ["journal", t.journal], ["pharmacy", t.pharmacy], ["shield", t.shield], ["herbarium", t.herbarium], ["pharmavault", t.pharmavault], ["symptoms", t.symptoms], ["backup", t.backup], ["admin", t.admin], ["settings", t.settings]];
   const restricted = (flag: string, body: JSX.Element) =>
     isEnabled(flags, flag) ? <><div className="warn" role="note">{t.eduOnly}</div>{body}</> : <div className="warn" role="alert">{t.restricted}</div>;
 
@@ -108,6 +109,7 @@ export function App() {
 
         {page === "command" && <CommandPage lang={lang} data={data} flags={flags} go={go} />}
         {page === "search" && <SearchPage lang={lang} initialQ={jumpQ} go={go} />}
+        {page === "journal" && <JournalPage lang={lang} profileId={profile.id} data={data} update={update} />}
         {page === "pharmacy" && <PharmacyPage lang={lang} profileId={profile.id} data={data} update={update} />}
         {page === "shield" && restricted("clinical.interactionShield", (
           <section aria-labelledby="h-sh">
@@ -162,7 +164,7 @@ function Gate({ lang, lockedNote, onUnlocked }: { lang: Lang; lockedNote: boolea
     try {
       if (creating) {
         const meta = { id: newProfileId(), label: label.trim() || `Profil ${profiles.length + 1}` };
-        const v = await createVault<UserData>(pw, { inventory: [], allergies: "", flags: {} });
+        const v = await createVault<UserData>(pw, { inventory: [], allergies: "", flags: {}, journal: [] });
         localStorage.setItem(vaultKey(meta.id), JSON.stringify(await seal(v)));
         const list = [...profiles, meta]; saveProfiles(list); setProfiles(list);
         onUnlocked(v, meta);
@@ -473,6 +475,120 @@ function AdminPage({ lang, data, update }: { lang: Lang; data: UserData; update:
           </tbody>
         </table>
       </div>
+    </section>
+  );
+}
+
+const MTYPES: MeasurementType[] = ["blood_pressure", "heart_rate", "weight", "temperature", "spo2", "glucose"];
+
+function Chart({ pts, label }: { pts: Point[]; label: string }) {
+  if (pts.length < 2) return null;
+  const W = 480, H = 120, P = 8;
+  const xs = pts.map((p) => Date.parse(p.at));
+  const ys = pts.map((p) => p.value);
+  const [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+  const [y0, y1] = [Math.min(...ys), Math.max(...ys)];
+  const X = (x: number) => P + ((x - x0) / (x1 - x0 || 1)) * (W - 2 * P);
+  const Y = (y: number) => H - P - ((y - y0) / (y1 - y0 || 1)) * (H - 2 * P);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${X(Date.parse(p.at)).toFixed(1)},${Y(p.value).toFixed(1)}`).join(" ");
+  return (
+    <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 520 }}>
+      <path d={d} fill="none" stroke="var(--accent)" strokeWidth="2" />
+      {pts.map((p, i) => <circle key={i} cx={X(Date.parse(p.at))} cy={Y(p.value)} r="3" fill={p.estimate ? "none" : "var(--accent)"} stroke="var(--accent)" />)}
+    </svg>
+  );
+}
+
+function JournalPage({ lang, profileId, data, update }: { lang: Lang; profileId: string; data: UserData; update: (p: Partial<UserData>) => void }) {
+  const t = dict(lang);
+  const nowLocal = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  const [kind, setKind] = useState<JournalEntry["kind"]>("note");
+  const [text, setText] = useState("");
+  const [at, setAt] = useState(nowLocal());
+  const [mtype, setMtype] = useState<MeasurementType>("weight");
+  const [value, setValue] = useState("");
+  const [value2, setValue2] = useState("");
+  const [unit, setUnit] = useState("kg");
+  const [device, setDevice] = useState("");
+  const [est, setEst] = useState(false);
+  const [errs, setErrs] = useState<string[]>([]);
+  const [fText, setFText] = useState("");
+  const [fKind, setFKind] = useState<"all" | JournalEntry["kind"]>("all");
+  const [aType, setAType] = useState<MeasurementType>("weight");
+  const srcLabel = (s: JournalEntry["source"]) => (s === "user_reported" ? t.srcUser : s === "imported" ? t.srcImp : t.srcAi);
+
+  const save = (ev: React.FormEvent) => {
+    ev.preventDefault();
+    const entry: JournalEntry = {
+      id: newProfileId(), profileId, at: new Date(at).toISOString(), kind, text, source: "user_reported",
+      ...(kind === "measurement" ? { measurement: { type: mtype, value: Number(value), unit, ...(mtype === "blood_pressure" ? { value2: Number(value2) } : {}), ...(device ? { device } : {}), ...(est ? { deviceEstimate: true } : {}) } } : {}),
+    };
+    const e = validateEntry(entry, profileId);
+    setErrs(e);
+    if (e.length === 0) { update({ journal: [...data.journal, entry] }); setText(""); setValue(""); setValue2(""); }
+  };
+
+  const shown = timeline(data.journal, { text: fText, kinds: fKind === "all" ? undefined : [fKind] });
+  const unitFor = (ty: MeasurementType) => UNITS[ty][0]!;
+  const pts = series(data.journal, aType, unitFor(aType));
+  const roll = rollingAverage(pts, 3);
+  const gaps = detectGaps(pts, 7);
+  const dups = detectDuplicates(data.journal);
+  const stat = describe(pts);
+
+  return (
+    <section aria-labelledby="h-jn">
+      <h2 id="h-jn">{t.journal}</h2>
+      <form className="card" onSubmit={save}>
+        <div className="bar" style={{ justifyContent: "flex-start" }}>
+          <label>{t.entryKind} <select value={kind} onChange={(e) => setKind(e.target.value as JournalEntry["kind"])}>
+            <option value="note">{t.kNote}</option><option value="symptom">{t.kSymptom}</option><option value="measurement">{t.kMeasure}</option></select></label>
+          <label>{t.when} <input type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} /></label>
+        </div>
+        {kind === "measurement" ? (
+          <div className="bar" style={{ justifyContent: "flex-start" }}>
+            <label>{t.mType} <select value={mtype} onChange={(e) => { const ty = e.target.value as MeasurementType; setMtype(ty); setUnit(unitFor(ty)); }}>
+              {MTYPES.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
+            <label>{t.value} <input type="number" step="any" value={value} onChange={(e) => setValue(e.target.value)} style={{ width: 100 }} /></label>
+            {mtype === "blood_pressure" && <label>{t.value2} <input type="number" step="any" value={value2} onChange={(e) => setValue2(e.target.value)} style={{ width: 100 }} /></label>}
+            <label>{t.unitL} <select value={unit} onChange={(e) => setUnit(e.target.value)}>{UNITS[mtype].map((u) => <option key={u}>{u}</option>)}</select></label>
+            <label>{t.device} <input value={device} onChange={(e) => setDevice(e.target.value)} style={{ width: 120 }} /></label>
+            <label><input type="checkbox" checked={est} onChange={(e) => setEst(e.target.checked)} /> {t.deviceEst}</label>
+          </div>
+        ) : (
+          <p><label>{t.textL}<br /><input value={text} onChange={(e) => setText(e.target.value)} style={{ width: "100%" }} /></label></p>
+        )}
+        {errs.length > 0 && <div className="warn" role="alert">{errs.join("; ")}</div>}
+        <button className="btn" type="submit">{t.saveEntry}</button>
+      </form>
+
+      <div className="card">
+        <h3>{t.analysis}</h3>
+        <label>{t.mType} <select value={aType} onChange={(e) => setAType(e.target.value as MeasurementType)}>{MTYPES.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
+        <p className="tag">{t.noClass}</p>
+        <Chart pts={pts} label={t.chartAlt} />
+        {stat && <p>{t.describeL}: n={stat.n} {t.nPoints}, min {stat.min.toFixed(1)}, max {stat.max.toFixed(1)}, {lang === "hu" ? "átlag" : "mean"} {stat.mean.toFixed(1)} {unitFor(aType)}</p>}
+        {gaps.length > 0 && <p className="tag">⚠ {t.gaps}: {gaps.map((g) => `${g.from.slice(0, 10)} → ${g.to.slice(0, 10)} (${g.days})`).join("; ")}</p>}
+        {dups.length > 0 && <p className="tag">⚠ {t.dups}: {dups.length}</p>}
+        {pts.length > 0 && (
+          <table style={{ width: "100%" }}><thead><tr><th align="left">{t.when}</th><th align="left">{t.value} ({unitFor(aType)})</th><th align="left">{t.rolling}</th></tr></thead>
+            <tbody>{pts.map((p, i) => <tr key={p.at + i}><td>{p.at.slice(0, 16).replace("T", " ")}</td><td>{p.value.toFixed(1)}{p.estimate ? " ≈" : ""}</td><td>{roll[i] === null || roll[i] === undefined ? "–" : roll[i]!.toFixed(1)}</td></tr>)}</tbody></table>
+        )}
+      </div>
+
+      <div className="bar" style={{ justifyContent: "flex-start" }}>
+        <input aria-label={t.filterText} placeholder={t.filterText} value={fText} onChange={(e) => setFText(e.target.value)} />
+        <select aria-label={t.entryKind} value={fKind} onChange={(e) => setFKind(e.target.value as "all" | JournalEntry["kind"])}>
+          <option value="all">{t.allKinds}</option><option value="note">{t.kNote}</option><option value="symptom">{t.kSymptom}</option><option value="measurement">{t.kMeasure}</option></select>
+      </div>
+      {shown.length === 0 && <p className="tag">{t.jNone}</p>}
+      {shown.map((e) => (
+        <div className="card" key={e.id}>
+          <span className="tag">{e.at.slice(0, 16).replace("T", " ")} · {e.kind} · {srcLabel(e.source)}</span>
+          <p>{e.kind === "measurement" && e.measurement ? `${e.measurement.type}: ${e.measurement.value}${e.measurement.value2 !== undefined ? "/" + e.measurement.value2 : ""} ${e.measurement.unit}${e.measurement.deviceEstimate ? " ≈ (" + t.deviceEst + ")" : ""}${e.measurement.device ? " · " + e.measurement.device : ""}` : e.text}</p>
+          <button className="btn danger" onClick={() => update({ journal: data.journal.filter((x) => x.id !== e.id) })}>{t.remove}</button>
+        </div>
+      ))}
     </section>
   );
 }
