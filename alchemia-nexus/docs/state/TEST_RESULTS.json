@@ -39,7 +39,7 @@
  "e2e": {
   "runner": "playwright smoke (packages/web/e2e/smoke.cjs)",
   "result": "passed",
-  "scenarios": 10
+  "scenarios": 11
  },
  "typecheck": {
   "core": "passed",

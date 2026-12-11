@@ -46,6 +46,8 @@ export function App() {
   const [profile, setProfile] = useState<ProfileMeta | null>(null);
   const [page, setPage] = useState<Page>("command");
   const [jumpQ, setJumpQ] = useState("");
+  const [idleMin, setIdleMin] = useLocal<number>("an.idleMin", 5);
+  const [lockedNote, setLockedNote] = useState(false);
   const t = dict(lang);
 
   useEffect(() => {
@@ -55,6 +57,21 @@ export function App() {
   }, [theme, motion, lang]);
   const dataErrors = useMemo(() => validateRules(RULES, ENTITIES), []);
 
+  // Automatikus időzár: tétlenség után a kulcs kikerül a memóriából. (A teszt-felülírás: localStorage "an.idleMs".)
+  const unlocked = vault !== null;
+  useEffect(() => {
+    if (!unlocked) return;
+    const override = Number(localStorage.getItem("an.idleMs"));
+    const ms = override > 0 ? override : idleMin * 60_000;
+    if (!(ms > 0)) return;
+    let timer = window.setTimeout(lock, ms);
+    function lock() { setVault(null); setProfile(null); setLockedNote(true); }
+    const reset = () => { window.clearTimeout(timer); timer = window.setTimeout(lock, ms); };
+    const evs = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
+    evs.forEach((e) => addEventListener(e, reset, { passive: true }));
+    return () => { window.clearTimeout(timer); evs.forEach((e) => removeEventListener(e, reset)); };
+  }, [unlocked, idleMin]);
+
   const update = (patch: Partial<UserData>) => {
     if (!vault || !profile) return;
     const next = { ...vault, data: { ...vault.data, ...patch } };
@@ -63,7 +80,7 @@ export function App() {
   };
 
   if (!vault || !profile) {
-    return <Gate lang={lang} onUnlocked={(v, p) => { setVault({ ...v, data: normalize(v.data, p.id) }); setProfile(p); setPage("command"); }} />;
+    return <Gate lang={lang} lockedNote={lockedNote} onUnlocked={(v, p) => { setLockedNote(false); setVault({ ...v, data: normalize(v.data, p.id) }); setProfile(p); setPage("command"); }} />;
   }
   const data = vault.data;
   const flags = resolveFlags(data.flags);
@@ -109,6 +126,8 @@ export function App() {
             <div className="card">
               <p><label>{t.lang}: <select value={lang} onChange={(e) => setLang(e.target.value as Lang)}><option value="hu">Magyar</option><option value="en">English</option></select></label></p>
               <p><label>{t.theme}: <select value={theme} onChange={(e) => setTheme(e.target.value)}><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option></select></label></p>
+              <p><label>{t.idleLock}: <select value={idleMin} onChange={(e) => setIdleMin(Number(e.target.value))}>
+                <option value={1}>1 {t.idleMin}</option><option value={5}>5 {t.idleMin}</option><option value={15}>15 {t.idleMin}</option><option value={0}>{t.idleOff}</option></select></label></p>
               <p><label>{t.motion}: <select value={motion} onChange={(e) => setMotion(e.target.value)}><option value="on">On</option><option value="off">Off</option></select></label></p>
             </div>
             <div className="card"><button className="btn danger" onClick={() => {
@@ -124,7 +143,7 @@ export function App() {
   );
 }
 
-function Gate({ lang, onUnlocked }: { lang: Lang; onUnlocked: (v: UnlockedVault<UserData>, p: ProfileMeta) => void }) {
+function Gate({ lang, lockedNote, onUnlocked }: { lang: Lang; lockedNote: boolean; onUnlocked: (v: UnlockedVault<UserData>, p: ProfileMeta) => void }) {
   const t = dict(lang);
   const [profiles, setProfiles] = useState<ProfileMeta[]>(() => listProfiles());
   const [creating, setCreating] = useState(profiles.length === 0);
@@ -159,6 +178,7 @@ function Gate({ lang, onUnlocked }: { lang: Lang; onUnlocked: (v: UnlockedVault<
     <main style={{ margin: "10vh auto" }}>
       <h1>ALCHEMIA NEXUS</h1>
       <form className="card" onSubmit={submit}>
+        {lockedNote && <div className="warn" role="status">{t.locked}</div>}
         <p>{creating ? t.gateNew : t.gateOpen}</p>
         {!creating && (
           <p><label>{t.profiles}<br />

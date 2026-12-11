@@ -93,6 +93,15 @@ const PORT = 4179, URL = `http://localhost:${PORT}/`;
     await p.fill("input[type=password]", PW); await p.click("button[type=submit]");
     await p.waitForSelector("[role=alert]");
 
+    // 11) automatikus időzár: tétlenség után a profil zárolódik
+    await p.selectOption("select", { label: "Teszt A" }); // a belépő képernyőn vagyunk
+    await p.fill("input[type=password]", PW); await p.click("button[type=submit]"); await p.waitForSelector("nav");
+    await p.evaluate(() => localStorage.setItem("an.idleMs", "1500"));
+    await p.reload();                       // az időzár-beállítás újratöltéskor lép életbe
+    await p.fill("input[type=password]", PW); await p.click("button[type=submit]"); await p.waitForSelector("nav");
+    await p.waitForSelector("text=Tétlenség miatt zárolva", { timeout: 6000 });
+    assert.equal(await p.locator("nav").count(), 0, "az időzár nem zárolt");
+
     assert.deepEqual(errs, []);
     await b.close(); console.log("E2E OK");
   } finally { srv.kill(); }

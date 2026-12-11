@@ -1,5 +1,6 @@
 export type Lang = "hu" | "en";
 const hu = {
+    idleLock:"Automatikus zárolás tétlenség után", idleOff:"Ki (nem ajánlott)", idleMin:"perc", locked:"Tétlenség miatt zárolva.",
     globalSearch:"Egyesített keresés", gsHint:"Név, tudományos név, hatóanyag, ATC kód…", domain:"Terület", all:"Mind", plant:"Növény", ingredient:"Hatóanyag", entity:"Entitás",
     matchFuzzy:"elgépelés-tűrő találat – ellenőrizd a nevet", matchExact:"pontos találat", openIt:"Megnyitás",
     admin:"Admin", modules:"Modulok", statusCol:"Állapot", flagsTitle:"Funkciókapcsolók (feature flag)", mandatory:"kötelező, nem kapcsolható ki",
@@ -35,6 +36,7 @@ const hu = {
 };
 export type Dict = Record<keyof typeof hu, string>;
 const en: Dict = {
+    idleLock:"Auto-lock after inactivity", idleOff:"Off (not recommended)", idleMin:"min", locked:"Locked due to inactivity.",
     globalSearch:"Unified search", gsHint:"Name, scientific name, ingredient, ATC code…", domain:"Domain", all:"All", plant:"Plant", ingredient:"Ingredient", entity:"Entity",
     matchFuzzy:"typo-tolerant match – verify the name", matchExact:"exact match", openIt:"Open",
     admin:"Admin", modules:"Modules", statusCol:"Status", flagsTitle:"Feature flags", mandatory:"mandatory, cannot be disabled",
