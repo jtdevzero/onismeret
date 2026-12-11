@@ -23,15 +23,15 @@ const INGS = ingJson as ActiveIngredient[];
 const FLAGS_DATA = flagsJson as RedFlagRule[];
 const KB = { plants: PLANTS, ingredients: INGS, entities: ENTITIES };
 
-interface UserData { inventory: InventoryItem[]; allergies: string; flags: Partial<FlagState>; journal: JournalEntry[] }
-type Page = "command" | "search" | "journal" | "pharmacy" | "shield" | "herbarium" | "pharmavault" | "symptoms" | "backup" | "admin" | "settings";
+interface UserData { inventory: InventoryItem[]; allergies: string; flags: Partial<FlagState>; journal: JournalEntry[]; visit?: { reason: string; questions: string; notes: string } }
+type Page = "command" | "visit" | "search" | "journal" | "pharmacy" | "shield" | "herbarium" | "pharmavault" | "symptoms" | "backup" | "admin" | "settings";
 
 /** Régi (v0.1) formátum átemelése: shelf → inventory. */
 function normalize(raw: unknown, profileId: string): UserData {
   const r = (raw ?? {}) as Partial<UserData> & { shelf?: string[] };
   let inv = r.inventory ?? [];
   if (inv.length === 0 && r.shelf?.length) inv = r.shelf.map((id) => itemFromEntity(id, profileId)).filter((x): x is InventoryItem => !!x);
-  return { inventory: inv, allergies: r.allergies ?? "", flags: r.flags ?? {}, journal: r.journal ?? [] };
+  return { inventory: inv, allergies: r.allergies ?? "", flags: r.flags ?? {}, journal: r.journal ?? [], visit: r.visit };
 }
 function itemFromEntity(entityId: string, profileId: string, synthetic = false): InventoryItem | null {
   const e = ENTITIES.find((x) => x.id === entityId);
@@ -40,7 +40,7 @@ function itemFromEntity(entityId: string, profileId: string, synthetic = false):
   return { id: newProfileId(), profileId, entityId, name: e.names.hu, kind, quantity: 1, unit: "db", synthetic };
 }
 
-const ICONS: Record<string, string> = { command: "☉", search: "⌕", journal: "☽", pharmacy: "⚗", shield: "⛨", herbarium: "❦", pharmavault: "℞", symptoms: "✚", backup: "⇅", admin: "⚙", settings: "☰" };
+const ICONS: Record<string, string> = { command: "☉", search: "⌕", journal: "☽", pharmacy: "⚗", visit: "✎", shield: "⛨", herbarium: "❦", pharmavault: "℞", symptoms: "✚", backup: "⇅", admin: "⚙", settings: "☰" };
 
 function Sigil({ size = 44 }: { size?: number }) {
   return (
@@ -107,7 +107,7 @@ export function App() {
   const onShelf = (entityId?: string) => !!entityId && data.inventory.some((i) => i.entityId === entityId);
   const go = (p: Page, q = "") => { setJumpQ(q); setPage(p); };
 
-  const nav: [Page, string][] = [["command", t.command], ["search", t.search], ["journal", t.journal], ["pharmacy", t.pharmacy], ["shield", t.shield], ["herbarium", t.herbarium], ["pharmavault", t.pharmavault], ["symptoms", t.symptoms], ["backup", t.backup], ["admin", t.admin], ["settings", t.settings]];
+  const nav: [Page, string][] = [["command", t.command], ["search", t.search], ["journal", t.journal], ["pharmacy", t.pharmacy], ["visit", lang === "hu" ? "Orvosi vizit" : "Doctor Visit"], ["shield", t.shield], ["herbarium", t.herbarium], ["pharmavault", t.pharmavault], ["symptoms", t.symptoms], ["backup", t.backup], ["admin", t.admin], ["settings", t.settings]];
   const restricted = (flag: string, body: JSX.Element) =>
     isEnabled(flags, flag) ? <><div className="warn" role="note">{t.eduOnly}</div>{body}</> : <div className="warn" role="alert">{t.restricted}</div>;
 
@@ -135,6 +135,7 @@ export function App() {
         {page === "herbarium" && <HerbariumPage lang={lang} initialQ={jumpQ} onShelf={onShelf} add={addEntity} />}
         {page === "pharmavault" && <PharmaPage lang={lang} initialQ={jumpQ} onShelf={onShelf} add={addEntity} />}
         {page === "symptoms" && restricted("clinical.symptomExplorer", <SymptomPage lang={lang} />)}
+        {page === "visit" && <VisitPage lang={lang} data={data} update={update} />}
         {page === "backup" && <BackupPage lang={lang} vault={vault} profile={profile} onVault={setVault} />}
         {page === "admin" && <AdminPage lang={lang} data={data} update={update} />}
         {page === "settings" && (
@@ -440,6 +441,72 @@ function SymptomPage({ lang }: { lang: Lang }) {
       )}
     </section>
   );
+}
+
+function VisitPage({ lang, data, update }: { lang: Lang; data: UserData; update: (p: Partial<UserData>) => void }) {
+  const hu = lang === "hu";
+  const t = dict(lang);
+  const v = data.visit ?? { reason: "", questions: "", notes: "" };
+  const set = (patch: Partial<typeof v>) => update({ visit: { ...v, ...patch } });
+  const src = (x: JournalEntry["source"]) => (x === "user_reported" ? t.srcUser : x === "imported" ? t.srcImp : t.srcAi);
+  const latest = useMemo(() => {
+    const seen = new Set<string>();
+    return [...data.journal].filter((e) => e.kind === "measurement" && e.measurement).sort((a, b) => b.at.localeCompare(a.at))
+      .filter((e) => { const k = e.measurement!.type; if (seen.has(k)) return false; seen.add(k); return true; });
+  }, [data.journal]);
+  const symptoms = [...data.journal].filter((e) => e.kind === "symptom").sort((a, b) => b.at.localeCompare(a.at)).slice(0, 5);
+  const now = new Date();
+  const text = [
+    `${hu ? "VIZIT-ÖSSZEFOGLALÓ" : "VISIT SUMMARY"} – ${now.toISOString().slice(0, 10)}`,
+    `${hu ? "Vizit oka" : "Reason"}: ${v.reason || "–"}`,
+    `${hu ? "Allergiák" : "Allergies"}: ${data.allergies || "–"}`,
+    `${hu ? "Szedett készítmények" : "Medications / products"}:`,
+    ...data.inventory.map((i) => `- ${i.name} (${i.kind}, ${i.quantity} ${i.unit}${i.synthetic ? ", DEMO" : ""})`),
+    `${hu ? "Legutóbbi mérések" : "Latest measurements"}:`,
+    ...latest.map((e) => `- ${describeEntry(e)} · ${e.at.slice(0, 10)} · ${src(e.source)}`),
+    `${hu ? "Kérdéseim" : "My questions"}:\n${v.questions || "–"}`,
+    `${hu ? "Megjegyzések" : "Notes"}:\n${v.notes || "–"}`,
+    hu ? "A dokumentumot a felhasználó állította össze; nem orvosi dokumentum, nem diagnózis." : "Compiled by the user; not a medical document, not a diagnosis.",
+  ].join("\n");
+  const [copied, setCopied] = useState(false);
+  return (
+    <section aria-labelledby="h-visit" className="visit">
+      <h2 id="h-visit">{hu ? "Orvosi vizit" : "Doctor Visit"}</h2>
+      <p className="tag noprint">{hu ? "Állítsd össze, mit mutass az orvosnak vagy a gyógyszerésznek. Az adatok forrása jelölve; az eszköz nem értelmez és nem diagnosztizál." : "Prepare what to show your doctor or pharmacist. Sources are labelled; the tool does not interpret or diagnose."}</p>
+      <div className="card noprint">
+        <label>{hu ? "A vizit oka / fő panaszom" : "Reason for visit / main concern"}<input value={v.reason} onChange={(e) => set({ reason: e.target.value })} /></label>
+        <label>{hu ? "Kérdéseim (soronként egy)" : "My questions (one per line)"}<textarea rows={4} value={v.questions} onChange={(e) => set({ questions: e.target.value })} /></label>
+        <label>{hu ? "Egyéb megjegyzés" : "Other notes"}<textarea rows={3} value={v.notes} onChange={(e) => set({ notes: e.target.value })} /></label>
+        <div className="bar" style={{ justifyContent: "flex-start", marginTop: ".8rem" }}>
+          <button className="btn" type="button" onClick={() => window.print()}>{hu ? "Nyomtatás / PDF" : "Print / PDF"}</button>
+          <button className="btn" type="button" onClick={() => { void navigator.clipboard?.writeText(text).then(() => setCopied(true)); }}>{copied ? (hu ? "Másolva ✓" : "Copied ✓") : (hu ? "Másolás szövegként" : "Copy as text")}</button>
+        </div>
+      </div>
+      <article className="card sheet" aria-label={hu ? "Vizit-összefoglaló" : "Visit summary"}>
+        <h3>{hu ? "Vizit-összefoglaló" : "Visit summary"} · {now.toISOString().slice(0, 10)}</h3>
+        <p><strong>{hu ? "Vizit oka" : "Reason"}:</strong> {v.reason || "–"}</p>
+        <p><strong>{hu ? "Allergiák" : "Allergies"}:</strong> {data.allergies || "–"}</p>
+        <h4>{hu ? "Szedett készítmények" : "Medications / products"}</h4>
+        {data.inventory.length === 0 ? <p className="tag">{hu ? "Nincs tétel a gyógyszertárban." : "No items in pharmacy."}</p> : (
+          <table><thead><tr><th>{hu ? "Név" : "Name"}</th><th>{hu ? "Típus" : "Type"}</th><th>{hu ? "Mennyiség" : "Qty"}</th></tr></thead>
+            <tbody>{data.inventory.map((i) => <tr key={i.id}><td>{i.name}{i.synthetic ? " (DEMO)" : ""}</td><td>{i.kind}</td><td>{i.quantity} {i.unit}</td></tr>)}</tbody></table>
+        )}
+        <p className="tag">{hu ? "A lista a gyógyszertár-készlet; nem tartalmazza az adagolást, azt a kezelőorvos írja elő." : "This is the pharmacy inventory; dosing is not included and is set by your doctor."}</p>
+        <h4>{hu ? "Legutóbbi mérések" : "Latest measurements"}</h4>
+        {latest.length === 0 ? <p className="tag">–</p> : <ul>{latest.map((e) => <li key={e.id}>{describeEntry(e)} <span className="tag">· {e.at.slice(0, 10)} · {src(e.source)}{e.measurement?.deviceEstimate ? (hu ? " · eszközbecslés" : " · device estimate") : ""}</span></li>)}</ul>}
+        {symptoms.length > 0 && <><h4>{hu ? "Legutóbbi tünetjegyzeteim" : "My recent symptom notes"}</h4><ul>{symptoms.map((e) => <li key={e.id}>{e.text} <span className="tag">· {e.at.slice(0, 10)} · {src(e.source)}</span></li>)}</ul></>}
+        <h4>{hu ? "Kérdéseim" : "My questions"}</h4>
+        {v.questions.trim() ? <ol>{v.questions.split("\n").filter((x) => x.trim()).map((q, i) => <li key={i}>{q}</li>)}</ol> : <p className="tag">–</p>}
+        {v.notes.trim() && <><h4>{hu ? "Megjegyzések" : "Notes"}</h4><p style={{ whiteSpace: "pre-wrap" }}>{v.notes}</p></>}
+        <p className="tag">{hu ? "A dokumentumot a felhasználó állította össze; nem orvosi dokumentum, nem diagnózis, nem helyettesíti a szakmai értékelést." : "Compiled by the user; not a medical document, not a diagnosis, does not replace professional assessment."}</p>
+      </article>
+    </section>
+  );
+}
+
+function describeEntry(e: JournalEntry): string {
+  const m = e.measurement!;
+  return `${m.type}: ${m.value}${m.value2 !== undefined ? "/" + m.value2 : ""} ${m.unit}`;
 }
 
 function BackupPage({ lang, vault, profile, onVault }: { lang: Lang; vault: UnlockedVault<UserData>; profile: ProfileMeta; onVault: (v: UnlockedVault<UserData>) => void }) {
