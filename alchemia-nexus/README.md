@@ -20,3 +20,9 @@ Személyes egészség-ökoszisztéma – **oktatási és információs eszköz**
     uvicorn --factory app.main:create_app --port 8000   # /docs: OpenAPI
 
 Az interakció-ellenőrző végpont alapból kikapcsolt (`ALCHEMIA_ENABLE_CLINICAL=1` kell). Lásd `docs/adr/0003-backend.md`.
+
+## Publikálás (GitHub Pages)
+
+Az `app/` mappa a generált, statikus build (a Pages a `main` ágról szolgálja ki; cím: `…/onismeret/alchemia-nexus/app/`).
+Frissítés: `npm -w @alchemia/web run build:pages`, majd commit. Az adatok a böngészőben, titkosítva élnek; a szerver nem kap semmit.
+**Figyelem:** a tudásbázis szakmailag nem átnézett; a klinikai funkciók alapból ki vannak kapcsolva.

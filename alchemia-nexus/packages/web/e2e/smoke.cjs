@@ -2,9 +2,9 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
-const PORT = 4179, URL = `http://localhost:${PORT}/`;
+const PORT = 4179, URL = process.env.E2E_URL || `http://localhost:${PORT}/`;
 (async () => {
-  const srv = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { cwd: __dirname + "/..", stdio: "ignore" });
+  const srv = process.env.E2E_URL ? { kill() {} } : spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { cwd: __dirname + "/..", stdio: "ignore" });
   try {
     await new Promise((r) => setTimeout(r, 2500));
     const b = await chromium.launch(); const ctx = await b.newContext(); const p = await ctx.newPage();
