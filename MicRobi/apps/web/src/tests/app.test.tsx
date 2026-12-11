@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
-import { entities } from '../core/content';
+import { entities, quizzes } from '../core/content';
 import { STORAGE_KEY, defaultSave, loadSave, serialize, type StorageLike } from '../core/save';
 
 const mem = (): StorageLike => {
@@ -56,12 +56,13 @@ describe('App (vertical slice)', () => {
     render(<App storage={storage} />);
     await user.click(screen.getByRole('link', { name: 'Kvíz' }));
     await user.click(screen.getByRole('button', { name: 'Kvíz indítása' }));
-    for (let i = 0; i < 4; i++) {
+    const n = quizzes[0]!.questions.length;
+    for (let i = 0; i < n; i++) {
       const group = screen.getByRole('group');
       const radios = within(group).getAllByRole('radio');
       await user.click(radios[0]!); // first option: correct for some questions only
       await user.click(screen.getByRole('button', { name: 'Ellenőrzés' }));
-      await user.click(screen.getByRole('button', { name: i === 3 ? 'Befejezés' : 'Következő' }));
+      await user.click(screen.getByRole('button', { name: i === n - 1 ? 'Befejezés' : 'Következő' }));
     }
     expect(screen.getByText(/Eredmény/)).toBeInTheDocument();
     const first = loadSave(storage).data;
