@@ -16,6 +16,7 @@ Elkészült és működik (`apps/web`):
 - MicroZoo: 3 interaktív SVG-karakter, 7 animációs állapot, előre írt párbeszédek, mesés elemek jelölése
 - MicroZoom: logaritmikus méretskála (görgetés, csippentés, csúszka), vonalzó, összehasonlítás, sematikus jelölés
 - Kvíz (determinisztikus pontozás), XP, rangok, felfedezési napló
+- offline-first PWA: manifest, Service Worker (build-időben generált, tartalom-hash verziós precache), telepíthető; offline újratöltés böngészőben tesztelve
 - helyi mentés: verziózott formátum, ellenőrzőösszeg, import/export, migráció (v1→v2), sérült mentés felismerése, teljes törlés
 
 **Fontos:** mindhárom entitás `draft` státuszú. Szakmai (tudományos) jóváhagyás még nem történt, ezért az app is vázlatként jelzi őket. Lásd [`docs/science/sources.md`](docs/science/sources.md).
@@ -29,6 +30,8 @@ npm run dev          # fejlesztői szerver
 npm test             # 43 teszt
 npm run test:coverage
 npm run typecheck
+npm run e2e:offline  # böngészős offline teszt (build + Playwright kell)
+npm run e2e:a11y     # axe-core a 3 témán × 2 nyelven × 7 oldalon
 npm run build        # statikus kimenet: dist/ (relatív útvonalak, bármely alútvonalra telepíthető)
 ```
 

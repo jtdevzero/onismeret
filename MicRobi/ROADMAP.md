@@ -6,7 +6,7 @@ Jelölés: ✅ kész és tesztelt · 🟡 részben · ⬜ nincs megkezdve. A st�
 |---|---|---|
 | 0 Discovery & Architecture | 🟡 | ADR-ek, adatmodell, fenyegetésmodell-vázlat, backlog kész; teljes tesztstratégia-dokumentum és design-system csomag nincs |
 | 1 Core Foundation | 🟡 | Web app, lokalizáció, témák, navigáció, helyi mentés, CI kész; **backend/DB/migrációk nincsenek**, entitás: 3 a tervezett 24-ből |
-| 2 Interactive Discovery | 🟡 | MicroDex/Zoo/Zoom/alap RPG első szelet kész; offline csomagok, összehasonlító nézet, 2D animációs készlet bővítése hiányzik |
+| 2 Interactive Discovery | 🟡 | MicroDex/Zoo/Zoom/alap RPG első szelet kész; offline app-shell kész, de letölthető tartalomcsomagok/letöltési menedzser nincs; összehasonlító nézet, 2D animációs készlet bővítése hiányzik |
 | 3 Scientific Learning | ⬜ | MicroScope, MicroLab, Immune Nexus, MicroAcademy, történetek |
 | 4 Immersive Experience | ⬜ | 3D motor, MicroWorld, MicroAquarium, MicroForge, AR |
 | 5 Content Expansion | ⬜ | 240 entitás, szakmai jóváhagyás – **emberi szakértőt igényel** |

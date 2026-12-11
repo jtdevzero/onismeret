@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+- Új: PWA (manifest, ikon, Service Worker), offline újratöltés e2e tesztelve
+- Új: axe-core e2e ellenőrzés; javítva egy kontrasztprobléma a MicroZoom címkéin (Nexus téma)
+
 ## 0.1.0 – első vertikális szelet
 - Új: web app (React 19, TypeScript strict, Vite), HU/EN, Wonder/Science/Nexus téma
 - Új: MicroDex (3 draft entitás), MicroZoo (3 SVG-karakter), MicroZoom, kvíz, XP/rangok

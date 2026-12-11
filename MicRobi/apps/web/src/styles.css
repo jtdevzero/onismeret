@@ -86,3 +86,4 @@ fieldset { border: 2px solid var(--line); border-radius: var(--radius); margin: 
 @keyframes zzz { 50% { transform: translateY(-8px); opacity: .5; } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.zo span { background: var(--surface); color: var(--ink); padding: 1px 6px; border-radius: 6px; max-width: 90%; }
