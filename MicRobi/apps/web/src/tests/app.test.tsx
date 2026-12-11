@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
 import { STORAGE_KEY, defaultSave, loadSave, serialize, type StorageLike } from '../core/save';
@@ -40,11 +40,12 @@ describe('App (vertical slice)', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /Medveállatka/ })).toBeInTheDocument();
     expect(screen.getByText(/Vázlat – szakmai ellenőrzésre vár/)).toBeInTheDocument();
     expect(screen.getByText(/Új felfedezés/)).toBeInTheDocument();
-    expect(loadSave(storage).data.xp).toBe(5);
+    await waitFor(() => expect(loadSave(storage).data.xp).toBe(5));
     window.location.hash = '#/dex/tardigrade'; // revisit: no extra xp
     await user.click(screen.getByRole('link', { name: 'Kezdőlap' }));
     await user.click(screen.getByRole('link', { name: 'MicroDex' }));
     await user.click(screen.getByRole('link', { name: /Medveállatka/ }));
+    await screen.findByRole('heading', { level: 1, name: /Medveállatka/ });
     expect(loadSave(storage).data.xp).toBe(5);
   });
 
