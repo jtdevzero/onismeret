@@ -64,9 +64,17 @@ function layout(l,portrait){
   }else{
     W=500;fs=17;nw=230;nh=66;
     if(mode==='flow'||mode==='layers'){
-      if(mode==='layers')nw=420;
-      for(var i=0;i<n;i++)pos[l.n[i][0]]=[250,92+i*132];
-      H=92+(n-1)*132+60;
+      if(mode==='layers'){nw=420;
+        for(var i=0;i<n;i++)pos[l.n[i][0]]=[250,92+i*132];
+        H=92+(n-1)*132+60;
+      }else if(n>=4){ /* cikkcakk: a nyíl átlósan fut, kevesebb a görgetés */
+        nw=206;
+        for(var i=0;i<n;i++)pos[l.n[i][0]]=[i%2?362:138,92+i*104];
+        H=92+(n-1)*104+60;
+      }else{
+        for(var i=0;i<n;i++)pos[l.n[i][0]]=[250,92+i*132];
+        H=92+(n-1)*132+60;
+      }
     }else if(mode==='hub'){
       nw=210;var m=n-1,up=Math.ceil(m/2),dn=m-up,r1=Math.ceil(up/2),r2=Math.ceil(dn/2),cy=92+132*r1;
       pos[l.n[0][0]]=[250,cy];
