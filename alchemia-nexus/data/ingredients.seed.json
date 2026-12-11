@@ -1,0 +1,7 @@
+[
+ {"id":"warfarin","names":{"hu":"Warfarin","en":"Warfarin","inn":"warfarin"},"atc":["B01AA03"],"drugClasses":["anticoagulant","vitamin_k_antagonist"],"interactionEntityId":"warfarin","sources":[{"type":"reference_work","title":"WHO ATC index – ellenőrizendő","verified":false}],"reviewStatus":"unreviewed"},
+ {"id":"sertraline","names":{"hu":"Szertralin","en":"Sertraline","inn":"sertraline"},"atc":["N06AB06"],"drugClasses":["ssri"],"interactionEntityId":"sertraline","sources":[{"type":"reference_work","title":"WHO ATC index – ellenőrizendő","verified":false}],"reviewStatus":"unreviewed"},
+ {"id":"ibuprofen","names":{"hu":"Ibuprofen","en":"Ibuprofen","inn":"ibuprofen"},"atc":["M01AE01"],"drugClasses":["nsaid"],"interactionEntityId":"ibuprofen","sources":[{"type":"reference_work","title":"WHO ATC index – ellenőrizendő","verified":false}],"reviewStatus":"unreviewed"},
+ {"id":"simvastatin","names":{"hu":"Szimvasztatin","en":"Simvastatin","inn":"simvastatin"},"atc":["C10AA01"],"drugClasses":["statin"],"interactionEntityId":"simvastatin","sources":[{"type":"reference_work","title":"WHO ATC index – ellenőrizendő","verified":false}],"reviewStatus":"unreviewed"},
+ {"id":"paracetamol","names":{"hu":"Paracetamol","en":"Paracetamol","inn":"paracetamol"},"atc":["N02BE01"],"drugClasses":["analgesic"],"interactionEntityId":"paracetamol","sources":[{"type":"reference_work","title":"WHO ATC index – ellenőrizendő","verified":false}],"reviewStatus":"unreviewed"}
+]

@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "tasks": [
+  {
+   "id": "T-001",
+   "title": "Domain-modell, validáció, Interaction Shield motor",
+   "status": "done",
+   "requirements": [
+    "REQ-MED-19",
+    "REQ-CORE-1"
+   ],
+   "evidence": [
+    "packages/core/test/shield.test.ts"
+   ]
+  },
+  {
+   "id": "T-002",
+   "title": "Titkosított helyi tároló (PBKDF2+AES-GCM)",
+   "status": "done",
+   "requirements": [
+    "REQ-SEC-41",
+    "REQ-PRIV-1"
+   ],
+   "evidence": [
+    "packages/core/test/vault.test.ts"
+   ]
+  },
+  {
+   "id": "T-003",
+   "title": "Web shell: HU/EN, témák, hozzáférhetőség, PWA",
+   "status": "done",
+   "requirements": [
+    "REQ-UI-5",
+    "REQ-CORE-2"
+   ],
+   "evidence": [
+    "packages/web/e2e/smoke.cjs"
+   ]
+  },
+  {
+   "id": "T-004",
+   "title": "Symptom Explorer vészjelzés-motor",
+   "status": "done",
+   "requirements": [
+    "REQ-MED-18"
+   ],
+   "evidence": [
+    "packages/core/test/symptoms.test.ts"
+   ]
+  },
+  {
+   "id": "T-005",
+   "title": "Herbarium és PharmaVault séma",
+   "status": "done",
+   "requirements": [
+    "REQ-DATA-8",
+    "REQ-DATA-11"
+   ],
+   "evidence": [
+    "packages/core/test/knowledge.test.ts"
+   ]
+  },
+  {
+   "id": "T-006",
+   "title": "Feature flagek, készlet, egyesített keresés, állapotvalidáció",
+   "status": "done",
+   "requirements": [
+    "REQ-MED-113",
+    "REQ-DATA-24",
+    "REQ-DATA-58"
+   ],
+   "evidence": [
+    "packages/core/test/platform.test.ts"
+   ]
+  },
+  {
+   "id": "T-007",
+   "title": "Profilonként elkülönített tároló és profilváltás",
+   "status": "done",
+   "requirements": [
+    "REQ-PRIV-25"
+   ],
+   "evidence": [
+    "packages/web/e2e/smoke.cjs"
+   ]
+  },
+  {
+   "id": "T-008",
+   "title": "Szakmai review a klinikai szabályokra (interakció, vészjelzés)",
+   "status": "blocked",
+   "requirements": [
+    "REQ-MED-113"
+   ],
+   "evidence": [],
+   "blockedBy": "Qualified clinical reviewer required (113. szakasz)"
+  },
+  {
+   "id": "T-009",
+   "title": "CI futtatása a jtdevzero/onismeret repóban (.github/workflows/alchemia-nexus.yml)",
+   "status": "blocked",
+   "requirements": [
+    "REQ-DEPLOY-1"
+   ],
+   "evidence": [],
+   "blockedBy": "Nincs távoli repó csatolva a munkamenethez"
+  },
+  {
+   "id": "T-010",
+   "title": "Hivatalos termékadat-import (OGYI) – licenc/hozzáférés ellenőrzése",
+   "status": "pending",
+   "requirements": [
+    "REQ-DATA-33"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "T-011",
+   "title": "Perzival AI adapter + privacy gateway",
+   "status": "pending",
+   "requirements": [
+    "REQ-AI-31",
+    "REQ-PRIV-42"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "T-012",
+   "title": "FastAPI backend váz (nyilvános tudásbázis): kész. Hátra: adatbázis, migrációk, hitelesítés, rate limit",
+   "status": "done",
+   "requirements": [
+    "REQ-DATA-39"
+   ],
+   "evidence": [
+    "services/api/tests/test_api.py",
+    "packages/core/test/contract.test.ts"
+   ]
+  },
+  {
+   "id": "T-013",
+   "title": "Health Journal: bejegyzések, mérések, elemzés (minősítés nélkül)",
+   "status": "done",
+   "requirements": [
+    "REQ-DATA-67",
+    "REQ-DATA-68"
+   ],
+   "evidence": [
+    "packages/core/test/journal.test.ts",
+    "packages/web/e2e/smoke.cjs"
+   ]
+  },
+  {
+   "id": "T-014",
+   "title": "Backend bővítés: SQLAlchemy+Alembic, hitelesítés, rate limiting (privát adat előtt kötelező)",
+   "status": "pending",
+   "requirements": [
+    "REQ-DATA-39",
+    "REQ-SEC-82"
+   ],
+   "evidence": []
+  }
+ ]
+}

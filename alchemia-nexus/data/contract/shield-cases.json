@@ -1,0 +1,25 @@
+{
+  "note": "Közös fixture: a TS (packages/core) és a Python (services/api) Interaction Shield motornak ugyanazt kell adnia.",
+  "extraEntities": [
+    {"id": "paracetamol_combo", "kind": "drug", "names": {"hu": "Paracetamol kombináció (teszt)", "en": "Paracetamol combo (test)"}, "activeIngredients": ["paracetamol"], "classes": ["cold_remedy"]}
+  ],
+  "cases": [
+    {"name": "orbáncfű + SSRI", "items": ["hypericum_perforatum", "sertraline"], "allergies": [],
+     "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-hyp-ssri", "entities": ["hypericum_perforatum", "sertraline"]}]},
+    {"name": "warfarin + NSAID (sorrendfüggetlen)", "items": ["ibuprofen", "warfarin"], "allergies": [],
+     "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-warfarin-nsaid", "entities": ["ibuprofen", "warfarin"]}]},
+    {"name": "hiányzó adat = unknown", "items": ["paracetamol", "sertraline"], "allergies": [],
+     "expect": [{"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["paracetamol", "sertraline"]}]},
+    {"name": "három tétel, súlyosság szerint rendezve", "items": ["hypericum_perforatum", "simvastatin", "grapefruit"], "allergies": [],
+     "expect": [
+       {"type": "interaction", "severity": "major", "ruleId": "ix-grapefruit-simva", "entities": ["simvastatin", "grapefruit"]},
+       {"type": "interaction", "severity": "moderate", "ruleId": "ix-hyp-simva", "entities": ["hypericum_perforatum", "simvastatin"]},
+       {"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["hypericum_perforatum", "grapefruit"]}]},
+    {"name": "azonos hatóanyag", "items": ["paracetamol", "paracetamol_combo"], "allergies": [],
+     "expect": [
+       {"type": "duplicate_ingredient", "severity": "moderate", "ruleId": null, "entities": ["paracetamol", "paracetamol_combo"]},
+       {"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["paracetamol", "paracetamol_combo"]}]},
+    {"name": "allergia egyezés", "items": ["ibuprofen"], "allergies": ["nsaid"],
+     "expect": [{"type": "allergy", "severity": "contraindicated", "ruleId": null, "entities": ["ibuprofen"]}]}
+  ]
+}
