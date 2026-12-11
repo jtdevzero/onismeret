@@ -4,22 +4,21 @@
     {"id": "paracetamol_combo", "kind": "drug", "names": {"hu": "Paracetamol kombináció (teszt)", "en": "Paracetamol combo (test)"}, "activeIngredients": ["paracetamol"], "classes": ["cold_remedy"]}
   ],
   "cases": [
-    {"name": "orbáncfű + SSRI", "items": ["hypericum_perforatum", "sertraline"], "allergies": [],
-     "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-hyp-ssri", "entities": ["hypericum_perforatum", "sertraline"]}]},
-    {"name": "warfarin + NSAID (sorrendfüggetlen)", "items": ["ibuprofen", "warfarin"], "allergies": [],
-     "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-warfarin-nsaid", "entities": ["ibuprofen", "warfarin"]}]},
-    {"name": "hiányzó adat = unknown", "items": ["paracetamol", "sertraline"], "allergies": [],
-     "expect": [{"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["paracetamol", "sertraline"]}]},
-    {"name": "három tétel, súlyosság szerint rendezve", "items": ["hypericum_perforatum", "simvastatin", "grapefruit"], "allergies": [],
-     "expect": [
-       {"type": "interaction", "severity": "major", "ruleId": "ix-grapefruit-simva", "entities": ["simvastatin", "grapefruit"]},
-       {"type": "interaction", "severity": "moderate", "ruleId": "ix-hyp-simva", "entities": ["hypericum_perforatum", "simvastatin"]},
-       {"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["hypericum_perforatum", "grapefruit"]}]},
-    {"name": "azonos hatóanyag", "items": ["paracetamol", "paracetamol_combo"], "allergies": [],
-     "expect": [
-       {"type": "duplicate_ingredient", "severity": "moderate", "ruleId": null, "entities": ["paracetamol", "paracetamol_combo"]},
-       {"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["paracetamol", "paracetamol_combo"]}]},
-    {"name": "allergia egyezés", "items": ["ibuprofen"], "allergies": ["nsaid"],
-     "expect": [{"type": "allergy", "severity": "contraindicated", "ruleId": null, "entities": ["ibuprofen"]}]}
+    {"name": "orbáncfű + SSRI", "items": ["hypericum_perforatum", "sertraline"], "allergies": [], "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-hyp-ssri", "entities": ["hypericum_perforatum", "sertraline"]}]},
+    {"name": "warfarin + NSAID (sorrendfüggetlen)", "items": ["ibuprofen", "warfarin"], "allergies": [], "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-warfarin-nsaid", "entities": ["ibuprofen", "warfarin"]}]},
+    {"name": "hiányzó adat = unknown", "items": ["paracetamol", "sertraline"], "allergies": [], "expect": [{"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["paracetamol", "sertraline"]}]},
+    {"name": "három tétel, súlyosság szerint rendezve", "items": ["hypericum_perforatum", "simvastatin", "grapefruit"], "allergies": [], "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-grapefruit-simva", "entities": ["simvastatin", "grapefruit"]}, {"type": "interaction", "severity": "moderate", "ruleId": "ix-hyp-simva", "entities": ["hypericum_perforatum", "simvastatin"]}, {"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["hypericum_perforatum", "grapefruit"]}]},
+    {"name": "azonos hatóanyag", "items": ["paracetamol", "paracetamol_combo"], "allergies": [], "expect": [{"type": "duplicate_ingredient", "severity": "moderate", "ruleId": null, "entities": ["paracetamol", "paracetamol_combo"]}, {"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["paracetamol", "paracetamol_combo"]}]},
+    {"name": "allergia egyezés", "items": ["ibuprofen"], "allergies": ["nsaid"], "expect": [{"type": "allergy", "severity": "contraindicated", "ruleId": null, "entities": ["ibuprofen"]}]},
+    {"name": "tramadol + SSRI (fluoxetin)", "items": ["fluoxetine", "tramadol"], "allergies": [], "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-ssri-tramadol", "entities": ["fluoxetine", "tramadol"]}]},
+    {"name": "opioid + benzodiazepin + alkohol", "items": ["tramadol", "diazepam", "alcohol"], "allergies": [], "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-opioid-benzo", "entities": ["tramadol", "diazepam"]}, {"type": "interaction", "severity": "major", "ruleId": "ix-opioid-alcohol", "entities": ["tramadol", "alcohol"]}, {"type": "interaction", "severity": "major", "ruleId": "ix-benzo-alcohol", "entities": ["diazepam", "alcohol"]}]},
+    {"name": "levotiroxin + kalcium", "items": ["levothyroxine", "calcium"], "allergies": [], "expect": [{"type": "interaction", "severity": "moderate", "ruleId": "ix-levo-cations", "entities": ["levothyroxine", "calcium"]}]},
+    {"name": "ciprofloxacin + magnézium + koffein", "items": ["ciprofloxacin", "magnesium", "caffeine"], "allergies": [], "expect": [{"type": "interaction", "severity": "moderate", "ruleId": "ix-fq-cations", "entities": ["ciprofloxacin", "magnesium"]}, {"type": "interaction", "severity": "minor", "ruleId": "ix-cipro-caffeine", "entities": ["ciprofloxacin", "caffeine"]}, {"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["magnesium", "caffeine"]}]},
+    {"name": "lítium + NSAID + ACE-gátló", "items": ["lithium", "naproxen", "lisinopril"], "allergies": [], "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-lithium-nsaid", "entities": ["lithium", "naproxen"]}, {"type": "interaction", "severity": "major", "ruleId": "ix-lithium-raas", "entities": ["lithium", "lisinopril"]}, {"type": "interaction", "severity": "moderate", "ruleId": "ix-raas-nsaid", "entities": ["naproxen", "lisinopril"]}]},
+    {"name": "szildenafil + nitroglicerin (ellenjavallt)", "items": ["sildenafil", "nitroglycerin"], "allergies": [], "expect": [{"type": "interaction", "severity": "contraindicated", "ruleId": "ix-sildenafil-nitrate", "entities": ["sildenafil", "nitroglycerin"]}]},
+    {"name": "klaritromicin + szimvasztatin (ellenjavallt)", "items": ["clarithromycin", "simvastatin"], "allergies": [], "expect": [{"type": "interaction", "severity": "contraindicated", "ruleId": "ix-clarithro-simva", "entities": ["clarithromycin", "simvastatin"]}]},
+    {"name": "warfarin + K-vitamin zöldség + ginkgo", "items": ["warfarin", "leafy_greens_vitamin_k", "ginkgo_biloba"], "allergies": [], "expect": [{"type": "interaction", "severity": "moderate", "ruleId": "ix-warfarin-leafy", "entities": ["warfarin", "leafy_greens_vitamin_k"]}, {"type": "interaction", "severity": "moderate", "ruleId": "ix-anticoag-ginkgo", "entities": ["warfarin", "ginkgo_biloba"]}, {"type": "interaction", "severity": "unknown", "ruleId": null, "entities": ["leafy_greens_vitamin_k", "ginkgo_biloba"]}]},
+    {"name": "hormonális fogamzásgátló + orbáncfű", "items": ["hormonal_contraceptive", "hypericum_perforatum"], "allergies": [], "expect": [{"type": "interaction", "severity": "major", "ruleId": "ix-contraceptive-inducer", "entities": ["hormonal_contraceptive", "hypericum_perforatum"]}]},
+    {"name": "metformin + alkohol (nem egyező allergia)", "items": ["metformin", "alcohol"], "allergies": ["penicillin"], "expect": [{"type": "interaction", "severity": "moderate", "ruleId": "ix-metformin-alcohol", "entities": ["metformin", "alcohol"]}]}
   ]
 }
