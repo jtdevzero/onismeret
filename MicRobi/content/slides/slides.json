@@ -1,0 +1,36 @@
+[
+  {
+    "id": "slide_pond",
+    "name": { "hu": "Tavi vízcsepp", "en": "Pond water drop" },
+    "note": { "hu": "Szimulált preparátum: a méretek az adatlapok tartományain alapulnak, az elrendezés véletlenszerű (rögzített magból).", "en": "Simulated slide: sizes are based on the entry ranges, the arrangement is random (from a fixed seed)." },
+    "seed": 11, "areaMeters": 0.003, "depthUm": 20, "stain": false,
+    "items": [
+      { "entityId": "ent_paramecium", "kind": "ciliate", "count": 22, "sizeMeters": 1.5e-4, "fluoresces": false },
+      { "entityId": "ent_euglena", "kind": "euglena", "count": 45, "sizeMeters": 6e-5, "fluoresces": true, "color": "#e24b3b" },
+      { "entityId": "ent_diatoms", "kind": "diatom", "count": 50, "sizeMeters": 4e-5, "fluoresces": true, "color": "#e24b3b" },
+      { "entityId": "ent_volvox", "kind": "volvox", "count": 4, "sizeMeters": 6e-4, "fluoresces": true, "color": "#e24b3b" }
+    ]
+  },
+  {
+    "id": "slide_yeast_bacteria",
+    "name": { "hu": "Élesztő és baktériumok (festett)", "en": "Yeast and bacteria (stained)" },
+    "note": { "hu": "Szimulált, festett preparátum. A baktériumok mérete az 1–2 µm-es tartomány közepe.", "en": "Simulated stained slide. Bacterial size is the middle of the 1–2 µm range." },
+    "seed": 23, "areaMeters": 0.0005, "depthUm": 6, "stain": true,
+    "items": [
+      { "entityId": "ent_saccharomyces_cerevisiae", "kind": "yeast", "count": 90, "sizeMeters": 7e-6, "fluoresces": true, "color": "#4bd36b" },
+      { "entityId": "ent_escherichia_coli", "kind": "rod", "count": 900, "sizeMeters": 2e-6, "fluoresces": true, "color": "#4bd36b" },
+      { "entityId": "ent_lactobacillus", "kind": "rod", "count": 500, "sizeMeters": 4e-6, "fluoresces": true, "color": "#4bd36b" }
+    ]
+  },
+  {
+    "id": "slide_blood_pollen",
+    "name": { "hu": "Vérkenet és pollen", "en": "Blood smear and pollen" },
+    "note": { "hu": "Szimulált preparátum az illusztrációhoz: nem klinikai kép, nem alkalmas értékelésre.", "en": "A simulated slide for illustration: not a clinical image, not suitable for assessment." },
+    "seed": 37, "areaMeters": 0.0004, "depthUm": 4, "stain": true,
+    "items": [
+      { "entityId": "ent_red_blood_cell", "kind": "rbc", "count": 1800, "sizeMeters": 7.5e-6, "fluoresces": false },
+      { "entityId": "ent_t_cell", "kind": "round", "count": 25, "sizeMeters": 8e-6, "fluoresces": true, "color": "#4bd36b" },
+      { "entityId": "ent_pollen", "kind": "pollen", "count": 12, "sizeMeters": 3.5e-5, "fluoresces": true, "color": "#f2d13a" }
+    ]
+  }
+]

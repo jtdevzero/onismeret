@@ -42,7 +42,7 @@ export function Compare() {
       {a && b && (
         <>
           <p role="status" data-testid="cmp-ratio"><strong>{t('cmp.ratio')}:</strong> {a.name[lang]} ↔ {b.name[lang]}: {describeRatio(mid(a), mid(b), lang)}</p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={t('cmp.title')}>
             <table className="cmp">
               <thead><tr><th scope="col">{t('cmp.field')}</th><th scope="col">{a.name[lang]}</th><th scope="col">{b.name[lang]}</th></tr></thead>
               <tbody>

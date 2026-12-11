@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- Új: MicroScope (virtuális mikroszkóp, 4 mód, fókusz, mérés, képrögzítés), MicroLab (5 szimuláció)
+- Javítva: összehasonlító táblázat billentyűzetes görgethetősége (axe)
+- 85 teszt
+
 ## 0.2.0
 - Új: 25 entitás, kategóriaszűrő, összehasonlító nézet, 4 új karakter (vírus- és blob-forma), 12 kvízkérdés; 67 teszt
 

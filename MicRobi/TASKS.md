@@ -1,6 +1,7 @@
 # TASKS
 
 ## Következő (javasolt sorrend)
+0. [ ] MicroLab további 10 téma (sejtosztódás, sejtszerkezet, fermentáció, kristályképződés, tápanyagkörforgás…), Immune Nexus, MicroAcademy, MicroStories
 1. [ ] Szakmai review a 3 entitásra (forráselérés ellenőrzése, tardigrade-hez szakirodalmi forrás, licencek tisztázása) – **emberi szakértő**
 2. [ ] IndexedDB-re váltás nagyobb mentésekhez; verziózott tartalomcsomagok + letöltési menedzser + integritásellenőrzés
 3. [ ] FastAPI backend váz (`/api/v1/health`, `/entities`), OpenAPI, Alembic migráció, pytest
@@ -10,6 +11,7 @@
 7. [ ] Tartalomcsomag-integritás (aláírt manifest) tervezése
 
 ## Kész
+- [x] MicroScope első változat, MicroLab 5 szimuláció (85 teszt, axe 0 találat)
 - [x] 25 entitás (HU/EN, 5 korosztály), kategóriaszűrő, összehasonlító nézet, 7 karakter, 12 kvízkérdés
 - [x] PWA: manifest + Service Worker, offline e2e teszt
 - [x] Automatizált axe-core ellenőrzés (WCAG 2.x A/AA szabályok), 0 találat a 3 téma × 2 nyelv × 7 oldal mátrixon; ez a talált kontrasztprobléma javítása után lett zöld

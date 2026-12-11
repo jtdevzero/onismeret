@@ -9,6 +9,8 @@ const MODULES: { page: string; key: MsgKey; desc: MsgKey }[] = [
   { page: 'dex', key: 'nav.dex', desc: 'mod.dex' },
   { page: 'zoo', key: 'nav.zoo', desc: 'mod.zoo' },
   { page: 'zoom', key: 'nav.zoom', desc: 'mod.zoom' },
+  { page: 'scope', key: 'nav.scope', desc: 'mod.scope' },
+  { page: 'lab', key: 'nav.lab', desc: 'mod.lab' },
   { page: 'quiz', key: 'nav.quiz', desc: 'mod.quiz' },
   { page: 'settings', key: 'nav.settings', desc: 'mod.settings' },
 ];

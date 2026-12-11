@@ -86,6 +86,43 @@ describe('App (vertical slice)', () => {
     expect(screen.getByTestId('cmp-ratio').textContent).toMatch(/nagyobb|kisebb/);
   });
 
+  it('microscope: objective change updates optics readouts and the virus lesson; measuring needs two points', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getByRole('link', { name: 'MicroScope' }));
+    expect(screen.getByText(/Szimuláció:/)).toBeInTheDocument();
+    const ro = screen.getByTestId('scope-readout');
+    expect(ro).toHaveTextContent('100× (NA 0.25)');
+    await user.click(screen.getByRole('button', { name: '100× (oil)' }));
+    expect(ro).toHaveTextContent('1000× (NA 1.25)');
+    expect(screen.getByTestId('scope-lesson')).toHaveTextContent(/fénymikroszkóppal nem látható/);
+    await user.click(screen.getByRole('button', { name: 'Fluoreszcencia' }));
+    expect(screen.getByRole('button', { name: 'Fluoreszcencia' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: 'Preparátum balra' }));
+    await user.click(screen.getByRole('button', { name: 'Fókusz-segítség' }));
+    await user.click(screen.getByRole('button', { name: 'Méretmérés (két pont)' }));
+    expect(screen.queryByTestId('scope-distance')).toBeNull();
+  });
+
+  it('lab: lists five simulations, runs genetics and awards quiz xp only once', async () => {
+    const storage = mem();
+    const user = userEvent.setup();
+    render(<App storage={storage} />);
+    await user.click(screen.getByRole('link', { name: 'MicroLab' }));
+    expect(screen.getAllByRole('link').filter((a) => a.classList.contains('card'))).toHaveLength(5);
+    await user.click(screen.getByRole('link', { name: /Genetikai öröklődés/ }));
+    expect(screen.getByTestId('punnett')).toBeInTheDocument();
+    expect(screen.getByText(/domináns jelleg 75%/)).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: '75%' }));
+    await user.click(screen.getByRole('button', { name: 'Ellenőrzés' }));
+    await waitFor(() => expect(loadSave(storage).data.xp).toBe(5));
+    await user.click(screen.getByRole('link', { name: /Vissza a laborhoz/ }));
+    await user.click(screen.getByRole('link', { name: /Genetikai öröklődés/ }));
+    await user.click(screen.getByRole('radio', { name: '75%' }));
+    await user.click(screen.getByRole('button', { name: 'Ellenőrzés' }));
+    expect(loadSave(storage).data.xp).toBe(5);
+  });
+
   it('opens the zoom scale, zooms with the slider and compares two entities', async () => {
     const user = userEvent.setup();
     render(<App storage={mem()} />);

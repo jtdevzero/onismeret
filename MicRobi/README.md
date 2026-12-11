@@ -16,6 +16,8 @@ Elkészült és működik (`apps/web`):
 - Összehasonlító nézet: két adatlap egymás mellett, méretaránnyal
 - MicroZoo: 7 interaktív SVG-karakter, 7 animációs állapot, előre írt párbeszédek, mesés elemek jelölése
 - MicroZoom: logaritmikus méretskála (görgetés, csippentés, csúszka), vonalzó, összehasonlítás, sematikus jelölés
+- MicroScope: virtuális fénymikroszkóp (3 generált preparátum, 4 objektív, durva/finom fókusz, megvilágítás, kontraszt, világos/sötét látótér, fáziskontraszt, fluoreszcencia, mozgatás, két pontos méréssel, vonalzó, képrögzítés); a felbontás–nagyítás különbség a Rayleigh-kritériumból számolva (a ≈100 nm-es vírus mindig a határ alatt marad)
+- MicroLab: 5 absztrakt szimuláció (diffúzió, ozmózis, fotoszintézis/korlátozó tényezők, ragadozó–zsákmány, Punnett/öröklődés) tanulási céllal, magyarázattal, modellkorlátokkal, grafikonnal, kvízzel, visszaállítással, rögzített véletlen maggal
 - Kvíz (determinisztikus pontozás), XP, rangok, felfedezési napló
 - offline-first PWA: manifest, Service Worker (build-időben generált, tartalom-hash verziós precache), telepíthető; offline újratöltés böngészőben tesztelve
 - helyi mentés: verziózott formátum, ellenőrzőösszeg, import/export, migráció (v1→v2), sérült mentés felismerése, teljes törlés
@@ -28,7 +30,7 @@ Elkészült és működik (`apps/web`):
 cd MicRobi/apps/web
 npm ci
 npm run dev          # fejlesztői szerver
-npm test             # 67 teszt
+npm test             # 85 teszt
 npm run test:coverage
 npm run typecheck
 npm run e2e:offline  # böngészős offline teszt (build + Playwright kell)
