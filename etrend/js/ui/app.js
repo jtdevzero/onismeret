@@ -828,12 +828,15 @@ const ROUTES = { receptimport: viewPasteImport, kereses: viewGlobalSearch, onlin
 const TITLES = { receptimport: 'Recept beillesztése', kereses: 'Keresés', online: 'AI-séf (szerver)', '': 'Ma', terv: 'Heti terv', konyha: 'Konyha', ai: 'Recept-asszisztens', elmeny: 'Élmények', akademia: 'Akadémia', pro: 'Professional Studio', kozosseg: 'Közösség',budgetchef: "Költségkeret", leftover: "Maradékok", shoppingoptimizer: "Bevásárlás-optimalizáló", family: "Családi konyha", magazin: "SPARHELT Magazin", remix: "Recept-remix", academy: "Konyhai akadémia", etterem: "Vacsora otthon", foodmatch: "Ételpárosító", datenight: "Randivacsora", gasztro: "Gasztroútlevél", bbq: "Grillmester", breakfast: "Reggeliklub", street: "Utcai ételek", dessert: "Desszertstúdió", sauces: "Szószkönyvtár", coffee: "Kávé", homebar: "Házi bár", szezon: 'Szezonális konyha', szakacskonyvek: 'Szakácskönyvek', idozitok: 'Főzési időzítők', premium: 'Funkciótérkép', mealprep: 'Előfőzés', naplo: 'Napló', bar: 'Bár', receptek: 'Receptek', menuk: 'Országmenük', vendegmenu: 'Vendégmenü', kamra: 'Kamra', tanyer: 'Tányér', lista: 'Bevásárlólista', profil: 'Profil', recept: 'Recept' };
 let lastRoute = null, renderedNav = '';
 
+// Modul-anyag (Black Marble): az útvonal első szegmense → anyag/akcentus a CSS-ben ([data-mod]).
+const MODULE_OF = { bar: 'bar', koktel: 'bar', homebar: 'bar', coffee: 'bar', ai: 'ai', foodmatch: 'ai', receptek: 'recipes', recept: 'recipes', receptimport: 'recipes', terv: 'planner', mealprep: 'planner', konyha: 'kitchen', kamra: 'kitchen', lista: 'kitchen', idozitok: 'kitchen', naplo: 'nutrition', tanyer: 'nutrition', elmeny: 'experience', etterem: 'experience', datenight: 'date', vendegmenu: 'party', menuk: 'experience', gasztro: 'world', akademia: 'academy', pro: 'pro', kozosseg: 'social', profil: 'profile', magazin: 'magazine', budgetchef: 'budget', szezon: 'world', shoppingoptimizer: 'budget', leftover: 'ai', remix: 'ai', bbq: 'experience', breakfast: 'experience', dessert: 'experience', family: 'experience', street: 'world', sauces: 'recipes', online: 'social', premium: 'profile', passport: 'world', homebar: 'bar', mealprep: 'planner' };
 function render({ keepFocus = false, keepPosition = false } = {}) {
   const route = location.hash;
   const queryAt = route.indexOf('?');
   const path = queryAt < 0 ? route : route.slice(0, queryAt);
   const query = queryAt < 0 ? '' : route.slice(queryAt + 1);
   const [, tab = '', arg] = path.replace(/^#/, '').split('/');
+  document.documentElement.dataset.mod = MODULE_OF[tab] || 'home';
   if (tab === 'receptek') {
     const cuisine = Object.hasOwn(CUISINES, arg) ? arg : '';
     if (ui.cuisine !== cuisine) ui.recipeLimit = PAGE_SIZE;

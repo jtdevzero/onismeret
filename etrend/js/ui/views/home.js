@@ -198,7 +198,7 @@ export function viewHome(c) {
   }[focus];
   return `<div class="home">
     <header class="home-head"><div><p class="kicker">${esc(keyDate(c.today()).toLocaleDateString('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><p class="home-hello">${greeting(h)}${who}!</p></div>${seg}</header>
-    ${resumeCard(c)}${onboardCard(c)}${c.S.onboarded ? todayPlanCard(c) : ''}${weeklyCard(c)}${c.backupDue() ? '<p class="alert" role="note">Már több mint 30 napja nem mentettél fájlba. Az adataid csak ezen a készüléken vannak. <a href="#/profil/mentes">Mentés fájlba</a></p>' : ''}
     <div class="home-top">${hero(c)}<div class="home-side">${quick()}${side}</div></div>
+    ${resumeCard(c)}${onboardCard(c)}${c.S.onboarded ? todayPlanCard(c) : ''}${weeklyCard(c)}${c.backupDue() ? '<p class="alert" role="note">Már több mint 30 napja nem mentettél fájlba. Az adataid csak ezen a készüléken vannak. <a href="#/profil/mentes">Mentés fájlba</a></p>' : ''}
     ${rails.join('')}</div>`;
 }

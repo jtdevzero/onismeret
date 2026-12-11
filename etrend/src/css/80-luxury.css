@@ -1,0 +1,113 @@
+/* ---------- Black Marble Luxury Edition ----------
+   Rétegek: alap → anyag (márvány, csak keretező felületeken) → helyi fény → tartalmi felület.
+   Hosszú szöveg mögött nincs márvány: átfedés vagy tömör felület van alatta. A márvány dekoráció (CSS háttér, nem <img>). */
+html[data-theme='dark'] body { background: var(--bg); }
+.marble { background-color: var(--bg); background-image: var(--overlay), var(--marble-1); background-size: cover; background-position: center; }
+.marble-2 { background-image: var(--overlay), var(--marble-2); }
+html[data-theme='dark'] .appbar { background-color: #101010; background-image: linear-gradient(rgb(16 16 16 / .6), rgb(16 16 16 / .6)), var(--marble-2); background-size: cover; background-position: 20% 30%; border-bottom: 1px solid var(--line); }
+html[data-theme='dark'] .sidebar { background-color: #101010; background-image: linear-gradient(rgb(16 16 16 / .5), rgb(16 16 16 / .62)), var(--marble-1); background-size: cover; background-position: center; border-right: 1px solid var(--line); }
+html[data-theme='dark'] .tabbar { background: #121211; border-top: 1px solid var(--line); box-shadow: 0 -1px 0 rgb(197 160 99 / .22); }
+html[data-theme='dark'] .tabbar > [aria-current] { color: var(--champagne); } html[data-theme='dark'] .tabbar > [aria-current] .ic { color: var(--gold); }
+html[data-theme='dark'] .tabbar > a::before, html[data-theme='dark'] .tabbar > button::before { background: rgb(197 160 99 / .14); border: 1px solid rgb(197 160 99 / .35); }
+html[data-theme='dark'] .side-link[aria-current] { background: linear-gradient(135deg, rgb(197 160 99 / .26), rgb(197 160 99 / .1)); color: var(--champagne); box-shadow: inset 0 0 0 1px rgb(197 160 99 / .45); }
+html[data-theme='dark'] .side-link:hover { background: rgb(255 255 255 / .06); }
+/* Gomb: arany elsődleges, sötét felirattal */
+html[data-theme='dark'] .btn-primary, html[data-theme='dark'] .btn.primary { background: linear-gradient(180deg, #D8B87C, #C5A063); color: #17130B; border-color: transparent; }
+/* Kezdőlap: márványos fejléc-sáv, kiemelt recept arany hajszállal */
+html[data-theme='dark'] .home-head { position: relative; margin: calc(var(--s4) * -1) calc(var(--pad) * -1) 0; padding: var(--s7) var(--pad) var(--s6); background-color: #101010; background-image: linear-gradient(90deg, rgb(16 16 16 / .88) 0%, rgb(16 16 16 / .55) 55%, rgb(16 16 16 / .35) 100%), var(--marble-1); background-size: cover; background-position: center; border-bottom: 1px solid var(--line); }
+html[data-theme='dark'] .home-hello { color: var(--ink); }
+html[data-theme='dark'] .hero { border-color: rgb(197 160 99 / .38); box-shadow: var(--shadow-1); }
+html[data-theme='dark'] .card, html[data-theme='dark'] .panel { border-color: var(--line); }
+html[data-theme='dark'] .rc-link, html[data-theme='dark'] .rc { border-color: var(--line); }
+html[data-theme='dark'] .rc:hover, html[data-theme='dark'] .rc-link:hover { border-color: rgb(197 160 99 / .55); }
+/* Modul-anyagok: a <html data-mod> az útvonalból jön (app.js MODULE_OF); a szemantikus (siker/hiba) színek függetlenek */
+html[data-theme='dark'] { --mod: var(--gold); }
+html[data-theme='dark'][data-mod='bar'] { --mod: #D49B55; } html[data-theme='dark'][data-mod='ai'] { --mod: #B77A50; }
+html[data-theme='dark'][data-mod='recipes'], html[data-theme='dark'][data-mod='kitchen'], html[data-theme='dark'][data-mod='nutrition'], html[data-theme='dark'][data-mod='social'] { --mod: #A7C6A0; }
+html[data-theme='dark'][data-mod='planner'] { --mod: #4E9A70; } html[data-theme='dark'][data-mod='date'] { --mod: #C0566F; }
+html[data-theme='dark'][data-mod='academy'] { --mod: #B77A50; } html[data-theme='dark'][data-mod='experience'], html[data-theme='dark'][data-mod='party'], html[data-theme='dark'][data-mod='pro'], html[data-theme='dark'][data-mod='profile'] { --mod: var(--gold); }
+/* Helyi fény: halvány, a tartalom mögött */
+html[data-theme='dark'] #main { background: radial-gradient(70% 320px at 50% 0, color-mix(in srgb, var(--mod) 13%, transparent), transparent) no-repeat; }
+html[data-theme='dark'] .kicker, html[data-theme='dark'] .sec-more, html[data-theme='dark'] .rc-origin { color: color-mix(in srgb, var(--mod) 78%, white); }
+html[data-theme='dark'] .tabbar > [aria-current] .ic, html[data-theme='dark'] .side-link[aria-current] .ic { color: var(--mod); }
+/* Főzés CTA: erdőzöld, elefántcsont felirattal, arany hajszállal */
+#recipe-cook, .hero .btn-accent[data-act='cook'] { --b-bg: var(--forest, #344B38); --b-fg: #F4F0E7; --b-bd: rgb(197 160 99 / .55); }
+#recipe-cook:hover { --b-bg: #3E5A43; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (forced-colors: active) { .marble, .appbar, .sidebar { background-image: none !important; } }
+/* Receptkártya: keretes galéria-kártya, kétoszlopos rács, arany hajszál ráhúzáskor */
+.rc-grid, .rc-tall { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow: hidden; transition: border-color var(--t-med), transform var(--t-med) var(--ease); }
+.rc-grid .rc-media, .rc-tall .rc-media { border-radius: 0; }
+.rc-grid .rc-body, .rc-tall .rc-body { padding: var(--s3) var(--s3) var(--s3); }
+.rc-grid:hover, .rc-tall:hover { border-color: rgb(197 160 99 / .55); }
+.rc-grid h3 { font-size: .9375rem; }
+@media (max-width: 480px) { .rc-grid .rc-meta { font-size: var(--fs-cap); gap: 0 var(--s2); } .rc-grid .rc-body { padding: var(--s2) var(--s2) var(--s3); } }
+html[data-theme='dark'] .cc[aria-current] .cc-media { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--gold); color: var(--gold); }
+html[data-theme='dark'] .cc[aria-current] .cc-name { color: var(--champagne); }
+html[data-theme='dark'] .cc-media .ph-none, html[data-theme='dark'] .cc[aria-pressed='true'] .cc-media, html[data-theme='dark'] .cc[aria-pressed='true'] .ph-none { background: radial-gradient(120% 120% at 20% 10%, #2B2416, var(--surface-2) 70%); color: var(--gold); }
+/* Kezdőlap-hero: a fotó a főszereplő; a cím elefántcsont, sötét átmenet felett (a szöveg mögött nincs márvány) */
+html[data-theme='dark'] .hero { position: relative; background: var(--bg); }
+html[data-theme='dark'] .hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(16 16 16 / .92)); pointer-events: none; }
+html[data-theme='dark'] .hero-copy { background: transparent; margin-top: -88px; position: relative; z-index: 1; padding-top: 0; }
+html[data-theme='dark'] .hero h1 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
+@media (min-width: 768px) {
+  html[data-theme='dark'] .hero { grid-template-columns: 1fr; min-height: 420px; align-content: end; }
+  html[data-theme='dark'] .hero-media { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; }
+  html[data-theme='dark'] .hero-media::after { background: linear-gradient(90deg, rgb(16 16 16 / .94) 0%, rgb(16 16 16 / .78) 34%, rgb(16 16 16 / .1) 68%), linear-gradient(0deg, rgb(16 16 16 / .55), transparent 40%); }
+  html[data-theme='dark'] .hero-copy { margin-top: 0; max-width: min(520px, 55%); padding: var(--s8) var(--s7); align-content: end; min-height: 420px; }
+  html[data-theme='dark'] .hero h1 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem); line-height: 1.05; }
+}
+@media (min-width: 1100px) { html[data-theme='dark'] .hero { grid-template-columns: 1fr; } html[data-theme='dark'] .hero-media { aspect-ratio: auto; } }
+.head > .acts { display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: flex-end; }
+/* Grafit felületek: finom fény felül, mély árnyék alul (csiszolt fém hatás, szöveg mögött tömör) */
+html[data-theme='dark'] .panel, html[data-theme='dark'] .widget, html[data-theme='dark'] .kd-card, html[data-theme='dark'] .stat { background: linear-gradient(165deg, #212221 0%, #181918 70%); border-color: #34322C; box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), var(--shadow-1); }
+/* AI-séf: réz környezeti fény, buborékok, kerek réz küldés-gomb */
+html[data-theme='dark'] .ai-head { margin: calc(var(--s4) * -1) calc(var(--pad) * -1) 0; padding: var(--s6) var(--pad) var(--s5); background: radial-gradient(60% 140% at 85% 0, rgb(183 122 80 / .28), transparent 70%), linear-gradient(180deg, #1b1411, var(--bg)); border-bottom: 1px solid rgb(183 122 80 / .35); }
+html[data-theme='dark'] .ai-head h1 { font-size: var(--fs-display); line-height: 1; }
+html[data-theme='dark'] .msg-user p { background: #2a211c; color: var(--ink); border: 1px solid rgb(183 122 80 / .4); font-weight: 500; }
+html[data-theme='dark'] .msg-av { border-radius: 50%; background: radial-gradient(circle at 30% 25%, #C98B5E, #8a5535); color: #17100b; }
+html[data-theme='dark'] .ai-form { border: 1px solid rgb(183 122 80 / .55); border-radius: 999px; background: #17120f; padding: 6px 6px 6px var(--s4); }
+html[data-theme='dark'] .ai-form button { border-radius: 50%; background: linear-gradient(180deg, #D49064, #B77A50); color: #17100b; border-color: transparent; }
+html[data-theme='dark'] .ai-card, html[data-theme='dark'] .ai-recipe { border-color: rgb(183 122 80 / .35); background: linear-gradient(165deg, #211915, #171310); }
+html[data-theme='dark'] .ai-quick { background: var(--bg); }
+html[data-theme='dark'] .ai-form input:not([type=checkbox]) { background: transparent; box-shadow: none; border: 0; }
+/* Bár: kóstoló-pár portré kártyákkal (korábban nem volt stílusa), borostyán hajszál */
+.bar-tasting { display: grid; gap: var(--s4); }
+.tasting-flavors { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.tasting-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); max-width: 720px; }
+.tasting-drink { position: relative; display: block; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); color: #F4F0E7; text-align: left; cursor: pointer; }
+.tasting-drink:hover { border-color: #D49B55; }
+.tasting-drink img, .tasting-drink .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tasting-drink-copy { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 2px; padding: var(--s7) var(--s3) var(--s3); background: linear-gradient(transparent, rgb(10 8 6 / .92)); }
+.tasting-drink-copy small { font-size: var(--fs-cap); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #E9B96E; }
+.tasting-drink-copy strong { font-family: var(--font-serif); font-size: 1.125rem; font-weight: 500; line-height: 1.15; }
+.tasting-drink-copy span { font-size: var(--fs-label); color: #D8D3C8; }
+html[data-theme='dark'] .bar-hero { margin: calc(var(--s4) * -1) calc(var(--pad) * -1) 0; padding: var(--s6) var(--pad); background: radial-gradient(70% 120% at 100% 0, rgb(212 155 85 / .22), transparent 70%), linear-gradient(90deg, rgb(16 12 8 / .9), rgb(16 12 8 / .6)), var(--marble-2); background-size: cover; border-bottom: 1px solid rgb(212 155 85 / .35); }
+html[data-theme='dark'] .bar-stage .btn-accent { background: linear-gradient(180deg, #E0A863, #D49B55); color: #1b1006; border-color: transparent; }
+/* Oldalfejléc fotósáv (kamra, lista, tányér, profil): a kép háttér, sötét átmenet alatt; a szöveg mindig világos */
+.head:has(> .head-bg) { position: relative; isolation: isolate; overflow: hidden; padding: var(--s7) var(--s5) var(--s5); border-radius: var(--r-lg); min-height: 180px; align-items: flex-end; color: #F4F0E7; }
+.head > .head-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.head:has(> .head-bg)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(10 10 10 / .92), rgb(10 10 10 / .55) 70%, rgb(10 10 10 / .35)); }
+.head:has(> .head-bg) :is(h1, p, .eyebrow, .lead, .muted) { color: #F4F0E7; } .head:has(> .head-bg) .eyebrow { color: #E3C999; }
+html[data-theme='dark'] input[type='checkbox'] { accent-color: #A7C6A0; }
+/* Főzőmód / Chef Station: tömör obszidián (nincs textúra az utasítás mögött), réz lépés-haladás */
+html[data-theme='dark'] dialog.cook-dlg { background: #0B0B0B; }
+html[data-theme='dark'] .cook-seg .is-now { background: #B77A50; } html[data-theme="dark"] .cook-seg .is-done { background: #E3C999; }
+html[data-theme='dark'] .cook-mode-step { font-family: var(--font-serif); font-weight: 500; color: #F4F0E7; }
+html[data-theme='dark'] .cook-foot { background: #101010; border-top-color: rgb(183 122 80 / .4); }
+html[data-theme='dark'] .cook-foot .btn-primary, html[data-theme='dark'] .cook-foot .btn-accent { background: linear-gradient(180deg, #D49064, #B77A50); color: #17100b; }
+html[data-theme='dark'] .cook-timer.is-running { border-color: #B77A50; }
+/* Modulonkénti arculat: erősebb helyi fény a belső oldalakon, páros est burgundi bársony, Party/Élmények arany, Akadémia réz */
+html[data-theme='dark'][data-mod]:not([data-mod='home']) #main { background: radial-gradient(80% 360px at 50% 0, color-mix(in srgb, var(--mod) 18%, transparent), transparent) no-repeat; }
+html[data-theme='dark'][data-mod='date'] { --bg: #170D11; --surface: #22141A; --surface-2: #2E1B23; --surface-3: #3B232D; --line: #4A2A37; --mod: #C0566F; }
+html[data-theme='dark'][data-mod='date'] body { background: #170D11; }
+html[data-theme='dark'][data-mod='budget'] { --mod: #E3C999; } html[data-theme='dark'][data-mod='world'] { --mod: #7FB3A8; } html[data-theme='dark'][data-mod='magazine'] { --mod: #E3C999; }
+html[data-theme='dark'][data-mod='party'] #main, html[data-theme='dark'][data-mod='experience'] #main { background: radial-gradient(80% 360px at 50% 0, rgb(197 160 99 / .22), transparent), var(--overlay) no-repeat; }
+#main h1 { text-wrap: balance; }
+html[data-theme='dark'] #main :is(.eyebrow, .kicker) { color: color-mix(in srgb, var(--mod) 80%, #fff); }
+/* Készlet (Fresh Vault): fieldset csoportok keretes kártyaként; Tervező: smaragd napkártyák */
+fieldset { min-width: 0; margin: 0; padding: var(--s3) var(--s4) var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); }
+fieldset > legend { padding: 0 var(--s2); font-weight: 700; }
+html[data-theme='dark'][data-mod='planner'] .day { background: linear-gradient(165deg, #1D3027 0%, #141A17 75%); border-color: #2C4538; }
+html[data-theme='dark'][data-mod='planner'] .day.is-today { border-color: var(--gold); box-shadow: 0 0 0 1px rgb(197 160 99 / .35), var(--shadow-1); }
+html[data-theme='dark'][data-mod='kitchen'] fieldset { background: linear-gradient(165deg, #1E2A21 0%, #161917 80%); border-color: #2C3F31; }

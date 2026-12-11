@@ -1,0 +1,108 @@
+{
+  "program": "Black Marble Luxury Edition",
+  "baseline": {
+    "main": "e2624c8",
+    "tests": "64 egység + böngészőteszt zöld"
+  },
+  "tasks": [
+    {
+      "id": "W1-tokens",
+      "scope": "sötét/világos tokenek spec szerint",
+      "files": [
+        "src/css/00-tokens.css"
+      ],
+      "status": "TESTED",
+      "evidence": "böngészőteszt (axe) zöld"
+    },
+    {
+      "id": "W1-marble",
+      "scope": "eredeti márvány-textúra + rétegek",
+      "files": [
+        "tools/gen_marble.py",
+        "assets/tex/*",
+        "src/css/80-luxury.css"
+      ],
+      "status": "TESTED"
+    },
+    {
+      "id": "W2-recipes-cards",
+      "scope": "kétoszlopos keretes receptkártya",
+      "status": "TESTED",
+      "note": "böngészőteszt zöld; hero + étel-első sorrend"
+    },
+    {
+      "id": "W2-home",
+      "scope": "kezdőlap hero",
+      "status": "TESTED",
+      "note": "böngészőteszt zöld; hero + étel-első sorrend"
+    },
+    {
+      "id": "W2-detail",
+      "scope": "receptoldal",
+      "status": "TESTED",
+      "note": "desktop képernyőkép a látványterv szintjén; mobil is rendben"
+    },
+    {
+      "id": "W3-ai",
+      "scope": "AI-séf réz",
+      "status": "IMPLEMENTED",
+      "note": "réz anyag, buborékok, küldés-gomb; strukturált kártyák a meglévő ai-card-ra"
+    },
+    {
+      "id": "W4-bar",
+      "scope": "Bár borostyán",
+      "status": "TESTED",
+      "note": "csak modul-fény; elrendezés hátra"
+    },
+    {
+      "id": "W1-brand",
+      "scope": "új S/láng jel: SVG + PWA/favicon/maszkolható PNG",
+      "files": [
+        "icons/*",
+        "src/shell.html",
+        "js/ui/nav.js"
+      ],
+      "status": "TESTED"
+    },
+    {
+      "id": "W3-cooking",
+      "status": "TESTED",
+      "note": "obszidián, réz haladás, serif utasítás"
+    },
+    {
+      "id": "W4-bar-layout",
+      "status": "TESTED",
+      "note": "hero fény, portré kóstoló-pár (korábban stílus nélkül)"
+    },
+    {
+      "id": "W4-head-photo-band",
+      "status": "TESTED",
+      "note": "kamra/lista/tányér/profil fotósáv (korábban stílus nélküli <img>)"
+    },
+    {
+      "id": "W5-light-theme-check",
+      "status": "IMPLEMENTED",
+      "note": "receptek+kezdőlap képernyőkép ellenőrizve; teljes átnézés hátra"
+    },
+    {
+      "id": "W4-module-materials",
+      "scope": "modulonkénti fény: páros est burgundi, Party/Élmények arany, Akadémia réz, Költségkeret/Gasztro/Magazin tokenek; MODULE_OF bővítve (alműveletek örökölnek)",
+      "status": "TESTED"
+    },
+    {
+      "id": "W3-planner-vault",
+      "scope": "Tervező smaragd napkártyák, Készlet fieldset-kártyák (zsálya/erdő)",
+      "status": "TESTED"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "images",
+      "reason": "nincs képgeneráló eszköz ebben a környezetben; 1000 recept képe nem generálható"
+    },
+    {
+      "id": "live-verify",
+      "reason": "az éles oldal nem érhető el a sandboxból"
+    }
+  ]
+}
