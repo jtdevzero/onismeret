@@ -2,7 +2,7 @@
 
 Cél: saját magyar tananyag, kb. 12 kurzus. Egy lecke = 6–8 jelenet, rövid narráció, 3 megjegyzendő pont, egy ellenőrző kérdés. A leckelista saját tervezésű, külső kurzus listáját nem követi.
 
-Jelölés: ✅ kész, ⬜ tervezett. Kész: 46 lecke (1–5. kurzus). A 6–12. kurzus még nincs megírva.
+Jelölés: ✅ kész, ⬜ tervezett. Kész: 86 lecke (1–10. kurzus). A 11–12. kurzus még nincs megírva.
 
 ## 1. Agentek és memória (`agent`)
 ✅ Az agent memóriája: megjegyez, felejt, véd · ✅ Az agent-ciklus: gondolkodik, cselekszik, megfigyel · ✅ A kontextusablak: mi fér be a modell elé? · ✅ MCP: egy közös dugalj az eszközöknek · ✅ RAG: válasz a saját dokumentumaidból · ✅ Több agent együtt: vezérlő és specialisták · ✅ Eszközleírás és séma: hogyan „tudja” a modell, mit hívhat? · ✅ Tervezés és feladatbontás · ✅ Emberi jóváhagyás: mit szabad magától? · ✅ Prompt injection: amikor az adat utasításnak álcázza magát · ✅ Agent kiértékelése: honnan tudod, hogy jobb lett? · ✅ Költség- és lépéshatár: hogy ne fusson el a ciklus
@@ -20,19 +20,19 @@ Jelölés: ✅ kész, ⬜ tervezett. Kész: 46 lecke (1–5. kurzus). A 6–12. 
 ✅ Adatszivárgás útjai az agentnél · ✅ Legkisebb jogosultság: csak annyit, amennyi kell · ✅ Naplózás és auditálhatóság · ✅ Tartalomszűrés: bemenet és kimenet ellenőrzése · ✅ Red teaming: támadd meg a saját rendszered · ✅ Személyes adatok kezelése: az alapelvek röviden · ✅ API-kulcsok és titkok: hol tárold őket? · ✅ A modell kimenetének ellenőrzése, mielőtt cselekszel vele
 
 ## 6. Rendszertervezés (k06)
-⬜ Terheléselosztó · ⬜ Gyorsítótár · ⬜ Üzenetsor · ⬜ CDN · ⬜ Adatbázis-replikáció · ⬜ Sharding · ⬜ Sebességkorlátozás · ⬜ Egy URL-rövidítő felépítése · ⬜ Hibatűrés
+✅ Terheléselosztó · ✅ Gyorsítótár · ✅ Üzenetsor · ✅ CDN · ✅ Adatbázis-replikáció · ✅ Sharding · ✅ Sebességkorlátozás · ✅ Egy URL-rövidítő felépítése · ✅ Hibatűrés
 
 ## 7. Hálózat és API (k07)
-⬜ DNS · ⬜ TCP kézfogás · ⬜ TLS · ⬜ HTTP kérés és válasz · ⬜ REST · ⬜ OAuth belépés · ⬜ WebSocket · ⬜ Mikroszolgáltatások
+✅ DNS · ✅ TCP kézfogás · ✅ TLS · ✅ HTTP kérés és válasz · ✅ REST · ✅ OAuth belépés · ✅ WebSocket · ✅ Mikroszolgáltatások
 
 ## 8. DevOps és CI/CD (k08)
-⬜ Egy commit útja élesig · ⬜ Build és teszt · ⬜ Gyorsítótár a pipeline-ban · ⬜ Konténer · ⬜ Kubernetes alapok · ⬜ Kékzöld telepítés · ⬜ Visszagörgetés · ⬜ Megfigyelhetőség
+✅ Egy commit útja élesig · ✅ Build és teszt · ✅ Gyorsítótár a pipeline-ban · ✅ Konténer · ✅ Kubernetes alapok · ✅ Kékzöld telepítés · ✅ Visszagörgetés · ✅ Megfigyelhetőség
 
 ## 9. Felhő alapok (k09)
-⬜ Régió és zóna · ⬜ Virtuális gép · ⬜ Objektumtár · ⬜ Hálózati szegmensek · ⬜ Identitás és hozzáférés · ⬜ Költségkontroll
+✅ Régió és zóna · ✅ Virtuális gép · ✅ Objektumtár · ✅ Hálózati szegmensek · ✅ Identitás és hozzáférés · ✅ Költségkontroll
 
 ## 10. Adatszerkezetek és algoritmusok (k10)
-⬜ Tömb és láncolt lista · ⬜ Verem és sor · ⬜ Hash-tábla · ⬜ Fa · ⬜ Gráf · ⬜ Rendezés · ⬜ Bináris keresés · ⬜ Dinamikus programozás
+✅ Tömb és láncolt lista · ✅ Verem és sor · ✅ Hash-tábla · ✅ Fa · ✅ Gráf · ✅ Rendezés · ✅ Bináris keresés · ✅ Dinamikus programozás
 
 ## 11. MLOps (k11)
 ⬜ Adat → modell → szolgáltatás · ⬜ Kísérletkövetés · ⬜ Modellverziózás · ⬜ Eltolódás (drift) figyelése · ⬜ A/B teszt · ⬜ Visszacsatolási ciklus
