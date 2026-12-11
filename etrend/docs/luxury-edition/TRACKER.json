@@ -143,6 +143,16 @@
       "id": "V-blueprints",
       "scope": "22 képernyő mobil + 8 desktop + 6 világos képernyőkép, manifest, összevetés a 5 koncepcióval, COMPARISON.md; kezdőlapi Konyhai státusz widget valós adatból",
       "status": "TESTED"
+    },
+    {
+      "id": "W4-insights",
+      "scope": "Elemzések nézet (#/elemzes): csak helyi, determinisztikus mutatók; axe + üres állapot teszt; nav-terület",
+      "status": "TESTED"
+    },
+    {
+      "id": "W5-image-prompt",
+      "scope": "IMAGE-QUEUE.csv (844 recept + 568 ital hiányzik) és IMAGE-SEARCH-PROMPT.md",
+      "status": "IMPLEMENTED"
     }
   ],
   "blocked": [
@@ -153,6 +163,10 @@
     {
       "id": "live-verify",
       "reason": "az éles oldal nem érhető el a sandboxból"
+    },
+    {
+      "id": "images-license",
+      "reason": "a repó szabálya tiltja az AI-generált képet (BOVITES.md); szabad licencű keresés külső hálózatot igényel"
     }
   ]
 }
