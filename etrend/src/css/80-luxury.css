@@ -163,3 +163,6 @@ html[data-theme='dark'][data-mod='kitchen'] .kd-big { font-variant-numeric: tabu
 html[data-theme='dark'][data-mod='insight'] { --mod: #A7C6A0; }
 html[data-theme='dark'][data-mod='insight'] .panel { background: linear-gradient(165deg, #1f2420, #171918); border-color: #2D382F; }
 html[data-theme='dark'][data-mod='insight'] .kpi { border-top: 2px solid rgb(197 160 99 / .55); }
+
+/* a .head > div rács nem írhatja felül a napléptető sávot */
+.head > .daynav { display: flex; }
