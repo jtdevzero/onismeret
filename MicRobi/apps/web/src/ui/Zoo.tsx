@@ -13,6 +13,7 @@ export function Zoo({ id }: { id?: string }) {
   const [state, setState] = useState<CreatureState>('idle');
   const [lineIdx, setLineIdx] = useState(0);
   const [line, setLine] = useState('');
+  const [cat, setCat] = useState('');
   const ch = characterById(curId);
   const ent = ch ? entityById(ch.entityId) : undefined;
   if (!ch || !ent) return null;
@@ -34,8 +35,17 @@ export function Zoo({ id }: { id?: string }) {
     <section aria-labelledby="zoo-h">
       <h1 id="zoo-h">{t('zoo.title')}</h1>
       <p className="lead">{t('zoo.hint')}</p>
+      <label className="field">
+        <span>{t('dex.category')}</span>
+        <select value={cat} onChange={(e) => setCat(e.target.value)}>
+          <option value="">{t('cat.all')}</option>
+          {[...new Set(characters.map((c) => entityById(c.entityId)?.category).filter((x): x is string => !!x))].map((c) => (
+            <option key={c} value={c}>{t(`cat.${c}` as MsgKey)}</option>
+          ))}
+        </select>
+      </label>
       <div className="row" role="group" aria-label={t('nav.zoo')}>
-        {characters.map((c) => {
+        {characters.filter((c) => !cat || c.id === curId || entityById(c.entityId)?.category === cat).map((c) => {
           const e = entityById(c.entityId);
           return (
             <button key={c.id} type="button" aria-pressed={c.id === curId} onClick={() => { setCurId(c.id); setState('idle'); setLine(''); }}>

@@ -79,6 +79,24 @@ function details(ctx: CanvasRenderingContext2D, s: Specimen, px: number, stroke:
     ctx.beginPath();
     ctx.arc(-r * 0.15, 0, r * 0.18, 0, Math.PI * 2);
     ctx.stroke();
+    ctx.lineWidth = Math.max(0.5, px / 90);
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * Math.PI * 2;
+      const ex = Math.cos(a) * r;
+      const ey = Math.sin(a) * r * 0.38;
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(ex * 1.07, ey * 1.07 + (i % 2 ? 0.02 : -0.02) * r);
+      ctx.stroke();
+    }
+  } else if (s.kind === 'euglena') {
+    ctx.beginPath();
+    ctx.moveTo(r, 0);
+    ctx.bezierCurveTo(r * 1.25, -r * 0.35, r * 1.5, r * 0.35, r * 1.8, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(r * 0.6, -r * 0.08, Math.max(0.8, r * 0.05), 0, Math.PI * 2);
+    ctx.stroke();
   } else if (s.kind === 'pollen') {
     for (let i = 0; i < 14; i++) {
       const a = (i / 14) * Math.PI * 2;
@@ -102,6 +120,42 @@ function details(ctx: CanvasRenderingContext2D, s: Specimen, px: number, stroke:
   }
 }
 
+/** Soft specular highlight so cells look rounded rather than flat. */
+function gloss(ctx: CanvasRenderingContext2D, px: number, mode: ViewMode) {
+  if (mode === 'darkfield' || mode === 'fluorescence') return;
+  const r = px / 2;
+  const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.05, 0, 0, r * 1.05);
+  g.addColorStop(0, mode === 'phase' ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.3)');
+  g.addColorStop(0.5, 'rgba(255,255,255,0)');
+  g.addColorStop(1, 'rgba(0,0,0,0.18)');
+  ctx.fillStyle = g;
+  ctx.fill();
+}
+
+/** Deterministic specks of "debris" fixed to the field, so the slide looks like a real wet mount. */
+function dust(ctx: CanvasRenderingContext2D, size: number, mode: ViewMode) {
+  if (mode === 'fluorescence') return;
+  let t = 0x9e3779b9;
+  const rnd = () => ((t = Math.imul(t ^ (t >>> 15), 2246822507) >>> 0), (t & 0xffff) / 0xffff);
+  ctx.save();
+  ctx.fillStyle = mode === 'brightfield' ? 'rgba(90,80,60,0.10)' : mode === 'phase' ? 'rgba(255,255,255,0.08)' : 'rgba(180,200,255,0.10)';
+  for (let i = 0; i < 60; i++) {
+    ctx.beginPath();
+    ctx.arc(rnd() * size, rnd() * size, 0.5 + rnd() * 1.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** Darkened edge like the real eyepiece field stop. */
+function vignette(ctx: CanvasRenderingContext2D, size: number, mode: ViewMode) {
+  const g = ctx.createRadialGradient(size / 2, size / 2, size * 0.28, size / 2, size / 2, size * 0.5);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, mode === 'brightfield' || mode === 'phase' ? 'rgba(20,18,10,0.42)' : 'rgba(0,0,0,0.5)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+}
+
 const supportsFilter = (ctx: CanvasRenderingContext2D) => 'filter' in ctx;
 
 export function drawScope(ctx: CanvasRenderingContext2D, slide: SlideDef, specimens: Specimen[], v: ViewState): number {
@@ -116,6 +170,14 @@ export function drawScope(ctx: CanvasRenderingContext2D, slide: SlideDef, specim
   ctx.beginPath();
   ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
   ctx.clip();
+  const lamp = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size * 0.55);
+  if (v.mode === 'brightfield' || v.mode === 'phase') {
+    lamp.addColorStop(0, 'rgba(255,255,255,0.35)');
+    lamp.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = lamp;
+    ctx.fillRect(0, 0, size, size);
+  }
+  dust(ctx, size, v.mode);
   const half = v.fov / 2;
   let drawn = 0;
   for (const s of specimens) {
@@ -138,13 +200,20 @@ export function drawScope(ctx: CanvasRenderingContext2D, slide: SlideDef, specim
     shape(ctx, s, Math.max(px, 1.2));
     ctx.fillStyle = fill;
     ctx.fill();
+    if (px > 8) gloss(ctx, px, v.mode);
+    if ((v.mode === 'fluorescence' || v.mode === 'darkfield') && px > 4) {
+      ctx.shadowColor = v.mode === 'fluorescence' ? s.color : 'rgba(180,210,255,0.9)';
+      ctx.shadowBlur = Math.min(14, px / 4 + 2);
+    }
     ctx.strokeStyle = stroke;
     ctx.lineWidth = Math.max(0.8, px / 30);
     ctx.stroke();
+    ctx.shadowBlur = 0;
     if (Math.abs(dz) <= dof / 2 + 1 && px > resPx * 2) details(ctx, s, px, stroke);
     ctx.restore();
     drawn++;
   }
+  vignette(ctx, size, v.mode);
   ctx.restore();
   return drawn;
 }

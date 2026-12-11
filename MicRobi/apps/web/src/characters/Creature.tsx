@@ -152,9 +152,10 @@ function Body({ character, fill }: { character: Character; fill: string }) {
     case 'worm':
       return (
         <g fill="none" strokeLinecap="round">
-          <path d="M26 138 C56 44 144 160 176 70" stroke={accent} strokeWidth="84" />
-          <path d="M26 138 C56 44 144 160 176 70" stroke={fill} strokeWidth="74" />
-          <path d="M26 138 C56 44 144 160 176 70" stroke={accent} strokeWidth="2.5" strokeDasharray="2 12" opacity=".5" />
+          <path d="M24 146 C56 60 144 150 174 62" stroke={accent} strokeWidth="76" />
+          <path d="M24 146 C56 60 144 150 174 62" stroke={fill} strokeWidth="68" />
+          <path d="M24 146 C56 60 144 150 174 62" stroke="#fff" strokeWidth="8" opacity=".18" transform="translate(-4 -14)" />
+          <path d="M24 146 C56 60 144 150 174 62" stroke={accent} strokeWidth="60" strokeDasharray="1.5 13" opacity=".35" />
         </g>
       );
     case 'chain':
@@ -240,7 +241,7 @@ function Body({ character, fill }: { character: Character; fill: string }) {
     case 'bell':
       return (
         <g fill="none" strokeLinecap="round">
-          <path d="M100 160 C60 170 140 180 100 192" stroke={accent} strokeWidth="6" />
+          <path d="M100 158 C66 170 134 182 100 196" stroke={accent} strokeWidth="9" />
           <path d="M30 100 C30 40 170 40 170 100 C170 150 130 160 100 160 C70 160 30 150 30 100 Z" {...st} fill={fill} />
           {range(9).map((i) => <line key={i} x1={36 + i * 16} y1="48" x2={36 + i * 16} y2="38" stroke={accent} strokeWidth="3" />)}
         </g>
