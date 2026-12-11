@@ -88,6 +88,11 @@
       "id": "W4-module-materials",
       "scope": "modulonkénti fény: páros est burgundi, Party/Élmények arany, Akadémia réz, Költségkeret/Gasztro/Magazin tokenek; MODULE_OF bővítve (alműveletek örökölnek)",
       "status": "TESTED"
+    },
+    {
+      "id": "W3-planner-vault",
+      "scope": "Tervező smaragd napkártyák, Készlet fieldset-kártyák (zsálya/erdő)",
+      "status": "TESTED"
     }
   ],
   "blocked": [

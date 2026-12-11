@@ -105,3 +105,9 @@ html[data-theme='dark'][data-mod='budget'] { --mod: #E3C999; } html[data-theme='
 html[data-theme='dark'][data-mod='party'] #main, html[data-theme='dark'][data-mod='experience'] #main { background: radial-gradient(80% 360px at 50% 0, rgb(197 160 99 / .22), transparent), var(--overlay) no-repeat; }
 #main h1 { text-wrap: balance; }
 html[data-theme='dark'] #main :is(.eyebrow, .kicker) { color: color-mix(in srgb, var(--mod) 80%, #fff); }
+/* Készlet (Fresh Vault): fieldset csoportok keretes kártyaként; Tervező: smaragd napkártyák */
+fieldset { min-width: 0; margin: 0; padding: var(--s3) var(--s4) var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); }
+fieldset > legend { padding: 0 var(--s2); font-weight: 700; }
+html[data-theme='dark'][data-mod='planner'] .day { background: linear-gradient(165deg, #1D3027 0%, #141A17 75%); border-color: #2C4538; }
+html[data-theme='dark'][data-mod='planner'] .day.is-today { border-color: var(--gold); box-shadow: 0 0 0 1px rgb(197 160 99 / .35), var(--shadow-1); }
+html[data-theme='dark'][data-mod='kitchen'] fieldset { background: linear-gradient(165deg, #1E2A21 0%, #161917 80%); border-color: #2C3F31; }
