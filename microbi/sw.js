@@ -1,7 +1,7 @@
 /* Offline-first app-shell cache; the version and precache list are injected at build time. */
-const VERSION = '0929bff86621';
+const VERSION = '88df41511c11';
 const CACHE = `microvita-${VERSION}`;
-const PRECACHE = ["./","assets/Academy-C2t4mr7u.js","assets/Cards-C8D8RIQ-.js","assets/Immune-BYRI2kFO.js","assets/Journal-QHRaV06C.js","assets/Lab-CQgeYrih.js","assets/MiniQuiz-B2YBpSPE.js","assets/Quest-ChcmGIQ5.js","assets/Review-shd16a7c.js","assets/Scope-D4WZz0j1.js","assets/SearchDialog-Bg2OdNbq.js","assets/Stories-Ckd75OaC.js","assets/academy-CHIYND6Y.js","assets/index-Aa7Jp3TC.css","assets/index-BdW_q_wX.js","assets/stories-PMMYK5x-.js","assets/texts-B7rXg8bB.js","manifest.webmanifest","icon.svg"];
+const PRECACHE = ["./","assets/Academy-86Sb-ZlT.js","assets/Cards-D7vWfRTy.js","assets/Compare-Cc4_wPip.js","assets/Identify-BCEGXgTu.js","assets/Immune-aQ6NutXL.js","assets/Journal-CT-BexQh.js","assets/Lab-8WjoiTUq.js","assets/MiniQuiz-DbfVY6fc.js","assets/Quest-CAtiQ-ch.js","assets/Quiz-CbeiD1YD.js","assets/Review-CpxvU8ld.js","assets/Scope-n5Q3mh8K.js","assets/SearchDialog-BZ2sEoxI.js","assets/Settings-CMclsF6j.js","assets/Stories-g0cZE6iB.js","assets/Zoo-BsDAhJoX.js","assets/Zoom-Bmo3as-C.js","assets/academy-CHIYND6Y.js","assets/index-BrVdjRyS.css","assets/index-DwitVKEP.js","assets/slides-C5US2j0l.js","assets/stories-PMMYK5x-.js","assets/texts-B7rXg8bB.js","manifest.webmanifest","icon.svg"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
