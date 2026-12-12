@@ -27,7 +27,7 @@ Elkészült és működik (`apps/web`):
 cd MicRobi/apps/web
 npm ci
 npm run dev          # fejlesztői szerver
-npm test             # 126 teszt
+npm test             # 133 teszt
 npm run test:coverage
 npm run typecheck
 npm run e2e:offline  # böngészős offline teszt (build + Playwright kell)

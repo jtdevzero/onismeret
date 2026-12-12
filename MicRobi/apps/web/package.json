@@ -1,7 +1,7 @@
 {
   "name": "@microvita/web",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.10.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "e2e:offline": "node e2e/offline.cjs",
     "e2e:a11y": "node e2e/a11y.cjs",
-    "publish:pages": "npm run build && node -e \"const fs=require('fs');fs.rmSync('../../../microbi',{recursive:true,force:true});fs.cpSync('dist','../../../microbi',{recursive:true})\""
+    "publish:pages": "npm run build && node -e \"const fs=require('fs');fs.rmSync('../../../microbi',{recursive:true,force:true});fs.cpSync('dist','../../../microbi',{recursive:true})\"",
+    "e2e:perf": "npm run build && node e2e/perf.cjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -90,6 +90,7 @@ describe('App (vertical slice)', () => {
     const user = userEvent.setup();
     render(<App storage={mem()} />);
     await user.click(screen.getByRole('link', { name: 'MicroScope' }));
+    await screen.findByRole('heading', { level: 1, name: /MicroScope/ });
     expect(screen.getByText(/Szimuláció:/)).toBeInTheDocument();
     const ro = screen.getByTestId('scope-readout');
     expect(ro).toHaveTextContent('100× (NA 0.25)');
@@ -109,6 +110,7 @@ describe('App (vertical slice)', () => {
     const user = userEvent.setup();
     render(<App storage={storage} />);
     await user.click(screen.getByRole('link', { name: 'MicroLab' }));
+    await screen.findByRole('heading', { level: 1, name: /MicroLab/ });
     expect(screen.getAllByRole('link').filter((a) => a.classList.contains('card'))).toHaveLength(15);
     await user.click(screen.getByRole('link', { name: /Genetikai öröklődés/ }));
     expect(screen.getByTestId('punnett')).toBeInTheDocument();
@@ -165,6 +167,7 @@ describe('stories, immune and new lab sims', () => {
     const user = userEvent.setup();
     render(<App storage={storage} />);
     await user.click(screen.getByRole('link', { name: 'MicroStories' }));
+    await screen.findByRole('heading', { level: 1, name: /MicroStories/ });
     await user.click(screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('#/stories/'))[0]!);
     for (let i = 0; i < 4; i++) {
       const list = screen.queryByRole('list', { name: 'Válassz utat' });
@@ -183,12 +186,14 @@ describe('stories, immune and new lab sims', () => {
     const user = userEvent.setup();
     render(<App storage={mem()} />);
     await user.click(screen.getByRole('link', { name: 'Immune Nexus' }));
+    await screen.findByRole('heading', { level: 1, name: /Immune Nexus/ });
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
   });
   it('runs the cell structure sim', async () => {
     const user = userEvent.setup();
     render(<App storage={mem()} />);
     await user.click(screen.getByRole('link', { name: 'MicroLab' }));
+    await screen.findByRole('heading', { level: 1, name: /MicroLab/ });
     await user.click(screen.getByRole('link', { name: /Sejtszerkezet/ }));
     await user.click(screen.getByRole('button', { name: 'Növényi sejt' }));
     await user.click(screen.getByRole('button', { name: 'Kloroplasztisz' }));
@@ -230,5 +235,38 @@ describe('compact navigation', () => {
     await user.click(screen.getByRole('link', { name: 'MicroQuest' }));
     await waitFor(() => expect(btn).toHaveAttribute('aria-expanded', 'false'));
     expect(await screen.findByRole('heading', { level: 1, name: 'MicroQuest' })).toBeInTheDocument();
+  });
+});
+
+describe('search and review pages', () => {
+  it('opens the finder with a click, searches and navigates', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getByRole('button', { name: /Keresés/ }));
+    const box = await screen.findByRole('searchbox');
+    await user.type(box, 'tardigrada');
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(window.location.hash).toMatch(/#\/dex\/tardigrade/));
+  });
+  it('review offers three questions when nothing is due and records a miss', async () => {
+    const storage = mem();
+    const user = userEvent.setup();
+    render(<App storage={storage} />);
+    await user.click(screen.getAllByRole('link', { name: 'Ismétlés' })[0]!);
+    await screen.findByRole('heading', { level: 1, name: 'Ismétlés' });
+    const radios = screen.getAllByRole('radio');
+    expect(radios.length).toBeGreaterThanOrEqual(2);
+    await user.click(radios[0]!);
+    await user.click(screen.getByRole('button', { name: 'Ellenőrzés' }));
+    expect(screen.getByTestId('review-left')).toBeInTheDocument();
+  });
+  it('applies text size and contrast settings to the document', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    await user.click(screen.getAllByRole('link', { name: /Beállítások/ })[0]!);
+    await user.selectOptions(screen.getByLabelText('Betűméret'), 'large');
+    expect(document.documentElement.dataset.font).toBe('large');
+    await user.selectOptions(screen.getByLabelText('Kontraszt'), 'high');
+    expect(document.documentElement.dataset.contrast).toBe('high');
   });
 });

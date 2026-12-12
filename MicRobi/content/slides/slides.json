@@ -1,36 +1,285 @@
 [
   {
     "id": "slide_pond",
-    "name": { "hu": "Tavi vízcsepp", "en": "Pond water drop" },
-    "note": { "hu": "Szimulált preparátum: a méretek az adatlapok tartományain alapulnak, az elrendezés véletlenszerű (rögzített magból).", "en": "Simulated slide: sizes are based on the entry ranges, the arrangement is random (from a fixed seed)." },
-    "seed": 11, "areaMeters": 0.003, "depthUm": 20, "stain": false,
+    "name": {
+      "hu": "Tavi vízcsepp",
+      "en": "Pond water drop"
+    },
+    "note": {
+      "hu": "Szimulált preparátum: a méretek az adatlapok tartományain alapulnak, az elrendezés véletlenszerű (rögzített magból).",
+      "en": "Simulated slide: sizes are based on the entry ranges, the arrangement is random (from a fixed seed)."
+    },
+    "seed": 11,
+    "areaMeters": 0.003,
+    "depthUm": 20,
+    "stain": false,
     "items": [
-      { "entityId": "ent_paramecium", "kind": "ciliate", "count": 22, "sizeMeters": 1.5e-4, "fluoresces": false },
-      { "entityId": "ent_euglena", "kind": "euglena", "count": 45, "sizeMeters": 6e-5, "fluoresces": true, "color": "#e24b3b" },
-      { "entityId": "ent_diatoms", "kind": "diatom", "count": 50, "sizeMeters": 4e-5, "fluoresces": true, "color": "#e24b3b" },
-      { "entityId": "ent_volvox", "kind": "volvox", "count": 4, "sizeMeters": 6e-4, "fluoresces": true, "color": "#e24b3b" }
+      {
+        "entityId": "ent_paramecium",
+        "kind": "ciliate",
+        "count": 22,
+        "sizeMeters": 0.00015,
+        "fluoresces": false
+      },
+      {
+        "entityId": "ent_euglena",
+        "kind": "euglena",
+        "count": 45,
+        "sizeMeters": 6e-05,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      },
+      {
+        "entityId": "ent_diatoms",
+        "kind": "diatom",
+        "count": 50,
+        "sizeMeters": 4e-05,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      },
+      {
+        "entityId": "ent_volvox",
+        "kind": "volvox",
+        "count": 4,
+        "sizeMeters": 0.0006,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      }
     ]
   },
   {
     "id": "slide_yeast_bacteria",
-    "name": { "hu": "Élesztő és baktériumok (festett)", "en": "Yeast and bacteria (stained)" },
-    "note": { "hu": "Szimulált, festett preparátum. A baktériumok mérete az 1–2 µm-es tartomány közepe.", "en": "Simulated stained slide. Bacterial size is the middle of the 1–2 µm range." },
-    "seed": 23, "areaMeters": 0.0005, "depthUm": 6, "stain": true,
+    "name": {
+      "hu": "Élesztő és baktériumok (festett)",
+      "en": "Yeast and bacteria (stained)"
+    },
+    "note": {
+      "hu": "Szimulált, festett preparátum. A baktériumok mérete az 1–2 µm-es tartomány közepe.",
+      "en": "Simulated stained slide. Bacterial size is the middle of the 1–2 µm range."
+    },
+    "seed": 23,
+    "areaMeters": 0.0005,
+    "depthUm": 6,
+    "stain": true,
     "items": [
-      { "entityId": "ent_saccharomyces_cerevisiae", "kind": "yeast", "count": 90, "sizeMeters": 7e-6, "fluoresces": true, "color": "#4bd36b" },
-      { "entityId": "ent_escherichia_coli", "kind": "rod", "count": 900, "sizeMeters": 2e-6, "fluoresces": true, "color": "#4bd36b" },
-      { "entityId": "ent_lactobacillus", "kind": "rod", "count": 500, "sizeMeters": 4e-6, "fluoresces": true, "color": "#4bd36b" }
+      {
+        "entityId": "ent_saccharomyces_cerevisiae",
+        "kind": "yeast",
+        "count": 90,
+        "sizeMeters": 7e-06,
+        "fluoresces": true,
+        "color": "#4bd36b"
+      },
+      {
+        "entityId": "ent_escherichia_coli",
+        "kind": "rod",
+        "count": 900,
+        "sizeMeters": 2e-06,
+        "fluoresces": true,
+        "color": "#4bd36b"
+      },
+      {
+        "entityId": "ent_lactobacillus",
+        "kind": "rod",
+        "count": 500,
+        "sizeMeters": 4e-06,
+        "fluoresces": true,
+        "color": "#4bd36b"
+      }
     ]
   },
   {
     "id": "slide_blood_pollen",
-    "name": { "hu": "Vérkenet és pollen", "en": "Blood smear and pollen" },
-    "note": { "hu": "Szimulált preparátum az illusztrációhoz: nem klinikai kép, nem alkalmas értékelésre.", "en": "A simulated slide for illustration: not a clinical image, not suitable for assessment." },
-    "seed": 37, "areaMeters": 0.0004, "depthUm": 4, "stain": true,
+    "name": {
+      "hu": "Vérkenet és pollen",
+      "en": "Blood smear and pollen"
+    },
+    "note": {
+      "hu": "Szimulált preparátum az illusztrációhoz: nem klinikai kép, nem alkalmas értékelésre.",
+      "en": "A simulated slide for illustration: not a clinical image, not suitable for assessment."
+    },
+    "seed": 37,
+    "areaMeters": 0.0004,
+    "depthUm": 4,
+    "stain": true,
     "items": [
-      { "entityId": "ent_red_blood_cell", "kind": "rbc", "count": 1800, "sizeMeters": 7.5e-6, "fluoresces": false },
-      { "entityId": "ent_t_cell", "kind": "round", "count": 25, "sizeMeters": 8e-6, "fluoresces": true, "color": "#4bd36b" },
-      { "entityId": "ent_pollen", "kind": "pollen", "count": 12, "sizeMeters": 3.5e-5, "fluoresces": true, "color": "#f2d13a" }
+      {
+        "entityId": "ent_red_blood_cell",
+        "kind": "rbc",
+        "count": 1800,
+        "sizeMeters": 7.5e-06,
+        "fluoresces": false
+      },
+      {
+        "entityId": "ent_t_cell",
+        "kind": "round",
+        "count": 25,
+        "sizeMeters": 8e-06,
+        "fluoresces": true,
+        "color": "#4bd36b"
+      },
+      {
+        "entityId": "ent_pollen",
+        "kind": "pollen",
+        "count": 12,
+        "sizeMeters": 3.5e-05,
+        "fluoresces": true,
+        "color": "#f2d13a"
+      }
+    ]
+  },
+  {
+    "id": "slide_algae",
+    "name": {
+      "hu": "Moszatos tó (vegyes plankton)",
+      "en": "Algal pond (mixed plankton)"
+    },
+    "note": {
+      "hu": "Szimulált preparátum: a fajok méretei az adatlapok tartományain alapulnak, az elrendezés generált.",
+      "en": "Simulated slide: species sizes are based on the entry ranges; the arrangement is generated."
+    },
+    "seed": 51,
+    "areaMeters": 0.002,
+    "depthUm": 15,
+    "stain": false,
+    "items": [
+      {
+        "entityId": "ent_diatoms",
+        "kind": "diatom",
+        "count": 70,
+        "sizeMeters": 4e-05,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      },
+      {
+        "entityId": "ent_volvox",
+        "kind": "volvox",
+        "count": 5,
+        "sizeMeters": 0.0006,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      },
+      {
+        "entityId": "ent_euglena",
+        "kind": "euglena",
+        "count": 40,
+        "sizeMeters": 6e-05,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      },
+      {
+        "entityId": "ent_dinoflagellates",
+        "kind": "round",
+        "count": 25,
+        "sizeMeters": 8e-05,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      }
+    ]
+  },
+  {
+    "id": "slide_soil",
+    "name": {
+      "hu": "Talajminta (mikrobák és spórák)",
+      "en": "Soil sample (microbes and spores)"
+    },
+    "note": {
+      "hu": "Szimulált, festett preparátum: a baktériumok és spórák méretei tájékoztató értékek.",
+      "en": "Simulated stained slide: bacterial and spore sizes are indicative values."
+    },
+    "seed": 63,
+    "areaMeters": 0.0004,
+    "depthUm": 5,
+    "stain": true,
+    "items": [
+      {
+        "entityId": "ent_bacillus_subtilis",
+        "kind": "rod",
+        "count": 500,
+        "sizeMeters": 4e-06,
+        "fluoresces": true,
+        "color": "#4bd36b"
+      },
+      {
+        "entityId": "ent_streptomyces",
+        "kind": "rod",
+        "count": 300,
+        "sizeMeters": 6e-06,
+        "fluoresces": true,
+        "color": "#4bd36b"
+      },
+      {
+        "entityId": "ent_penicillium",
+        "kind": "round",
+        "count": 120,
+        "sizeMeters": 3e-06,
+        "fluoresces": true,
+        "color": "#4bd36b"
+      },
+      {
+        "entityId": "ent_rhizopus",
+        "kind": "round",
+        "count": 60,
+        "sizeMeters": 8e-06,
+        "fluoresces": true,
+        "color": "#4bd36b"
+      },
+      {
+        "entityId": "ent_pollen",
+        "kind": "pollen",
+        "count": 8,
+        "sizeMeters": 3.5e-05,
+        "fluoresces": true,
+        "color": "#f2d13a"
+      }
+    ]
+  },
+  {
+    "id": "slide_marine",
+    "name": {
+      "hu": "Tengeri plankton",
+      "en": "Marine plankton"
+    },
+    "note": {
+      "hu": "Szimulált preparátum az illusztrációhoz; a héjak és vázak tájékoztató méretűek.",
+      "en": "A simulated slide for illustration; shell and skeleton sizes are indicative."
+    },
+    "seed": 79,
+    "areaMeters": 0.003,
+    "depthUm": 12,
+    "stain": false,
+    "items": [
+      {
+        "entityId": "ent_foraminifera",
+        "kind": "round",
+        "count": 12,
+        "sizeMeters": 0.0003,
+        "fluoresces": false
+      },
+      {
+        "entityId": "ent_radiolaria",
+        "kind": "pollen",
+        "count": 20,
+        "sizeMeters": 0.00012,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      },
+      {
+        "entityId": "ent_diatoms",
+        "kind": "diatom",
+        "count": 60,
+        "sizeMeters": 4e-05,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      },
+      {
+        "entityId": "ent_dinoflagellates",
+        "kind": "round",
+        "count": 30,
+        "sizeMeters": 8e-05,
+        "fluoresces": true,
+        "color": "#e24b3b"
+      }
     ]
   }
 ]

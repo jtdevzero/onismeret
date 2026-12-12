@@ -36,6 +36,10 @@ export function StoreProvider({ children, storage }: { children: ReactNode; stor
     const root = document.documentElement;
     root.dataset.theme = save.theme;
     root.lang = save.lang;
+    root.dataset.font = save.fontScale;
+    root.dataset.readable = save.readable ? 'on' : 'off';
+    root.dataset.contrast = save.contrast;
+    root.dataset.age = save.ageMode;
     const mq = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     const apply = () => {
       const dark = save.mode === 'dark' || (save.mode === 'auto' && !!mq?.matches);
@@ -45,7 +49,7 @@ export function StoreProvider({ children, storage }: { children: ReactNode; stor
     apply();
     mq?.addEventListener?.('change', apply);
     return () => mq?.removeEventListener?.('change', apply);
-  }, [save.theme, save.lang, save.mode]);
+  }, [save.theme, save.lang, save.mode, save.fontScale, save.readable, save.contrast, save.ageMode]);
 
   const update = useCallback((patch: Partial<SaveData>) => setState((s) => ({ ...s, save: { ...s.save, ...patch } })), []);
   const replace = useCallback((data: SaveData) => setState({ save: data, recovered: false }), []);

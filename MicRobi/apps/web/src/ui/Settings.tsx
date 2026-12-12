@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
 import { parseSave, serialize } from '../core/save';
 import { useStore } from '../core/store';
-import type { AgeMode, ColorMode, Lang, ThemeId } from '../core/types';
+import type { AgeMode, ColorMode, ContrastMode, FontScale, Lang, ThemeId } from '../core/types';
 import type { MsgKey } from '../i18n';
 
 const THEMES: ThemeId[] = ['wonder', 'science', 'nexus'];
 const MODES: ColorMode[] = ['auto', 'light', 'dark'];
+const FONTS: FontScale[] = ['normal', 'large', 'xlarge'];
+const CONTRASTS: ContrastMode[] = ['normal', 'high'];
 const AGES: AgeMode[] = ['little', 'junior', 'young', 'adult', 'expert', 'teacher'];
 
 export function Settings() {
@@ -68,6 +70,22 @@ export function Settings() {
         <select value={save.mode} onChange={(e) => update({ mode: e.target.value as ColorMode })}>
           {MODES.map((x) => <option key={x} value={x}>{t(`mode.${x}` as MsgKey)}</option>)}
         </select>
+      </label>
+      <label className="field">
+        <span>{t('set.font')}</span>
+        <select value={save.fontScale} onChange={(e) => update({ fontScale: e.target.value as FontScale })}>
+          {FONTS.map((x) => <option key={x} value={x}>{t(`font.${x}` as MsgKey)}</option>)}
+        </select>
+      </label>
+      <label className="field">
+        <span>{t('set.contrast')}</span>
+        <select value={save.contrast} onChange={(e) => update({ contrast: e.target.value as ContrastMode })}>
+          {CONTRASTS.map((x) => <option key={x} value={x}>{t(`contrast.${x}` as MsgKey)}</option>)}
+        </select>
+      </label>
+      <label className="opt">
+        <input type="checkbox" checked={save.readable} onChange={(e) => update({ readable: e.target.checked })} />
+        {t('set.readable')}
       </label>
       <label className="field">
         <span>{t('set.age')}</span>

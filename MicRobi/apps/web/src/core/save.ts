@@ -1,4 +1,5 @@
-import type { AgeMode, ColorMode, Lang, ThemeId } from './types';
+import { isDayKey, type ReviewState } from './review';
+import type { AgeMode, ColorMode, ContrastMode, FontScale, Lang, ThemeId } from './types';
 
 export const SAVE_VERSION = 2;
 export const STORAGE_KEY = 'microvita.save';
@@ -7,6 +8,10 @@ export interface SaveData {
   lang: Lang;
   theme: ThemeId;
   mode: ColorMode;
+  fontScale: FontScale;
+  readable: boolean;
+  contrast: ContrastMode;
+  review: ReviewState;
   ageMode: AgeMode;
   xp: number;
   discovered: string[];
@@ -26,6 +31,10 @@ export const defaultSave = (): SaveData => ({
   lang: 'hu',
   theme: 'wonder',
   mode: 'auto',
+  fontScale: 'normal',
+  readable: false,
+  contrast: 'normal',
+  review: {},
   ageMode: 'junior',
   xp: 0,
   discovered: [],
@@ -61,6 +70,15 @@ export function sanitize(raw: unknown): SaveData | null {
   if (LANGS.includes(r.lang as Lang)) d.lang = r.lang as Lang;
   if (THEMES.includes(r.theme as ThemeId)) d.theme = r.theme as ThemeId;
   if (MODES.includes(r.mode as ColorMode)) d.mode = r.mode as ColorMode;
+  if (r.fontScale === 'normal' || r.fontScale === 'large' || r.fontScale === 'xlarge') d.fontScale = r.fontScale;
+  if (typeof r.readable === 'boolean') d.readable = r.readable;
+  if (r.contrast === 'normal' || r.contrast === 'high') d.contrast = r.contrast;
+  if (typeof r.review === 'object' && r.review !== null && !Array.isArray(r.review)) {
+    for (const [k, v] of Object.entries(r.review).slice(0, 500)) {
+      const it = v as { box?: unknown; due?: unknown };
+      if (typeof it === 'object' && it !== null && Number.isInteger(it.box) && (it.box as number) >= 0 && (it.box as number) < 4 && isDayKey(it.due)) d.review[k] = { box: it.box as number, due: it.due };
+    }
+  }
   if (AGES.includes(r.ageMode as AgeMode)) d.ageMode = r.ageMode as AgeMode;
   if (typeof r.xp === 'number' && Number.isFinite(r.xp) && r.xp >= 0)
     d.xp = Math.min(Math.floor(r.xp), 1_000_000);

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0
+- Lusta betöltés (Scope, Lab, Immune, Stories, Academy, Quest, Cards, Journal, Review külön csomag), betöltési hibára újratöltés gomb
+- Globális kereső (Ctrl/Cmd+K vagy „/”): adatlapok, történetek, szimulációk, útvonalak, oldalak; elgépelés-toleráns
+- Ismétlő gyakorlás (Review): tévedés után 1/3/7/14 napos ismétlés, napi 3 kérdés; nem ad XP-t
+- Beállítások: betűméret, olvasható betű, nagy kontraszt
+- MicroScope: 3 új preparátum (alga, talaj, tengervíz)
+- PWA: frissítési értesítés („Frissítés”/„Később”), nincs kényszerített újratöltés
+- Indikatív teljesítménymérés (e2e:perf, helyi, nem Lighthouse) a CI-ben
+- 133 teszt; a „mintafelismerő” játék és a labor-eredmény képexport még nincs kész
+
 ## 0.9.0
 - Letisztultabb kezelőfelület: 4 fő menüpont + „Menü” (csoportosított lenyíló panel, Esc-re és navigáláskor záródik)
 - Új: „Teljes képernyő” gomb (Fullscreen API; ahol a környezet tiltja, nem csinál semmit)

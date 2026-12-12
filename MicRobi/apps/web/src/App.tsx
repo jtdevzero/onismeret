@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { StoreProvider, useStore } from './core/store';
 import type { StorageLike } from './core/save';
 import { Home } from './ui/Home';
@@ -8,15 +8,18 @@ import { Zoom } from './ui/Zoom';
 import { Quiz } from './ui/Quiz';
 import { Settings } from './ui/Settings';
 import { Compare } from './ui/Compare';
-import { Scope } from './scope/Scope';
-import { Lab } from './lab/Lab';
+import { ChunkGuard, UpdateBanner } from './ui/UpdateBanner';
+const SearchDialog = lazy(() => import('./ui/SearchDialog'));
+const Review = lazy(() => import('./ui/Review').then((m) => ({ default: m.Review })));
+const Scope = lazy(() => import('./scope/Scope').then((m) => ({ default: m.Scope })));
+const Lab = lazy(() => import('./lab/Lab').then((m) => ({ default: m.Lab })));
 import { Logo } from './ui/Art';
-import { Journal } from './ui/Journal';
-import { Cards } from './ui/Cards';
-import { Quest } from './ui/Quest';
-import { Academy } from './ui/Academy';
-import { Immune } from './ui/Immune';
-import { Stories } from './ui/Stories';
+const Journal = lazy(() => import('./ui/Journal').then((m) => ({ default: m.Journal })));
+const Cards = lazy(() => import('./ui/Cards').then((m) => ({ default: m.Cards })));
+const Quest = lazy(() => import('./ui/Quest').then((m) => ({ default: m.Quest })));
+const Academy = lazy(() => import('./ui/Academy').then((m) => ({ default: m.Academy })));
+const Immune = lazy(() => import('./ui/Immune').then((m) => ({ default: m.Immune })));
+const Stories = lazy(() => import('./ui/Stories').then((m) => ({ default: m.Stories })));
 import { href, useHashRoute } from './ui/useHashRoute';
 import type { MsgKey } from './i18n';
 
@@ -28,7 +31,7 @@ const PRIMARY: { page: string; key: MsgKey }[] = [
 ];
 const GROUPS: { title: MsgKey; items: { page: string; key: MsgKey }[] }[] = [
   { title: 'navg.explore', items: [{ page: 'zoo', key: 'nav.zoo' }, { page: 'zoom', key: 'nav.zoom' }, { page: 'stories', key: 'nav.stories' }] },
-  { title: 'navg.science', items: [{ page: 'immune', key: 'nav.immune' }, { page: 'academy', key: 'nav.academy' }, { page: 'quiz', key: 'nav.quiz' }] },
+  { title: 'navg.science', items: [{ page: 'immune', key: 'nav.immune' }, { page: 'academy', key: 'nav.academy' }, { page: 'quiz', key: 'nav.quiz' }, { page: 'review', key: 'nav.review' }] },
   { title: 'navg.mine', items: [{ page: 'quest', key: 'nav.quest' }, { page: 'journal', key: 'nav.journal' }, { page: 'cards', key: 'nav.cards' }, { page: 'settings', key: 'nav.settings' }] },
 ];
 
@@ -60,15 +63,21 @@ function Shell() {
   const { t } = useStore();
   const route = useHashRoute();
   const [open, setOpen] = useState(false);
-  useEffect(() => { setOpen(false); }, [route.page, route.arg]);
+  const [finder, setFinder] = useState(false);
+  useEffect(() => { setOpen(false); setFinder(false); }, [route.page, route.arg]);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const k = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+      const typing = e.target instanceof HTMLElement && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable);
+      if ((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); setFinder(true); }
+    };
     document.addEventListener('keydown', k);
     return () => document.removeEventListener('keydown', k);
   }, []);
   return (
     <>
       <a className="skip" href="#main">{t('skip')}</a>
+      <UpdateBanner />
       <header className="top">
         <a className="brand" href={href('home')}><Logo /> <span>{t('appName')}</span></a>
         <nav aria-label="Main">
@@ -81,6 +90,12 @@ function Shell() {
             <li>
               <button type="button" className="menu-btn" aria-expanded={open} aria-controls="more-menu" onClick={() => setOpen(!open)}>
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>{' '}{t('nav.menu')}
+              </button>
+            </li>
+            <li>
+              <button type="button" className="fs-btn" onClick={() => setFinder(true)} aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></svg>{' '}
+                <span className="fs-label">{t('nav.search')}</span>
               </button>
             </li>
             <li><FullscreenButton /></li>
@@ -102,6 +117,8 @@ function Shell() {
         </nav>
       </header>
       <main id="main" tabIndex={-1}>
+        <ChunkGuard label={t('err.chunk')} reload={t('err.reload')}>
+        <Suspense fallback={<p role="status" className="muted">…</p>}>
         {route.page === 'home' && <Home />}
         {route.page === 'dex' && <Dex slug={route.arg} />}
         {route.page === 'zoo' && <Zoo key={route.arg ?? ''} id={route.arg} />}
@@ -111,13 +128,17 @@ function Shell() {
         {route.page === 'lab' && <Lab id={route.arg} />}
         {route.page === 'immune' && <Immune />}
         {route.page === 'quest' && <Quest />}
+        {route.page === 'review' && <Review />}
         {route.page === 'journal' && <Journal />}
         {route.page === 'cards' && <Cards />}
         {route.page === 'academy' && <Academy id={route.arg} />}
         {route.page === 'stories' && <Stories id={route.arg} />}
         {route.page === 'compare' && <Compare />}
         {route.page === 'settings' && <Settings />}
+        </Suspense>
+        </ChunkGuard>
       </main>
+      {finder && <Suspense fallback={null}><SearchDialog onClose={() => setFinder(false)} /></Suspense>}
       <footer>{t('disclaimer')}</footer>
     </>
   );
