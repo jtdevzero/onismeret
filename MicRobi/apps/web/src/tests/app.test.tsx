@@ -20,7 +20,7 @@ describe('App (vertical slice)', () => {
     render(<App storage={storage} />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Fedezd fel a láthatatlan világot!');
     await user.click(screen.getByRole('link', { name: 'Beállítások' }));
-    await user.selectOptions(screen.getByLabelText('Nyelv'), 'en');
+    await user.selectOptions(await screen.findByLabelText('Nyelv'), 'en');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Settings');
     await user.selectOptions(screen.getByLabelText('Visual theme'), 'nexus');
     expect(document.documentElement.dataset.theme).toBe('nexus');
@@ -55,7 +55,7 @@ describe('App (vertical slice)', () => {
     const user = userEvent.setup();
     render(<App storage={storage} />);
     await user.click(screen.getByRole('link', { name: 'Kvíz' }));
-    await user.click(screen.getByRole('button', { name: 'Kvíz indítása' }));
+    await user.click(await screen.findByRole('button', { name: 'Kvíz indítása' }));
     const n = quizzes[0]!.questions.length;
     for (let i = 0; i < n; i++) {
       const group = screen.getByRole('group');
@@ -80,7 +80,7 @@ describe('App (vertical slice)', () => {
     await user.selectOptions(screen.getByLabelText('Kategória'), 'viruses-phages');
     expect(screen.getAllByRole('listitem').filter((li) => li.querySelector('a.card'))).toHaveLength(3);
     await user.click(screen.getByRole('link', { name: 'Összehasonlítás' }));
-    expect(screen.getByTestId('cmp-ratio').textContent).toMatch(/↔/);
+    expect((await screen.findByTestId('cmp-ratio')).textContent).toMatch(/↔/);
     await user.selectOptions(screen.getAllByRole('combobox')[1]!, 'ent_escherichia_coli');
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getByTestId('cmp-ratio').textContent).toMatch(/nagyobb|kisebb/);
@@ -129,7 +129,7 @@ describe('App (vertical slice)', () => {
     const user = userEvent.setup();
     render(<App storage={mem()} />);
     await user.click(screen.getByRole('link', { name: 'MicroZoom' }));
-    expect(screen.getByTestId('zoom-stage')).toBeInTheDocument();
+    expect(await screen.findByTestId('zoom-stage')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Nagyítás' }));
     expect(screen.getByText(/Látott szélesség/)).toBeInTheDocument();
     expect(screen.getByTestId('compare-result').textContent).toMatch(/↔/);
@@ -140,7 +140,7 @@ describe('App (vertical slice)', () => {
     const user = userEvent.setup();
     render(<App storage={mem()} />);
     await user.click(screen.getByRole('link', { name: 'MicroZoo' }));
-    await user.click(screen.getByRole('button', { name: 'Táncol' }));
+    await user.click(await screen.findByRole('button', { name: 'Táncol' }));
     expect(document.querySelector('.stage svg.creature')).toHaveClass('st-dancing');
     await user.click(screen.getByRole('button', { name: 'Megszólaltatás' }));
     expect(screen.getByRole('status', { name: '' })).toBeDefined();
@@ -264,9 +264,22 @@ describe('search and review pages', () => {
     const user = userEvent.setup();
     render(<App storage={mem()} />);
     await user.click(screen.getAllByRole('link', { name: /Beállítások/ })[0]!);
-    await user.selectOptions(screen.getByLabelText('Betűméret'), 'large');
+    await user.selectOptions(await screen.findByLabelText('Betűméret'), 'large');
     expect(document.documentElement.dataset.font).toBe('large');
     await user.selectOptions(screen.getByLabelText('Kontraszt'), 'high');
     expect(document.documentElement.dataset.contrast).toBe('high');
+  });
+  it('plays a round of the identify game', async () => {
+    const user = userEvent.setup();
+    window.location.hash = '#/identify';
+    render(<App storage={mem()} />);
+    expect(await screen.findByRole('heading', { level: 1, name: /Azonosítsd/ })).toBeInTheDocument();
+    const group = screen.getByRole('group', { name: 'Válaszok' });
+    const btns = within(group).getAllByRole('button');
+    expect(btns).toHaveLength(4);
+    await user.click(btns[0]!);
+    expect(screen.getByTestId('identify-status').textContent).toMatch(/[01] \/ 1/);
+    expect(screen.getByRole('button', { name: 'Következő' })).toBeInTheDocument();
+    window.location.hash = '';
   });
 });

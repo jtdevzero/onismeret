@@ -3,15 +3,16 @@ import { StoreProvider, useStore } from './core/store';
 import type { StorageLike } from './core/save';
 import { Home } from './ui/Home';
 import { Dex } from './ui/Dex';
-import { Zoo } from './ui/Zoo';
-import { Zoom } from './ui/Zoom';
-import { Quiz } from './ui/Quiz';
-import { Settings } from './ui/Settings';
-import { Compare } from './ui/Compare';
+const Zoo = lazy(() => import('./ui/Zoo').then((m) => ({ default: m.Zoo })));
+const Zoom = lazy(() => import('./ui/Zoom').then((m) => ({ default: m.Zoom })));
+const Quiz = lazy(() => import('./ui/Quiz').then((m) => ({ default: m.Quiz })));
+const Settings = lazy(() => import('./ui/Settings').then((m) => ({ default: m.Settings })));
+const Compare = lazy(() => import('./ui/Compare').then((m) => ({ default: m.Compare })));
 import { ChunkGuard, UpdateBanner } from './ui/UpdateBanner';
 const SearchDialog = lazy(() => import('./ui/SearchDialog'));
 const Review = lazy(() => import('./ui/Review').then((m) => ({ default: m.Review })));
 const Scope = lazy(() => import('./scope/Scope').then((m) => ({ default: m.Scope })));
+const Identify = lazy(() => import('./scope/Identify').then((m) => ({ default: m.Identify })));
 const Lab = lazy(() => import('./lab/Lab').then((m) => ({ default: m.Lab })));
 import { Logo } from './ui/Art';
 const Journal = lazy(() => import('./ui/Journal').then((m) => ({ default: m.Journal })));
@@ -30,7 +31,7 @@ const PRIMARY: { page: string; key: MsgKey }[] = [
   { page: 'lab', key: 'nav.lab' },
 ];
 const GROUPS: { title: MsgKey; items: { page: string; key: MsgKey }[] }[] = [
-  { title: 'navg.explore', items: [{ page: 'zoo', key: 'nav.zoo' }, { page: 'zoom', key: 'nav.zoom' }, { page: 'stories', key: 'nav.stories' }] },
+  { title: 'navg.explore', items: [{ page: 'zoo', key: 'nav.zoo' }, { page: 'zoom', key: 'nav.zoom' }, { page: 'identify', key: 'nav.identify' }, { page: 'stories', key: 'nav.stories' }] },
   { title: 'navg.science', items: [{ page: 'immune', key: 'nav.immune' }, { page: 'academy', key: 'nav.academy' }, { page: 'quiz', key: 'nav.quiz' }, { page: 'review', key: 'nav.review' }] },
   { title: 'navg.mine', items: [{ page: 'quest', key: 'nav.quest' }, { page: 'journal', key: 'nav.journal' }, { page: 'cards', key: 'nav.cards' }, { page: 'settings', key: 'nav.settings' }] },
 ];
@@ -50,7 +51,7 @@ function FullscreenButton() {
     p.catch(() => undefined); // blocked (for example inside an embedding frame): stay as we are
   };
   return (
-    <button type="button" className="fs-btn" aria-pressed={on} onClick={toggle}>
+    <button type="button" className="fs-btn" aria-pressed={on} aria-label={on ? t('nav.exitfs') : t('nav.fullscreen')} title={on ? t('nav.exitfs') : t('nav.fullscreen')} onClick={toggle}>
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         {on ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
       </svg>{' '}
@@ -125,6 +126,7 @@ function Shell() {
         {route.page === 'zoom' && <Zoom />}
         {route.page === 'quiz' && <Quiz />}
         {route.page === 'scope' && <Scope />}
+        {route.page === 'identify' && <Identify />}
         {route.page === 'lab' && <Lab id={route.arg} />}
         {route.page === 'immune' && <Immune />}
         {route.page === 'quest' && <Quest />}
