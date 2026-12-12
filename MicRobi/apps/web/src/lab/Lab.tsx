@@ -9,6 +9,7 @@ import {
 import { SIM_TEXTS, type SimText } from './texts';
 import { href } from '../ui/useHashRoute';
 import { MiniQuiz } from '../ui/MiniQuiz';
+import { exportStage } from './exportImage';
 import { Communities, Crystals, Division, Fermentation, Hygiene, Nutrients, Selection, Structure } from './Lab2';
 
 const SEED = 20240611; // fixed seed: "deterministic test mode" is the default for reproducibility
@@ -47,13 +48,17 @@ function SimPage({ sim }: { sim: SimText }) {
   const lang = save.lang;
   const tx = L(lang);
   const [resetKey, setResetKey] = useState(0);
+  const stage = useRef<HTMLDivElement>(null);
+  const saveImage = () => {
+    if (stage.current) void exportStage(stage.current, sim.title[lang], `MICROVITA NEXUS · ${lang === 'hu' ? 'oktatási modell, nem mérési adat' : 'teaching model, not measured data'}`);
+  };
   return (
     <section aria-labelledby="sim-h">
       <p><a href={href('lab')}>← {tx.back}</a></p>
       <h1 id="sim-h">{sim.title[lang]}</h1>
       <p><strong>{tx.goal}:</strong> {sim.goal[lang]}</p>
       <p><strong>{tx.intro}:</strong> {sim.intro[lang]}</p>
-      <div className="stage sim-stage" key={resetKey}>
+      <div className="stage sim-stage" key={resetKey} ref={stage}>
         {sim.id === 'diffusion' && <Diffusion lang={lang} />}
         {sim.id === 'osmosis' && <Osmosis lang={lang} />}
         {sim.id === 'photosynthesis' && <Photo lang={lang} />}
@@ -68,7 +73,7 @@ function SimPage({ sim }: { sim: SimText }) {
         {sim.id === 'nutrients' && <Nutrients lang={lang} />}
         {sim.id === 'crystals' && <Crystals lang={lang} />}
       </div>
-      <div className="row"><button type="button" onClick={() => setResetKey((k) => k + 1)}>{tx.reset}</button></div>
+      <div className="row"><button type="button" onClick={() => setResetKey((k) => k + 1)}>{tx.reset}</button> <button type="button" onClick={saveImage}>{lang === 'hu' ? 'Mentés képként' : 'Save as image'}</button></div>
       <p className="muted">{tx.det}</p>
       <h2>{tx.explain}</h2>
       <p>{sim.explain[lang]}</p>

@@ -212,3 +212,16 @@ describe('global search', () => {
     expect(searchAll('zzzzqqqq', 'hu')).toEqual([]);
   });
 });
+
+import { makeRound } from '../scope/Identify';
+describe('identify game', () => {
+  it('builds deterministic rounds with 4 distinct options including the answer', () => {
+    for (const seed of [1, 7, 42, 999, 123456]) {
+      const r = makeRound(seed);
+      expect(r).toEqual(makeRound(seed));
+      expect(new Set(r.options).size).toBe(4);
+      expect(r.options).toContain(r.answer);
+      for (const id of r.options) expect(entityById(id), id).toBeDefined();
+    }
+  });
+});

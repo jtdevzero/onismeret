@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0
+- Új: „Azonosítsd a mintát” játék (MicroScope-preparátumból, 40×, 4 válasz, +2 XP helyes válaszra)
+- Új: MicroLab „Mentés képként” – a szimuláció ábrái egy PNG-ben, felirattal (böngészőben készül, nem megy sehova)
+- Egyszerűbb felület: a MicroScope finom beállításai és a tervezett modulok lista összecsukva; a Kezdőlapon 8 napi karakter; teljes képernyő gomb csak ikon
+- Gyorsabb: ritkábban használt oldalak (Zoo, Zoom, Quiz, Beállítások, Összehasonlítás) lusta betöltéssel; a mikroszkóp-rajz képkockánként egyszer frissül
+- 135 teszt
+
 ## 0.10.0
 - Lusta betöltés (Scope, Lab, Immune, Stories, Academy, Quest, Cards, Journal, Review külön csomag), betöltési hibára újratöltés gomb
 - Globális kereső (Ctrl/Cmd+K vagy „/”): adatlapok, történetek, szimulációk, útvonalak, oldalak; elgépelés-toleráns

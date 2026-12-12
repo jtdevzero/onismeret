@@ -40,7 +40,8 @@ export function Scope() {
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d');
     if (!ctx) return; // jsdom / no canvas: the controls still work
-    drawScope(ctx, slide, specimens, { size: SIZE, centerX: pos.x, centerY: pos.y, focusZ, objective: o, fov, mode, contrast });
+    const id = requestAnimationFrame(() => drawScope(ctx, slide, specimens, { size: SIZE, centerX: pos.x, centerY: pos.y, focusZ, objective: o, fov, mode, contrast }));
+    return () => cancelAnimationFrame(id); // dragging fires many updates: draw only the latest one per frame
   }, [slide, specimens, pos, focusZ, o, fov, mode, contrast]);
 
   const move = (dx: number, dy: number) =>
@@ -148,6 +149,8 @@ export function Scope() {
           <label className="field"><span>{t('scope.coarse')}</span>
             <input type="range" min={FOCUS_MIN_UM} max={FOCUS_MAX_UM} step={1} value={coarse} onChange={(e) => setCoarse(Number(e.target.value))} />
           </label>
+          <details className="adv">
+          <summary>{lang === 'hu' ? 'Finom beállítások és eszközök' : 'Fine controls and tools'}</summary>
           <label className="field"><span>{t('scope.fine')}</span>
             <input type="range" min={-1} max={1} step={0.02} value={fine} onChange={(e) => setFine(Number(e.target.value))} />
           </label>
@@ -168,6 +171,7 @@ export function Scope() {
             <button type="button" aria-pressed={measure} onClick={() => { setMeasure(!measure); setPts([]); }}>{t('scope.measure')}</button>
             <button type="button" onClick={snapshot}>{t('scope.snapshot')}</button>
           </div>
+          </details>
         </div>
       </div>
 

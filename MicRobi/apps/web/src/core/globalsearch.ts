@@ -13,7 +13,7 @@ const B = (hu: string, en: string): Bilingual => ({ hu, en });
 
 const PAGES: Hit[] = [
   ['home', B('Kezdőlap', 'Home')], ['dex', B('MicroDex', 'MicroDex')], ['zoo', B('MicroZoo', 'MicroZoo')], ['zoom', B('MicroZoom', 'MicroZoom')],
-  ['scope', B('MicroScope – mikroszkóp', 'MicroScope – microscope')], ['lab', B('MicroLab', 'MicroLab')], ['immune', B('Immune Nexus – immunrendszer', 'Immune Nexus – immune system')],
+  ['scope', B('MicroScope – mikroszkóp', 'MicroScope – microscope')], ['identify', B('Azonosítsd a mintát', 'Identify the specimen')], ['lab', B('MicroLab', 'MicroLab')], ['immune', B('Immune Nexus – immunrendszer', 'Immune Nexus – immune system')],
   ['stories', B('MicroStories – mesék', 'MicroStories – stories')], ['academy', B('MicroAcademy', 'MicroAcademy')], ['quest', B('MicroQuest – küldetések', 'MicroQuest – quests')],
   ['quiz', B('Kvíz', 'Quiz')], ['review', B('Ismétlés', 'Review')], ['journal', B('Napló', 'Journal')], ['cards', B('Nyomtatható kártyák', 'Printable cards')],
   ['compare', B('Összehasonlítás', 'Compare')], ['settings', B('Beállítások', 'Settings')],

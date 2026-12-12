@@ -27,6 +27,8 @@ export function Home() {
   const { t, save } = useStore();
   const rank = rankForXp(save.xp);
   const nxt = nextRank(save.xp);
+  const start = dailyIndex(new Date(), characters.length);
+  const shown = Array.from({ length: Math.min(8, characters.length) }, (_, i) => characters[(start + i) % characters.length]!);
   const daily = entities[dailyIndex(new Date(), entities.length)];
   const dailyFact = daily?.facts.find((f) => f.kind === 'fact');
   return (
@@ -39,7 +41,7 @@ export function Home() {
 
       <h2>{t('home.bubbles')}</h2>
       <ul className="microcosm" aria-label={t('home.bubbles')}>
-        {characters.map((c, i) => {
+        {shown.map((c, i) => {
           const e = entityById(c.entityId);
           if (!e) return null;
           return (
@@ -78,13 +80,15 @@ export function Home() {
         ))}
       </ul>
 
-      <h2>{t('home.planned')}</h2>
-      <p className="muted">{t('planned.note')}</p>
-      <ul className="planned">
-        {PLANNED_MODULES.map((m) => (
-          <li key={m.id}>{m[save.lang]}</li>
-        ))}
-      </ul>
+      <details className="adv">
+        <summary>{t('home.planned')}</summary>
+        <p className="muted">{t('planned.note')}</p>
+        <ul className="planned">
+          {PLANNED_MODULES.map((m) => (
+            <li key={m.id}>{m[save.lang]}</li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
