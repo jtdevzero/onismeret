@@ -134,10 +134,36 @@ function iconFor(label,sub,kind,course){var t=fold(label),u=fold(sub);
   for(var i=0;i<R.length;i++)if(R[i][0].test(u))return R[i][1];
   return FB[kind]||'data'}
 var PK=[[/\b(token|kulcs|jelszo|jwt)/,'key'],[/\b(szamla|dokument|bizonylat|rendeles|ajanlat|szallitolevel)/,'doc'],[/\b(penz|fizet|befizet|kifizet|kintlev)/,'coin'],[/\b(aru|csomag|szallit|anyag|kiad|bevet)/,'box'],[/\b(jovahagy|rendben|ok\b|elfogad|igen|kesz|egyeztet|kiegyenlit|ellenorz)/,'check'],[/\b(hiba|riaszt|elutasit|tilt|blokk)/,'warn'],[/\b(kerdes|kerest|kerem|hivas|kerelem|uzenet|lekeres|lekerdez|kuld|ertesit|indit|esemeny|kattintas|belepes|bejelent|mentes|ment|igeny)/,'mail']];
+// Az él felirata sokszor ige, ezért elsőként a műveletet értelmezzük.
+var operations=[
+ [/\b(mentes|rogzit|nyilvantart|masolat|tarba|eltarol|irasa|olvas\/ir)/,'db'],
+ [/\b(olvas|tanulsag|ertelmez|tanul|megnyit)/,'book'],
+ [/\b(modosit|valtoz|csere|valtas|atirt|javitas|frissul|atrendez)/,'sync'],
+ [/\b(osszevet|osszehasonlit|kulonbseg|merlegel)/,'balance'],
+ [/\b(meres|pontszam|atlag|szamitas|szamol|eloszlas|valoszinu|mutato|statisztika)/,'chart'],
+ [/\b(osszead|egyesit|kombinal|osszeallit|reszeredmeny)/,'sum'],
+ [/\b(dontes|dont|valaszt|kivalaszt|elter|irany|szomszed)/,'branch'],
+ [/\b(terv|munka|vallalas|lepes|feladat|teendo)/,'task'],
+ [/\b(tartalom|reszlet|kivonat|hivatkozas|javaslat|mondat|allitas|sablon|beszamolo)/,'doc'],
+ [/\b(gondolat|otlet|visszajelz|javasol|tipp|szavak)/,'chat'],
+ [/\b(indul|initialize|kiindulas|elind|folytat|kiprobal|szimulacio|ugras)/,'play'],
+ [/\b(ertesit|esemeny|feliratkoz|esedekes)/,'bell'],
+ [/\b(ker\b|keri|mit ker|leker|kerem|vizsgal|kutat|megtalal|megvan)/,'search'],
+ [/\b(engedelyez|atment|atenged|zold|ellenoriz|megerosit|validal|ervenyes\b|pontos\b|ack\b)/,'check'],
+ [/\b(nincs|hianyz|teved|ervenytelen|gyanus|kiesett|kitalalt|kimerult|kifogyott)/,'warn'],
+ [/\b(betolt|fogad|lehiv)/,'download'],[/\b(bekuld|kozzetetel|atad|elesit|telepit)/,'upload'],
+ [/\b(megjelen|latja|mutat|kijelol)/,'eye'],[/\b(feldolgoz|general|javit|beallit)/,'gear'],
+ [/\b(syn|ip-cim|link|url|forgalom|pelda.hu|weboldal)/,'globe'],
+ [/\b(kuszob|keret|korlat)/,'shield'],[/\b(belepes|alairas)/,'key'],
+ [/\b(szam|informacio|mintak|szegmens|darab|elem|suly|cimke|pelda)|^\d/,'data'],
+ [/\b(felezes|bontas|darabol)/,'split'],[/\b(levon|eltavolit|torles)/,'minus'],
+ [/\b(kovetkezo|kattint|koppint|kuldes|lekeres)|^syn$/,'request'],
+ [/\b(azonnal|lassabb|idotartam)/,'clock'],[/\b(tavolsag|kozeli pont)/,'vector']
+].concat(PK,R.slice(meaning.length));
 function pktIcon(label,course){
   var t=fold(label);
   if(/token/.test(t)&&/^(biztonsag|mcp|halozat|webbiztonsag)$/.test(course))return 'key';
-  for(var rule of meaning.concat(PK,R.slice(meaning.length)))if(rule[0].test(t))return rule[1];
+  for(var rule of meaning.concat(operations))if(rule[0].test(t))return rule[1];
   return 'mail';
 }
 /* kurzusikon azonosító alapján */
