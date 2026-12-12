@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+- 56 új adatlap (összesen 100), mindegyikhez karakter: baktériumok, archeák, protiszták, moszatok, gombák, apró állatok, testi és immunsejtek, növényi sejtek, sejtalkotók, molekulák, vírusok; új kategória: Testi sejtek
+- Mind „draft”, forrásként OpenStax-tankönyvek; szakmai ellenőrzés nincs
+- Grafika: 3 új karakterforma (vessző, fürt, kristály); kártyák finom emelkedése (csökkentett mozgásnál kikapcsolva)
+- Felület: a MicroZoo karakter fent, előző/következő gombokkal, a karakterlista görgethető sáv; a nagy listák csak látszáskor renderelődnek
+- Kód: a React és az adatlapok külön csomagba kerültek (jobb gyorsítótárazás), a fő csomag 662-ről 78 kB-ra csökkent
+- 191 teszt
+
 ## 0.11.0
 - Új: „Azonosítsd a mintát” játék (MicroScope-preparátumból, 40×, 4 válasz, +2 XP helyes válaszra)
 - Új: MicroLab „Mentés képként” – a szimuláció ábrái egy PNG-ben, felirattal (böngészőben készül, nem megy sehova)

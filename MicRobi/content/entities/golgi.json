@@ -1,0 +1,105 @@
+{
+  "id": "ent_golgi",
+  "slug": "golgi",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Golgi-készülék",
+    "en": "Golgi apparatus"
+  },
+  "scientificName": "Golgi-készülék",
+  "synonyms": {
+    "hu": [
+      "golgi-készülék"
+    ],
+    "en": [
+      "golgi apparatus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Organelle"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-07,
+    "max": 3e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Az eukarióta sejt citoplazmájában, a sejtmag közelében.",
+    "en": "In the cytoplasm of eukaryotic cells near the nucleus."
+  },
+  "ecologicalRole": {
+    "hu": "Módosítja, csomagolja és címezi a fehérjéket és lipideket.",
+    "en": "It modifies, packages and labels proteins and lipids."
+  },
+  "humanRelevance": {
+    "hu": "A sejt „postahivatalaként” szokás szemléltetni. Nem ad egészségügyi tanácsot.",
+    "en": "Often illustrated as the cell's “post office”. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Golgi a sejt postahivatala: becsomagolja és elküldi a küldeményeket!",
+      "en": "The Golgi is the cell's post office: it wraps and sends parcels!"
+    },
+    "junior": {
+      "hu": "A Golgi-készülék lapos zsákok halmaza; a fehérjék ide érkeznek, itt módosulnak, és hólyagokban távoznak.",
+      "en": "The Golgi is a stack of flat sacs; proteins arrive, get modified and leave in vesicles."
+    },
+    "young": {
+      "hu": "A cisz- és transz-oldal között haladva glikoziláció és válogatás zajlik a szekréciós útvonalon.",
+      "en": "Moving from cis to trans face, glycosylation and sorting take place on the secretory pathway."
+    },
+    "adult": {
+      "hu": "Módosítja, csomagolja és címezi a fehérjéket és lipideket. A sejt „postahivatalaként” szokás szemléltetni. Nem ad egészségügyi tanácsot.",
+      "en": "It modifies, packages and labels proteins and lipids. Often illustrated as the cell's “post office”. No medical advice."
+    },
+    "expert": {
+      "hu": "A Golgi-készülék módosítja és válogatja a fehérjéket. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "The Golgi apparatus modifies and sorts proteins. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A Golgi-készülék módosítja és válogatja a fehérjéket.",
+        "en": "The Golgi apparatus modifies and sorts proteins."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_endoplasmic_reticulum",
+    "ent_lysosome"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_golgi"
+}

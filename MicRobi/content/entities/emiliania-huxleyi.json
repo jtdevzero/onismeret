@@ -1,0 +1,105 @@
+{
+  "id": "ent_emiliania_huxleyi",
+  "slug": "emiliania-huxleyi",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Mészvázas moszat (Emiliania huxleyi)",
+    "en": "Coccolithophore (Emiliania huxleyi)"
+  },
+  "scientificName": "Emiliania huxleyi",
+  "synonyms": {
+    "hu": [
+      "mészvázas moszat"
+    ],
+    "en": [
+      "coccolithophore"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Haptophyta"
+    }
+  ],
+  "sizeMeters": {
+    "min": 4e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Nyílt óceán, felszíni vizek.",
+    "en": "Open ocean, surface waters."
+  },
+  "ecologicalRole": {
+    "hu": "Kalcium-karbonát lemezkékkel (kokkolitokkal) borítja magát; tömeges virágzása a vizet tejfehérré teheti.",
+    "en": "It covers itself in calcium carbonate plates (coccoliths); mass blooms can turn the water milky."
+  },
+  "humanRelevance": {
+    "hu": "Az óceáni szénkörforgás és a mészkő-üledékek fontos szereplője. Nem ad egészségügyi tanácsot.",
+    "en": "An important player in the ocean carbon cycle and chalk sediments. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az Emiliania pici mészlemezekből épít magának páncélt!",
+      "en": "Emiliania builds an armour from tiny chalk plates!"
+    },
+    "junior": {
+      "hu": "Ez az egysejtű moszat kis mészlemezekkel borított, és ha sok van belőle, a tenger tejfehér lehet.",
+      "en": "This single-celled alga is covered in small chalk plates, and when there are many, the sea can look milky."
+    },
+    "young": {
+      "hu": "A kokkolitok halála után az óceán aljára süllyednek, és kréta- vagy mészüledéket építenek.",
+      "en": "After death, coccoliths sink to the sea floor and build chalk or limestone sediment."
+    },
+    "adult": {
+      "hu": "Kalcium-karbonát lemezkékkel (kokkolitokkal) borítja magát; tömeges virágzása a vizet tejfehérré teheti. Az óceáni szénkörforgás és a mészkő-üledékek fontos szereplője. Nem ad egészségügyi tanácsot.",
+      "en": "It covers itself in calcium carbonate plates (coccoliths); mass blooms can turn the water milky. An important player in the ocean carbon cycle and chalk sediments. No medical advice."
+    },
+    "expert": {
+      "hu": "A kokkolitoforák kalcium-karbonát lemezeket (kokkolitokat) választanak ki. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Coccolithophores secrete calcium carbonate plates (coccoliths). Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kokkolitoforák kalcium-karbonát lemezeket (kokkolitokat) választanak ki.",
+        "en": "Coccolithophores secrete calcium carbonate plates (coccoliths)."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_diatoms",
+    "ent_foraminifera"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_emiliania_huxleyi"
+}

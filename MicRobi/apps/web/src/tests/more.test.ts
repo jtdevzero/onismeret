@@ -160,7 +160,7 @@ const entityIds = () => entities.map((e) => e.id);
 import { characters } from '../core/content';
 describe('graphics', () => {
   it('every entity has a character with a drawable shape', () => {
-    const shapes = new Set(['rod','bear','disc','blob','virus','slipper','sphere','worm','chain','tree','helix','ybody','bean','spiky','bug','star','phage','bell']);
+    const shapes = new Set(['rod','bear','disc','blob','virus','slipper','sphere','worm','chain','tree','helix','ybody','bean','spiky','bug','star','phage','bell','comma','cluster','crystal']);
     for (const e of entities) expect(e.characterId, e.id).toBeDefined();
     for (const c of characters) expect(shapes.has(c.shape), c.id).toBe(true);
   });

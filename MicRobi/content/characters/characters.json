@@ -1098,5 +1098,1405 @@
       "hu": "A beszéd, az arc és a mozgás mesés elem; a valódi élőlény vagy részecske nem beszél, és nincs arca.",
       "en": "Speech, face and motion are fairy-tale elements; the real organism or particle does not talk and has no face."
     }
+  },
+  {
+    "id": "char_rhizobium",
+    "entityId": "ent_rhizobium",
+    "shape": "rod",
+    "colors": {
+      "body": "#b7e3b0",
+      "accent": "#5a9a4e"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Rhizobium vagyok!",
+        "A Rhizobium pici barát a babnövények gyökerén: levegőből csinál ennivalót a növénynek!",
+        "A gyökérgumó-baktériumok szimbiózisban kötik meg a légköri nitrogént a pillangósvirágú növényeknek."
+      ],
+      "en": [
+        "Hi, I'm Rhizobium!",
+        "Rhizobium is a tiny friend on bean roots: it turns air into food for the plant!",
+        "Root-nodule bacteria fix atmospheric nitrogen in symbiosis with legume plants."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_halobacterium",
+    "entityId": "ent_halobacterium",
+    "shape": "rod",
+    "colors": {
+      "body": "#f2b6c8",
+      "accent": "#b0476b"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Halobacterium vagyok!",
+        "A Halobacterium imád sós vizet, ahol más lények nem bírnának élni!",
+        "Az extrém halofil archeák nagyon magas sókoncentrációjú környezetben élnek."
+      ],
+      "en": [
+        "Hi, I'm Halobacterium!",
+        "Halobacterium loves salty water where most creatures could not live!",
+        "Extreme halophilic archaea live in environments with very high salt concentrations."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_thermus_aquaticus",
+    "entityId": "ent_thermus_aquaticus",
+    "shape": "rod",
+    "colors": {
+      "body": "#ffd29a",
+      "accent": "#c4742c"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Thermus aquaticus vagyok!",
+        "A Thermus forró forrásban fürdik, és a tudósok a segítségével másolják a DNS-t!",
+        "A hőálló Taq-polimeráz teszi lehetővé a PCR automatizálását."
+      ],
+      "en": [
+        "Hi, I'm Thermus aquaticus!",
+        "Thermus bathes in hot springs, and scientists use it to copy DNA!",
+        "Heat-stable Taq polymerase made PCR automation possible."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_acetobacter",
+    "entityId": "ent_acetobacter",
+    "shape": "rod",
+    "colors": {
+      "body": "#ffe7a3",
+      "accent": "#b99a2c"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Ecetsavbaktérium vagyok!",
+        "Az ecetbaktérium az alkoholból ecetet csinál. Ezért savanyú az ecet!",
+        "Az ecetsavbaktériumok az etanolt ecetsavvá oxidálják."
+      ],
+      "en": [
+        "Hi, I'm Acetic acid bacterium!",
+        "Acetobacter makes vinegar from alcohol. That is why vinegar is sour!",
+        "Acetic acid bacteria oxidise ethanol to acetic acid."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_vibrio_fischeri",
+    "entityId": "ent_vibrio_fischeri",
+    "shape": "comma",
+    "colors": {
+      "body": "#a8e4f0",
+      "accent": "#2f8fa8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Világító baktérium vagyok!",
+        "A Vibrio fischeri világít, mint egy pici lámpa a tintahal hasán!",
+        "A quorum sensing során a baktériumok a sejtsűrűségtől függően hangolják össze génkifejeződésüket."
+      ],
+      "en": [
+        "Hi, I'm Glowing bacterium!",
+        "Vibrio fischeri glows like a tiny lamp on a squid's belly!",
+        "In quorum sensing, bacteria coordinate gene expression depending on cell density."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_magnetotactic_bacteria",
+    "entityId": "ent_magnetotactic_bacteria",
+    "shape": "helix",
+    "colors": {
+      "body": "#d6c8f5",
+      "accent": "#6f52b8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Mágneses baktériumok vagyok!",
+        "Ezek a baktériumok pici iránytűt hordanak magukban!",
+        "A magnetotaktikus baktériumok magnetoszómákkal érzékelik a mágneses teret."
+      ],
+      "en": [
+        "Hi, I'm Magnetotactic bacteria!",
+        "These bacteria carry a tiny compass inside!",
+        "Magnetotactic bacteria sense magnetic fields using magnetosomes."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_deinococcus_radiodurans",
+    "entityId": "ent_deinococcus_radiodurans",
+    "shape": "sphere",
+    "colors": {
+      "body": "#ffc7a8",
+      "accent": "#c2562d"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Deinococcus radiodurans vagyok!",
+        "A Deinococcus olyan erős, hogy a sérült DNS-ét újra összerakja!",
+        "A Deinococcus radiodurans kiemelkedően ellenálló az ionizáló sugárzással szemben."
+      ],
+      "en": [
+        "Hi, I'm Deinococcus radiodurans!",
+        "Deinococcus is so tough that it patches its damaged DNA back together!",
+        "Deinococcus radiodurans is exceptionally resistant to ionising radiation."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_bdellovibrio",
+    "entityId": "ent_bdellovibrio",
+    "shape": "comma",
+    "colors": {
+      "body": "#ffb3b3",
+      "accent": "#b53a3a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Bdellovibrio vagyok!",
+        "A Bdellovibrio egy pici ragadozó, amely más baktériumokra vadászik!",
+        "A Bdellovibrio más baktériumsejtekbe hatolva szaporodik."
+      ],
+      "en": [
+        "Hi, I'm Bdellovibrio!",
+        "Bdellovibrio is a tiny hunter that preys on other bacteria!",
+        "Bdellovibrio multiplies by entering other bacterial cells."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_tetrahymena",
+    "entityId": "ent_tetrahymena",
+    "shape": "slipper",
+    "colors": {
+      "body": "#bfe3ff",
+      "accent": "#3d80b8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Tetrahymena vagyok!",
+        "A Tetrahymena apró csilló-szőnyeggel evez a vízben!",
+        "A csillósok sejtmagja kétféle: mikronukleusz és makronukleusz."
+      ],
+      "en": [
+        "Hi, I'm Tetrahymena!",
+        "Tetrahymena rows through the water with a carpet of tiny cilia!",
+        "Ciliates have two types of nuclei: a micronucleus and a macronucleus."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_didinium",
+    "entityId": "ent_didinium",
+    "shape": "sphere",
+    "colors": {
+      "body": "#ffd0e0",
+      "accent": "#c04a7a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Didinium vagyok!",
+        "A Didinium egy kis vadász, aki a papucsállatkát kergeti!",
+        "A Didinium és a Paramecium a ragadozó–zsákmány dinamika klasszikus laboratóriumi modellje."
+      ],
+      "en": [
+        "Hi, I'm Didinium!",
+        "Didinium is a little hunter chasing the slipper animalcule!",
+        "Didinium and Paramecium are a classic laboratory model of predator–prey dynamics."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_blepharisma",
+    "entityId": "ent_blepharisma",
+    "shape": "slipper",
+    "colors": {
+      "body": "#ffb8d8",
+      "accent": "#c23a84"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Blepharisma vagyok!",
+        "A Blepharisma rózsaszín csillós, mint egy apró cukorka!",
+        "A csillósok a táplálékot csillóik segítségével terelik a sejtszájba."
+      ],
+      "en": [
+        "Hi, I'm Blepharisma!",
+        "Blepharisma is a pink ciliate, like a tiny sweet!",
+        "Ciliates sweep food into the oral groove with their cilia."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_spirostomum",
+    "entityId": "ent_spirostomum",
+    "shape": "worm",
+    "colors": {
+      "body": "#c9e6d4",
+      "accent": "#4a8f6a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Spirostomum vagyok!",
+        "A Spirostomum egy hosszú, vékony egysejtű, mint egy pici féreg!",
+        "Az egysejtű csillósok közt vannak milliméteres nagyságúak is."
+      ],
+      "en": [
+        "Hi, I'm Spirostomum!",
+        "Spirostomum is a long thin single cell, like a tiny worm!",
+        "Some single-celled ciliates reach millimetre size."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_physarum",
+    "entityId": "ent_physarum",
+    "shape": "blob",
+    "colors": {
+      "body": "#ffef7a",
+      "accent": "#bda11e"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Mucilago-nyálkagomba vagyok!",
+        "A sárga nyálkagomba sok sejtmaggal egyetlen óriás sejt, és hálózatot épít!",
+        "A plazmódiumos nyálkagombák sok sejtmagot tartalmazó, nagy sejtként élnek."
+      ],
+      "en": [
+        "Hi, I'm Slime mould!",
+        "The yellow slime mould is one giant cell with many nuclei, and it builds networks!",
+        "Plasmodial slime moulds live as large cells containing many nuclei."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_dictyostelium",
+    "entityId": "ent_dictyostelium",
+    "shape": "blob",
+    "colors": {
+      "body": "#d9f2b3",
+      "accent": "#6e9b2c"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Dictyostelium vagyok!",
+        "Amikor éhes, a sok kis amőba összeáll egy nagy csapattá!",
+        "A sejtes nyálkagombák egysejtű amőbaként élnek, éhezéskor pedig aggregálódnak."
+      ],
+      "en": [
+        "Hi, I'm Dictyostelium!",
+        "When hungry, many little amoebae team up into one big crowd!",
+        "Cellular slime moulds live as single amoebae and aggregate when starved."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_arcella",
+    "entityId": "ent_arcella",
+    "shape": "disc",
+    "colors": {
+      "body": "#ffe0b3",
+      "accent": "#b9792f"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Arcella vagyok!",
+        "Az Arcella egy amőba, amely kis sapka alakú házban lakik!",
+        "Az amőboid mozgású sejtek álláb (pszeudopódium) segítségével mozognak."
+      ],
+      "en": [
+        "Hi, I'm Arcella!",
+        "Arcella is an amoeba living in a little hat-shaped house!",
+        "Amoeboid cells move using pseudopodia."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_choanoflagellate",
+    "entityId": "ent_choanoflagellate",
+    "shape": "sphere",
+    "colors": {
+      "body": "#d4e5ff",
+      "accent": "#4a6fc0"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Gallérostoros vagyok!",
+        "A gallérostoros egy kis gallérral eszi a vízből a baktériumokat!",
+        "A gallérostorosok az állatok közeli egysejtű rokonai."
+      ],
+      "en": [
+        "Hi, I'm Choanoflagellate!",
+        "A choanoflagellate catches bacteria from the water with a little collar!",
+        "Choanoflagellates are close single-celled relatives of animals."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_chlamydomonas",
+    "entityId": "ent_chlamydomonas",
+    "shape": "sphere",
+    "colors": {
+      "body": "#b6efb0",
+      "accent": "#3f9a3a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Chlamydomonas vagyok!",
+        "A Chlamydomonas egy kerek zöld úszó, két kis ostorral!",
+        "A zöldmoszatok kloroplasztiszukban fotoszintetizálnak."
+      ],
+      "en": [
+        "Hi, I'm Chlamydomonas!",
+        "Chlamydomonas is a round green swimmer with two little flagella!",
+        "Green algae photosynthesise in their chloroplasts."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_chlorella",
+    "entityId": "ent_chlorella",
+    "shape": "sphere",
+    "colors": {
+      "body": "#9fe0a0",
+      "accent": "#2f8a40"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Chlorella vagyok!",
+        "A Chlorella egy pici zöld gömb, amely a napfényből csinál táplálékot!",
+        "A fotoszintézis során a fényenergia kémiai energiává alakul, és oxigén keletkezik."
+      ],
+      "en": [
+        "Hi, I'm Chlorella!",
+        "Chlorella is a tiny green ball that makes food from sunlight!",
+        "In photosynthesis, light energy is converted to chemical energy and oxygen is released."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_closterium",
+    "entityId": "ent_closterium",
+    "shape": "bean",
+    "colors": {
+      "body": "#c5f0c0",
+      "accent": "#4f9a4a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Closterium vagyok!",
+        "A Closterium olyan, mint egy kis zöld hold a vízben!",
+        "A Zygnematophyceae a szárazföldi növények legközelebbi rokon moszatai közé tartozik."
+      ],
+      "en": [
+        "Hi, I'm Closterium!",
+        "Closterium looks like a little green moon in the water!",
+        "Zygnematophyceae are among the algae most closely related to land plants."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_emiliania_huxleyi",
+    "entityId": "ent_emiliania_huxleyi",
+    "shape": "crystal",
+    "colors": {
+      "body": "#e7f1ff",
+      "accent": "#6a8fc4"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Mészvázas moszat vagyok!",
+        "Az Emiliania pici mészlemezekből épít magának páncélt!",
+        "A kokkolitoforák kalcium-karbonát lemezeket (kokkolitokat) választanak ki."
+      ],
+      "en": [
+        "Hi, I'm Coccolithophore!",
+        "Emiliania builds an armour from tiny chalk plates!",
+        "Coccolithophores secrete calcium carbonate plates (coccoliths)."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_noctiluca",
+    "entityId": "ent_noctiluca",
+    "shape": "sphere",
+    "colors": {
+      "body": "#ffc2c2",
+      "accent": "#c0504d"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Tengeri szikra vagyok!",
+        "Éjszaka a Noctiluca kék szikrákat szór a hullámokban!",
+        "Egyes dinoflagellaták biolumineszcenciát mutatnak, ha zavarják őket."
+      ],
+      "en": [
+        "Hi, I'm Sea sparkle!",
+        "At night Noctiluca throws blue sparks in the waves!",
+        "Some dinoflagellates show bioluminescence when disturbed."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_aspergillus_niger",
+    "entityId": "ent_aspergillus_niger",
+    "shape": "cluster",
+    "colors": {
+      "body": "#c9c2b0",
+      "accent": "#5a4f3a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Fekete penészgomba vagyok!",
+        "Az Aspergillus niger fekete porral szórja a spóráit!",
+        "A fonalas gombák hifákból álló micéliumot alkotnak."
+      ],
+      "en": [
+        "Hi, I'm Black mould!",
+        "Aspergillus niger scatters its spores like black powder!",
+        "Filamentous fungi form a mycelium made of hyphae."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_trichoderma",
+    "entityId": "ent_trichoderma",
+    "shape": "tree",
+    "colors": {
+      "body": "#b8e0a8",
+      "accent": "#4c8f3c"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Trichoderma vagyok!",
+        "A Trichoderma zöld, gyorsan nő a talajban, és a farönköket falatozza!",
+        "A gombák a környezetükbe választott enzimekkel bontják le a tápanyagot, majd felszívják."
+      ],
+      "en": [
+        "Hi, I'm Trichoderma!",
+        "Trichoderma is green, grows fast in soil and nibbles logs!",
+        "Fungi digest nutrients with enzymes released into their surroundings and then absorb them."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_glomus",
+    "entityId": "ent_glomus",
+    "shape": "tree",
+    "colors": {
+      "body": "#e8d7b0",
+      "accent": "#a07a2e"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Mikorrhiza-gomba vagyok!",
+        "A Glomus a gyökér barátja: a talajból hoz ennivalót a fának, és cukrot kap!",
+        "A mikorrhiza a gombák és növényi gyökerek kölcsönösen előnyös együttélése."
+      ],
+      "en": [
+        "Hi, I'm Mycorrhizal fungus!",
+        "Glomus is a root's friend: it brings goodies from the soil to the plant and gets sugar!",
+        "Mycorrhizae are mutually beneficial associations between fungi and plant roots."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_hydra",
+    "entityId": "ent_hydra",
+    "shape": "worm",
+    "colors": {
+      "body": "#d6efb8",
+      "accent": "#6e9b34"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Hidra vagyok!",
+        "A Hidra olyan, mint egy kis csáp-koszorús cső, és újra nő, ha darabokra vágják!",
+        "A csalánozók különleges csalánsejtekkel fogják el a zsákmányt."
+      ],
+      "en": [
+        "Hi, I'm Hydra!",
+        "Hydra is a little tube with a wreath of tentacles that can regrow from pieces!",
+        "Cnidarians capture prey with specialised stinging cells."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_gastrotrich",
+    "entityId": "ent_gastrotrich",
+    "shape": "worm",
+    "colors": {
+      "body": "#e6e0f7",
+      "accent": "#7a6bb5"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Szőrösgyomrú vagyok!",
+        "A szőrösgyomrú hasán apró csillók vannak, ezzel csúszik!",
+        "A mikroszkopikus vízi állatok az üledékekben és vízinövényeken élnek."
+      ],
+      "en": [
+        "Hi, I'm Gastrotrich!",
+        "A gastrotrich glides on tiny cilia on its belly!",
+        "Microscopic aquatic animals live in sediments and on water plants."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_planarian",
+    "entityId": "ent_planarian",
+    "shape": "worm",
+    "colors": {
+      "body": "#f2e0c4",
+      "accent": "#a07a4a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Planária vagyok!",
+        "A planária egy lapos kis féreg, amely a darabjaiból újra megnő!",
+        "A laposférgek (Platyhelminthes) egyszerű, lapos testű állatok."
+      ],
+      "en": [
+        "Hi, I'm Planarian!",
+        "A planarian is a flat little worm that regrows from its pieces!",
+        "Flatworms (Platyhelminthes) are simple animals with flattened bodies."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_artemia",
+    "entityId": "ent_artemia",
+    "shape": "bug",
+    "colors": {
+      "body": "#ffd9b3",
+      "accent": "#c5782f"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Sórák vagyok!",
+        "A sórák petéi alvó magok: vízbe téve kikelnek!",
+        "A rákok az ízeltlábúak (Arthropoda) egyik csoportja."
+      ],
+      "en": [
+        "Hi, I'm Brine shrimp!",
+        "Brine shrimp eggs are sleeping seeds: add water and they hatch!",
+        "Crustaceans are a group of arthropods."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_ostracod",
+    "entityId": "ent_ostracod",
+    "shape": "bean",
+    "colors": {
+      "body": "#e8d3ff",
+      "accent": "#8a5cc4"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Kagylósrák vagyok!",
+        "A kagylósrák olyan, mint egy kis kagylóba bújt rák!",
+        "Az ízeltlábúaknak kitines külső vázuk van."
+      ],
+      "en": [
+        "Hi, I'm Seed shrimp!",
+        "An ostracod is like a little crustacean hiding in a clam shell!",
+        "Arthropods have a chitinous exoskeleton."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_harpacticoid",
+    "entityId": "ent_harpacticoid",
+    "shape": "bug",
+    "colors": {
+      "body": "#cfeaff",
+      "accent": "#4a86b0"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Harpacticoida evezőlábú rák vagyok!",
+        "Ez a pici rák az iszapban kutat, a Cyclops hasonmása!",
+        "Az evezőlábú rákok az óceánok táplálékláncának kulcsszereplői."
+      ],
+      "en": [
+        "Hi, I'm Harpacticoid copepod!",
+        "This tiny crustacean searches in the mud like a cousin of Cyclops!",
+        "Copepods are key players in ocean food webs."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_neuron",
+    "entityId": "ent_neuron",
+    "shape": "tree",
+    "colors": {
+      "body": "#ffe0a8",
+      "accent": "#c08a2a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Idegsejt vagyok!",
+        "Az idegsejt üzenetet küld, mint egy pici villanyvezeték!",
+        "Az idegsejtek akciós potenciállal és szinapszisokon át kommunikálnak."
+      ],
+      "en": [
+        "Hi, I'm Nerve cell!",
+        "A neuron sends messages like a tiny wire!",
+        "Neurons communicate by action potentials and across synapses."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_sperm_cell",
+    "entityId": "ent_sperm_cell",
+    "shape": "worm",
+    "colors": {
+      "body": "#d8e8ff",
+      "accent": "#4a72b8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Hímivarsejt vagyok!",
+        "A hímivarsejt egy pici úszó, hosszú farokkal!",
+        "A hímivarsejt haploid, és ostorral mozog."
+      ],
+      "en": [
+        "Hi, I'm Sperm cell!",
+        "A sperm cell is a tiny swimmer with a long tail!",
+        "The sperm cell is haploid and moves with a flagellum."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_egg_cell",
+    "entityId": "ent_egg_cell",
+    "shape": "sphere",
+    "colors": {
+      "body": "#fff0c2",
+      "accent": "#c49a2c"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Petesejt vagyok!",
+        "A petesejt egy nagy gömb, tele sok jó anyaggal!",
+        "A megtermékenyítéskor két haploid ivarsejt egyesül diploid zigótává."
+      ],
+      "en": [
+        "Hi, I'm Egg cell!",
+        "An egg cell is a big ball full of good things!",
+        "At fertilisation two haploid gametes fuse into a diploid zygote."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_epithelial_cell",
+    "entityId": "ent_epithelial_cell",
+    "shape": "disc",
+    "colors": {
+      "body": "#ffd6d6",
+      "accent": "#c25a5a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Hámsejt vagyok!",
+        "A hámsejtek egymás mellé állva pajzsot építenek!",
+        "A hám szoros sejtkapcsolatokkal határolja el a test belső tereit."
+      ],
+      "en": [
+        "Hi, I'm Epithelial cell!",
+        "Epithelial cells line up side by side to build a shield!",
+        "Epithelium separates body compartments through tight cell junctions."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_muscle_cell",
+    "entityId": "ent_muscle_cell",
+    "shape": "worm",
+    "colors": {
+      "body": "#ffc2c2",
+      "accent": "#b04a4a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Izomsejt vagyok!",
+        "Az izomsejt összehúzódik, és ettől mozdulsz!",
+        "Az izom-összehúzódás aktin- és miozinfilamentumok egymáson csúszásán alapul."
+      ],
+      "en": [
+        "Hi, I'm Muscle cell!",
+        "A muscle cell contracts and that is how you move!",
+        "Muscle contraction is based on actin and myosin filaments sliding past each other."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_fibroblast",
+    "entityId": "ent_fibroblast",
+    "shape": "star",
+    "colors": {
+      "body": "#ffe9c9",
+      "accent": "#c58a3a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Fibroblaszt vagyok!",
+        "A fibroblaszt építőmunkás: rostokat sző a testünkben!",
+        "A fibroblasztok kollagént termelnek a kötőszövetben."
+      ],
+      "en": [
+        "Hi, I'm Fibroblast!",
+        "A fibroblast is a builder weaving fibres in our body!",
+        "Fibroblasts produce collagen in connective tissue."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_mast_cell",
+    "entityId": "ent_mast_cell",
+    "shape": "cluster",
+    "colors": {
+      "body": "#ffd0b0",
+      "accent": "#c4642c"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Hízósejt vagyok!",
+        "A hízósejt tele van kis szemcsékkel, és vészjelzőt ad, ha baj van!",
+        "A hízósejtek hisztamint tartalmazó szemcséket bocsátanak ki."
+      ],
+      "en": [
+        "Hi, I'm Mast cell!",
+        "A mast cell is full of little granules and sounds an alarm when something is wrong!",
+        "Mast cells release granules containing histamine."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_eosinophil",
+    "entityId": "ent_eosinophil",
+    "shape": "sphere",
+    "colors": {
+      "body": "#ffbfae",
+      "accent": "#c4503a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Eozinofil granulocita vagyok!",
+        "Az eozinofil narancsvörös szemcséket hord a hátizsákjában!",
+        "Az eozinofil granulociták a fehérvérsejtek egyik típusa."
+      ],
+      "en": [
+        "Hi, I'm Eosinophil!",
+        "An eosinophil carries orange-red granules in its backpack!",
+        "Eosinophils are one type of white blood cell."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_dendritic_cell",
+    "entityId": "ent_dendritic_cell",
+    "shape": "star",
+    "colors": {
+      "body": "#e3d0ff",
+      "accent": "#7a4ac4"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Dendritikus sejt vagyok!",
+        "A dendritikus sejt csápjaival mintát vesz, és megmutatja a védősejteknek!",
+        "A dendritikus sejtek antigént mutatnak be a T-sejteknek."
+      ],
+      "en": [
+        "Hi, I'm Dendritic cell!",
+        "A dendritic cell samples with its arms and shows what it found to defenders!",
+        "Dendritic cells present antigens to T cells."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_nk_cell",
+    "entityId": "ent_nk_cell",
+    "shape": "sphere",
+    "colors": {
+      "body": "#ffc9c9",
+      "accent": "#b83a4a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Természetes ölősejt vagyok!",
+        "Az NK-sejt őrjárat: megtalálja a beteg sejteket!",
+        "Az NK-sejtek a veleszületett immunitás citotoxikus limfocitái."
+      ],
+      "en": [
+        "Hi, I'm Natural killer cell!",
+        "An NK cell is a patrol that finds sick cells!",
+        "NK cells are cytotoxic lymphocytes of innate immunity."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_guard_cell",
+    "entityId": "ent_guard_cell",
+    "shape": "bean",
+    "colors": {
+      "body": "#c8f0c0",
+      "accent": "#4f9a4a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Záró sejt vagyok!",
+        "A záró sejtek kis ajtót nyitnak, hogy a levél lélegezni tudjon!",
+        "A sztómák a levél gázcseréjét és párologtatását szabályozzák."
+      ],
+      "en": [
+        "Hi, I'm Guard cell!",
+        "Guard cells open a little door so a leaf can breathe!",
+        "Stomata regulate gas exchange and transpiration in leaves."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_root_hair_cell",
+    "entityId": "ent_root_hair_cell",
+    "shape": "worm",
+    "colors": {
+      "body": "#e5f3c8",
+      "accent": "#7a9a3a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Gyökérszőr-sejt vagyok!",
+        "A gyökérszőr kis szívószál a talajban!",
+        "A gyökérszőrök növelik a gyökér felületét a víz- és ásványianyag-felvételhez."
+      ],
+      "en": [
+        "Hi, I'm Root hair cell!",
+        "A root hair is a little drinking straw in the soil!",
+        "Root hairs increase root surface area for water and mineral uptake."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_nucleus",
+    "entityId": "ent_nucleus",
+    "shape": "sphere",
+    "colors": {
+      "body": "#d9d0ff",
+      "accent": "#6a52b8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Sejtmag vagyok!",
+        "A sejtmag a sejt agya: itt van a DNS-könyvtár!",
+        "A sejtmagot kettős membrán határolja, és a sejt DNS-ének nagy részét tartalmazza."
+      ],
+      "en": [
+        "Hi, I'm Cell nucleus!",
+        "The nucleus is the cell's brain: the DNA library is there!",
+        "The nucleus is bounded by a double membrane and holds most of the cell's DNA."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_ribosome",
+    "entityId": "ent_ribosome",
+    "shape": "cluster",
+    "colors": {
+      "body": "#ffd6a8",
+      "accent": "#c47a2a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Riboszóma vagyok!",
+        "A riboszóma egy kis gyár, amely fehérjéket készít!",
+        "A riboszóma fehérjékből és rRNS-ből áll, és fehérjét szintetizál."
+      ],
+      "en": [
+        "Hi, I'm Ribosome!",
+        "A ribosome is a tiny factory that makes proteins!",
+        "The ribosome consists of proteins and rRNA and synthesises protein."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_golgi",
+    "entityId": "ent_golgi",
+    "shape": "star",
+    "colors": {
+      "body": "#ffe6a8",
+      "accent": "#c49a2c"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Golgi-készülék vagyok!",
+        "A Golgi a sejt postahivatala: becsomagolja és elküldi a küldeményeket!",
+        "A Golgi-készülék módosítja és válogatja a fehérjéket."
+      ],
+      "en": [
+        "Hi, I'm Golgi apparatus!",
+        "The Golgi is the cell's post office: it wraps and sends parcels!",
+        "The Golgi apparatus modifies and sorts proteins."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_endoplasmic_reticulum",
+    "entityId": "ent_endoplasmic_reticulum",
+    "shape": "worm",
+    "colors": {
+      "body": "#cfe0ff",
+      "accent": "#4a6fc0"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Endoplazmatikus retikulum vagyok!",
+        "Az ER a sejt vasútja és műhelye egyben!",
+        "A durva endoplazmatikus retikulumhoz riboszómák kapcsolódnak."
+      ],
+      "en": [
+        "Hi, I'm Endoplasmic reticulum!",
+        "The ER is the cell's railway and workshop in one!",
+        "Ribosomes are attached to the rough endoplasmic reticulum."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_lysosome",
+    "entityId": "ent_lysosome",
+    "shape": "sphere",
+    "colors": {
+      "body": "#ffc9d6",
+      "accent": "#c04a6a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Lizoszóma vagyok!",
+        "A lizoszóma a sejt kukásautója és újrahasznosítója!",
+        "A lizoszómák emésztő enzimeket tartalmaznak."
+      ],
+      "en": [
+        "Hi, I'm Lysosome!",
+        "A lysosome is the cell's rubbish truck and recycler!",
+        "Lysosomes contain digestive enzymes."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_cell_membrane",
+    "entityId": "ent_cell_membrane",
+    "shape": "disc",
+    "colors": {
+      "body": "#c9efe0",
+      "accent": "#3a9a7a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Sejthártya vagyok!",
+        "A sejthártya a sejt védőbőre, kis ajtókkal!",
+        "A plazmamembrán foszfolipid kettősréteg, amely féligáteresztő."
+      ],
+      "en": [
+        "Hi, I'm Cell membrane!",
+        "The cell membrane is the cell's protective skin with little doors!",
+        "The plasma membrane is a phospholipid bilayer that is selectively permeable."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_flagellum",
+    "entityId": "ent_flagellum",
+    "shape": "worm",
+    "colors": {
+      "body": "#ffe0c9",
+      "accent": "#c4682a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Ostor vagyok!",
+        "Az ostor kis propeller vagy korbács, amivel a sejt úszik!",
+        "A bakteriális és az eukarióta ostor szerkezete és működése különbözik."
+      ],
+      "en": [
+        "Hi, I'm Flagellum!",
+        "A flagellum is a tiny propeller or whip a cell swims with!",
+        "Bacterial and eukaryotic flagella differ in structure and mechanism."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_cytoskeleton",
+    "entityId": "ent_cytoskeleton",
+    "shape": "tree",
+    "colors": {
+      "body": "#d6efcc",
+      "accent": "#5a9a4a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Sejtváz vagyok!",
+        "A sejtváz a sejt csontváza és egyben sínpályája!",
+        "Az aktinszálak, köztes filamentumok és mikrotubulusok alkotják a sejtvázat."
+      ],
+      "en": [
+        "Hi, I'm Cytoskeleton!",
+        "The cytoskeleton is the cell's skeleton and its railway tracks!",
+        "Actin filaments, intermediate filaments and microtubules make up the cytoskeleton."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_atp",
+    "entityId": "ent_atp",
+    "shape": "crystal",
+    "colors": {
+      "body": "#ffe9a0",
+      "accent": "#c4a020"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Adenozin-trifoszfát vagyok!",
+        "Az ATP a sejt kis akkumulátora!",
+        "Az ATP hidrolízise energiát szabadít fel az anyagcsere-folyamatokhoz."
+      ],
+      "en": [
+        "Hi, I'm Adenosine triphosphate!",
+        "ATP is the cell's little battery!",
+        "ATP hydrolysis releases energy for metabolic processes."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_rna",
+    "entityId": "ent_rna",
+    "shape": "helix",
+    "colors": {
+      "body": "#ffd0d0",
+      "accent": "#c04a4a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, RNS vagyok!",
+        "Az RNS a DNS levele, amit a riboszóma elolvas!",
+        "Az RNS uracilt tartalmaz, és a fehérjeszintézisben vesz részt."
+      ],
+      "en": [
+        "Hi, I'm RNA!",
+        "RNA is DNA's letter that the ribosome reads!",
+        "RNA contains uracil and takes part in protein synthesis."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_chlorophyll",
+    "entityId": "ent_chlorophyll",
+    "shape": "crystal",
+    "colors": {
+      "body": "#b8f0b0",
+      "accent": "#3a9a3a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Klorofill vagyok!",
+        "A klorofill a levelek zöld festéke, és napfényt fog!",
+        "A klorofill a vörös és kék fényt nyeli el leginkább."
+      ],
+      "en": [
+        "Hi, I'm Chlorophyll!",
+        "Chlorophyll is the leaves' green paint, and it catches sunlight!",
+        "Chlorophyll absorbs mainly red and blue light."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_hemoglobin",
+    "entityId": "ent_hemoglobin",
+    "shape": "cluster",
+    "colors": {
+      "body": "#ffb3b3",
+      "accent": "#b02a2a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Hemoglobin vagyok!",
+        "A hemoglobin a vér oxigén-taxija!",
+        "A hemoglobin négy alegységből áll, és oxigént köt a vörösvértestekben."
+      ],
+      "en": [
+        "Hi, I'm Hemoglobin!",
+        "Hemoglobin is the blood's oxygen taxi!",
+        "Hemoglobin has four subunits and binds oxygen in red blood cells."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_tobacco_mosaic_virus",
+    "entityId": "ent_tobacco_mosaic_virus",
+    "shape": "helix",
+    "colors": {
+      "body": "#cfe8c0",
+      "accent": "#5a8f3a"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Dohánymozaik-vírus vagyok!",
+        "A dohánymozaik-vírus egy pici pálca, amely a levelekre fest foltokat!",
+        "A dohánymozaik-vírus spirális szerkezetű, RNS-genomú növényi vírus."
+      ],
+      "en": [
+        "Hi, I'm Tobacco mosaic virus!",
+        "Tobacco mosaic virus is a tiny rod that paints spots on leaves!",
+        "Tobacco mosaic virus is a helical plant virus with an RNA genome."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
+  },
+  {
+    "id": "char_mimivirus",
+    "entityId": "ent_mimivirus",
+    "shape": "virus",
+    "colors": {
+      "body": "#e0d0ff",
+      "accent": "#6a4ab8"
+    },
+    "lines": {
+      "hu": [
+        "Szia, Mimivírus vagyok!",
+        "A mimivírus az óriás a vírusok között!",
+        "Az óriásvírusok részecskéje és genomja jóval nagyobb, mint a legtöbb vírusé."
+      ],
+      "en": [
+        "Hi, I'm Mimivirus!",
+        "Mimivirus is a giant among viruses!",
+        "Giant viruses have particles and genomes much larger than most viruses."
+      ]
+    },
+    "behaviourNote": {
+      "hu": "A beszéd és a tánc mesés elem; a valódi élőlény vagy molekula nem beszél.",
+      "en": "Speech and dancing are fairy-tale elements; the real organism or molecule does not talk."
+    }
   }
 ]

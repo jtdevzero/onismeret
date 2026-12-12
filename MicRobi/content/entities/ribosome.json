@@ -1,0 +1,105 @@
+{
+  "id": "ent_ribosome",
+  "slug": "ribosome",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Riboszóma",
+    "en": "Ribosome"
+  },
+  "scientificName": "Riboszóma",
+  "synonyms": {
+    "hu": [
+      "riboszóma"
+    ],
+    "en": [
+      "ribosome"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "All life"
+    },
+    {
+      "rank": "group",
+      "name": "Organelle"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-08,
+    "max": 3e-08,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "A citoplazmában vagy a durva endoplazmatikus retikulumon.",
+    "en": "In the cytoplasm or on rough endoplasmic reticulum."
+  },
+  "ecologicalRole": {
+    "hu": "Az mRNS alapján fehérjét szintetizál.",
+    "en": "It builds proteins from mRNA instructions."
+  },
+  "humanRelevance": {
+    "hu": "Minden sejtben jelen van, a fehérjegyártás gépe. Nem ad egészségügyi tanácsot.",
+    "en": "Present in every cell, the machine for protein production. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A riboszóma egy kis gyár, amely fehérjéket készít!",
+      "en": "A ribosome is a tiny factory that makes proteins!"
+    },
+    "junior": {
+      "hu": "A riboszómák az mRNS „receptjét” olvassák, és aminosavakból fehérjét építenek.",
+      "en": "Ribosomes read mRNA “recipes” and build proteins from amino acids."
+    },
+    "young": {
+      "hu": "Két alegységből áll (nagy és kis alegység); a bakteriális és az eukarióta riboszóma mérete eltér.",
+      "en": "It has two subunits (large and small); bacterial and eukaryotic ribosomes differ in size."
+    },
+    "adult": {
+      "hu": "Az mRNS alapján fehérjét szintetizál. Minden sejtben jelen van, a fehérjegyártás gépe. Nem ad egészségügyi tanácsot.",
+      "en": "It builds proteins from mRNA instructions. Present in every cell, the machine for protein production. No medical advice."
+    },
+    "expert": {
+      "hu": "A riboszóma fehérjékből és rRNS-ből áll, és fehérjét szintetizál. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "The ribosome consists of proteins and rRNA and synthesises protein. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A riboszóma fehérjékből és rRNS-ből áll, és fehérjét szintetizál.",
+        "en": "The ribosome consists of proteins and rRNA and synthesises protein."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_rna",
+    "ent_nucleus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_ribosome"
+}

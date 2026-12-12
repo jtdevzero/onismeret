@@ -1,0 +1,105 @@
+{
+  "id": "ent_chlorophyll",
+  "slug": "chlorophyll",
+  "type": "molecule",
+  "category": "molecules-dna",
+  "name": {
+    "hu": "Klorofill",
+    "en": "Chlorophyll"
+  },
+  "scientificName": "Klorofill",
+  "synonyms": {
+    "hu": [
+      "klorofill"
+    ],
+    "en": [
+      "chlorophyll"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Molecule"
+    },
+    {
+      "rank": "group",
+      "name": "Pigment"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-09,
+    "max": 2e-09,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "A növények, moszatok és cianobaktériumok fotoszintetizáló membránjaiban.",
+    "en": "In the photosynthetic membranes of plants, algae and cyanobacteria."
+  },
+  "ecologicalRole": {
+    "hu": "Elnyeli a fényt, és a fotoszintézis fényreakcióját indítja el.",
+    "en": "It absorbs light and starts the light reactions of photosynthesis."
+  },
+  "humanRelevance": {
+    "hu": "Zöld színét a vörös és kék fény elnyelése, a zöld visszaverődése adja. Nem ad egészségügyi tanácsot.",
+    "en": "Its green colour comes from absorbing red and blue light and reflecting green. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A klorofill a levelek zöld festéke, és napfényt fog!",
+      "en": "Chlorophyll is the leaves' green paint, and it catches sunlight!"
+    },
+    "junior": {
+      "hu": "A klorofill elnyeli a napfény energiáját, ezért zöld a levél.",
+      "en": "Chlorophyll absorbs the energy of sunlight, which is why leaves are green."
+    },
+    "young": {
+      "hu": "A klorofill a és b elnyelési csúcsai a kék és a vörös tartományban vannak; a zöld fényt kevésbé nyelik el.",
+      "en": "Chlorophyll a and b absorb mainly in the blue and red ranges and absorb green light less."
+    },
+    "adult": {
+      "hu": "Elnyeli a fényt, és a fotoszintézis fényreakcióját indítja el. Zöld színét a vörös és kék fény elnyelése, a zöld visszaverődése adja. Nem ad egészségügyi tanácsot.",
+      "en": "It absorbs light and starts the light reactions of photosynthesis. Its green colour comes from absorbing red and blue light and reflecting green. No medical advice."
+    },
+    "expert": {
+      "hu": "A klorofill a vörös és kék fényt nyeli el leginkább. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Chlorophyll absorbs mainly red and blue light. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A klorofill a vörös és kék fényt nyeli el leginkább.",
+        "en": "Chlorophyll absorbs mainly red and blue light."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_chloroplast",
+    "ent_chlamydomonas"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_chlorophyll"
+}

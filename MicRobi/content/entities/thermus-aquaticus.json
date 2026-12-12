@@ -1,0 +1,105 @@
+{
+  "id": "ent_thermus_aquaticus",
+  "slug": "thermus-aquaticus",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Thermus aquaticus",
+    "en": "Thermus aquaticus"
+  },
+  "scientificName": "Thermus aquaticus",
+  "synonyms": {
+    "hu": [
+      "thermus aquaticus"
+    ],
+    "en": [
+      "thermus aquaticus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "group",
+      "name": "Deinococcota"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Forró vizű források.",
+    "en": "Hot springs."
+  },
+  "ecologicalRole": {
+    "hu": "Hőtűrő baktérium; magas hőmérsékleten is működő enzimeket termel.",
+    "en": "A heat-tolerant bacterium whose enzymes keep working at high temperatures."
+  },
+  "humanRelevance": {
+    "hu": "Hőálló DNS-polimeráza a PCR módszer alapja lett. Nem ad egészségügyi tanácsot.",
+    "en": "Its heat-stable DNA polymerase became the basis of the PCR method. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Thermus forró forrásban fürdik, és a tudósok a segítségével másolják a DNS-t!",
+      "en": "Thermus bathes in hot springs, and scientists use it to copy DNA!"
+    },
+    "junior": {
+      "hu": "A Thermus aquaticus forró vízben él. Hőálló enzimét a laborokban DNS másolására használják.",
+      "en": "Thermus aquaticus lives in hot water. Labs use its heat-proof enzyme to copy DNA."
+    },
+    "young": {
+      "hu": "A Taq-polimeráz hőstabil, ezért a PCR ismételt melegítési ciklusait is kibírja.",
+      "en": "Taq polymerase is heat-stable, so it survives the repeated heating cycles of PCR."
+    },
+    "adult": {
+      "hu": "Hőtűrő baktérium; magas hőmérsékleten is működő enzimeket termel. Hőálló DNS-polimeráza a PCR módszer alapja lett. Nem ad egészségügyi tanácsot.",
+      "en": "A heat-tolerant bacterium whose enzymes keep working at high temperatures. Its heat-stable DNA polymerase became the basis of the PCR method. No medical advice."
+    },
+    "expert": {
+      "hu": "A hőálló Taq-polimeráz teszi lehetővé a PCR automatizálását. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Heat-stable Taq polymerase made PCR automation possible. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A hőálló Taq-polimeráz teszi lehetővé a PCR automatizálását.",
+        "en": "Heat-stable Taq polymerase made PCR automation possible."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_escherichia_coli",
+    "ent_dna"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_thermus_aquaticus"
+}

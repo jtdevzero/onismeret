@@ -1,0 +1,105 @@
+{
+  "id": "ent_hydra",
+  "slug": "hydra",
+  "type": "organism",
+  "category": "microscopic-animals",
+  "name": {
+    "hu": "Hidra (Hydra)",
+    "en": "Hydra"
+  },
+  "scientificName": "Hydra vulgaris",
+  "synonyms": {
+    "hu": [
+      "hidra"
+    ],
+    "en": [
+      "hydra"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia (Cnidaria)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.003,
+    "max": 0.015,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Tiszta, nyugodt édesvíz, vízinövények.",
+    "en": "Clean, calm fresh water, water plants."
+  },
+  "ecologicalRole": {
+    "hu": "Csalánsejtjeivel apró vízi állatokat fog; ragadozó.",
+    "en": "It catches tiny aquatic animals with stinging cells; a predator."
+  },
+  "humanRelevance": {
+    "hu": "Regenerációs képessége miatt a fejlődésbiológia kedvelt modellje. Nem ad egészségügyi tanácsot.",
+    "en": "Its regeneration makes it a favourite model of developmental biology. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Hidra olyan, mint egy kis csáp-koszorús cső, és újra nő, ha darabokra vágják!",
+      "en": "Hydra is a little tube with a wreath of tentacles that can regrow from pieces!"
+    },
+    "junior": {
+      "hu": "A hidra egy cső alakú állat, a szája körül csápok vannak. Sérülés után ki tud javítani magán.",
+      "en": "Hydra is a tube-shaped animal with tentacles around its mouth. After injury it can repair itself."
+    },
+    "young": {
+      "hu": "A csalánozók közé tartozik; csápjain csalánsejtek (knidociták) vannak, amelyekkel a zsákmányt bénítja.",
+      "en": "It belongs to the cnidarians; its tentacles carry stinging cells (cnidocytes) that subdue prey."
+    },
+    "adult": {
+      "hu": "Csalánsejtjeivel apró vízi állatokat fog; ragadozó. Regenerációs képessége miatt a fejlődésbiológia kedvelt modellje. Nem ad egészségügyi tanácsot.",
+      "en": "It catches tiny aquatic animals with stinging cells; a predator. Its regeneration makes it a favourite model of developmental biology. No medical advice."
+    },
+    "expert": {
+      "hu": "A csalánozók különleges csalánsejtekkel fogják el a zsákmányt. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Cnidarians capture prey with specialised stinging cells. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A csalánozók különleges csalánsejtekkel fogják el a zsákmányt.",
+        "en": "Cnidarians capture prey with specialised stinging cells."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_cyclops",
+    "ent_daphnia"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_hydra"
+}

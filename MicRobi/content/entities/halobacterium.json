@@ -1,0 +1,105 @@
+{
+  "id": "ent_halobacterium",
+  "slug": "halobacterium",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Halobacterium",
+    "en": "Halobacterium"
+  },
+  "scientificName": "Halobacterium salinarum",
+  "synonyms": {
+    "hu": [
+      "halobacterium"
+    ],
+    "en": [
+      "halobacterium"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Archaea"
+    },
+    {
+      "rank": "group",
+      "name": "Euryarchaeota"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-06,
+    "max": 5e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Nagyon sós tavak és sólepárló medencék.",
+    "en": "Very salty lakes and salt evaporation ponds."
+  },
+  "ecologicalRole": {
+    "hu": "Sós környezetben él, és bíbor színe miatt megfesti a sós medencéket.",
+    "en": "It lives in salty places and its purple pigments can colour salt ponds."
+  },
+  "humanRelevance": {
+    "hu": "Sótűrése miatt a szélsőséges környezetek kutatásában fontos. Nem ad egészségügyi tanácsot.",
+    "en": "Its salt tolerance makes it important in research on extreme environments. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Halobacterium imád sós vizet, ahol más lények nem bírnának élni!",
+      "en": "Halobacterium loves salty water where most creatures could not live!"
+    },
+    "junior": {
+      "hu": "A Halobacterium a nagyon sós tavakban él, és színes festékétől rózsaszín lehet a víz.",
+      "en": "Halobacterium lives in very salty lakes, and its pigments can turn the water pink."
+    },
+    "young": {
+      "hu": "Extrém halofil archeon; membránjában bakteriorodopszin található, amely fényenergiával protont pumpál.",
+      "en": "An extreme halophilic archaeon; its membrane holds bacteriorhodopsin, which pumps protons using light energy."
+    },
+    "adult": {
+      "hu": "Sós környezetben él, és bíbor színe miatt megfesti a sós medencéket. Sótűrése miatt a szélsőséges környezetek kutatásában fontos. Nem ad egészségügyi tanácsot.",
+      "en": "It lives in salty places and its purple pigments can colour salt ponds. Its salt tolerance makes it important in research on extreme environments. No medical advice."
+    },
+    "expert": {
+      "hu": "Az extrém halofil archeák nagyon magas sókoncentrációjú környezetben élnek. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Extreme halophilic archaea live in environments with very high salt concentrations. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az extrém halofil archeák nagyon magas sókoncentrációjú környezetben élnek.",
+        "en": "Extreme halophilic archaea live in environments with very high salt concentrations."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_methanogenic_archaea",
+    "ent_cyanobacteria"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_halobacterium"
+}

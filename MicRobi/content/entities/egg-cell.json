@@ -1,0 +1,105 @@
+{
+  "id": "ent_egg_cell",
+  "slug": "egg-cell",
+  "type": "cell",
+  "category": "body-cells",
+  "name": {
+    "hu": "Petesejt",
+    "en": "Egg cell (oocyte)"
+  },
+  "scientificName": "Petesejt",
+  "synonyms": {
+    "hu": [
+      "petesejt"
+    ],
+    "en": [
+      "egg cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0001,
+    "max": 0.00014,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Petefészekben fejlődik; a női szaporodási utakban halad.",
+    "en": "Develops in the ovary and travels through the female reproductive tract."
+  },
+  "ecologicalRole": {
+    "hu": "Az utód genetikai anyagának másik felét és az első sejtalkotókat adja.",
+    "en": "It supplies the other half of the genetic material and the first cell components."
+  },
+  "humanRelevance": {
+    "hu": "Az emberi petesejt az emberi test egyik legnagyobb sejtje. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "The human egg cell is one of the largest cells in the body. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A petesejt egy nagy gömb, tele sok jó anyaggal!",
+      "en": "An egg cell is a big ball full of good things!"
+    },
+    "junior": {
+      "hu": "A petesejt az egyik legnagyobb testi sejt; körülötte védő burok van.",
+      "en": "The egg cell is one of the largest body cells and is surrounded by a protective coat."
+    },
+    "young": {
+      "hu": "Haploid sejt, amely a megtermékenyítés után a hímivarsejttel egyesül, így diploid zigóta lesz.",
+      "en": "A haploid cell that fuses with a sperm cell at fertilisation to form a diploid zygote."
+    },
+    "adult": {
+      "hu": "Az utód genetikai anyagának másik felét és az első sejtalkotókat adja. Az emberi petesejt az emberi test egyik legnagyobb sejtje. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It supplies the other half of the genetic material and the first cell components. The human egg cell is one of the largest cells in the body. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "A megtermékenyítéskor két haploid ivarsejt egyesül diploid zigótává. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "At fertilisation two haploid gametes fuse into a diploid zygote. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A megtermékenyítéskor két haploid ivarsejt egyesül diploid zigótává.",
+        "en": "At fertilisation two haploid gametes fuse into a diploid zygote."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_sperm_cell",
+    "ent_dna"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_egg_cell"
+}

@@ -24,6 +24,18 @@ function serviceWorker() {
 export default defineConfig({
   base: './',
   plugins: [react(), serviceWorker()],
+  build: {
+    rollupOptions: {
+      output: {
+        // react rarely changes and the datasheets change often: separate files cache and update independently
+        manualChunks(id: string) {
+          if (id.includes('node_modules/react')) return 'vendor';
+          if (id.includes('/content/entities/') || id.includes('/content/characters/')) return 'datasheets';
+          return undefined;
+        },
+      },
+    },
+  },
   server: { fs: { allow: ['../..'] } },
   test: {
     environment: 'jsdom',

@@ -78,7 +78,7 @@ describe('App (vertical slice)', () => {
     render(<App storage={mem()} />);
     await user.click(screen.getByRole('link', { name: 'MicroDex' }));
     await user.selectOptions(screen.getByLabelText('Kategória'), 'viruses-phages');
-    expect(screen.getAllByRole('listitem').filter((li) => li.querySelector('a.card'))).toHaveLength(3);
+    expect(screen.getAllByRole('listitem').filter((li) => li.querySelector('a.card'))).toHaveLength(entities.filter((e) => e.category === 'viruses-phages').length);
     await user.click(screen.getByRole('link', { name: 'Összehasonlítás' }));
     expect((await screen.findByTestId('cmp-ratio')).textContent).toMatch(/↔/);
     await user.selectOptions(screen.getAllByRole('combobox')[1]!, 'ent_escherichia_coli');

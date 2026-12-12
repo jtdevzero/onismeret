@@ -1,0 +1,105 @@
+{
+  "id": "ent_tobacco_mosaic_virus",
+  "slug": "tobacco-mosaic-virus",
+  "type": "virus",
+  "category": "viruses-phages",
+  "name": {
+    "hu": "Dohánymozaik-vírus",
+    "en": "Tobacco mosaic virus"
+  },
+  "scientificName": "Tobacco mosaic virus",
+  "synonyms": {
+    "hu": [
+      "dohánymozaik-vírus"
+    ],
+    "en": [
+      "tobacco mosaic virus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Virus"
+    },
+    {
+      "rank": "group",
+      "name": "Tobamovirus"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1.8e-08,
+    "max": 3e-07,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Fertőzött növények (dohány, paradicsom és mások), mechanikai érintéssel terjed.",
+    "en": "Infected plants (tobacco, tomato and others), spread by mechanical contact."
+  },
+  "ecologicalRole": {
+    "hu": "Növényi vírus; a levelek mozaikos elszíneződését okozza.",
+    "en": "A plant virus that causes mosaic-like leaf discolouration."
+  },
+  "humanRelevance": {
+    "hu": "Az első felfedezett vírus; a vírustan történetében kulcsszerepe volt. Nem fertőz embert. Nem ad egészségügyi tanácsot.",
+    "en": "The first virus discovered and key in the history of virology. It does not infect humans. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A dohánymozaik-vírus egy pici pálca, amely a levelekre fest foltokat!",
+      "en": "Tobacco mosaic virus is a tiny rod that paints spots on leaves!"
+    },
+    "junior": {
+      "hu": "Ez a vírus csavart, pálca alakú, és a levelek foltos mintázatát okozza; a vírusokat először ennél mutatták ki.",
+      "en": "This virus is a twisted rod and causes patchy leaf patterns; viruses were first demonstrated with it."
+    },
+    "young": {
+      "hu": "Az egyszálú RNS-t spirálisan körülvevő, azonos fehérje-alegységek (kapszomerek) alkotják a héjat.",
+      "en": "Identical protein subunits (capsomeres) wrap around the single-stranded RNA in a helix."
+    },
+    "adult": {
+      "hu": "Növényi vírus; a levelek mozaikos elszíneződését okozza. Az első felfedezett vírus; a vírustan történetében kulcsszerepe volt. Nem fertőz embert. Nem ad egészségügyi tanácsot.",
+      "en": "A plant virus that causes mosaic-like leaf discolouration. The first virus discovered and key in the history of virology. It does not infect humans. No medical advice."
+    },
+    "expert": {
+      "hu": "A dohánymozaik-vírus spirális szerkezetű, RNS-genomú növényi vírus. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Tobacco mosaic virus is a helical plant virus with an RNA genome. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A dohánymozaik-vírus spirális szerkezetű, RNS-genomú növényi vírus.",
+        "en": "Tobacco mosaic virus is a helical plant virus with an RNA genome."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_bacteriophage",
+    "ent_sars_cov_2"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_tobacco_mosaic_virus"
+}

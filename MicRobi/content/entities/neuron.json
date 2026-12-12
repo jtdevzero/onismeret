@@ -1,0 +1,105 @@
+{
+  "id": "ent_neuron",
+  "slug": "neuron",
+  "type": "cell",
+  "category": "body-cells",
+  "name": {
+    "hu": "Idegsejt (neuron)",
+    "en": "Nerve cell (neuron)"
+  },
+  "scientificName": "Neuron (idegsejt)",
+  "synonyms": {
+    "hu": [
+      "idegsejt"
+    ],
+    "en": [
+      "nerve cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-06,
+    "max": 0.0001,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Idegrendszer: agy, gerincvelő, idegek.",
+    "en": "Nervous system: brain, spinal cord, nerves."
+  },
+  "ecologicalRole": {
+    "hu": "Elektromos és kémiai jelekkel továbbít információt.",
+    "en": "It passes information using electrical and chemical signals."
+  },
+  "humanRelevance": {
+    "hu": "Az emberi agy több tízmilliárd idegsejtet tartalmaz. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "The human brain contains tens of billions of neurons. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az idegsejt üzenetet küld, mint egy pici villanyvezeték!",
+      "en": "A neuron sends messages like a tiny wire!"
+    },
+    "junior": {
+      "hu": "Az idegsejtnek van sejtteste, rövid nyúlványa (dendritek) és hosszú nyúlványa (axon), amelyen a jel halad.",
+      "en": "A neuron has a cell body, short branches (dendrites) and a long branch (axon) that carries the signal."
+    },
+    "young": {
+      "hu": "A jel az axonon akciós potenciálként halad; a szinapszisokon kémiai hírvivők adják tovább.",
+      "en": "The signal travels along the axon as an action potential and is passed on at synapses by chemical messengers."
+    },
+    "adult": {
+      "hu": "Elektromos és kémiai jelekkel továbbít információt. Az emberi agy több tízmilliárd idegsejtet tartalmaz. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It passes information using electrical and chemical signals. The human brain contains tens of billions of neurons. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "Az idegsejtek akciós potenciállal és szinapszisokon át kommunikálnak. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Neurons communicate by action potentials and across synapses. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az idegsejtek akciós potenciállal és szinapszisokon át kommunikálnak.",
+        "en": "Neurons communicate by action potentials and across synapses."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_muscle_cell",
+    "ent_fibroblast"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_neuron"
+}

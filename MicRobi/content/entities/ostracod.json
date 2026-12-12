@@ -1,0 +1,105 @@
+{
+  "id": "ent_ostracod",
+  "slug": "ostracod",
+  "type": "organism",
+  "category": "tiny-arthropods",
+  "name": {
+    "hu": "Kagylósrák (Ostracoda)",
+    "en": "Seed shrimp (Ostracod)"
+  },
+  "scientificName": "Cypris",
+  "synonyms": {
+    "hu": [
+      "kagylósrák"
+    ],
+    "en": [
+      "seed shrimp"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia (Arthropoda)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0002,
+    "max": 0.002,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvíz, tenger, üledék.",
+    "en": "Fresh water, sea, sediment."
+  },
+  "ecologicalRole": {
+    "hu": "Kétvalvás pajzsba zárt kis rák, amely törmeléket és algákat fogyaszt.",
+    "en": "A small crustacean enclosed in a two-part shell that eats detritus and algae."
+  },
+  "humanRelevance": {
+    "hu": "Meszes héjuk kövületként jól megmarad, így a kőzetkor-meghatározásban hasznosak. Nem ad egészségügyi tanácsot.",
+    "en": "Their calcareous shells fossilise well, so they help to date rocks. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A kagylósrák olyan, mint egy kis kagylóba bújt rák!",
+      "en": "An ostracod is like a little crustacean hiding in a clam shell!"
+    },
+    "junior": {
+      "hu": "A kagylósrák teste két kagylószerű héj között van; a végtagjait kinyújtva úszik.",
+      "en": "An ostracod's body sits between two shell halves and it swims by extending its limbs."
+    },
+    "young": {
+      "hu": "Az ostracodák kövületként gazdagok; héjuk összetétele a régi környezetről is árulkodik.",
+      "en": "Ostracods are rich in the fossil record; their shell chemistry also reveals past environments."
+    },
+    "adult": {
+      "hu": "Kétvalvás pajzsba zárt kis rák, amely törmeléket és algákat fogyaszt. Meszes héjuk kövületként jól megmarad, így a kőzetkor-meghatározásban hasznosak. Nem ad egészségügyi tanácsot.",
+      "en": "A small crustacean enclosed in a two-part shell that eats detritus and algae. Their calcareous shells fossilise well, so they help to date rocks. No medical advice."
+    },
+    "expert": {
+      "hu": "Az ízeltlábúaknak kitines külső vázuk van. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Arthropods have a chitinous exoskeleton. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az ízeltlábúaknak kitines külső vázuk van.",
+        "en": "Arthropods have a chitinous exoskeleton."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_daphnia",
+    "ent_cyclops"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_ostracod"
+}

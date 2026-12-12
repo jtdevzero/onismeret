@@ -186,3 +186,11 @@ button[data-state="ok"] { outline: 3px solid #1b8a3a; }
 button[data-state="bad"] { outline: 3px solid #c0392b; }
 
 .fs-btn[aria-pressed] .fs-label { display: none; } /* icon-only: keeps the header on one row */
+
+/* big lists stay fast: off-screen cards are not rendered until needed */
+.cards > li { content-visibility: auto; contain-intrinsic-size: auto 170px; }
+.card { transition: transform .15s, box-shadow .15s, border-color .15s; }
+.card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover, .card:focus-visible { transform: none; } }
+
+.chip-scroll { max-height: 11rem; overflow: auto; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius); }
