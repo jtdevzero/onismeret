@@ -49,6 +49,49 @@ function rects(name,kind,s,ox,oy){
 function svg(name,kind,s,cls){return '<svg class="'+(cls||'pxi')+'" viewBox="0 0 12 12" width="'+(12*s)+'" height="'+(12*s)+'" shape-rendering="crispEdges" aria-hidden="true" focusable="false">'+rects(name,kind,1,0,0)+'</svg>'}
 function fold(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 /* jelentés szerinti ikonválasztás (a csomópont felirata és alcíme alapján) */
+/* Saját 12×12 jelek. A keretbe kerülő 7×7 jel a kis csomagon is olvasható. */
+def('robot','.....yy..... .....##..... ..########.. .#aaaaaaaa#. #cwwwwwwwwc# #cw##ww##wc# #cw##ww##wc# .#aaaaaaaa#. ..########.. ...#byyb#... ..##aaaa##.. ..#..##..#..');
+def('chat','.##########. #bbbbbbbbbb# #bwwwwwwwwb# #bwwwwwwwwb# #bw##ww##wb# #bwwwwwwwwb# #bwwwwwwwwb# #bbbbbbbbbb# .###bbb####. ...#bb#..... ...#b#...... ...##.......');
+def('ram','............ .##########. .#aaaaaaaa#. .#ccaccacc#. .#wwawwaww#. .#wwawwaww#. .#ccaccacc#. .#aaaaaaaa#. .##########. ..yy.yy.yy.. ..yy.yy.yy.. ............');
+def('window','############ #yrawwwwwww# ############ #wwwwwwwwww# #waaaaaaaww# #wwwwwwwwww# #wccccwwwww# #wwwwwwwwww# #waaaaaawww# #wwwwwwwwww# ############ ............');
+def('vector','.#.......... .#.....####. .#.......##. .#......#.#. .#.....#..#. .#....#..... .#...#...... .#..#....... .#.#........ .##......... .########### ............');
+def('phone','..########.. ..#aayyaa#.. ..#wwwwww#.. ..#wbbbbw#.. ..#wwwwww#.. ..#waaaaw#.. ..#wwwwww#.. ..#wbbwww#.. ..#wwwwww#.. ..#aaaaaa#.. ..#ccyycc#.. ..########..');
+var signs={
+ question:'3e6343060c000c',reply:'08183f7f3f1808',request:'080c7e7f7e0c08',
+ token:'7f7f0808080808',json:'1b12122412121b',task:'000103664c1800',
+ data:'7f41497f49417f',filter:'7f3e1c08080808',sum:'7f20100810207f',
+ plus:'0808087f080808',minus:'0000007f000000',stop:'41221408142241',
+ play:'2030383c383020',pause:'36363636363636',sync:'0c1e3f0841221c',
+ file:'784c467e427e7e',download:'08082a1c08007f',upload:'081c2a0808007f',
+ split:'22492214080808',target:'1c22495d49221c',percent:'63660c18306343',
+ hash:'147f14147f1414',table:'7f497f497f497f',flag:'7e42427e404040',
+ graph:'0103054911217f',calendar:'227f417f41417f',eye:'001c2249221c00',
+ cycle:'1c224141492e0f',balance:'087f2a2a77081c',pin:'1c222a221c0808'
+};
+Object.keys(signs).forEach(function(name){
+  var rows=signs[name].match(/../g).map(function(hex){
+    return '#w'+parseInt(hex,16).toString(2).padStart(7,'0').replace(/1/g,'c').replace(/0/g,'w')+'ww#';
+  });
+  I[name]=['.##########.','#ayaaaaaaaa#','#wwwwwwwwww#'].concat(rows,['#bbbbbbbbbb#','.##########.']);
+});
+var meaning=[
+ [/\b(jwt|oauth|hozzaferesi token|api.kulcs|access token|jelszo)/,'key'],
+ [/\b(token|szoresz)/,'token'],[/\b(agent|ugynok|asszisztens|robot)/,'robot'],
+ [/\b(memoria|emlek)/,'ram'],[/\b(kontextus|ablak)/,'window'],[/\b(vektor|beagyaz)/,'vector'],
+ [/\b(prompt|beszelget|chat|parbeszed)/,'chat'],[/\b(mobil|telefon|ios|android)/,'phone'],
+ [/\b(json|schema|sema)/,'json'],[/\b(valasz|response|reply)/,'reply'],
+ [/\b(kerdes|kerdez)/,'question'],[/\b(keres(es|o)|talalat|jelolt|rag\b)/,'search'],
+ [/\b(keres\b|kerest|request|hivas|meghiv)/,'request'],[/\b(feladat|teendo)/,'task'],
+ [/\b(szur|filter)/,'filter'],[/\b(osszeg|osszesit)/,'sum'],[/\b(uj |letrehoz|hozzaad)/,'plus'],
+ [/\b(torol|kivesz)/,'minus'],[/\b(tilt|elutasit|megszakit)/,'stop'],[/\b(indit|start)/,'play'],
+ [/\b(szunet|varakoz)/,'pause'],[/\b(szinkron|frissit)/,'sync'],[/\b(fajl|pdf)/,'file'],
+ [/\b(letolt|import)/,'download'],[/\b(feltolt|export)/,'upload'],[/\b(felbont|eloszt|elagaz)/,'split'],
+ [/\b(cel|elvart)/,'target'],[/%|\b(arany|szazalek)/,'percent'],[/\b(hash|azonosito)/,'hash'],
+ [/\b(tabla|excel)/,'table'],[/\b(merfoldko|jelzes)/,'flag'],[/\b(trend|noveked)/,'graph'],
+ [/\b(nap\b|datum|het\b)/,'calendar'],[/\b(megfigyel|lathat)/,'eye'],[/\b(ciklus|ismet|ujra)/,'cycle'],
+ [/\b(merleg|egyenleg)/,'balance'],[/\b(helyszin|pozicio)/,'pin'],[/\b(karbantart|muvelet)/,'gear'],
+ [/\b(adat\b|adatok|ertek|bemenet|kimenet)/,'data']
+];
 var R=[
 [/\b(kulcs|token|jelszo|titok|secret|jwt|oauth|hitelesit|belep|azonosit)/,'key'],
 [/\b(zar|titkosit|encrypt|tls|https|ssl|lock)/,'lock'],
@@ -81,13 +124,19 @@ var R=[
 [/\b(beallit|konfig|customiz|parameter|fogaskerek|folyamat|process|utemez|scheduler|job|pipeline|ci\b|cd\b|automat|futtat|motor|megoldas|mukodes)/,'gear'],
 [/\b(parancs|konzol|terminal|shell|hej|rendszer)/,'term'],
 [/\b(elosztott|halo\b|kapcsolat|topologia|csomopontok|peer)/,'net']];
+R=meaning.concat(R);
 var FB={u:'person',a:'chip',t:'gear',s:'db'};
 function iconFor(label,sub,kind){var t=fold(label),u=fold(sub);
   for(var i=0;i<R.length;i++)if(R[i][0].test(t))return R[i][1];
   for(var i=0;i<R.length;i++)if(R[i][0].test(u))return R[i][1];
-  return FB[kind]||'cube'}
+  return FB[kind]||'data'}
 var PK=[[/\b(token|kulcs|jelszo|jwt)/,'key'],[/\b(szamla|dokument|bizonylat|rendeles|ajanlat|szallitolevel)/,'doc'],[/\b(penz|fizet|befizet|kifizet|kintlev)/,'coin'],[/\b(aru|csomag|szallit|anyag|kiad|bevet)/,'box'],[/\b(jovahagy|rendben|ok\b|elfogad|igen|kesz|egyeztet|kiegyenlit|ellenorz)/,'check'],[/\b(hiba|riaszt|elutasit|tilt|blokk)/,'warn'],[/\b(kerdes|kerest|kerem|hivas|kerelem|uzenet|lekeres|lekerdez|kuld|ertesit|indit|esemeny|kattintas|belepes|bejelent|mentes|ment|igeny)/,'mail']];
-function pktIcon(label){var t=fold(label);for(var i=0;i<PK.length;i++)if(PK[i][0].test(t))return PK[i][1];return 'cube'}
+function pktIcon(label,course){
+  var t=fold(label);
+  if(/token/.test(t)&&/^(biztonsag|mcp|halozat|webbiztonsag)$/.test(course))return 'key';
+  for(var rule of meaning.concat(PK,R.slice(meaning.length)))if(rule[0].test(t))return rule[1];
+  return 'mail';
+}
 /* kurzusikon azonosító alapján */
 var CI={agent:'chip',llm:'chip',rag:'search',mcp:'plug',biztonsag:'shield',rendszer:'server',halozat:'globe',devops:'gear',felho:'cloud',algo:'stack',mlops:'chart',eletciklus:'branch',adatbazis:'db',web:'globe',kripto:'key',git:'branch',elosztott:'net',oprendszer:'term',nyelvek:'code','adatmernok':'db','gt-alapok':'chip',megbizhatosag:'clock',tervezes:'book',api:'plug',webbiztonsag:'bug','ai-gyakorlat':'chip',erp:'building','sap-alapok':'building','sap-fico':'coin','sap-mm-sd':'truck','sap-pp':'factory','sap-basis-abap':'code','sap-bevezetes':'check','sql-gyakorlat':'db',statisztika:'chart','ab-teszt':'branch',vizualizacio:'chart',idosorok:'clock','mobil-alapok':'box','offline-first':'db',push:'bell','app-teljesitmeny':'bolt',hozzaferhetoseg:'person'};
 function courseIcon(k){return CI[k.id]||'cube'}
