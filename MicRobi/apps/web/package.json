@@ -11,7 +11,8 @@
     "test:coverage": "vitest run --coverage",
     "preview": "vite preview",
     "e2e:offline": "node e2e/offline.cjs",
-    "e2e:a11y": "node e2e/a11y.cjs"
+    "e2e:a11y": "node e2e/a11y.cjs",
+    "publish:pages": "npm run build && node -e \"const fs=require('fs');fs.rmSync('../../../microbi',{recursive:true,force:true});fs.cpSync('dist','../../../microbi',{recursive:true})\""
   },
   "dependencies": {
     "react": "^19.3.1",

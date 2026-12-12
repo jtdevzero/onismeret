@@ -228,7 +228,7 @@ describe('compact navigation', () => {
     await user.click(btn);
     expect(btn).toHaveAttribute('aria-expanded', 'true');
     await user.click(screen.getByRole('link', { name: 'MicroQuest' }));
-    expect(btn).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getByRole('heading', { level: 1, name: 'MicroQuest' })).toBeInTheDocument();
+    await waitFor(() => expect(btn).toHaveAttribute('aria-expanded', 'false'));
+    expect(await screen.findByRole('heading', { level: 1, name: 'MicroQuest' })).toBeInTheDocument();
   });
 });
