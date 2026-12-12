@@ -126,7 +126,8 @@ var R=[
 [/\b(elosztott|halo\b|kapcsolat|topologia|csomopontok|peer)/,'net']];
 R=meaning.concat(R);
 var FB={u:'person',a:'chip',t:'gear',s:'db'};
-function iconFor(label,sub,kind){var t=fold(label),u=fold(sub);
+function iconFor(label,sub,kind,course){var t=fold(label),u=fold(sub);
+  if(/token/.test(t)&&/^(biztonsag|mcp|halozat|webbiztonsag)$/.test(course))return 'key';
   for(var i=0;i<R.length;i++)if(R[i][0].test(t))return R[i][1];
   for(var i=0;i<R.length;i++)if(R[i][0].test(u))return R[i][1];
   return FB[kind]||'data'}
