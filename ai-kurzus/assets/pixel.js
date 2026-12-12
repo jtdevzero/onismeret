@@ -75,6 +75,8 @@ Object.keys(signs).forEach(function(name){
   I[name]=['.##########.','#ayaaaaaaaa#','#wwwwwwwwww#'].concat(rows,['#bbbbbbbbbb#','.##########.']);
 });
 var meaning=[
+ [/^(vezerlo|specialista|kutato|ellenorzo)$/,'robot'],[/^kodolo$/,'code'],[/^kinyeres$/,'filter'],
+ [/rendszerprompt/,'chat'],[/^(beszelgetes|korabbi uzenetek)$/,'chat'],
  [/\b(jwt|oauth|hozzaferesi token|api.kulcs|access token|jelszo)/,'key'],
  [/\b(token|szoresz)/,'token'],[/\b(agent|ugynok|asszisztens|robot)/,'robot'],
  [/\b(memoria|emlek)/,'ram'],[/\b(kontextus|ablak)/,'window'],[/\b(vektor|beagyaz)/,'vector'],
@@ -139,7 +141,7 @@ function pktIcon(label,course){
   return 'mail';
 }
 /* kurzusikon azonosító alapján */
-var CI={agent:'chip',llm:'chip',rag:'search',mcp:'plug',biztonsag:'shield',rendszer:'server',halozat:'globe',devops:'gear',felho:'cloud',algo:'stack',mlops:'chart',eletciklus:'branch',adatbazis:'db',web:'globe',kripto:'key',git:'branch',elosztott:'net',oprendszer:'term',nyelvek:'code','adatmernok':'db','gt-alapok':'chip',megbizhatosag:'clock',tervezes:'book',api:'plug',webbiztonsag:'bug','ai-gyakorlat':'chip',erp:'building','sap-alapok':'building','sap-fico':'coin','sap-mm-sd':'truck','sap-pp':'factory','sap-basis-abap':'code','sap-bevezetes':'check','sql-gyakorlat':'db',statisztika:'chart','ab-teszt':'branch',vizualizacio:'chart',idosorok:'clock','mobil-alapok':'box','offline-first':'db',push:'bell','app-teljesitmeny':'bolt',hozzaferhetoseg:'person'};
+var CI={agent:'robot',llm:'chip',rag:'search',mcp:'plug',biztonsag:'shield',rendszer:'server',halozat:'globe',devops:'gear',felho:'cloud',algo:'stack',mlops:'chart',eletciklus:'branch',adatbazis:'db',web:'globe',kripto:'key',git:'branch',elosztott:'net',oprendszer:'term',nyelvek:'code','adatmernok':'db','gt-alapok':'chip',megbizhatosag:'clock',tervezes:'book',api:'plug',webbiztonsag:'bug','ai-gyakorlat':'chip',erp:'building','sap-alapok':'building','sap-fico':'coin','sap-mm-sd':'truck','sap-pp':'factory','sap-basis-abap':'code','sap-bevezetes':'check','sql-gyakorlat':'db',statisztika:'chart','ab-teszt':'branch',vizualizacio:'chart',idosorok:'clock','mobil-alapok':'phone','offline-first':'db',push:'bell','app-teljesitmeny':'bolt',hozzaferhetoseg:'person'};
 function courseIcon(k){return CI[k.id]||'cube'}
 function kindOfCourse(k){return SZ[k.szin]||'x'}
 /* pixelsarkos doboz (lépcsős sarok) */
