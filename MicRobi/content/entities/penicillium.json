@@ -1,0 +1,118 @@
+{
+  "id": "ent_penicillium",
+  "slug": "penicillium",
+  "type": "organism",
+  "category": "fungi-yeasts",
+  "name": {
+    "hu": "Ecsetpenész (Penicillium)",
+    "en": "Penicillium mould"
+  },
+  "scientificName": "Penicillium",
+  "synonyms": {
+    "hu": [
+      "ecsetpenész",
+      "penész"
+    ],
+    "en": [
+      "blue mould",
+      "Penicillium"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "kingdom",
+      "name": "Fungi"
+    },
+    {
+      "rank": "phylum",
+      "name": "Ascomycota"
+    },
+    {
+      "rank": "genus",
+      "name": "Penicillium"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-06,
+    "max": 5e-06,
+    "dimension": {
+      "hu": "spóraátmérő (konídium)",
+      "en": "spore (conidium) diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, romló élelmiszer, beltéri nedves felületek.",
+    "en": "Soil, spoiling food, damp indoor surfaces."
+  },
+  "ecologicalRole": {
+    "hu": "Lebontó (szaprotróf) gomba: szerves anyagokat bont.",
+    "en": "A decomposer (saprotroph): breaks down organic matter."
+  },
+  "humanRelevance": {
+    "hu": "A penicillin felfedezése Penicillium-penészhez köthető. Egyes fajok élelmiszert is romlanak (és némelyik sajtérlelésben hasznos). Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "The discovery of penicillin is tied to a Penicillium mould. Some species spoil food (and some help ripen cheese). This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A penész apró gomba. A régi kenyéren néha kékes-zöld foltokat csinál.",
+      "en": "Mould is a tiny fungus. On old bread it sometimes makes blue-green spots."
+    },
+    "junior": {
+      "hu": "A Penicillium egy penészgomba. Hosszú fonalakból áll, és apró spórákat ereszt a levegőbe.",
+      "en": "Penicillium is a mould. It is made of long threads and releases tiny spores into the air."
+    },
+    "young": {
+      "hu": "Fonalas (hifás) gomba; a spórák ecsetszerűen elágazó képleteken (konídiumtartókon) keletkeznek, innen a név.",
+      "en": "A filamentous (hyphal) fungus; spores form on brush-like branched structures (conidiophores), hence the name."
+    },
+    "adult": {
+      "hu": "Egyes fajok antibiotikumot (penicillin) termelnek, mások sajtérlelésben használatosak, megint mások élelmiszerromlást okoznak. Penészes élelmiszert ne fogyassz.",
+      "en": "Some species make an antibiotic (penicillin), others are used in cheese ripening, others spoil food. Do not eat mouldy food."
+    },
+    "expert": {
+      "hu": "Nagy, változatos nemzetség (Ascomycota). Az elnevezés és a fajhatárok molekuláris módszerekkel módosulnak.",
+      "en": "A large, diverse genus (Ascomycota). Naming and species boundaries are revised with molecular methods."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A penészgombák fonalas gombák, amelyek spórákkal szaporodnak.",
+        "en": "Moulds are filamentous fungi that reproduce by spores."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A penicillint egy Penicillium-penész termeli.",
+        "en": "Penicillin is produced by a Penicillium mould."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként változik; a megadott érték a spórára vonatkozik.",
+    "en": "Size varies by species; the value refers to the spore."
+  },
+  "related": [],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_penicillium"
+}

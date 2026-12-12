@@ -1,0 +1,119 @@
+{
+  "id": "ent_streptomyces",
+  "slug": "streptomyces",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Streptomyces (talajbaktérium)",
+    "en": "Streptomyces (soil bacterium)"
+  },
+  "scientificName": "Streptomyces",
+  "synonyms": {
+    "hu": [
+      "sugárgomba"
+    ],
+    "en": [
+      "actinomycete"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "phylum",
+      "name": "Actinobacteria (Actinomycetota)"
+    },
+    {
+      "rank": "genus",
+      "name": "Streptomyces"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-07,
+    "max": 1e-06,
+    "dimension": {
+      "hu": "fonal szélessége",
+      "en": "filament width"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj; a földszag egyik forrása.",
+    "en": "Soil; one source of the smell of earth."
+  },
+  "ecologicalRole": {
+    "hu": "Talajban lebontóként él, számos bioaktív anyagot termel.",
+    "en": "A soil decomposer that produces many bioactive compounds."
+  },
+  "humanRelevance": {
+    "hu": "Sok gyógyszer alapanyaga erről a csoportról ismert; gyógyszert ne készítsd magad. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Many medicines are known to come from this group; never make medicine yourself. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Streptomyces talajban élő, fonalas baktérium. A friss föld illata részben tőle van.",
+      "en": "Streptomyces is a filamentous soil bacterium. The smell of fresh earth is partly from it."
+    },
+    "junior": {
+      "hu": "A Streptomyces gombaszerű fonalakat növeszt a talajban, és spórákat képez. A földszag egyik forrása.",
+      "en": "Streptomyces grows fungus-like filaments in soil and forms spores. It is one source of earth smell."
+    },
+    "young": {
+      "hu": "Aktinomiceták közé tartozik; fonalas növekedése és spóraképzése miatt gombaszerű. Számos antibiotikum és más bioaktív anyag forrása.",
+      "en": "It is an actinomycete, fungus-like in its filamentous growth and sporulation, and a source of many antibiotics and other bioactive compounds."
+    },
+    "adult": {
+      "hu": "A geoszmin nevű vegyület okozza az eső utáni földszagot. A Streptomyces fajok a talaj anyagforgalmában is szerepet játszanak.",
+      "en": "A compound called geosmin causes the smell of earth after rain. Streptomyces species also take part in soil matter cycling."
+    },
+    "expert": {
+      "hu": "Nagy (8–10 millió bázispár), GC-gazdag lineáris genom jellemzi; a szekunder metabolit-gének fürtökben helyezkednek el.",
+      "en": "It has a large (8–10 million base pair), GC-rich linear genome; genes for secondary metabolites sit in clusters."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A baktériumok prokarióta sejtek.",
+        "en": "Bacteria are prokaryotic cells."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Egyes baktériumok antibiotikumokat termelnek.",
+        "en": "Some bacteria produce antibiotics."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret a fonal szélességét adja; a telep jóval nagyobb.",
+    "en": "Size is the filament width; the colony is much larger."
+  },
+  "related": [
+    "ent_bacillus_subtilis",
+    "ent_penicillium"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_streptomyces"
+}

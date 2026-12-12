@@ -1,0 +1,119 @@
+{
+  "id": "ent_paramecium",
+  "slug": "paramecium",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Papucsállatka (Paramecium)",
+    "en": "Paramecium"
+  },
+  "scientificName": "Paramecium",
+  "synonyms": {
+    "hu": [
+      "papucsállatka"
+    ],
+    "en": [
+      "slipper animalcule"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Ciliophora"
+    },
+    {
+      "rank": "genus",
+      "name": "Paramecium"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-05,
+    "max": 0.00033,
+    "dimension": {
+      "hu": "sejthossz",
+      "en": "cell length"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvizű tavak, tócsák, lassú folyású vizek.",
+    "en": "Freshwater ponds, puddles, slow-flowing waters."
+  },
+  "ecologicalRole": {
+    "hu": "Baktériumokkal táplálkozik, maga is táplálék apróbb ragadozóknak.",
+    "en": "Feeds on bacteria and is itself food for small predators."
+  },
+  "humanRelevance": {
+    "hu": "Ártalmatlan; iskolai mikroszkópos megfigyelések kedvelt alanya.",
+    "en": "Harmless; a favourite subject of school microscope observation."
+  },
+  "explain": {
+    "little": {
+      "hu": "A papucsállatka egy papucs alakú pici lény. Ezernyi apró szőrével úszik.",
+      "en": "A paramecium is a tiny slipper-shaped creature. It swims with thousands of tiny hairs."
+    },
+    "junior": {
+      "hu": "A Paramecium egysejtű, testét apró csillók borítják. A csillókkal úszik, és a táplálékot is a szájnyílása felé söpri.",
+      "en": "A Paramecium is single-celled and covered with tiny cilia. It swims with them and sweeps food toward its mouth groove."
+    },
+    "young": {
+      "hu": "Csillós egysejtű (Ciliophora), két típusú sejtmaggal (makro- és mikronukleusz). Összehúzékony vakuólumai kiürítik a felesleges vizet.",
+      "en": "A ciliate (Ciliophora) with two kinds of nucleus (macro- and micronucleus). Contractile vacuoles expel excess water."
+    },
+    "adult": {
+      "hu": "A csillók összehangolt hullámzása viszi előre. Kutatásokban modellként szolgál a sejtmozgás és az ioncsatornák vizsgálatához.",
+      "en": "Coordinated waves of cilia propel it. It is used as a model in studies of cell movement and ion channels."
+    },
+    "expert": {
+      "hu": "A Paramecium nemzetségnek több faja van (pl. P. caudatum, P. aurelia komplex); a méret fajonként eltér.",
+      "en": "The Paramecium genus has several species (e.g. P. caudatum, the P. aurelia complex); size differs by species."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A csillósok egysejtű eukarióták, amelyek csillókkal mozognak.",
+        "en": "Ciliates are single-celled eukaryotes that move with cilia."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A csillósoknak többnyire két típusú sejtmagjuk van.",
+        "en": "Ciliates typically have two kinds of nucleus."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként és életszakaszonként változik.",
+    "en": "Size varies by species and life stage."
+  },
+  "related": [
+    "ent_amoeba",
+    "ent_euglena"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_paramecium"
+}

@@ -1,0 +1,119 @@
+{
+  "id": "ent_radiolaria",
+  "slug": "radiolaria",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Sugárállatkák (Radiolaria)",
+    "en": "Radiolarians"
+  },
+  "scientificName": "Radiolaria",
+  "synonyms": {
+    "hu": [
+      "sugárállatkák"
+    ],
+    "en": [
+      "radiolarians"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Rhizaria"
+    },
+    {
+      "rank": "group",
+      "name": "Radiolaria"
+    }
+  ],
+  "sizeMeters": {
+    "min": 3e-05,
+    "max": 0.0003,
+    "dimension": {
+      "hu": "sejtátmérő",
+      "en": "cell diameter"
+    }
+  },
+  "habitat": {
+    "hu": "A tengeri plankton, főként a nyílt óceáni vizekben.",
+    "en": "Marine plankton, mainly in open ocean waters."
+  },
+  "ecologicalRole": {
+    "hu": "Egysejtű planktonlények, csontvázuk szilíciumból épül, és a tengerfenéken felhalmozódik.",
+    "en": "Single-celled plankton with silica skeletons that accumulate on the sea floor."
+  },
+  "humanRelevance": {
+    "hu": "A fosszilis csontvázaik fontosak a földtani korok meghatározásában. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Their fossil skeletons are important for dating geological periods. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A sugárállatkák üvegszerű, díszes csontváza olyan, mint apró csillagok vagy csipkék.",
+      "en": "The glass-like, ornate skeletons of radiolarians look like tiny stars or lace."
+    },
+    "junior": {
+      "hu": "A sugárállatkák egysejtű tengeri lények. Szilíciumdioxid-vázukon hosszú tüskék vannak.",
+      "en": "Radiolarians are single-celled marine creatures. Their silica skeleton bears long spines."
+    },
+    "young": {
+      "hu": "A sugárállatkák vázát szilícium-dioxid (kova) építi. Az elhalt vázak a tengeri üledékben felhalmozódnak, és kőzetté is válhatnak.",
+      "en": "The skeleton of radiolarians is built of silica. Dead skeletons accumulate in marine sediment and can even become rock."
+    },
+    "adult": {
+      "hu": "A fosszilis radiolária-vázak a földtörténeti korok és az őskörnyezet meghatározására is használhatók.",
+      "en": "Fossil radiolarian skeletons can be used to date geological periods and reconstruct past environments."
+    },
+    "expert": {
+      "hu": "Sok faj szimbiotikus algákat hordoz. A váz alakja nagyon változatos, a fajmeghatározás alapja.",
+      "en": "Many species carry symbiotic algae. Skeleton shape is highly varied and is the basis of identification."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A protiszták egy része szilícium-dioxid vázat épít.",
+        "en": "Some protists build skeletons of silica."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A plankton a vízben sodródó élőlényközösség.",
+        "en": "Plankton is the community of organisms drifting in water."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként változik; a tüskék nélkül mért átmérő tájékoztató.",
+    "en": "Size varies by species; the diameter without spines is indicative."
+  },
+  "related": [
+    "ent_diatoms",
+    "ent_foraminifera"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_radiolaria"
+}

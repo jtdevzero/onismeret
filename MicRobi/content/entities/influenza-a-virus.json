@@ -1,0 +1,117 @@
+{
+  "id": "ent_influenza_a_virus",
+  "slug": "influenza-a-virus",
+  "type": "virus",
+  "category": "viruses-phages",
+  "name": {
+    "hu": "Influenza A vírus",
+    "en": "Influenza A virus"
+  },
+  "scientificName": "Influenza A virus",
+  "synonyms": {
+    "hu": [
+      "influenzavírus",
+      "flu vírus"
+    ],
+    "en": [
+      "flu virus",
+      "influenza virus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "family",
+      "name": "Orthomyxoviridae"
+    },
+    {
+      "rank": "genus",
+      "name": "Alphainfluenzavirus"
+    }
+  ],
+  "sizeMeters": {
+    "min": 8e-08,
+    "max": 1.2e-07,
+    "dimension": {
+      "hu": "átmérő",
+      "en": "diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Gazdasejtekben szaporodik; emberben a légutakat fertőzi, madarakban és más állatokban is előfordul.",
+    "en": "It multiplies inside host cells; in humans it infects the airways and it also occurs in birds and other animals."
+  },
+  "ecologicalRole": {
+    "hu": "Gazdaszervezetében szaporodó vírus, önálló anyagcseréje nincs.",
+    "en": "A virus that multiplies inside its host; it has no metabolism of its own."
+  },
+  "humanRelevance": {
+    "hu": "Az influenza (flu) kórokozója. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A cause of influenza (flu). This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az influenzavírus egy aprócska csomag, amit szabad szemmel nem látni. Egyedül nem tud mozogni vagy enni.",
+      "en": "The flu virus is a tiny package you cannot see. On its own it cannot move or eat."
+    },
+    "junior": {
+      "hu": "A vírus nem sejt: nem él önállóan, a gazdasejtet használja a szaporodáshoz. Mérete kb. 100 nanométer, ezért egy fénymikroszkóp nem mutatja meg részletesen.",
+      "en": "A virus is not a cell: it cannot live on its own and uses a host cell to multiply. It is about 100 nanometres across, so an ordinary light microscope cannot show its details."
+    },
+    "young": {
+      "hu": "Burkos RNS-vírus. A felszíni fehérjék (hemagglutinin, neuraminidáz) határozzák meg az altípusokat (pl. H1N1). Ezek változása miatt kell az oltásokat időnként frissíteni.",
+      "en": "An enveloped RNA virus. Surface proteins (haemagglutinin, neuraminidase) define the subtypes (e.g. H1N1). Changes in them are why vaccines are updated from time to time."
+    },
+    "adult": {
+      "hu": "Szegmentált, negatív szálú RNS-genomú vírus. A genomszegmensek újrarendeződése (reassortáció) új altípusokat hozhat létre. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "A virus with a segmented, negative-sense RNA genome. Reassortment of genome segments can create new subtypes. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "Az Orthomyxoviridae családba tartozó, 8 szegmensű, negatív szálú RNS-vírus; az altípusokat a HA és NA antigének alapján jelölik. Méretének becslése módszerfüggő.",
+      "en": "A member of Orthomyxoviridae with an 8-segment negative-sense RNA genome; subtypes are named by HA and NA antigens. Size estimates depend on method."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A vírusok nem sejtek, és a szaporodásukhoz gazdasejtre van szükségük.",
+        "en": "Viruses are not cells and need a host cell to multiply."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az influenzavírus genetikai anyaga RNS.",
+        "en": "The genetic material of influenza virus is RNA."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret a részecske alakjától (gömb vagy fonalas) és a mérési módszertől függ.",
+    "en": "Size depends on particle shape (spherical or filamentous) and method."
+  },
+  "related": [
+    "ent_sars_cov_2",
+    "ent_bacteriophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_influenza"
+}

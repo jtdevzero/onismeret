@@ -1,0 +1,118 @@
+{
+  "id": "ent_streptococcus_thermophilus",
+  "slug": "streptococcus-thermophilus",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Joghurtbaktérium (Streptococcus thermophilus)",
+    "en": "Yoghurt bacterium (Streptococcus thermophilus)"
+  },
+  "scientificName": "Streptococcus thermophilus",
+  "synonyms": {
+    "hu": [
+      "joghurtstarter"
+    ],
+    "en": [
+      "yoghurt starter"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "phylum",
+      "name": "Firmicutes (Bacillota)"
+    },
+    {
+      "rank": "genus",
+      "name": "Streptococcus"
+    }
+  ],
+  "sizeMeters": {
+    "min": 7e-07,
+    "max": 9e-07,
+    "dimension": {
+      "hu": "sejtátmérő",
+      "en": "cell diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Tejtermékek, főként joghurt és sajt erjesztésében használt tejsavbaktérium.",
+    "en": "A lactic acid bacterium used in fermenting dairy products, mainly yoghurt and cheese."
+  },
+  "ecologicalRole": {
+    "hu": "A tej cukrát (laktózt) tejsavvá erjeszti, ettől savanyodik és sűrűsödik a tej.",
+    "en": "It ferments the milk sugar (lactose) to lactic acid, which sours and thickens the milk."
+  },
+  "humanRelevance": {
+    "hu": "Élelmiszeripari starterkultúra; nem azonos a betegséget okozó streptococcusokkal. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A food-industry starter culture; it is not the same as the disease-causing streptococci. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A joghurt apró segítői közé tartozik: tejcukrot esznek, és ettől lesz a tej savanykás.",
+      "en": "It is one of the yoghurt’s tiny helpers: it eats milk sugar, and that makes milk tangy."
+    },
+    "junior": {
+      "hu": "A joghurtban gömb alakú baktériumok élnek, láncokban. Tejcukorból tejsavat csinálnak, ettől sűrűsödik a tej.",
+      "en": "Yoghurt contains round bacteria in chains. They turn milk sugar into lactic acid, which thickens the milk."
+    },
+    "young": {
+      "hu": "Az S. thermophilus melegkedvelő, 40–45 °C körül szaporodik jól. A joghurtban gyakran Lactobacillus-fajjal együtt dolgozik, kölcsönösen segítik egymást.",
+      "en": "S. thermophilus likes warmth and grows well at around 40–45 °C. In yoghurt it often works together with a Lactobacillus species, each helping the other."
+    },
+    "adult": {
+      "hu": "Homofermentatív tejsavbaktérium; a laktózt döntően tejsavvá alakítja. A tej fehérjéi a savasodás miatt kicsapódnak, ez adja a joghurt állagát.",
+      "en": "A homofermentative lactic acid bacterium that converts lactose mainly to lactic acid. Milk proteins precipitate with the acidity, giving yoghurt its texture."
+    },
+    "expert": {
+      "hu": "Az élelmiszeripari törzsek genomjában a laktóz-hasznosítás és a tej-adaptáció jellegzetes génjei figyelhetők meg. A genusz neve megtévesztő: az ipari törzsek általában nem patogének.",
+      "en": "Food-industry strains show characteristic genes for lactose use and milk adaptation. The genus name is misleading: industrial strains are generally not pathogens."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A tejsavbaktériumok szénhidrátot erjesztenek, és tejsavat termelnek.",
+        "en": "Lactic acid bacteria ferment carbohydrates and produce lactic acid."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az erjesztést az élelmiszer-előállításban régóta használják.",
+        "en": "Fermentation has long been used in food production."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A pontos méret törzsenként kissé eltér.",
+    "en": "Exact size varies slightly by strain."
+  },
+  "related": [
+    "ent_lactobacillus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_streptococcus_thermophilus"
+}

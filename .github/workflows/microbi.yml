@@ -1,0 +1,27 @@
+name: MicRobi
+on:
+  push:
+    paths: ['MicRobi/**', '.github/workflows/microbi.yml']
+  pull_request:
+    paths: ['MicRobi/**', '.github/workflows/microbi.yml']
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: MicRobi/apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: MicRobi/apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run e2e:offline
+      - run: npm run e2e:a11y

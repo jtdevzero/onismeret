@@ -1,0 +1,118 @@
+{
+  "id": "ent_lactobacillus",
+  "slug": "lactobacillus",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Tejsavbaktérium (Lactobacillus)",
+    "en": "Lactobacillus"
+  },
+  "scientificName": "Lactobacillus",
+  "synonyms": {
+    "hu": [
+      "tejsavbaktérium"
+    ],
+    "en": [
+      "lactic acid bacteria"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "phylum",
+      "name": "Bacillota"
+    },
+    {
+      "rank": "genus",
+      "name": "Lactobacillus"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "hossz",
+      "en": "length"
+    }
+  },
+  "habitat": {
+    "hu": "Erjesztett élelmiszerek (joghurt, savanyú káposzta), a száj és a bél.",
+    "en": "Fermented foods (yoghurt, sauerkraut), the mouth and the gut."
+  },
+  "ecologicalRole": {
+    "hu": "Tejsavat termel a cukrok erjesztésével, ezzel savanyítja a környezetét.",
+    "en": "It makes lactic acid by fermenting sugars, which acidifies its surroundings."
+  },
+  "humanRelevance": {
+    "hu": "Sok faj az emberi mikrobiom része és élelmiszer-erjesztésben hasznos. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Many species are part of the human microbiome and useful in food fermentation. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A tejsavbaktériumok pici, hasznos segítők. Ők csinálják a joghurtot finomra.",
+      "en": "Lactic acid bacteria are tiny helpers. They make yoghurt tasty."
+    },
+    "junior": {
+      "hu": "A Lactobacillus pálcika alakú baktérium. A tejben lévő cukrot tejsavvá alakítja, így lesz a tejből joghurt.",
+      "en": "Lactobacillus is a rod-shaped bacterium. It turns milk sugar into lactic acid, which is how milk becomes yoghurt."
+    },
+    "young": {
+      "hu": "Gram-pozitív, tejsavat termelő baktériumok. Az erjesztés során a pH csökken, ami az élelmiszer állagát és eltarthatóságát is változtatja.",
+      "en": "Gram-positive, lactic-acid-producing bacteria. During fermentation pH falls, changing the food's texture and shelf life."
+    },
+    "adult": {
+      "hu": "A Lactobacillus nemzetséget az utóbbi években több nemzetségre bontották át, ezért a régi és az új nevek keverednek az irodalomban. Közös vonás a tejsavtermelés.",
+      "en": "The Lactobacillus genus was recently split into several genera, so old and new names mix in the literature. A shared trait is lactic acid production."
+    },
+    "expert": {
+      "hu": "Gram-pozitív, nem spórázó, fakultatív vagy aerotoleráns anaerob pálcika; homo- vagy heterofermentatív. Taxonómiája átrendezés alatt áll.",
+      "en": "Gram-positive, non-spore-forming, facultatively anaerobic or aerotolerant rods; homo- or heterofermentative. Its taxonomy is being revised."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A tejsavbaktériumok a cukrokat erjesztéssel tejsavvá alakítják.",
+        "en": "Lactic acid bacteria ferment sugars into lactic acid."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az erjesztést az élelmiszer-előállításban régóta használják.",
+        "en": "Fermentation has long been used in food production."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként változik; taxonómiai átnevezések miatt a nevek eltérhetnek.",
+    "en": "Size varies by species; names may differ due to taxonomic renaming."
+  },
+  "related": [
+    "ent_escherichia_coli"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_lactobacillus"
+}

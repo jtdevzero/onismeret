@@ -1,0 +1,116 @@
+{
+  "id": "ent_cyanobacteria",
+  "slug": "cyanobacteria",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Cianobaktériumok",
+    "en": "Cyanobacteria"
+  },
+  "scientificName": "Cyanobacteria",
+  "synonyms": {
+    "hu": [
+      "kékbaktériumok",
+      "kékzöld algák (régi név)"
+    ],
+    "en": [
+      "blue-green bacteria",
+      "blue-green algae (old name)"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "phylum",
+      "name": "Cyanobacteriota"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "sejtátmérő (jellemző)",
+      "en": "cell diameter (typical)"
+    }
+  },
+  "habitat": {
+    "hu": "Édes- és tengervíz, talaj, kőzetfelszín.",
+    "en": "Fresh and sea water, soil, rock surfaces."
+  },
+  "ecologicalRole": {
+    "hu": "Fotoszintetizálnak, oxigént termelnek; fontos elsődleges termelők.",
+    "en": "They photosynthesise and release oxygen; important primary producers."
+  },
+  "humanRelevance": {
+    "hu": "Egyes vízvirágzások toxint termelhetnek, ezért a virágzó vízzel óvatosság javasolt. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Some blooms can produce toxins, so caution around blooming water is advised. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A cianobaktériumok pici zöldeskék élőlények. A fényből „főznek” maguknak, és oxigént adnak a levegőnek.",
+      "en": "Cyanobacteria are tiny blue-green living things. They “cook” with light and give oxygen to the air."
+    },
+    "junior": {
+      "hu": "A cianobaktériumok baktériumok, de a növényekhez hasonlóan fotoszintetizálnak. Régen kékzöld algának hívták őket.",
+      "en": "Cyanobacteria are bacteria, but like plants they photosynthesise. They used to be called blue-green algae."
+    },
+    "young": {
+      "hu": "Prokarióták, amelyek oxigéntermelő fotoszintézisre képesek. A kloroplasztiszok evolúciós elmélet szerint ősi cianobaktériumokból erednek (endoszimbiózis).",
+      "en": "Prokaryotes capable of oxygenic photosynthesis. According to endosymbiotic theory, chloroplasts descend from ancient cyanobacteria."
+    },
+    "adult": {
+      "hu": "Szerepük volt a Föld légkörének oxigénnel való feldúsulásában. Egyes fajok nitrogént is megkötnek. A virágzásuk (vízvirágzás) környezeti probléma lehet.",
+      "en": "They contributed to the rise of oxygen in Earth's atmosphere. Some species also fix nitrogen. Their blooms can be an environmental problem."
+    },
+    "expert": {
+      "hu": "Rendkívül változatos csoport (egysejtű, fonalas, kolóniás). A méret fajonként több nagyságrendet fog át; a megadott tartomány csak a jellemző egysejtű alakokra vonatkozik.",
+      "en": "A highly diverse group (unicellular, filamentous, colonial). Size spans several orders of magnitude by species; the range covers typical single-celled forms only."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A cianobaktériumok oxigéntermelő fotoszintézisre képes baktériumok.",
+        "en": "Cyanobacteria are bacteria capable of oxygenic photosynthesis."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kloroplasztiszok eredetére az endoszimbiotikus elmélet ad magyarázatot.",
+        "en": "Endosymbiotic theory explains the origin of chloroplasts."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Az endoszimbiotikus eredet elfogadott tudományos elmélet, nem közvetlenül megfigyelt tény.",
+    "en": "The endosymbiotic origin is an accepted scientific theory, not a directly observed fact."
+  },
+  "related": [
+    "ent_chloroplast"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_cyanobacteria"
+}

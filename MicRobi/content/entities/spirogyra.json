@@ -1,0 +1,121 @@
+{
+  "id": "ent_spirogyra",
+  "slug": "spirogyra",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Spirogyra (fonalas zöldmoszat)",
+    "en": "Spirogyra (filamentous green alga)"
+  },
+  "scientificName": "Spirogyra",
+  "synonyms": {
+    "hu": [
+      "fonalas zöldmoszat",
+      "békanyál"
+    ],
+    "en": [
+      "pond scum",
+      "water silk"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Zöldmoszatok"
+    },
+    {
+      "rank": "genus",
+      "name": "Spirogyra"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 0.0001,
+    "dimension": {
+      "hu": "fonalszélesség",
+      "en": "filament width"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvizek, tavak, lassú folyású víz; zöld fonalas bevonat.",
+    "en": "Fresh water, ponds, slow streams; green filamentous mats."
+  },
+  "ecologicalRole": {
+    "hu": "Fotoszintetizál, oxigént ad a víznek, vízi állatok eledele.",
+    "en": "Photosynthesises, adds oxygen to the water and feeds aquatic animals."
+  },
+  "humanRelevance": {
+    "hu": "Tavakban elszaporodhat; oktatásban kedvelt mikroszkópos minta. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Can bloom in ponds; a popular microscope specimen in teaching. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Spirogyra zöld szálakból álló moszat a tóban. Mikroszkóp alatt olyan, mintha spirális zöld szalag tekeredne benne.",
+      "en": "Spirogyra is an alga of green threads in the pond. Under a microscope it looks as if a green spiral ribbon coils inside."
+    },
+    "junior": {
+      "hu": "A Spirogyra sejtjei hosszú fonalba kapcsolódnak. Minden sejtben spirálisan csavarodó kloroplasztisz látható.",
+      "en": "The cells of Spirogyra link into a long filament. In each cell a spiral chloroplast is visible."
+    },
+    "young": {
+      "hu": "A Spirogyra fonalas zöldmoszat, a kloroplasztiszok spirális szalagokként futnak végig a sejten. Ivartalanul fonaldarabolódással, ivarosan konjugációval szaporodhat.",
+      "en": "Spirogyra is a filamentous green alga whose chloroplasts run as spiral ribbons through the cell. It can reproduce asexually by filament fragmentation and sexually by conjugation."
+    },
+    "adult": {
+      "hu": "A konjugáció során két fonal sejtjei között csatorna alakul ki, és az egyik sejt tartalma átvándorol a másikba.",
+      "en": "In conjugation a channel forms between the cells of two filaments and the contents of one cell pass into the other."
+    },
+    "expert": {
+      "hu": "A méret fajok szerint változik; a fonalas szerkezet és a spirális kloroplasztisz a fajmeghatározás fontos bélyege.",
+      "en": "Size varies by species; the filamentous structure and spiral chloroplast are key identification traits."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A zöldmoszatok fotoszintetizáló eukarióták.",
+        "en": "Green algae are photosynthetic eukaryotes."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kloroplasztisz a fotoszintézis helye.",
+        "en": "The chloroplast is the site of photosynthesis."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méretadat a fonal szélességére vonatkozik, a hossz sokkal nagyobb lehet.",
+    "en": "Size refers to filament width; length can be much greater."
+  },
+  "related": [
+    "ent_chloroplast",
+    "ent_volvox"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_spirogyra"
+}

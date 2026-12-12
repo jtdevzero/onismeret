@@ -1,0 +1,267 @@
+[
+ {
+  "id": "bacteria",
+  "title": {
+   "hu": "Baktériumok és archeák",
+   "en": "Bacteria and archaea"
+  },
+  "summary": {
+   "hu": "Az élet legkisebb, mégis legsokoldalúbb szereplői.",
+   "en": "Life's smallest yet most versatile players."
+  },
+  "steps": [
+   {
+    "type": "entity",
+    "ref": "ent_escherichia_coli"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_lactobacillus"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_cyanobacteria"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_methanogenic_archaea"
+   },
+   {
+    "type": "lab",
+    "ref": "division"
+   },
+   {
+    "type": "lab",
+    "ref": "communities"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_bacillus_subtilis"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_streptococcus_thermophilus"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_bifidobacterium"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_nostoc"
+   }
+  ]
+ },
+ {
+  "id": "virus",
+  "title": {
+   "hu": "Vírusok és az immunrendszer",
+   "en": "Viruses and the immune system"
+  },
+  "summary": {
+   "hu": "Mi a vírus, és hogyan reagál a szervezet?",
+   "en": "What is a virus, and how does the body respond?"
+  },
+  "steps": [
+   {
+    "type": "entity",
+    "ref": "ent_influenza_a_virus"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_bacteriophage"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_macrophage"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_t_cell"
+   },
+   {
+    "type": "immune",
+    "ref": "0"
+   },
+   {
+    "type": "lab",
+    "ref": "hygiene"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_neutrophil"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_antibody"
+   },
+   {
+    "type": "story",
+    "ref": "story_macrophage"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_platelet"
+   }
+  ]
+ },
+ {
+  "id": "protists",
+  "title": {
+   "hu": "Egysejtűek és kis állatok",
+   "en": "Single cells and tiny animals"
+  },
+  "summary": {
+   "hu": "Vízcseppek lakói és társaik.",
+   "en": "Inhabitants of a water drop and their neighbours."
+  },
+  "steps": [
+   {
+    "type": "entity",
+    "ref": "ent_amoeba"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_paramecium"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_euglena"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_rotifer"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_tardigrade"
+   },
+   {
+    "type": "story",
+    "ref": "story_waterdrop"
+   },
+   {
+    "type": "story",
+    "ref": "story_tardigrade"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_stentor"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_daphnia"
+   },
+   {
+    "type": "story",
+    "ref": "story_daphnia"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_foraminifera"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_radiolaria"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_cyclops"
+   }
+  ]
+ },
+ {
+  "id": "cell",
+  "title": {
+   "hu": "A sejt és az örökítőanyag",
+   "en": "The cell and its genetic material"
+  },
+  "summary": {
+   "hu": "Sejtalkotók, DNS és az öröklődés alapjai.",
+   "en": "Organelles, DNA and the basics of heredity."
+  },
+  "steps": [
+   {
+    "type": "entity",
+    "ref": "ent_mitochondrion"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_chloroplast"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_dna"
+   },
+   {
+    "type": "lab",
+    "ref": "structure"
+   },
+   {
+    "type": "lab",
+    "ref": "genetics"
+   },
+   {
+    "type": "lab",
+    "ref": "osmosis"
+   },
+   {
+    "type": "story",
+    "ref": "story_dna"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_c_elegans"
+   },
+   {
+    "type": "story",
+    "ref": "story_celegans"
+   }
+  ]
+ },
+ {
+  "id": "ecology",
+  "title": {
+   "hu": "Mikrobák a természetben és a konyhában",
+   "en": "Microbes in nature and in the kitchen"
+  },
+  "summary": {
+   "hu": "Erjedés, körforgás, ökoszisztémák.",
+   "en": "Fermentation, cycles, ecosystems."
+  },
+  "steps": [
+   {
+    "type": "entity",
+    "ref": "ent_saccharomyces_cerevisiae"
+   },
+   {
+    "type": "entity",
+    "ref": "ent_penicillium"
+   },
+   {
+    "type": "lab",
+    "ref": "fermentation"
+   },
+   {
+    "type": "lab",
+    "ref": "nutrients"
+   },
+   {
+    "type": "lab",
+    "ref": "ecology"
+   },
+   {
+    "type": "lab",
+    "ref": "photosynthesis"
+   },
+   {
+    "type": "story",
+    "ref": "story_yoghurt"
+   },
+   {
+    "type": "story",
+    "ref": "story_ocean"
+   }
+  ]
+ }
+]

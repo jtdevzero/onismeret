@@ -1,0 +1,124 @@
+{
+  "id": "ent_cyclops",
+  "slug": "cyclops",
+  "type": "organism",
+  "category": "microscopic-animals",
+  "name": {
+    "hu": "Evezőlábú rák (Cyclops)",
+    "en": "Copepod (Cyclops)"
+  },
+  "scientificName": "Cyclops",
+  "synonyms": {
+    "hu": [
+      "evezőlábú rák",
+      "ciklopsz"
+    ],
+    "en": [
+      "copepod",
+      "cyclops"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "kingdom",
+      "name": "Animalia"
+    },
+    {
+      "rank": "phylum",
+      "name": "Arthropoda"
+    },
+    {
+      "rank": "subphylum",
+      "name": "Crustacea"
+    },
+    {
+      "rank": "genus",
+      "name": "Cyclops"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0005,
+    "max": 0.002,
+    "dimension": {
+      "hu": "testhossz",
+      "en": "body length"
+    }
+  },
+  "habitat": {
+    "hu": "Tavak, tócsák és lassú vizek édesvize.",
+    "en": "Fresh water of ponds, puddles and slow streams."
+  },
+  "ecologicalRole": {
+    "hu": "Apró vízi rák: algákat és kisebb állatokat eszik, a halak fontos tápláléka.",
+    "en": "A tiny aquatic crustacean: eats algae and smaller animals and is important food for fish."
+  },
+  "humanRelevance": {
+    "hu": "A vízi tápláléklánc fontos tagja; oktatási mikroszkópos minta. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "An important link of the aquatic food chain; a teaching microscope specimen. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Cyclops egy pici vízi rák, aminek egyetlen szeme van a feje közepén. Hosszú csápokkal evez a vízben.",
+      "en": "Cyclops is a tiny aquatic crustacean with a single eye in the middle of its head. It paddles through the water with long antennae."
+    },
+    "junior": {
+      "hu": "Az evezőlábú rákok a plankton fontos részei. A nőstény gyakran két petezsákot visz maga után.",
+      "en": "Copepods are an important part of plankton. The female often carries two egg sacs."
+    },
+    "young": {
+      "hu": "A Cyclops egyszemű nauplius lárvából fejlődik több vedlés során. Az evezőlábú rákok a tengeri és az édesvízi táplálékláncban kulcsszerepet játszanak.",
+      "en": "Cyclops develops from a one-eyed nauplius larva through several moults. Copepods play a key role in marine and freshwater food chains."
+    },
+    "adult": {
+      "hu": "A kisrákok a fitoplanktont és a kisebb állatokat fogyasztják, ezzel a napenergiát a halak és más ragadozók felé közvetítik.",
+      "en": "Small crustaceans eat phytoplankton and smaller animals, passing solar energy on to fish and other predators."
+    },
+    "expert": {
+      "hu": "A méret fajok és fejlődési stádiumok szerint változik. Az „egy szem” a nauplius szemfoltját jelenti, felnőttben is egyetlen középső szem látható.",
+      "en": "Size varies by species and developmental stage. The “single eye” refers to the nauplius eyespot; a single median eye is also visible in adults."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kisrákok az ízeltlábúak közé tartoznak.",
+        "en": "Small crustaceans belong to the arthropods."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A plankton a vízben sodródó élőlényközösség.",
+        "en": "Plankton is the community of organisms drifting in water."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként eltér.",
+    "en": "Size differs by species."
+  },
+  "related": [
+    "ent_daphnia"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_cyclops"
+}

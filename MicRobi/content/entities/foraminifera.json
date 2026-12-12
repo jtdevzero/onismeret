@@ -1,0 +1,118 @@
+{
+  "id": "ent_foraminifera",
+  "slug": "foraminifera",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Foraminiferák (likacsoshéjúak)",
+    "en": "Foraminifera"
+  },
+  "scientificName": "Foraminifera",
+  "synonyms": {
+    "hu": [
+      "likacsoshéjúak"
+    ],
+    "en": [
+      "forams"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Rhizaria"
+    },
+    {
+      "rank": "group",
+      "name": "Foraminifera"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0001,
+    "max": 0.002,
+    "dimension": {
+      "hu": "héjátmérő (jellemző)",
+      "en": "shell diameter (typical)"
+    }
+  },
+  "habitat": {
+    "hu": "Tengeri üledékek és a plankton; a héjuk a tengerfenéken felhalmozódik.",
+    "en": "Marine sediments and plankton; their shells accumulate on the sea floor."
+  },
+  "ecologicalRole": {
+    "hu": "Egysejtű, héjat építő tengeri élőlények, a tengeri táplálékhálózat tagjai.",
+    "en": "Single-celled, shell-building marine organisms, members of the marine food web."
+  },
+  "humanRelevance": {
+    "hu": "A héjukból a tudósok a régi éghajlatra következtetnek (őskörnyezet-kutatás). Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Scientists infer past climates from their shells (palaeoenvironment research). This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A foraminifera egy pici tengeri lény, aki szép, kamrás házat épít magának.",
+      "en": "A foraminifer is a tiny sea creature that builds itself a beautiful, chambered house."
+    },
+    "junior": {
+      "hu": "A foraminiferák egysejtűek. Kamrás héjat építenek, és vékony nyúlványokkal szerzik a táplálékot.",
+      "en": "Foraminifera are single-celled. They build chambered shells and catch food with thin extensions."
+    },
+    "young": {
+      "hu": "A héj sok fajnál kalcium-karbonátból áll. Az elpusztult héjak az üledékben megmaradnak, és évmilliókon át őrzik a múlt környezetének nyomát.",
+      "en": "In many species the shell is made of calcium carbonate. Dead shells persist in sediments and preserve traces of past environments for millions of years."
+    },
+    "adult": {
+      "hu": "A héjak kémiai összetételéből (pl. oxigénizotópok arányából) következtetni lehet a régi tengerhőmérsékletre. Ez a paleoklimatológia egyik módszere.",
+      "en": "The chemical composition of shells (for example oxygen isotope ratios) allows inferences about past sea temperatures. It is a method of palaeoclimatology."
+    },
+    "expert": {
+      "hu": "A retikulopódiumok hálós nyúlványok. Az egyes fajok kamraelrendezése a fajmeghatározás fontos bélyege.",
+      "en": "Reticulopodia are net-like extensions. The chamber arrangement of species is an important identification trait."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A protiszták nagy része egysejtű eukarióta.",
+        "en": "Most protists are single-celled eukaryotes."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A tengeri plankton fontos része a táplálékhálózatnak.",
+        "en": "Marine plankton is an important part of the food web."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A héj mérete fajonként több nagyságrendet ölel fel.",
+    "en": "Shell size varies by orders of magnitude between species."
+  },
+  "related": [
+    "ent_diatoms"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_foraminifera"
+}

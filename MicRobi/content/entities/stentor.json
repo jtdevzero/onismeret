@@ -1,0 +1,118 @@
+{
+  "id": "ent_stentor",
+  "slug": "stentor",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Trombitaállatka (Stentor)",
+    "en": "Trumpet animalcule (Stentor)"
+  },
+  "scientificName": "Stentor",
+  "synonyms": {
+    "hu": [
+      "trombitás csillós"
+    ],
+    "en": [
+      "trumpet protozoan"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Ciliophora"
+    },
+    {
+      "rank": "genus",
+      "name": "Stentor"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0005,
+    "max": 0.002,
+    "dimension": {
+      "hu": "kinyújtott testhossz",
+      "en": "extended body length"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvizek, tavak és tócsák; növényekhez tapadva vagy szabadon úszva.",
+    "en": "Fresh water, ponds and puddles; attached to plants or swimming freely."
+  },
+  "ecologicalRole": {
+    "hu": "Csillóival baktériumokat és kis egysejtűeket terel a szájnyílásába.",
+    "en": "It sweeps bacteria and small single cells into its mouth with its cilia."
+  },
+  "humanRelevance": {
+    "hu": "Tavak mikroszkopikus ragadozója; jól látható bemutató élőlény. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A microscopic predator of ponds and a good showpiece organism. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A trombitaállatka egy trombita alakú egysejtű. Ha megzavarják, összehúzódik.",
+      "en": "The trumpet animalcule is a trumpet-shaped single cell. If disturbed, it curls up."
+    },
+    "junior": {
+      "hu": "A Stentor egyetlen sejt, mégis akár milliméteres is lehet. Csillókoszorúval hajtja a táplálékot a „trombita” nyílása felé.",
+      "en": "Stentor is a single cell yet can be a millimetre long. A crown of cilia drives food toward the “trumpet” opening."
+    },
+    "young": {
+      "hu": "A Stentor óriás csillós egysejtű. A sejtje hihetetlenül jól regenerálódik: egy darabból is újra kialakulhat egy egész sejt, ha a darabban van sejtmag-anyag.",
+      "en": "Stentor is a giant ciliate. Its cell regenerates remarkably well: a fragment can rebuild a whole cell if it contains nuclear material."
+    },
+    "adult": {
+      "hu": "A Stentor makronukleusza gyöngyfüzérszerű. A sejt-regeneráció és az egysejtű viselkedés (pl. zavarásra adott választ) kutatott kérdés.",
+      "en": "The Stentor macronucleus is bead-like. Cell regeneration and single-cell behaviour (such as responses to disturbance) are studied questions."
+    },
+    "expert": {
+      "hu": "A Stentor-fajok egy része szimbiotikus zöldalgákat hordoz. A méret a kontrakciós állapottól erősen függ.",
+      "en": "Some Stentor species carry symbiotic green algae. Size depends strongly on the state of contraction."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A csillósok sejtfelszínén csillók mozgatják a vizet és a sejtet.",
+        "en": "Ciliates have cilia on the cell surface that move water and the cell."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A protiszták többsége egysejtű eukarióta.",
+        "en": "Most protists are single-celled eukaryotes."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret a megnyúlt vagy összehúzott állapottól függ.",
+    "en": "Size depends on whether the cell is stretched or contracted."
+  },
+  "related": [
+    "ent_paramecium"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_stentor"
+}
