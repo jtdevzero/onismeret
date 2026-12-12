@@ -1,0 +1,105 @@
+{
+  "id": "ent_muscle_cell",
+  "slug": "muscle-cell",
+  "type": "cell",
+  "category": "body-cells",
+  "name": {
+    "hu": "Izomsejt (izomrost)",
+    "en": "Muscle cell (muscle fibre)"
+  },
+  "scientificName": "Izomsejt (izomrost)",
+  "synonyms": {
+    "hu": [
+      "izomsejt"
+    ],
+    "en": [
+      "muscle cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 0.0001,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Vázizmok, szívizom, simaizom.",
+    "en": "Skeletal muscle, heart muscle, smooth muscle."
+  },
+  "ecologicalRole": {
+    "hu": "Összehúzódással mozgást hoz létre.",
+    "en": "It produces movement by contracting."
+  },
+  "humanRelevance": {
+    "hu": "A vázizomrost sok sejtmagot tartalmazó, hosszú sejt. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A skeletal muscle fibre is a long cell with many nuclei. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az izomsejt összehúzódik, és ettől mozdulsz!",
+      "en": "A muscle cell contracts and that is how you move!"
+    },
+    "junior": {
+      "hu": "Az izomrostban sok párhuzamos fehérjeszál van, amelyek egymáson csúszva összehúzódást okoznak.",
+      "en": "A muscle fibre holds many parallel protein threads that slide past each other to contract."
+    },
+    "young": {
+      "hu": "Az aktin- és miozinfilamentumok csúszása (csúszófilamentum-elmélet) rövidíti a szarkomereket.",
+      "en": "The sliding of actin and myosin filaments (sliding filament theory) shortens sarcomeres."
+    },
+    "adult": {
+      "hu": "Összehúzódással mozgást hoz létre. A vázizomrost sok sejtmagot tartalmazó, hosszú sejt. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It produces movement by contracting. A skeletal muscle fibre is a long cell with many nuclei. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "Az izom-összehúzódás aktin- és miozinfilamentumok egymáson csúszásán alapul. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Muscle contraction is based on actin and myosin filaments sliding past each other. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az izom-összehúzódás aktin- és miozinfilamentumok egymáson csúszásán alapul.",
+        "en": "Muscle contraction is based on actin and myosin filaments sliding past each other."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_mitochondrion",
+    "ent_neuron"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_muscle_cell"
+}

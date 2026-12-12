@@ -1,0 +1,105 @@
+{
+  "id": "ent_noctiluca",
+  "slug": "noctiluca",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Tengeri szikra (Noctiluca)",
+    "en": "Sea sparkle (Noctiluca)"
+  },
+  "scientificName": "Noctiluca scintillans",
+  "synonyms": {
+    "hu": [
+      "tengeri szikra"
+    ],
+    "en": [
+      "sea sparkle"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Dinoflagellata"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0002,
+    "max": 0.002,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Part menti tengervíz.",
+    "en": "Coastal seawater."
+  },
+  "ecologicalRole": {
+    "hu": "Nagy, gömbölyű planktonlény, amely más planktonokat fogyaszt; zavarásra kéken villan.",
+    "en": "A large, round plankton cell that eats other plankton and flashes blue when disturbed."
+  },
+  "humanRelevance": {
+    "hu": "A tengerparti éjszakai fénylés (biolumineszcencia) látványos okozója. Nem ad egészségügyi tanácsot.",
+    "en": "A spectacular cause of night-time glow (bioluminescence) on shores. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Éjszaka a Noctiluca kék szikrákat szór a hullámokban!",
+      "en": "At night Noctiluca throws blue sparks in the waves!"
+    },
+    "junior": {
+      "hu": "A Noctiluca nagy planktonsejt, mozgatásra kéken felvillan, ezért „tengeri szikrának” hívják.",
+      "en": "Noctiluca is a large plankton cell that flashes blue when disturbed, hence the name “sea sparkle”."
+    },
+    "young": {
+      "hu": "A fénykibocsátás luciferin–luciferáz reakción alapul, és a mechanikai inger indítja el.",
+      "en": "The light comes from a luciferin–luciferase reaction triggered by mechanical stimulation."
+    },
+    "adult": {
+      "hu": "Nagy, gömbölyű planktonlény, amely más planktonokat fogyaszt; zavarásra kéken villan. A tengerparti éjszakai fénylés (biolumineszcencia) látványos okozója. Nem ad egészségügyi tanácsot.",
+      "en": "A large, round plankton cell that eats other plankton and flashes blue when disturbed. A spectacular cause of night-time glow (bioluminescence) on shores. No medical advice."
+    },
+    "expert": {
+      "hu": "Egyes dinoflagellaták biolumineszcenciát mutatnak, ha zavarják őket. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Some dinoflagellates show bioluminescence when disturbed. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Egyes dinoflagellaták biolumineszcenciát mutatnak, ha zavarják őket.",
+        "en": "Some dinoflagellates show bioluminescence when disturbed."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_dinoflagellates",
+    "ent_vibrio_fischeri"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_noctiluca"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_guard_cell",
+  "slug": "guard-cell",
+  "type": "cell",
+  "category": "plant-cells-pollen",
+  "name": {
+    "hu": "Záró sejt (gázcserenyílás)",
+    "en": "Guard cell (stoma)"
+  },
+  "scientificName": "Gázcserenyílás zárósejtje",
+  "synonyms": {
+    "hu": [
+      "záró sejt"
+    ],
+    "en": [
+      "guard cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Plantae"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-05,
+    "max": 8e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Levelek és szárak felszíne.",
+    "en": "Surfaces of leaves and stems."
+  },
+  "ecologicalRole": {
+    "hu": "Pár záró sejt nyitja és zárja a gázcserenyílást (sztómát), szabályozva a gázcserét és a vízvesztést.",
+    "en": "A pair of guard cells opens and closes the stoma, regulating gas exchange and water loss."
+  },
+  "humanRelevance": {
+    "hu": "A növények vízháztartásának és a fotoszintézisnek az egyik kulcseleme. Nem ad egészségügyi tanácsot.",
+    "en": "A key part of plant water balance and photosynthesis. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A záró sejtek kis ajtót nyitnak, hogy a levél lélegezni tudjon!",
+      "en": "Guard cells open a little door so a leaf can breathe!"
+    },
+    "junior": {
+      "hu": "A levelek apró nyílásait két bab alakú záró sejt őrzi; nappal nyitva tartják, hogy bejusson a szén-dioxid.",
+      "en": "Two bean-shaped guard cells watch over tiny leaf openings; by day they keep them open so carbon dioxide can enter."
+    },
+    "young": {
+      "hu": "A záró sejtek turgorváltozásával nyílik a sztóma; zárva csökken a vízvesztés.",
+      "en": "Changes in guard-cell turgor open the stoma; closed, it reduces water loss."
+    },
+    "adult": {
+      "hu": "Pár záró sejt nyitja és zárja a gázcserenyílást (sztómát), szabályozva a gázcserét és a vízvesztést. A növények vízháztartásának és a fotoszintézisnek az egyik kulcseleme. Nem ad egészségügyi tanácsot.",
+      "en": "A pair of guard cells opens and closes the stoma, regulating gas exchange and water loss. A key part of plant water balance and photosynthesis. No medical advice."
+    },
+    "expert": {
+      "hu": "A sztómák a levél gázcseréjét és párologtatását szabályozzák. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Stomata regulate gas exchange and transpiration in leaves. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A sztómák a levél gázcseréjét és párologtatását szabályozzák.",
+        "en": "Stomata regulate gas exchange and transpiration in leaves."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_chloroplast",
+    "ent_pollen"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_guard_cell"
+}

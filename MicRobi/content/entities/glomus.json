@@ -1,0 +1,105 @@
+{
+  "id": "ent_glomus",
+  "slug": "glomus",
+  "type": "organism",
+  "category": "fungi-yeasts",
+  "name": {
+    "hu": "Mikorrhiza-gomba (Glomus)",
+    "en": "Mycorrhizal fungus (Glomus)"
+  },
+  "scientificName": "Glomus (arbuscularis mikorrhiza)",
+  "synonyms": {
+    "hu": [
+      "mikorrhiza-gomba"
+    ],
+    "en": [
+      "mycorrhizal fungus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Fungi (Glomeromycota)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 4e-05,
+    "max": 0.0004,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, a növények gyökerén belül.",
+    "en": "Soil and inside plant roots."
+  },
+  "ecologicalRole": {
+    "hu": "A gyökér sejtjeibe hatolva ásványi anyagokat, főleg foszfort juttat a növénynek, cserébe cukrot kap.",
+    "en": "It enters root cells and passes minerals, especially phosphorus, to the plant in return for sugars."
+  },
+  "humanRelevance": {
+    "hu": "A szárazföldi növények többségével él együtt; a talajegészség és a mezőgazdaság szempontjából fontos. Nem ad egészségügyi tanácsot.",
+    "en": "It partners with most land plants and matters for soil health and agriculture. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Glomus a gyökér barátja: a talajból hoz ennivalót a fának, és cukrot kap!",
+      "en": "Glomus is a root's friend: it brings goodies from the soil to the plant and gets sugar!"
+    },
+    "junior": {
+      "hu": "A mikorrhiza-gombák fonalai behálózzák a gyökeret, és vizet, ásványi anyagot visznek a növénynek.",
+      "en": "Mycorrhizal threads weave around roots and carry water and minerals to the plant."
+    },
+    "young": {
+      "hu": "Az arbuszkuláris mikorrhiza a gyökérsejtekben fa-szerű szerkezetet (arbuszkulumot) alkot, ahol az anyagcsere történik.",
+      "en": "Arbuscular mycorrhiza forms tree-like structures (arbuscules) in root cells where exchange takes place."
+    },
+    "adult": {
+      "hu": "A gyökér sejtjeibe hatolva ásványi anyagokat, főleg foszfort juttat a növénynek, cserébe cukrot kap. A szárazföldi növények többségével él együtt; a talajegészség és a mezőgazdaság szempontjából fontos. Nem ad egészségügyi tanácsot.",
+      "en": "It enters root cells and passes minerals, especially phosphorus, to the plant in return for sugars. It partners with most land plants and matters for soil health and agriculture. No medical advice."
+    },
+    "expert": {
+      "hu": "A mikorrhiza a gombák és növényi gyökerek kölcsönösen előnyös együttélése. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Mycorrhizae are mutually beneficial associations between fungi and plant roots. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A mikorrhiza a gombák és növényi gyökerek kölcsönösen előnyös együttélése.",
+        "en": "Mycorrhizae are mutually beneficial associations between fungi and plant roots."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_rhizobium",
+    "ent_trichoderma"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_glomus"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_nucleus",
+  "slug": "nucleus",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Sejtmag",
+    "en": "Cell nucleus"
+  },
+  "scientificName": "Sejtmag (nucleus)",
+  "synonyms": {
+    "hu": [
+      "sejtmag"
+    ],
+    "en": [
+      "cell nucleus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Organelle"
+    }
+  ],
+  "sizeMeters": {
+    "min": 3e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Az eukarióta sejtek belsejében.",
+    "en": "Inside eukaryotic cells."
+  },
+  "ecologicalRole": {
+    "hu": "A DNS-t tárolja és a génkifejeződést szabályozza.",
+    "en": "It stores DNA and regulates gene expression."
+  },
+  "humanRelevance": {
+    "hu": "A sejt irányítóközpontjaként szokás emlegetni. Nem ad egészségügyi tanácsot.",
+    "en": "Often described as the control centre of the cell. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A sejtmag a sejt agya: itt van a DNS-könyvtár!",
+      "en": "The nucleus is the cell's brain: the DNA library is there!"
+    },
+    "junior": {
+      "hu": "A sejtmagot kettős burok veszi körül, benne a DNS kromoszómákba csomagolva található.",
+      "en": "The nucleus is wrapped in a double envelope and holds DNA packed into chromosomes."
+    },
+    "young": {
+      "hu": "A sejtmagon belül zajlik a DNS-másolás és az átírás (transzkripció); a magpórusok szabályozzák az anyagforgalmat.",
+      "en": "DNA replication and transcription happen inside; nuclear pores control traffic."
+    },
+    "adult": {
+      "hu": "A DNS-t tárolja és a génkifejeződést szabályozza. A sejt irányítóközpontjaként szokás emlegetni. Nem ad egészségügyi tanácsot.",
+      "en": "It stores DNA and regulates gene expression. Often described as the control centre of the cell. No medical advice."
+    },
+    "expert": {
+      "hu": "A sejtmagot kettős membrán határolja, és a sejt DNS-ének nagy részét tartalmazza. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "The nucleus is bounded by a double membrane and holds most of the cell's DNA. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A sejtmagot kettős membrán határolja, és a sejt DNS-ének nagy részét tartalmazza.",
+        "en": "The nucleus is bounded by a double membrane and holds most of the cell's DNA."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_dna",
+    "ent_mitochondrion"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_nucleus"
+}

@@ -48,7 +48,7 @@ export interface Entity {
 export interface Character {
   id: string;
   entityId: string;
-  shape: 'rod' | 'bear' | 'disc' | 'blob' | 'virus' | 'slipper' | 'sphere' | 'worm' | 'chain' | 'tree' | 'helix' | 'ybody' | 'bean' | 'spiky' | 'bug' | 'star' | 'phage' | 'bell';
+  shape: 'rod' | 'bear' | 'disc' | 'blob' | 'virus' | 'slipper' | 'sphere' | 'worm' | 'chain' | 'tree' | 'helix' | 'ybody' | 'bean' | 'spiky' | 'bug' | 'star' | 'phage' | 'bell' | 'comma' | 'cluster' | 'crystal';
   colors: { body: string; accent: string };
   lines: Record<Lang, string[]>;
   behaviourNote: Bilingual;

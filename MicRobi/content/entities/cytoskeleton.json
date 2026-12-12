@@ -1,0 +1,105 @@
+{
+  "id": "ent_cytoskeleton",
+  "slug": "cytoskeleton",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Sejtváz (citoszkeleton)",
+    "en": "Cytoskeleton"
+  },
+  "scientificName": "Sejtváz (citoszkeleton)",
+  "synonyms": {
+    "hu": [
+      "sejtváz"
+    ],
+    "en": [
+      "cytoskeleton"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryotes"
+    },
+    {
+      "rank": "group",
+      "name": "Organelle"
+    }
+  ],
+  "sizeMeters": {
+    "min": 7e-09,
+    "max": 2.5e-08,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "A sejt citoplazmájában.",
+    "en": "In the cell's cytoplasm."
+  },
+  "ecologicalRole": {
+    "hu": "Fehérjeszálakból álló hálózat, amely alakot ad, és mozgást és anyagszállítást tesz lehetővé.",
+    "en": "A network of protein fibres that gives shape and enables movement and transport."
+  },
+  "humanRelevance": {
+    "hu": "A sejtváz a sejtosztódásban és a sejtek mozgásában is szerepet játszik. Nem ad egészségügyi tanácsot.",
+    "en": "The cytoskeleton also takes part in cell division and cell movement. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A sejtváz a sejt csontváza és egyben sínpályája!",
+      "en": "The cytoskeleton is the cell's skeleton and its railway tracks!"
+    },
+    "junior": {
+      "hu": "A sejtváz aktinszálakból, köztes filamentumokból és mikrotubulusokból áll.",
+      "en": "The cytoskeleton is made of actin filaments, intermediate filaments and microtubules."
+    },
+    "young": {
+      "hu": "A mikrotubulusok mentén motorfehérjék szállítanak; az aktin a sejt alakjának változtatásában és a mozgásban játszik szerepet.",
+      "en": "Motor proteins carry cargo along microtubules, and actin drives shape changes and movement."
+    },
+    "adult": {
+      "hu": "Fehérjeszálakból álló hálózat, amely alakot ad, és mozgást és anyagszállítást tesz lehetővé. A sejtváz a sejtosztódásban és a sejtek mozgásában is szerepet játszik. Nem ad egészségügyi tanácsot.",
+      "en": "A network of protein fibres that gives shape and enables movement and transport. The cytoskeleton also takes part in cell division and cell movement. No medical advice."
+    },
+    "expert": {
+      "hu": "Az aktinszálak, köztes filamentumok és mikrotubulusok alkotják a sejtvázat. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Actin filaments, intermediate filaments and microtubules make up the cytoskeleton. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az aktinszálak, köztes filamentumok és mikrotubulusok alkotják a sejtvázat.",
+        "en": "Actin filaments, intermediate filaments and microtubules make up the cytoskeleton."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_nucleus",
+    "ent_muscle_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_cytoskeleton"
+}

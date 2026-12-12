@@ -11,7 +11,7 @@ Ez **nem a teljes termék**: a mester-prompt számos része (backend, tartalomcs
 Elkészült és működik (`apps/web`):
 
 - HU/EN váltás; Wonder, Science és Nexus téma; világos/sötét/automatikus mód; `prefers-reduced-motion` támogatás
-- MicroDex: 44 adatlap, kategóriaszűrő, keresés (szinonima, elgépeléstűrés), korosztályi szövegek, források, felolvasás, kedvencek; összehasonlító nézet
+- MicroDex: 100 adatlap, kategóriaszűrő, keresés (szinonima, elgépeléstűrés), korosztályi szövegek, források, felolvasás, kedvencek; összehasonlító nézet
 - MicroZoo: 44 interaktív SVG-karakter (18 testforma), 7 animációs állapot, mesés elemek jelölése
 - MicroZoom (méretskála), MicroScope (virtuális fénymikroszkóp, 4 mód, Rayleigh-felbontás)
 - MicroLab: 15 téma absztrakt modellekkel (diffúzió, ozmózis, fotoszintézis, ragadozó–zsákmány, genetika, sejtosztódás, sejtszerkezet, fermentáció, kézhigiénia, szelekció, diverzitás, tápanyagkörforgás, kristályképződés)
@@ -27,7 +27,7 @@ Elkészült és működik (`apps/web`):
 cd MicRobi/apps/web
 npm ci
 npm run dev          # fejlesztői szerver
-npm test             # 135 teszt
+npm test             # 191 teszt
 npm run test:coverage
 npm run typecheck
 npm run e2e:offline  # böngészős offline teszt (build + Playwright kell)

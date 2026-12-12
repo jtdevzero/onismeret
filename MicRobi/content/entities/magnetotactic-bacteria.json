@@ -1,0 +1,105 @@
+{
+  "id": "ent_magnetotactic_bacteria",
+  "slug": "magnetotactic-bacteria",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Mágneses baktériumok",
+    "en": "Magnetotactic bacteria"
+  },
+  "scientificName": "Magnetospirillum",
+  "synonyms": {
+    "hu": [
+      "mágneses baktériumok"
+    ],
+    "en": [
+      "magnetotactic bacteria"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "group",
+      "name": "Proteobacteria"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-06,
+    "max": 5e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Tavak és tengerek üledéke, vízoszlop alsó rétege.",
+    "en": "Sediments of lakes and seas, the lower water column."
+  },
+  "ecologicalRole": {
+    "hu": "Magnetoszómáknak nevezett kis mágneskristály-láncot hordoznak, amely a mágneses tér mentén tájékoztatja őket.",
+    "en": "They carry chains of tiny magnetic crystals called magnetosomes that orient them along magnetic field lines."
+  },
+  "humanRelevance": {
+    "hu": "Nanotechnológiai és orientációs kutatások tárgya. Nem ad egészségügyi tanácsot.",
+    "en": "A subject of nanotechnology and orientation research. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Ezek a baktériumok pici iránytűt hordanak magukban!",
+      "en": "These bacteria carry a tiny compass inside!"
+    },
+    "junior": {
+      "hu": "A mágneses baktériumok belsejében kis mágneskristályok vannak, amelyek segítségével a Föld mágneses terében tájékozódnak.",
+      "en": "Magnetotactic bacteria hold small magnet crystals that help them orient in Earth's magnetic field."
+    },
+    "young": {
+      "hu": "A magnetoszómák membránnal körülvett magnetit- vagy greigitkristályok; segítségükkel a sejt a mélyebb, oxigénszegény zóna felé úszik.",
+      "en": "Magnetosomes are membrane-wrapped magnetite or greigite crystals; they help the cell swim toward deeper, low-oxygen zones."
+    },
+    "adult": {
+      "hu": "Magnetoszómáknak nevezett kis mágneskristály-láncot hordoznak, amely a mágneses tér mentén tájékoztatja őket. Nanotechnológiai és orientációs kutatások tárgya. Nem ad egészségügyi tanácsot.",
+      "en": "They carry chains of tiny magnetic crystals called magnetosomes that orient them along magnetic field lines. A subject of nanotechnology and orientation research. No medical advice."
+    },
+    "expert": {
+      "hu": "A magnetotaktikus baktériumok magnetoszómákkal érzékelik a mágneses teret. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Magnetotactic bacteria sense magnetic fields using magnetosomes. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A magnetotaktikus baktériumok magnetoszómákkal érzékelik a mágneses teret.",
+        "en": "Magnetotactic bacteria sense magnetic fields using magnetosomes."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_escherichia_coli",
+    "ent_diatoms"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_magnetotactic_bacteria"
+}

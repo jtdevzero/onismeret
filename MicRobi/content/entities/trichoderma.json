@@ -1,0 +1,105 @@
+{
+  "id": "ent_trichoderma",
+  "slug": "trichoderma",
+  "type": "organism",
+  "category": "fungi-yeasts",
+  "name": {
+    "hu": "Trichoderma",
+    "en": "Trichoderma"
+  },
+  "scientificName": "Trichoderma harzianum",
+  "synonyms": {
+    "hu": [
+      "trichoderma"
+    ],
+    "en": [
+      "trichoderma"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Fungi (Ascomycota)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, gyökérzóna, korhadó fa.",
+    "en": "Soil, root zone, decaying wood."
+  },
+  "ecologicalRole": {
+    "hu": "Gyorsan növő talajgomba, amely növényi anyagot bont, és más gombák ellen versenyez.",
+    "en": "A fast-growing soil fungus that breaks down plant matter and competes with other fungi."
+  },
+  "humanRelevance": {
+    "hu": "A mezőgazdaságban a természetes növényvédelem egyik kutatott szervezete. Nem ad egészségügyi tanácsot.",
+    "en": "A researched organism for natural crop protection in agriculture. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Trichoderma zöld, gyorsan nő a talajban, és a farönköket falatozza!",
+      "en": "Trichoderma is green, grows fast in soil and nibbles logs!"
+    },
+    "junior": {
+      "hu": "A Trichoderma zöld talajgomba. Gyorsan nő, enzimekkel lebontja a növényi maradékokat.",
+      "en": "Trichoderma is a green soil fungus. It grows fast and breaks down plant remains with enzymes."
+    },
+    "young": {
+      "hu": "Cellulázokat termel, ezért ipari enzimek forrása; egyes fajok más gombák növekedését is gátolják.",
+      "en": "It makes cellulases, so it is a source of industrial enzymes, and some species inhibit other fungi."
+    },
+    "adult": {
+      "hu": "Gyorsan növő talajgomba, amely növényi anyagot bont, és más gombák ellen versenyez. A mezőgazdaságban a természetes növényvédelem egyik kutatott szervezete. Nem ad egészségügyi tanácsot.",
+      "en": "A fast-growing soil fungus that breaks down plant matter and competes with other fungi. A researched organism for natural crop protection in agriculture. No medical advice."
+    },
+    "expert": {
+      "hu": "A gombák a környezetükbe választott enzimekkel bontják le a tápanyagot, majd felszívják. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Fungi digest nutrients with enzymes released into their surroundings and then absorb them. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A gombák a környezetükbe választott enzimekkel bontják le a tápanyagot, majd felszívják.",
+        "en": "Fungi digest nutrients with enzymes released into their surroundings and then absorb them."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_penicillium",
+    "ent_glomus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_trichoderma"
+}

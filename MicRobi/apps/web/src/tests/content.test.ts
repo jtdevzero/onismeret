@@ -7,7 +7,7 @@ const ages = ['little', 'junior', 'young', 'adult', 'expert'] as const;
 describe('content integrity', () => {
   it('has the expected entities, slice entities included', () => {
     const slugs = entities.map((e) => e.slug);
-    expect(entities.length).toBeGreaterThanOrEqual(24);
+    expect(entities.length).toBeGreaterThanOrEqual(100);
     for (const s of ['escherichia-coli', 'red-blood-cell', 'tardigrade']) expect(slugs).toContain(s);
     expect(new Set(slugs).size).toBe(slugs.length);
   });

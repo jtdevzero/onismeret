@@ -1,0 +1,105 @@
+{
+  "id": "ent_fibroblast",
+  "slug": "fibroblast",
+  "type": "cell",
+  "category": "body-cells",
+  "name": {
+    "hu": "Fibroblaszt",
+    "en": "Fibroblast"
+  },
+  "scientificName": "Fibroblaszt",
+  "synonyms": {
+    "hu": [
+      "fibroblaszt"
+    ],
+    "en": [
+      "fibroblast"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 5e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Kötőszövet, bőr.",
+    "en": "Connective tissue, skin."
+  },
+  "ecologicalRole": {
+    "hu": "Kollagént és más rostokat termel, amelyek a szövetek szilárdságát adják.",
+    "en": "It makes collagen and other fibres that give tissues strength."
+  },
+  "humanRelevance": {
+    "hu": "A sebgyógyulásban betöltött szerepe miatt jól ismert sejttípus. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A well-known cell type for its role in wound repair. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A fibroblaszt építőmunkás: rostokat sző a testünkben!",
+      "en": "A fibroblast is a builder weaving fibres in our body!"
+    },
+    "junior": {
+      "hu": "A fibroblaszt orsó alakú, és kollagént gyárt, amely összetartja a bőrt és a kötőszövetet.",
+      "en": "A fibroblast is spindle-shaped and makes collagen that holds skin and connective tissue together."
+    },
+    "young": {
+      "hu": "A fibroblasztok az extracelluláris mátrix fő termelői; sérüléskor szaporodnak és hegszövetet építenek.",
+      "en": "Fibroblasts are the main producers of extracellular matrix; after injury they multiply and build scar tissue."
+    },
+    "adult": {
+      "hu": "Kollagént és más rostokat termel, amelyek a szövetek szilárdságát adják. A sebgyógyulásban betöltött szerepe miatt jól ismert sejttípus. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It makes collagen and other fibres that give tissues strength. A well-known cell type for its role in wound repair. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "A fibroblasztok kollagént termelnek a kötőszövetben. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Fibroblasts produce collagen in connective tissue. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A fibroblasztok kollagént termelnek a kötőszövetben.",
+        "en": "Fibroblasts produce collagen in connective tissue."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_epithelial_cell",
+    "ent_macrophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_fibroblast"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_rhizobium",
+  "slug": "rhizobium",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Rhizobium",
+    "en": "Rhizobium"
+  },
+  "scientificName": "Rhizobium leguminosarum",
+  "synonyms": {
+    "hu": [
+      "rhizobium"
+    ],
+    "en": [
+      "rhizobium"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "group",
+      "name": "Proteobacteria"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-07,
+    "max": 3e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, pillangósvirágú növények gyökérgumói.",
+    "en": "Soil and the root nodules of legumes."
+  },
+  "ecologicalRole": {
+    "hu": "A gyökérgumókban a levegő nitrogénjét a növény számára felvehető formává alakítja.",
+    "en": "In root nodules it converts nitrogen from the air into a form plants can use."
+  },
+  "humanRelevance": {
+    "hu": "A műtrágya-igény csökkentésében van szerepe a mezőgazdaságban. Nem ad egészségügyi tanácsot.",
+    "en": "It helps reduce fertiliser needs in agriculture. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Rhizobium pici barát a babnövények gyökerén: levegőből csinál ennivalót a növénynek!",
+      "en": "Rhizobium is a tiny friend on bean roots: it turns air into food for the plant!"
+    },
+    "junior": {
+      "hu": "A Rhizobium a gyökéren kis gumókat hoz létre, és itt nitrogént köt meg a növénynek.",
+      "en": "Rhizobium makes little nodules on roots and captures nitrogen for the plant."
+    },
+    "young": {
+      "hu": "A gyökérgumóban nitrogenáz enzimmel redukálja a légköri nitrogént ammóniává; cserébe szerves anyagot kap a növénytől.",
+      "en": "In root nodules it reduces atmospheric nitrogen to ammonia with the enzyme nitrogenase and receives organic compounds from the plant."
+    },
+    "adult": {
+      "hu": "A gyökérgumókban a levegő nitrogénjét a növény számára felvehető formává alakítja. A műtrágya-igény csökkentésében van szerepe a mezőgazdaságban. Nem ad egészségügyi tanácsot.",
+      "en": "In root nodules it converts nitrogen from the air into a form plants can use. It helps reduce fertiliser needs in agriculture. No medical advice."
+    },
+    "expert": {
+      "hu": "A gyökérgumó-baktériumok szimbiózisban kötik meg a légköri nitrogént a pillangósvirágú növényeknek. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Root-nodule bacteria fix atmospheric nitrogen in symbiosis with legume plants. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A gyökérgumó-baktériumok szimbiózisban kötik meg a légköri nitrogént a pillangósvirágú növényeknek.",
+        "en": "Root-nodule bacteria fix atmospheric nitrogen in symbiosis with legume plants."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_escherichia_coli",
+    "ent_bacillus_subtilis"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_rhizobium"
+}

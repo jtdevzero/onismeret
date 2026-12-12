@@ -1,0 +1,105 @@
+{
+  "id": "ent_harpacticoid",
+  "slug": "harpacticoid",
+  "type": "organism",
+  "category": "tiny-arthropods",
+  "name": {
+    "hu": "Harpacticoida evezőlábú rák",
+    "en": "Harpacticoid copepod"
+  },
+  "scientificName": "Harpacticoida",
+  "synonyms": {
+    "hu": [
+      "harpacticoida evezőlábú rák"
+    ],
+    "en": [
+      "harpacticoid copepod"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia (Arthropoda)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0003,
+    "max": 0.002,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Tengerfenék üledéke, tavi iszap, moha.",
+    "en": "Marine sediment, lake mud, moss."
+  },
+  "ecologicalRole": {
+    "hu": "Üledéken élő apró rák, amely algákat és baktériumokat fogyaszt.",
+    "en": "A small sediment-living crustacean that eats algae and bacteria."
+  },
+  "humanRelevance": {
+    "hu": "A tengerfenéki tápláléklánc fontos tagja; halak lárváinak eleségéül szolgál. Nem ad egészségügyi tanácsot.",
+    "en": "An important part of seabed food webs; it feeds fish larvae. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Ez a pici rák az iszapban kutat, a Cyclops hasonmása!",
+      "en": "This tiny crustacean searches in the mud like a cousin of Cyclops!"
+    },
+    "junior": {
+      "hu": "A harpacticoida karcsú testű, az üledék felszínén mászik, és kis rovarszerű csápokat visel.",
+      "en": "A harpacticoid is slender, crawls on sediment and carries small insect-like antennae."
+    },
+    "young": {
+      "hu": "Az evezőlábúak közt az üledéklakók nem a vízoszlopban úsznak, hanem a felszínt vizsgálják.",
+      "en": "Among copepods the sediment dwellers do not swim in the water column but explore the surface."
+    },
+    "adult": {
+      "hu": "Üledéken élő apró rák, amely algákat és baktériumokat fogyaszt. A tengerfenéki tápláléklánc fontos tagja; halak lárváinak eleségéül szolgál. Nem ad egészségügyi tanácsot.",
+      "en": "A small sediment-living crustacean that eats algae and bacteria. An important part of seabed food webs; it feeds fish larvae. No medical advice."
+    },
+    "expert": {
+      "hu": "Az evezőlábú rákok az óceánok táplálékláncának kulcsszereplői. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Copepods are key players in ocean food webs. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az evezőlábú rákok az óceánok táplálékláncának kulcsszereplői.",
+        "en": "Copepods are key players in ocean food webs."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_cyclops",
+    "ent_daphnia"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_harpacticoid"
+}

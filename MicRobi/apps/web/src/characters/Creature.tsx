@@ -238,6 +238,32 @@ function Body({ character, fill }: { character: Character; fill: string }) {
           <path d="M100 40 L100 160 M48 70 L152 130 M152 70 L48 130" strokeWidth="2" opacity=".18" />
         </g>
       );
+    case 'comma':
+      return (
+        <g fill="none" strokeLinecap="round">
+          <path d="M50 132 C24 150 34 176 14 184" stroke={accent} strokeWidth="5" />
+          <path d="M40 112 C32 66 92 40 142 62 C180 80 178 132 140 150 C108 164 66 160 40 112 Z" {...st} fill={fill} />
+          <path d="M60 140 Q100 158 146 136" stroke={accent} strokeWidth="2.5" opacity=".3" />
+        </g>
+      );
+    case 'cluster':
+      return (
+        <g>
+          {[[58, 78, 26], [146, 76, 24], [156, 140, 26], [54, 142, 24]].map(([x, y, r]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={r} {...st} />
+          ))}
+          <circle cx="100" cy="108" r="48" {...st} />
+          {[dot(78, 140, 6), dot(132, 80, 5)]}
+        </g>
+      );
+    case 'crystal':
+      return (
+        <g strokeLinejoin="round">
+          <path d="M100 38 L158 70 L158 142 L100 174 L42 142 L42 70 Z" {...st} />
+          <path d="M100 38 L100 174 M42 70 L158 142 M158 70 L42 142" fill="none" stroke={accent} strokeWidth="2" opacity=".2" />
+          <path d="M100 38 L158 70 L100 102 L42 70 Z" fill="#fff" opacity=".22" />
+        </g>
+      );
     case 'bell':
       return (
         <g fill="none" strokeLinecap="round">

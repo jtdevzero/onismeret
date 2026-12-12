@@ -18,6 +18,12 @@ export function Zoo({ id }: { id?: string }) {
   const ent = ch ? entityById(ch.entityId) : undefined;
   if (!ch || !ent) return null;
 
+  const pool = characters.filter((c) => !cat || c.id === curId || entityById(c.entityId)?.category === cat);
+  const step = (d: number) => {
+    const i = pool.findIndex((c) => c.id === curId);
+    const n = pool[(i + d + pool.length) % pool.length];
+    if (n) { setCurId(n.id); setState('idle'); setLine(''); }
+  };
   const say = () => {
     const lines = ch.lines[lang];
     setLine(lines[lineIdx % lines.length] ?? '');
@@ -44,17 +50,6 @@ export function Zoo({ id }: { id?: string }) {
           ))}
         </select>
       </label>
-      <div className="row" role="group" aria-label={t('nav.zoo')}>
-        {characters.filter((c) => !cat || c.id === curId || entityById(c.entityId)?.category === cat).map((c) => {
-          const e = entityById(c.entityId);
-          return (
-            <button key={c.id} type="button" aria-pressed={c.id === curId} onClick={() => { setCurId(c.id); setState('idle'); setLine(''); }}>
-              <Creature character={c} state="idle" size={28} title="" decorative /> {e?.name[lang] ?? c.id}
-            </button>
-          );
-        })}
-      </div>
-
       <div className="stage">
         <button type="button" className="creature-btn" onClick={poke} aria-label={ent.name[lang]}>
           <Creature character={ch} state={state} size={260} title={ent.name[lang]} />
@@ -62,6 +57,10 @@ export function Zoo({ id }: { id?: string }) {
         <p className="speech" role="status" aria-live="polite">{line}</p>
       </div>
 
+      <div className="row">
+        <button type="button" onClick={() => step(-1)} aria-label={lang === 'hu' ? 'Előző karakter' : 'Previous character'}>←</button>
+        <button type="button" onClick={() => step(1)} aria-label={lang === 'hu' ? 'Következő karakter' : 'Next character'}>→</button>
+      </div>
       <fieldset>
         <legend>{t('zoo.state')}</legend>
         <div className="row">
@@ -73,6 +72,17 @@ export function Zoo({ id }: { id?: string }) {
           <button type="button" onClick={say}>{t('zoo.say')}</button>
         </div>
       </fieldset>
+
+      <div className="row chip-scroll" role="group" aria-label={t('nav.zoo')}>
+        {characters.filter((c) => !cat || c.id === curId || entityById(c.entityId)?.category === cat).map((c) => {
+          const e = entityById(c.entityId);
+          return (
+            <button key={c.id} type="button" aria-pressed={c.id === curId} onClick={() => { setCurId(c.id); setState('idle'); setLine(''); }}>
+              <Creature character={c} state="idle" size={28} title="" decorative /> {e?.name[lang] ?? c.id}
+            </button>
+          );
+        })}
+      </div>
 
       <p className="muted"><strong>{t('zoo.fairy')}:</strong> {ch.behaviourNote[lang]}</p>
       <p className="muted">{t('zoo.illustration')}</p>
