@@ -218,3 +218,17 @@ describe('journal', () => {
     expect(await screen.findByTestId('journal')).toBeInTheDocument();
   });
 });
+
+describe('compact navigation', () => {
+  it('toggles the menu and closes it after navigating', async () => {
+    const user = userEvent.setup();
+    render(<App storage={mem()} />);
+    const btn = screen.getByRole('button', { name: /Menü/ });
+    expect(btn).toHaveAttribute('aria-expanded', 'false');
+    await user.click(btn);
+    expect(btn).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('link', { name: 'MicroQuest' }));
+    expect(btn).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('heading', { level: 1, name: 'MicroQuest' })).toBeInTheDocument();
+  });
+});

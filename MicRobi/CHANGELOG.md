@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+- Letisztultabb kezelőfelület: 4 fő menüpont + „Menü” (csoportosított lenyíló panel, Esc-re és navigáláskor záródik)
+- Új: „Teljes képernyő” gomb (Fullscreen API; ahol a környezet tiltja, nem csinál semmit)
+
 ## 0.8.1
 - 6 új adatlap karakterrel (összesen 44): evezőlábú rák, bifidobaktérium, Nostoc, foraminifera, radiolária, vérlemezke; Academy útvonalak bővítve; 125 teszt
 
