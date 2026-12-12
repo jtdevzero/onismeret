@@ -35,6 +35,10 @@ npm run e2e:a11y     # axe-core témák × módok × nyelvek × 30+ oldalon
 npm run build        # statikus kimenet: dist/ (relatív útvonalak, bármely alútvonalra telepíthető)
 ```
 
+## Közzététel (GitHub Pages)
+
+A kész, statikus build a repó gyökerében a `microbi/` mappában van, így a repó Pages-beállításával a `https://jtdevzero.github.io/onismeret/microbi/` címen érhető el. Frissítés: `cd MicRobi/apps/web && npm run publish:pages`, majd commit.
+
 ## Szerkezet
 
 ```
