@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { quizzes } from '../core/content';
 import { isCorrect, scoreQuiz, shuffled, type Answered } from '../core/quiz';
+import { dayKey, record } from '../core/review';
 import { useStore } from '../core/store';
 
 export function Quiz() {
@@ -36,6 +37,7 @@ export function Quiz() {
 
   const next = () => {
     if (!q || chosen === null) return;
+    update({ review: record(save.review, q.id, isCorrect(q, chosen), dayKey(new Date())) });
     const all = [...answers, { questionId: q.id, chosen }];
     setAnswers(all);
     setChosen(null);

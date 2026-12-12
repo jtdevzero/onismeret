@@ -165,3 +165,50 @@ describe('graphics', () => {
     for (const c of characters) expect(shapes.has(c.shape), c.id).toBe(true);
   });
 });
+
+import { INTERVALS, addDays, dailyPick, dayKey, dueIds, record } from '../core/review';
+import { searchAll } from '../core/globalsearch';
+describe('spaced review', () => {
+  it('schedules a missed question and retires it after the last interval', () => {
+    let s = record({}, 'q1', false, '2026-03-30');
+    expect(s.q1).toEqual({ box: 0, due: '2026-03-31' });
+    expect(dueIds(s, '2026-03-30')).toEqual([]);
+    expect(dueIds(s, '2026-03-31')).toEqual(['q1']);
+    s = record(s, 'q1', true, '2026-03-31');
+    expect(s.q1).toEqual({ box: 1, due: addDays('2026-03-31', INTERVALS[1]!) });
+    s = record(s, 'q1', true, '2026-04-10');
+    s = record(s, 'q1', true, '2026-04-20');
+    expect(s.q1!.box).toBe(3);
+    s = record(s, 'q1', true, '2026-05-04');
+    expect(s.q1).toBeUndefined();
+    expect(record({}, 'x', true, '2026-01-01')).toEqual({});
+    expect(record({ q1: { box: 2, due: '2026-04-20' } }, 'q1', false, '2026-04-20').q1!.box).toBe(0);
+  });
+  it('date helpers and the daily pick are stable', () => {
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(dayKey(new Date(2026, 0, 5))).toBe('2026-01-05');
+    const items = [1, 2, 3, 4, 5, 6, 7, 8];
+    expect(dailyPick(items, '2026-05-05')).toEqual(dailyPick(items, '2026-05-05'));
+    expect(new Set(dailyPick(items, '2026-05-05', 3)).size).toBe(3);
+    expect(dailyPick([1], '2026-05-05', 3)).toEqual([1]);
+  });
+  it('sanitize keeps only valid review items and new settings', () => {
+    const base = defaultSave();
+    const clean = sanitize({ ...base, review: { a: { box: 1, due: '2026-01-02' }, b: { box: 9, due: '2026-01-02' }, c: { box: 0, due: 'soon' } }, fontScale: 'huge', contrast: 'high', readable: true })!;
+    expect(Object.keys(clean.review)).toEqual(['a']);
+    expect(clean.fontScale).toBe('normal');
+    expect(clean.contrast).toBe('high');
+    expect(clean.readable).toBe(true);
+  });
+});
+describe('global search', () => {
+  it('finds datasheets, labs, stories and pages, with typo tolerance', () => {
+    expect(searchAll('kolibakt', 'hu')[0]?.route).toEqual(['dex', 'escherichia-coli']);
+    expect(searchAll('fermentacio', 'hu').some((h) => h.route[0] === 'lab' && h.route[1] === 'fermentation')).toBe(true);
+    expect(searchAll('tardigrade', 'en').some((h) => h.kind === 'story')).toBe(true);
+    expect(searchAll('quest', 'en')[0]?.kind).toBe('page');
+    expect(searchAll('paramecum', 'en').some((h) => h.route[1] === 'paramecium')).toBe(true);
+    expect(searchAll('', 'hu')).toEqual([]);
+    expect(searchAll('zzzzqqqq', 'hu')).toEqual([]);
+  });
+});
