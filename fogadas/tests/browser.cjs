@@ -34,10 +34,13 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const origin = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM, args: ['--no-sandbox'] } : {});
+  // A nappali űrlapteszt ne függjön a CI futási idejétől és időzónájától.
+  const noon = new Date('2026-12-10T12:00:00Z');
   try {
     for (const width of [320, 900]) {
-      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width, height: 900 }, acceptDownloads: true });
+      const ctx = await browser.newContext({ timezoneId: 'UTC', reducedMotion: 'reduce', viewport: { width, height: 900 }, acceptDownloads: true });
       const page = await ctx.newPage();
+      await page.clock.setFixedTime(noon);
       const errors = [], external = [];
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url()); });
@@ -90,7 +93,11 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
       ok((await page.locator('[name="market"] option').allInnerTexts()).includes('Meccsgyőztes'), `${width}px: a piaclista a sportághoz igazodik`);
       await page.selectOption('[name="sport"]', 'foci');
       const payload = '<img src=x onerror="window.__xss=1">Fradi';
+      await page.clock.setFixedTime(new Date('2026-12-10T02:30:00Z'));
       await page.fill('[name="match"]', payload);
+      ok((await page.locator('#t-out').innerText()).includes('éjjel') && await page.locator('#bet-btn').isDisabled(), `${width}px: éjjel a figyelmeztetés letiltja a gombot`);
+      await page.clock.setFixedTime(noon);
+      await page.dispatchEvent('[name="match"]', 'input');
       await page.click('#bet-btn');
       ok((nb(await page.locator('#t-out').innerText())).includes('miért tévedne'), `${width}px: indoklás nélkül nincs fogadás`);
       await page.fill('[name="why"]', 'A kezdő kapus kiesését az odds még nem árazta be.');
@@ -231,12 +238,13 @@ const ok = (v, m) => { assert(v, m); count++; console.log('✓ ' + m); };
     // Főoldal, téma, egy érintéses lezárás, grafikonok és odds-szerver (utánzott workers.dev címen)
     {
       const SERVER = 'https://hidegfej-odds.teszt.workers.dev';
-      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 860 } });
+      const ctx = await browser.newContext({ timezoneId: 'UTC', reducedMotion: 'reduce', viewport: { width: 390, height: 860 } });
       const page = await ctx.newPage();
+      await page.clock.setFixedTime(noon);
       const errors = [], seen = [];
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('dialog', (d) => d.accept());
-      const startIso = new Date(Date.now() - 26 * 3600 * 1000).toISOString();
+      const startIso = new Date(noon.getTime() - 26 * 3600 * 1000).toISOString();
       await ctx.route(SERVER + '/**', async (route) => {
         const req = route.request(), path = new URL(req.url()).pathname;
         seen.push({ path, key: req.headers()['x-app-key'], body: req.postData() });
