@@ -88,39 +88,47 @@ function drawScene(board,k,l,st){
   var slots=l.n.map((n,i)=>slot(l.mod,i,l.n.length));
   var rows=slots.map(pos=>pos[0]).filter((r,i)=>full||!seen.size||seen.has(l.n[i][0]));
   var order=Array.from(new Set(rows)).sort((a,b)=>a-b);
+  board.dataset.mode=l.mod||'flow';
+  board.classList.toggle('still',reduce||st.paused);
+  board.classList.toggle('dense',order.length>2);
   board.innerHTML=l.n.map(function(n,i){
     var id=n[0],pos=slots[i],row=order.indexOf(pos[0])+1;
     if(rows.filter(r=>r===pos[0]).length===1)pos[1]=0;
     var state=dest.has(id)?'target':orig.has(id)?'source':hot.has(id)?'current':seen.has(id)?'past':full||!seen.size?'plain':'future';
     var symbol=PX.iconFor(n[1],n[2],n[3],k.id);
     return '<div class="unit '+state+'" style="grid-row:'+(row||1)+';grid-column:'+(pos[1]||'1/-1')+'">'+
-      PX.svg(symbol,n[3],2)+'<div><b>'+esc(n[1])+'</b>'+(n[2]?'<small>'+esc(n[2])+'</small>':'')+'</div></div>';
+      PX.island(symbol,n[3],state)+'<div class="placard"><b>'+esc(n[1])+'</b>'+(n[2]?'<small>'+esc(n[2])+'</small>':'')+'</div></div>';
   }).join('');
-  // A feliratok tördelése után a valós kártyaszélek közt vezetjük a vonalakat.
+  // A jel alatti szöveg mindig vízszintes. A pályák az épületek oldalsó
+  // csatlakozóit kötik össze, a hosszabb élek a címkéken kívül futnak.
+  var origin=board.getBoundingClientRect();
   var boxes=new Map(l.n.map((n,i)=>{
-    var el=board.children[i],x=el.offsetLeft,y=el.offsetTop,w=el.offsetWidth,h=el.offsetHeight;
-    return [n[0],{x,y,r:x+w,b:y+h,cx:x+w/2,cy:y+h/2}];
+    var r=board.children[i].querySelector('.island').getBoundingClientRect();
+    return [n[0],{x:r.left-origin.left+r.width/2,y:r.top-origin.top+r.height*.59,
+      port:r.width*.39,row:slots[i][0]}];
   }));
   var w=board.clientWidth,h=board.clientHeight,paths='',packets='';
   links.forEach(function({g,active}){
     var a=boxes.get(g[0]),b=boxes.get(g[1]),d;
     if(a===b)return;
-    if(a.y===b.y){
-      d='M'+(a.cx<b.cx?a.r:a.x)+' '+a.cy+'H'+(a.cx<b.cx?b.x:b.r);
-    }else if(Math.max(a.y,b.y)-Math.min(a.b,b.b)<36){
-      var y1=a.y<b.y?a.b:a.y,y2=a.y<b.y?b.y:b.b;
-      d='M'+a.cx+' '+y1+'V'+(y1+y2)/2+'H'+b.cx+'V'+y2;
+    if(a.row===b.row){
+      var dir=a.x<b.x?1:-1;
+      d='M'+(a.x+dir*a.port)+' '+a.y+' L'+(b.x-dir*b.port)+' '+b.y;
+    }else if(Math.abs(a.x-b.x)>w*.35){
+      // Átlós kapcsolat két külön oszlop között, az állomások közti sávban.
+      var toward=a.x<b.x?1:-1;
+      d='M'+(a.x+toward*a.port)+' '+a.y+' H'+w/2+' V'+b.y+' H'+(b.x-toward*b.port);
     }else{
-      var left=a.cx+b.cx<=w,rail=left?10:w-10;
-      var start=a.y<b.y?a.b:a.y,end=a.y<b.y?b.y:b.b,delta=a.y<b.y?14:-14;
-      d='M'+a.cx+' '+start+'V'+(start+delta)+'H'+rail+'V'+(end-delta)+'H'+b.cx+'V'+end;
+      var left=a.x+b.x<=w+1,sign=left?-1:1;
+      var rail=left?12:w-12;
+      var x1=a.x+sign*a.port,x2=b.x+sign*b.port;
+      var dy=Math.sign(b.y-a.y)*Math.min(18,Math.abs(b.y-a.y)/5);
+      d='M'+x1+' '+a.y+' L'+rail+' '+(a.y+dy)+' V'+(b.y-dy)+' L'+x2+' '+b.y;
     }
-    paths+='<path d="'+d+'" fill="none" stroke="'+(active?'#1746a2':'#64748b')+'" stroke-width="'+(active?3:2)+'" marker-end="url(#'+(active?'now':'old')+')"/>';
+    paths+='<path d="'+d+'" fill="none" stroke="'+(active?'#1746a2':'#64748b')+'" stroke-width="'+(active?3:2)+'" stroke-linejoin="round" stroke-dasharray="'+(active?'7 3':'4 5')+'" marker-end="url(#'+(active?'now':'old')+')"/>';
     if(active){
-      var short=a.y===b.y||(a.cx===b.cx&&Math.max(a.y,b.y)-Math.min(a.b,b.b)<36);
-      var points=short?'.31;.48':'.09;.91';
-      var move=reduce||st.paused?'':'<animateMotion path="'+d+'" dur="1.7s" repeatCount="'+(st.play?'indefinite':'1')+'" fill="freeze" keyPoints="'+points+'" keyTimes="0;1" calcMode="linear"/>';
-      packets+='<g class="packet"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#f8fafc" stroke="#1746a2"/>'+PX.rects(icon(g),'u',1,-6,-6)+move+'</g>';
+      var move=reduce||st.paused?'':'<animateMotion path="'+d+'" dur="2.2s" repeatCount="'+(st.play?'indefinite':'2')+'" fill="freeze" keyPoints=".06;.93" keyTimes="0;1" calcMode="linear"/>';
+      packets+='<g class="packet"><path d="M-10 -8H9V9L6 12H-10Z" fill="#d4a017" stroke="#0f172a"/><rect x="-9" y="-10" width="18" height="18" rx="3" fill="#f8fafc" stroke="#1746a2" stroke-width="2"/>'+PX.rects(icon(g),'u',1,-6,-7)+move+'</g>';
     }
   });
   board.insertAdjacentHTML('beforeend','<svg class="wires" aria-hidden="true" width="'+w+'" height="'+h+'"><defs>'+arrowMk('now','#1746a2')+arrowMk('old','#64748b')+'</defs>'+paths+packets+'</svg>');

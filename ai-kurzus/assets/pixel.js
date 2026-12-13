@@ -176,5 +176,34 @@ function box(x,y,w,h,s){s=s||4;var a=s,b=s*2;
 /* 10 blokkos pixel-sáv */
 function bar(d,t,color){var n=10,f=t?Math.round(d/t*n):0;if(d>0&&f===0)f=1;var h='<svg class="pbar" viewBox="0 0 100 8" width="100%" height="10" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">';
   for(var i=0;i<n;i++)h+='<rect x="'+(i*10+1)+'" y="0" width="8" height="8" fill="'+(i<f?color:'#e2e8f0')+'"/>';return h+'</svg>'}
-window.PX={rects:rects,svg:svg,iconFor:iconFor,pktIcon:pktIcon,courseIcon:courseIcon,kindOfCourse:kindOfCourse,box:box,bar:bar,KC:KC,pal:pal,names:function(){return Object.keys(I)}};
+// Izometrikus elem. A jel függőlegesen áll, a talapzat két oldala külön fényt kap.
+function island(symbol,kind,state){
+  var active=['source','target','current'].includes(state);
+  var tone=({u:'#1746a2',a:'#006b4f',s:'#881337',t:'#94325d'})[kind]||'#1746a2';
+  var h='<svg class="pxi island" viewBox="0 0 120 104" aria-hidden="true">';
+  h+='<path d="M4 75 60 47 116 75 60 103Z" fill="#334155" opacity=".14"/>';
+  function block(x,y,r,z,c){
+    var top=y-z;
+    h+='<g transform="translate('+x+' '+top+')" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round">'+
+      '<path d="M-'+r+' 0v'+z+'l'+r+' '+r/2+'v-'+z+'Z" fill="'+c+'"/>'+
+      '<path d="M'+r+' 0v'+z+'l-'+r+' '+r/2+'v-'+z+'Z" fill="'+c+'"/>'+
+      '<path d="M'+r+' 0v'+z+'l-'+r+' '+r/2+'v-'+z+'Z" fill="#f8fafc" fill-opacity=".4"/>'+
+      '<path d="M-'+r+' 0 0 -'+r/2+' '+r+' 0 0 '+r/2+'Z" fill="#f8fafc"/></g>';
+  }
+  block(60,70,52,10,active?'#d4a017':tone);
+  if(active)h+='<path class="halo" d="M3 60 60 31.5 117 60 60 88.5Z" fill="none" stroke="#b78100" stroke-width="3" stroke-dasharray="14 5"/>';
+  if(['db','stack','ram','book','file','doc'].includes(symbol)){
+    for(var j=0;j<3;j++)block(60,62-j*9,32,6,tone);
+  }else if(['server','building','factory','cloud','net'].includes(symbol)){
+    block(43,54,19,30,tone);block(80,54,17,20,tone);block(60,68,22,22,tone);
+    h+='<path d="M42 53l15 7m-15 0 15 7M65 61l12 -6" stroke="#f8fafc" stroke-width="3" stroke-dasharray="4 3"/>';
+  }else{
+    block(60,61,34,14,tone);
+    h+='<path d="M31 55l23 11" stroke="#f8fafc" stroke-width="4" stroke-dasharray="4 3"/>';
+  }
+  h+='<g class="sprite" shape-rendering="crispEdges">'+rects(symbol,kind,3,42,6)+'</g>';
+  if(active)h+='<path d="M14 30h10m-5 -5v10M92 16h8m-4 -4v8" stroke="#b78100" stroke-width="3"/>';
+  return h+'</svg>';
+}
+window.PX={island:island,rects:rects,svg:svg,iconFor:iconFor,pktIcon:pktIcon,courseIcon:courseIcon,kindOfCourse:kindOfCourse,box:box,bar:bar,KC:KC,pal:pal,names:function(){return Object.keys(I)}};
 })();
