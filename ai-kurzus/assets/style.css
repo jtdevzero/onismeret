@@ -276,18 +276,30 @@ h1,h2,h3{overflow-wrap:anywhere}
 .player{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "send" "text" "controls" "steps" "warn";overflow:visible}
 .scenehead{grid-area:head;display:flex;align-items:center;justify-content:space-between;padding:4px 14px;background:var(--bg);color:var(--sapphire);font:700 18px var(--pix)}
 .scenehead button{font:600 14px var(--sans);color:var(--sapphire);border:none;background:none;text-decoration:underline}
-.stage{grid-area:map;padding:12px 0;align-content:center;border:0;background:var(--dots),var(--bg2)}
-.board{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding:0 22px}
+/* A 2:1 arányú szigetek közös vetülete, SVG-ben rajzolt pályákkal. */
+.stage{grid-area:map;padding:12px 0;align-content:center;border:0;background-color:var(--bg2);background-image:linear-gradient(26.565deg,transparent 48%,#cbd5e18c 49%,#cbd5e18c 51%,transparent 52%),linear-gradient(-26.565deg,transparent 48%,#cbd5e18c 49%,#cbd5e18c 51%,transparent 52%);background-size:44px 22px}
+.board{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;padding:0 24px;max-width:680px;margin:auto;isolation:isolate}
 .board .wires{position:absolute;inset:0;width:100%;height:100%;max-height:none;pointer-events:none}
-.unit{display:flex;align-items:center;gap:7px;min-width:0;padding:7px;min-height:54px;background:var(--bg);border:2px solid #94a3b8;border-radius:10px;box-shadow:0 3px #cbd5e1;line-height:1.25;overflow-wrap:anywhere}
-.unit .pxi{width:26px;height:26px;flex:none}
+.unit{display:flex;flex-direction:column;align-items:center;min-width:0;line-height:1.2;overflow-wrap:anywhere}
+.unit .island{width:min(100%,116px);height:auto;flex:none}
+.dense .unit .island{width:82px}
+.unit:nth-child(even){padding-top:18px}
+.dense .unit:nth-child(even){padding-top:8px}
+.unit .placard{position:relative;z-index:1;text-align:center;padding:3px 6px;border-radius:8px;background:var(--bg);box-shadow:0 2px 0 #cbd5e1;max-width:100%}
 .unit b{font:700 15px/1.2 var(--sans)}
-.unit small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.unit small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
 .unit.future{display:none}
-.unit.past{border-color:var(--emerald)}
-.unit.source,.unit.current{border-color:var(--sapphire);box-shadow:0 3px var(--sapphire)}
-.unit.target,.unit.current{outline:3px solid #d4a017;outline-offset:1px}
-.unit.target{border-color:var(--emerald)}
+.unit.source b{color:var(--sapphire)}
+.unit.target b,.unit.current b{color:var(--emerald)}
+:is(.target,.current,.source) .placard{box-shadow:0 3px 0 #d4a017}
+.board[data-mode=layers] .unit{flex-direction:row;gap:14px;padding:0 8px}
+.board[data-mode=layers] .placard{text-align:left;min-width:0}
+.board[data-mode=layers] .island{width:72px}
+.board[data-mode=layers]{row-gap:6px;max-width:420px}
+.board:not(.still) :is(.target,.source,.current) .sprite{animation:lift 1.8s ease-in-out 2}
+.board:not(.still) .halo{animation:signal 2s linear 2}
+@keyframes lift{50%{transform:translateY(-5px)}}
+@keyframes signal{to{stroke-dashoffset:-38}}
 .transfers{grid-area:send;padding:8px 14px;background:var(--bg);color:var(--soft);font-size:14px;line-height:1.4}
 .transfers>div{display:flex;gap:9px;align-items:center;padding:3px 0;overflow-wrap:anywhere}
 .transfers strong{color:var(--sapphire)}
@@ -316,9 +328,10 @@ button,.pill,.go2,.nav2 a,.lv a,.crumb a,.home-link,.search,.star,.menu-btn{min-
 @media(max-width:640px){
  .lesson .sum{font-size:15px;line-height:1.4;margin-top:5px}
  .player{margin-top:12px}
- .unit{padding:6px 5px;gap:4px}
- .unit .pxi{width:21px;height:21px}
- .board{gap:32px;padding:0 16px}
+ .unit .island{width:90px}
+ .dense .unit .island{width:66px}
+ .board[data-mode=layers] .island{width:58px}
+ .board{gap:8px 24px;padding:0 24px}
  .main{padding:12px 12px 60px}
 }
 .steps:has(button:nth-child(8)){grid-template-columns:repeat(4,1fr)}
