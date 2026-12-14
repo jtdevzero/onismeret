@@ -778,6 +778,54 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.close();
   }
 
+  // ---------- SPARHELT Fotóstúdió: pontos képfájl, magyar alt és őszinte eredet ----------
+  const pilot = recipes.find((r) => r.id === 'spenotos-toltott-gomba');
+  if (pilot?.img?.origin === 'ai-generated') {
+    for (const width of [390, 1280]) {
+      const page = await newPage({ width, height: 900 }, { storage: { onboarded: true } });
+      await page.goto(base + '#/recept/' + pilot.id);
+      const photo = page.locator('.rp-photo img');
+      await photo.waitFor();
+      await photo.evaluate((img) => img.decode());
+      assert.equal(await photo.evaluate((img) => img.naturalWidth), 960);
+      assert.equal(await photo.getAttribute('alt'), pilot.img.alt);
+      assert.match(await page.locator('article .credit').innerText(), /AI-generált illusztráció/);
+      assert.equal(await page.locator('article .credit a').count(), 0);
+      await page.goto(base + 'assets/img/t/' + pilot.img.file);
+      const thumbnail = page.locator('img');
+      await thumbnail.evaluate((img) => img.decode());
+      assert.equal(await thumbnail.evaluate((img) => img.naturalWidth), 480);
+      await page.close();
+    }
+  }
+
+  // Álló italfotó: a kártya bélyeget, a dialógus a teljes képet tölti.
+  const generatedDrink = [...require('../data/drinks.json'), ...require('../data/drinks-extra.json')]
+    .find((d) => d.img?.origin === 'ai-generated');
+  if (generatedDrink) {
+    for (const width of [390, 1280]) {
+      const page = await newPage({ width, height: 900 }, { storage: { onboarded: true } });
+      await page.goto(base + '#/bar');
+      await page.fill('#bar-query', generatedDrink.name);
+      const tile = page.locator(`[data-act=drinkopen][data-id="${generatedDrink.id}"]`);
+      const thumb = tile.locator('img');
+      await thumb.waitFor();
+      assert.equal(await thumb.getAttribute('src'), 'assets/img/t/' + generatedDrink.img.file);
+      assert.equal(await thumb.getAttribute('alt'), '');
+      assert.deepEqual(await thumb.evaluate(async (im) => { await im.decode(); return [im.naturalWidth, im.naturalHeight]; }), [360, 480]);
+      await tile.click();
+      const dlg = page.locator('#dlg[open] .drink-detail');
+      const full = dlg.locator('img');
+      await full.waitFor();
+      assert.equal(await full.getAttribute('src'), 'assets/img/' + generatedDrink.img.file);
+      assert.equal(await full.getAttribute('alt'), generatedDrink.img.alt);
+      assert.deepEqual(await full.evaluate(async (im) => { await im.decode(); return [im.naturalWidth, im.naturalHeight]; }), [720, 960]);
+      assert.match(await dlg.locator('.credit').innerText(), /AI-generált illusztráció/);
+      assert.equal(await dlg.locator('.credit a').count(), 0);
+      await page.close();
+    }
+  }
+
   // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
   {
     const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
