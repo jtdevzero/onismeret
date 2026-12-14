@@ -1,0 +1,105 @@
+{
+  "id": "ent_epithelial_cell",
+  "slug": "epithelial-cell",
+  "type": "cell",
+  "category": "body-cells",
+  "name": {
+    "hu": "Hámsejt",
+    "en": "Epithelial cell"
+  },
+  "scientificName": "Hámsejt",
+  "synonyms": {
+    "hu": [
+      "hámsejt"
+    ],
+    "en": [
+      "epithelial cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 5e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "A bőr, a belek és a légutak felszíne.",
+    "en": "Skin, gut and airway surfaces."
+  },
+  "ecologicalRole": {
+    "hu": "Szorosan egymás mellett álló sejtként védő, elválasztó réteget alkot.",
+    "en": "Tightly packed cells form protective, barrier layers."
+  },
+  "humanRelevance": {
+    "hu": "A hám védi a testet a kiszáradástól és a behatolóktól. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Epithelium protects the body from drying out and from invaders. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A hámsejtek egymás mellé állva pajzsot építenek!",
+      "en": "Epithelial cells line up side by side to build a shield!"
+    },
+    "junior": {
+      "hu": "A hámsejtek rétegbe rendeződnek, és határt húznak a test belseje és a külvilág közé.",
+      "en": "Epithelial cells form layers and draw a border between the body's inside and the outside world."
+    },
+    "young": {
+      "hu": "A sejteket szoros kapcsolatok (tight junctions) kötik össze, így a réteg szabályozza az anyagok átjutását.",
+      "en": "Tight junctions link the cells so the layer controls what passes through."
+    },
+    "adult": {
+      "hu": "Szorosan egymás mellett álló sejtként védő, elválasztó réteget alkot. A hám védi a testet a kiszáradástól és a behatolóktól. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "Tightly packed cells form protective, barrier layers. Epithelium protects the body from drying out and from invaders. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "A hám szoros sejtkapcsolatokkal határolja el a test belső tereit. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Epithelium separates body compartments through tight cell junctions. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A hám szoros sejtkapcsolatokkal határolja el a test belső tereit.",
+        "en": "Epithelium separates body compartments through tight cell junctions."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_fibroblast",
+    "ent_red_blood_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_epithelial_cell"
+}

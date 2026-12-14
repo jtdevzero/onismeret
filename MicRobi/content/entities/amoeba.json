@@ -1,0 +1,117 @@
+{
+  "id": "ent_amoeba",
+  "slug": "amoeba",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Amőba",
+    "en": "Amoeba"
+  },
+  "scientificName": "Amoeba proteus",
+  "synonyms": {
+    "hu": [
+      "amőba",
+      "változó állatka"
+    ],
+    "en": [
+      "amoeba",
+      "shape-shifter"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Amoebozoa"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0002,
+    "max": 0.0008,
+    "dimension": {
+      "hu": "sejthossz (Amoeba proteus)",
+      "en": "cell length (Amoeba proteus)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvíz, nedves talaj, vízi üledék.",
+    "en": "Fresh water, damp soil, aquatic sediment."
+  },
+  "ecologicalRole": {
+    "hu": "Baktériumokkal és apró algákkal táplálkozik; részt vesz a tápanyag-körforgásban.",
+    "en": "Feeds on bacteria and tiny algae; takes part in nutrient cycling."
+  },
+  "humanRelevance": {
+    "hu": "Az amőba név több, egymástól távoli csoportot jelölhet; ebben az adatlapban a jól ismert, ártalmatlan édesvízi amőbáról van szó. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "The word “amoeba” can cover several distant groups; this entry is about the well-known, harmless freshwater amoeba. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az amőba egy pici lény, aminek nincs állandó alakja. Mindig másmilyen!",
+      "en": "An amoeba is a tiny creature with no fixed shape. It is always different!"
+    },
+    "junior": {
+      "hu": "Az amőba egysejtű. „lábacskákat” (álláb) nyújt, ezekkel mozog és körbeveszi a táplálékot.",
+      "en": "An amoeba is single-celled. It stretches out “little feet” (pseudopods) to move and to wrap around food."
+    },
+    "young": {
+      "hu": "Eukarióta egysejtű, amely pszeudopódiumokkal mozog és fagocitózissal táplálkozik. Összehúzékony vakuólum szabályozza a víz mennyiségét.",
+      "en": "A single-celled eukaryote that moves with pseudopodia and feeds by phagocytosis. A contractile vacuole regulates water balance."
+    },
+    "adult": {
+      "hu": "Az „amőba” gyűjtőnév; az Amoebozoa csoport tagjai nem közeli rokonai minden amőboid mozgású sejtnek. A makrofágok is hasonlóan mozognak.",
+      "en": "“Amoeba” is a collective term; members of Amoebozoa are not close relatives of every cell with amoeboid movement. Macrophages move in a similar way."
+    },
+    "expert": {
+      "hu": "Az Amoeba proteus az Amoebozoa csoport jól ismert képviselője; a méret fajonként, állapotonként nagyon változik.",
+      "en": "Amoeba proteus is a well-known representative of Amoebozoa; size varies widely by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az amőbák pszeudopódiumokkal mozgó egysejtű eukarióták.",
+        "en": "Amoebae are single-celled eukaryotes that move with pseudopodia."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A fagocitózis során a sejt körülveszi és bekebelezi a táplálékot.",
+        "en": "In phagocytosis the cell surrounds and engulfs food."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Az amőba megnevezés tágan használt; a megadott méret az Amoeba proteusra vonatkozik és közelítő.",
+    "en": "“Amoeba” is used broadly; the size refers to Amoeba proteus and is approximate."
+  },
+  "related": [
+    "ent_macrophage",
+    "ent_paramecium"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_amoeba"
+}

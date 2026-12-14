@@ -1,0 +1,105 @@
+{
+  "id": "ent_chlorella",
+  "slug": "chlorella",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Chlorella",
+    "en": "Chlorella"
+  },
+  "scientificName": "Chlorella vulgaris",
+  "synonyms": {
+    "hu": [
+      "chlorella"
+    ],
+    "en": [
+      "chlorella"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Chlorophyta"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvíz, talaj, nedves felszínek.",
+    "en": "Fresh water, soil, damp surfaces."
+  },
+  "ecologicalRole": {
+    "hu": "Apró, kerek egysejtű zöldmoszat, amely fotoszintézissel oxigént termel.",
+    "en": "A tiny round single-celled green alga that produces oxygen by photosynthesis."
+  },
+  "humanRelevance": {
+    "hu": "Kutatásban és vízi tenyészetekben gyakori; a fotoszintézis tanulmányozásának klasszikus alanya. Nem ad egészségügyi tanácsot.",
+    "en": "Common in research and aquatic cultures; a classic subject for studying photosynthesis. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Chlorella egy pici zöld gömb, amely a napfényből csinál táplálékot!",
+      "en": "Chlorella is a tiny green ball that makes food from sunlight!"
+    },
+    "junior": {
+      "hu": "A Chlorella egysejtű zöldmoszat. Nincs ostora, a vízben sodródik, és fotoszintézissel él.",
+      "en": "Chlorella is a single-celled green alga. It has no flagella, drifts in water and lives by photosynthesis."
+    },
+    "young": {
+      "hu": "Kicsi, kerek, ostor nélküli sejt, amely autospórákkal szaporodik.",
+      "en": "A small, round, flagella-free cell that reproduces by autospores."
+    },
+    "adult": {
+      "hu": "Apró, kerek egysejtű zöldmoszat, amely fotoszintézissel oxigént termel. Kutatásban és vízi tenyészetekben gyakori; a fotoszintézis tanulmányozásának klasszikus alanya. Nem ad egészségügyi tanácsot.",
+      "en": "A tiny round single-celled green alga that produces oxygen by photosynthesis. Common in research and aquatic cultures; a classic subject for studying photosynthesis. No medical advice."
+    },
+    "expert": {
+      "hu": "A fotoszintézis során a fényenergia kémiai energiává alakul, és oxigén keletkezik. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "In photosynthesis, light energy is converted to chemical energy and oxygen is released. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A fotoszintézis során a fényenergia kémiai energiává alakul, és oxigén keletkezik.",
+        "en": "In photosynthesis, light energy is converted to chemical energy and oxygen is released."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_chlamydomonas",
+    "ent_chloroplast"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_chlorella"
+}

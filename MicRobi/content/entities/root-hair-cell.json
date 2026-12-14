@@ -1,0 +1,105 @@
+{
+  "id": "ent_root_hair_cell",
+  "slug": "root-hair-cell",
+  "type": "cell",
+  "category": "plant-cells-pollen",
+  "name": {
+    "hu": "Gyökérszőr-sejt",
+    "en": "Root hair cell"
+  },
+  "scientificName": "Gyökérszőr",
+  "synonyms": {
+    "hu": [
+      "gyökérszőr-sejt"
+    ],
+    "en": [
+      "root hair cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Plantae"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0001,
+    "max": 0.005,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "A gyökér felszíne a talajban.",
+    "en": "The root surface in soil."
+  },
+  "ecologicalRole": {
+    "hu": "Hosszú nyúlványával nagy felületen szívja fel a vizet és az ásványi anyagokat.",
+    "en": "Its long extension absorbs water and minerals over a large surface."
+  },
+  "humanRelevance": {
+    "hu": "A talajból való vízfelvétel első lépése a növényekben. Nem ad egészségügyi tanácsot.",
+    "en": "The first step of water uptake from soil in plants. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A gyökérszőr kis szívószál a talajban!",
+      "en": "A root hair is a little drinking straw in the soil!"
+    },
+    "junior": {
+      "hu": "A gyökérszőrök nagyon sokat növelik a gyökér felszínét, így a víz könnyen bejut.",
+      "en": "Root hairs greatly increase the root's surface so water can enter easily."
+    },
+    "young": {
+      "hu": "A gyökérszőr a gyökér felhám sejtjének nyúlványa; a vizet ozmózissal, az ásványi anyagokat transzporterekkel veszi fel.",
+      "en": "A root hair is an extension of a root epidermal cell; it takes up water by osmosis and minerals via transporters."
+    },
+    "adult": {
+      "hu": "Hosszú nyúlványával nagy felületen szívja fel a vizet és az ásványi anyagokat. A talajból való vízfelvétel első lépése a növényekben. Nem ad egészségügyi tanácsot.",
+      "en": "Its long extension absorbs water and minerals over a large surface. The first step of water uptake from soil in plants. No medical advice."
+    },
+    "expert": {
+      "hu": "A gyökérszőrök növelik a gyökér felületét a víz- és ásványianyag-felvételhez. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Root hairs increase root surface area for water and mineral uptake. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A gyökérszőrök növelik a gyökér felületét a víz- és ásványianyag-felvételhez.",
+        "en": "Root hairs increase root surface area for water and mineral uptake."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_glomus",
+    "ent_guard_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_root_hair_cell"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_planarian",
+  "slug": "planarian",
+  "type": "organism",
+  "category": "microscopic-animals",
+  "name": {
+    "hu": "Planária (laposféreg)",
+    "en": "Planarian (flatworm)"
+  },
+  "scientificName": "Dugesia",
+  "synonyms": {
+    "hu": [
+      "planária"
+    ],
+    "en": [
+      "planarian"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia (Platyhelminthes)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.005,
+    "max": 0.025,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Tavak, patakok, kövek alatt.",
+    "en": "Ponds, streams, under stones."
+  },
+  "ecologicalRole": {
+    "hu": "Szabadon élő laposféreg, amely apró vízi állatokat és tetemeket fogyaszt.",
+    "en": "A free-living flatworm that eats small aquatic animals and carrion."
+  },
+  "humanRelevance": {
+    "hu": "Regenerációs képessége miatt a kutatás kedvelt állata. Nem ad egészségügyi tanácsot.",
+    "en": "Its regeneration makes it a favourite research animal. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A planária egy lapos kis féreg, amely a darabjaiból újra megnő!",
+      "en": "A planarian is a flat little worm that regrows from its pieces!"
+    },
+    "junior": {
+      "hu": "A planária lapos testű, két kis szemfoltja van, és sérülés után újra képes növekedni.",
+      "en": "A planarian has a flat body with two eyespots and can regrow after injury."
+    },
+    "young": {
+      "hu": "Neoblasztoknak nevezett őssejtjei teszik lehetővé a rendkívüli regenerációt.",
+      "en": "Its stem cells, called neoblasts, make its remarkable regeneration possible."
+    },
+    "adult": {
+      "hu": "Szabadon élő laposféreg, amely apró vízi állatokat és tetemeket fogyaszt. Regenerációs képessége miatt a kutatás kedvelt állata. Nem ad egészségügyi tanácsot.",
+      "en": "A free-living flatworm that eats small aquatic animals and carrion. Its regeneration makes it a favourite research animal. No medical advice."
+    },
+    "expert": {
+      "hu": "A laposférgek (Platyhelminthes) egyszerű, lapos testű állatok. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Flatworms (Platyhelminthes) are simple animals with flattened bodies. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A laposférgek (Platyhelminthes) egyszerű, lapos testű állatok.",
+        "en": "Flatworms (Platyhelminthes) are simple animals with flattened bodies."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_hydra",
+    "ent_c_elegans"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_planarian"
+}

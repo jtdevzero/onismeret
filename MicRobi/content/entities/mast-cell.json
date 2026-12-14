@@ -1,0 +1,105 @@
+{
+  "id": "ent_mast_cell",
+  "slug": "mast-cell",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "Hízósejt",
+    "en": "Mast cell"
+  },
+  "scientificName": "Hízósejt",
+  "synonyms": {
+    "hu": [
+      "hízósejt"
+    ],
+    "en": [
+      "mast cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 8e-06,
+    "max": 2e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Bőr, nyálkahártyák, kötőszövet.",
+    "en": "Skin, mucous membranes, connective tissue."
+  },
+  "ecologicalRole": {
+    "hu": "Szemcséiben hisztamint és más jelzőanyagot tárol, és gyulladásos jelzést indít.",
+    "en": "Its granules store histamine and other signals and it starts inflammatory signalling."
+  },
+  "humanRelevance": {
+    "hu": "Az allergiás reakciókban is szerepe van. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "It also plays a part in allergic reactions. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A hízósejt tele van kis szemcsékkel, és vészjelzőt ad, ha baj van!",
+      "en": "A mast cell is full of little granules and sounds an alarm when something is wrong!"
+    },
+    "junior": {
+      "hu": "A hízósejt az immunrendszer őrszeme: szemcséiből anyagokat enged ki, hogy a védősejtek odaérjenek.",
+      "en": "A mast cell is an immune sentinel: it releases substances from granules so defenders can arrive."
+    },
+    "young": {
+      "hu": "Az IgE-vel kapcsolt aktiváció degranulációt vált ki, amelynek során hisztamin szabadul fel.",
+      "en": "Activation linked to IgE triggers degranulation, releasing histamine."
+    },
+    "adult": {
+      "hu": "Szemcséiben hisztamint és más jelzőanyagot tárol, és gyulladásos jelzést indít. Az allergiás reakciókban is szerepe van. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "Its granules store histamine and other signals and it starts inflammatory signalling. It also plays a part in allergic reactions. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "A hízósejtek hisztamint tartalmazó szemcséket bocsátanak ki. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Mast cells release granules containing histamine. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A hízósejtek hisztamint tartalmazó szemcséket bocsátanak ki.",
+        "en": "Mast cells release granules containing histamine."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_eosinophil",
+    "ent_macrophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_mast_cell"
+}

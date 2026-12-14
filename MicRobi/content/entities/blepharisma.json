@@ -1,0 +1,105 @@
+{
+  "id": "ent_blepharisma",
+  "slug": "blepharisma",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Blepharisma",
+    "en": "Blepharisma"
+  },
+  "scientificName": "Blepharisma japonicum",
+  "synonyms": {
+    "hu": [
+      "blepharisma"
+    ],
+    "en": [
+      "blepharisma"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Alveolata (Ciliophora)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0001,
+    "max": 0.0003,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvíz, bomló növényi anyagban gazdag tavak.",
+    "en": "Fresh water, ponds rich in decaying plant matter."
+  },
+  "ecologicalRole": {
+    "hu": "Baktériumokat és kisebb egysejtűeket fogyaszt.",
+    "en": "It eats bacteria and smaller single-celled organisms."
+  },
+  "humanRelevance": {
+    "hu": "Rózsaszín pigmentje miatt szemmel is feltűnő a mikroszkópban. Nem ad egészségügyi tanácsot.",
+    "en": "Its pink pigment makes it eye-catching under the microscope. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Blepharisma rózsaszín csillós, mint egy apró cukorka!",
+      "en": "Blepharisma is a pink ciliate, like a tiny sweet!"
+    },
+    "junior": {
+      "hu": "A Blepharisma testében rózsaszín festék van, és csillós szájnyílásával eszi a baktériumokat.",
+      "en": "Blepharisma carries a pink pigment and eats bacteria with its ciliated mouth."
+    },
+    "young": {
+      "hu": "A pigment (blepharizmin) fényre érzékeny, és védekezésben is szerepet játszhat.",
+      "en": "The pigment (blepharismin) is light-sensitive and may play a part in defence."
+    },
+    "adult": {
+      "hu": "Baktériumokat és kisebb egysejtűeket fogyaszt. Rózsaszín pigmentje miatt szemmel is feltűnő a mikroszkópban. Nem ad egészségügyi tanácsot.",
+      "en": "It eats bacteria and smaller single-celled organisms. Its pink pigment makes it eye-catching under the microscope. No medical advice."
+    },
+    "expert": {
+      "hu": "A csillósok a táplálékot csillóik segítségével terelik a sejtszájba. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Ciliates sweep food into the oral groove with their cilia. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A csillósok a táplálékot csillóik segítségével terelik a sejtszájba.",
+        "en": "Ciliates sweep food into the oral groove with their cilia."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_stentor",
+    "ent_paramecium"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_blepharisma"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_deinococcus_radiodurans",
+  "slug": "deinococcus-radiodurans",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Deinococcus radiodurans",
+    "en": "Deinococcus radiodurans"
+  },
+  "scientificName": "Deinococcus radiodurans",
+  "synonyms": {
+    "hu": [
+      "deinococcus radiodurans"
+    ],
+    "en": [
+      "deinococcus radiodurans"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "group",
+      "name": "Deinococcota"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1.5e-06,
+    "max": 3.5e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, por, szélsőséges környezetek.",
+    "en": "Soil, dust and extreme environments."
+  },
+  "ecologicalRole": {
+    "hu": "Szokatlanul jól bírja a sugárzást és a kiszáradást, mert hatékonyan javítja a DNS-t.",
+    "en": "It tolerates radiation and drying unusually well because it repairs DNA very efficiently."
+  },
+  "humanRelevance": {
+    "hu": "A DNS-javítás és a stressztűrés kutatásának modellje. Nem ad egészségügyi tanácsot.",
+    "en": "A model for research on DNA repair and stress tolerance. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Deinococcus olyan erős, hogy a sérült DNS-ét újra összerakja!",
+      "en": "Deinococcus is so tough that it patches its damaged DNA back together!"
+    },
+    "junior": {
+      "hu": "A Deinococcus radiodurans nagy sugárdózist is túlél, mert nagyon ügyesen javítja meg a DNS-ét.",
+      "en": "Deinococcus radiodurans survives large radiation doses because it repairs its DNA very cleverly."
+    },
+    "young": {
+      "hu": "Több genomkópiát hordoz, és hatékony javítórendszerei a szétszakadt DNS-t is összeillesztik.",
+      "en": "It carries several genome copies, and efficient repair systems stitch even fragmented DNA back together."
+    },
+    "adult": {
+      "hu": "Szokatlanul jól bírja a sugárzást és a kiszáradást, mert hatékonyan javítja a DNS-t. A DNS-javítás és a stressztűrés kutatásának modellje. Nem ad egészségügyi tanácsot.",
+      "en": "It tolerates radiation and drying unusually well because it repairs DNA very efficiently. A model for research on DNA repair and stress tolerance. No medical advice."
+    },
+    "expert": {
+      "hu": "A Deinococcus radiodurans kiemelkedően ellenálló az ionizáló sugárzással szemben. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Deinococcus radiodurans is exceptionally resistant to ionising radiation. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A Deinococcus radiodurans kiemelkedően ellenálló az ionizáló sugárzással szemben.",
+        "en": "Deinococcus radiodurans is exceptionally resistant to ionising radiation."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_tardigrade",
+    "ent_dna"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_deinococcus_radiodurans"
+}

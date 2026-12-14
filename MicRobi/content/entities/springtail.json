@@ -1,0 +1,116 @@
+{
+  "id": "ent_springtail",
+  "slug": "springtail",
+  "type": "organism",
+  "category": "tiny-arthropods",
+  "name": {
+    "hu": "Ugróvillás",
+    "en": "Springtail"
+  },
+  "scientificName": "Collembola",
+  "synonyms": {
+    "hu": [
+      "ugróvillások"
+    ],
+    "en": [
+      "springtails"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "kingdom",
+      "name": "Animalia"
+    },
+    {
+      "rank": "phylum",
+      "name": "Arthropoda"
+    },
+    {
+      "rank": "class",
+      "name": "Collembola"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.00025,
+    "max": 0.006,
+    "dimension": {
+      "hu": "testhossz",
+      "en": "body length"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, avar, moha, nedves helyek.",
+    "en": "Soil, leaf litter, moss, damp places."
+  },
+  "ecologicalRole": {
+    "hu": "Lebontó: korhadó anyagot, gombákat fogyaszt, így javítja a talaj tápanyag-körforgását.",
+    "en": "A decomposer: eats decaying matter and fungi, improving soil nutrient cycling."
+  },
+  "humanRelevance": {
+    "hu": "Ártalmatlanok, a talaj egészségének jelzői.",
+    "en": "Harmless, indicators of soil health."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az ugróvillás egy pici állat, ami nagyot ugrik egy kis „villával” a hasa alatt.",
+      "en": "A springtail is a tiny animal that jumps with a little “fork” under its belly."
+    },
+    "junior": {
+      "hu": "Az ugróvillás rovarszerű, de nem igazi rovar. Farok-villájával elpattintja magát, ha veszély van.",
+      "en": "A springtail looks insect-like but is not a true insect. It flicks itself away with its tail fork when in danger."
+    },
+    "young": {
+      "hu": "A Collembola önálló csoport (hatlábúak), a talaj egyik leggyakoribb ízeltlábúja. A furcula (ugrókészülék) pattintja el.",
+      "en": "Collembola is its own group (hexapods) and among the most common arthropods in soil. The furcula (jumping organ) springs it away."
+    },
+    "adult": {
+      "hu": "Sűrűségük a talajban igen nagy lehet; a lebontást és a gombák populációit szabályozzák.",
+      "en": "Their density in soil can be very high; they regulate decomposition and fungal populations."
+    },
+    "expert": {
+      "hu": "A Collembola ma önálló osztály a hatlábúakon belül, korábban rovarnak tekintették.",
+      "en": "Collembola is now treated as a separate class of hexapods; they were once considered insects."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az ugróvillások apró, talajlakó hatlábú ízeltlábúak.",
+        "en": "Springtails are tiny soil-dwelling hexapod arthropods."
+      },
+      "sourceIds": [
+        "ncbi-taxonomy"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A talaj lebontóinak fontos csoportja.",
+        "en": "An important group of soil decomposers."
+      },
+      "sourceIds": [
+        "ncbi-taxonomy"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként változik; a tartomány tájékoztató.",
+    "en": "Size varies by species; the range is indicative."
+  },
+  "related": [],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_springtail"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_acetobacter",
+  "slug": "acetobacter",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Ecetsavbaktérium (Acetobacter)",
+    "en": "Acetic acid bacterium (Acetobacter)"
+  },
+  "scientificName": "Acetobacter aceti",
+  "synonyms": {
+    "hu": [
+      "ecetsavbaktérium"
+    ],
+    "en": [
+      "acetic acid bacterium"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "group",
+      "name": "Proteobacteria"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-06,
+    "max": 4e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Erjedő gyümölcs, ecet, kert.",
+    "en": "Fermenting fruit, vinegar, gardens."
+  },
+  "ecologicalRole": {
+    "hu": "Az etanolt ecetsavvá oxidálja oxigén jelenlétében.",
+    "en": "It oxidises ethanol to acetic acid when oxygen is present."
+  },
+  "humanRelevance": {
+    "hu": "Az ecetkészítés hagyományos mikroorganizmusa. Nem ad egészségügyi tanácsot.",
+    "en": "A traditional microbe of vinegar making. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az ecetbaktérium az alkoholból ecetet csinál. Ezért savanyú az ecet!",
+      "en": "Acetobacter makes vinegar from alcohol. That is why vinegar is sour!"
+    },
+    "junior": {
+      "hu": "Az Acetobacter oxigén segítségével az erjedt folyadék alkoholját ecetsavvá alakítja.",
+      "en": "With oxygen, Acetobacter turns the alcohol of a fermented liquid into acetic acid."
+    },
+    "young": {
+      "hu": "Aerob oxidáció: az etanol acetaldehiden át ecetsavvá alakul, ezért az ecetkészítéshez levegő kell.",
+      "en": "Aerobic oxidation: ethanol becomes acetic acid via acetaldehyde, which is why vinegar making needs air."
+    },
+    "adult": {
+      "hu": "Az etanolt ecetsavvá oxidálja oxigén jelenlétében. Az ecetkészítés hagyományos mikroorganizmusa. Nem ad egészségügyi tanácsot.",
+      "en": "It oxidises ethanol to acetic acid when oxygen is present. A traditional microbe of vinegar making. No medical advice."
+    },
+    "expert": {
+      "hu": "Az ecetsavbaktériumok az etanolt ecetsavvá oxidálják. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Acetic acid bacteria oxidise ethanol to acetic acid. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az ecetsavbaktériumok az etanolt ecetsavvá oxidálják.",
+        "en": "Acetic acid bacteria oxidise ethanol to acetic acid."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_saccharomyces_cerevisiae",
+    "ent_lactobacillus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_acetobacter"
+}

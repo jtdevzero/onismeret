@@ -1,0 +1,105 @@
+{
+  "id": "ent_choanoflagellate",
+  "slug": "choanoflagellate",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Gallérostoros (choanoflagellata)",
+    "en": "Choanoflagellate"
+  },
+  "scientificName": "Salpingoeca rosetta",
+  "synonyms": {
+    "hu": [
+      "gallérostoros"
+    ],
+    "en": [
+      "choanoflagellate"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Opisthokonta"
+    }
+  ],
+  "sizeMeters": {
+    "min": 3e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Tengervíz és édesvíz.",
+    "en": "Seawater and fresh water."
+  },
+  "ecologicalRole": {
+    "hu": "Ostorukat körülvevő nyálkagallérral baktériumokat szűrnek.",
+    "en": "A collar of microvilli around the flagellum filters bacteria."
+  },
+  "humanRelevance": {
+    "hu": "Az állatok legközelebbi egysejtű rokonaiként a többsejtűség eredetének kutatásában fontos. Nem ad egészségügyi tanácsot.",
+    "en": "As the closest single-celled relatives of animals, they matter for research on the origin of multicellularity. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A gallérostoros egy kis gallérral eszi a vízből a baktériumokat!",
+      "en": "A choanoflagellate catches bacteria from the water with a little collar!"
+    },
+    "junior": {
+      "hu": "Egy ostora van, amelyet gallér vesz körül; az ostor áramot kelt, a gallér pedig fogja a táplálékot.",
+      "en": "It has one flagellum ringed by a collar; the flagellum makes a current and the collar catches food."
+    },
+    "young": {
+      "hu": "Az állatok legközelebbi élő egysejtű rokonai közé tartoznak, egyes fajok telepet is alkotnak.",
+      "en": "They are among the closest living single-celled relatives of animals, and some species form colonies."
+    },
+    "adult": {
+      "hu": "Ostorukat körülvevő nyálkagallérral baktériumokat szűrnek. Az állatok legközelebbi egysejtű rokonaiként a többsejtűség eredetének kutatásában fontos. Nem ad egészségügyi tanácsot.",
+      "en": "A collar of microvilli around the flagellum filters bacteria. As the closest single-celled relatives of animals, they matter for research on the origin of multicellularity. No medical advice."
+    },
+    "expert": {
+      "hu": "A gallérostorosok az állatok közeli egysejtű rokonai. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Choanoflagellates are close single-celled relatives of animals. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A gallérostorosok az állatok közeli egysejtű rokonai.",
+        "en": "Choanoflagellates are close single-celled relatives of animals."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_volvox",
+    "ent_amoeba"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_choanoflagellate"
+}

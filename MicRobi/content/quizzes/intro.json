@@ -1,0 +1,549 @@
+{
+  "id": "quiz_intro",
+  "title": {
+    "hu": "Ismerkedés a mikrovilággal",
+    "en": "Meet the microworld"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "entityId": "ent_escherichia_coli",
+      "text": {
+        "hu": "Mi igaz az E. coli baktériumra?",
+        "en": "What is true of E. coli?"
+      },
+      "options": [
+        {
+          "hu": "Egysejtű élőlény, a legtöbb törzse ártalmatlan.",
+          "en": "A single-celled organism; most strains are harmless."
+        },
+        {
+          "hu": "Többsejtű állat.",
+          "en": "A multicellular animal."
+        },
+        {
+          "hu": "Vírus.",
+          "en": "A virus."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "Az E. coli baktérium: egysejtű, sejtmag nélküli. A legtöbb törzs ártalmatlan.",
+        "en": "E. coli is a bacterium: single-celled, without a nucleus. Most strains are harmless."
+      }
+    },
+    {
+      "id": "q2",
+      "entityId": "ent_tardigrade",
+      "text": {
+        "hu": "Hány lába van a medveállatkának?",
+        "en": "How many legs does a tardigrade have?"
+      },
+      "options": [
+        {
+          "hu": "Hat",
+          "en": "Six"
+        },
+        {
+          "hu": "Nyolc",
+          "en": "Eight"
+        },
+        {
+          "hu": "Tíz",
+          "en": "Ten"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "hu": "Négy pár, azaz nyolc lába van.",
+        "en": "Four pairs, so eight legs."
+      }
+    },
+    {
+      "id": "q3",
+      "entityId": "ent_red_blood_cell",
+      "text": {
+        "hu": "Mi a vörösvérsejt fő feladata?",
+        "en": "What is the main job of a red blood cell?"
+      },
+      "options": [
+        {
+          "hu": "Oxigént szállít.",
+          "en": "It carries oxygen."
+        },
+        {
+          "hu": "Emészti az ételt.",
+          "en": "It digests food."
+        },
+        {
+          "hu": "Gondolatokat továbbít.",
+          "en": "It passes on thoughts."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A hemoglobin segítségével oxigént szállít a szövetekhez.",
+        "en": "Using haemoglobin it carries oxygen to the tissues."
+      }
+    },
+    {
+      "id": "q4",
+      "entityId": "ent_tardigrade",
+      "text": {
+        "hu": "Melyik a legkisebb: vörösvérsejt, medveállatka vagy E. coli?",
+        "en": "Which is smallest: red blood cell, tardigrade or E. coli?"
+      },
+      "options": [
+        {
+          "hu": "Vörösvérsejt",
+          "en": "Red blood cell"
+        },
+        {
+          "hu": "Medveállatka",
+          "en": "Tardigrade"
+        },
+        {
+          "hu": "E. coli",
+          "en": "E. coli"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "hu": "Az E. coli kb. 1–2 µm, a vörösvérsejt kb. 6–8 µm, a medveállatka akár 0,1–1,2 mm.",
+        "en": "E. coli is about 1–2 µm, a red blood cell about 6–8 µm, a tardigrade 0.1–1.2 mm."
+      }
+    },
+    {
+      "id": "q5",
+      "entityId": "ent_influenza_a_virus",
+      "text": {
+        "hu": "Mi igaz a vírusokra?",
+        "en": "What is true of viruses?"
+      },
+      "options": [
+        {
+          "hu": "Önállóan élő sejtek.",
+          "en": "Independent living cells."
+        },
+        {
+          "hu": "A szaporodásukhoz gazdasejt kell.",
+          "en": "They need a host cell to multiply."
+        },
+        {
+          "hu": "Mind nagyobbak a baktériumoknál.",
+          "en": "All are larger than bacteria."
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "hu": "A vírusok nem sejtek; gazdasejtben szaporodnak, és általában sokkal kisebbek a baktériumoknál.",
+        "en": "Viruses are not cells; they multiply in host cells and are usually much smaller than bacteria."
+      }
+    },
+    {
+      "id": "q6",
+      "entityId": "ent_lactobacillus",
+      "text": {
+        "hu": "Mit csinál a tejsavbaktérium a joghurtkészítésnél?",
+        "en": "What does lactic acid bacteria do in yoghurt making?"
+      },
+      "options": [
+        {
+          "hu": "A tejcukrot tejsavvá erjeszti.",
+          "en": "It ferments milk sugar into lactic acid."
+        },
+        {
+          "hu": "Fényből energiát termel.",
+          "en": "It makes energy from light."
+        },
+        {
+          "hu": "Elpusztítja a tejet.",
+          "en": "It destroys the milk."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "Az erjesztés során tejsav keletkezik, ettől savanyodik és sűrűsödik a tej.",
+        "en": "Fermentation produces lactic acid, which makes the milk sour and thicker."
+      }
+    },
+    {
+      "id": "q7",
+      "entityId": "ent_saccharomyces_cerevisiae",
+      "text": {
+        "hu": "Miért kel meg a kenyértészta?",
+        "en": "Why does bread dough rise?"
+      },
+      "options": [
+        {
+          "hu": "Az élesztő szén-dioxidot termel.",
+          "en": "Yeast produces carbon dioxide."
+        },
+        {
+          "hu": "A liszt felmelegszik.",
+          "en": "The flour warms up."
+        },
+        {
+          "hu": "A víz elpárolog.",
+          "en": "The water evaporates."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "Az élesztő a cukrot erjeszti, a felszabaduló szén-dioxid buborékokat képez.",
+        "en": "Yeast ferments sugar, and the released carbon dioxide forms bubbles."
+      }
+    },
+    {
+      "id": "q8",
+      "entityId": "ent_cyanobacteria",
+      "text": {
+        "hu": "Mire képesek a cianobaktériumok?",
+        "en": "What can cyanobacteria do?"
+      },
+      "options": [
+        {
+          "hu": "Oxigént termelő fotoszintézisre.",
+          "en": "Oxygen-producing photosynthesis."
+        },
+        {
+          "hu": "Csak vizet inni.",
+          "en": "Only drink water."
+        },
+        {
+          "hu": "Röpülni.",
+          "en": "Fly."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A cianobaktériumok baktériumok, de fotoszintetizálnak és oxigént termelnek.",
+        "en": "Cyanobacteria are bacteria, but they photosynthesise and release oxygen."
+      }
+    },
+    {
+      "id": "q9",
+      "entityId": "ent_paramecium",
+      "text": {
+        "hu": "Mivel úszik a papucsállatka?",
+        "en": "How does a paramecium swim?"
+      },
+      "options": [
+        {
+          "hu": "Csillókkal.",
+          "en": "With cilia."
+        },
+        {
+          "hu": "Lábakkal.",
+          "en": "With legs."
+        },
+        {
+          "hu": "Szárnyakkal.",
+          "en": "With wings."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "Testét sok apró csilló borítja, ezek hullámzása viszi előre.",
+        "en": "Its body is covered with many tiny cilia whose beating propels it."
+      }
+    },
+    {
+      "id": "q10",
+      "entityId": "ent_mitochondrion",
+      "text": {
+        "hu": "Mi a mitokondrium egyik fő feladata?",
+        "en": "What is a main job of the mitochondrion?"
+      },
+      "options": [
+        {
+          "hu": "ATP, azaz használható energia termelése.",
+          "en": "Making ATP, i.e. usable energy."
+        },
+        {
+          "hu": "Fényfogás a fotoszintézishez.",
+          "en": "Catching light for photosynthesis."
+        },
+        {
+          "hu": "A sejt mozgatása.",
+          "en": "Moving the cell."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A sejtlégzés a mitokondriumban zajlik; a fényfogás a kloroplasztiszé.",
+        "en": "Cellular respiration occurs in the mitochondrion; light capture belongs to the chloroplast."
+      }
+    },
+    {
+      "id": "q11",
+      "entityId": "ent_dna",
+      "text": {
+        "hu": "Hogyan néz ki a DNS szerkezete?",
+        "en": "What is the structure of DNA?"
+      },
+      "options": [
+        {
+          "hu": "Kettős spirál.",
+          "en": "A double helix."
+        },
+        {
+          "hu": "Egyetlen gömb.",
+          "en": "A single sphere."
+        },
+        {
+          "hu": "Egy lapos korong.",
+          "en": "A flat disc."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "Két szálból áll, amelyeket bázispárok kötnek össze.",
+        "en": "Two strands joined by base pairs."
+      }
+    },
+    {
+      "id": "q12",
+      "entityId": "ent_macrophage",
+      "text": {
+        "hu": "Mit csinál a makrofág?",
+        "en": "What does a macrophage do?"
+      },
+      "options": [
+        {
+          "hu": "Bekebelezi a törmeléket és a kórokozókat.",
+          "en": "It engulfs debris and pathogens."
+        },
+        {
+          "hu": "Oxigént szállít.",
+          "en": "It carries oxygen."
+        },
+        {
+          "hu": "Fényből táplálkozik.",
+          "en": "It feeds on light."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A makrofág fagocitózissal kebelez be, az oxigént a vörösvérsejt szállítja.",
+        "en": "A macrophage engulfs by phagocytosis; oxygen is carried by the red blood cell."
+      }
+    },
+    {
+      "id": "q13",
+      "entityId": "ent_daphnia",
+      "text": {
+        "hu": "Mivel táplálkozik főleg a vízibolha?",
+        "en": "What does the water flea mainly feed on?"
+      },
+      "options": [
+        {
+          "hu": "Algákkal és baktériumokkal.",
+          "en": "Algae and bacteria."
+        },
+        {
+          "hu": "Kövekkel.",
+          "en": "Stones."
+        },
+        {
+          "hu": "Fénnyel.",
+          "en": "Light."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A Daphnia szűrögető táplálkozású.",
+        "en": "Daphnia is a filter feeder."
+      }
+    },
+    {
+      "id": "q14",
+      "entityId": "ent_dna",
+      "text": {
+        "hu": "Hány féle bázis van a DNS-ben?",
+        "en": "How many kinds of bases are in DNA?"
+      },
+      "options": [
+        {
+          "hu": "Négy.",
+          "en": "Four."
+        },
+        {
+          "hu": "Kettő.",
+          "en": "Two."
+        },
+        {
+          "hu": "Húsz.",
+          "en": "Twenty."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A, T, G és C.",
+        "en": "A, T, G and C."
+      }
+    },
+    {
+      "id": "q15",
+      "entityId": "ent_antibody",
+      "text": {
+        "hu": "Milyen alakú az ellenanyag (antitest)?",
+        "en": "What shape is an antibody?"
+      },
+      "options": [
+        {
+          "hu": "Y alakú.",
+          "en": "Y-shaped."
+        },
+        {
+          "hu": "Négyzet alakú.",
+          "en": "Square."
+        },
+        {
+          "hu": "Spirál alakú.",
+          "en": "Spiral."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "Az ellenanyag Y alakú fehérje.",
+        "en": "An antibody is a Y-shaped protein."
+      }
+    },
+    {
+      "id": "q16",
+      "entityId": "ent_c_elegans",
+      "text": {
+        "hu": "Miért népszerű modellállat a C. elegans?",
+        "en": "Why is C. elegans a popular model animal?"
+      },
+      "options": [
+        {
+          "hu": "Kicsi, átlátszó, gyorsan szaporodik.",
+          "en": "Small, transparent, reproduces fast."
+        },
+        {
+          "hu": "Óriási méretű.",
+          "en": "Giant."
+        },
+        {
+          "hu": "Nem szaporodik.",
+          "en": "It does not reproduce."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "Ezek a tulajdonságok megkönnyítik a kutatást.",
+        "en": "These traits make research easier."
+      }
+    },
+    {
+      "id": "q17",
+      "entityId": "ent_vorticella",
+      "text": {
+        "hu": "Mi történik a harangállatka szárával, ha megijed?",
+        "en": "What happens to the stalk of Vorticella when startled?"
+      },
+      "options": [
+        {
+          "hu": "Hirtelen összehúzódik.",
+          "en": "It contracts suddenly."
+        },
+        {
+          "hu": "Eltörik.",
+          "en": "It breaks off."
+        },
+        {
+          "hu": "Világítani kezd.",
+          "en": "It begins to glow."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A szár gyors összehúzódása jellegzetes viselkedés.",
+        "en": "The fast stalk contraction is characteristic."
+      }
+    },
+    {
+      "id": "q18",
+      "entityId": "ent_spirogyra",
+      "text": {
+        "hu": "Mi látható a Spirogyra sejtjeiben?",
+        "en": "What can be seen in Spirogyra cells?"
+      },
+      "options": [
+        {
+          "hu": "Spirálisan csavarodó kloroplasztisz.",
+          "en": "A spiral chloroplast."
+        },
+        {
+          "hu": "Kerekek.",
+          "en": "Wheels."
+        },
+        {
+          "hu": "Szőrök.",
+          "en": "Hairs."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "Innen kapta a nevét is.",
+        "en": "It is also where the name comes from."
+      }
+    },
+    {
+      "id": "q19",
+      "entityId": "ent_neutrophil",
+      "text": {
+        "hu": "Melyik sejt érkezik gyakran elsőként a gyulladás helyére?",
+        "en": "Which cell often arrives first at a site of inflammation?"
+      },
+      "options": [
+        {
+          "hu": "Neutrofil.",
+          "en": "Neutrophil."
+        },
+        {
+          "hu": "Pollenszem.",
+          "en": "Pollen grain."
+        },
+        {
+          "hu": "Kovamoszat.",
+          "en": "Diatom."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A neutrofilek a gyors védekezők.",
+        "en": "Neutrophils are the fast responders."
+      }
+    },
+    {
+      "id": "q20",
+      "entityId": "ent_streptomyces",
+      "text": {
+        "hu": "Melyik illatot kötjük a Streptomyces-hez?",
+        "en": "Which smell is linked to Streptomyces?"
+      },
+      "options": [
+        {
+          "hu": "A friss föld illatát.",
+          "en": "The smell of fresh earth."
+        },
+        {
+          "hu": "A rózsáét.",
+          "en": "Roses."
+        },
+        {
+          "hu": "A sült kenyérét.",
+          "en": "Baked bread."
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "hu": "A geoszmin okozza a földszagot.",
+        "en": "Geosmin causes the earthy smell."
+      }
+    }
+  ]
+}

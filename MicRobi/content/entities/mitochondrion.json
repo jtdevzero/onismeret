@@ -1,0 +1,107 @@
+{
+  "id": "ent_mitochondrion",
+  "slug": "mitochondrion",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Mitokondrium",
+    "en": "Mitochondrion"
+  },
+  "scientificName": "Mitochondrion",
+  "synonyms": {
+    "hu": [
+      "mitokondriumok"
+    ],
+    "en": [
+      "mitochondria",
+      "cell powerhouse"
+    ]
+  },
+  "taxonomy": [],
+  "sizeMeters": {
+    "min": 5e-07,
+    "max": 3e-06,
+    "dimension": {
+      "hu": "hossz (jellemző)",
+      "en": "length (typical)"
+    }
+  },
+  "habitat": {
+    "hu": "Az eukarióta sejtek citoplazmája.",
+    "en": "The cytoplasm of eukaryotic cells."
+  },
+  "ecologicalRole": {
+    "hu": "A sejtlégzés helye: a tápanyagokból ATP-t, azaz használható energiát állít elő.",
+    "en": "The site of cellular respiration: produces ATP, usable energy, from nutrients."
+  },
+  "humanRelevance": {
+    "hu": "Az emberi sejtek része; saját kis DNS-e is van. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Part of human cells; it has its own small DNA. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A mitokondrium a sejt kis „erőműve”. Energiát csinál a sejtnek.",
+      "en": "The mitochondrion is the cell's little “power plant”. It makes energy for the cell."
+    },
+    "junior": {
+      "hu": "A mitokondrium a sejt energiatermelő része. Az elfogyasztott ételből készít energiát, amit a sejt használni tud.",
+      "en": "The mitochondrion is the cell's energy-producing part. It turns the food you eat into energy the cell can use."
+    },
+    "young": {
+      "hu": "Kettős membrán veszi körül; a belső membrán redői (krisztá) növelik a felületet. ATP-t termel oxigén felhasználásával.",
+      "en": "Surrounded by a double membrane; folds of the inner membrane (cristae) increase surface area. It makes ATP using oxygen."
+    },
+    "adult": {
+      "hu": "Saját DNS-e és riboszómái vannak; az endoszimbiotikus elmélet szerint ősi baktériumokból származik. Az „erőmű” hasonlat leegyszerűsítő.",
+      "en": "It has its own DNA and ribosomes; endosymbiotic theory says it descends from ancient bacteria. The “powerhouse” metaphor is a simplification."
+    },
+    "expert": {
+      "hu": "Alakja és száma sejttípusonként változó, dinamikusan fúzionál és osztódik.",
+      "en": "Shape and number vary by cell type; mitochondria dynamically fuse and divide."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A mitokondrium a sejtlégzés és az ATP-termelés helye.",
+        "en": "The mitochondrion is the site of cellular respiration and ATP production."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A mitokondrium kettős membránnal és saját DNS-sel rendelkezik.",
+        "en": "The mitochondrion has a double membrane and its own DNA."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Az endoszimbiotikus eredet elfogadott elmélet; a méret és alak sejttípustól függ.",
+    "en": "Endosymbiotic origin is an accepted theory; size and shape depend on cell type."
+  },
+  "related": [
+    "ent_saccharomyces_cerevisiae",
+    "ent_chloroplast"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_mitochondrion"
+}

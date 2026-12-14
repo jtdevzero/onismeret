@@ -33,6 +33,7 @@ jobs:
           npm i --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
           npm -w @alchemia/web run e2e
+          npm -w @alchemia/web run a11y
   api:
     runs-on: ubuntu-latest
     defaults:

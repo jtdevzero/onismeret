@@ -1,0 +1,105 @@
+{
+  "id": "ent_dictyostelium",
+  "slug": "dictyostelium",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Dictyostelium",
+    "en": "Dictyostelium"
+  },
+  "scientificName": "Dictyostelium discoideum",
+  "synonyms": {
+    "hu": [
+      "dictyostelium"
+    ],
+    "en": [
+      "dictyostelium"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Amoebozoa"
+    }
+  ],
+  "sizeMeters": {
+    "min": 8e-06,
+    "max": 1.5e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, lombtakaró.",
+    "en": "Soil and leaf litter."
+  },
+  "ecologicalRole": {
+    "hu": "Amőbaként baktériumokat fogyaszt; éhezéskor sejtjei összegyűlnek.",
+    "en": "As amoebae they eat bacteria; when starved the cells gather together."
+  },
+  "humanRelevance": {
+    "hu": "A sejtek közötti jelzés és a fejlődésbiológia modellszervezete. Nem ad egészségügyi tanácsot.",
+    "en": "A model organism for cell signalling and developmental biology. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Amikor éhes, a sok kis amőba összeáll egy nagy csapattá!",
+      "en": "When hungry, many little amoebae team up into one big crowd!"
+    },
+    "junior": {
+      "hu": "A Dictyostelium amőbái éhezéskor összegyűlnek, és termőtestet építenek, amiből spórák szállnak szét.",
+      "en": "When starved, Dictyostelium amoebae gather and build a fruiting body that releases spores."
+    },
+    "young": {
+      "hu": "Az éhező sejtek cAMP-jelek mentén aggregálódnak; így egy sejtkolónia tud együtt mozogni.",
+      "en": "Starving cells aggregate along cAMP signals, so the colony can move as one."
+    },
+    "adult": {
+      "hu": "Amőbaként baktériumokat fogyaszt; éhezéskor sejtjei összegyűlnek. A sejtek közötti jelzés és a fejlődésbiológia modellszervezete. Nem ad egészségügyi tanácsot.",
+      "en": "As amoebae they eat bacteria; when starved the cells gather together. A model organism for cell signalling and developmental biology. No medical advice."
+    },
+    "expert": {
+      "hu": "A sejtes nyálkagombák egysejtű amőbaként élnek, éhezéskor pedig aggregálódnak. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Cellular slime moulds live as single amoebae and aggregate when starved. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A sejtes nyálkagombák egysejtű amőbaként élnek, éhezéskor pedig aggregálódnak.",
+        "en": "Cellular slime moulds live as single amoebae and aggregate when starved."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_physarum",
+    "ent_amoeba"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_dictyostelium"
+}

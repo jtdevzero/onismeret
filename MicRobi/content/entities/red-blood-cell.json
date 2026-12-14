@@ -1,0 +1,69 @@
+{
+  "id": "ent_red_blood_cell",
+  "slug": "red-blood-cell",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": { "hu": "Vörösvérsejt", "en": "Red blood cell (erythrocyte)" },
+  "scientificName": "Erythrocytus",
+  "synonyms": { "hu": ["eritrocita", "vörös vérsejt"], "en": ["erythrocyte", "RBC"] },
+  "taxonomy": [],
+  "sizeMeters": { "min": 6e-6, "max": 8e-6, "dimension": { "hu": "átmérő", "en": "diameter" } },
+  "habitat": {
+    "hu": "Az emlősök, így az ember vére.",
+    "en": "The blood of mammals, including humans."
+  },
+  "ecologicalRole": {
+    "hu": "Az oxigén szállítása a tüdőből a szövetekhez.",
+    "en": "Carrying oxygen from the lungs to the tissues."
+  },
+  "humanRelevance": {
+    "hu": "Az emberi test része, nem önálló élőlény. Az oldal nem ad diagnózist vagy egészségügyi tanácsot.",
+    "en": "A part of the human body, not an independent organism. This page gives no diagnosis or medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A vörösvérsejt egy picike, korong alakú csónak a véredben. Oxigént szállít a testednek.",
+      "en": "A red blood cell is a tiny disc-shaped boat in your blood. It carries oxygen around your body."
+    },
+    "junior": {
+      "hu": "A vörösvérsejt közepén homorú korong, kb. 7–8 mikrométer átmérőjű. A hemoglobin nevű fehérjével oxigént szállít.",
+      "en": "A red blood cell is a disc, dented in the middle, about 7–8 micrometres wide. It carries oxygen using a protein called haemoglobin."
+    },
+    "young": {
+      "hu": "Az érett emlős-vörösvérsejtnek nincs sejtmagja, és bikonkáv alakja növeli a felületét a gázcseréhez. Hemoglobint tartalmaz.",
+      "en": "A mature mammalian red blood cell has no nucleus, and its biconcave shape increases surface area for gas exchange. It contains haemoglobin."
+    },
+    "adult": {
+      "hu": "A vér legnagyobb számú sejtes eleme. Az oxigént a hemoglobin köti; élettartamuk nagyjából 120 nap, azután a lép és a máj bontja őket.",
+      "en": "The most numerous cellular component of blood. Oxygen is bound by haemoglobin; their lifespan is roughly 120 days, after which they are broken down by the spleen and liver."
+    },
+    "expert": {
+      "hu": "Anuklearis, bikonkáv emlős-eritrocita; citoszkeletális hálózata (spektrin) rugalmasságot ad a kapillárisokon való áthaladáshoz. A klinikai értékeket ez a platform nem értelmezi.",
+      "en": "An anucleate, biconcave mammalian erythrocyte; its cytoskeletal network (spectrin) gives the flexibility to pass through capillaries. This platform does not interpret clinical values."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": { "hu": "Az érett emlős-vörösvérsejt sejtmag nélküli.", "en": "The mature mammalian red blood cell has no nucleus." },
+      "sourceIds": ["openstax-anatomy-physiology-2e"]
+    },
+    {
+      "kind": "fact",
+      "text": { "hu": "Feladata az oxigén szállítása hemoglobin segítségével.", "en": "Its role is transporting oxygen using haemoglobin." },
+      "sourceIds": ["openstax-anatomy-physiology-2e"]
+    },
+    {
+      "kind": "artistic",
+      "text": { "hu": "A karakter arca művészi illusztráció: a vörösvérsejtnek nincs arca.", "en": "The character's face is artistic illustration: a red blood cell has no face." },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Az átmérő egyedenként és mérési módszertől függően változik; a tartomány tájékoztató.",
+    "en": "Diameter varies between cells and measurement methods; the range is indicative."
+  },
+  "related": ["ent_escherichia_coli"],
+  "characterId": "char_rbc",
+  "review": { "status": "draft", "lastVerified": null, "contentVersion": "0.1.0" }
+}

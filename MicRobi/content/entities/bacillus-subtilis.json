@@ -1,0 +1,119 @@
+{
+  "id": "ent_bacillus_subtilis",
+  "slug": "bacillus-subtilis",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Szénabaktérium (Bacillus subtilis)",
+    "en": "Hay bacillus (Bacillus subtilis)"
+  },
+  "scientificName": "Bacillus subtilis",
+  "synonyms": {
+    "hu": [
+      "szénabacilus"
+    ],
+    "en": [
+      "hay bacillus",
+      "grass bacillus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "phylum",
+      "name": "Firmicutes (Bacillota)"
+    },
+    {
+      "rank": "genus",
+      "name": "Bacillus"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-06,
+    "max": 6e-06,
+    "dimension": {
+      "hu": "sejthossz",
+      "en": "cell length"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, növények felszíne, por; laboratóriumi modellszervezet.",
+    "en": "Soil, plant surfaces, dust; a laboratory model organism."
+  },
+  "ecologicalRole": {
+    "hu": "Talajlakó, bomlasztó; ellenálló endospórát képes alkotni.",
+    "en": "A soil dweller and decomposer; it can form a tough endospore."
+  },
+  "humanRelevance": {
+    "hu": "Kutatási modell és ipari enzimek forrása; a hagyományos natto-erjesztésben is szerepel. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A research model and a source of industrial enzymes; it also features in traditional natto fermentation. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A szénabaktérium egy pici pálcika a talajban. Ha nehéz idők jönnek, kis „páncélba” bújik.",
+      "en": "The hay bacillus is a tiny rod in the soil. When times get hard, it hides in a little “armour”."
+    },
+    "junior": {
+      "hu": "A Bacillus subtilis talajlakó pálcika. Rossz körülmények közt spórává alakul, ami sokáig kibírja a szárazságot és a hőséget.",
+      "en": "Bacillus subtilis is a soil-dwelling rod. In bad conditions it turns into a spore that can survive drought and heat for a long time."
+    },
+    "young": {
+      "hu": "A B. subtilis Gram-pozitív, endospórát képző baktérium. A spóraképzés a sejtdifferenciálódás egyik legjobban vizsgált modellje.",
+      "en": "B. subtilis is a Gram-positive, endospore-forming bacterium. Sporulation is one of the best-studied models of cell differentiation."
+    },
+    "adult": {
+      "hu": "A szénabaktérium a mikrobiológia egyik fő modellszervezete, enzimeket (pl. amilázt, proteázt) termel iparilag is hasznosítva. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "B. subtilis is a main model organism of microbiology and produces enzymes (such as amylase and protease) used industrially. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "Genomja a legkorábban szekvenált baktériumgenomok közé tartozik. A biofilmképzés és a spóraképzés szabályozása a kutatások fókuszában áll.",
+      "en": "Its genome was among the first bacterial genomes sequenced. Regulation of biofilm formation and sporulation is a research focus."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A baktériumok prokarióta, sejtmag nélküli sejtek.",
+        "en": "Bacteria are prokaryotic cells without a nucleus."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Egyes baktériumok endospórát képezhetnek, ami ellenáll a kedvezőtlen körülményeknek.",
+        "en": "Some bacteria can form endospores that resist harsh conditions."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret a törzstől és a növekedési fázistól függ.",
+    "en": "Size depends on the strain and growth phase."
+  },
+  "related": [
+    "ent_escherichia_coli"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_bacillus_subtilis"
+}

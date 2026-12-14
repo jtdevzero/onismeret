@@ -1,0 +1,112 @@
+{
+  "id": "ent_methanogenic_archaea",
+  "slug": "methanogenic-archaea",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Metanogén archeák",
+    "en": "Methanogenic archaea"
+  },
+  "scientificName": "Methanogens",
+  "synonyms": {
+    "hu": [
+      "metántermelő archeák"
+    ],
+    "en": [
+      "methane-producing archaea"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Archaea"
+    },
+    {
+      "rank": "phylum",
+      "name": "Euryarchaeota"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-07,
+    "max": 5e-06,
+    "dimension": {
+      "hu": "sejtméret (jellemző)",
+      "en": "cell size (typical)"
+    }
+  },
+  "habitat": {
+    "hu": "Oxigénmentes helyek: mocsarak, üledékek, kérődzők gyomra, a bélrendszer.",
+    "en": "Oxygen-free places: wetlands, sediments, ruminant stomachs, the gut."
+  },
+  "ecologicalRole": {
+    "hu": "Metánt termelnek az anyagcseréjük során, a lebontási láncok végén.",
+    "en": "They produce methane as part of their metabolism, at the end of decomposition chains."
+  },
+  "humanRelevance": {
+    "hu": "Üvegházhatású gáz (metán) forrásai is; az emberi bélben is előfordulnak. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Also sources of the greenhouse gas methane; they occur in the human gut. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Ezek az élőlények oxigén nélkül élnek, és „böfögnek” egy különleges gázt.",
+      "en": "These living things live without oxygen and “burp” a special gas."
+    },
+    "junior": {
+      "hu": "A metanogének az archeák közé tartoznak, ami a baktériumoktól külön ág. Metánt termelnek.",
+      "en": "Methanogens are archaea, a branch separate from bacteria. They produce methane."
+    },
+    "young": {
+      "hu": "Az archeák a baktériumoktól eltérő sejtfal- és membránfelépítésű prokarióták. A metanogének szigorúan anaerobok.",
+      "en": "Archaea are prokaryotes with cell wall and membrane chemistry different from bacteria. Methanogens are strict anaerobes."
+    },
+    "adult": {
+      "hu": "A biológiai metántermelés nagy része metanogénektől származik (mocsarak, rizsföldek, kérődzők). Szerepük van a biogáztermelésben is.",
+      "en": "A large share of biological methane comes from methanogens (wetlands, rice paddies, ruminants). They also matter in biogas production."
+    },
+    "expert": {
+      "hu": "Euryarchaeota-ba sorolt, többféle rendbe tartozó csoport; közös vonás a metanogenezis. Sejtalakjuk: kokkusz, pálcika, spirillum.",
+      "en": "A group spread over several orders within Euryarchaeota; the shared trait is methanogenesis. Cell shapes: cocci, rods, spirilla."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az archeák a baktériumoktól külön doménbe tartoznak.",
+        "en": "Archaea form a domain separate from bacteria."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A metanogének metánt termelnek anaerob körülmények között.",
+        "en": "Methanogens produce methane under anaerobic conditions."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret csoportonként változik; a tartomány tájékoztató.",
+    "en": "Size varies by group; the range is indicative."
+  },
+  "related": [],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_methanogenic_archaea"
+}

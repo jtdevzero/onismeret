@@ -1,0 +1,105 @@
+{
+  "id": "ent_flagellum",
+  "slug": "flagellum",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Ostor",
+    "en": "Flagellum"
+  },
+  "scientificName": "Ostor (flagellum)",
+  "synonyms": {
+    "hu": [
+      "ostor"
+    ],
+    "en": [
+      "flagellum"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria and eukaryotes"
+    },
+    {
+      "rank": "group",
+      "name": "Organelle"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-08,
+    "max": 2e-07,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Úszó baktériumok, egysejtű eukarióták és ivarsejtek felszíne.",
+    "en": "On swimming bacteria, single-celled eukaryotes and gametes."
+  },
+  "ecologicalRole": {
+    "hu": "Mozgásszerv; a bakteriális ostor forgó, az eukarióta ostor hullámzó mozgású.",
+    "en": "A motility organelle; the bacterial flagellum rotates, the eukaryotic one beats in waves."
+  },
+  "humanRelevance": {
+    "hu": "A mozgás különböző megoldásai a baktériumoktól az ivarsejtekig. Nem ad egészségügyi tanácsot.",
+    "en": "Different solutions to movement, from bacteria to sperm cells. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az ostor kis propeller vagy korbács, amivel a sejt úszik!",
+      "en": "A flagellum is a tiny propeller or whip a cell swims with!"
+    },
+    "junior": {
+      "hu": "A baktériumok ostora forog, mint a hajócsavar; a nagyobb sejteké hullámzik, mint egy kis ostor.",
+      "en": "Bacterial flagella spin like a ship's propeller; those of larger cells wave like a little whip."
+    },
+    "young": {
+      "hu": "A bakteriális ostor fehérje (flagellin) szálból és rotoros motorból áll; az eukarióta ostor 9+2 mikrotubulus-szerkezetű.",
+      "en": "The bacterial flagellum is a flagellin filament with a rotary motor; the eukaryotic flagellum has a 9+2 microtubule structure."
+    },
+    "adult": {
+      "hu": "Mozgásszerv; a bakteriális ostor forgó, az eukarióta ostor hullámzó mozgású. A mozgás különböző megoldásai a baktériumoktól az ivarsejtekig. Nem ad egészségügyi tanácsot.",
+      "en": "A motility organelle; the bacterial flagellum rotates, the eukaryotic one beats in waves. Different solutions to movement, from bacteria to sperm cells. No medical advice."
+    },
+    "expert": {
+      "hu": "A bakteriális és az eukarióta ostor szerkezete és működése különbözik. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Bacterial and eukaryotic flagella differ in structure and mechanism. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A bakteriális és az eukarióta ostor szerkezete és működése különbözik.",
+        "en": "Bacterial and eukaryotic flagella differ in structure and mechanism."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_sperm_cell",
+    "ent_escherichia_coli"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_flagellum"
+}

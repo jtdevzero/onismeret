@@ -1,0 +1,105 @@
+{
+  "id": "ent_chlamydomonas",
+  "slug": "chlamydomonas",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Chlamydomonas",
+    "en": "Chlamydomonas"
+  },
+  "scientificName": "Chlamydomonas reinhardtii",
+  "synonyms": {
+    "hu": [
+      "chlamydomonas"
+    ],
+    "en": [
+      "chlamydomonas"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Chlorophyta"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 2e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvíz, nedves talaj.",
+    "en": "Fresh water, damp soil."
+  },
+  "ecologicalRole": {
+    "hu": "Két ostorral úszó zöldmoszat, amely a fény felé mozog és fotoszintetizál.",
+    "en": "A green alga swimming with two flagella that moves toward light and photosynthesises."
+  },
+  "humanRelevance": {
+    "hu": "A fotoszintézis és az ostorok kutatásának modellszervezete. Nem ad egészségügyi tanácsot.",
+    "en": "A model organism for photosynthesis and flagella research. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Chlamydomonas egy kerek zöld úszó, két kis ostorral!",
+      "en": "Chlamydomonas is a round green swimmer with two little flagella!"
+    },
+    "junior": {
+      "hu": "Ez az egysejtű zöldmoszat két ostorával úszik, és a fényes hely felé tart, mert fotoszintetizál.",
+      "en": "This single-celled green alga swims with two flagella and heads for light because it photosynthesises."
+    },
+    "young": {
+      "hu": "Egyetlen nagy kloroplasztisza és szemfoltja van, amely a fény irányát érzékeli.",
+      "en": "It has one large chloroplast and an eyespot that senses the direction of light."
+    },
+    "adult": {
+      "hu": "Két ostorral úszó zöldmoszat, amely a fény felé mozog és fotoszintetizál. A fotoszintézis és az ostorok kutatásának modellszervezete. Nem ad egészségügyi tanácsot.",
+      "en": "A green alga swimming with two flagella that moves toward light and photosynthesises. A model organism for photosynthesis and flagella research. No medical advice."
+    },
+    "expert": {
+      "hu": "A zöldmoszatok kloroplasztiszukban fotoszintetizálnak. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Green algae photosynthesise in their chloroplasts. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A zöldmoszatok kloroplasztiszukban fotoszintetizálnak.",
+        "en": "Green algae photosynthesise in their chloroplasts."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_volvox",
+    "ent_euglena"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_chlamydomonas"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_gastrotrich",
+  "slug": "gastrotrich",
+  "type": "organism",
+  "category": "microscopic-animals",
+  "name": {
+    "hu": "Szőrösgyomrú (Gastrotricha)",
+    "en": "Gastrotrich (hairy-back)"
+  },
+  "scientificName": "Chaetonotus",
+  "synonyms": {
+    "hu": [
+      "szőrösgyomrú"
+    ],
+    "en": [
+      "gastrotrich"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia (Gastrotricha)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 6e-05,
+    "max": 0.003,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvíz és tengeri üledék, vízi növények.",
+    "en": "Freshwater and marine sediment, water plants."
+  },
+  "ecologicalRole": {
+    "hu": "Szőrös-pikkelyes, csillós hasú apró állat, amely baktériumokat és törmeléket fogyaszt.",
+    "en": "A tiny scaly or bristly animal with a ciliated underside that eats bacteria and detritus."
+  },
+  "humanRelevance": {
+    "hu": "Az üledék élővilágának része; a mikroszkópos állatok sokféleségét mutatja. Nem ad egészségügyi tanácsot.",
+    "en": "Part of sediment life; it shows the diversity of microscopic animals. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A szőrösgyomrú hasán apró csillók vannak, ezzel csúszik!",
+      "en": "A gastrotrich glides on tiny cilia on its belly!"
+    },
+    "junior": {
+      "hu": "A szőrösgyomrú testén tüskék és pikkelyek vannak, a hasán lévő csillókkal csúszik a vízi növényeken.",
+      "en": "A gastrotrich has spines and scales and glides over water plants on the cilia on its underside."
+    },
+    "young": {
+      "hu": "Többsejtű, kb. milliméteres állat; a hasi csillószalagok viszik előre, a farka végén ragasztómirigyek tartják.",
+      "en": "A multicellular animal of roughly millimetre size; ventral cilia move it and adhesive tubes at the tail anchor it."
+    },
+    "adult": {
+      "hu": "Szőrös-pikkelyes, csillós hasú apró állat, amely baktériumokat és törmeléket fogyaszt. Az üledék élővilágának része; a mikroszkópos állatok sokféleségét mutatja. Nem ad egészségügyi tanácsot.",
+      "en": "A tiny scaly or bristly animal with a ciliated underside that eats bacteria and detritus. Part of sediment life; it shows the diversity of microscopic animals. No medical advice."
+    },
+    "expert": {
+      "hu": "A mikroszkopikus vízi állatok az üledékekben és vízinövényeken élnek. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Microscopic aquatic animals live in sediments and on water plants. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A mikroszkopikus vízi állatok az üledékekben és vízinövényeken élnek.",
+        "en": "Microscopic aquatic animals live in sediments and on water plants."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_rotifer",
+    "ent_c_elegans"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_gastrotrich"
+}

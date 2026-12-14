@@ -1,0 +1,105 @@
+{
+  "id": "ent_artemia",
+  "slug": "artemia",
+  "type": "organism",
+  "category": "tiny-arthropods",
+  "name": {
+    "hu": "Sórák (Artemia)",
+    "en": "Brine shrimp (Artemia)"
+  },
+  "scientificName": "Artemia salina",
+  "synonyms": {
+    "hu": [
+      "sórák"
+    ],
+    "en": [
+      "brine shrimp"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia (Arthropoda)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0004,
+    "max": 0.015,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Sós tavak és sólepárlók.",
+    "en": "Salt lakes and saltworks."
+  },
+  "ecologicalRole": {
+    "hu": "Szűrögető kis rák; petéi (ciszták) kiszáradva évekig életben maradnak.",
+    "en": "A small filter-feeding crustacean; its eggs (cysts) can survive drying for years."
+  },
+  "humanRelevance": {
+    "hu": "A halak és akváriumok élő eleségeként, valamint tanulókísérletekben ismert. Nem ad egészségügyi tanácsot.",
+    "en": "Known as live food for fish and in student experiments. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A sórák petéi alvó magok: vízbe téve kikelnek!",
+      "en": "Brine shrimp eggs are sleeping seeds: add water and they hatch!"
+    },
+    "junior": {
+      "hu": "Az Artemia sós vízben él. Kiszáradt petéi hónapokig várnak, majd vízben kikelnek.",
+      "en": "Artemia lives in salty water. Its dried eggs wait for months and hatch in water."
+    },
+    "young": {
+      "hu": "A diapauzában lévő ciszták kiszáradás- és hőtűrők, ezért a tenyésztés egyszerű.",
+      "en": "Cysts in diapause tolerate drying and temperature extremes, which makes culturing simple."
+    },
+    "adult": {
+      "hu": "Szűrögető kis rák; petéi (ciszták) kiszáradva évekig életben maradnak. A halak és akváriumok élő eleségeként, valamint tanulókísérletekben ismert. Nem ad egészségügyi tanácsot.",
+      "en": "A small filter-feeding crustacean; its eggs (cysts) can survive drying for years. Known as live food for fish and in student experiments. No medical advice."
+    },
+    "expert": {
+      "hu": "A rákok az ízeltlábúak (Arthropoda) egyik csoportja. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Crustaceans are a group of arthropods. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A rákok az ízeltlábúak (Arthropoda) egyik csoportja.",
+        "en": "Crustaceans are a group of arthropods."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_daphnia",
+    "ent_cyclops"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_artemia"
+}

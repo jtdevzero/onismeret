@@ -1,0 +1,106 @@
+{
+  "id": "ent_macrophage",
+  "slug": "macrophage",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "Makrofág",
+    "en": "Macrophage"
+  },
+  "scientificName": "Macrophagus",
+  "synonyms": {
+    "hu": [
+      "falósejt"
+    ],
+    "en": [
+      "big eater cell"
+    ]
+  },
+  "taxonomy": [],
+  "sizeMeters": {
+    "min": 1.5e-05,
+    "max": 3e-05,
+    "dimension": {
+      "hu": "átmérő (jellemző)",
+      "en": "diameter (typical)"
+    }
+  },
+  "habitat": {
+    "hu": "A test szövetei: a vérből a szövetekbe kerülő monocitákból fejlődik.",
+    "en": "Body tissues: develops from monocytes that move from blood into tissue."
+  },
+  "ecologicalRole": {
+    "hu": "A veleszületett immunrendszer része: bekebelezi a sejttörmeléket és a kórokozókat.",
+    "en": "Part of innate immunity: engulfs cell debris and pathogens."
+  },
+  "humanRelevance": {
+    "hu": "Az emberi test része, nem önálló élőlény. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A part of the human body, not an independent organism. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A makrofág egy nagy „evő” sejt a testedben. Elviszi a szemetet.",
+      "en": "A macrophage is a big “eater” cell in your body. It carries away the rubbish."
+    },
+    "junior": {
+      "hu": "A makrofág az immunrendszer takarító és őrszem sejtje. Bekebelezi a törmeléket és a baktériumokat, és jelet ad a többieknek.",
+      "en": "A macrophage is the immune system's cleaner and sentinel. It engulfs debris and bacteria and signals the others."
+    },
+    "young": {
+      "hu": "Fagocita: a bekebelezett anyagot lizoszómákban bontja le. Antigént mutat be a T-sejteknek.",
+      "en": "A phagocyte: it breaks down engulfed material in lysosomes. It presents antigen to T cells."
+    },
+    "adult": {
+      "hu": "Szerepe a gyulladásban és a szövetek helyreállításában is fontos. A makrofágok fajtái eltérő funkciókat látnak el.",
+      "en": "It matters in inflammation and tissue repair. Different macrophage types perform different functions."
+    },
+    "expert": {
+      "hu": "A monocita–makrofág rendszer tagja; szöveti makrofágok (pl. Kupffer-sejtek, mikroglia) eltérő azonosságúak.",
+      "en": "A member of the monocyte–macrophage system; tissue macrophages (e.g. Kupffer cells, microglia) have distinct identities."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A makrofágok fagocitózissal kebelezik be a kórokozókat és a sejttörmeléket.",
+        "en": "Macrophages engulf pathogens and cell debris by phagocytosis."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A makrofágok a veleszületett immunválasz részei.",
+        "en": "Macrophages are part of the innate immune response."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret és az alak a szövettől és az aktiváltságtól függ.",
+    "en": "Size and shape depend on tissue and activation state."
+  },
+  "related": [
+    "ent_t_cell",
+    "ent_red_blood_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_macrophage"
+}

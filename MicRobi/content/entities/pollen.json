@@ -1,0 +1,105 @@
+{
+  "id": "ent_pollen",
+  "slug": "pollen",
+  "type": "cell",
+  "category": "plant-cells-pollen",
+  "name": {
+    "hu": "Pollen",
+    "en": "Pollen grain"
+  },
+  "scientificName": "Pollen",
+  "synonyms": {
+    "hu": [
+      "virágpor",
+      "pollenszem"
+    ],
+    "en": [
+      "pollen",
+      "pollen grain"
+    ]
+  },
+  "taxonomy": [],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 0.0001,
+    "dimension": {
+      "hu": "szemcseátmérő (jellemző)",
+      "en": "grain diameter (typical)"
+    }
+  },
+  "habitat": {
+    "hu": "Virágos és tűlevelű növényektől a levegőbe és a rovarok testére kerül.",
+    "en": "Released from flowering and conifer plants into the air and onto insects."
+  },
+  "ecologicalRole": {
+    "hu": "A növények hím ivarsejtjeit hordozza a megporzáshoz.",
+    "en": "Carries the male gametes of plants for pollination."
+  },
+  "humanRelevance": {
+    "hu": "Egyes pollenek allergiát okozhatnak. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Some pollen can cause allergy. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A pollen virágpor: pici szemcsék, amiket a méhek és a szél visz.",
+      "en": "Pollen is flower dust: tiny grains carried by bees and wind."
+    },
+    "junior": {
+      "hu": "A pollenszemek a növények hím sejtjeit védik. A növényfajok pollenjei más-más alakúak, szinte olyanok, mint az ujjlenyomat.",
+      "en": "Pollen grains protect the male cells of plants. Each plant species has its own shape of pollen, almost like a fingerprint."
+    },
+    "young": {
+      "hu": "A pollenfal külső rétege (exin) rendkívül ellenálló, és mintázata fajspecifikus. Rovar- vagy szélmegporzású lehet.",
+      "en": "The outer layer of the pollen wall (exine) is very resistant and its pattern is species-specific. Pollination can be by insects or wind."
+    },
+    "adult": {
+      "hu": "A pollenszám-előrejelzések segítenek az allergiásoknak. A palinológia a pollen tanulmányozása, a múlt éghajlatának rekonstrukciójához is használják.",
+      "en": "Pollen forecasts help people with allergies. Palynology, the study of pollen, is also used to reconstruct past climates."
+    },
+    "expert": {
+      "hu": "A pollenmorfológia (apertúrák száma, díszítés) rendszertani bélyeg. A méret fajonként több nagyságrendet fog át.",
+      "en": "Pollen morphology (aperture count, ornamentation) is a taxonomic character. Size varies widely by species."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A pollen a magvas növények hím ivarsejtjeit tartalmazza.",
+        "en": "Pollen contains the male gametes of seed plants."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A megporzás történhet szél vagy állatok által.",
+        "en": "Pollination can occur by wind or animals."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként nagyon változó.",
+    "en": "Size varies greatly by species."
+  },
+  "related": [],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_pollen"
+}

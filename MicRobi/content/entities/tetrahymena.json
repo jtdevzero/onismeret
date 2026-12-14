@@ -1,0 +1,105 @@
+{
+  "id": "ent_tetrahymena",
+  "slug": "tetrahymena",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Tetrahymena",
+    "en": "Tetrahymena"
+  },
+  "scientificName": "Tetrahymena thermophila",
+  "synonyms": {
+    "hu": [
+      "tetrahymena"
+    ],
+    "en": [
+      "tetrahymena"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Alveolata (Ciliophora)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 3e-05,
+    "max": 6e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvíz, tavak.",
+    "en": "Fresh water, ponds."
+  },
+  "ecologicalRole": {
+    "hu": "Csillós egysejtű, amely baktériumokat fogyaszt.",
+    "en": "A ciliated single-celled eukaryote that eats bacteria."
+  },
+  "humanRelevance": {
+    "hu": "A sejtbiológiai kutatás kedvelt modellszervezete; itt fedezték fel a telomeráz enzimet. Nem ad egészségügyi tanácsot.",
+    "en": "A favourite model organism of cell biology; the enzyme telomerase was discovered in it. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Tetrahymena apró csilló-szőnyeggel evez a vízben!",
+      "en": "Tetrahymena rows through the water with a carpet of tiny cilia!"
+    },
+    "junior": {
+      "hu": "A Tetrahymena csillókkal úszik és csillóival söpri a baktériumokat a szájához.",
+      "en": "Tetrahymena swims with cilia and sweeps bacteria into its mouth with them."
+    },
+    "young": {
+      "hu": "A csillósoknak két sejtmagjuk van: egy kicsi (mikronukleusz) és egy nagy (makronukleusz).",
+      "en": "Ciliates have two kinds of nuclei: a small micronucleus and a large macronucleus."
+    },
+    "adult": {
+      "hu": "Csillós egysejtű, amely baktériumokat fogyaszt. A sejtbiológiai kutatás kedvelt modellszervezete; itt fedezték fel a telomeráz enzimet. Nem ad egészségügyi tanácsot.",
+      "en": "A ciliated single-celled eukaryote that eats bacteria. A favourite model organism of cell biology; the enzyme telomerase was discovered in it. No medical advice."
+    },
+    "expert": {
+      "hu": "A csillósok sejtmagja kétféle: mikronukleusz és makronukleusz. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Ciliates have two types of nuclei: a micronucleus and a macronucleus. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A csillósok sejtmagja kétféle: mikronukleusz és makronukleusz.",
+        "en": "Ciliates have two types of nuclei: a micronucleus and a macronucleus."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_paramecium",
+    "ent_stentor"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_tetrahymena"
+}

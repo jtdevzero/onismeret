@@ -1,0 +1,105 @@
+{
+  "id": "ent_nk_cell",
+  "slug": "nk-cell",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "Természetes ölősejt (NK-sejt)",
+    "en": "Natural killer cell (NK cell)"
+  },
+  "scientificName": "Természetes ölősejt (NK-sejt)",
+  "synonyms": {
+    "hu": [
+      "természetes ölősejt"
+    ],
+    "en": [
+      "natural killer cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 1.5e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Vér, nyirokszövetek.",
+    "en": "Blood and lymphoid tissues."
+  },
+  "ecologicalRole": {
+    "hu": "A fertőzött vagy rendellenes sejteket észleli és elpusztítja, előzetes „bemutatás” nélkül is.",
+    "en": "It detects and kills infected or abnormal cells without needing prior presentation."
+  },
+  "humanRelevance": {
+    "hu": "A veleszületett immunrendszer egyik fontos sejtje. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "An important cell of the innate immune system. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az NK-sejt őrjárat: megtalálja a beteg sejteket!",
+      "en": "An NK cell is a patrol that finds sick cells!"
+    },
+    "junior": {
+      "hu": "Az NK-sejtek a fertőzött sejteket felismerik, és kis „lyukasztó” anyagokkal elpusztítják őket.",
+      "en": "NK cells recognise infected cells and destroy them with small “hole-punching” substances."
+    },
+    "young": {
+      "hu": "Citotoxikus szemcséikkel (perforin, granzimek) apoptózist váltanak ki a célsejtben.",
+      "en": "They use cytotoxic granules (perforin, granzymes) to trigger apoptosis in the target cell."
+    },
+    "adult": {
+      "hu": "A fertőzött vagy rendellenes sejteket észleli és elpusztítja, előzetes „bemutatás” nélkül is. A veleszületett immunrendszer egyik fontos sejtje. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It detects and kills infected or abnormal cells without needing prior presentation. An important cell of the innate immune system. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "Az NK-sejtek a veleszületett immunitás citotoxikus limfocitái. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "NK cells are cytotoxic lymphocytes of innate immunity. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az NK-sejtek a veleszületett immunitás citotoxikus limfocitái.",
+        "en": "NK cells are cytotoxic lymphocytes of innate immunity."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_t_cell",
+    "ent_b_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_nk_cell"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_mimivirus",
+  "slug": "mimivirus",
+  "type": "virus",
+  "category": "viruses-phages",
+  "name": {
+    "hu": "Mimivírus (óriásvírus)",
+    "en": "Mimivirus (giant virus)"
+  },
+  "scientificName": "Mimivirus (Acanthamoeba polyphaga mimivirus)",
+  "synonyms": {
+    "hu": [
+      "mimivírus"
+    ],
+    "en": [
+      "mimivirus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Virus"
+    },
+    {
+      "rank": "group",
+      "name": "Nucleocytoviricota"
+    }
+  ],
+  "sizeMeters": {
+    "min": 4e-07,
+    "max": 7e-07,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Amőbákat fertőz vizes környezetben.",
+    "en": "Infects amoebae in aquatic environments."
+  },
+  "ecologicalRole": {
+    "hu": "Amőbák vírusa; különösen nagy genomja és részecskéje van.",
+    "en": "A virus of amoebae with an unusually large genome and particle."
+  },
+  "humanRelevance": {
+    "hu": "Az óriásvírusok megmutatták, hogy a vírusok mérete és genomja széles skálán mozog. Nem ad egészségügyi tanácsot.",
+    "en": "Giant viruses showed that virus size and genome vary widely. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A mimivírus az óriás a vírusok között!",
+      "en": "Mimivirus is a giant among viruses!"
+    },
+    "junior": {
+      "hu": "A mimivírus annyira nagy, hogy fénymikroszkópban is látszott, és egy baktériumra emlékeztet.",
+      "en": "Mimivirus is so large that it can be seen with a light microscope and resembles a bacterium."
+    },
+    "young": {
+      "hu": "A genomja több mint ezer gént kódol, köztük a fehérjeszintézis egyes komponenseit is.",
+      "en": "Its genome encodes over a thousand genes, including some components related to protein synthesis."
+    },
+    "adult": {
+      "hu": "Amőbák vírusa; különösen nagy genomja és részecskéje van. Az óriásvírusok megmutatták, hogy a vírusok mérete és genomja széles skálán mozog. Nem ad egészségügyi tanácsot.",
+      "en": "A virus of amoebae with an unusually large genome and particle. Giant viruses showed that virus size and genome vary widely. No medical advice."
+    },
+    "expert": {
+      "hu": "Az óriásvírusok részecskéje és genomja jóval nagyobb, mint a legtöbb vírusé. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Giant viruses have particles and genomes much larger than most viruses. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az óriásvírusok részecskéje és genomja jóval nagyobb, mint a legtöbb vírusé.",
+        "en": "Giant viruses have particles and genomes much larger than most viruses."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_amoeba",
+    "ent_bacteriophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_mimivirus"
+}

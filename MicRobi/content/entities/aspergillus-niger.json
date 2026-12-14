@@ -1,0 +1,105 @@
+{
+  "id": "ent_aspergillus_niger",
+  "slug": "aspergillus-niger",
+  "type": "organism",
+  "category": "fungi-yeasts",
+  "name": {
+    "hu": "Fekete penészgomba (Aspergillus niger)",
+    "en": "Black mould (Aspergillus niger)"
+  },
+  "scientificName": "Aspergillus niger",
+  "synonyms": {
+    "hu": [
+      "fekete penészgomba"
+    ],
+    "en": [
+      "black mould"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Fungi (Ascomycota)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 3e-06,
+    "max": 5e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, korhadó növényi anyag, nedves élelmiszerek.",
+    "en": "Soil, decaying plant matter, damp food."
+  },
+  "ecologicalRole": {
+    "hu": "Lebontó fonalas gomba, amely sötét spórákat termel nagy számban.",
+    "en": "A decomposing filamentous fungus that makes many dark spores."
+  },
+  "humanRelevance": {
+    "hu": "Iparban citromsav-termelésre használják; a penészes élelmiszert ne fogyaszd. Nem ad egészségügyi tanácsot.",
+    "en": "Used industrially to make citric acid; do not eat mouldy food. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az Aspergillus niger fekete porral szórja a spóráit!",
+      "en": "Aspergillus niger scatters its spores like black powder!"
+    },
+    "junior": {
+      "hu": "Ez a penészgomba fonalakból áll, és fekete spóráival terjed; az iparban citromsavat készítenek vele.",
+      "en": "This mould is made of threads and spreads by black spores; industry uses it to make citric acid."
+    },
+    "young": {
+      "hu": "A hifák és a konídiumtartók „bimbó” alakban végződnek, a spórák láncokban fejlődnek.",
+      "en": "The hyphae and conidiophores end in a head from which chains of spores develop."
+    },
+    "adult": {
+      "hu": "Lebontó fonalas gomba, amely sötét spórákat termel nagy számban. Iparban citromsav-termelésre használják; a penészes élelmiszert ne fogyaszd. Nem ad egészségügyi tanácsot.",
+      "en": "A decomposing filamentous fungus that makes many dark spores. Used industrially to make citric acid; do not eat mouldy food. No medical advice."
+    },
+    "expert": {
+      "hu": "A fonalas gombák hifákból álló micéliumot alkotnak. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Filamentous fungi form a mycelium made of hyphae. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A fonalas gombák hifákból álló micéliumot alkotnak.",
+        "en": "Filamentous fungi form a mycelium made of hyphae."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_penicillium",
+    "ent_rhizopus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_aspergillus_niger"
+}

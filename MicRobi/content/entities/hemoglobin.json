@@ -1,0 +1,105 @@
+{
+  "id": "ent_hemoglobin",
+  "slug": "hemoglobin",
+  "type": "molecule",
+  "category": "molecules-dna",
+  "name": {
+    "hu": "Hemoglobin",
+    "en": "Hemoglobin"
+  },
+  "scientificName": "Hemoglobin",
+  "synonyms": {
+    "hu": [
+      "hemoglobin"
+    ],
+    "en": [
+      "hemoglobin"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Molecule"
+    },
+    {
+      "rank": "group",
+      "name": "Protein"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-09,
+    "max": 6e-09,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "A vörösvértestek belsejében.",
+    "en": "Inside red blood cells."
+  },
+  "ecologicalRole": {
+    "hu": "Oxigént szállít a tüdőből a szövetekbe.",
+    "en": "It carries oxygen from the lungs to tissues."
+  },
+  "humanRelevance": {
+    "hu": "A vér piros színét a vasat tartalmazó hem adja. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "The red colour of blood comes from iron-containing heme. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A hemoglobin a vér oxigén-taxija!",
+      "en": "Hemoglobin is the blood's oxygen taxi!"
+    },
+    "junior": {
+      "hu": "A hemoglobin négy láncból áll, mindegyikben vasat tartalmazó hem van, amely oxigént köt.",
+      "en": "Hemoglobin has four chains, each with an iron-containing heme that binds oxygen."
+    },
+    "young": {
+      "hu": "Az oxigén kötődése kooperatív: az első oxigén megkötése megkönnyíti a következőkét.",
+      "en": "Oxygen binding is cooperative: binding the first oxygen makes binding the next ones easier."
+    },
+    "adult": {
+      "hu": "Oxigént szállít a tüdőből a szövetekbe. A vér piros színét a vasat tartalmazó hem adja. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It carries oxygen from the lungs to tissues. The red colour of blood comes from iron-containing heme. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "A hemoglobin négy alegységből áll, és oxigént köt a vörösvértestekben. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Hemoglobin has four subunits and binds oxygen in red blood cells. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A hemoglobin négy alegységből áll, és oxigént köt a vörösvértestekben.",
+        "en": "Hemoglobin has four subunits and binds oxygen in red blood cells."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_red_blood_cell",
+    "ent_mitochondrion"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_hemoglobin"
+}

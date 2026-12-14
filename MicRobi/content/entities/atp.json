@@ -1,0 +1,105 @@
+{
+  "id": "ent_atp",
+  "slug": "atp",
+  "type": "molecule",
+  "category": "molecules-dna",
+  "name": {
+    "hu": "Adenozin-trifoszfát (ATP)",
+    "en": "Adenosine triphosphate (ATP)"
+  },
+  "scientificName": "Adenozin-trifoszfát (ATP)",
+  "synonyms": {
+    "hu": [
+      "adenozin-trifoszfát"
+    ],
+    "en": [
+      "adenosine triphosphate"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Molecule"
+    },
+    {
+      "rank": "group",
+      "name": "Nucleotide"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-09,
+    "max": 1.5e-09,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Minden élő sejt citoplazmájában és sejtszerveiben.",
+    "en": "In the cytoplasm and organelles of every living cell."
+  },
+  "ecologicalRole": {
+    "hu": "Az élő sejtek általános energiaszállító molekulája.",
+    "en": "The general energy-carrying molecule of living cells."
+  },
+  "humanRelevance": {
+    "hu": "Az izommozgástól az idegi jelekig sok folyamat használja. Nem ad egészségügyi tanácsot.",
+    "en": "Used by processes from muscle movement to nerve signals. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az ATP a sejt kis akkumulátora!",
+      "en": "ATP is the cell's little battery!"
+    },
+    "junior": {
+      "hu": "Az ATP három foszfátcsoportot hordoz; amikor egyet leadva ADP lesz belőle, energia szabadul fel.",
+      "en": "ATP has three phosphate groups; when one is released and it becomes ADP, energy is freed."
+    },
+    "young": {
+      "hu": "A mitokondriumban az oxidatív foszforiláció, a kloroplasztiszban a fényreakció termel ATP-t.",
+      "en": "ATP is produced by oxidative phosphorylation in mitochondria and by the light reactions in chloroplasts."
+    },
+    "adult": {
+      "hu": "Az élő sejtek általános energiaszállító molekulája. Az izommozgástól az idegi jelekig sok folyamat használja. Nem ad egészségügyi tanácsot.",
+      "en": "The general energy-carrying molecule of living cells. Used by processes from muscle movement to nerve signals. No medical advice."
+    },
+    "expert": {
+      "hu": "Az ATP hidrolízise energiát szabadít fel az anyagcsere-folyamatokhoz. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "ATP hydrolysis releases energy for metabolic processes. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az ATP hidrolízise energiát szabadít fel az anyagcsere-folyamatokhoz.",
+        "en": "ATP hydrolysis releases energy for metabolic processes."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_mitochondrion",
+    "ent_muscle_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_atp"
+}

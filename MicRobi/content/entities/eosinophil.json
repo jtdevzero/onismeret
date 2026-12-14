@@ -1,0 +1,105 @@
+{
+  "id": "ent_eosinophil",
+  "slug": "eosinophil",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "Eozinofil granulocita",
+    "en": "Eosinophil"
+  },
+  "scientificName": "Eozinofil granulocita",
+  "synonyms": {
+    "hu": [
+      "eozinofil granulocita"
+    ],
+    "en": [
+      "eosinophil"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1.2e-05,
+    "max": 1.7e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Vér, nyálkahártyák alatti szövetek.",
+    "en": "Blood and tissues beneath mucous membranes."
+  },
+  "ecologicalRole": {
+    "hu": "Narancsvörös szemcséi vannak; a paraziták elleni védelemben és az allergiás folyamatokban vesz részt.",
+    "en": "It has orange-red granules and takes part in defence against parasites and in allergic processes."
+  },
+  "humanRelevance": {
+    "hu": "A vérkép egyik fehérvérsejt-típusa. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "One of the white blood cell types in a blood count. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az eozinofil narancsvörös szemcséket hord a hátizsákjában!",
+      "en": "An eosinophil carries orange-red granules in its backpack!"
+    },
+    "junior": {
+      "hu": "Az eozinofil fehérvérsejt, kétcimpás sejtmagja és festődő szemcséi vannak.",
+      "en": "An eosinophil is a white blood cell with a two-lobed nucleus and stainable granules."
+    },
+    "young": {
+      "hu": "Az eozin festéktől vörösre színeződő szemcséi vannak; a paraziták elleni védelemben fontos.",
+      "en": "Its granules stain red with eosin dye; it is important in defence against parasites."
+    },
+    "adult": {
+      "hu": "Narancsvörös szemcséi vannak; a paraziták elleni védelemben és az allergiás folyamatokban vesz részt. A vérkép egyik fehérvérsejt-típusa. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It has orange-red granules and takes part in defence against parasites and in allergic processes. One of the white blood cell types in a blood count. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "Az eozinofil granulociták a fehérvérsejtek egyik típusa. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Eosinophils are one type of white blood cell. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az eozinofil granulociták a fehérvérsejtek egyik típusa.",
+        "en": "Eosinophils are one type of white blood cell."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_neutrophil",
+    "ent_mast_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_eosinophil"
+}

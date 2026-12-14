@@ -1,0 +1,118 @@
+{
+  "id": "ent_bifidobacterium",
+  "slug": "bifidobacterium",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Bifidobaktérium",
+    "en": "Bifidobacterium"
+  },
+  "scientificName": "Bifidobacterium",
+  "synonyms": {
+    "hu": [
+      "bifidobaktérium"
+    ],
+    "en": [
+      "bifidobacteria"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "phylum",
+      "name": "Actinobacteria (Actinomycetota)"
+    },
+    {
+      "rank": "genus",
+      "name": "Bifidobacterium"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-06,
+    "max": 5e-06,
+    "dimension": {
+      "hu": "sejthossz",
+      "en": "cell length"
+    }
+  },
+  "habitat": {
+    "hu": "Az emberi és állati bélrendszer anaerob közegében.",
+    "en": "In the anaerobic environment of the human and animal gut."
+  },
+  "ecologicalRole": {
+    "hu": "A bélflóra része; szénhidrátot erjeszt, tejsavat és ecetsavat termel.",
+    "en": "Part of the gut microbiota; ferments carbohydrates and produces lactic and acetic acid."
+  },
+  "humanRelevance": {
+    "hu": "Egyes termékekben probiotikumként szerepel; az egészségre gyakorolt hatás törzsfüggő. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "It appears in some products as a probiotic; health effects are strain-dependent. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A bifidobaktérium a pocakban élő, villás végű pálcika. Segít a bélben élő barátoknak.",
+      "en": "Bifidobacterium is a fork-ended rod living in the tummy. It helps its gut neighbours."
+    },
+    "junior": {
+      "hu": "A Bifidobacterium baktérium a bélben él. A neve onnan van, hogy a vége néha villásan elágazik.",
+      "en": "Bifidobacterium is a bacterium living in the gut. Its name comes from the fact that its end sometimes branches like a fork."
+    },
+    "young": {
+      "hu": "A csecsemők bélflórájában gyakran kiemelkedő arányú. Anaerob, Gram-pozitív pálcika, tejsavat és ecetsavat termel.",
+      "en": "It is often prominent in infant gut microbiota. An anaerobic, Gram-positive rod, it produces lactic and acetic acid."
+    },
+    "adult": {
+      "hu": "Az anyatej egyes cukrait (oligoszacharidjait) a bifidobaktériumok képesek hasznosítani. A probiotikus hatás törzsenként és helyzetenként eltér.",
+      "en": "Bifidobacteria can use some sugars (oligosaccharides) of breast milk. Probiotic effects differ by strain and situation."
+    },
+    "expert": {
+      "hu": "A genusz tagjai az Actinomycetota törzsbe tartoznak, magas GC-tartalmú genommal. Az elágazó sejtforma a növekedési körülményektől függ.",
+      "en": "Members of the genus belong to Actinomycetota with a high-GC genome. The branched cell form depends on growth conditions."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A bélflóra a bélben élő mikrobák közössége.",
+        "en": "The gut microbiota is the community of microbes living in the gut."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Egyes baktériumok erjesztéssel tejsavat termelnek.",
+        "en": "Some bacteria produce lactic acid by fermentation."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret törzsenként és tápközegenként változik.",
+    "en": "Size varies by strain and medium."
+  },
+  "related": [
+    "ent_lactobacillus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_bifidobacterium"
+}

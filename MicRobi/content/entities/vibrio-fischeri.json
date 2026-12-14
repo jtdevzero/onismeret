@@ -1,0 +1,105 @@
+{
+  "id": "ent_vibrio_fischeri",
+  "slug": "vibrio-fischeri",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Világító baktérium (Vibrio fischeri)",
+    "en": "Glowing bacterium (Vibrio fischeri)"
+  },
+  "scientificName": "Vibrio fischeri (Aliivibrio fischeri)",
+  "synonyms": {
+    "hu": [
+      "világító baktérium"
+    ],
+    "en": [
+      "glowing bacterium"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "group",
+      "name": "Proteobacteria"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-06,
+    "max": 3e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Tengervíz; egyes tintahalak fénymirigyei.",
+    "en": "Seawater; the light organs of some squid."
+  },
+  "ecologicalRole": {
+    "hu": "Szimbiózisban él a hawaii kistintahallal, amelynek fényt ad.",
+    "en": "It lives in symbiosis with the Hawaiian bobtail squid, giving it light."
+  },
+  "humanRelevance": {
+    "hu": "A biolumineszcencia és a sejtek közti jelzés (quorum sensing) kutatásának modellje. Nem ad egészségügyi tanácsot.",
+    "en": "A model for research on bioluminescence and cell-to-cell signalling (quorum sensing). No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Vibrio fischeri világít, mint egy pici lámpa a tintahal hasán!",
+      "en": "Vibrio fischeri glows like a tiny lamp on a squid's belly!"
+    },
+    "junior": {
+      "hu": "Ez a tengeri baktérium fényt termel, ha sokan vannak együtt. A tintahal a fényét álcázásra használja.",
+      "en": "This sea bacterium makes light when many live together. The squid uses it for camouflage."
+    },
+    "young": {
+      "hu": "A fénytermelést a sűrűségtől függő génszabályozás (quorum sensing) kapcsolja be, amikor elég sejt van jelen.",
+      "en": "Light production is switched on by density-dependent gene regulation (quorum sensing) once enough cells are present."
+    },
+    "adult": {
+      "hu": "Szimbiózisban él a hawaii kistintahallal, amelynek fényt ad. A biolumineszcencia és a sejtek közti jelzés (quorum sensing) kutatásának modellje. Nem ad egészségügyi tanácsot.",
+      "en": "It lives in symbiosis with the Hawaiian bobtail squid, giving it light. A model for research on bioluminescence and cell-to-cell signalling (quorum sensing). No medical advice."
+    },
+    "expert": {
+      "hu": "A quorum sensing során a baktériumok a sejtsűrűségtől függően hangolják össze génkifejeződésüket. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "In quorum sensing, bacteria coordinate gene expression depending on cell density. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A quorum sensing során a baktériumok a sejtsűrűségtől függően hangolják össze génkifejeződésüket.",
+        "en": "In quorum sensing, bacteria coordinate gene expression depending on cell density."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_dinoflagellates",
+    "ent_noctiluca"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_vibrio_fischeri"
+}

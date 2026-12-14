@@ -1,0 +1,105 @@
+{
+  "id": "ent_t_cell",
+  "slug": "t-cell",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "T-sejt",
+    "en": "T cell"
+  },
+  "scientificName": "T lymphocyte",
+  "synonyms": {
+    "hu": [
+      "T-limfocita"
+    ],
+    "en": [
+      "T lymphocyte"
+    ]
+  },
+  "taxonomy": [],
+  "sizeMeters": {
+    "min": 6e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "átmérő (nyugvó)",
+      "en": "diameter (resting)"
+    }
+  },
+  "habitat": {
+    "hu": "Vér, nyirokrendszer, nyirokcsomók; a csecsemőmirigyben (tímusz) érik.",
+    "en": "Blood, lymphatic system, lymph nodes; matures in the thymus."
+  },
+  "ecologicalRole": {
+    "hu": "Az adaptív immunitás sejtje: felismeri az antigéneket, és szabályozza vagy végrehajtja az immunválaszt.",
+    "en": "A cell of adaptive immunity: recognises antigens and regulates or carries out the immune response."
+  },
+  "humanRelevance": {
+    "hu": "Az emberi test része, nem önálló élőlény. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A part of the human body, not an independent organism. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A T-sejt egy okos őrszem a testedben. Megjegyzi, mit kell elkapni.",
+      "en": "A T cell is a clever guard in your body. It remembers what needs catching."
+    },
+    "junior": {
+      "hu": "A T-sejt a fehérvérsejtek egyik típusa. Az immunrendszer „emlékező” katonája és vezénylője.",
+      "en": "A T cell is a type of white blood cell. It is the immune system's “remembering” soldier and conductor."
+    },
+    "young": {
+      "hu": "A T-sejt receptora specifikus antigént ismer fel. Segítő és ölő (citotoxikus) típusai vannak. A memória-T-sejtek gyorsabb választ adnak újabb találkozáskor.",
+      "en": "A T cell receptor recognises a specific antigen. There are helper and cytotoxic types. Memory T cells respond faster on re-encounter."
+    },
+    "adult": {
+      "hu": "A T-sejtek az antigénbemutatás után aktiválódnak; sejtes immunitást biztosítanak. Az oltások egyik hatása az immunmemória kialakítása.",
+      "en": "T cells activate after antigen presentation and provide cell-mediated immunity. One effect of vaccines is building immune memory."
+    },
+    "expert": {
+      "hu": "A T-sejt-altípusok (CD4+, CD8+, Treg stb.) funkcióban és markerekben különböznek.",
+      "en": "T cell subtypes (CD4+, CD8+, Treg etc.) differ in function and markers."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A T-sejtek az adaptív immunitás limfocitái.",
+        "en": "T cells are lymphocytes of adaptive immunity."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A T-sejtek a csecsemőmirigyben (tímusz) érnek.",
+        "en": "T cells mature in the thymus."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret az aktivációs állapottól függ; a tartomány a nyugvó sejtre vonatkozik.",
+    "en": "Size depends on activation state; the range is for a resting cell."
+  },
+  "related": [
+    "ent_macrophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_t_cell"
+}

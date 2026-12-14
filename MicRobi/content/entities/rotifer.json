@@ -1,0 +1,114 @@
+{
+  "id": "ent_rotifer",
+  "slug": "rotifer",
+  "type": "organism",
+  "category": "microscopic-animals",
+  "name": {
+    "hu": "Kerekesféreg",
+    "en": "Rotifer"
+  },
+  "scientificName": "Rotifera",
+  "synonyms": {
+    "hu": [
+      "kerekesférgek"
+    ],
+    "en": [
+      "wheel animalcules"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "kingdom",
+      "name": "Animalia"
+    },
+    {
+      "rank": "phylum",
+      "name": "Rotifera"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0001,
+    "max": 0.0005,
+    "dimension": {
+      "hu": "testhossz (jellemző)",
+      "en": "body length (typical)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvíz, nedves moha és talaj.",
+    "en": "Fresh water, damp moss and soil."
+  },
+  "ecologicalRole": {
+    "hu": "Szűrő- és legelő életmód: baktériumokat és algákat fogyaszt.",
+    "en": "Filter- and grazing feeders: they eat bacteria and algae."
+  },
+  "humanRelevance": {
+    "hu": "Ártalmatlan; a víz élővilágának fontos tagja.",
+    "en": "Harmless; an important member of freshwater life."
+  },
+  "explain": {
+    "little": {
+      "hu": "A kerekesféreg pici állat, a szája körül kis „kerekek” forognak.",
+      "en": "A rotifer is a tiny animal with little “wheels” turning around its mouth."
+    },
+    "junior": {
+      "hu": "A kerekesféreg többsejtű állat, mégis alig fél milliméteres. A száj körüli csillók kerékként forognak, és táplálékot hoznak neki.",
+      "en": "A rotifer is a multicellular animal yet barely half a millimetre long. The cilia around its mouth turn like a wheel and bring it food."
+    },
+    "young": {
+      "hu": "A Rotifera törzs tagjai pszeudocöloműek, kis testű állatok. A csillókoszorú (korona) mozgatja a vizet és a táplálékot.",
+      "en": "Members of the phylum Rotifera are small pseudocoelomate animals. The ciliated crown moves water and food."
+    },
+    "adult": {
+      "hu": "Sok faj ivartalanul (partenogenezis) szaporodik. Egyes csoportok kiszáradás-tűrők, a medveállatkához hasonlóan.",
+      "en": "Many species reproduce asexually (parthenogenesis). Some groups tolerate drying out, like tardigrades."
+    },
+    "expert": {
+      "hu": "A méret fajonként 0,05–2 mm között mozog; a kerekesférgek szervezete néhány száz-ezer sejtből áll.",
+      "en": "Size ranges from about 0.05 to 2 mm by species; rotifer bodies have a few hundred to a thousand cells."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kerekesférgek apró, többsejtű vízi állatok.",
+        "en": "Rotifers are tiny multicellular aquatic animals."
+      },
+      "sourceIds": [
+        "ncbi-taxonomy"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Rendszertanilag külön törzsbe (Rotifera) tartoznak.",
+        "en": "Taxonomically they form their own phylum (Rotifera)."
+      },
+      "sourceIds": [
+        "ncbi-taxonomy"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként változik; a megadott tartomány a gyakori alakokra jellemző.",
+    "en": "Size varies by species; the given range fits common forms."
+  },
+  "related": [
+    "ent_tardigrade"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_rotifer"
+}

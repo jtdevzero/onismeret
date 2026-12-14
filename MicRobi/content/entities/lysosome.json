@@ -1,0 +1,105 @@
+{
+  "id": "ent_lysosome",
+  "slug": "lysosome",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Lizoszóma",
+    "en": "Lysosome"
+  },
+  "scientificName": "Lizoszóma",
+  "synonyms": {
+    "hu": [
+      "lizoszóma"
+    ],
+    "en": [
+      "lysosome"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Organelle"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-07,
+    "max": 1.2e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Állati sejtek citoplazmája.",
+    "en": "Cytoplasm of animal cells."
+  },
+  "ecologicalRole": {
+    "hu": "Savas közegben emésztő enzimekkel lebontja a sejt hulladékát és a bekebelezett anyagot.",
+    "en": "It breaks down cell waste and engulfed material with digestive enzymes in an acid environment."
+  },
+  "humanRelevance": {
+    "hu": "A sejt újrahasznosító és emésztő rendszere. Nem ad egészségügyi tanácsot.",
+    "en": "The cell's recycling and digestive system. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A lizoszóma a sejt kukásautója és újrahasznosítója!",
+      "en": "A lysosome is the cell's rubbish truck and recycler!"
+    },
+    "junior": {
+      "hu": "A lizoszóma membránnal körülvett zsák, amely emésztő enzimekkel bontja le a hulladékot.",
+      "en": "A lysosome is a membrane-bound sac that breaks down waste with digestive enzymes."
+    },
+    "young": {
+      "hu": "Belsejének pH-ja savas; a fagoszómákkal egyesülve lebontja a bekebelezett baktériumokat is.",
+      "en": "Its interior is acidic; fused with phagosomes it also destroys engulfed bacteria."
+    },
+    "adult": {
+      "hu": "Savas közegben emésztő enzimekkel lebontja a sejt hulladékát és a bekebelezett anyagot. A sejt újrahasznosító és emésztő rendszere. Nem ad egészségügyi tanácsot.",
+      "en": "It breaks down cell waste and engulfed material with digestive enzymes in an acid environment. The cell's recycling and digestive system. No medical advice."
+    },
+    "expert": {
+      "hu": "A lizoszómák emésztő enzimeket tartalmaznak. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Lysosomes contain digestive enzymes. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A lizoszómák emésztő enzimeket tartalmaznak.",
+        "en": "Lysosomes contain digestive enzymes."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_golgi",
+    "ent_macrophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_lysosome"
+}

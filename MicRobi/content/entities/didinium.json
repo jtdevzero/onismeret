@@ -1,0 +1,105 @@
+{
+  "id": "ent_didinium",
+  "slug": "didinium",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Didinium",
+    "en": "Didinium"
+  },
+  "scientificName": "Didinium nasutum",
+  "synonyms": {
+    "hu": [
+      "didinium"
+    ],
+    "en": [
+      "didinium"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Alveolata (Ciliophora)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-05,
+    "max": 0.0002,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvizek.",
+    "en": "Fresh waters."
+  },
+  "ecologicalRole": {
+    "hu": "Ragadozó csillós, amely főként paramécium-sejteket fogyaszt.",
+    "en": "A predatory ciliate that mainly eats Paramecium cells."
+  },
+  "humanRelevance": {
+    "hu": "A ragadozó–zsákmány kapcsolat klasszikus laboratóriumi példája. Nem ad egészségügyi tanácsot.",
+    "en": "A classic laboratory example of a predator–prey relationship. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Didinium egy kis vadász, aki a papucsállatkát kergeti!",
+      "en": "Didinium is a little hunter chasing the slipper animalcule!"
+    },
+    "junior": {
+      "hu": "A Didinium kerek testű, csillóövei vannak, és egyetlen nagy falattal elnyeli a paramécium-sejtet.",
+      "en": "Didinium has a round body with rings of cilia and swallows a Paramecium whole in one big gulp."
+    },
+    "young": {
+      "hu": "Gyors úszó ragadozó; szájkúpja nagyra nyílik, hogy a nála nagyobb zsákmányt is befogadja.",
+      "en": "A fast swimming predator; its mouth cone opens wide to take prey nearly as large as itself."
+    },
+    "adult": {
+      "hu": "Ragadozó csillós, amely főként paramécium-sejteket fogyaszt. A ragadozó–zsákmány kapcsolat klasszikus laboratóriumi példája. Nem ad egészségügyi tanácsot.",
+      "en": "A predatory ciliate that mainly eats Paramecium cells. A classic laboratory example of a predator–prey relationship. No medical advice."
+    },
+    "expert": {
+      "hu": "A Didinium és a Paramecium a ragadozó–zsákmány dinamika klasszikus laboratóriumi modellje. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Didinium and Paramecium are a classic laboratory model of predator–prey dynamics. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A Didinium és a Paramecium a ragadozó–zsákmány dinamika klasszikus laboratóriumi modellje.",
+        "en": "Didinium and Paramecium are a classic laboratory model of predator–prey dynamics."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_paramecium",
+    "ent_blepharisma"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_didinium"
+}

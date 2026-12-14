@@ -1,0 +1,105 @@
+{
+  "id": "ent_rna",
+  "slug": "rna",
+  "type": "molecule",
+  "category": "molecules-dna",
+  "name": {
+    "hu": "RNS (ribonukleinsav)",
+    "en": "RNA (ribonucleic acid)"
+  },
+  "scientificName": "Ribonukleinsav (RNS)",
+  "synonyms": {
+    "hu": [
+      "rns"
+    ],
+    "en": [
+      "rna"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Molecule"
+    },
+    {
+      "rank": "group",
+      "name": "Nucleic acid"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1.5e-09,
+    "max": 2.5e-09,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "A sejtmagban és a citoplazmában.",
+    "en": "In the nucleus and cytoplasm."
+  },
+  "ecologicalRole": {
+    "hu": "Átviszi a DNS információját (mRNS), alkotja a riboszómát (rRNS), és aminosavakat szállít (tRNS).",
+    "en": "It carries DNA's information (mRNA), forms ribosomes (rRNA) and carries amino acids (tRNA)."
+  },
+  "humanRelevance": {
+    "hu": "Az RNS-kutatás a genetika és az orvosbiológia fontos területe. Nem ad egészségügyi tanácsot.",
+    "en": "RNA research is an important area of genetics and biomedicine. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az RNS a DNS levele, amit a riboszóma elolvas!",
+      "en": "RNA is DNA's letter that the ribosome reads!"
+    },
+    "junior": {
+      "hu": "Az RNS általában egyszálú, és a DNS-ből másolódik; ez adja a fehérjegyártás „receptjeit”.",
+      "en": "RNA is usually single-stranded and copied from DNA; it carries the “recipes” for making proteins."
+    },
+    "young": {
+      "hu": "Az RNS ribózt és uracilt tartalmaz timin helyett; típusai: mRNS, tRNS, rRNS.",
+      "en": "RNA contains ribose and uracil instead of thymine; types include mRNA, tRNA and rRNA."
+    },
+    "adult": {
+      "hu": "Átviszi a DNS információját (mRNS), alkotja a riboszómát (rRNS), és aminosavakat szállít (tRNS). Az RNS-kutatás a genetika és az orvosbiológia fontos területe. Nem ad egészségügyi tanácsot.",
+      "en": "It carries DNA's information (mRNA), forms ribosomes (rRNA) and carries amino acids (tRNA). RNA research is an important area of genetics and biomedicine. No medical advice."
+    },
+    "expert": {
+      "hu": "Az RNS uracilt tartalmaz, és a fehérjeszintézisben vesz részt. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "RNA contains uracil and takes part in protein synthesis. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az RNS uracilt tartalmaz, és a fehérjeszintézisben vesz részt.",
+        "en": "RNA contains uracil and takes part in protein synthesis."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_dna",
+    "ent_ribosome"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_rna"
+}

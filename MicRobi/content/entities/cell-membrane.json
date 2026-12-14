@@ -1,0 +1,105 @@
+{
+  "id": "ent_cell_membrane",
+  "slug": "cell-membrane",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Sejthártya (plazmamembrán)",
+    "en": "Cell membrane (plasma membrane)"
+  },
+  "scientificName": "Sejthártya (plazmamembrán)",
+  "synonyms": {
+    "hu": [
+      "sejthártya"
+    ],
+    "en": [
+      "cell membrane"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "All life"
+    },
+    {
+      "rank": "group",
+      "name": "Organelle"
+    }
+  ],
+  "sizeMeters": {
+    "min": 7e-09,
+    "max": 1e-08,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Minden sejt külső határa.",
+    "en": "The outer boundary of every cell."
+  },
+  "ecologicalRole": {
+    "hu": "Foszfolipid kettősréteg, amely szabályozza, mi lép be a sejtbe és mi lép ki belőle.",
+    "en": "A phospholipid bilayer that controls what enters and leaves the cell."
+  },
+  "humanRelevance": {
+    "hu": "Az élő sejtek legalapvetőbb határvonala. Nem ad egészségügyi tanácsot.",
+    "en": "The most basic boundary of living cells. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A sejthártya a sejt védőbőre, kis ajtókkal!",
+      "en": "The cell membrane is the cell's protective skin with little doors!"
+    },
+    "junior": {
+      "hu": "A sejthártya zsírszerű molekulákból álló két réteg; fehérjék ülnek benne, ezek a kapuk.",
+      "en": "The cell membrane is two layers of fat-like molecules with proteins in it that act as gates."
+    },
+    "young": {
+      "hu": "A folyékony mozaik modell szerint a lipidek és fehérjék mozognak a kettősrétegben.",
+      "en": "In the fluid mosaic model, lipids and proteins move within the bilayer."
+    },
+    "adult": {
+      "hu": "Foszfolipid kettősréteg, amely szabályozza, mi lép be a sejtbe és mi lép ki belőle. Az élő sejtek legalapvetőbb határvonala. Nem ad egészségügyi tanácsot.",
+      "en": "A phospholipid bilayer that controls what enters and leaves the cell. The most basic boundary of living cells. No medical advice."
+    },
+    "expert": {
+      "hu": "A plazmamembrán foszfolipid kettősréteg, amely féligáteresztő. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "The plasma membrane is a phospholipid bilayer that is selectively permeable. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A plazmamembrán foszfolipid kettősréteg, amely féligáteresztő.",
+        "en": "The plasma membrane is a phospholipid bilayer that is selectively permeable."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_lysosome",
+    "ent_nucleus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_cell_membrane"
+}

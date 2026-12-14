@@ -1,0 +1,120 @@
+{
+  "id": "ent_nostoc",
+  "slug": "nostoc",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Nostoc (gyöngyfüzér-cianobaktérium)",
+    "en": "Nostoc (bead-chain cyanobacterium)"
+  },
+  "scientificName": "Nostoc",
+  "synonyms": {
+    "hu": [
+      "csillagpor",
+      "gyöngyfüzér"
+    ],
+    "en": [
+      "star jelly",
+      "witch’s butter"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "phylum",
+      "name": "Cyanobacteria"
+    },
+    {
+      "rank": "genus",
+      "name": "Nostoc"
+    }
+  ],
+  "sizeMeters": {
+    "min": 3e-06,
+    "max": 6e-06,
+    "dimension": {
+      "hu": "sejtátmérő",
+      "en": "cell diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Nedves talaj, sziklák, édesvizek; zselés telepeket alkot.",
+    "en": "Damp soil, rocks, fresh waters; forms gelatinous colonies."
+  },
+  "ecologicalRole": {
+    "hu": "Fotoszintetizál, és egyes sejtjeiben nitrogént köt meg a levegőből.",
+    "en": "Photosynthesises and fixes nitrogen from the air in some of its cells."
+  },
+  "humanRelevance": {
+    "hu": "Zselés telepe esők után feltűnik a talajon; ne egyél vadon gyűjtött telepet. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Its jelly colonies appear on the ground after rain; do not eat wild-collected colonies. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Nostoc zöldeskék gyöngyfüzér a nedves talajon. Eső után zselészerű foltként bukkan fel.",
+      "en": "Nostoc is a blue-green bead chain on damp ground. After rain it appears as a jelly-like patch."
+    },
+    "junior": {
+      "hu": "A Nostoc cianobaktérium. Gyöngyfüzérre emlékeztető fonalakból áll, amiket zselé tart össze.",
+      "en": "Nostoc is a cyanobacterium. It consists of bead-like filaments held together by jelly."
+    },
+    "young": {
+      "hu": "A fonal egyes sejtjei, a heterociszták, nitrogént kötnek meg, a többi sejt fotoszintetizál. Ez a munkamegosztás a baktériumok közt ritka.",
+      "en": "Some cells of the filament, the heterocysts, fix nitrogen while the others photosynthesise. Such a division of labour is rare among bacteria."
+    },
+    "adult": {
+      "hu": "A talaj nitrogénforgalmában szerepet játszik, egyes zuzmók fotobionta partnere is lehet.",
+      "en": "It plays a role in soil nitrogen cycling and can be the photobiont partner in some lichens."
+    },
+    "expert": {
+      "hu": "Az akinétek (tartós sejtek) segítik a szárazság túlélését. A telep mérete és alakja a környezettől függ.",
+      "en": "Akinetes (resting cells) help survive drought. Colony size and shape depend on the environment."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A cianobaktériumok oxigéntermelő fotoszintézisre képes baktériumok.",
+        "en": "Cyanobacteria are bacteria capable of oxygenic photosynthesis."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Egyes baktériumok a levegő nitrogénjét meg tudják kötni.",
+        "en": "Some bacteria can fix atmospheric nitrogen."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méretadat az egyes sejtre vonatkozik, a telep jóval nagyobb.",
+    "en": "Size refers to a single cell; the colony is much larger."
+  },
+  "related": [
+    "ent_cyanobacteria"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_nostoc"
+}

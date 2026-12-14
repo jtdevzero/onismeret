@@ -1,0 +1,40 @@
+name: Microbot preview checks
+on:
+  pull_request:
+    paths: ['microbot/**', '.github/workflows/microbot-check.yml']
+  push:
+    branches: [main]
+    paths: ['microbot/**', '.github/workflows/microbot-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check microbot/assets/app.js
+          node --check microbot/assets/vault.js
+          node --check microbot/sw.js
+          node --test microbot/tests/*.mjs
+  published:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify published Microbot
+        run: |
+          set -eu
+          BASE=https://jtdevzero.github.io/onismeret/microbot
+          for i in $(seq 1 36); do
+            if curl -fsSL "$BASE/" -o /tmp/microbot.html && grep -q 'MICROBOT NEXUS UNIVERSE' /tmp/microbot.html && curl -fsSL "$BASE/assets/app.js" -o /tmp/microbot.js && curl -fsSL "$BASE/assets/vault.js" -o /tmp/vault.js; then
+              echo "Microbot published route and assets available"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

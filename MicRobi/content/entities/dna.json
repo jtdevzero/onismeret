@@ -1,0 +1,105 @@
+{
+  "id": "ent_dna",
+  "slug": "dna",
+  "type": "molecule",
+  "category": "molecules-dna",
+  "name": {
+    "hu": "DNS",
+    "en": "DNA"
+  },
+  "scientificName": "Deoxyribonucleic acid",
+  "synonyms": {
+    "hu": [
+      "dezoxiribonukleinsav"
+    ],
+    "en": [
+      "deoxyribonucleic acid"
+    ]
+  },
+  "taxonomy": [],
+  "sizeMeters": {
+    "min": 2e-09,
+    "max": 2e-09,
+    "dimension": {
+      "hu": "kettős spirál átmérője",
+      "en": "double helix diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Minden sejtben: eukariótákban főleg a sejtmagban, baktériumokban a nukleoidban.",
+    "en": "In every cell: mostly in the nucleus of eukaryotes, in the nucleoid of bacteria."
+  },
+  "ecologicalRole": {
+    "hu": "Az öröklődés molekulája: az élőlény felépítéséhez szükséges információt hordozza.",
+    "en": "The molecule of heredity: it carries information needed to build an organism."
+  },
+  "humanRelevance": {
+    "hu": "Az élet alapmolekulája; a genetikai vizsgálatok az orvostudományban is használatosak. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A basic molecule of life; genetic testing is also used in medicine. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A DNS egy hosszú, csavart létra a sejtben. Elmondja, milyen leszel.",
+      "en": "DNA is a long, twisted ladder in the cell. It tells how you will be."
+    },
+    "junior": {
+      "hu": "A DNS apró utasításkönyv a sejtben. Négy „betűből” áll, és ebből készül minden: a szemed színe is.",
+      "en": "DNA is a tiny instruction book in the cell. It has four “letters” and everything is built from it: even your eye colour."
+    },
+    "young": {
+      "hu": "A DNS kettős spirál: két szál, amelyeket bázispárok (A–T, G–C) kapcsolnak össze. A gének a DNS szakaszai.",
+      "en": "DNA is a double helix: two strands joined by base pairs (A–T, G–C). Genes are stretches of DNA."
+    },
+    "adult": {
+      "hu": "Az emberi sejtmag DNS-e kb. 3 milliárd bázispárnyi, kifeszítve körülbelül két méter hosszú lenne. A DNS-t fehérjékre (hisztonok) tekerik fel.",
+      "en": "Human nuclear DNA is about 3 billion base pairs and would be about two metres long if stretched out. It is wound around proteins (histones)."
+    },
+    "expert": {
+      "hu": "A kettős spirál átmérője kb. 2 nm; a hossza organizmusonként több nagyságrendet fog át.",
+      "en": "The double helix is about 2 nm in diameter; its length spans several orders of magnitude between organisms."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A DNS kettős spirál szerkezetű, bázispárokkal.",
+        "en": "DNA has a double-helix structure with base pairs."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A DNS hordozza az örökletes információt.",
+        "en": "DNA carries heritable information."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méretadat a spirál átmérője; a hossz fajonként teljesen eltér.",
+    "en": "The size is the helix diameter; length differs entirely by species."
+  },
+  "related": [
+    "ent_mitochondrion"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_dna"
+}

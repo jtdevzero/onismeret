@@ -1,0 +1,1115 @@
+[
+ {
+  "id": "story_tardigrade",
+  "title": {
+   "hu": "Egy medveállatka kalandjai",
+   "en": "The adventures of a water bear"
+  },
+  "entityIds": [
+   "ent_tardigrade",
+   "ent_rotifer"
+  ],
+  "characterId": "char_tardigrade",
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Medvi, a medveállatka egy nedves mohapárnán sétál. A moha számára egész erdő! Hirtelen süt a nap, és a nedvesség fogyni kezd. Mit tegyen Medvi?",
+     "en": "Bearie the water bear strolls across a damp moss cushion. To him the moss is a whole forest! Suddenly the sun comes out and the dampness starts to fade. What should Bearie do?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Összegömbölyödik és vár.",
+       "en": "Curl up and wait."
+      },
+      "next": "wait"
+     },
+     {
+      "label": {
+       "hu": "Átmászik egy nedvesebb levélre.",
+       "en": "Climb onto a damper leaf."
+      },
+      "next": "move"
+     }
+    ],
+    "fact": {
+     "hu": "Ez egy mese: a medveállatka nem gondolkodik így. A kiszáradás elleni „várakozás” viszont valódi jelenség.",
+     "en": "This is a story: a tardigrade does not think like this. The “waiting” against drying out, however, is a real phenomenon."
+    }
+   },
+   "wait": {
+    "text": {
+     "hu": "Medvi összehúzza magát egy kis hordóvá, a „tunná”. Az anyagcseréje szinte leáll. Napokig, hetekig is így maradhat, amíg meg nem jön az eső.",
+     "en": "Bearie pulls himself into a tiny barrel, the “tun”. His metabolism nearly stops. He can stay like this for days or weeks until rain comes."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább a történetben",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a medveállatkák a kiszáradást kriptobiózis (tun állapot) segítségével vészelhetik át. Ettől még nem legyőzhetetlenek.",
+     "en": "Fact: tardigrades can survive drying out through cryptobiosis (the tun state). That does not make them invincible."
+    }
+   },
+   "move": {
+    "text": {
+     "hu": "Medvi a nedves levélen egy kerekesférgecskével találkozik, aki a szája körül forgó kis „kerekeivel” szűri a vizet. „Szia!” – mondja Medvi (a mesében).",
+     "en": "On the damp leaf Bearie meets a rotifer who filters the water with the little “wheels” around its mouth. “Hello!” says Bearie (in the story)."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább a történetben",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a kerekesférgek apró, többsejtű vízi állatok, szájuk körül csillókoszorú mozgatja a vizet és a táplálékot.",
+     "en": "Fact: rotifers are tiny multicellular aquatic animals with a crown of cilia that moves water and food."
+    },
+    "entityId": "ent_rotifer"
+   },
+   "end": {
+    "text": {
+     "hu": "Végre eső esik! A moha újra átnedvesedik, és Medvi kitárja a lábait. A kaland véget ért – de a mohában mindig akad új felfedezni való.",
+     "en": "At last it rains! The moss soaks again and Bearie stretches out his legs. The adventure is over – but the moss always holds something new to discover."
+    },
+    "question": {
+     "q": {
+      "hu": "Hány lába van a medveállatkának?",
+      "en": "How many legs does a tardigrade have?"
+     },
+     "options": [
+      {
+       "hu": "Négy",
+       "en": "Four"
+      },
+      {
+       "hu": "Nyolc",
+       "en": "Eight"
+      },
+      {
+       "hu": "Tizenkettő",
+       "en": "Twelve"
+      }
+     ],
+     "correct": 1,
+     "why": {
+      "hu": "Négy pár, azaz nyolc lába van.",
+      "en": "Four pairs, so eight legs."
+     }
+    },
+    "entityId": "ent_tardigrade"
+   }
+  }
+ },
+ {
+  "id": "story_waterdrop",
+  "title": {
+   "hu": "Utazás egy vízcseppben",
+   "en": "A journey in a water drop"
+  },
+  "entityIds": [
+   "ent_euglena",
+   "ent_paramecium",
+   "ent_diatoms"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Képzeld el, hogy akkorára zsugorodsz, mint egy kovamoszat, és beleesel egy tavi vízcseppbe. Körülötted élet nyüzsög! Merre indulsz?",
+     "en": "Imagine shrinking to the size of a diatom and dropping into a drop of pond water. Life swarms around you! Which way do you go?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "A fény felé.",
+       "en": "Toward the light."
+      },
+      "next": "light"
+     },
+     {
+      "label": {
+       "hu": "A sötétebb mélybe.",
+       "en": "Into the darker depths."
+      },
+      "next": "dark"
+     }
+    ],
+    "fact": {
+     "hu": "Ez képzelet: a vízcsepp-utazás mesés. A bemutatott élőlények viszont valódiak.",
+     "en": "This is imagination: the water-drop trip is a fairy tale. The organisms shown are real."
+    }
+   },
+   "light": {
+    "text": {
+     "hu": "Egy zöld Euglena úszik melletted egyetlen hosszú ostorával, és ő is a fény felé tart. Szemfoltja segít neki megtalálni a napot.",
+     "en": "A green Euglena swims beside you with its single long flagellum, also heading for the light. Its eyespot helps it find the sun."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: az Euglena fotoszintetizál, és fényérzékeny szemfoltja van.",
+     "en": "Fact: Euglena photosynthesises and has a light-sensitive eyespot."
+    },
+    "entityId": "ent_euglena"
+   },
+   "dark": {
+    "text": {
+     "hu": "A mélyben egy papucsalakú Paramecium suhan el, testén ezernyi csillóval. A csillók hullámzása viszi előre.",
+     "en": "In the depths a slipper-shaped Paramecium glides past, covered in thousands of cilia. Their beating carries it forward."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a Paramecium csillós egysejtű, a csillóival úszik és sodorja a táplálékot.",
+     "en": "Fact: Paramecium is a ciliated single-celled organism that swims with its cilia and sweeps in food."
+    },
+    "entityId": "ent_paramecium"
+   },
+   "end": {
+    "text": {
+     "hu": "Egy kovamoszat üvegházában, szilícium-dioxid héja mögött megpihensz. Kint a vízcsepp csillog. Mekkora világ egyetlen csepp!",
+     "en": "You rest inside a diatom's glass house, behind its silica shell. Outside the drop glimmers. What a world in a single drop!"
+    },
+    "question": {
+     "q": {
+      "hu": "Miből van a kovamoszat héja?",
+      "en": "What is a diatom's shell made of?"
+     },
+     "options": [
+      {
+       "hu": "Szilícium-dioxid (kova)",
+       "en": "Silica"
+      },
+      {
+       "hu": "Fa",
+       "en": "Wood"
+      },
+      {
+       "hu": "Fém",
+       "en": "Metal"
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A kovamoszat sejtjét szilícium-dioxid héj (frusztulum) védi.",
+      "en": "A diatom cell is protected by a silica shell (frustule)."
+     }
+    },
+    "entityId": "ent_diatoms"
+   }
+  }
+ },
+ {
+  "id": "story_yoghurt",
+  "title": {
+   "hu": "A joghurt apró segítői",
+   "en": "The tiny helpers of yoghurt"
+  },
+  "entityIds": [
+   "ent_lactobacillus"
+  ],
+  "characterId": "char_lactobacillus",
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Laci, a tejsavbaktérium egy pohár tejben ébred. „Itt a vacsora!” – gondolja (a mesében): a tejben sok tejcukor van. Mit csináljon?",
+     "en": "Lacto the lactic acid bacterium wakes up in a glass of milk. “Dinner time!” he thinks (in the story): the milk is full of milk sugar. What should he do?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Megeszi a tejcukrot.",
+       "en": "Eat the milk sugar."
+      },
+      "next": "eat"
+     },
+     {
+      "label": {
+       "hu": "Először körülnéz.",
+       "en": "Look around first."
+      },
+      "next": "look"
+     }
+    ],
+    "fact": {
+     "hu": "A beszélő baktérium mesés elem; a tejcukor erjesztése valódi folyamat.",
+     "en": "A talking bacterium is a fairy-tale element; fermenting milk sugar is a real process."
+    }
+   },
+   "eat": {
+    "text": {
+     "hu": "Laci és barátai a tejcukrot tejsavvá alakítják. Egyre savanykásabb lesz a tej.",
+     "en": "Lacto and his friends turn the milk sugar into lactic acid. The milk gets sourer and sourer."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a tejsavbaktériumok erjesztéssel tejsavat termelnek.",
+     "en": "Fact: lactic acid bacteria make lactic acid by fermentation."
+    },
+    "entityId": "ent_lactobacillus"
+   },
+   "look": {
+    "text": {
+     "hu": "Laci látja, hogy sokan vannak: milliárdnyi társa dolgozik már a pohárban. Gyorsan csatlakozik, és nekilát az erjesztésnek.",
+     "en": "Lacto sees there are many of them: billions of companions are already working in the glass. He quickly joins in and starts fermenting."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: erjesztett élelmiszerekben sok baktérium él.",
+     "en": "Fact: fermented foods contain many bacteria."
+    }
+   },
+   "end": {
+    "text": {
+     "hu": "Pár óra múlva a tej besűrűsödik: joghurt lett! A hűtőben a lassabb hideg miatt Laci és barátai nyugodtan pihennek.",
+     "en": "A few hours later the milk thickens: it is yoghurt! In the fridge the cold slows Lacto and his friends down, and they rest."
+    },
+    "question": {
+     "q": {
+      "hu": "Mi történik a tejcukorral a joghurtkészítés során?",
+      "en": "What happens to the milk sugar during yoghurt making?"
+     },
+     "options": [
+      {
+       "hu": "Tejsavvá alakul.",
+       "en": "It turns into lactic acid."
+      },
+      {
+       "hu": "Elpárolog.",
+       "en": "It evaporates."
+      },
+      {
+       "hu": "Fénnyé alakul.",
+       "en": "It turns into light."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A tejsavbaktériumok tejsavvá erjesztik, ettől savanyodik és sűrűsödik a tej.",
+      "en": "Lactic acid bacteria ferment it into lactic acid, which sours and thickens the milk."
+     }
+    },
+    "entityId": "ent_lactobacillus"
+   }
+  }
+ },
+ {
+  "id": "story_rbc",
+  "title": {
+   "hu": "Egy vörösvérsejt útja",
+   "en": "The journey of a red blood cell"
+  },
+  "entityIds": [
+   "ent_red_blood_cell"
+  ],
+  "characterId": "char_rbc",
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Piri, a vörösvérsejt a tüdő apró hajszálereiben tartózkodik. Éppen oxigént vesz fel. Merre tovább?",
+     "en": "Rosie the red blood cell is in the tiny capillaries of the lungs, picking up oxygen. Where to next?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "A szív felé.",
+       "en": "Toward the heart."
+      },
+      "next": "heart"
+     },
+     {
+      "label": {
+       "hu": "Maradok még egy kicsit.",
+       "en": "Stay a bit longer."
+      },
+      "next": "stay"
+     }
+    ],
+    "fact": {
+     "hu": "A beszélő vörösvérsejt mese. Az oxigénfelvétel és a keringés valódi.",
+     "en": "A talking red blood cell is a story. Picking up oxygen and circulating is real."
+    }
+   },
+   "heart": {
+    "text": {
+     "hu": "A szív erős összehúzódása nagy sebességgel továbblöki Pirit az ereken át a test minden része felé.",
+     "en": "A strong heartbeat pushes Rosie on through the vessels toward every part of the body."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a szív pumpálja a vért a testben.",
+     "en": "Fact: the heart pumps blood around the body."
+    }
+   },
+   "stay": {
+    "text": {
+     "hu": "Piri hemoglobinja még több oxigént köt meg. Aztán a vér árama úgyis továbbsodorja a szív felé.",
+     "en": "Rosie's haemoglobin binds still more oxygen. Then the flow of blood carries her toward the heart anyway."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a hemoglobin köti meg az oxigént a vörösvérsejtekben.",
+     "en": "Fact: haemoglobin binds oxygen in red blood cells."
+    },
+    "entityId": "ent_red_blood_cell"
+   },
+   "end": {
+    "text": {
+     "hu": "A szövetekben Piri leadja az oxigént, majd visszatér a tüdőbe. Egy vörösvérsejt nagyjából 120 napig dolgozik, aztán a lép és a máj lebontja.",
+     "en": "In the tissues Rosie delivers her oxygen and returns to the lungs. A red blood cell works for about 120 days, then the spleen and liver break it down."
+    },
+    "question": {
+     "q": {
+      "hu": "Mit szállít a vörösvérsejt?",
+      "en": "What does a red blood cell carry?"
+     },
+     "options": [
+      {
+       "hu": "Oxigént",
+       "en": "Oxygen"
+      },
+      {
+       "hu": "Gondolatokat",
+       "en": "Thoughts"
+      },
+      {
+       "hu": "Fényt",
+       "en": "Light"
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "Hemoglobinnal oxigént szállít a tüdőből a szövetekhez.",
+      "en": "It carries oxygen from the lungs to the tissues using haemoglobin."
+     }
+    },
+    "entityId": "ent_red_blood_cell"
+   }
+  }
+ },
+ {
+  "id": "story_pollen",
+  "title": {
+   "hu": "A pollen utazása",
+   "en": "The journey of a pollen grain"
+  },
+  "entityIds": [
+   "ent_pollen"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Egy pollenszem a virág portokjában várja az indulást. Vajon ki viszi el? A méhecske vagy a szél?",
+     "en": "A pollen grain waits in a flower's anther. Who will carry it off? A bee or the wind?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "A méhecske.",
+       "en": "The bee."
+      },
+      "next": "bee"
+     },
+     {
+      "label": {
+       "hu": "A szél.",
+       "en": "The wind."
+      },
+      "next": "wind"
+     }
+    ],
+    "fact": {
+     "hu": "A pollenszem gondolatai mesések; a megporzás valódi.",
+     "en": "The pollen grain's thoughts are fiction; pollination is real."
+    }
+   },
+   "bee": {
+    "text": {
+     "hu": "A méh a szőrére tapasztja a pollenszemet, és egy másik virágra viszi.",
+     "en": "The bee collects the pollen on its hairs and carries it to another flower."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: sok növényt rovarok porozzák be.",
+     "en": "Fact: many plants are pollinated by insects."
+    },
+    "entityId": "ent_pollen"
+   },
+   "wind": {
+    "text": {
+     "hu": "A szél felkapja a pollenszemet, és sok kilométerre sodorja. A legtöbb szem nem ér célba, ezért a szélporzású növények rengeteget termelnek.",
+     "en": "The wind picks up the grain and carries it many kilometres. Most grains never arrive, so wind-pollinated plants make a great many."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a szélporzású növények sok pollent termelnek; egyes pollenek allergiát okozhatnak.",
+     "en": "Fact: wind-pollinated plants produce a lot of pollen; some pollen can cause allergy."
+    }
+   },
+   "end": {
+    "text": {
+     "hu": "A pollenszem egy bibére ér, és pollentömlőt növeszt a magkezdemény felé. A virág termést érlel.",
+     "en": "The pollen grain lands on a stigma and grows a pollen tube toward the ovule. The flower begins to form fruit."
+    },
+    "question": {
+     "q": {
+      "hu": "Mi a pollen feladata?",
+      "en": "What is the job of pollen?"
+     },
+     "options": [
+      {
+       "hu": "A hím ivarsejteket viszi a megporzáshoz.",
+       "en": "It carries male gametes for pollination."
+      },
+      {
+       "hu": "Oxigént szállít.",
+       "en": "It carries oxygen."
+      },
+      {
+       "hu": "Fényt termel.",
+       "en": "It makes light."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A pollen a magvas növények hím ivarsejtjeit tartalmazza.",
+      "en": "Pollen holds the male gametes of seed plants."
+     }
+    },
+    "entityId": "ent_pollen"
+   }
+  }
+ },
+ {
+  "id": "story_ocean",
+  "title": {
+   "hu": "Élet az óceán láthatatlan világában",
+   "en": "Life in the ocean's invisible world"
+  },
+  "entityIds": [
+   "ent_diatoms",
+   "ent_cyanobacteria"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Az óceán felszínén, ahol a napfény még átjut, láthatatlanul kicsi élőlények úsznak. Kövessük őket! Kikkel találkozunk előbb?",
+     "en": "At the ocean surface, where sunlight still reaches, invisibly small organisms drift. Let's follow them! Whom do we meet first?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "A kovamoszattal.",
+       "en": "The diatom."
+      },
+      "next": "diatom"
+     },
+     {
+      "label": {
+       "hu": "A cianobaktériummal.",
+       "en": "The cyanobacterium."
+      },
+      "next": "cyano"
+     }
+    ],
+    "fact": {
+     "hu": "A kalandozás mese, a szereplők valódi élőlénycsoportok.",
+     "en": "The adventure is a story; the characters are real groups of organisms."
+    }
+   },
+   "diatom": {
+    "text": {
+     "hu": "A kovamoszat üvegszerű héjában a napfényből táplálékot készít, és oxigént ad a vizeknek.",
+     "en": "In its glass-like shell the diatom makes food from sunlight and gives oxygen to the water."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a kovamoszatok fotoszintetizálnak, és a Föld oxigéntermelésének jelentős részét adják.",
+     "en": "Fact: diatoms photosynthesise and account for a significant part of Earth's oxygen production."
+    },
+    "entityId": "ent_diatoms"
+   },
+   "cyano": {
+    "text": {
+     "hu": "A cianobaktérium aprócska, de ősi: az ő rokonaik már nagyon régóta oxigént termelnek.",
+     "en": "The cyanobacterium is tiny but ancient: its relatives have been releasing oxygen for a very long time."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a cianobaktériumok oxigéntermelő fotoszintézisre képes baktériumok.",
+     "en": "Fact: cyanobacteria are bacteria capable of oxygenic photosynthesis."
+    },
+    "entityId": "ent_cyanobacteria"
+   },
+   "end": {
+    "text": {
+     "hu": "Ezekre az apró élőlényekre épül az óceáni táplálékhálózat nagy része: kis állatok eszik őket, azokat nagyobbak, és így tovább – egészen a bálnáig.",
+     "en": "Much of the ocean food web is built on these tiny organisms: small animals eat them, larger ones eat those, and so on – all the way up to whales."
+    },
+    "question": {
+     "q": {
+      "hu": "Mit tesznek a kovamoszatok a napfénnyel?",
+      "en": "What do diatoms do with sunlight?"
+     },
+     "options": [
+      {
+       "hu": "Fotoszintézishez használják.",
+       "en": "They use it for photosynthesis."
+      },
+      {
+       "hu": "Elpárologtatják.",
+       "en": "They evaporate it."
+      },
+      {
+       "hu": "Semmit.",
+       "en": "Nothing."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A fényből energiát nyernek, és oxigént termelnek.",
+      "en": "They gain energy from light and release oxygen."
+     }
+    },
+    "entityId": "ent_diatoms"
+   }
+  }
+ },
+ {
+  "id": "story_daphnia",
+  "title": {
+   "hu": "Dafi, a vízibolha reggele",
+   "en": "A morning with Daffy the water flea"
+  },
+  "entityIds": [
+   "ent_daphnia",
+   "ent_diatoms"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Dafi, a vízibolha, felébred a tó szélén. Átlátszó testén át látszik a szíve, ami sebesen ver. Éhes! Merre keressen reggelit?",
+     "en": "Daffy the water flea wakes at the edge of the pond. Through her see-through body you can see her heart beating fast. She is hungry! Where should she look for breakfast?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "A zöld, algás vízben.",
+       "en": "In the green, algae-rich water."
+      },
+      "next": "algae"
+     },
+     {
+      "label": {
+       "hu": "A tiszta víz felé.",
+       "en": "Toward clearer water."
+      },
+      "next": "clear"
+     }
+    ],
+    "fact": {
+     "hu": "Ez mese: Dafi nem gondolkodik így. A vízibolhák valóban algákat legelnek.",
+     "en": "This is a story: a water flea does not think like this. Water fleas do graze on algae."
+    }
+   },
+   "algae": {
+    "text": {
+     "hu": "A zöld vízben apró algák lebegnek. Dafi lábaival vizet áramoltat maga felé, és szűri a finom falatokat.",
+     "en": "Tiny algae float in the green water. With her legs Daffy draws water toward herself and filters out the fine morsels."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a Daphnia szűrögető táplálkozású, főleg algákat és baktériumokat fogyaszt.",
+     "en": "Fact: Daphnia is a filter feeder that eats mainly algae and bacteria."
+    },
+    "entityId": "ent_daphnia"
+   },
+   "clear": {
+    "text": {
+     "hu": "A tisztább vízben kevesebb a táplálék, de Dafi így is talál egy kovamoszatot. Mindenhol akad valami, ha jól szűr az ember.",
+     "en": "In the clearer water there is less food, but Daffy still finds a diatom. There is always something if you filter well."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a kovamoszatok is szerepelnek a planktonikus állatok étrendjében.",
+     "en": "Fact: diatoms are also part of the diet of planktonic animals."
+    },
+    "entityId": "ent_diatoms"
+   },
+   "end": {
+    "text": {
+     "hu": "Jóllakottan Dafi lassan lesüllyed, majd újra felugrál. A tavi életkör egy kis része ő: algát eszik, és maga is hal eledele lehet.",
+     "en": "Full, Daffy sinks slowly and then hops up again. She is a small part of the pond’s cycle: she eats algae and can herself be food for fish."
+    },
+    "question": {
+     "q": {
+      "hu": "Mit tesz a vízibolha az algákkal?",
+      "en": "What does the water flea do with algae?"
+     },
+     "options": [
+      {
+       "hu": "Szűri és megeszi őket.",
+       "en": "Filters and eats them."
+      },
+      {
+       "hu": "Vizet készít belőlük.",
+       "en": "Makes water from them."
+      },
+      {
+       "hu": "Nem foglalkozik velük.",
+       "en": "Ignores them."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A Daphnia szűrögető táplálkozású.",
+      "en": "Daphnia is a filter feeder."
+     }
+    },
+    "entityId": "ent_daphnia"
+   }
+  }
+ },
+ {
+  "id": "story_macrophage",
+  "title": {
+   "hu": "A takarító járőr",
+   "en": "The cleaning patrol"
+  },
+  "entityIds": [
+   "ent_macrophage",
+   "ent_neutrophil"
+  ],
+  "characterId": "char_macrophage",
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "A szervezet apró „takarító járőrei” folyton keringenek. Egy nap egy kis szálka kerül a bőr alá. Ki ér oda előbb?",
+     "en": "The body’s tiny “cleaning patrols” are always on the move. One day a small splinter slips under the skin. Who arrives first?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "A gyors neutrofil.",
+       "en": "The quick neutrophil."
+      },
+      "next": "neut"
+     },
+     {
+      "label": {
+       "hu": "A nagy makrofág.",
+       "en": "The big macrophage."
+      },
+      "next": "macro"
+     }
+    ],
+    "fact": {
+     "hu": "Ez mese: a sejtek nem döntenek, kémiai jeleket követnek. A két sejttípus valódi.",
+     "en": "This is a story: cells do not decide, they follow chemical signals. Both cell types are real."
+    }
+   },
+   "neut": {
+    "text": {
+     "hu": "A neutrofil szinte azonnal ott van. Gyorsan érkezik, és az idegen részecskéket bekebelezi.",
+     "en": "The neutrophil is there almost immediately. It arrives fast and engulfs foreign particles."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a neutrofilek az elsők között érkeznek a gyulladás helyére, és fagocitálnak.",
+     "en": "Fact: neutrophils are among the first to arrive at a site of inflammation and phagocytose."
+    },
+    "entityId": "ent_neutrophil"
+   },
+   "macro": {
+    "text": {
+     "hu": "A makrofág lassabban érkezik, de nagy és kitartó: bekebelezi a törmeléket, és jeleket küld a többi védekező sejtnek.",
+     "en": "The macrophage arrives more slowly but is large and persistent: it engulfs debris and sends signals to other defending cells."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a makrofágok fagocitálnak, és jelzőanyagokkal segítik az immunválaszt.",
+     "en": "Fact: macrophages phagocytose and help the immune response with signalling molecules."
+    },
+    "entityId": "ent_macrophage"
+   },
+   "end": {
+    "text": {
+     "hu": "A munka után a terület kitisztul. A bőr begyógyul. Az aprócska járőrök további őrjáratra indulnak. (Ez nem orvosi tanács: sérülés esetén mindig kérj felnőtt vagy orvos segítséget.)",
+     "en": "After the work the area clears. The skin heals. The tiny patrols go on to their next round. (This is not medical advice: with any injury always ask an adult or a doctor for help.)"
+    },
+    "question": {
+     "q": {
+      "hu": "Mit csinál a fagocita?",
+      "en": "What does a phagocyte do?"
+     },
+     "options": [
+      {
+       "hu": "Bekebelezi az idegen részecskéket.",
+       "en": "Engulfs foreign particles."
+      },
+      {
+       "hu": "Vért termel.",
+       "en": "Makes blood."
+      },
+      {
+       "hu": "Oxigént szállít.",
+       "en": "Carries oxygen."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A fagocitózis bekebelezést jelent.",
+      "en": "Phagocytosis means engulfing."
+     }
+    },
+    "entityId": "ent_macrophage"
+   }
+  }
+ },
+ {
+  "id": "story_dna",
+  "title": {
+   "hu": "A csavart létra titka",
+   "en": "The secret of the twisted ladder"
+  },
+  "entityIds": [
+   "ent_dna",
+   "ent_mitochondrion"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Egy sejt magjában hosszú, csavart létra rejtőzik. Fokai négyféle „betűből” állnak. Mit csinálna veled a létra?",
+     "en": "Inside a cell’s nucleus hides a long, twisted ladder. Its rungs are made of four kinds of “letters”. What would you ask the ladder to do?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Másolja le magát.",
+       "en": "Copy itself."
+      },
+      "next": "copy"
+     },
+     {
+      "label": {
+       "hu": "Mondja el, milyen fehérjéket építsünk.",
+       "en": "Tell us which proteins to build."
+      },
+      "next": "read"
+     }
+    ],
+    "fact": {
+     "hu": "Ez képzeletbeli párbeszéd; a DNS nem beszél, a sejt gépezete olvassa és másolja.",
+     "en": "This is an imaginary conversation; DNA does not speak, the cell’s machinery reads and copies it."
+    }
+   },
+   "copy": {
+    "text": {
+     "hu": "A létra két szála szétnyílik, és mindkettő mellé új, illeszkedő társ épül. Két ugyanolyan létra lesz belőle.",
+     "en": "The ladder’s two strands part, and a new matching partner is built beside each. Two identical ladders result."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a DNS replikációja során mindkét szál mintául szolgál egy új szálhoz.",
+     "en": "Fact: in DNA replication each strand serves as a template for a new one."
+    },
+    "entityId": "ent_dna"
+   },
+   "read": {
+    "text": {
+     "hu": "A sejt a létra egy szakaszát (a gént) leolvassa, és a leolvasott utasítás alapján fehérjét épít.",
+     "en": "The cell reads a section of the ladder (a gene) and builds a protein based on that instruction."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a gének fehérjék felépítését kódolják.",
+     "en": "Fact: genes encode the building of proteins."
+    },
+    "entityId": "ent_dna"
+   },
+   "end": {
+    "text": {
+     "hu": "A DNS-ben négy betű van, de belőlük rengeteg „szó” kerekedik. Ez az örökítőanyag, a sejt receptkönyve.",
+     "en": "DNA has only four letters, but countless “words” are made from them. It is the genetic material, the cell’s recipe book."
+    },
+    "question": {
+     "q": {
+      "hu": "Hány féle „betű” (bázis) van a DNS-ben?",
+      "en": "How many kinds of “letters” (bases) are there in DNA?"
+     },
+     "options": [
+      {
+       "hu": "Négy",
+       "en": "Four"
+      },
+      {
+       "hu": "Kettő",
+       "en": "Two"
+      },
+      {
+       "hu": "Húsz",
+       "en": "Twenty"
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "A, T, G és C: négy bázis.",
+      "en": "A, T, G and C: four bases."
+     }
+    },
+    "entityId": "ent_dna"
+   }
+  }
+ },
+ {
+  "id": "story_celegans",
+  "title": {
+   "hu": "A kis fonálféreg a laborban",
+   "en": "The little roundworm in the lab"
+  },
+  "entityIds": [
+   "ent_c_elegans"
+  ],
+  "characterId": null,
+  "nodes": {
+   "start": {
+    "text": {
+     "hu": "Egy kutató a mikroszkóp alatt átlátszó, milliméteres férgeket nézeget. Honnan tudhatja a kutató, mi történik a féreg belsejében?",
+     "en": "A researcher looks at see-through, millimetre-long worms under the microscope. How can the researcher know what is going on inside a worm?"
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Mert a féreg átlátszó.",
+       "en": "Because the worm is transparent."
+      },
+      "next": "clear"
+     },
+     {
+      "label": {
+       "hu": "Mert fel kell vágni.",
+       "en": "Because it has to be cut open."
+      },
+      "next": "cut"
+     }
+    ],
+    "fact": {
+     "hu": "Ez mese, de a leírt tulajdonság valós: a C. elegans átlátszó.",
+     "en": "This is a story, but the described trait is real: C. elegans is transparent."
+    }
+   },
+   "clear": {
+    "text": {
+     "hu": "Pontosan! A féreg testén át a sejtek élőben megfigyelhetők, nem kell felvágni.",
+     "en": "Exactly! Through the worm’s body the cells can be watched alive, with no cutting."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a C. elegans átlátszó, ezért az élő sejtek követhetők.",
+     "en": "Fact: C. elegans is transparent, so living cells can be followed."
+    },
+    "entityId": "ent_c_elegans"
+   },
+   "cut": {
+    "text": {
+     "hu": "Nem kell! Ez a féreg éppen azért kedvelt, mert áttetszik. A felvágás helyett csak nézni kell.",
+     "en": "No need! This worm is popular precisely because it is see-through. Instead of cutting, you just look."
+    },
+    "choices": [
+     {
+      "label": {
+       "hu": "Tovább",
+       "en": "Continue"
+      },
+      "next": "end"
+     }
+    ],
+    "fact": {
+     "hu": "Tény: a C. elegans azért népszerű modellállat, mert egyszerű és átlátszó.",
+     "en": "Fact: C. elegans is a popular model animal because it is simple and transparent."
+    },
+    "entityId": "ent_c_elegans"
+   },
+   "end": {
+    "text": {
+     "hu": "A féreg kis, de nagy segítő: a tudósok rajta sok általános biológiai folyamatot megértettek.",
+     "en": "The worm is small but a great helper: scientists have understood many general biological processes through it."
+    },
+    "question": {
+     "q": {
+      "hu": "Miért jó modellállat a C. elegans?",
+      "en": "Why is C. elegans a good model animal?"
+     },
+     "options": [
+      {
+       "hu": "Kicsi, átlátszó, gyorsan szaporodik.",
+       "en": "Small, transparent, reproduces fast."
+      },
+      {
+       "hu": "Nagy és erős.",
+       "en": "Large and strong."
+      },
+      {
+       "hu": "Soha nem szaporodik.",
+       "en": "Never reproduces."
+      }
+     ],
+     "correct": 0,
+     "why": {
+      "hu": "Ezek a tulajdonságok megkönnyítik a kutatást.",
+      "en": "These traits make research easier."
+     }
+    },
+    "entityId": "ent_c_elegans"
+   }
+  }
+ }
+]

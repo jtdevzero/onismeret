@@ -1,0 +1,120 @@
+{
+  "id": "ent_saccharomyces_cerevisiae",
+  "slug": "saccharomyces-cerevisiae",
+  "type": "organism",
+  "category": "fungi-yeasts",
+  "name": {
+    "hu": "Sörélesztő (Saccharomyces cerevisiae)",
+    "en": "Baker's/brewer's yeast (Saccharomyces cerevisiae)"
+  },
+  "scientificName": "Saccharomyces cerevisiae",
+  "synonyms": {
+    "hu": [
+      "pékélesztő",
+      "sörélesztő"
+    ],
+    "en": [
+      "baker's yeast",
+      "brewer's yeast"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "kingdom",
+      "name": "Fungi"
+    },
+    {
+      "rank": "phylum",
+      "name": "Ascomycota"
+    },
+    {
+      "rank": "genus",
+      "name": "Saccharomyces"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "sejtátmérő",
+      "en": "cell diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Cukros közegek, gyümölcsök felszíne; kenyér- és italkészítés.",
+    "en": "Sugary media, fruit surfaces; bread and drink making."
+  },
+  "ecologicalRole": {
+    "hu": "Cukrot erjeszt: szén-dioxidot és alkoholt termel.",
+    "en": "It ferments sugar into carbon dioxide and alcohol."
+  },
+  "humanRelevance": {
+    "hu": "A kenyér megkelesztésének és az erjesztett italoknak a kulcsa; fontos modellszervezet.",
+    "en": "Key to leavened bread and fermented drinks; an important model organism."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az élesztő pici gomba. Ő fújja fel a kenyeret buborékokkal.",
+      "en": "Yeast is a tiny fungus. It puffs up bread with bubbles."
+    },
+    "junior": {
+      "hu": "Az élesztő egysejtű gomba. Ha cukrot kap, szén-dioxidot termel, ezért kel meg a tészta.",
+      "en": "Yeast is a single-celled fungus. When it gets sugar it makes carbon dioxide, which is why dough rises."
+    },
+    "young": {
+      "hu": "Eukarióta: van sejtmagja és mitokondriuma. Rügyezéssel szaporodik. A genetikai és sejtbiológiai kutatások egyik fő modellszervezete.",
+      "en": "A eukaryote: it has a nucleus and mitochondria. It reproduces by budding. One of the main model organisms in genetics and cell biology."
+    },
+    "adult": {
+      "hu": "Fakultatív anaerob: oxigén nélkül erjeszt, oxigénnel légzést is végezhet. Az első eukarióta, amelynek teljes genomját megszekvenálták.",
+      "en": "Facultatively anaerobic: it ferments without oxygen and can respire with it. The first eukaryote whose full genome was sequenced."
+    },
+    "expert": {
+      "hu": "Ascomycota; haploid és diploid fázis is van. Törzsek között jelentős anyagcsere- és genetikai különbségek lehetnek.",
+      "en": "Ascomycota; both haploid and diploid phases occur. Strains can differ substantially in metabolism and genetics."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az élesztők egysejtű gombák, amelyek erjesztéssel szén-dioxidot és alkoholt termelnek.",
+        "en": "Yeasts are single-celled fungi that ferment sugar to carbon dioxide and alcohol."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A Saccharomyces cerevisiae gyakori modellszervezet a sejtbiológiában.",
+        "en": "Saccharomyces cerevisiae is a common model organism in cell biology."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A sejtméret törzs- és növekedési fázisfüggő.",
+    "en": "Cell size depends on strain and growth phase."
+  },
+  "related": [
+    "ent_mitochondrion"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_yeast"
+}

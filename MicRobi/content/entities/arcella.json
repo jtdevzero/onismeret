@@ -1,0 +1,105 @@
+{
+  "id": "ent_arcella",
+  "slug": "arcella",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Arcella",
+    "en": "Arcella"
+  },
+  "scientificName": "Arcella vulgaris",
+  "synonyms": {
+    "hu": [
+      "arcella"
+    ],
+    "en": [
+      "arcella"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Amoebozoa"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-05,
+    "max": 0.0002,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Tavak, mocsarak, nedves moha.",
+    "en": "Ponds, marshes, damp moss."
+  },
+  "ecologicalRole": {
+    "hu": "Házas amőba, amely baktériumokat és algákat fogyaszt.",
+    "en": "A shelled amoeba that eats bacteria and algae."
+  },
+  "humanRelevance": {
+    "hu": "Sapkaszerű, mintázott háza miatt látványos mikroszkópos kép. Nem ad egészségügyi tanácsot.",
+    "en": "Its cap-like patterned shell makes a spectacular microscope view. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az Arcella egy amőba, amely kis sapka alakú házban lakik!",
+      "en": "Arcella is an amoeba living in a little hat-shaped house!"
+    },
+    "junior": {
+      "hu": "Az Arcella háza barna, korong alakú, és középen lyuk van, amelyen kinyújtja az álláb-ujjait.",
+      "en": "Arcella's shell is brown and disc-shaped with a central opening through which it extends its pseudopods."
+    },
+    "young": {
+      "hu": "A ház fehérjealapú anyagból áll, és a sejt a nyíláson át nyújt álllábakat.",
+      "en": "The shell is made of a proteinaceous material and the cell extends pseudopods through the opening."
+    },
+    "adult": {
+      "hu": "Házas amőba, amely baktériumokat és algákat fogyaszt. Sapkaszerű, mintázott háza miatt látványos mikroszkópos kép. Nem ad egészségügyi tanácsot.",
+      "en": "A shelled amoeba that eats bacteria and algae. Its cap-like patterned shell makes a spectacular microscope view. No medical advice."
+    },
+    "expert": {
+      "hu": "Az amőboid mozgású sejtek álláb (pszeudopódium) segítségével mozognak. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Amoeboid cells move using pseudopodia. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az amőboid mozgású sejtek álláb (pszeudopódium) segítségével mozognak.",
+        "en": "Amoeboid cells move using pseudopodia."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_amoeba",
+    "ent_foraminifera"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_arcella"
+}

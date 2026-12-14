@@ -1,0 +1,105 @@
+{
+  "id": "ent_bdellovibrio",
+  "slug": "bdellovibrio",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": {
+    "hu": "Bdellovibrio",
+    "en": "Bdellovibrio"
+  },
+  "scientificName": "Bdellovibrio bacteriovorus",
+  "synonyms": {
+    "hu": [
+      "bdellovibrio"
+    ],
+    "en": [
+      "bdellovibrio"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Bacteria"
+    },
+    {
+      "rank": "group",
+      "name": "Proteobacteria"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-07,
+    "max": 2.5e-06,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Talaj, édesvíz, szennyvíz.",
+    "en": "Soil, fresh water, wastewater."
+  },
+  "ecologicalRole": {
+    "hu": "Más baktériumokat zsákmányol: bejut a zsákmánysejt peremterébe és ott szaporodik.",
+    "en": "It preys on other bacteria: it enters the prey cell's periplasm and multiplies there."
+  },
+  "humanRelevance": {
+    "hu": "Ragadozó baktériumként az ökológiai és biotechnológiai kutatásokban érdekes. Nem ad egészségügyi tanácsot.",
+    "en": "As a predatory bacterium it interests ecology and biotechnology research. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Bdellovibrio egy pici ragadozó, amely más baktériumokra vadászik!",
+      "en": "Bdellovibrio is a tiny hunter that preys on other bacteria!"
+    },
+    "junior": {
+      "hu": "Ez a baktérium ostorral úszik, rátapad más baktériumokra, és belülről használja fel őket.",
+      "en": "This bacterium swims with a flagellum, attaches to other bacteria and uses them from the inside."
+    },
+    "young": {
+      "hu": "A ragadozó fázis végén a zsákmánysejtet elbontja, majd az utódsejtek kiszabadulnak.",
+      "en": "At the end of the predatory cycle the prey cell is digested and the offspring are released."
+    },
+    "adult": {
+      "hu": "Más baktériumokat zsákmányol: bejut a zsákmánysejt peremterébe és ott szaporodik. Ragadozó baktériumként az ökológiai és biotechnológiai kutatásokban érdekes. Nem ad egészségügyi tanácsot.",
+      "en": "It preys on other bacteria: it enters the prey cell's periplasm and multiplies there. As a predatory bacterium it interests ecology and biotechnology research. No medical advice."
+    },
+    "expert": {
+      "hu": "A Bdellovibrio más baktériumsejtekbe hatolva szaporodik. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Bdellovibrio multiplies by entering other bacterial cells. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A Bdellovibrio más baktériumsejtekbe hatolva szaporodik.",
+        "en": "Bdellovibrio multiplies by entering other bacterial cells."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_escherichia_coli",
+    "ent_bacteriophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_bdellovibrio"
+}

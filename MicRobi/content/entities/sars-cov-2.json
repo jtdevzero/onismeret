@@ -1,0 +1,114 @@
+{
+  "id": "ent_sars_cov_2",
+  "slug": "sars-cov-2",
+  "type": "virus",
+  "category": "viruses-phages",
+  "name": {
+    "hu": "SARS-CoV-2",
+    "en": "SARS-CoV-2"
+  },
+  "scientificName": "Severe acute respiratory syndrome coronavirus 2",
+  "synonyms": {
+    "hu": [
+      "koronavírus"
+    ],
+    "en": [
+      "coronavirus"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "family",
+      "name": "Coronaviridae"
+    },
+    {
+      "rank": "genus",
+      "name": "Betacoronavirus"
+    }
+  ],
+  "sizeMeters": {
+    "min": 6e-08,
+    "max": 1.4e-07,
+    "dimension": {
+      "hu": "átmérő",
+      "en": "diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Gazdasejtekben szaporodik; emberben a légutakat fertőzi.",
+    "en": "It multiplies inside host cells; in humans it infects the airways."
+  },
+  "ecologicalRole": {
+    "hu": "Gazdaszervezetében szaporodó vírus.",
+    "en": "A virus that multiplies inside its host."
+  },
+  "humanRelevance": {
+    "hu": "A COVID-19 kórokozója. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "The cause of COVID-19. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Ez a vírus is csak egy pici csomag. Nem látjuk, de a tudósok sok mindent megtudtak róla.",
+      "en": "This virus is also just a tiny package. We cannot see it, but scientists have learned a lot about it."
+    },
+    "junior": {
+      "hu": "A SARS-CoV-2 egy koronavírus, kb. 100 nanométeres. A neve onnan van, hogy a felszínén tüskefehérjék koronára emlékeztetnek.",
+      "en": "SARS-CoV-2 is a coronavirus, about 100 nanometres across. Its name comes from the spike proteins that look like a crown."
+    },
+    "young": {
+      "hu": "Burkos, pozitív szálú RNS-vírus. A tüskefehérjével kötődik a gazdasejt receptorához. Fénymikroszkóppal nem látható, elektronmikroszkóppal igen.",
+      "en": "An enveloped, positive-sense RNA virus. Its spike protein binds a receptor on the host cell. It is not visible with a light microscope, but is with an electron microscope."
+    },
+    "adult": {
+      "hu": "Betacoronavirus, nagy (kb. 30 kb) RNS-genommal. A járvány óta a legtöbbet vizsgált vírusok egyike. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "A betacoronavirus with a large (about 30 kb) RNA genome. Since the pandemic it has been among the most studied viruses. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "Coronaviridae család, pozitív szálú, egy szálú RNS-genom (kb. 30 kb). A virion mérete elektronmikroszkópos felvételeken tipikusan 60–140 nm közé esik.",
+      "en": "Family Coronaviridae, positive-sense single-stranded RNA genome (about 30 kb). Virion size in electron micrographs typically falls between 60 and 140 nm."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A vírusok nem sejtek, és a szaporodásukhoz gazdasejtre van szükségük.",
+        "en": "Viruses are not cells and need a host cell to multiply."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A koronavírusok genetikai anyaga RNS.",
+        "en": "The genetic material of coronaviruses is RNA."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A pontos méret a mérési módszertől függ; a megadott tartomány tájékoztató.",
+    "en": "Exact size depends on the method; the given range is indicative."
+  },
+  "related": [
+    "ent_influenza_a_virus"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_sars_cov_2"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_sperm_cell",
+  "slug": "sperm-cell",
+  "type": "cell",
+  "category": "body-cells",
+  "name": {
+    "hu": "Hímivarsejt (spermium)",
+    "en": "Sperm cell"
+  },
+  "scientificName": "Spermium (hímivarsejt)",
+  "synonyms": {
+    "hu": [
+      "hímivarsejt"
+    ],
+    "en": [
+      "sperm cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 4e-05,
+    "max": 6e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Hímivarsejtként a nemi szervekben fejlődik; a női szaporodási utakban mozog.",
+    "en": "Develops in the male reproductive organs and moves in the female reproductive tract."
+  },
+  "ecologicalRole": {
+    "hu": "Az utód genetikai anyagának felét hordozza; ostorral mozog.",
+    "en": "It carries half of the offspring's genetic material and moves with a flagellum."
+  },
+  "humanRelevance": {
+    "hu": "Az emberi biológia és szaporodás alapjainak egyik sejttípusa. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "One of the cell types of human biology and reproduction basics. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A hímivarsejt egy pici úszó, hosszú farokkal!",
+      "en": "A sperm cell is a tiny swimmer with a long tail!"
+    },
+    "junior": {
+      "hu": "A hímivarsejtnek feje, közbülső szakasza és hosszú ostora van; az ostor hajtja előre.",
+      "en": "A sperm cell has a head, a midpiece and a long flagellum that propels it."
+    },
+    "young": {
+      "hu": "A közbülső szakaszban sok mitokondrium biztosítja az ostor mozgásához az energiát.",
+      "en": "Many mitochondria in the midpiece supply the energy for the flagellum."
+    },
+    "adult": {
+      "hu": "Az utód genetikai anyagának felét hordozza; ostorral mozog. Az emberi biológia és szaporodás alapjainak egyik sejttípusa. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It carries half of the offspring's genetic material and moves with a flagellum. One of the cell types of human biology and reproduction basics. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "A hímivarsejt haploid, és ostorral mozog. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "The sperm cell is haploid and moves with a flagellum. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A hímivarsejt haploid, és ostorral mozog.",
+        "en": "The sperm cell is haploid and moves with a flagellum."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_egg_cell",
+    "ent_mitochondrion"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_sperm_cell"
+}

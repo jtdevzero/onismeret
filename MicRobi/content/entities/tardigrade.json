@@ -1,0 +1,72 @@
+{
+  "id": "ent_tardigrade",
+  "slug": "tardigrade",
+  "type": "organism",
+  "category": "microscopic-animals",
+  "name": { "hu": "Medveállatka (Tardigrada)", "en": "Tardigrade (water bear)" },
+  "scientificName": "Tardigrada",
+  "synonyms": { "hu": ["medveállatka", "vízimedve"], "en": ["water bear", "moss piglet"] },
+  "taxonomy": [
+    { "rank": "kingdom", "name": "Animalia" },
+    { "rank": "phylum", "name": "Tardigrada" }
+  ],
+  "sizeMeters": { "min": 1e-4, "max": 1.2e-3, "dimension": { "hu": "testhossz", "en": "body length" } },
+  "habitat": {
+    "hu": "Nedves élőhelyek: moha, zuzmó, talaj, édesvíz és tengeri üledék.",
+    "en": "Damp habitats: moss, lichen, soil, fresh water and marine sediment."
+  },
+  "ecologicalRole": {
+    "hu": "Apró állat; a fajtól függően algákkal, növényi sejtekkel vagy más apró állatokkal táplálkozik.",
+    "en": "A tiny animal; depending on the species it feeds on algae, plant cells or other small animals."
+  },
+  "humanRelevance": {
+    "hu": "Az ember számára nem kórokozó. Kutatják, hogyan viseli el a kiszáradást.",
+    "en": "Not a pathogen of humans. Researchers study how it tolerates drying out."
+  },
+  "explain": {
+    "little": {
+      "hu": "A medveállatka egy aprócska állat, nyolc kis lábbal. Nedves mohában él, és szinte szemmel sem látni.",
+      "en": "A water bear is a teeny animal with eight little legs. It lives in damp moss and is almost too small to see."
+    },
+    "junior": {
+      "hu": "A medveállatka akár fél milliméteres, nyolclábú állat. Ha kiszárad, összehúzódva „várja ki” a jobb időket, és vízzel újra élénkül.",
+      "en": "A tardigrade is an eight-legged animal up to about half a millimetre long. When it dries out it curls up and waits for better times, then revives with water."
+    },
+    "young": {
+      "hu": "Külön állattörzs. A kriptobiózis során anyagcseréje szinte leáll („tun” állapot), így túlélhet szélsőséges szárazságot. Ez nem jelenti, hogy legyőzhetetlen.",
+      "en": "A separate animal phylum. In cryptobiosis its metabolism nearly stops (the “tun” state), letting it survive extreme dryness. This does not make it indestructible."
+    },
+    "adult": {
+      "hu": "Négy pár lábú vízi állatok, amelyek csak vízfilmben aktívak. Aktív állapotban nedvességre szorulnak; a kriptobiózis kiszáradás elleni stratégia, nem általános sebezhetetlenség.",
+      "en": "Aquatic animals with four pairs of legs that are active only in a film of water. Active animals need moisture; cryptobiosis is a strategy against drying out, not general invulnerability."
+    },
+    "expert": {
+      "hu": "A Tardigrada önálló törzs az állatok között. A kiszáradás-tolerancia (anhidrobiózis) mechanizmusai fajonként eltérhetnek, és aktív kutatás tárgyát képezik.",
+      "en": "Tardigrada is a distinct phylum within Animalia. Mechanisms of desiccation tolerance (anhydrobiosis) may differ between species and remain an active research topic."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": { "hu": "Többsejtű állat, törzse a Tardigrada.", "en": "A multicellular animal belonging to the phylum Tardigrada." },
+      "sourceIds": ["ncbi-taxonomy"]
+    },
+    {
+      "kind": "model",
+      "text": { "hu": "A „tun” állapot egyszerűsített oktatási ábrázolása a kiszáradás-túlélésnek.", "en": "The “tun” state is a simplified educational depiction of surviving desiccation." },
+      "sourceIds": []
+    },
+    {
+      "kind": "artistic",
+      "text": { "hu": "A karakter arca művészi illusztráció.", "en": "The character's face is artistic illustration." },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret és a viselkedés fajonként nagyon változó; az adatok általános tájékoztatók. További szakirodalmi forrás szükséges.",
+    "en": "Size and behaviour vary greatly by species; values are general. Additional peer-reviewed sources are needed."
+  },
+  "related": [],
+  "characterId": "char_tardigrade",
+  "review": { "status": "draft", "lastVerified": null, "contentVersion": "0.1.0" }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ent_physarum",
+  "slug": "physarum",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Mucilago-nyálkagomba (Physarum)",
+    "en": "Slime mould (Physarum)"
+  },
+  "scientificName": "Physarum polycephalum",
+  "synonyms": {
+    "hu": [
+      "mucilago-nyálkagomba"
+    ],
+    "en": [
+      "slime mould"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Amoebozoa"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.005,
+    "max": 0.1,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Nedves erdei talaj, korhadó fa, lomb.",
+    "en": "Damp forest floors, rotting wood, leaf litter."
+  },
+  "ecologicalRole": {
+    "hu": "Baktériumokkal, gombákkal táplálkozik és lebontja az avart.",
+    "en": "It feeds on bacteria and fungi and helps break down litter."
+  },
+  "humanRelevance": {
+    "hu": "Hálózatépítő viselkedése a modellezés és az oktatás kedvelt témája. Nem ad egészségügyi tanácsot.",
+    "en": "Its network-building behaviour is a favourite topic of modelling and teaching. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A sárga nyálkagomba sok sejtmaggal egyetlen óriás sejt, és hálózatot épít!",
+      "en": "The yellow slime mould is one giant cell with many nuclei, and it builds networks!"
+    },
+    "junior": {
+      "hu": "A Physarum egyetlen nagy plazmódium: sárga hálózatként terül szét, és megkeresi a táplálékot.",
+      "en": "Physarum is a single large plasmodium: it spreads like a yellow network and finds food."
+    },
+    "young": {
+      "hu": "A plazmódiumban a citoplazma ritmikusan áramlik; a hálózat a tápanyagok felé vastagodik.",
+      "en": "Cytoplasm streams rhythmically inside the plasmodium, and the network thickens toward nutrients."
+    },
+    "adult": {
+      "hu": "Baktériumokkal, gombákkal táplálkozik és lebontja az avart. Hálózatépítő viselkedése a modellezés és az oktatás kedvelt témája. Nem ad egészségügyi tanácsot.",
+      "en": "It feeds on bacteria and fungi and helps break down litter. Its network-building behaviour is a favourite topic of modelling and teaching. No medical advice."
+    },
+    "expert": {
+      "hu": "A plazmódiumos nyálkagombák sok sejtmagot tartalmazó, nagy sejtként élnek. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Plasmodial slime moulds live as large cells containing many nuclei. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A plazmódiumos nyálkagombák sok sejtmagot tartalmazó, nagy sejtként élnek.",
+        "en": "Plasmodial slime moulds live as large cells containing many nuclei."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_dictyostelium",
+    "ent_amoeba"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_physarum"
+}

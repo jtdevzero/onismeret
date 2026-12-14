@@ -1,0 +1,105 @@
+{
+  "id": "ent_spirostomum",
+  "slug": "spirostomum",
+  "type": "organism",
+  "category": "protists",
+  "name": {
+    "hu": "Spirostomum",
+    "en": "Spirostomum"
+  },
+  "scientificName": "Spirostomum ambiguum",
+  "synonyms": {
+    "hu": [
+      "spirostomum"
+    ],
+    "en": [
+      "spirostomum"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Alveolata (Ciliophora)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.0005,
+    "max": 0.003,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Édesvizek, iszapos tavak.",
+    "en": "Fresh waters, muddy ponds."
+  },
+  "ecologicalRole": {
+    "hu": "Hosszú, féregszerű csillós, amely baktériumokat és törmeléket szűr.",
+    "en": "A long, worm-like ciliate that filters bacteria and debris."
+  },
+  "humanRelevance": {
+    "hu": "Az egyik leghosszabb egysejtű, szabad szemmel is felismerhető pontként. Nem ad egészségügyi tanácsot.",
+    "en": "One of the longest single cells, visible to the naked eye as a speck. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Spirostomum egy hosszú, vékony egysejtű, mint egy pici féreg!",
+      "en": "Spirostomum is a long thin single cell, like a tiny worm!"
+    },
+    "junior": {
+      "hu": "A Spirostomum akár pár milliméteres is lehet, és ha megijed, gyorsan összehúzódik.",
+      "en": "Spirostomum can be a few millimetres long and contracts rapidly when startled."
+    },
+    "young": {
+      "hu": "Gyors összehúzódásra képes; a sejt akár a hosszának felére zsugorodhat egy villanás alatt.",
+      "en": "It can contract very quickly; the cell may shrink to about half its length in a flash."
+    },
+    "adult": {
+      "hu": "Hosszú, féregszerű csillós, amely baktériumokat és törmeléket szűr. Az egyik leghosszabb egysejtű, szabad szemmel is felismerhető pontként. Nem ad egészségügyi tanácsot.",
+      "en": "A long, worm-like ciliate that filters bacteria and debris. One of the longest single cells, visible to the naked eye as a speck. No medical advice."
+    },
+    "expert": {
+      "hu": "Az egysejtű csillósok közt vannak milliméteres nagyságúak is. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Some single-celled ciliates reach millimetre size. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "Az egysejtű csillósok közt vannak milliméteres nagyságúak is.",
+        "en": "Some single-celled ciliates reach millimetre size."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_paramecium",
+    "ent_stentor"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_spirostomum"
+}

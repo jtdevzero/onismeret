@@ -1,0 +1,118 @@
+{
+  "id": "ent_daphnia",
+  "slug": "daphnia",
+  "type": "organism",
+  "category": "microscopic-animals",
+  "name": {
+    "hu": "Vízibolha (Daphnia)",
+    "en": "Water flea (Daphnia)"
+  },
+  "scientificName": "Daphnia",
+  "synonyms": {
+    "hu": [
+      "vízibolha"
+    ],
+    "en": [
+      "water flea"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "kingdom",
+      "name": "Animalia"
+    },
+    {
+      "rank": "phylum",
+      "name": "Arthropoda"
+    },
+    {
+      "rank": "genus",
+      "name": "Daphnia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 0.001,
+    "max": 0.005,
+    "dimension": {
+      "hu": "testhossz",
+      "en": "body length"
+    }
+  },
+  "habitat": {
+    "hu": "Tavak és tócsák édesvizeiben; az algák legeltetője.",
+    "en": "Fresh water of ponds and puddles; a grazer of algae."
+  },
+  "ecologicalRole": {
+    "hu": "Algákat szűr a vízből, és a halak fontos tápláléka.",
+    "en": "It filters algae from the water and is an important food of fish."
+  },
+  "humanRelevance": {
+    "hu": "Vízminőségi vizsgálatokban indikátorszervezetként használják. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "Used as an indicator organism in water-quality tests. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A vízibolha egy pici, átlátszó állatka a tóban. Szinte átlát rajta az ember.",
+      "en": "The water flea is a tiny, see-through animal in the pond. You can almost see through it."
+    },
+    "junior": {
+      "hu": "A Daphnia testén átlátszik a szív és a bél. A szíve szemmel is láthatóan, nagyon gyorsan ver.",
+      "en": "You can see the heart and gut through the body of Daphnia. Its heart visibly beats very fast."
+    },
+    "young": {
+      "hu": "A Daphnia kisrákféle. Alkalmas mikroszkópos megfigyelésre élő állatként, mert átlátszó. Nagy mennyiségben elszaporodó algákat legel.",
+      "en": "Daphnia is a small crustacean. It is suitable for microscopic observation as a living animal because it is transparent. It grazes algae."
+    },
+    "adult": {
+      "hu": "Kedvező körülmények közt ivartalanul (partenogenezissel) szaporodik, rosszabb körülmények közt ivaros úton, és tartós petéket hoz létre.",
+      "en": "In favourable conditions it reproduces asexually (parthenogenesis); in poorer conditions it reproduces sexually and produces resting eggs."
+    },
+    "expert": {
+      "hu": "A Daphnia magna és D. pulex a toxikológiai és ökológiai kutatások gyakori modellszervezetei. A méret fajok és fejlődési állapot szerint változik.",
+      "en": "Daphnia magna and D. pulex are common model organisms in toxicology and ecology. Size varies by species and developmental stage."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kisrákok az ízeltlábúak közé tartoznak.",
+        "en": "Small crustaceans belong to the arthropods."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A planktonikus állatok szűrik a vízből az algákat.",
+        "en": "Planktonic animals filter algae from the water."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret fajonként és életkor szerint eltér.",
+    "en": "Size differs by species and age."
+  },
+  "related": [
+    "ent_rotifer"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_daphnia"
+}

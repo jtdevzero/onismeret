@@ -1,0 +1,105 @@
+{
+  "id": "ent_endoplasmic_reticulum",
+  "slug": "endoplasmic-reticulum",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Endoplazmatikus retikulum",
+    "en": "Endoplasmic reticulum"
+  },
+  "scientificName": "Endoplazmatikus retikulum",
+  "synonyms": {
+    "hu": [
+      "endoplazmatikus retikulum"
+    ],
+    "en": [
+      "endoplasmic reticulum"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Organelle"
+    }
+  ],
+  "sizeMeters": {
+    "min": 3e-08,
+    "max": 1e-07,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "A sejtmag körül és a citoplazmában kiterjedt hálózatként.",
+    "en": "As an extensive network around the nucleus and through the cytoplasm."
+  },
+  "ecologicalRole": {
+    "hu": "A durva ER fehérjéket szintetizál és hajtogat, a sima ER lipideket készít.",
+    "en": "Rough ER makes and folds proteins; smooth ER makes lipids."
+  },
+  "humanRelevance": {
+    "hu": "A sejt szállítási és gyártási hálózata. Nem ad egészségügyi tanácsot.",
+    "en": "The cell's transport and production network. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Az ER a sejt vasútja és műhelye egyben!",
+      "en": "The ER is the cell's railway and workshop in one!"
+    },
+    "junior": {
+      "hu": "Az ER hártyás csövek és zsákok hálózata; a durva ER-en riboszómák ülnek.",
+      "en": "The ER is a network of membranous tubes and sacs; ribosomes sit on the rough ER."
+    },
+    "young": {
+      "hu": "A durva ER lumenében a fehérjék hajtogatódnak és módosulnak; a sima ER részt vesz a lipidszintézisben és a kalciumraktározásban.",
+      "en": "Proteins fold and are modified in the rough ER lumen; smooth ER takes part in lipid synthesis and calcium storage."
+    },
+    "adult": {
+      "hu": "A durva ER fehérjéket szintetizál és hajtogat, a sima ER lipideket készít. A sejt szállítási és gyártási hálózata. Nem ad egészségügyi tanácsot.",
+      "en": "Rough ER makes and folds proteins; smooth ER makes lipids. The cell's transport and production network. No medical advice."
+    },
+    "expert": {
+      "hu": "A durva endoplazmatikus retikulumhoz riboszómák kapcsolódnak. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Ribosomes are attached to the rough endoplasmic reticulum. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A durva endoplazmatikus retikulumhoz riboszómák kapcsolódnak.",
+        "en": "Ribosomes are attached to the rough endoplasmic reticulum."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_golgi",
+    "ent_ribosome"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_endoplasmic_reticulum"
+}

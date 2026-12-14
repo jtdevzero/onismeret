@@ -1,0 +1,105 @@
+{
+  "id": "ent_closterium",
+  "slug": "closterium",
+  "type": "organism",
+  "category": "algae-plankton",
+  "name": {
+    "hu": "Closterium (holdacska-moszat)",
+    "en": "Closterium (crescent desmid)"
+  },
+  "scientificName": "Closterium moniliferum",
+  "synonyms": {
+    "hu": [
+      "closterium"
+    ],
+    "en": [
+      "closterium"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Charophyta (Zygnematophyceae)"
+    }
+  ],
+  "sizeMeters": {
+    "min": 5e-05,
+    "max": 0.0005,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Savanyú vizű tavak, mocsarak.",
+    "en": "Acidic ponds and bogs."
+  },
+  "ecologicalRole": {
+    "hu": "Holdsarló alakú egysejtű zöldmoszat, amely fotoszintetizál.",
+    "en": "A crescent-shaped single-celled green alga that photosynthesises."
+  },
+  "humanRelevance": {
+    "hu": "Formája miatt kedvelt tárgya a mikroszkópos kirándulásoknak. Nem ad egészségügyi tanácsot.",
+    "en": "Its shape makes it a favourite of microscope outings. No medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A Closterium olyan, mint egy kis zöld hold a vízben!",
+      "en": "Closterium looks like a little green moon in the water!"
+    },
+    "junior": {
+      "hu": "A holdacska-moszat félholdszerű sejt, két zöld kloroplasztisszal, és lassan csúszik.",
+      "en": "A crescent desmid is a moon-shaped cell with two green chloroplasts, and it glides slowly."
+    },
+    "young": {
+      "hu": "Két nagy kloroplasztisza van, a sejt két végén pedig kristályokat tartalmazó vakuólumok találhatók.",
+      "en": "Beside the large chloroplasts, its tips hold vacuoles containing crystals."
+    },
+    "adult": {
+      "hu": "Holdsarló alakú egysejtű zöldmoszat, amely fotoszintetizál. Formája miatt kedvelt tárgya a mikroszkópos kirándulásoknak. Nem ad egészségügyi tanácsot.",
+      "en": "A crescent-shaped single-celled green alga that photosynthesises. Its shape makes it a favourite of microscope outings. No medical advice."
+    },
+    "expert": {
+      "hu": "A Zygnematophyceae a szárazföldi növények legközelebbi rokon moszatai közé tartozik. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Zygnematophyceae are among the algae most closely related to land plants. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A Zygnematophyceae a szárazföldi növények legközelebbi rokon moszatai közé tartozik.",
+        "en": "Zygnematophyceae are among the algae most closely related to land plants."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_spirogyra",
+    "ent_volvox"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_closterium"
+}

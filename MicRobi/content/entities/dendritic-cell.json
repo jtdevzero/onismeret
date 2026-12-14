@@ -1,0 +1,105 @@
+{
+  "id": "ent_dendritic_cell",
+  "slug": "dendritic-cell",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "Dendritikus sejt",
+    "en": "Dendritic cell"
+  },
+  "scientificName": "Dendritikus sejt",
+  "synonyms": {
+    "hu": [
+      "dendritikus sejt"
+    ],
+    "en": [
+      "dendritic cell"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "domain",
+      "name": "Eukaryota"
+    },
+    {
+      "rank": "group",
+      "name": "Animalia"
+    }
+  ],
+  "sizeMeters": {
+    "min": 1e-05,
+    "max": 5e-05,
+    "dimension": {
+      "hu": "jellemző méret (közelítő)",
+      "en": "typical size (approximate)"
+    }
+  },
+  "habitat": {
+    "hu": "Bőr, nyálkahártyák, nyirokszövet.",
+    "en": "Skin, mucous membranes, lymphoid tissue."
+  },
+  "ecologicalRole": {
+    "hu": "Antigéneket fog be, és „bemutatja” a T-sejteknek; összeköti a veleszületett és szerzett immunitást.",
+    "en": "It captures antigens and “presents” them to T cells, linking innate and adaptive immunity."
+  },
+  "humanRelevance": {
+    "hu": "Az immunválasz elindításában kulcsszerepet játszik. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "It plays a key role in starting immune responses. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A dendritikus sejt csápjaival mintát vesz, és megmutatja a védősejteknek!",
+      "en": "A dendritic cell samples with its arms and shows what it found to defenders!"
+    },
+    "junior": {
+      "hu": "A dendritikus sejt ágas nyúlványaival befog idegen részecskéket, és a nyirokcsomóba viszi az információt.",
+      "en": "A dendritic cell grabs foreign particles with branching arms and carries the information to lymph nodes."
+    },
+    "young": {
+      "hu": "Az MHC-molekulákon bemutatott antigénrészek aktiválják a naiv T-sejteket.",
+      "en": "Antigen fragments displayed on MHC molecules activate naive T cells."
+    },
+    "adult": {
+      "hu": "Antigéneket fog be, és „bemutatja” a T-sejteknek; összeköti a veleszületett és szerzett immunitást. Az immunválasz elindításában kulcsszerepet játszik. Ez az oldal nem ad egészségügyi tanácsot.",
+      "en": "It captures antigens and “presents” them to T cells, linking innate and adaptive immunity. It plays a key role in starting immune responses. This page gives no medical advice."
+    },
+    "expert": {
+      "hu": "A dendritikus sejtek antigént mutatnak be a T-sejteknek. A méret és a részletek fajonként, állapotonként változnak.",
+      "en": "Dendritic cells present antigens to T cells. Size and details vary by species and state."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A dendritikus sejtek antigént mutatnak be a T-sejteknek.",
+        "en": "Dendritic cells present antigens to T cells."
+      },
+      "sourceIds": [
+        "openstax-microbiology"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Oktatási összefoglaló; a méret és a részletek közelítők, az adatlap vázlat (draft).",
+    "en": "An educational summary; size and details are approximate, and the entry is a draft."
+  },
+  "related": [
+    "ent_t_cell",
+    "ent_macrophage"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.3.0"
+  },
+  "characterId": "char_dendritic_cell"
+}

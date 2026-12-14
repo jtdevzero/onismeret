@@ -130,10 +130,38 @@ const PORT = 4179, URL = process.env.E2E_URL || `http://localhost:${PORT}/`;
     await p.fill('input[type=password] >> nth=0', PW); await p.fill('input[type=password] >> nth=1', PW);
     assert.ok(await p.isChecked('input[type=checkbox]'), "demo alapból be van pipálva");
     await p.click('button[type=submit]'); await p.waitForSelector("nav");
+    // Emlékeztetők: lejárt tétel, hamarosan lejáró, becsült készlet – nem állít biztonságot
+    t = await txt();
+    assert.match(t, /Orbáncfű tea: a megadott lejárati idő/); assert.match(t, /Szertralin: a nyilvántartott mennyiségből kb\./);
+    assert.match(t, /becslés/); assert.match(t, /nem jelenti, hogy a készítmény biztonságos|A készlet-becslés/);
     await p.click("nav >> text=My Pharmacy");
     assert.match(await txt(), /Warfarin/); assert.match(await txt(), /DEMÓ/);
     await p.click("nav >> text=Interaction Shield");
     assert.match(await txt(), /MAJOR/i); assert.match(await txt(), /NEM jelenti, hogy a kombináció biztonságos/);
+    // Ütemező: demo-ütemezés, rögzítés, új ütemezés validációval
+    await p.click("nav >> text=Ütemező");
+    t = await txt();
+    assert.match(t, /NEM javasol adagot/); assert.match(t, /Szertralin/); assert.ok(!/kihagyott|mulasztott|megfelelőség/i.test(t.replace(/kihagyva/g, "")), "minősítő szó az ütemezőben");
+    await p.click("button:has-text('Bevettem') >> nth=0");
+    assert.match(await txt(), /bevéve/);
+    await p.click("button:has-text('Visszavonás')");
+    await p.fill("label:has-text('Időpontok') input", "25:99");
+    await p.click("button:has-text('Ütemezés mentése')");
+    assert.match(await p.textContent("form [role=alert]"), /érvénytelen időpont/);
+    await p.fill("label:has-text('Egység/bevétel') input", "0");
+    await p.click("button:has-text('Ütemezés mentése')");
+    assert.match(await p.textContent("form [role=alert]"), /egység\/bevétel/);
+    await p.fill("label:has-text('Egység/bevétel') input", "1");
+    await p.fill("label:has-text('Időpontok') input", "07:30, 19:30");
+    await p.click("button:has-text('Ütemezés mentése')");
+    assert.match(await txt(), /07:30, 19:30/);
+    // Orvosi vizit: összefoglaló a demo-adatokból, források jelölve
+    await p.click("nav >> text=Orvosi vizit");
+    await p.fill("label:has-text('A vizit oka') input", "Mintakontroll");
+    await p.fill("label:has-text('Kérdéseim') textarea", "Mehet együtt a két szer?\nMikor kontroll?");
+    t = await txt();
+    assert.match(t, /Mintakontroll/); assert.match(t, /Warfarin \(DEMO\)/); assert.match(t, /nem diagnózis/);
+    assert.match(t, /Mikor kontroll\?/); assert.match(t, /weight:/);
     await b.close(); console.log("E2E OK");
   } finally { srv.kill(); }
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,11 @@
+{
+  "name": "MICROVITA NEXUS",
+  "short_name": "MicroVita",
+  "description": "Fedezd fel a láthatatlan világot! / Discover the Invisible.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#5b3fa0",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

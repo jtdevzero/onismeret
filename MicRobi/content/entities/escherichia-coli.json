@@ -1,0 +1,74 @@
+{
+  "id": "ent_escherichia_coli",
+  "slug": "escherichia-coli",
+  "type": "organism",
+  "category": "bacteria-archaea",
+  "name": { "hu": "Kólibaktérium (Escherichia coli)", "en": "Escherichia coli (E. coli)" },
+  "scientificName": "Escherichia coli",
+  "synonyms": { "hu": ["kólibaktérium", "E. coli"], "en": ["E. coli", "colon bacillus"] },
+  "taxonomy": [
+    { "rank": "domain", "name": "Bacteria" },
+    { "rank": "family", "name": "Enterobacteriaceae" },
+    { "rank": "genus", "name": "Escherichia" },
+    { "rank": "species", "name": "Escherichia coli" }
+  ],
+  "sizeMeters": { "min": 1e-6, "max": 2e-6, "dimension": { "hu": "hossz", "en": "length" } },
+  "habitat": {
+    "hu": "Meleg vérű állatok, így az ember vastagbele; a környezetben is előfordulhat.",
+    "en": "The intestines of warm-blooded animals, including the human large intestine; it can also occur in the environment."
+  },
+  "ecologicalRole": {
+    "hu": "A legtöbb törzs a bélflóra ártalmatlan tagja.",
+    "en": "Most strains are harmless members of the gut microbiota."
+  },
+  "humanRelevance": {
+    "hu": "Néhány törzs megbetegedést okozhat; mások a laboratóriumi kutatás fontos modellszervezetei. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "A few strains can cause disease; others are important laboratory model organisms. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "Kóli egy pici, pálcika alakú élőlény. Egyetlen sejtből áll, és a pocakunkban él sok barátjával együtt.",
+      "en": "Coli is a tiny rod-shaped living thing. It is a single cell and lives in our tummy with lots of friends."
+    },
+    "junior": {
+      "hu": "Az E. coli egysejtű baktérium, kb. 2 mikrométer hosszú. A legtöbb fajtája ártalmatlan a bélben, de néhány betegséget okozhat.",
+      "en": "E. coli is a single-celled bacterium about 2 micrometres long. Most kinds are harmless in the gut, but a few can cause illness."
+    },
+    "young": {
+      "hu": "Gram-negatív, pálcika alakú baktérium. Nincs sejtmagja (prokarióta), a DNS-e a citoplazmában lévő nukleoidban található. Kutatásban kiemelt modellszervezet.",
+      "en": "A Gram-negative, rod-shaped bacterium. It has no nucleus (prokaryote); its DNA sits in the nucleoid within the cytoplasm. It is a key model organism in research."
+    },
+    "adult": {
+      "hu": "A bélflóra gyakori tagja. A többség kommenzális, egyes patogén törzsek (pl. enterotoxikus vagy shigatoxin-termelő típusok) hasmenéses betegséget okozhatnak. A laboratóriumi törzsek a molekuláris biológia alapeszközei.",
+      "en": "A common member of the gut microbiota. Most strains are commensal; some pathogenic strains (e.g. enterotoxigenic or Shiga-toxin-producing types) can cause diarrhoeal disease. Laboratory strains are basic tools of molecular biology."
+    },
+    "expert": {
+      "hu": "Escherichia coli, Enterobacteriaceae családba tartozó, fakultatív anaerob, Gram-negatív pálcika. A fajon belüli genetikai változatosság nagy; a patotípusok virulenciafaktoraik alapján különülnek el. Az NCBI Taxonomy adatbázisban a faj azonosítója 562.",
+      "en": "Escherichia coli is a facultatively anaerobic, Gram-negative rod of the family Enterobacteriaceae. Genetic diversity within the species is large; pathotypes are distinguished by their virulence factors. In NCBI Taxonomy the species identifier is 562."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": { "hu": "Egysejtű, sejtmag nélküli (prokarióta) élőlény.", "en": "A single-celled organism without a nucleus (prokaryote)." },
+      "sourceIds": ["openstax-microbiology"]
+    },
+    {
+      "kind": "fact",
+      "text": { "hu": "A legtöbb törzs ártalmatlan, de egyes törzsek kórokozók.", "en": "Most strains are harmless, but some strains are pathogens." },
+      "sourceIds": ["openstax-microbiology"]
+    },
+    {
+      "kind": "artistic",
+      "text": { "hu": "A karakter arca és mosolya művészi illusztráció: a valódi baktériumnak nincs arca.", "en": "The character's face and smile are artistic illustration: real bacteria have no faces." },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "A méret törzstől és növekedési állapottól függ; a megadott tartomány tájékoztató.",
+    "en": "Size depends on strain and growth state; the given range is indicative."
+  },
+  "related": ["ent_red_blood_cell"],
+  "characterId": "char_coli",
+  "review": { "status": "draft", "lastVerified": null, "contentVersion": "0.1.0" }
+}

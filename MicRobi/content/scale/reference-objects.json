@@ -1,0 +1,9 @@
+[
+  { "id": "ref_human", "name": { "hu": "Felnőtt ember (magasság)", "en": "Adult human (height)" }, "sizeMeters": 1.7, "approximate": true, "schematic": false },
+  { "id": "ref_salt", "name": { "hu": "Konyhasó-szem", "en": "Grain of table salt" }, "sizeMeters": 4e-4, "approximate": true, "schematic": false },
+  { "id": "ref_hair", "name": { "hu": "Emberi hajszál (vastagság)", "en": "Human hair (thickness)" }, "sizeMeters": 7e-5, "approximate": true, "schematic": false },
+  { "id": "ref_virus", "name": { "hu": "Tipikus vírus (kb. 100 nm)", "en": "Typical virus (about 100 nm)" }, "sizeMeters": 1e-7, "approximate": true, "schematic": true },
+  { "id": "ref_dna", "name": { "hu": "DNS kettős spirál (átmérő)", "en": "DNA double helix (diameter)" }, "sizeMeters": 2e-9, "approximate": true, "schematic": true },
+  { "id": "ref_water", "name": { "hu": "Vízmolekula", "en": "Water molecule" }, "sizeMeters": 3e-10, "approximate": true, "schematic": true },
+  { "id": "ref_atom", "name": { "hu": "Hidrogénatom", "en": "Hydrogen atom" }, "sizeMeters": 1e-10, "approximate": true, "schematic": true }
+]

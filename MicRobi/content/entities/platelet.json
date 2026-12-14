@@ -1,0 +1,110 @@
+{
+  "id": "ent_platelet",
+  "slug": "platelet",
+  "type": "cell",
+  "category": "immune-cells",
+  "name": {
+    "hu": "Vérlemezke (trombocita)",
+    "en": "Platelet (thrombocyte)"
+  },
+  "scientificName": "Thrombocyte",
+  "synonyms": {
+    "hu": [
+      "trombocita"
+    ],
+    "en": [
+      "thrombocyte"
+    ]
+  },
+  "taxonomy": [
+    {
+      "rank": "group",
+      "name": "Vérsejtek"
+    }
+  ],
+  "sizeMeters": {
+    "min": 2e-06,
+    "max": 3e-06,
+    "dimension": {
+      "hu": "átmérő",
+      "en": "diameter"
+    }
+  },
+  "habitat": {
+    "hu": "A véráramban kering; a csontvelő óriássejtjeinek darabkáiból keletkezik.",
+    "en": "Circulates in the blood; formed from fragments of giant bone-marrow cells."
+  },
+  "ecologicalRole": {
+    "hu": "Sérüléskor összetapad, és részt vesz a vérzés elállításában.",
+    "en": "Clumps together at injury and takes part in stopping bleeding."
+  },
+  "humanRelevance": {
+    "hu": "A véralvadás fontos szereplője; elégtelenség vagy túlzott működés orvosi kérdés. Ez az oldal nem ad egészségügyi tanácsot.",
+    "en": "An important player in blood clotting; any deficiency or overactivity is a medical matter. This page gives no medical advice."
+  },
+  "explain": {
+    "little": {
+      "hu": "A vérlemezke egy parányi korong a vérben. Ha megsérülsz, összetapadnak, és befoltozzák a sebet.",
+      "en": "A platelet is a tiny disc in the blood. If you get hurt, they stick together and patch up the wound."
+    },
+    "junior": {
+      "hu": "A vérlemezkék a vér apró darabkái, nem teljes sejtek. A sérülés helyén összecsomósodnak.",
+      "en": "Platelets are tiny pieces of blood, not complete cells. They clump at the site of injury."
+    },
+    "young": {
+      "hu": "A vérlemezke sejtmag nélküli sejtdarabka, a csontvelői megakariociták lefűződéséből keletkezik. A véralvadás kezdeti lépéseiben vesz részt.",
+      "en": "A platelet is a cell fragment without a nucleus, pinched off from bone-marrow megakaryocytes. It takes part in the early steps of blood clotting."
+    },
+    "adult": {
+      "hu": "A vérlemezkék élettartama kb. 7–10 nap. Aktiváláskor alakjuk elnyúlik, nyúlványokat növesztenek, és a fibrinhálóval tapadnak össze.",
+      "en": "Platelets live about 7–10 days. When activated they flatten, grow extensions and stick together with a fibrin mesh."
+    },
+    "expert": {
+      "hu": "A vérlemezkék száma a vérképben meghatározott tartományban változik; az értelmezéshez orvosra van szükség.",
+      "en": "The platelet count in a blood count varies within a defined range; a doctor is needed for interpretation."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A vérlemezkék a véralvadásban vesznek részt.",
+        "en": "Platelets take part in blood clotting."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A vérlemezkék a csontvelőben képződnek.",
+        "en": "Platelets are formed in the bone marrow."
+      },
+      "sourceIds": [
+        "openstax-anatomy-physiology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Az átmérő nyugalmi, korong alakú vérlemezkére vonatkozik.",
+    "en": "The diameter refers to a resting, disc-shaped platelet."
+  },
+  "related": [
+    "ent_red_blood_cell"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_platelet"
+}

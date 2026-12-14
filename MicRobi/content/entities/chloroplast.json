@@ -1,0 +1,106 @@
+{
+  "id": "ent_chloroplast",
+  "slug": "chloroplast",
+  "type": "cell",
+  "category": "cell-structures",
+  "name": {
+    "hu": "Kloroplasztisz",
+    "en": "Chloroplast"
+  },
+  "scientificName": "Chloroplastus",
+  "synonyms": {
+    "hu": [
+      "zöld színtest"
+    ],
+    "en": [
+      "chloroplasts"
+    ]
+  },
+  "taxonomy": [],
+  "sizeMeters": {
+    "min": 3e-06,
+    "max": 1e-05,
+    "dimension": {
+      "hu": "átmérő",
+      "en": "diameter"
+    }
+  },
+  "habitat": {
+    "hu": "Növényi sejtek és algák citoplazmája.",
+    "en": "The cytoplasm of plant cells and algae."
+  },
+  "ecologicalRole": {
+    "hu": "A fotoszintézis helye: a fényenergiát kémiai energiává alakítja, oxigént termel.",
+    "en": "The site of photosynthesis: converts light energy to chemical energy and releases oxygen."
+  },
+  "humanRelevance": {
+    "hu": "A növények és algák része; az élelmiszer- és oxigéntermelés alapja.",
+    "en": "Part of plants and algae; the basis of food and oxygen production."
+  },
+  "explain": {
+    "little": {
+      "hu": "A kloroplasztisz zöld, pici „napelem” a levélben. A fényből ételt csinál.",
+      "en": "A chloroplast is a green, tiny “solar panel” in a leaf. It makes food from light."
+    },
+    "junior": {
+      "hu": "A kloroplasztisz a növényi sejt zöld része. A klorofill nevű anyaga megfogja a fényt, így készül a cukor.",
+      "en": "The chloroplast is the green part of a plant cell. Its chlorophyll catches light, and that is how sugar is made."
+    },
+    "young": {
+      "hu": "Kettős membrános sejtalkotó, belsejében tilakoid-membránrendszerrel. A fényszakasz és a Calvin-ciklus különböző részeken zajlik.",
+      "en": "A double-membrane organelle with an internal thylakoid membrane system. The light reactions and the Calvin cycle occur in different parts."
+    },
+    "adult": {
+      "hu": "Saját DNS-sel rendelkezik; az endoszimbiotikus elmélet szerint cianobaktériumokból származik.",
+      "en": "It has its own DNA; endosymbiotic theory says it descends from cyanobacteria."
+    },
+    "expert": {
+      "hu": "A kloroplasztisz a plasztiszok egyik típusa; más plasztiszok (kromoplasztisz, amiloplasztisz) más funkciójúak.",
+      "en": "The chloroplast is one type of plastid; other plastids (chromoplasts, amyloplasts) have other functions."
+    }
+  },
+  "facts": [
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kloroplasztisz a fotoszintézis helye a növényi sejtekben.",
+        "en": "The chloroplast is the site of photosynthesis in plant cells."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": {
+        "hu": "A kloroplasztisz klorofillt tartalmaz.",
+        "en": "The chloroplast contains chlorophyll."
+      },
+      "sourceIds": [
+        "openstax-biology-2e"
+      ]
+    },
+    {
+      "kind": "artistic",
+      "text": {
+        "hu": "Az ábrázolás egyszerűsített, művészi illusztráció.",
+        "en": "The depiction is a simplified, artistic illustration."
+      },
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": {
+    "hu": "Az endoszimbiotikus eredet elfogadott elmélet.",
+    "en": "Endosymbiotic origin is an accepted theory."
+  },
+  "related": [
+    "ent_cyanobacteria",
+    "ent_mitochondrion"
+  ],
+  "review": {
+    "status": "draft",
+    "lastVerified": null,
+    "contentVersion": "0.2.0"
+  },
+  "characterId": "char_chloroplast"
+}
