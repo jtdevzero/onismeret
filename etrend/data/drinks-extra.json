@@ -239,7 +239,8 @@
       "tip": "Használj 3 cl grépfrútlevet és 15 cl szódát",
       "kcal": 12,
       "c": 3
-    }
+    },
+    "img": {"file": "ital-rozmaringos-grepfrut-szoda.webp", "origin": "ai-generated", "provider": "ChatGPT Image Generation", "style": "sparhelt-editorial-v1", "recipeFingerprint": "0c4dfbbbcafcaecd7decbfb68915949bbf87449293210d0493d31c3172eb8491", "generatedOn": "2026-12-14", "alt": "Rózsaszín grépfrútszóda jéggel és egy ág rozmaringgal, magas pohárban."}
   },
   {
     "id": "uborkas-kapros-tonik",
