@@ -1,0 +1,2 @@
+# Nexus visual system 02
+Design direction: cinematic hub, cool violet reflective Inner world, teal scientific Micro world. No external fonts or image dependencies. Responsive navigation, 44px primary action targets, keyboard focus, reduced motion CSS. Design quality requires actual desktop and mobile screenshot review; no perfect rating claimed. Existing functional limitations and safety notices retained.

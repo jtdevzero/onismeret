@@ -1,0 +1,1 @@
+# Functional workspace increment\nAdds local worksheets, export, self-reflection controls, checklists, cell structure quiz, scale calculator and local learning overview. MicroAR remains a calculator, not an AR implementation. No validated psychological assessment. No full v1.0 claim. Browser tests and content review pending.\n
