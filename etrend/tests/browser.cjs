@@ -28,7 +28,7 @@ const ROUTES = ['#/', '#/receptek', '#/receptek/olasz', '#/recept/' + RECIPE.id,
   '#/terv', '#/elemzes', '#/lista', '#/naplo', '#/naplo/ma', '#/mealprep', '#/budgetchef', '#/shoppingoptimizer',
   '#/konyha', '#/kamra', '#/idozitok', '#/tanyer', '#/leftover', '#/ai', '#/online', '#/remix',
   '#/elmeny', '#/datenight', '#/bbq', '#/breakfast', '#/street', '#/dessert', '#/family', '#/gasztro', '#/foodmatch', '#/etterem',
-  '#/bar', '#/homebar', '#/coffee', '#/akademia', '#/academy', '#/sauces', '#/pro', '#/kozosseg', '#/szakacskonyvek', '#/profil', '#/premium'];
+  '#/bar', '#/homebar', '#/coffee', '#/akademia', '#/academy', '#/sauces', '#/pro', '#/kozosseg', '#/szakacskonyvek', '#/profil', '#/premium', '#/adatkezeles', '#/impresszum'];
 
 const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['konyha', '#/konyha']];
 
@@ -673,6 +673,16 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     assert.equal(await page.locator('.hub .widget').count(), 11);
     assert.ok(await page.locator('.hub a[href="#/pro"]').count());
 
+    // ---------- Jogi oldalak: a Profilból elérhetők, jelölt tervezet, kitöltendő helyekkel ----------
+    for (const [route, title] of [['adatkezeles', 'Adatkezelési tájékoztató'], ['impresszum', 'Impresszum']]) {
+      await go(page, '#/profil');
+      await page.locator(`#main a[href="#/${route}"]`).click();
+      await page.locator('#main h1', { hasText: title }).waitFor();
+      const text = await page.locator('#main').innerText();
+      assert.match(text, /Tervezet – jogi átnézés előtt/);
+      assert.match(text, /\[kitöltendő: név\]/);
+    }
+
     // ---------- Profil: téma választó, kizárás hatása ----------
     await go(page, '#/profil');
     await page.selectOption('#appearance-theme', 'dark');
@@ -829,7 +839,7 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
   // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
   {
     const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
-    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai', '#/elmeny', '#/pro', '#/kozosseg', '#/kereses', '#/elemzes', '#/mealprep'];
+    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai', '#/elmeny', '#/pro', '#/kozosseg', '#/kereses', '#/elemzes', '#/mealprep', '#/adatkezeles', '#/impresszum'];
     for (const scheme of ['light', 'dark']) for (const width of [390, 1280]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, serviceWorkers: 'block', bypassCSP: true });
       const page = await ctx.newPage();

@@ -93,3 +93,10 @@ label.search input:not([type=checkbox]):not([type=radio]):not([type=range]):not(
 .panel .chips { margin-block: var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2); }
 .ing-taste { margin: var(--s2) 0 0; } .ing-modes { list-style: none; padding: 0; margin: var(--s2) 0; display: grid; gap: var(--s2); }
 .ing-modes li { padding: var(--s2) var(--s3); background: var(--surface-2); border-radius: var(--r-sm); font-size: var(--fs-sm); }
+
+/* Jogi oldalak (adatkezelés, impresszum) */
+.legal { display: grid; gap: var(--s4); overflow-wrap: anywhere; }
+.legal-list { margin: 0; padding-left: var(--s5); display: grid; gap: var(--s2); color: var(--ink-2); }
+.legal-facts { margin: 0; display: grid; gap: var(--s3); } .legal-facts dt { font-size: var(--fs-sm); color: var(--muted); } .legal-facts dd { margin: 0; }
+.legal-todo { background: transparent; color: inherit; font-weight: 700; border-bottom: 2px dashed var(--accent-ink); }
+.legal p a { text-decoration: underline; }
