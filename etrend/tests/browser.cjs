@@ -28,7 +28,7 @@ const ROUTES = ['#/', '#/receptek', '#/receptek/olasz', '#/recept/' + RECIPE.id,
   '#/terv', '#/elemzes', '#/lista', '#/naplo', '#/naplo/ma', '#/mealprep', '#/budgetchef', '#/shoppingoptimizer',
   '#/konyha', '#/kamra', '#/idozitok', '#/tanyer', '#/leftover', '#/ai', '#/online', '#/remix',
   '#/elmeny', '#/datenight', '#/bbq', '#/breakfast', '#/street', '#/dessert', '#/family', '#/gasztro', '#/foodmatch', '#/etterem',
-  '#/bar', '#/homebar', '#/coffee', '#/akademia', '#/academy', '#/sauces', '#/pro', '#/kozosseg', '#/szakacskonyvek', '#/profil', '#/premium'];
+  '#/bar', '#/homebar', '#/coffee', '#/akademia', '#/academy', '#/sauces', '#/pro', '#/kozosseg', '#/szakacskonyvek', '#/profil', '#/premium', '#/adatkezeles', '#/impresszum'];
 
 const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['konyha', '#/konyha']];
 
@@ -548,7 +548,8 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     const nDrinks = await drinks.count();
     assert.ok(nDrinks > 10);
     // SPH-0025: az itallap lapozott, a „További italok” gomb bővíti a listát
-    assert.ok(nDrinks <= 48, 'az itallap egyszerre legfeljebb 48 italt mutat');
+    assert.equal(nDrinks, 12, 'az itallap induláskor 12 italt mutat');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) < 6000, 'a Bár kezdőoldala 6000 px alatt marad');
     await page.click('#drinks-more');
     await page.waitForFunction((n) => document.querySelectorAll('.drink-cards > li').length > n, nDrinks);
     await page.fill('#bar-query', 'negroni');
@@ -578,12 +579,20 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.click('[data-act=randdrink]');
     await page.locator('#dlg[open] .drink-title').waitFor();
     await page.click('#dlg .dlg-h button');
-    // bulikalkulátor
+    // bulikalkulátor: csukva indul, a gyorslink kinyitja, és újrarajzolás után is nyitva marad
+    assert.equal(await page.locator('#party-guests-more').isVisible(), false);
+    assert.ok((await page.locator('#bar-party summary').boundingBox()).height >= 44);
+    await page.click('[data-act=partyjump]');
     const guests = () => page.locator('#party-guests-more').locator('xpath=..').locator('output').innerText();
     const g0 = await guests();
     await page.click('#party-guests-more');
     assert.notEqual(await guests(), g0);
     await page.selectOption('#party-share', '0.5');
+    assert.equal(await page.locator('#party-guests-more').isVisible(), true);
+    await page.click('[data-bar-fold=snacks] > summary');
+    assert.equal(await page.locator('[data-act=partytag]').isVisible(), true);
+    await page.click('#party-guests-less');
+    assert.equal(await page.locator('[data-act=partytag]').isVisible(), true);
     await noOverflow('bar');
 
     // ---------- Táplálkozásnapló ----------
@@ -672,6 +681,16 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await go(page, '#/premium');
     assert.equal(await page.locator('.hub .widget').count(), 11);
     assert.ok(await page.locator('.hub a[href="#/pro"]').count());
+
+    // ---------- Jogi oldalak: a Profilból elérhetők, jelölt tervezet, kitöltendő helyekkel ----------
+    for (const [route, title] of [['adatkezeles', 'Adatkezelési tájékoztató'], ['impresszum', 'Impresszum']]) {
+      await go(page, '#/profil');
+      await page.locator(`#main a[href="#/${route}"]`).click();
+      await page.locator('#main h1', { hasText: title }).waitFor();
+      const text = await page.locator('#main').innerText();
+      assert.match(text, /Tervezet – jogi átnézés előtt/);
+      assert.match(text, /\[kitöltendő: név\]/);
+    }
 
     // ---------- Profil: téma választó, kizárás hatása ----------
     await go(page, '#/profil');
@@ -826,10 +845,73 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     }
   }
 
+  // ---------- Katalógusszűkítés: a rejtett receptre mutató felhasználói adat tovább működik ----------
+  {
+    const hidden = new Set(require('../data/hidden-recipes.json'));
+    const own = recipes.filter((r) => r.cuisine === 'olasz' && hidden.has(r.id)).slice(0, 3);
+    const [one] = own;
+    const storage = { v: 1, onboarded: true, favoriteRecipes: [one.id], countryMenus: { olasz: own.map((r) => r.id) },
+      plan: Array.from({ length: 7 }, () => ({ reggeli: one.id, ebed: one.id, vacsora: one.id, snack: one.id })),
+      cookbooks: [{ name: 'Régi', ids: [one.id] }] };
+    const page = await newPage({ width: 1280, height: 900 }, { storage });
+    await go(page, '#/recept/' + one.id);
+    assert.equal(await page.locator('.rp-title h1').innerText(), one.name);
+    await go(page, '#/terv');
+    assert.ok(await page.locator(`.slot a[href="#/recept/${one.id}"]`).count() > 0, 'a tervben megmarad');
+    await go(page, '#/szakacskonyvek');
+    assert.ok(await page.locator(`li a[href="#/recept/${one.id}"]`).count() > 0, 'a szakácskönyvben megmarad');
+    await go(page, '#/menuk/olasz');
+    await page.locator('.menu-saved').waitFor();
+    assert.deepEqual(await page.locator('.menu-course select').evaluateAll((els) => els.map((e) => e.value)), own.map((r) => r.id));
+    await go(page, '#/vendegmenu/olasz');
+    assert.equal(await page.locator('.guest-courses li').count(), 3);
+    await go(page, '#/receptek');
+    await page.locator('#q').fill(one.name);
+    await page.locator('.library-results .count').waitFor();
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator(`.catalog-cards [href="#/recept/${one.id}"]`).count(), 0, 'a keresés nem adja a rejtett receptet');
+    await page.locator('#recipe-favorites').click();
+    await page.locator(`.catalog-cards [href="#/recept/${one.id}"]`).first().waitFor();
+    await page.close();
+  }
+
+  // ---------- Be nem tölthető fotók: helykitöltő a törött kép helyett ----------
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+    await ctx.route('**/assets/img/**', (r) => r.abort());
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`fotó nélkül: ${e.message}`));
+    for (const [route, placeholder] of [['#/receptek', '.rc-media .ph-none'], ['#/bar', '.drink-placeholder:not([hidden])']]) {
+      await page.goto(base + route);
+      await page.locator(placeholder).first().waitFor();
+      await page.waitForFunction(() => ![...document.images].some((i) => !i.hidden && i.getAttribute('src')?.startsWith('assets/img/') && i.complete && !i.naturalWidth));
+    }
+    await ctx.close();
+  }
+
+  // ---------- A kezdőlap az italkatalógus előtt rajzol, és közben sem veszíti el a kedvenc italokat ----------
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+    await ctx.addInitScript(() => localStorage.setItem('etrend.v1', JSON.stringify({ v: 1, onboarded: true, favoriteDrinks: ['gin-tonic'] })));
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await ctx.route('**/data/drinks*.json', async (r) => { await held; await r.continue(); });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`késő italok: ${e.message}`));
+    await page.goto(base);
+    await page.locator('#hero-title').waitFor();
+    await page.click('#today-water'); // mentés a katalógus megérkezése előtt
+    assert.deepEqual((await state(page)).favoriteDrinks, ['gin-tonic']);
+    await page.evaluate(() => { location.hash = '#/bar'; });
+    release();
+    await page.locator('.drink-cards > li').first().waitFor();
+    await ctx.close();
+  }
+
   // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
   {
     const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
-    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai', '#/elmeny', '#/pro', '#/kozosseg', '#/kereses', '#/elemzes', '#/mealprep'];
+    const axeRoutes = ['#/', '#/receptek', '#/recept/' + RECIPE.id, '#/terv', '#/konyha', '#/kamra', '#/lista', '#/naplo', '#/bar', '#/profil', '#/akademia', '#/ai', '#/elmeny', '#/pro', '#/kozosseg', '#/kereses', '#/elemzes', '#/mealprep', '#/adatkezeles', '#/impresszum'];
     for (const scheme of ['light', 'dark']) for (const width of [390, 1280]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, serviceWorkers: 'block', bypassCSP: true });
       const page = await ctx.newPage();
@@ -842,6 +924,15 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
       }
       await ctx.close();
     }
+  }
+
+  { // „Minden adat törlése”: pillanatkép és biztonsági másolat sem marad
+    const page = await newPage({ width: 390, height: 800 });
+    await go(page, '#/profil');
+    await page.evaluate(() => { localStorage.setItem('etrend.snapshots', JSON.stringify([{ at: '2026-01-01', data: '{}' }])); localStorage.setItem('etrend.v1.backup.v1', '{}'); });
+    await page.locator('[data-act="reset"]').click();
+    await page.waitForFunction(() => !localStorage.getItem('etrend.snapshots') && !localStorage.getItem('etrend.v1.backup.v1'));
+    await page.context().close();
   }
 
   await browser.close();

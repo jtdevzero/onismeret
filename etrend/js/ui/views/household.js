@@ -69,9 +69,16 @@ export function viewList(c) {
     <span class="li-a"><b>${esc(fmtAmount(i.grams, ING[i.id]))}</b><small>${i.packs} × ${esc(i.packLabel)} · ≈ ${ft(i.ft)}</small></span>
     <details><summary>Mihez kell, hol kapható?</summary><p class="muted">${esc(i.uses.join(', '))}</p><p class="src">${src.online.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ${icon('kulso')}</a>`).join('')}</p><p class="muted">Személyesen: ${esc(src.offline.join(', '))}.</p></details></li>`; };
   const groups = Object.keys(CATS).map((c) => { const g = buy.filter((i) => i.cat === c); return g.length ? `<section class="lgroup"><h3>${catName(c)}<span class="sub">≈ ${ft(g.reduce((x, i) => x + i.ft, 0))}</span></h3><ul class="shop">${g.map(row).join('')}</ul></section>` : ''; }).join('');
-  return `<header class="head">${banner('lista')}<div><p class="eyebrow">Bevásárlólista</p><h1>Amit erre a hétre venni kell</h1>
+  // Üres lista: nincs fotós fejléc és nincs mit megosztani; a következő lépés áll az első helyen.
+  const empty = !items.length && !S.manualList.length && !S.listExtras.length;
+  const actions = '<div class="acts no-print"><button class="btn btn-primary" data-act="share">Megosztás</button><button class="btn" data-act="copy">Másolás</button><button class="btn" data-act="print">Nyomtatás</button><button class="btn btn-quiet" data-act="uncheck">Jelölések törlése</button></div>';
+  const head = items.length
+    ? `<header class="head">${banner('lista')}<div><p class="eyebrow">Bevásárlólista</p><h1>Amit erre a hétre venni kell</h1>
       <p class="lead">${meals} étkezés, ${num(nPortions(), 2)} adaggal számolva (${esc(S.people.map((p) => `${p.name} ${num(p.share, 2)}×`).join(', '))}). A mennyiségek a bolti kiszerelésre felfelé kerekítve is láthatók.</p></div>
-      <div class="acts no-print"><button class="btn btn-primary" data-act="share">Megosztás</button><button class="btn" data-act="copy">Másolás</button><button class="btn" data-act="print">Nyomtatás</button><button class="btn btn-quiet" data-act="uncheck">Jelölések törlése</button></div></header>
+      ${actions}</header>`
+    : `<header class="head"><div><p class="eyebrow">Bevásárlólista</p><h1>Amit erre a hétre venni kell</h1></div>${empty ? '' : actions}</header>
+    <section class="panel list-empty"><p>A heti terv még üres. Tervezd meg a hetet, és a lista magától összeáll.</p><div class="acts no-print"><a class="btn btn-primary" href="#/terv">Heti terv összeállítása</a><a class="btn" href="#/receptek">Receptek böngészése</a></div></section>`;
+  return `${head}
     <section class="panel manual-list" aria-labelledby="ml-t"><h2 id="ml-t">Saját tételek</h2>
       <form class="addrow no-print" data-form="manualadd"><label class="field grow"><span>Mi hiányzik még? (pl. mosogatószer)</span><input name="n" maxlength="60" required autocomplete="off"></label><button class="btn btn-primary">Hozzáadás</button></form>
       ${S.manualList.length ? `<ul class="shop">${S.manualList.map((x, i) => `<li class="${x.done ? 'is-done' : ''}"><label class="check"><input type="checkbox" data-act="manualtoggle" data-i="${i}"${x.done ? ' checked' : ''}><span class="li-n">${esc(x.n)}</span></label><button class="btn btn-sm btn-quiet no-print" data-act="manualdel" data-i="${i}" aria-label="${esc(x.n)} törlése">${icon('x', 'ic-sm')}</button></li>`).join('')}</ul>` : ''}</section>
@@ -79,7 +86,7 @@ export function viewList(c) {
     ${items.length ? `${costPanel(costSummary(items, meals, nPortions()))}<p class="count" role="status">${buy.filter((i) => done.has(i.id)).length} / ${buy.length} tétel a kosárban</p>${buy.some((i) => done.has(i.id)) ? `<div class="acts no-print"><button class="btn" data-act="stockbought">${icon('pipa', 'ic-sm')} Megvettem: kamrába teszem a kipipáltakat</button></div>` : ''}<div class="lgroups">${groups}</div>
       ${check.length ? `<section class="panel"><h2>Alapkészlet</h2><p class="muted">Ezekből kevés kell, és általában van otthon. Vásárlás előtt nézd meg: ${esc(check.map((i) => i.name).join(', '))}.</p></section>` : ''}
       ${home.length ? `<section class="panel"><h2>Otthon megvan</h2><p class="muted">A kamrád szerint nem kell megvenni; a szükséges mennyiséget azért ellenőrizd.</p><ul class="homelist">${home.map((i) => `<li>${esc(i.name)} <b>${esc(fmtAmount(i.grams, ING[i.id]))}</b></li>`).join('')}</ul></section>` : ''}`
-      : '<p class="empty">A heti terv még üres. Tervezd meg a hetet, és a lista magától összeáll. <a href="#/terv">Ugrás a heti tervhez</a></p>'}`;
+      : ''}`;
 }
 
 export function viewMealPrep(c) {
@@ -107,7 +114,7 @@ export function viewMealPrep(c) {
 
 export function viewProfile(c) {
   const { S, INGS } = c;
-  const { all, banner, catName, em, nPortions, okRecipes, targets, ui } = c;
+  const { banner, catName, em, listed, nPortions, okRecipes, targets, ui } = c;
   const t = targets(), pr = S.profile, need = energyNeed(S);
   const group = (key, defs, note) => `<fieldset class="chipset"><legend>${note}</legend>${Object.entries(defs).map(([k, v]) => { const name = typeof v === 'string' ? v : v.name; return `<label class="chip"><input type="checkbox" data-act="prof" data-k="${key}" data-v="${k}"${pr[key].includes(k) ? ' checked' : ''}><span>${esc(name)}${v.note ? `<small>${esc(v.note)}</small>` : ''}</span></label>`; }).join('')}</fieldset>`;
   const left = okRecipes().length;
@@ -134,7 +141,7 @@ export function viewProfile(c) {
         <div class="macro">${donut({ kcal: t.kcal, p: t.p, c: t.c, f: t.f, fiber: 0 })}<div class="summary-b grow">${bar('Fehérje', t.p, 0, 'p')}${bar('Szénhidrát legfeljebb', t.c, 0, 'c')}${bar('Zsír (a maradék energia)', t.f, 0, 'f')}</div></div>
         <p class="muted">A becslés a Mifflin–St Jeor képlettel készül; egyéni eltérés előfordul. Kiindulásnak jó, a mérleg és a közérzeted alapján finomítsd.</p>
         <button class="btn" data-act="fitshare">Adagom igazítása a kalóriacélhoz</button><p class="muted">A megtervezett napok átlagából számolja ki, mekkora adagszorzóval éred el a napi energiacélt.</p></section></div>
-    <section class="panel"><h2>Kizárások</h2><p class="muted">A bejelölt szempontoknak nem megfelelő receptek eltűnnek a recepttárból és az automatikus tervezésből. Jelenleg <b>${left}</b> recept választható a ${all().length}-ből.</p>
+    <section class="panel"><h2>Kizárások</h2><p class="muted">A bejelölt szempontoknak nem megfelelő receptek eltűnnek a recepttárból és az automatikus tervezésből. Jelenleg <b>${left}</b> recept választható a ${listed().length}-ből.</p>
       ${group('allergens', ALLERGENS, 'Allergia, intolerancia')}${group('diets', DIETS, 'Étrend')}${group('conditions', CONDITIONS, 'Egészségi állapot')}
       <p class="muted"><b>Tej és laktóz:</b> a „Tejfehérje” kizárás minden tejtermékre vonatkozik. A „Laktóz” kizárás csak az érdemben laktózt tartalmazó termékeket zárja ki; az érlelt kemény sajtokat és a ghít az adatok többnyire csak tejfehérjeként jelölik. Erős intolerancia vagy tejallergia esetén a „Tejfehérje” a biztonságosabb választás, és kérdezd a dietetikust.</p>
       <p class="muted">Az egyes alapanyagokat lejjebb, az „Amit nem szeretek” listán zárhatod ki.</p>
@@ -149,5 +156,6 @@ export function viewProfile(c) {
     <section class="panel" aria-labelledby="fb-t"><h2 id="fb-t">Visszajelzés</h2><p class="muted">Hibát találtál, vagy van ötleted? Írd meg a projekt nyilvános hibakövetőjében (GitHub-fiók kell hozzá). Az appból semmilyen adatod nem kerül át automatikusan.</p><a class="btn" href="https://github.com/jtdevzero/onismeret/issues/new?title=SPARHELT%20visszajelz%C3%A9s" target="_blank" rel="noopener noreferrer">Visszajelzés küldése ${icon('kulso', 'ic-sm')}</a></section>
     <section class="panel" id="mentes" tabindex="-1"><h2>Mentés és visszaállítás</h2><p class="muted">A terved, a kamrád és a saját ételeid fájlba menthetők, és másik készüléken visszatölthetők.</p>
       <div class="acts"><button class="btn" data-act="export">Mentés fájlba</button><label class="btn">Visszatöltés fájlból<input type="file" id="import" accept="application/json,.json" class="sr"></label><button class="btn btn-quiet" data-act="reset">Minden adat törlése</button></div>
-      ${(() => { const snaps = listSnapshots(); return snaps.length ? `<h3>Automatikus pillanatképek</h3><p class="muted">Az eszköz naponta egyszer, az első módosítás előtt megőrzi az előző állapotot (legfeljebb 3 nap). Visszaállításkor a mostani adatok felülíródnak.</p><ul class="snaps">${snaps.map((x) => `<li><span>${esc(x.at)} · ${x.kb} KB</span> <button class="btn btn-sm" data-act="snaprestore" data-i="${x.i}">Visszaállítás</button></li>`).join('')}</ul>` : '<p class="muted">Automatikus pillanatkép az első módosítás után, naponta egyszer készül.</p>'; })()}</section>`;
+      ${(() => { const snaps = listSnapshots(); return snaps.length ? `<h3>Automatikus pillanatképek</h3><p class="muted">Az eszköz naponta egyszer, az első módosítás előtt megőrzi az előző állapotot (legfeljebb 3 nap). Visszaállításkor a mostani adatok felülíródnak.</p><ul class="snaps">${snaps.map((x) => `<li><span>${esc(x.at)} · ${x.kb} KB</span> <button class="btn btn-sm" data-act="snaprestore" data-i="${x.i}">Visszaállítás</button></li>`).join('')}</ul>` : '<p class="muted">Automatikus pillanatkép az első módosítás után, naponta egyszer készül.</p>'; })()}</section>
+    <section class="panel" aria-labelledby="legal-t"><h2 id="legal-t">Jogi információk</h2><div class="acts"><a class="btn" href="#/adatkezeles">Adatkezelési tájékoztató</a><a class="btn" href="#/impresszum">Impresszum</a></div></section>`;
 }

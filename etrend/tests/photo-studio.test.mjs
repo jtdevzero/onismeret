@@ -43,3 +43,12 @@ test('minden importált AI-illusztrációhoz valódi WebP és külön bélyeg ta
     }
   }
 });
+
+test('a saját fotó névvel, AI- és licencjelölés nélkül érvényes', () => {
+  const own = { file: 'sample.webp', origin: 'own-photo', author: 'JT', addedOn: '2026-12-25', alt: 'Egy tál sült csiperkegomba.' };
+  assert.ok(validImageCredit(own, 'sample.webp'));
+  assert.ok(!isGeneratedImage(own));
+  assert.ok(!validImageCredit(own, 'other.webp'));
+  assert.ok(!validImageCredit({ ...own, author: '' }, 'sample.webp'));
+  assert.ok(!validImageCredit({ ...own, provider: 'ChatGPT Image Generation' }, 'sample.webp'));
+});

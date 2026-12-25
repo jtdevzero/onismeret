@@ -27,7 +27,7 @@ export const AREAS = [
     routes: ['pro'], sub: [['Professional Studio', '#/pro']] },
   { id: 'kozosseg', name: 'Közösség', icon: 'kozosseg', href: '#/kozosseg', text: 'Háztartás, közös szakácskönyvek, közös választás és felhőszinkron.',
     routes: ['kozosseg', 'szakacskonyvek'], sub: [['Háztartás és közösség', '#/kozosseg'], ['Szakácskönyvek', '#/szakacskonyvek']] },
-  { id: 'profil', name: 'Profil', icon: 'profil', href: '#/profil', text: 'Célok, kizárások, háztartás, megjelenés és adatmentés.', routes: ['profil', 'premium'], sub: [['Profil és célok', '#/profil'], ['Adatmentés', '#/profil/mentes']] },
+  { id: 'profil', name: 'Profil', icon: 'profil', href: '#/profil', text: 'Célok, kizárások, háztartás, megjelenés és adatmentés.', routes: ['profil', 'premium', 'adatkezeles', 'impresszum'], sub: [['Profil és célok', '#/profil'], ['Adatmentés', '#/profil/mentes'], ['Adatkezelés', '#/adatkezeles'], ['Impresszum', '#/impresszum']] },
 ];
 export const TAB_AREAS = AREAS.filter((a) => a.tab);
 export const areaOf = (tab) => AREAS.find((a) => a.routes.includes(tab));
@@ -54,6 +54,6 @@ export function buildMore(current) {
       ${group('Italok', by(['bar']))}
       ${group('Konyha és háztartás', [], `<a href="#/naplo">${icon('grafikon')}<span>Táplálkozás</span></a><a href="#/lista">${icon('bevasarlas')}<span>Bevásárlás</span></a>`)}
       ${group('Profi és közösség', by(['pro', 'kozosseg']))}
-      ${group('Beállítások', by(['profil']), `<a href="#/premium">${icon('tobb')}<span>Funkciótérkép</span></a>`)}
+      ${group('Beállítások', by(['profil']), `<a href="#/premium">${icon('tobb')}<span>Funkciótérkép</span></a><a href="#/adatkezeles">${icon('profil')}<span>Adatkezelés</span></a><a href="#/impresszum">${icon('profil')}<span>Impresszum</span></a>`)}
       <button class="btn" id="theme-switch-more" type="button" data-act="theme">${icon('hold')} Téma váltása</button></div>`;
 }

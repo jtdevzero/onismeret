@@ -1,5 +1,5 @@
 // GENERÁLT SZÉTBONTÁS (SPH-0066): az app.js nézetei; a közös állapotot a `c` (ctx) adja.
-import { AI_CREDIT, isGeneratedImage, MODIFIED } from '../../core/credit.js';
+import { AI_CREDIT, isGeneratedImage, isOwnImage, MODIFIED } from '../../core/credit.js';
 import { CUISINES, cuisineList } from '../../core/cuisines.js';
 import { catalogPairings, drinkFor } from '../../core/drinks.js';
 import { byPantryRank, dietBadges, pantryMatch } from '../../core/filters.js';
@@ -17,11 +17,11 @@ import { save } from '../store.js';
 
 export function viewRecipes(c) {
   const { S, RECIPES } = c;
-  const { COLLECTIONS, FEATURED_RECIPES, ING, all, card, cost, cuisineOptions, favoriteFilter, featuredOrder, ft, mac, menuUrl, pantry, recipeMatches, searchText, thumb, today, ui, why } = c;
+  const { COLLECTIONS, FEATURED_RECIPES, ING, all, listed, card, cost, cuisineOptions, favoriteFilter, featuredOrder, ft, mac, menuUrl, pantry, recipeMatches, searchText, thumb, today, ui, why } = c;
   const p = pantry();
-  let list = all().map((r) => ({ r, m: mac(r), w: why(r), pm: pantryMatch(r, p, ING) }));
+  // A Kedvencek szűrő a rejtett kedvenceket is mutatja.
+  let list = (ui.recipeFavorites ? all().filter((r) => S.favoriteRecipes.includes(r.id)) : listed()).map((r) => ({ r, m: mac(r), w: why(r), pm: pantryMatch(r, p, ING) }));
   const banned = list.filter((x) => x.w.length).length;
-  if (ui.recipeFavorites) list = list.filter(({ r }) => S.favoriteRecipes.includes(r.id));
   if (!ui.showBanned) list = list.filter((x) => !x.w.length);
   if (ui.meal) list = list.filter((x) => x.r.meals.includes(ui.meal));
   if (ui.tag) list = list.filter((x) => x.r.tags?.includes(ui.tag));
@@ -51,7 +51,7 @@ export function viewRecipes(c) {
   const seg = (name, label, val, opts) => `<div class="field"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button id="recipe-${name}-${v || 'all'}" data-act="set" data-k="${name}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${l}</button>`).join('')}</div></div>`;
   const filterCount = [ui.meal, ui.tag, ui.time, ui.onlyPantry, ui.showBanned].filter(Boolean).length;
   const title = cur ? (cur.country ? `${cur.name} konyha` : cur.name) : 'Receptek';
-  return `<header class="catalog-head"><div><p class="kicker">${cur ? `${cur.count} recept` : `${all().length} recept · ${countries} ország`}</p><h1>${title}</h1></div><div class="acts"><a class="btn btn-sm" href="${menuUrl(cur?.country ? cur.id : '')}">Országmenük ${icon('nyil', 'ic-sm')}</a><a class="btn btn-sm" href="#/tanyer">Saját étel</a></div></header>
+  return `<header class="catalog-head"><div><p class="kicker">${cur ? `${cur.count} recept` : `${listed().length} recept · ${countries} ország`}</p><h1>${title}</h1></div><div class="acts"><a class="btn btn-sm" href="${menuUrl(cur?.country ? cur.id : '')}">Országmenük ${icon('nyil', 'ic-sm')}</a><a class="btn btn-sm" href="#/tanyer">Saját étel</a></div></header>
     <section class="recipe-tools" aria-label="Receptkereső és szűrők">
       <label class="search world-search"><span class="sr">Keresés névre, konyhára vagy alapanyagra</span>${icon('kereses')}<input type="search" id="q" value="${esc(ui.q)}" placeholder="Étel, konyha vagy alapanyag" autocomplete="off" enterkeyhint="search"></label>
       <div class="chips collection-strip" role="group" aria-label="Válogatások">${COLLECTIONS.map(([id, name]) => `<button class="chip" data-act="collection" data-v="${id}" id="collection-${id || 'all'}" aria-pressed="${ui.collection === id}">${name}</button>`).join('')}</div>
@@ -113,7 +113,7 @@ export function viewRecipe(c, id) {
       ${r.video ? `<a class="btn btn-sm btn-quiet" href="${esc(r.video.url)}" target="_blank" rel="noopener noreferrer">${icon('video', 'ic-sm')} ${r.video.title ? 'Videó a YouTube-on' : 'Videók keresése'}</a>` : ''}</div>
       ${r.custom ? '' : '<label class="field recipe-link-field" id="recipe-link-field" hidden><span>Másolható receptlink</span><input id="recipe-link" type="url" readonly></label>'}
       ${r.source ? `<p><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Importált recept forrása</a></p>` : ''}
-      ${ownPhoto ? '<p class="credit">Saját fotó · ezen az eszközön tárolva</p>' : isGeneratedImage(r.img) ? `<p class="credit">${AI_CREDIT}</p>` : r.img ? `<p class="credit">Fotó: ${esc(r.img.author)}, ${licenseLink(r.img.license)}, <a href="${esc(r.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED} A kép illusztráció, az étel ettől eltérhet.</p>` : ''}</footer></article>`;
+      ${ownPhoto ? '<p class="credit">Saját fotó · ezen az eszközön tárolva</p>' : isGeneratedImage(r.img) ? `<p class="credit">${AI_CREDIT}</p>` : isOwnImage(r.img) ? `<p class="credit">Fotó: ${esc(r.img.author)}</p>` : r.img ? `<p class="credit">Fotó: ${esc(r.img.author)}, ${licenseLink(r.img.license)}, <a href="${esc(r.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED} A kép illusztráció, az étel ettől eltérhet.</p>` : ''}</footer></article>`;
 }
 
 export function viewMenus(c, country) {
@@ -122,11 +122,11 @@ export function viewMenus(c, country) {
   const countries = cuisineList(RECIPES).filter((cuisine) => cuisine.country);
   const selected = countries.find((cuisine) => cuisine.id === country) || countries[0];
   if (!selected) return '<h1>Országmenük</h1><p class="empty">Nincs választható ország.</p>';
-  const eligible = eligibleMenuRecipes(selected.id);
-  const byRecipe = new Map(eligible.map((recipe) => [recipe.id, recipe]));
   const saved = S.countryMenus[selected.id];
+  const eligible = eligibleMenuRecipes(selected.id, [...(saved || []), ...(ui.menuDraft?.country === selected.id ? ui.menuDraft.ids : [])]);
+  const byRecipe = new Map(eligible.map((recipe) => [recipe.id, recipe]));
   if (ui.menuDraft?.country !== selected.id || !validCountryMenu(ui.menuDraft.ids, byRecipe)) {
-    ui.menuDraft = { country: selected.id, ids: validCountryMenu(saved, byRecipe) ? [...saved] : suggestCountryMenu(eligible) };
+    ui.menuDraft = { country: selected.id, ids: validCountryMenu(saved, byRecipe) ? [...saved] : suggestCountryMenu(eligibleMenuRecipes(selected.id)) };
   }
   const ids = ui.menuDraft.ids;
   const matchesSaved = ids.length && saved?.every((id, i) => ids[i] === id);
@@ -190,7 +190,7 @@ export function viewPasteImport(c) {
 
 export function viewCookbooks(c) {
   const { S } = c;
-  const { byId, okRecipes } = c;
-  const books = S.cookbooks, map = byId(), recipes = okRecipes();
+  const { byId, pickable } = c;
+  const books = S.cookbooks, map = byId(), recipes = pickable();
   return `<header class="head"><div><h1>Saját szakácskönyvek</h1><p class="lead">Gyűjtsd össze kedvenc receptjeidet tematikus könyvekbe.</p></div></header><section class="panel"><label class="field"><span>Új könyv neve</span><input id="cb-name" maxlength="60"></label><button class="btn" id="cb-create">Létrehozás</button></section>${books.map((b,i)=>`<section class="panel"><h2>${esc(b.name)}</h2><ul>${b.ids.filter(id=>map[id]).map(id=>`<li><a href="#/recept/${esc(id)}">${esc(map[id].name)}</a> <button class="btn btn-quiet" data-cb-remove="${i}" data-cb-id="${esc(id)}">Eltávolítás</button></li>`).join('')}</ul><label class="field"><span>Recept hozzáadása</span><select id="cb-select-${i}">${recipes.filter(r=>!b.ids.includes(r.id)).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></label><button class="btn" data-cb-add="${i}">Hozzáadás</button> <button class="btn btn-quiet" data-cb-delete="${i}">Könyv törlése</button></section>`).join('')}`;
 }

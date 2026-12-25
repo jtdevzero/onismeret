@@ -577,7 +577,7 @@ main:focus { outline: 0; }
 .bar-stage .rc-origin { color: var(--accent-ink); }
 .dc > .fav, .dc > .icon-btn { position: absolute; top: var(--s2); right: var(--s2); }
 .drink-menu, .cooklist { display: grid; gap: var(--s2); padding: 0; list-style: none; }
-.party { display: grid; gap: var(--s4); } .pp { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); } .pp-s { color: var(--muted); font-size: var(--fs-sm); }
+.bar-fold { display: grid; gap: var(--s4); padding-top: var(--s3); } .bar-stage summary h2 { margin: 0; } .pp { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); } .pp-s { color: var(--muted); font-size: var(--fs-sm); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s3); } .stat { display: grid; gap: 2px; }
 .slot-t { font-weight: 700; } .slot-m { color: var(--muted); font-size: var(--fs-sm); } .slot-n { font-size: var(--fs-sm); }
 
@@ -642,6 +642,17 @@ label.search input:not([type=checkbox]):not([type=radio]):not([type=range]):not(
 .panel .chips { margin-block: var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2); }
 .ing-taste { margin: var(--s2) 0 0; } .ing-modes { list-style: none; padding: 0; margin: var(--s2) 0; display: grid; gap: var(--s2); }
 .ing-modes li { padding: var(--s2) var(--s3); background: var(--surface-2); border-radius: var(--r-sm); font-size: var(--fs-sm); }
+
+/* Jogi oldalak (adatkezelés, impresszum) */
+.legal { display: grid; gap: var(--s4); overflow-wrap: anywhere; }
+.legal-list { margin: 0; padding-left: var(--s5); display: grid; gap: var(--s2); color: var(--ink-2); }
+.legal-facts { margin: 0; display: grid; gap: var(--s3); } .legal-facts dt { font-size: var(--fs-sm); color: var(--muted); } .legal-facts dd { margin: 0; }
+.legal-todo { background: transparent; color: inherit; font-weight: 700; border-bottom: 2px dashed var(--accent-ink); }
+.legal p a { text-decoration: underline; }
+
+/* Be nem tölthető italfotó helykitöltője a bár nyitóképén és a kóstolón is kitölti a kép helyét. */
+.bar-hero-media .drink-placeholder, .tasting-drink .drink-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); background: var(--surface-2); }
+.bar-hero-media:has(.drink-placeholder:not([hidden])) .bar-hero-recipe { color: var(--ink); background: none; }
 /* ---------- Black Marble Luxury Edition ----------
    Rétegek: alap → anyag (márvány, csak keretező felületeken) → helyi fény → tartalmi felület.
    Hosszú szöveg mögött nincs márvány: átfedés vagy tömör felület van alatta. A márvány dekoráció (CSS háttér, nem <img>). */
@@ -810,3 +821,26 @@ html[data-theme='dark'][data-mod='insight'] .kpi { border-top: 2px solid rgb(197
 
 /* a .head > div rács nem írhatja felül a napléptető sávot */
 .head > .daynav { display: flex; }
+/* ---------- Üres állapotok ---------- */
+/* Heti terv: az üres nap egy tömör sor, a négy étkezés továbbra is külön választható. */
+.day-empty .slots { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: var(--s1); }
+.day-empty .slot-empty button { width: 100%; flex-direction: column-reverse; justify-content: center; gap: 2px; padding: var(--s1) 0; font-size: var(--fs-cap); }
+.day-empty .slot-add-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 360px) and (max-width: 767px) {
+  .day-empty { grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: var(--s2); }
+  .day-empty > header { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .day-empty .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .week .day-empty h2 { font-size: var(--fs-sm); }
+}
+/* Fotós fejlécen a halk gomb is olvasható marad. */
+.head:has(> .head-bg) .btn-quiet { --b-fg: #F4F0E7; --b-bd: rgb(244 240 231 / .5); }
+.head:has(> .head-bg) .btn-quiet:hover { --b-bg: rgb(244 240 231 / .16); }
+/* ---------- Érintési célpontok (mobil és érintőképernyő): legalább 44 px ---------- */
+@media (max-width: 767px), (pointer: coarse) {
+  .btn-sm, .chip, .catalog-choice, .seg button, .subnav a, .dislike .ban, .linklike, .ing-more summary { min-height: 44px; }
+  .seg button { min-width: 44px; }
+  .people .icon-btn { flex: none; }
+  .src a { display: inline-flex; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; }
+  /* Folyószövegbeli hivatkozás: a belső margó növeli a találati felületet, a sorközt nem. */
+  .rp-foot p a { padding-block: 14px; }
+}
