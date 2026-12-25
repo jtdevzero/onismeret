@@ -114,7 +114,7 @@ export function viewMealPrep(c) {
 
 export function viewProfile(c) {
   const { S, INGS } = c;
-  const { all, banner, catName, em, nPortions, okRecipes, targets, ui } = c;
+  const { banner, catName, em, listed, nPortions, okRecipes, targets, ui } = c;
   const t = targets(), pr = S.profile, need = energyNeed(S);
   const group = (key, defs, note) => `<fieldset class="chipset"><legend>${note}</legend>${Object.entries(defs).map(([k, v]) => { const name = typeof v === 'string' ? v : v.name; return `<label class="chip"><input type="checkbox" data-act="prof" data-k="${key}" data-v="${k}"${pr[key].includes(k) ? ' checked' : ''}><span>${esc(name)}${v.note ? `<small>${esc(v.note)}</small>` : ''}</span></label>`; }).join('')}</fieldset>`;
   const left = okRecipes().length;
@@ -141,7 +141,7 @@ export function viewProfile(c) {
         <div class="macro">${donut({ kcal: t.kcal, p: t.p, c: t.c, f: t.f, fiber: 0 })}<div class="summary-b grow">${bar('Fehérje', t.p, 0, 'p')}${bar('Szénhidrát legfeljebb', t.c, 0, 'c')}${bar('Zsír (a maradék energia)', t.f, 0, 'f')}</div></div>
         <p class="muted">A becslés a Mifflin–St Jeor képlettel készül; egyéni eltérés előfordul. Kiindulásnak jó, a mérleg és a közérzeted alapján finomítsd.</p>
         <button class="btn" data-act="fitshare">Adagom igazítása a kalóriacélhoz</button><p class="muted">A megtervezett napok átlagából számolja ki, mekkora adagszorzóval éred el a napi energiacélt.</p></section></div>
-    <section class="panel"><h2>Kizárások</h2><p class="muted">A bejelölt szempontoknak nem megfelelő receptek eltűnnek a recepttárból és az automatikus tervezésből. Jelenleg <b>${left}</b> recept választható a ${all().length}-ből.</p>
+    <section class="panel"><h2>Kizárások</h2><p class="muted">A bejelölt szempontoknak nem megfelelő receptek eltűnnek a recepttárból és az automatikus tervezésből. Jelenleg <b>${left}</b> recept választható a ${listed().length}-ből.</p>
       ${group('allergens', ALLERGENS, 'Allergia, intolerancia')}${group('diets', DIETS, 'Étrend')}${group('conditions', CONDITIONS, 'Egészségi állapot')}
       <p class="muted"><b>Tej és laktóz:</b> a „Tejfehérje” kizárás minden tejtermékre vonatkozik. A „Laktóz” kizárás csak az érdemben laktózt tartalmazó termékeket zárja ki; az érlelt kemény sajtokat és a ghít az adatok többnyire csak tejfehérjeként jelölik. Erős intolerancia vagy tejallergia esetén a „Tejfehérje” a biztonságosabb választás, és kérdezd a dietetikust.</p>
       <p class="muted">Az egyes alapanyagokat lejjebb, az „Amit nem szeretek” listán zárhatod ki.</p>

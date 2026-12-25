@@ -836,6 +836,36 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     }
   }
 
+  // ---------- Katalógusszűkítés: a rejtett receptre mutató felhasználói adat tovább működik ----------
+  {
+    const hidden = new Set(require('../data/hidden-recipes.json'));
+    const own = recipes.filter((r) => r.cuisine === 'olasz' && hidden.has(r.id)).slice(0, 3);
+    const [one] = own;
+    const storage = { v: 1, onboarded: true, favoriteRecipes: [one.id], countryMenus: { olasz: own.map((r) => r.id) },
+      plan: Array.from({ length: 7 }, () => ({ reggeli: one.id, ebed: one.id, vacsora: one.id, snack: one.id })),
+      cookbooks: [{ name: 'Régi', ids: [one.id] }] };
+    const page = await newPage({ width: 1280, height: 900 }, { storage });
+    await go(page, '#/recept/' + one.id);
+    assert.equal(await page.locator('.rp-title h1').innerText(), one.name);
+    await go(page, '#/terv');
+    assert.ok(await page.locator(`.slot a[href="#/recept/${one.id}"]`).count() > 0, 'a tervben megmarad');
+    await go(page, '#/szakacskonyvek');
+    assert.ok(await page.locator(`li a[href="#/recept/${one.id}"]`).count() > 0, 'a szakácskönyvben megmarad');
+    await go(page, '#/menuk/olasz');
+    await page.locator('.menu-saved').waitFor();
+    assert.deepEqual(await page.locator('.menu-course select').evaluateAll((els) => els.map((e) => e.value)), own.map((r) => r.id));
+    await go(page, '#/vendegmenu/olasz');
+    assert.equal(await page.locator('.guest-courses li').count(), 3);
+    await go(page, '#/receptek');
+    await page.locator('#q').fill(one.name);
+    await page.locator('.library-results .count').waitFor();
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator(`.catalog-cards [href="#/recept/${one.id}"]`).count(), 0, 'a keresés nem adja a rejtett receptet');
+    await page.locator('#recipe-favorites').click();
+    await page.locator(`.catalog-cards [href="#/recept/${one.id}"]`).first().waitFor();
+    await page.close();
+  }
+
   // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
   {
     const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');

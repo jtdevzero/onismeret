@@ -13,6 +13,7 @@ import { COURSES, validCountryMenu, suggestCountryMenu, validGuestCount, guestMe
 import { DRINK_KINDS, filterDrinks, partyPlan } from '../core/party.js';
 import { dayKey, keyDate, shiftDay, weekdayOf, entryMacros, entryName, dayTotal, lastDays, streak, slotByHour, frequentEntries, weightSummary } from '../core/log.js';
 import { combineHouseholdRecipes, newRecipeId } from '../core/cloud.js';
+import { listedRecipes } from '../core/catalog.js';
 import { configureCloud, forgetCloudHousehold, initCloudStudio, viewCloudStudio, showImport } from './cloud-studio.js';
 import { parseRecipeText, suggestIngredient } from '../core/recipe-text.js';
 import { viewHome, balanceWidget } from './views/home.js';
@@ -35,6 +36,8 @@ import { viewImprint, viewPrivacy } from './views/legal.js';
 
 let cloudOrigin = null;
 let ING = {}, INGS = [], RECIPES = [], DRINKS = [], NOTES = {}, S;
+// RECIPES a teljes katalógus (azonosító szerinti feloldás), CATALOG a böngészhető része.
+let CATALOG = [], HIDDEN = new Set();
 let drinkPhotos = new Map();
 const pendingPhotos = new Set();
 const PAGE_SIZE = 24;
@@ -43,6 +46,7 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 const main = $('#main');
 const all = () => [...RECIPES, ...S.custom];
+const listed = () => [...CATALOG, ...S.custom];
 const byId = () => Object.fromEntries(all().map((r) => [r.id, r]));
 // Memoizált számítások (SPH-0030): a tápérték csak a receptől függ, a szűrési ok a profil tartalmától is.
 const macCache = new WeakMap();
@@ -57,7 +61,9 @@ const why = (r) => {
   return w;
 };
 const whyCacheKeys = [];
-const okRecipes = () => all().filter((r) => !why(r).length);
+const okRecipes = () => listed().filter((r) => !why(r).length);
+// Kézi választáshoz: a rejtett, de kedvencnek jelölt recept is választható marad (ajánlásba nem kerül).
+const pickable = () => listedRecipes(all(), HIDDEN, S.favoriteRecipes).filter((r) => !why(r).length);
 const pantry = () => new Set(S.pantry);
 const targets = () => targetsFor(S);
 const nPortions = () => portions(S.people);
@@ -100,8 +106,8 @@ const searchText = normalizeText;
 const countryRecipes = new Map();
 // A nézetmodulok ezen az objektumon át érik el az alkalmazás állapotát és segédfüggvényeit.
 const ctx = {
-  get S() { return S; }, backupDue, ui, get ING() { return ING; }, get INGS() { return INGS; }, get DRINKS() { return DRINKS; }, get RECIPES() { return RECIPES; },
-  all, byId, mac, why, okRecipes, pantry, targets, nPortions, cost, ft, today, scale, listFor, weekday: () => weekdayOf(today()),
+  get S() { return S; }, backupDue, ui, get ING() { return ING; }, get INGS() { return INGS; }, get DRINKS() { return DRINKS; }, get RECIPES() { return CATALOG; },
+  all, listed, byId, mac, why, okRecipes, pickable, pantry, targets, nPortions, cost, ft, today, scale, listFor, weekday: () => weekdayOf(today()),
   drinkPhoto: (d) => drinkPhotos.get(d.id) || '', weekPlan,
   timers: { list: () => [...kitchenTimers] }, cloudOrigin: () => cloudOrigin,
 };
@@ -187,7 +193,7 @@ function swapSlots(d1, s1, d2, s2) {
 
 function openPicker(di, s) {
   const p = pantry();
-  const list = okRecipes().filter((r) => r.meals.includes(s)).map((r) => ({ r, m: mac(r), pm: pantryMatch(r, p, ING) })).sort((a, b) => byPantryRank(a.pm, b.pm) || b.m.p - a.m.p);
+  const list = pickable().filter((r) => r.meals.includes(s)).map((r) => ({ r, m: mac(r), pm: pantryMatch(r, p, ING) })).sort((a, b) => byPantryRank(a.pm, b.pm) || b.m.p - a.m.p);
   const dlg = $('#dlg');
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${DAYS[di]} · ${SLOT_NAMES[s]}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
     <div class="dlg-b">${list.length ? `<ul class="picklist">${list.map(({ r, m, pm }) => `<li><button data-act="choose" data-d="${di}" data-s="${s}" data-id="${esc(r.id)}">${thumb(r, 'slot-ph')}<span class="slot-t"><span class="slot-n">${esc(r.name)}</span><span class="slot-m">${num(m.kcal)} kcal · ${num(m.p)} g fehérje · ${num(m.c)} g szénh.${S.pantry.length ? ` · otthon ${pm.have.length}/${pm.have.length + pm.missing.length}` : ''}</span></span></button></li>`).join('')}</ul>` : '<p class="empty">Ehhez az étkezéshez a mostani kizárások mellett nincs választható recept. Lazíts a szűrőkön a Profil oldalon.</p>'}</div>`;
@@ -259,7 +265,8 @@ function pairingTiles(drinks) {
   return drinks.length ? `<ul class="pairing-tiles">${drinks.map((item) => `<li><button data-act="drinkopen" data-id="${esc(item.id)}"><span class="pairing-kind">${item.kind === 'mentes' ? 'Alkoholmentes' : 'Koktél'}</span><strong>${esc(item.name)}</strong><small>${num(item.kcal)} kcal · ${num(item.c)} g szénh.</small></button></li>`).join('')}</ul>` : '';
 }
 
-const eligibleMenuRecipes = (country) => all().filter((recipe) => recipe.cuisine === country && !why(recipe).length);
+// `keep`: a már mentett vagy kiválasztott fogások rejtve is érvényesek maradnak.
+const eligibleMenuRecipes = (country, keep = []) => listedRecipes(all(), HIDDEN, keep).filter((recipe) => recipe.cuisine === country && !why(recipe).length);
 
 
 function getGuestMenu(country, query = '') {
@@ -271,7 +278,7 @@ function getGuestMenu(country, query = '') {
     return shared ? { ...shared, country, cuisine, shared: true } : null;
   }
   const ids = S.countryMenus[country];
-  if (!validCountryMenu(ids, new Set(eligibleMenuRecipes(country).map((recipe) => recipe.id)))) return null;
+  if (!validCountryMenu(ids, new Set(eligibleMenuRecipes(country, ids).map((recipe) => recipe.id)))) return null;
   const settings = S.guestSettings[country] || { title: '', guests: 4 };
   return { ...settings, ids, country, cuisine, shared: false };
 }
@@ -487,7 +494,7 @@ async function showIngredient(id) {
   const n = NOTES[id] || {};
   const dlg = $('#dlg');
   const diet = i.flags.includes('animal') ? (i.flags.includes('meat') || i.flags.includes('fish') ? 'Állati eredetű (hús/hal)' : 'Állati eredetű') : 'Növényi eredetű';
-  const uses = RECIPES.filter((r) => r.items.some(([x]) => x === id)).length;
+  const uses = CATALOG.filter((r) => r.items.some(([x]) => x === id)).length;
   dlg.innerHTML = `<form method="dialog" class="dlg-h"><h2 id="dlg-title">${esc(i.name)}</h2><button class="icon-btn" aria-label="Bezárás">${icon('x')}</button></form>
     <div class="dlg-b ing-detail" tabindex="0" role="region" aria-labelledby="dlg-title"><p class="kicker">${esc(CATS[i.cat] || '')} · ${diet}</p>
       ${n.l ? `<p class="lead">${esc(n.l)}</p>` : '<p class="muted">Ehhez az alapanyaghoz még nincs leírás.</p>'}
@@ -763,7 +770,7 @@ document.addEventListener('click',e=>{
   if(!btn)return;
   const books = S.cookbooks.map((book) => ({ ...book })), d = btn.dataset;
   if(btn.id==='cb-create'){const name=document.getElementById('cb-name')?.value.trim().slice(0,60);if(!name||books.length>=50)return toast('Adj meg nevet; legfeljebb 50 könyv menthető.');books.push({name,ids:[]});}
-  else if(d.cbAdd!==undefined){const b=books[Number(d.cbAdd)],id=document.getElementById('cb-select-'+d.cbAdd)?.value;if(!b||!id||!okRecipes().some(r=>r.id===id)||b.ids.includes(id))return;b.ids = [...b.ids, id];}
+  else if(d.cbAdd!==undefined){const b=books[Number(d.cbAdd)],id=document.getElementById('cb-select-'+d.cbAdd)?.value;if(!b||!id||!pickable().some(r=>r.id===id)||b.ids.includes(id))return;b.ids = [...b.ids, id];}
   else if(d.cbRemove!==undefined){const b=books[Number(d.cbRemove)];if(!b)return;b.ids=b.ids.filter(id=>id!==d.cbId);}
   else if(d.cbDelete!==undefined){if(!confirm('Törlöd a szakácskönyvet?'))return;books.splice(Number(d.cbDelete),1);}
   const previous = S.cookbooks;
@@ -925,7 +932,8 @@ function selectCuisine(id, url = catalogUrl) {
 
 // ---------- Események ----------
 const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
-const prunePlan = () => { const ok = new Set(okRecipes().map((r) => r.id)); let n = 0; for (const d of S.plan) for (const s of SLOTS) if (d[s] && !ok.has(d[s])) { d[s] = null; n++; } return n; };
+// A terv ürítése csak a profil szerint történik: a katalógusból rejtett recept a tervben marad.
+const prunePlan = () => { const ok = new Set(all().filter((r) => !why(r).length).map((r) => r.id)); let n = 0; for (const d of S.plan) for (const s of SLOTS) if (d[s] && !ok.has(d[s])) { d[s] = null; n++; } return n; };
 
 const pruned = () => { const n = prunePlan(); if (n) toast(`${n} étel kikerült a heti tervből, mert már nem fér bele a profilodba.`); };
 
@@ -1443,8 +1451,8 @@ document.addEventListener('submit', (e) => {
     return;
   }
   if (kind === 'countrymenu') {
-    const country = f.dataset.country, eligible = new Set(eligibleMenuRecipes(country).map((recipe) => recipe.id));
-    const ids = COURSES.map(({ id }) => fd.get(id));
+    const country = f.dataset.country, ids = COURSES.map(({ id }) => fd.get(id));
+    const eligible = new Set(eligibleMenuRecipes(country, [...(S.countryMenus[country] || []), ...(ui.menuDraft?.ids || [])]).map((recipe) => recipe.id));
     if (!validCountryMenu(ids, eligible)) return toast('Válassz három különböző fogást.');
     const previous = S.countryMenus[country];
     S.countryMenus[country] = ids;
@@ -1621,6 +1629,8 @@ for (const [k, get] of Object.entries({
   monthView: () => monthView,
   nPortions: () => nPortions,
   okRecipes: () => okRecipes,
+  listed: () => listed,
+  pickable: () => pickable,
   pairingTiles: () => pairingTiles,
   pantry: () => pantry,
   pendingPhotos: () => pendingPhotos,
@@ -1648,13 +1658,15 @@ async function start() {
   try {
     const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.json(); };
     const opt = (f) => get(f).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
-    const [ings, base, extra, drinks, drinksExtra, photos, backend] = await Promise.all([
+    const [ings, base, extra, drinks, drinksExtra, photos, backend, hidden] = await Promise.all([
       get('data/ingredients.json'), get('data/recipes.json'), opt('data/recipes-extra.json'), opt('data/drinks.json'),
       opt('data/drinks-extra.json'), loadDrinkPhotos().catch(() => new Map()), get('data/backend.json').catch(() => null),
+      opt('data/hidden-recipes.json'),
     ]);
     configureCloud(backend?.origin); cloudOrigin = backend?.origin || null;
     get('data/seasons.json').then((x) => setSeasonData(x?.seasons)).catch(() => {});
     INGS = ings; RECIPES = [...base, ...extra.filter((r) => !base.some((b) => b.id === r.id))];
+    HIDDEN = new Set(hidden); CATALOG = listedRecipes(RECIPES, HIDDEN);
     const catalogue = [...drinksExtra, ...drinks];
     DRINKS = [...FIRST_DRINKS.map((id) => catalogue.find((drink) => drink.id === id)).filter(Boolean), ...catalogue.filter((drink) => !FIRST_DRINKS.includes(drink.id))];
     drinkPhotos = photos;

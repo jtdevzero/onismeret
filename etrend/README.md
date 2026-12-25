@@ -7,7 +7,7 @@ Konyhai asszisztens: 1000 alapanyag, receptek, heti terv, bevásárlólista, kam
 - **Heti terv:** 7 nap × 4 étkezés, napi és heti makrók a célhoz mérve, automatikus kitöltés a kizárások és a célok szerint. A Mai ajánlat a közép-európai szezonalitást, a kamrát és a kedvenceket veszi figyelembe, és üres ebéd- vagy vacsorahelyre adható.
 - **Napló:** kalóriaszámláló; a tervből egy koppintással, receptből, alapanyagból vagy kézzel beírva naplózható az étel, napi összesítővel, vízfogyasztással és 7 napos diagrammal.
 - **Ma.** A naplózott energia, a makrók, a víz és a mai terv egy nézetben. Innen a tervezett étkezést és egy pohár vizet is közvetlenül naplózhatsz.
-- **Recepttár.** 1000 recept 22 országból és a Fitnesz válogatás. A fotós országválasztó, a Legújabb rendezés és az ékezetfüggetlen kereső segít a böngészésben. A Fotós receptek válogatás ország szerint is szűrhető. A recepteket a találati kártyáról elmentheted, a Főzőmódot a receptlap tetejéről indíthatod.
+- **Recepttár.** 260 válogatott recept 22 országból és a Fitnesz válogatás (a többi rejtett, lásd [a szűkítést](docs/RECEPT-SZUKITES.md)). A fotós országválasztó, a Legújabb rendezés és az ékezetfüggetlen kereső segít a böngészésben. A Fotós receptek válogatás ország szerint is szűrhető. A recepteket a találati kártyáról elmentheted, a Főzőmódot a receptlap tetejéről indíthatod.
 - **Bár.** 600 koktél és alkoholmentes ital adagonkénti kalóriával, szénhidráttal és könnyítési tippekkel. A Bárkóstoló öt ízvilágban mutat egymás mellett egy alkoholos és egy alkoholmentes italt. Az italok naplózhatók, a bulikalkulátor az alkoholmentes italok megadott arányával számol.
 - **Kamra:** az otthon lévő alapanyagok bejelölése; a receptek aszerint rangsorolódnak, mennyi hiányzik hozzájuk.
 - **Tányér:** saját étel összerakása alapanyagokból, élő makróösszesítéssel; a mentett étel a tervbe is betehető.
@@ -21,6 +21,7 @@ Konyhai asszisztens: 1000 alapanyag, receptek, heti terv, bevásárlólista, kam
 |---|---|
 | `data/ingredients.json` | alapanyagok: tápérték 100 g-ra, allergének, jelzők, kiszerelés |
 | `data/recipes.json` | receptek: tételek grammban egy adagra, lépések, kép, videó |
+| `data/hidden-recipes.json` | a katalógusból rejtett receptek azonosítói; `tools/select-recipes.mjs` állítja elő |
 | `data/drinks.json` | italok: hozzávalók, lépések, kalória, könnyített változat |
 | `data/recipes-extra.json`, `data/drinks-extra.json` | külső bővítések helye; lásd `docs/BOVITES.md` (formátum, szabályok, kész prompt másik AI-nak) |
 | `js/core/` | tiszta számítások: tápérték, kizárások, heti terv, bevásárlólista, napló, konyhák, italajánló |
