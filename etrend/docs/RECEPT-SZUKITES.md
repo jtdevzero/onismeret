@@ -4,7 +4,7 @@
 
 ## Mi történt
 
-A 1000 receptből **260 látszik**, 740 rejtett. Adat nem törlődött. A rejtett receptek kimaradnak a böngészésből, keresésből, ajánlásokból, az automatikus tervből és a darabszámokból, de a tervben, kedvencek között, naplóban, szakácskönyvben, mentett országmenüben vagy megosztott `#/recept/<azonosító>` linken szereplő recept továbbra is megnyílik.
+A 1000 receptből **281 látszik**, 719 rejtett. Adat nem törlődött. A rejtett receptek kimaradnak a böngészésből, keresésből, ajánlásokból, az automatikus tervből és a darabszámokból, de a tervben, kedvencek között, naplóban, szakácskönyvben, mentett országmenüben vagy megosztott `#/recept/<azonosító>` linken szereplő recept továbbra is megnyílik.
 
 ## Kritériumok
 
@@ -12,18 +12,21 @@ A 1000 receptből **260 látszik**, 740 rejtett. Adat nem törlődött. A rejtet
 2. **Alapgyűjtemény** (`data/recipes.json`): marad, ha van fotója vagy konkrét YouTube-videója.
 3. **Fotós bővítmény-receptek:** maradnak, ha a lazább makróhatárba beleférnek.
 4. **Feltöltés** kb. 260 receptig, a legkevésbé képviselt konyhától kezdve; reggeliből legalább 30, konyhánként legalább 8, ha a források engedik.
-5. **Ismétlődés ellen:** konyha + fő fehérjeforrás + ételtípus szerint legfeljebb 2; azonos konyhán belül 60% feletti alapanyag-átfedés kizárva (az alapgyűjteményre ez nem vonatkozik).
+5. **Vegán feltöltés** (a fentieken felül): legalább 40 vegán receptig. Csak nem sablonos fogás (önálló mártás, öntet nem; snacknél legfeljebb 600 kcal). Előbb a lazább határon belüliek, utána a vegán határ; mindkettőben a fotósak elöl.
+6. **Ismétlődés ellen:** konyha + fő fehérjeforrás + ételtípus szerint legfeljebb 2; azonos konyhán belül 60% feletti alapanyag-átfedés kizárva (az alapgyűjteményre ez nem vonatkozik).
 
 | Makróhatár adagonként (fehérje legalább / szénhidrát legfeljebb) | Ebéd, vacsora | Reggeli | Snack |
 |---|---|---|---|
 | Szigorú (feltöltés) | 25 g / 40 g | 18 g / 40 g | 10 g / 25 g |
 | Lazább (fotós, illetve kevés receptű konyha) | 18 g / 50 g | 15 g / 50 g | 5 g / 30 g |
+| Vegán feltöltés | 13 g / 50 g | 13 g / 50 g | 3 g / 50 g |
 
 Az alapgyűjtemény receptjeire a saját, régebbi határ érvényes (45 g szénhidrát alatt), ezért a fenti táblázatnál lazább is lehet. A makrókat a szkript az alapanyagokból számolja.
 
 ## Gyenge pontok
 
-- A látható 260 receptből 110 darabnak **nincs sem fotója, sem konkrét videója**. A „csak fotós vagy videós” szabállyal 163 recept maradt volna, ami a kért 200–300 alatt van. Ezek az elsők, amelyekhez fotó kellene.
+- A látható 281 receptből 127 darabnak **nincs sem fotója, sem konkrét videója**. A „csak fotós vagy videós” szabállyal 163 recept maradt volna, ami a kért 200–300 alatt van. Ezek az elsők, amelyekhez fotó kellene.
+- Vegán: 222 receptből 40 látszik (reggeli: 1); közülük 27 fotó és videó nélkül. A vegán feltöltés alacsonyabb fehérjehatárral dolgozik, így nem mind jut be az automatikus heti tervbe.
 - A sablonszűrés csak a szó szerint ismétlődő lépéseket látja; a kézzel átfogalmazott variánsokat nem.
 - A megmaradt recepteket nem főzte meg és nem lektorálta ember; a szűrés gépi szempontokon alapul.
 
@@ -37,28 +40,28 @@ Az alapgyűjtemény receptjeire a saját, régebbi határ érvényes (45 g szén
 
 | Konyha | Előtte | Utána |
 |---|---:|---:|
-| Amerikai | 31 | 13 |
+| Amerikai | 31 | 15 |
 | Brazil | 10 | 8 |
 | Brit | 32 | 12 |
-| Fitnesz | 328 | 15 |
-| Francia | 51 | 12 |
+| Fitnesz | 328 | 16 |
+| Francia | 51 | 13 |
 | Görög | 43 | 12 |
-| Indiai | 35 | 9 |
-| Izraeli | 11 | 8 |
+| Indiai | 35 | 13 |
+| Izraeli | 11 | 9 |
 | Japán | 34 | 10 |
 | Kínai | 17 | 10 |
-| Koreai | 29 | 9 |
-| Libanoni | 35 | 8 |
+| Koreai | 29 | 10 |
+| Libanoni | 35 | 9 |
 | Magyar | 51 | 24 |
-| Marokkói | 29 | 8 |
-| Mexikói | 42 | 13 |
+| Marokkói | 29 | 10 |
+| Mexikói | 42 | 15 |
 | Német | 19 | 10 |
-| Olasz | 67 | 12 |
+| Olasz | 67 | 14 |
 | Perui | 13 | 10 |
-| Spanyol | 20 | 12 |
+| Spanyol | 20 | 13 |
 | Svéd | 24 | 11 |
 | Thai | 27 | 11 |
-| Török | 30 | 11 |
+| Török | 30 | 14 |
 | Vietnámi | 22 | 12 |
 
 ## Darabszámok étkezésenként
@@ -67,26 +70,29 @@ Egy recept több étkezéshez is tartozhat.
 
 | Étkezés | Előtte | Utána |
 |---|---:|---:|
-| Reggeli | 100 | 40 |
-| Ebéd | 642 | 174 |
-| Vacsora | 626 | 195 |
-| Snack | 217 | 51 |
-| **Összes recept** | 1000 | 260 |
-| Fotós | 157 | 144 |
+| Reggeli | 100 | 41 |
+| Ebéd | 642 | 182 |
+| Vacsora | 626 | 200 |
+| Snack | 217 | 63 |
+| **Összes recept** | 1000 | 281 |
+| Vegán | 222 | 40 |
+| Fotós | 157 | 148 |
 
 ## A megmaradt receptek
 
-### Amerikai (13)
+### Amerikai (15)
 
 - Burger tál zsemle nélkül
 - Cobb saláta
 - Cottage cheese tál zöldségekkel és tökmaggal
 - Csípős csirkefalatok joghurtos mártogatóssal
 - Csokis bögrés süti fehérjeporral
+- Édesburgonya-pirítós edamamekrémmel
 - Fehérjés zabkása áfonyával
 - Feketebabos brownie
 - Füstölt lazacos rántotta avokádóval
 - Sonkás-sajtos tojásmuffin
+- Sült kelkáposztachips szezámmaggal
 - Tempehes-almás káposztasaláta
 - Töltött tojás mustáros krémmel
 - Túrós fehérjepalacsinta eperrel
@@ -118,7 +124,7 @@ Egy recept több étkezéshez is tartozhat.
 - Pirított kelkáposzta rozskenyérkrutonnal és tojással
 - Sült tőkehal vajas zöldbabbal
 
-### Fitnesz (15)
+### Fitnesz (16)
 
 - Bogyós fehérjeturmix
 - Brokkolikrémleves csirkével
@@ -127,6 +133,7 @@ Egy recept több étkezéshez is tartozhat.
 - Főtt tojás mandulával
 - Kakaós mandulapuding túróval
 - Kakaós túrópuding
+- Kapros uborkasaláta tofuval és pirított kenyérmorzsával
 - Kondis klasszikus: csirke, brokkoli, karfiolrizs
 - Nagy omlett sonkával és cottage cheese-zel
 - Pulykafasírt párolt zöldbabbal (előre elkészíthető)
@@ -136,7 +143,7 @@ Egy recept több étkezéshez is tartozhat.
 - Spenótos krémsajttal töltött gomba
 - Steak tükörtojással
 
-### Francia (12)
+### Francia (13)
 
 - Citromos csirkepaillard édesköménysalátával
 - Dijoni lazac párolt spenóttal
@@ -146,6 +153,7 @@ Egy recept több étkezéshez is tartozhat.
 - Lassan párolt marharagu gombával
 - Mustáros sertésszűz spárgával
 - Nizzai saláta
+- Olivabogyós tapenade grillezett cukkinihez
 - Sertésszűzbe tekert spárga
 - Socca kecskesajttal és rukkolával
 - Tejszínes-gombás csirke zöldbabbal
@@ -166,21 +174,26 @@ Egy recept több étkezéshez is tartozhat.
 - Tepsis csirkecomb mediterrán zöldségekkel
 - Tonhalsaláta tojással
 
-### Indiai (9)
+### Indiai (13)
 
 - Currys grillezett tempehnyárs
 - Csirke tikka masala karfiolrizzsel
 - Indiai ihletésű csicseris-tojásos spenót
 - Joghurtos tikka garnéla
+- Kachumber, indiai paradicsom-uborkasaláta
 - Kókuszos csirkecurry karfiolrizzsel
+- Paprikás csicseriliszt-rántotta
 - Spenótos tofu curry (palak tofu)
+- Sült karfiol kókuszos vöröslencsével
+- Sütőtökös-feketebabos indiai ragu
 - Tandoori csirke uborkás raitával
 - Tökmagos tempeh falatok
 - Vöröslencse-dhal spenóttal
 
-### Izraeli (8)
+### Izraeli (9)
 
 - Füstös padlizsánkrém kemény tojással
+- Gombás hummusztál citrommal
 - Jeruzsálemi csirkepirítás
 - Lencsés paradicsomragu buggyantott tojással
 - Pirított csirke szezámos-csicseris salátával
@@ -215,7 +228,7 @@ Egy recept több étkezéshez is tartozhat.
 - Szezámos marhacsíkok spárgával
 - Tofu wok zöldségekkel
 
-### Koreai (9)
+### Koreai (10)
 
 - Bibimbap karfiolrizzsel
 - Bulgogi-tál karfiolrizzsel
@@ -224,14 +237,16 @@ Egy recept több étkezéshez is tartozhat.
 - Gochujangos tofu pirított gombával
 - Gyeran-jjim gőzölt tojás edamaméval
 - Koreai ihletésű edamamesaláta
+- Koreai ihletésű szezámos reteksaláta
 - Koreai szezámos pulyka edamaméval
 - Pajeon ihletésű újhagymás lepény
 
-### Libanoni (8)
+### Libanoni (9)
 
 - Baba ganoush, sült padlizsánkrém
 - Citromos libanoni csirkeleves
 - Csirke shawarma tál tahiniöntettel
+- Fattoush ihletésű saláta csicseriborsóval
 - Hummusz zöldséghasábokkal
 - Karfioltabulé grillezett csirkével
 - Lencsés pulykaköfte
@@ -265,24 +280,28 @@ Egy recept több étkezéshez is tartozhat.
 - Túrógombóc zabpehelyben
 - Túrókrém eperrel és mandulával
 
-### Marokkói (8)
+### Marokkói (10)
 
 - Chermoulás tőkehal sült répával
 - Fahéjas pulykaragu sütőtökkel
 - Marokkói csirketazsin olajbogyóval
+- Marokkói fűszeres lencse padlizsánnal
 - Marokkói ihletésű lencsés harira
 - Marokkói kefta tajine tojással
 - Marokkói köményes pulyka sárgarépával
 - Ropogós paprikás csicseriborsó
 - Sült sárgarépa joghurtos köménymártással
+- Zaalouk paradicsomos padlizsánkrém
 
-### Mexikói (13)
+### Mexikói (15)
 
 - Aguachile – lime-os garnéla uborkával
 - Avokádós csokoládémousse
 - Carnitas – omlós sertés lime-mal
 - Csokoládés csirke mole
 - Fajita tál csirkével és avokádóval
+- Feketebabos-avokádós quinoa
+- Friss pico de gallo
 - Guacamole zöldséghasábokkal
 - Huevos rancheros tortilla nélkül
 - Lime-os csirkeleves (sopa de lima)
@@ -305,12 +324,14 @@ Egy recept több étkezéshez is tartozhat.
 - Sváb ihletésű gombás marhaserpenyő
 - Sváb ihletésű gombás-tojásos serpenyő
 
-### Olasz (12)
+### Olasz (14)
 
 - Caprese csirkemell
 - Caprese-nyársak
 - Cukkinitészta bolognai raguval
 - Csirke-saltimbocca fokhagymás spenóttal
+- Édes-savanyú zöldségtál sült csicserivel
+- Édeskömény- és narancssaláta pisztáciával
 - Fehérjés tiramisu pohárban
 - Fokhagymás garnéla cukkinitésztával
 - Hátszín steak rukkolával és parmezánnal
@@ -333,11 +354,12 @@ Egy recept több étkezéshez is tartozhat.
 - Perui lomo saltado tál
 - Pollo a la brasa ihletésű sült csirke
 
-### Spanyol (12)
+### Spanyol (13)
 
 - Cukkinis-kelkáposztás tőkehalleves
 - Fokhagymás garnéla (gambas al ajillo)
 - Fűszeres húsgolyók paradicsomos mártogatóssal
+- Hideg andalúz zöldségleves
 - Paradicsomragu pisztránggal és zöldbabbal
 - Pisto manchego tojással
 - Salmorejo kenyér nélkül, tojással és sonkával
@@ -376,7 +398,7 @@ Egy recept több étkezéshez is tartozhat.
 - Thai kókuszos garnélaleves
 - Thai pulykafalatok kókuszmártásban
 
-### Török (11)
+### Török (14)
 
 - Citromos eperkrém török joghurttal
 - Çılbır, török tojás fokhagymás joghurton
@@ -386,9 +408,12 @@ Egy recept több étkezéshez is tartozhat.
 - Menemen – török paradicsomos tojás
 - Mercimek çorbası vöröslencse-leves
 - Piyaz, török fehérbab-saláta
+- Shirazi ihletésű uborkasaláta fehérbabbal
 - Sütőtökös marhaköfte
 - Török csirkenyárs (tavuk şiş) joghurttal
 - Török töltött cukkini paradicsommártásban
+- Uborkatál lencsemártogatóssal
+- Vöröslencsés köfte salátalevélben
 
 ### Vietnámi (12)
 

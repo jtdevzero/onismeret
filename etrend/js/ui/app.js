@@ -21,7 +21,7 @@ import { viewAI, respond } from './views/ai.js';
 import { viewKitchen, timerRows } from './views/kitchen.js';
 import { viewExperience, viewAcademy as viewAcademyNew, viewPro, viewSocial, viewHub } from './views/studios.js';
 import { recipeCard, drinkCard as drinkCardV2, sectionHead, media as mediaOf, difficulty } from './cards.js';
-import { AI_CREDIT, isGeneratedImage, licenseUrl, MODIFIED } from '../core/credit.js';
+import { AI_CREDIT, isGeneratedImage, isOwnImage, licenseUrl, MODIFIED } from '../core/credit.js';
 const licenseLink = (name) => { const u = licenseUrl(name); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer license">${esc(name)}</a>` : esc(name); };
 import { normalizeText, parseMinutes, clock } from '../core/text.js';
 import { AREAS, areaOf, buildTabbar, buildSidebar, buildMore } from './nav.js';
@@ -463,6 +463,7 @@ const drinkPhotoAlt = (d, detail) => detail && !drinkPhotos.get(d.id) ? d.img?.a
 function drinkCredit(d) {
   if (drinkPhotos.get(d.id)) return 'Saját fotó · ezen az eszközön tárolva';
   if (isGeneratedImage(d.img)) return AI_CREDIT;
+  if (isOwnImage(d.img)) return `Katalógusfotó: ${esc(d.img.author)}`;
   return d.img ? `Katalógusfotó: ${esc(d.img.author)}, ${licenseLink(d.img.license)}, <a href="${esc(d.img.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${MODIFIED}` : '';
 }
 

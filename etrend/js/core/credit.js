@@ -13,8 +13,17 @@ export const MODIFIED = 'A képet átméreteztük és WebP formátumra alakítot
 export const isGeneratedImage = (image) => image?.origin === 'ai-generated' || image?.ai === true;
 export const AI_CREDIT = 'AI-generált illusztráció · a kész étel vagy ital ettől eltérhet.';
 
+// A tulajdonos saját fényképe: nincs külső licenc vagy forrás, csak a készítő neve.
+export const isOwnImage = (image) => image?.origin === 'own-photo';
+
 export function validImageCredit(image, aiFile) {
   if (!image || typeof image.file !== 'string' || !/^[a-z0-9][a-z0-9-]*\.webp$/.test(image.file)) return false;
+  if (isOwnImage(image)) {
+    return image.file === aiFile && typeof image.author === 'string' && Boolean(image.author) && !/[<>]/.test(image.author) &&
+      /^\d{4}-\d{2}-\d{2}$/.test(image.addedOn || '') &&
+      typeof image.alt === 'string' && image.alt.length >= 8 && image.alt.length <= 180 && !/[<>]/.test(image.alt) &&
+      !('license' in image || 'source' in image || 'ai' in image || 'provider' in image);
+  }
   if (!isGeneratedImage(image)) {
     return !image.origin && typeof image.license === 'string' && Boolean(image.license) &&
       typeof image.author === 'string' && Boolean(image.author) &&

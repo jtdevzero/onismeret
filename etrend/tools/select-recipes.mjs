@@ -5,6 +5,7 @@
 // Ugyanarra az adatra mindig ugyanazt adja. A makrók az alapanyagokból számolódnak (js/core/nutrition.js).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { macrosOf } from '../js/core/nutrition.js';
+import { violations, emptyProfile } from '../js/core/filters.js';
 import { CUISINES } from '../js/core/cuisines.js';
 import { SLOTS, SLOT_NAMES } from '../js/core/plan.js';
 
@@ -21,6 +22,10 @@ export const RULES = {
   breakfastFloor: 30,
   fit: { main: { p: 25, c: 40 }, breakfast: { p: 18, c: 40 }, snack: { p: 10, c: 25 } },
   relaxed: { main: { p: 18, c: 50 }, breakfast: { p: 15, c: 50 }, snack: { p: 5, c: 30 } },
+  veganFloor: 40, // ennyi vegán recept látszódjon, ha a források engedik
+  // Növényi alapanyagokból a fenti fehérjehatár ritkán teljesül, ezért a vegán feltöltésnek saját határa van.
+  vegan: { main: { p: 13, c: 50 }, breakfast: { p: 13, c: 50 }, snack: { p: 3, c: 50 } },
+  veganSnackKcal: 600, // ennél nagyobb adag nem hihető snacknek
 };
 
 const kind = (r) => (r.meals.some((m) => m === 'ebed' || m === 'vacsora') ? 'main' : r.meals.includes('reggeli') ? 'breakfast' : 'snack');
@@ -65,10 +70,21 @@ export function select(recipes, baseIds, ingredients, rules = RULES) {
     if (r) keep(r, 'feltöltés');
     else exhausted.add(q.c);
   }
-  return { kept, hidden: recipes.filter((r) => !kept.has(r.id)).map((r) => r.id), templated: recipes.filter(templated).length, media };
+  // 5. Vegán-lefedettség: a fentieken felül, a már látszó recepteket nem érinti. Önálló mártás, öntet nem számít fogásnak.
+  const vegan = (r) => violations(r, { ...emptyProfile(), diets: ['vegan'] }, ing).length === 0;
+  const dish = (r) => !r.id.startsWith('sauce-') && (kind(r) !== 'snack' || mac.get(r.id).kcal <= rules.veganSnackKcal);
+  while (count(vegan) < rules.veganFloor) {
+    const test = (x) => vegan(x) && dish(x);
+    // Előbb a szigorúbb (általános) határon belüliek, aztán a vegán határ; mindkettőben a fotósak elöl.
+    const r = best((x) => test(x) && media(x), rules.relaxed) || best(test, rules.relaxed)
+      || best((x) => test(x) && media(x), rules.vegan) || best(test, rules.vegan);
+    if (!r) break;
+    keep(r, 'vegán');
+  }
+  return { kept, hidden: recipes.filter((r) => !kept.has(r.id)).map((r) => r.id), templated: recipes.filter(templated).length, media, vegan: recipes.filter(vegan), veganKept: recipes.filter((r) => kept.has(r.id) && vegan(r)) };
 }
 
-function report(recipes, ingredients, { kept, hidden, templated, media }) {
+function report(recipes, ingredients, { kept, hidden, templated, media, vegan, veganKept }) {
   const shown = recipes.filter((r) => kept.has(r.id));
   const n = (list, test) => list.filter(test).length;
   const row = (label, test) => `| ${label} | ${n(recipes, test)} | ${n(shown, test)} |`;
@@ -88,18 +104,21 @@ A ${recipes.length} receptből **${shown.length} látszik**, ${hidden.length} re
 2. **Alapgyűjtemény** (\`data/recipes.json\`): marad, ha van fotója vagy konkrét YouTube-videója.
 3. **Fotós bővítmény-receptek:** maradnak, ha a lazább makróhatárba beleférnek.
 4. **Feltöltés** kb. ${RULES.target} receptig, a legkevésbé képviselt konyhától kezdve; reggeliből legalább ${RULES.breakfastFloor}, konyhánként legalább ${RULES.cuisineFloor}, ha a források engedik.
-5. **Ismétlődés ellen:** konyha + fő fehérjeforrás + ételtípus szerint legfeljebb ${RULES.perFamily}; azonos konyhán belül ${RULES.similar * 100}% feletti alapanyag-átfedés kizárva (az alapgyűjteményre ez nem vonatkozik).
+5. **Vegán feltöltés** (a fentieken felül): legalább ${RULES.veganFloor} vegán receptig. Csak nem sablonos fogás (önálló mártás, öntet nem; snacknél legfeljebb ${RULES.veganSnackKcal} kcal). Előbb a lazább határon belüliek, utána a vegán határ; mindkettőben a fotósak elöl.
+6. **Ismétlődés ellen:** konyha + fő fehérjeforrás + ételtípus szerint legfeljebb ${RULES.perFamily}; azonos konyhán belül ${RULES.similar * 100}% feletti alapanyag-átfedés kizárva (az alapgyűjteményre ez nem vonatkozik).
 
 | Makróhatár adagonként (fehérje legalább / szénhidrát legfeljebb) | Ebéd, vacsora | Reggeli | Snack |
 |---|---|---|---|
 | Szigorú (feltöltés) | ${['main', 'breakfast', 'snack'].map((k) => `${RULES.fit[k].p} g / ${RULES.fit[k].c} g`).join(' | ')} |
 | Lazább (fotós, illetve kevés receptű konyha) | ${['main', 'breakfast', 'snack'].map((k) => `${RULES.relaxed[k].p} g / ${RULES.relaxed[k].c} g`).join(' | ')} |
+| Vegán feltöltés | ${['main', 'breakfast', 'snack'].map((k) => `${RULES.vegan[k].p} g / ${RULES.vegan[k].c} g`).join(' | ')} |
 
 Az alapgyűjtemény receptjeire a saját, régebbi határ érvényes (45 g szénhidrát alatt), ezért a fenti táblázatnál lazább is lehet. A makrókat a szkript az alapanyagokból számolja.
 
 ## Gyenge pontok
 
 - A látható ${shown.length} receptből ${n(shown, (r) => !media(r))} darabnak **nincs sem fotója, sem konkrét videója**. A „csak fotós vagy videós” szabállyal ${n(recipes, media)} recept maradt volna, ami a kért 200–300 alatt van. Ezek az elsők, amelyekhez fotó kellene.
+- Vegán: ${vegan.length} receptből ${veganKept.length} látszik (reggeli: ${n(veganKept, (r) => r.meals.includes('reggeli'))}); közülük ${n(veganKept, (r) => !media(r))} fotó és videó nélkül. ${veganKept.length < RULES.veganFloor ? `A kért ${RULES.veganFloor} nem érhető el nem sablonos receptekből.` : `A vegán feltöltés alacsonyabb fehérjehatárral dolgozik, így nem mind jut be az automatikus heti tervbe.`}
 - A sablonszűrés csak a szó szerint ismétlődő lépéseket látja; a kézzel átfogalmazott variánsokat nem.
 - A megmaradt recepteket nem főzte meg és nem lektorálta ember; a szűrés gépi szempontokon alapul.
 
@@ -117,7 +136,7 @@ ${table('Konyha', cuisines.map(([id, c]) => row(c.name, (r) => r.cuisine === id)
 
 Egy recept több étkezéshez is tartozhat.
 
-${table('Étkezés', [...SLOTS.map((s) => row(SLOT_NAMES[s], (r) => r.meals.includes(s))), row('**Összes recept**', () => true), row('Fotós', (r) => Boolean(r.img))])}
+${table('Étkezés', [...SLOTS.map((s) => row(SLOT_NAMES[s], (r) => r.meals.includes(s))), row('**Összes recept**', () => true), row('Vegán', (r) => vegan.includes(r)), row('Fotós', (r) => Boolean(r.img))])}
 
 ## A megmaradt receptek
 

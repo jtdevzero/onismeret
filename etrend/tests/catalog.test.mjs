@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { listedRecipes } from '../js/core/catalog.js';
+import { violations, emptyProfile } from '../js/core/filters.js';
 import { CUISINES } from '../js/core/cuisines.js';
 import { suggestCountryMenu, validCountryMenu, readGuestMenu, writeGuestMenu } from '../js/core/menus.js';
 import { SLOTS } from '../js/core/plan.js';
@@ -59,4 +60,11 @@ test('az alkalmazás a teljes katalógussal tölti be a mentett adatokat', () =>
   const app = readFileSync(new URL('../js/ui/app.js', import.meta.url), 'utf8');
   assert.match(app, /load\(new Set\(INGS\.map\(\(i\) => i\.id\)\), new Set\(RECIPES\.map/);
   assert.match(app, /const byId = \(\) => Object\.fromEntries\(all\(\)/);
+});
+
+test('legalább 40 vegán recept látszik, és a húsból vagy halból készült alapanyag mind állati eredetű', () => {
+  const ing = Object.fromEntries(ingredients.map((i) => [i.id, i]));
+  for (const i of ingredients) if (i.flags.some((f) => f === 'meat' || f === 'fish')) assert.ok(i.flags.includes('animal'), i.id);
+  const vegan = visible.filter((r) => !violations(r, { ...emptyProfile(), diets: ['vegan'] }, ing).length);
+  assert.ok(vegan.length >= 40, String(vegan.length));
 });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SPARHELT: queue native ChatGPT photo requests and import approved images. No API calls."""
+"""SPARHELT: queue photo requests and import approved images (native ChatGPT or own photo). No API calls."""
 import argparse
 import datetime as dt
 import hashlib
@@ -91,7 +91,13 @@ def normalized_alt(alt):
     return alt
 
 
-def cite(j, alt):
+def cite(j, alt, author=None):
+    if author is not None:
+        author = ' '.join(author.split())
+        if not 2 <= len(author) <= 60 or any(c in author for c in '<>'):
+            raise ValueError('Use an author name of 2–60 characters.')
+        return dict(file=j['file'], origin='own-photo', author=author,
+                    addedOn=dt.date.today().isoformat(), alt=normalized_alt(alt))
     return dict(file=j['file'], origin='ai-generated', provider=MODEL, style=STYLE,
                 recipeFingerprint=j['fingerprint'], generatedOn=dt.date.today().isoformat(),
                 alt=normalized_alt(alt))
@@ -102,6 +108,8 @@ def attach(args):
     if args.fingerprint != j['fingerprint']:
         raise ValueError('The source recipe changed after approval. Recheck the picture.')
     alt = normalized_alt(args.alt)
+    author = getattr(args, 'own_photo', None)
+    cite(j, alt, author)  # Fail on a bad author name before any image work.
     source = args.input.resolve(strict=True)
     if not source.is_file() or source.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.webp') or source.stat().st_size > 20 * 1024 * 1024:
         raise ValueError('Use one local PNG, JPEG or WebP of at most 20 MiB.')
@@ -128,6 +136,10 @@ def attach(args):
         if len(dims) != 1:
             raise ValueError('Use one still image.')
         w, h = map(int, dims[0].split())
+        # Phone photos are often stored sideways with an EXIF orientation tag.
+        orientation = subprocess.check_output([magick, 'identify', *limits, '-format', '%[orientation]', forced_input], text=True, timeout=30).strip()
+        if orientation in ('LeftTop', 'RightTop', 'RightBottom', 'LeftBottom'):
+            w, h = h, w
         a, b = (3, 4) if j['kind'] == 'drink' else (4, 3)
         scale = min(w // a, h // b)
         widths = (720, 360) if j['kind'] == 'drink' else (960, 480)
@@ -140,7 +152,7 @@ def attach(args):
             if occupied(dst):
                 raise ValueError(f'Will not overwrite: {dst.name}')
             for quality in (82, 77, 72):
-                subprocess.run([magick, *limits, forced_input, '-gravity', 'center',
+                subprocess.run([magick, *limits, forced_input, '-auto-orient', '-gravity', 'center',
                                 '-crop', f'{scale*a}x{scale*b}+0+0', '+repage', '-resize', f'{width}x',
                                 '-strip', '-quality', str(quality), str(temp)], check=True, timeout=30)
                 if temp.stat().st_size <= max_bytes:
@@ -158,7 +170,7 @@ def attach(args):
         if len(matches) != 1 or matches[0].get('img') or make_job(j['catalog'], matches[0], ingredients)['fingerprint'] != j['fingerprint']:
             raise ValueError('Catalog changed during work; requeue this ID.')
         original = path.read_text(encoding='utf-8')
-        matches[0]['img'] = cite(j, alt)
+        matches[0]['img'] = cite(j, alt, author)
         # Preserve the rest of the catalog verbatim, including existing indentation and compact rows.
         decoder = json.JSONDecoder()
         cursor = original.index('[') + 1
@@ -219,6 +231,7 @@ def main():
     add.add_argument('--input', type=Path, required=True)
     add.add_argument('--fingerprint', required=True)
     add.add_argument('--alt', required=True)
+    add.add_argument('--own-photo', metavar='AUTHOR', help='your own photograph; credited to this name instead of AI')
     add.add_argument('--visually-reviewed', required=True, action='store_true')
     args = parser.parse_args()
     try:
