@@ -1,0 +1,23 @@
+/* ---------- Üres állapotok ---------- */
+/* Heti terv: az üres nap egy tömör sor, a négy étkezés továbbra is külön választható. */
+.day-empty .slots { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: var(--s1); }
+.day-empty .slot-empty button { width: 100%; flex-direction: column-reverse; justify-content: center; gap: 2px; padding: var(--s1) 0; font-size: var(--fs-cap); }
+.day-empty .slot-add-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 360px) and (max-width: 767px) {
+  .day-empty { grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: var(--s2); }
+  .day-empty > header { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .day-empty .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .week .day-empty h2 { font-size: var(--fs-sm); }
+}
+/* Fotós fejlécen a halk gomb is olvasható marad. */
+.head:has(> .head-bg) .btn-quiet { --b-fg: #F4F0E7; --b-bd: rgb(244 240 231 / .5); }
+.head:has(> .head-bg) .btn-quiet:hover { --b-bg: rgb(244 240 231 / .16); }
+/* ---------- Érintési célpontok (mobil és érintőképernyő): legalább 44 px ---------- */
+@media (max-width: 767px), (pointer: coarse) {
+  .btn-sm, .chip, .catalog-choice, .seg button, .subnav a, .dislike .ban, .linklike, .ing-more summary { min-height: 44px; }
+  .seg button { min-width: 44px; }
+  .people .icon-btn { flex: none; }
+  .src a { display: inline-flex; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; }
+  /* Folyószövegbeli hivatkozás: a belső margó növeli a találati felületet, a sorközt nem. */
+  .rp-foot p a { padding-block: 14px; }
+}
