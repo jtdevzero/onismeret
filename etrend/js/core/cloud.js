@@ -1,3 +1,6 @@
+import { emptyPlan, isEmptyWeek, mondayOf, weekPlanOf } from './plan.js';
+import { shiftDay } from './log.js';
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const validCode = /^[A-Za-z0-9_-]{43}$/;
@@ -44,6 +47,36 @@ export async function decryptHousehold(value, key) {
   }
 }
 
+// Ennyi elmúlt hét kerül a felhőbe (a jelen és a jövő mind), hogy a mentés mérete korlátos maradjon.
+const SYNC_PAST_WEEKS = 12;
+
+/**
+ * A háztartási mentés. A `plan` (7 nap) a küldő aktuális hete: ezt olvassák a régi verziók.
+ * A `plans` a naptári hetek a `planFrom` hétfőtől.
+ */
+export function householdSnapshot(state, today) {
+  const monday = mondayOf(today), planFrom = shiftDay(monday, -7 * SYNC_PAST_WEEKS);
+  const { people, pantry, pantryDetails, checked, custom } = state;
+  return {
+    people, plan: weekPlanOf(state.plans, monday), planFrom,
+    plans: Object.fromEntries(Object.entries(state.plans).filter(([week, plan]) => week >= planFrom && !isEmptyWeek(plan))),
+    pantry, pantryDetails, checked, custom,
+  };
+}
+
+/**
+ * A helyi és a beolvasott hetek összefűzése (mindkettő már ellenőrzött).
+ * Új formátum: a `planFrom`-tól a mentés a mérvadó, a régebbi helyi hetek megmaradnak.
+ * Régi formátum (`planFrom` nélkül): csak az aktuális hét cserélődik.
+ */
+export function mergeHouseholdPlans(local, incoming, planFrom, today) {
+  if (/^\d{4}-\d\d-\d\d$/.test(planFrom)) {
+    return { ...Object.fromEntries(Object.entries(local).filter(([week]) => week < planFrom)), ...incoming };
+  }
+  const monday = mondayOf(today);
+  return { ...local, [monday]: incoming[monday] || emptyPlan() };
+}
+
 export function newRecipeId(ids) {
   let id;
   do {
@@ -74,5 +107,7 @@ export function combineHouseholdRecipes(local, remote) {
   const log = Object.fromEntries(Object.entries(local.log).map(([day, entries]) => [day, entries.map((entry) =>
     entry.t === 'r' ? { ...entry, id: id(entry.id) } : entry)]));
   const cookDraft = local.cookDraft ? { ...local.cookDraft, id: id(local.cookDraft.id) } : null;
-  return { custom, redirects, log, cookDraft, favoriteRecipes: local.favoriteRecipes.map(id), cookbooks: local.cookbooks.map((book) => ({ ...book, ids: book.ids.map(id) })) };
+  const plans = Object.fromEntries(Object.entries(local.plans || {}).map(([week, days]) => [week, days.map((day) =>
+    Object.fromEntries(Object.entries(day).map(([slot, value]) => [slot, value && id(value)])))]));
+  return { custom, redirects, log, plans, cookDraft, favoriteRecipes: local.favoriteRecipes.map(id), cookbooks: local.cookbooks.map((book) => ({ ...book, ids: book.ids.map(id) })) };
 }

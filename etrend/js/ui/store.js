@@ -1,13 +1,14 @@
 // Állapot a böngészőben (localStorage). Semmi nem hagyja el a készüléket.
-import { emptyPlan, DAYS, SLOTS } from '../core/plan.js';
+import { emptyPlan, DAYS, SLOTS, mondayOf, isWeekKey, isEmptyWeek, weekPlanOf } from '../core/plan.js';
+import { dayKey } from '../core/log.js';
 import { emptyProfile, ALLERGENS, DIETS, CONDITIONS } from '../core/filters.js';
 import { ACTIVITY, GOALS } from '../core/nutrition.js';
 import { validCountryMenu, validGuestCount, guestMenuTitle, MAX_MENU_GUESTS } from '../core/menus.js';
 // Az adatmegőrzés felső korlátai: a teljes napló és a saját recepttár visszatölthető marad, de egy hibás import nem nőhet végtelenre.
-const MAX_DAYS = 3650, MAX_DAY_ENTRIES = 200, MAX_CUSTOM = 2000;
+const MAX_DAYS = 3650, MAX_DAY_ENTRIES = 200, MAX_CUSTOM = 2000, MAX_WEEKS = 520;
 
 const KEY = 'etrend.v1';
-export const SCHEMA = 2;
+export const SCHEMA = 3;
 export const STORAGE_KEY = KEY;
 /** Az utolsó betöltés állapota: a felület ebből jelzi, ha sérült mentést kellett félretenni. */
 export const loadStatus = { corrupt: false, newer: false, backupKey: '' };
@@ -30,7 +31,7 @@ export function defaults() {
     weight: 80, kcal: 2000, proteinPerKg: 2, carbMax: 100,
     sex: 'ferfi', age: 35, height: 178, activity: 'konnyu', goal: 'szinten',
     profile: emptyProfile(),
-    pantry: [], pantryDetails: {}, plan: emptyPlan(), custom: [], checked: [], seed: 1, log: {}, water: {}, weights: {}, ratings: {}, favoriteRecipes: [], favoriteDrinks: [],
+    pantry: [], pantryDetails: {}, plans: {}, custom: [], checked: [], seed: 1, log: {}, water: {}, weights: {}, ratings: {}, favoriteRecipes: [], favoriteDrinks: [],
     theme: 'system', focus: 'gasztro', listExtras: [], manualList: [], academy: [], cookbooks: [], passport: [], barStock: [], countryMenus: {}, guestSettings: {}, plateDraft: emptyPlateDraft(), cookDraft: null,
   };
 }
@@ -160,8 +161,14 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
     }
     d.plateDraft = { items: [...items], name: typeof draft.name === 'string' ? draft.name.slice(0, 60) : '', meals: Array.isArray(draft.meals) ? strs(draft.meals, (slot) => SLOTS.includes(slot)) : d.plateDraft.meals };
   }
-  if (Array.isArray(raw.plan) && raw.plan.length === DAYS.length) {
-    d.plan = raw.plan.map((day) => Object.fromEntries(SLOTS.map((s) => [s, ok.has(day?.[s]) ? day[s] : null])));
+  // Naptári hetek; a régi (v1–v2) egyetlen `plan` sablont a migrate() teszi át ide.
+  if (raw.plans && typeof raw.plans === 'object' && !Array.isArray(raw.plans)) {
+    for (const k of Object.keys(raw.plans).filter(isWeekKey).sort().slice(-MAX_WEEKS)) {
+      const week = raw.plans[k];
+      if (!Array.isArray(week) || week.length !== DAYS.length) continue;
+      const clean = week.map((day) => Object.fromEntries(SLOTS.map((s) => [s, ok.has(day?.[s]) ? day[s] : null])));
+      if (!isEmptyWeek(clean)) d.plans[k] = clean;
+    }
   }
   const isDay = (k) => /^\d{4}-\d\d-\d\d$/.test(k);
   const entry = (e) => {
@@ -189,11 +196,13 @@ export function sanitize(raw, ingIds, recipeIds, drinkIds = new Set(), countryRe
 /** Séma-migrációk: minden lépés egy verziót emel; a régi mentés tartalma nem vész el. */
 const MIGRATIONS = {
   1: (raw) => ({ ...raw, v: 2 }), // 1→2: verziószám, revízió és árva-gyűjtő bevezetése
+  // 2→3: a heti sablon (`plan`) az aktuális naptári hétre kerül (`plans[hétfő]`).
+  2: ({ plan, ...raw }, today) => ({ ...raw, v: 3, plans: raw.plans ?? (Array.isArray(plan) ? { [mondayOf(today)]: plan } : {}) }),
 };
-export function migrate(raw) {
+export function migrate(raw, today = dayKey(new Date())) {
   let cur = raw && typeof raw === 'object' ? raw : {};
   let v = Number.isInteger(cur.v) && cur.v >= 1 ? cur.v : 1;
-  while (v < SCHEMA && MIGRATIONS[v]) { cur = MIGRATIONS[v](cur); v = cur.v; }
+  while (v < SCHEMA && MIGRATIONS[v]) { cur = MIGRATIONS[v](cur, today); v = cur.v; }
   return cur;
 }
 
@@ -204,7 +213,11 @@ export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
     text = localStorage.getItem(KEY);
     const parsed = text === null ? {} : JSON.parse(text);
     if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('nem objektum');
-    const raw = parsed;
+    let raw = parsed;
+    // Egy régi, még nyitva lévő lap visszaírhatja a v2 formátumot (és közben félreteszi a v3 mentést).
+    // Ilyenkor a hetek a másolatból állnak vissza; betöltéskor nem írunk, hogy a két lap ne írja egymást végtelenül.
+    const recovered = text === null ? null : recoverDowngrade(raw);
+    if (recovered) raw = recovered;
     if (Number.isInteger(raw.v) && raw.v > SCHEMA) {
       // Újabb verzióval mentett adat: másolat készül, hogy egy régi lap ne rontsa el.
       loadStatus.newer = true;
@@ -221,11 +234,15 @@ export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
         migrated.push(key);
       } catch { /* csak a sérült régi mező marad ki */ }
     }
+    let backedUp = true;
     if (text !== null && before !== SCHEMA && !loadStatus.newer) {
-      try { localStorage.setItem(BACKUP_KEY + '.v' + (Number.isInteger(before) ? before : 1), text); } catch { /* nincs hely */ }
+      // A migráció előtti állapot megmarad; egy meglévő másolatot nem írunk felül.
+      const key = BACKUP_KEY + '.v' + (Number.isInteger(before) ? before : 1);
+      try { if (localStorage.getItem(key) === null) localStorage.setItem(key, text); } catch { backedUp = false; }
     }
     const state = sanitize(migrate(raw), ingIds, recipeIds, drinkIds, countryRecipes);
-    if ((migrated.length || before !== SCHEMA) && save(state)) {
+    // Ha a másolat nem fért el, a betöltés nem írja felül az eredetit.
+    if ((migrated.length || before !== SCHEMA) && backedUp && save(state)) {
       for (const key of migrated) localStorage.removeItem(key);
     }
     return state;
@@ -238,6 +255,26 @@ export function load(ingIds, recipeIds, drinkIds, countryRecipes) {
     }
     return defaults();
   }
+}
+
+function recoverDowngrade(raw) {
+  if (Number.isInteger(raw.v) && raw.v >= SCHEMA) return null;
+  try {
+    const last = JSON.parse(localStorage.getItem(BACKUP_KEY + '.v' + SCHEMA));
+    if (!last?.plans || !isWeekKey(last.planWeek)) return null;
+    const { plan, ...rest } = raw;
+    return { ...rest, v: SCHEMA, plans: Array.isArray(plan) ? { ...last.plans, [last.planWeek]: plan } : last.plans };
+  } catch { return null; }
+}
+
+/**
+ * A tárolt és exportált alak. A `plan` / `planWeek` a mentés heti tervének tükre: ezt egy régi,
+ * még gyorsítótárazott verzió is megérti, a betöltés pedig a `plans` térképet használja.
+ */
+export function serialize(state, indent, today = dayKey(new Date())) {
+  const planWeek = mondayOf(today);
+  const plans = Object.fromEntries(Object.entries(state.plans || {}).filter(([, week]) => !isEmptyWeek(week)));
+  return JSON.stringify({ ...state, plans, plan: weekPlanOf(plans, planWeek), planWeek }, null, indent);
 }
 
 const SNAP_KEY = 'etrend.snapshots', SNAP_MAX = 3, SNAP_BYTES = 900_000;
@@ -269,7 +306,7 @@ export function save(state) {
   try {
     state.rev = (Number.isSafeInteger(state.rev) ? state.rev : 0) + 1;
     rotateSnapshot(localStorage.getItem(KEY), new Date().toISOString().slice(0, 10));
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(KEY, serialize(state));
     return true;
   } catch {
     return false;

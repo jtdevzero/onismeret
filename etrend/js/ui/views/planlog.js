@@ -1,7 +1,7 @@
 // GENERÁLT SZÉTBONTÁS (SPH-0066): az app.js nézetei; a közös állapotot a `c` (ctx) adja.
 import { dayTotal, entryMacros, entryName, keyDate, lastDays, shiftDay, slotByHour, streak, weekdayOf, weightSummary } from '../../core/log.js';
 import { add, zero } from '../../core/nutrition.js';
-import { DAYS, SLOTS, SLOT_NAMES, dayMacros } from '../../core/plan.js';
+import { DAYS, SLOTS, SLOT_NAMES, dayMacros, isEmptyWeek, weekLabel, weekPlanOf } from '../../core/plan.js';
 import { CATS } from '../../core/shopping.js';
 import { bar, donut, legend, ring, trend, weekBars } from '../charts.js';
 import { esc, icon, num } from '../dom.js';
@@ -9,25 +9,29 @@ import { esc, icon, num } from '../dom.js';
 export function viewPlan(c) {
   const { S } = c;
   const { ING, byId, cost, dayCard, ft, monthView, nPortions, scale, targets, today, ui } = c;
+  const monday = c.viewMonday(), current = monday === c.thisMonday(), plan = weekPlanOf(S.plans, monday);
   const map = byId(), t = targets(), me = S.people[ui.person] || S.people[0], k = me.share;
-  const days = S.plan.map((d) => scale(dayMacros(d, map, ING), k));
-  const filled = S.plan.filter((d) => SLOTS.some((s) => d[s])).length;
+  const days = plan.map((d) => scale(dayMacros(d, map, ING), k));
+  const filled = plan.filter((d) => SLOTS.some((s) => d[s])).length;
   const avg = filled ? scale(days.reduce((a, b) => add(a, b), zero()), 1 / filled) : zero();
   const first = ui.person === 0, tg = (key) => (first ? t[key] : 0);
   const who = S.people.length > 1 ? `<div class="seg" role="group" aria-label="Kinek a bevitele">${S.people.map((p, i) => `<button data-act="person" data-i="${i}" aria-pressed="${i === ui.person}">${esc(p.name)}</button>`).join('')}</div>` : '';
-  const date = today(), todayIndex = weekdayOf(date);
-  const weekCost = S.plan.reduce((sum, d) => sum + SLOTS.reduce((x, sl) => x + (d[sl] && map[d[sl]] ? cost(map[d[sl]]) : 0), 0), 0) * nPortions();
+  const todayIndex = current ? weekdayOf(today()) : -1;
+  const weekCost = plan.reduce((sum, d) => sum + SLOTS.reduce((x, sl) => x + (d[sl] && map[d[sl]] ? cost(map[d[sl]]) : 0), 0), 0) * nPortions();
   const view = ['day', 'week', 'month'].includes(ui.planView) ? ui.planView : 'week';
-  if (ui.planDay == null) ui.planDay = todayIndex;
+  if (ui.planDay == null) ui.planDay = weekdayOf(today());
+  const previous = weekPlanOf(S.plans, shiftDay(monday, -7));
   const body = view === 'month' ? monthView(map, days)
     : view === 'day' ? `<div class="daynav"><button class="btn" data-act="planday" data-v="-1" aria-label="Előző nap">${icon('balra')}</button><b>${DAYS[ui.planDay]}${ui.planDay === todayIndex ? ' · ma' : ''}</b><button class="btn" data-act="planday" data-v="1" aria-label="Következő nap">${icon('jobbra')}</button></div>
-      <div class="day-solo">${dayCard(ui.planDay, S.plan[ui.planDay], map, days, tg, todayIndex, { expanded: true })}<section class="panel"><h2>Napi összesítő</h2><div class="macro">${donut(days[ui.planDay], 120)}${legend(days[ui.planDay])}</div></section></div>`
-    : `<div class="week" data-view="week">${S.plan.map((d, di) => dayCard(di, d, map, days, tg, todayIndex)).join('')}</div>`;
+      <div class="day-solo">${dayCard(ui.planDay, plan[ui.planDay], map, days, tg, todayIndex, { expanded: true })}<section class="panel"><h2>Napi összesítő</h2><div class="macro">${donut(days[ui.planDay], 120)}${legend(days[ui.planDay])}</div></section></div>`
+    : `<div class="week" data-view="week">${plan.map((d, di) => dayCard(di, d, map, days, tg, todayIndex)).join('')}</div>`;
   return `<header class="head"><div><p class="kicker">${S.people.length} fő · ${num(nPortions(), 2)} adag étkezésenként</p><h1>Heti terv</h1></div>
       <div class="acts plan-actions"><button class="btn btn-primary" data-act="auto">${icon('ai', 'ic-sm')} Töltsd ki a hetet</button>
-        <details class="plan-options"><summary class="btn">Műveletek</summary><div class="plan-options-actions"><button class="btn" data-act="reroll">Új hét tervezése</button><button class="btn" data-act="planshare">Terv megosztása</button><button class="btn" data-act="plancopy">Terv másolása</button><button class="btn" data-act="print">Terv nyomtatása</button><button class="btn btn-quiet" data-act="clear">Hét ürítése</button><a class="btn btn-quiet" href="#/lista">Bevásárlólista</a></div></details></div></header>
+        <details class="plan-options"><summary class="btn">Műveletek</summary><div class="plan-options-actions"><button class="btn" data-act="reroll">Új hét tervezése</button><button class="btn" data-act="planshare">Terv megosztása</button><button class="btn" data-act="plancopy">Terv másolása</button><button class="btn" data-act="print">Terv nyomtatása</button><button class="btn" data-act="copyprev">Előző hét másolása ide</button><button class="btn" data-act="copynext">Másolás a következő hétre</button><button class="btn btn-quiet" data-act="clear">Hét ürítése</button><button class="btn btn-quiet" data-act="tolist">Bevásárlólista</button></div></details></div></header>
     <p id="offline-ready" class="muted" role="status"></p>
-    <div class="plan-bar"><div class="seg" role="tablist" aria-label="Nézet">${[['day', 'Nap'], ['week', 'Hét'], ['month', 'Naptár (sablon)']].map(([v, l]) => `<button role="tab" data-act="set" data-k="planView" data-v="${v}" aria-selected="${v === view}">${l}</button>`).join('')}</div>${who}</div>
+    <div class="plan-bar"><div class="seg" role="tablist" aria-label="Nézet">${[['day', 'Nap'], ['week', 'Hét'], ['month', 'Naptár']].map(([v, l]) => `<button role="tab" data-act="set" data-k="planView" data-v="${v}" aria-selected="${v === view}">${l}</button>`).join('')}</div>${who}</div>
+    ${view === 'month' ? '' : `<div class="weeknav"><button class="btn" id="week-prev" data-act="planweek" data-v="-1" aria-label="Előző hét">${icon('balra')}</button><b class="week-label">${weekLabel(monday)}${current ? ' · ez a hét' : ''}</b><button class="btn" id="week-next" data-act="planweek" data-v="1" aria-label="Következő hét">${icon('jobbra')}</button>${current ? '' : '<button class="btn" id="week-today" data-act="planweek" data-v="0">Ez a hét</button>'}</div>`}
+    ${view !== 'month' && isEmptyWeek(plan) && !isEmptyWeek(previous) ? '<div class="acts"><button class="btn" id="week-copyprev" data-act="copyprev">Előző hét másolása</button></div>' : ''}
     ${filled ? `<section class="plan-summary" aria-label="Heti összesítés"><dl class="kpis"><div class="kpi"><dt>Napi átlag</dt><dd>${num(avg.kcal)}<small> kcal</small></dd><small>${filled} megtervezett nap</small></div><div class="kpi"><dt>Fehérje / nap</dt><dd>${num(avg.p)}<small> g</small></dd><small>cél: ${tg('p') ? `${num(tg('p'))} g` : '–'}</small></div><div class="kpi"><dt>Heti költség</dt><dd>≈ ${ft(weekCost)}</dd><small>becsült, ${num(nPortions(), 2)} adaggal</small></div></dl></section>` : ''}
     ${view === 'week' && !filled ? '<p class="muted plan-hint">Még üres a hét. Koppints egy étkezésre, és válassz receptet, vagy töltsd ki az egész hetet a fenti gombbal.</p>' : ''}
     ${body}`;
@@ -50,7 +54,7 @@ export function viewLog(c) {
   const { ING, byId, mac, main, pickable, scale, slot, slotName, targets, thumb, today, ui } = c;
   const key = ui.logDate || today(), map = byId(), t = targets(), me = S.people[0];
   const entries = S.log[key] || [], tot = dayTotal(entries, map, ING), left = Math.round(t.kcal - tot.kcal);
-  const date = keyDate(key), plan = S.plan[weekdayOf(key)], isToday = key === today();
+  const date = keyDate(key), plan = c.dayPlan(key), isToday = key === today();
   const label = `${DAYS[weekdayOf(key)]}, ${date.toLocaleDateString('hu-HU', { month: 'long', day: 'numeric' })}`;
   const planned = SLOTS.filter((s) => plan[s] && map[plan[s]]).map((s) => { const r = map[plan[s]], m = scale(mac(r), me.share), done = entries.some((e) => e.t === 'r' && e.id === r.id && e.s === s);
     return `<li>${thumb(r, 'slot-ph')}<span class="slot-t"><span class="slot-l">${slotName(s)}</span><span class="slot-n">${esc(r.name)}</span><span class="slot-m">${num(m.kcal)} kcal · ${num(m.p)} g fehérje</span></span>${done ? '<span class="have">✓ Naplózva</span>' : `<button class="btn" data-act="logplan" data-s="${s}">Megettem</button>`}</li>`; }).join('');

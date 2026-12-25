@@ -42,13 +42,13 @@ test('a felhasználó által hivatkozott rejtett recept megmarad a saját listá
 });
 
 test('mentett állapot betöltése nem dobja el a rejtett receptekre mutató adatokat', async () => {
-  const { sanitize } = await import('../js/ui/store.js');
+  const { sanitize, migrate } = await import('../js/ui/store.js');
   const [a] = [...hidden];
   const recipe = recipes.find((r) => r.id === a);
-  const state = sanitize({ v: 2, plan: Array.from({ length: 7 }, () => ({ ebed: a })), favoriteRecipes: [a], ratings: { [a]: 1 }, log: { '2026-01-01': [{ t: 'r', id: a, n: 1, s: 'ebed' }] },
-    cookbooks: [{ name: 'Régi', ids: [a] }], listExtras: [a] }, new Set(ingredients.map((i) => i.id)), ids, new Set(), new Map());
+  const state = sanitize(migrate({ v: 2, plan: Array.from({ length: 7 }, () => ({ ebed: a })), favoriteRecipes: [a], ratings: { [a]: 1 }, log: { '2026-01-01': [{ t: 'r', id: a, n: 1, s: 'ebed' }] },
+    cookbooks: [{ name: 'Régi', ids: [a] }], listExtras: [a] }), new Set(ingredients.map((i) => i.id)), ids, new Set(), new Map());
   assert.ok(recipe);
-  assert.equal(state.plan[0].ebed, a);
+  assert.equal(Object.values(state.plans)[0][0].ebed, a);
   assert.deepEqual(state.favoriteRecipes, [a]);
   assert.equal(state.ratings[a], 1);
   assert.equal(state.log['2026-01-01'][0].id, a);
