@@ -25,6 +25,8 @@ def content_security_policy():
             "base-uri 'none'; form-action 'none'")
 
 
+FIRST_DATA = ('ingredients', 'recipes', 'recipes-extra', 'backend', 'hidden-recipes')
+
 HEAD = f"""<!doctype html>
 <!-- GENERÁLT FÁJL: az etrend/build.py rakja össze a src/shell.html-ből. Ne szerkeszd kézzel. -->
 <html lang="hu">
@@ -113,6 +115,8 @@ def main():
     build_css()
     shell_html = (HERE / 'src' / 'shell.html').read_text(encoding='utf-8')
     preload = ''.join(f'<link rel="modulepreload" href="{m}">\n' for m in static_closure(HERE / 'js' / 'ui' / 'app.js'))
+    # A kezdőlap első rajzolásához kellő adatok a modulokkal párhuzamosan töltődnek (az italok szándékosan nem).
+    preload += ''.join(f'<link rel="preload" href="data/{n}.json" as="fetch" crossorigin>\n' for n in FIRST_DATA)
     (HERE / 'index.html').write_text(HEAD.replace('__PRELOAD__', preload) + shell_html.rstrip() + '\n' + FOOT, encoding='utf-8')
 
     shell = ['index.html', 'styles.css', 'manifest.webmanifest']

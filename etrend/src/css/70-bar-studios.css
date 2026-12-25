@@ -100,3 +100,7 @@ label.search input:not([type=checkbox]):not([type=radio]):not([type=range]):not(
 .legal-facts { margin: 0; display: grid; gap: var(--s3); } .legal-facts dt { font-size: var(--fs-sm); color: var(--muted); } .legal-facts dd { margin: 0; }
 .legal-todo { background: transparent; color: inherit; font-weight: 700; border-bottom: 2px dashed var(--accent-ink); }
 .legal p a { text-decoration: underline; }
+
+/* Be nem tölthető italfotó helykitöltője a bár nyitóképén és a kóstolón is kitölti a kép helyét. */
+.bar-hero-media .drink-placeholder, .tasting-drink .drink-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); background: var(--surface-2); }
+.bar-hero-media:has(.drink-placeholder:not([hidden])) .bar-hero-recipe { color: var(--ink); background: none; }

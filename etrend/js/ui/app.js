@@ -4,6 +4,7 @@ import { byPantryRank, dietBadges, ingredientViolations, violations, pantryMatch
 import { DAYS, SLOTS, SLOT_NAMES, emptyPlan, portions, dayMacros, autoPlan, emptySlotsMessage, planText } from '../core/plan.js';
 import { aggregateNeeds, shoppingList, splitList, sources, listText, costSummary, CATS } from '../core/shopping.js';
 import { $, $$, esc, num, toast, icon } from './dom.js';
+import { watchBrokenImages } from './img-fallback.js';
 import { load, save, sanitize, defaults, loadStatus, STORAGE_KEY, SCHEMA, migrate, THEMES, emptyPlateDraft, validExpiry, listSnapshots, readSnapshot } from './store.js';
 import { donut, bar, legend, weekBars, ring, trend } from './charts.js';
 import { CUISINES, cuisineList } from '../core/cuisines.js';
@@ -46,6 +47,7 @@ const ui = { q: '', meal: '', time: 0, sort: 'featured', showBanned: false, only
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 const main = $('#main');
+watchBrokenImages(document);
 const all = () => [...RECIPES, ...S.custom];
 const listed = () => [...CATALOG, ...S.custom];
 const byId = () => Object.fromEntries(all().map((r) => [r.id, r]));
@@ -1536,7 +1538,7 @@ document.addEventListener('submit', (e) => {
 });
 
 function readState(raw) {
-  return sanitize(raw, new Set(INGS.map((ingredient) => ingredient.id)), new Set(RECIPES.map((recipe) => recipe.id)), new Set(DRINKS.map((drink) => drink.id)), countryRecipes);
+  return sanitize(raw, new Set(INGS.map((ingredient) => ingredient.id)), new Set(RECIPES.map((recipe) => recipe.id)), knownDrinkIds(), countryRecipes);
 }
 
 function storeState(next) {
@@ -1660,21 +1662,33 @@ for (const [k, get] of Object.entries({
 })) if (!(k in ctx)) Object.defineProperty(ctx, k, { get, enumerable: true });
 
 // ---------- Indulás ----------
+const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.json(); };
+const opt = (f) => get(f).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
+const isHome = () => !location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+// Az italkatalógus a kezdőlaphoz nem kell: ott csak az első rajzolás és a hero fotó után töltjük le.
+let drinksPromise, drinksReady = false;
+function loadDrinks() {
+  drinksPromise ||= Promise.all([opt('data/drinks.json'), opt('data/drinks-extra.json')]).then(([drinks, drinksExtra]) => {
+    const catalogue = [...drinksExtra, ...drinks];
+    DRINKS = [...FIRST_DRINKS.map((id) => catalogue.find((drink) => drink.id === id)).filter(Boolean), ...catalogue.filter((drink) => !FIRST_DRINKS.includes(drink.id))];
+    drinksReady = true;
+  });
+  return drinksPromise;
+}
+// Amíg a katalógus nincs meg, a kedvenc italokat nem szabad kiszűrni a mentett állapotból.
+const knownDrinkIds = () => (drinksReady ? new Set(DRINKS.map((d) => d.id)) : { has: () => true });
+
 async function start() {
   try {
-    const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.json(); };
-    const opt = (f) => get(f).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
-    const [ings, base, extra, drinks, drinksExtra, photos, backend, hidden] = await Promise.all([
-      get('data/ingredients.json'), get('data/recipes.json'), opt('data/recipes-extra.json'), opt('data/drinks.json'),
-      opt('data/drinks-extra.json'), loadDrinkPhotos().catch(() => new Map()), get('data/backend.json').catch(() => null),
-      opt('data/hidden-recipes.json'),
+    const [ings, base, extra, photos, backend, hidden] = await Promise.all([
+      get('data/ingredients.json'), get('data/recipes.json'), opt('data/recipes-extra.json'),
+      loadDrinkPhotos().catch(() => new Map()), get('data/backend.json').catch(() => null),
+      opt('data/hidden-recipes.json'), isHome() ? null : loadDrinks(),
     ]);
     configureCloud(backend?.origin); cloudOrigin = backend?.origin || null;
     get('data/seasons.json').then((x) => setSeasonData(x?.seasons)).catch(() => {});
     INGS = ings; RECIPES = [...base, ...extra.filter((r) => !base.some((b) => b.id === r.id))];
     HIDDEN = new Set(hidden); CATALOG = listedRecipes(RECIPES, HIDDEN);
-    const catalogue = [...drinksExtra, ...drinks];
-    DRINKS = [...FIRST_DRINKS.map((id) => catalogue.find((drink) => drink.id === id)).filter(Boolean), ...catalogue.filter((drink) => !FIRST_DRINKS.includes(drink.id))];
     drinkPhotos = photos;
   } catch {
     main.innerHTML = '<div class="page"><h1>SPARHELT</h1><p class="empty">Az adatokat nem sikerült betölteni. Ellenőrizd a kapcsolatot, és töltsd újra az oldalt.</p></div>';
@@ -1687,7 +1701,7 @@ async function start() {
     if (!countryRecipes.has(recipe.cuisine)) countryRecipes.set(recipe.cuisine, new Set());
     countryRecipes.get(recipe.cuisine).add(recipe.id);
   }
-  S = load(new Set(INGS.map((i) => i.id)), new Set(RECIPES.map((r) => r.id)), new Set(DRINKS.map((d) => d.id)), countryRecipes);
+  S = load(new Set(INGS.map((i) => i.id)), new Set(RECIPES.map((r) => r.id)), knownDrinkIds(), countryRecipes);
   restoreTimers();
   scheduleCookTimer();
   if (loadStatus.corrupt) toast('A mentett adat sérült volt, ezért új állapottal indultunk. Az eredeti másolatot megőriztük a böngészőben.');
@@ -1695,13 +1709,18 @@ async function start() {
   // Másik lapon történt mentés: az új állapotot betöltjük, hogy a régi lap ne írja felül.
   addEventListener('storage', (e) => {
     if (e.key !== STORAGE_KEY || e.storageArea !== localStorage) return;
-    S = load(new Set(INGS.map((i) => i.id)), new Set(RECIPES.map((r) => r.id)), new Set(DRINKS.map((d) => d.id)), countryRecipes);
+    S = load(new Set(INGS.map((i) => i.id)), new Set(RECIPES.map((r) => r.id)), knownDrinkIds(), countryRecipes);
     render();
   });
   $('#nav').hidden = false;
-  addEventListener('hashchange', () => render());
+  addEventListener('hashchange', () => (drinksReady || isHome() ? render() : loadDrinks().then(() => render())));
   systemDark.addEventListener('change', applyTheme);
   render();
+  const hero = $('.hero-media img');
+  if (hero && !hero.complete) {
+    hero.addEventListener('load', loadDrinks, { once: true });
+    hero.addEventListener('error', loadDrinks, { once: true });
+  } else loadDrinks();
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     // SPH-0064: új verzió jelzése (csak ha már volt aktív vezérlő, azaz nem az első telepítés)
     const hadController = Boolean(navigator.serviceWorker.controller);

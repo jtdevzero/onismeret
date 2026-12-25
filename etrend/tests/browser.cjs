@@ -875,6 +875,39 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.close();
   }
 
+  // ---------- Be nem tölthető fotók: helykitöltő a törött kép helyett ----------
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+    await ctx.route('**/assets/img/**', (r) => r.abort());
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`fotó nélkül: ${e.message}`));
+    for (const [route, placeholder] of [['#/receptek', '.rc-media .ph-none'], ['#/bar', '.drink-placeholder:not([hidden])']]) {
+      await page.goto(base + route);
+      await page.locator(placeholder).first().waitFor();
+      await page.waitForFunction(() => ![...document.images].some((i) => !i.hidden && i.getAttribute('src')?.startsWith('assets/img/') && i.complete && !i.naturalWidth));
+    }
+    await ctx.close();
+  }
+
+  // ---------- A kezdőlap az italkatalógus előtt rajzol, és közben sem veszíti el a kedvenc italokat ----------
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+    await ctx.addInitScript(() => localStorage.setItem('etrend.v1', JSON.stringify({ v: 1, onboarded: true, favoriteDrinks: ['gin-tonic'] })));
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await ctx.route('**/data/drinks*.json', async (r) => { await held; await r.continue(); });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`késő italok: ${e.message}`));
+    await page.goto(base);
+    await page.locator('#hero-title').waitFor();
+    await page.click('#today-water'); // mentés a katalógus megérkezése előtt
+    assert.deepEqual((await state(page)).favoriteDrinks, ['gin-tonic']);
+    await page.evaluate(() => { location.hash = '#/bar'; });
+    release();
+    await page.locator('.drink-cards > li').first().waitFor();
+    await ctx.close();
+  }
+
   // ---------- SPH-0043: axe-core, 0 szabálysértés kulcsnézeteken (világos/sötét, mobil/asztali) ----------
   {
     const axeSource = fs.readFileSync(path.join(__dirname, 'vendor', 'axe.min.js'), 'utf8');
