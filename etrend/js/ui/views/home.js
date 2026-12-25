@@ -39,7 +39,7 @@ function hero(c) {
   const day = Math.floor(Date.parse(c.today()) / 86400000);
   const r = picks[(day + c.ui.offerIndex) % picks.length];
   const m = c.mac(r), { missing } = pantryMatch(r, c.pantry(), c.ING);
-  const slot = hourSlot(new Date().getHours()), planned = Object.values(c.S.plan[c.weekday()]).includes(r.id);
+  const slot = hourSlot(new Date().getHours()), planned = Object.values(c.dayPlan()).includes(r.id);
   return `<section class="hero" aria-labelledby="hero-title">
     <a class="hero-media" href="${recipeUrl(r.id)}" tabindex="-1" aria-hidden="true">${media(r, { cls: 'ph', eager: true, w: 960, h: 640 })}</a>
     <div class="hero-copy"><p class="kicker">Ma ${SLOT_NAMES[slot] === 'Ebéd' ? 'ebédre' : SLOT_NAMES[slot] === 'Reggeli' ? 'reggelire' : 'vacsorára'} · ${esc(CUISINES[r.cuisine]?.name || 'Válogatás')}</p>
@@ -141,9 +141,9 @@ function menus(c) {
 
 function householdWidgets(c) {
   const map = c.byId(), portions = c.nPortions(), today = c.today();
-  const buy = splitList(shoppingList(c.S.plan, map, c.ING, portions, c.pantry(), c.S.pantryDetails, today)).buy;
+  const buy = splitList(shoppingList(c.weekPlan(), map, c.ING, portions, c.pantry(), c.S.pantryDetails, today)).buy;
   const soon = c.S.pantry.filter((id) => { const e = c.S.pantryDetails[id]?.expiry; return e && (keyDate(e) - keyDate(today)) / 864e5 <= 3; });
-  const weekly = c.S.plan.reduce((sum, d) => sum + SLOTS.reduce((x, s) => x + (d[s] && map[d[s]] ? c.cost(map[d[s]]) : 0), 0), 0) * portions;
+  const weekly = c.weekPlan().reduce((sum, d) => sum + SLOTS.reduce((x, s) => x + (d[s] && map[d[s]] ? c.cost(map[d[s]]) : 0), 0), 0) * portions;
   return `<section class="kpis home-kpis" aria-label="Háztartási áttekintés"><a class="kpi" href="#/lista"><dt>Beszerzendő</dt><dd>${buy.length}</dd><small>tétel a heti tervből</small></a><a class="kpi" href="#/kamra"><dt>Hamarosan lejár</dt><dd>${soon.length}</dd><small>${soon.length ? 'alapanyag a kamrában' : 'nincs lejáró tétel'}</small></a><a class="kpi" href="#/budgetchef"><dt>Heti költség</dt><dd>${weekly ? `≈ ${num(Math.round(weekly / 100) * 100)} Ft` : '–'}</dd><small>becsült alapanyagár</small></a></section>`;
 }
 
@@ -182,7 +182,7 @@ function weeklyCard(c) {
 }
 
 function todayPlanCard(c) {
-  const day = c.S.plan[c.weekday()], map = c.byId();
+  const day = c.dayPlan(), map = c.byId();
   const items = Object.entries(SLOT_LABEL).filter(([k]) => day[k] && map[day[k]]);
   const goal = GOALS[c.S.goal]?.name || '';
   if (!items.length) return `<section class="panel today-plan" aria-labelledby="tp-t"><div><h2 id="tp-t">Mai terv</h2><p class="muted">Még nincs mára tervezett étkezés. Cél: ${esc(goal)}.</p></div><a class="btn btn-primary" href="#/terv">Töltsd ki a hetet</a></section>`;

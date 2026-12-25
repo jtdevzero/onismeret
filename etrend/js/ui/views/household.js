@@ -1,7 +1,7 @@
 // GENERÁLT SZÉTBONTÁS (SPH-0066): az app.js nézetei; a közös állapotot a `c` (ctx) adja.
 import { ALLERGENS, CONDITIONS, DIETS, pantryMatch } from '../../core/filters.js';
 import { ACTIVITY, GOALS, costOf, energyNeed, fmtAmount, macrosOf, zero } from '../../core/nutrition.js';
-import { SLOTS, SLOT_NAMES, portions } from '../../core/plan.js';
+import { SLOTS, SLOT_NAMES, portions, weekLabel } from '../../core/plan.js';
 import { CATS, aggregateNeeds, costSummary, sources, splitList } from '../../core/shopping.js';
 import { bar, donut, legend } from '../charts.js';
 import { esc, icon, num } from '../dom.js';
@@ -62,9 +62,12 @@ export function viewPlate(c) {
 export function viewList(c) {
   const { S } = c;
   const { ING, banner, byId, catName, costPanel, em, ft, listFor, nPortions, recipeUrl, weekPlan } = c;
-  const items = listFor(weekPlan(), byId(), nPortions());
+  const monday = c.listMonday(), current = monday === c.thisMonday(), plan = weekPlan(monday);
+  const items = listFor(plan, byId(), nPortions());
+  const title = current ? 'Amit erre a hétre venni kell' : `Bevásárlás: ${weekLabel(monday)}`;
+  const weeks = `<div class="weeknav no-print"><button class="btn" id="list-week-prev" data-act="listweek" data-v="-1" aria-label="Előző hét">${icon('balra')}</button><b class="week-label">${weekLabel(monday)}${current ? ' · ez a hét' : ''}</b><button class="btn" id="list-week-next" data-act="listweek" data-v="1" aria-label="Következő hét">${icon('jobbra')}</button>${current ? '' : '<button class="btn" id="list-week-today" data-act="listweek" data-v="0">Ez a hét</button>'}</div>`;
   const { buy, check, home } = splitList(items), done = new Set(S.checked);
-  const meals = weekPlan().reduce((n, d) => n + SLOTS.filter((s) => d[s]).length, 0);
+  const meals = plan.reduce((n, d) => n + SLOTS.filter((s) => d[s]).length, 0);
   const row = (i) => { const src = sources(ING[i.id]); return `<li class="${done.has(i.id) ? 'is-done' : ''}"><label class="check"><input type="checkbox" data-act="check" data-id="${i.id}"${done.has(i.id) ? ' checked' : ''}><span class="li-n">${em(i.emoji)} ${esc(i.name)}</span></label>
     <span class="li-a"><b>${esc(fmtAmount(i.grams, ING[i.id]))}</b><small>${i.packs} × ${esc(i.packLabel)} · ≈ ${ft(i.ft)}</small></span>
     <details><summary>Mihez kell, hol kapható?</summary><p class="muted">${esc(i.uses.join(', '))}</p><p class="src">${src.online.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ${icon('kulso')}</a>`).join('')}</p><p class="muted">Személyesen: ${esc(src.offline.join(', '))}.</p></details></li>`; };
@@ -73,12 +76,12 @@ export function viewList(c) {
   const empty = !items.length && !S.manualList.length && !S.listExtras.length;
   const actions = '<div class="acts no-print"><button class="btn btn-primary" data-act="share">Megosztás</button><button class="btn" data-act="copy">Másolás</button><button class="btn" data-act="print">Nyomtatás</button><button class="btn btn-quiet" data-act="uncheck">Jelölések törlése</button></div>';
   const head = items.length
-    ? `<header class="head">${banner('lista')}<div><p class="eyebrow">Bevásárlólista</p><h1>Amit erre a hétre venni kell</h1>
+    ? `<header class="head">${banner('lista')}<div><p class="eyebrow">Bevásárlólista</p><h1>${title}</h1>
       <p class="lead">${meals} étkezés, ${num(nPortions(), 2)} adaggal számolva (${esc(S.people.map((p) => `${p.name} ${num(p.share, 2)}×`).join(', '))}). A mennyiségek a bolti kiszerelésre felfelé kerekítve is láthatók.</p></div>
       ${actions}</header>`
-    : `<header class="head"><div><p class="eyebrow">Bevásárlólista</p><h1>Amit erre a hétre venni kell</h1></div>${empty ? '' : actions}</header>
-    <section class="panel list-empty"><p>A heti terv még üres. Tervezd meg a hetet, és a lista magától összeáll.</p><div class="acts no-print"><a class="btn btn-primary" href="#/terv">Heti terv összeállítása</a><a class="btn" href="#/receptek">Receptek böngészése</a></div></section>`;
-  return `${head}
+    : `<header class="head"><div><p class="eyebrow">Bevásárlólista</p><h1>${title}</h1></div>${empty ? '' : actions}</header>
+    <section class="panel list-empty"><p>${current ? 'A heti terv' : 'Ennek a hétnek a terve'} még üres. Tervezd meg a hetet, és a lista magától összeáll.</p><div class="acts no-print"><a class="btn btn-primary" href="#/terv">Heti terv összeállítása</a><a class="btn" href="#/receptek">Receptek böngészése</a></div></section>`;
+  return `${head}${weeks}
     <section class="panel manual-list" aria-labelledby="ml-t"><h2 id="ml-t">Saját tételek</h2>
       <form class="addrow no-print" data-form="manualadd"><label class="field grow"><span>Mi hiányzik még? (pl. mosogatószer)</span><input name="n" maxlength="60" required autocomplete="off"></label><button class="btn btn-primary">Hozzáadás</button></form>
       ${S.manualList.length ? `<ul class="shop">${S.manualList.map((x, i) => `<li class="${x.done ? 'is-done' : ''}"><label class="check"><input type="checkbox" data-act="manualtoggle" data-i="${i}"${x.done ? ' checked' : ''}><span class="li-n">${esc(x.n)}</span></label><button class="btn btn-sm btn-quiet no-print" data-act="manualdel" data-i="${i}" aria-label="${esc(x.n)} törlése">${icon('x', 'ic-sm')}</button></li>`).join('')}</ul>` : ''}</section>

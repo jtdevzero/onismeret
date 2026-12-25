@@ -1,5 +1,6 @@
 // Heti terv: 7 nap × 4 étkezés. Tiszta függvények.
 import { macrosOf, zero, add } from './nutrition.js';
+import { dayKey, keyDate, shiftDay, weekdayOf } from './log.js';
 
 export const DAYS = ['Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat', 'Vasárnap'];
 export const SLOTS = ['reggeli', 'ebed', 'vacsora', 'snack'];
@@ -8,6 +9,19 @@ export const SLOT_NAMES = { reggeli: 'Reggeli', ebed: 'Ebéd', vacsora: 'Vacsora
 export function emptyPlan() {
   return DAYS.map(() => ({ reggeli: null, ebed: null, vacsora: null, snack: null }));
 }
+
+// Naptári hetek: a tervek a hét hétfőjének dátumával kulcsolt térképben élnek: { 'ÉÉÉÉ-HH-NN': [7 nap] }.
+export const mondayOf = (key) => shiftDay(key, -weekdayOf(key));
+export const isWeekKey = (key) => /^\d{4}-\d\d-\d\d$/.test(key) && dayKey(keyDate(key)) === key && weekdayOf(key) === 0;
+export const isEmptyWeek = (week) => !week.some((day) => SLOTS.some((s) => day[s]));
+/** A hét terve olvasásra; ha még nincs, üres (a térkép nem változik). */
+export const weekPlanOf = (plans, monday) => plans[monday] || emptyPlan();
+/** A hét terve módosításra: ha még nincs, létrejön a térképben. */
+export const editWeek = (plans, monday) => (plans[monday] ||= emptyPlan());
+/** Hét másolata; a nem engedélyezett receptek helye üres marad. */
+export const copyWeek = (week, allowed = () => true) => week.map((day) => Object.fromEntries(SLOTS.map((s) => [s, day[s] && allowed(day[s]) ? day[s] : null])));
+/** Rövid hétfelirat, pl. „dec. 28. – jan. 3.”. */
+export const weekLabel = (monday) => [monday, shiftDay(monday, 6)].map((k) => keyDate(k).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' })).join(' – ');
 
 /** Hány adag fogy étkezésenként: a háztartás tagjainak adagszorzói összeadva. */
 export function portions(people) {
@@ -111,8 +125,8 @@ export function emptySlotsMessage(plan) {
 }
 
 /** A heti terv szöveges változata megosztáshoz és másoláshoz (SPH-0083). */
-export function planText(plan, byId) {
-  const lines = ['Heti terv'];
+export function planText(plan, byId, title = 'Heti terv') {
+  const lines = [title];
   plan.forEach((day, i) => {
     const meals = SLOTS.filter((s) => day[s] && byId[day[s]]).map((s) => `  ${SLOT_NAMES[s]}: ${byId[day[s]].name}`);
     if (meals.length) lines.push('', DAYS[i], ...meals);

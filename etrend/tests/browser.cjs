@@ -725,9 +725,9 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
       const exportPath = require('node:path').join(require('node:os').tmpdir(), `sparhelt-export-${process.pid}.json`);
       await download.saveAs(exportPath);
       const exported = JSON.parse(require('node:fs').readFileSync(exportPath, 'utf8'));
-      assert.equal(exported.v, 2);
+      assert.equal(exported.v, 3);
       for (const [version, weight] of [[2, 77], [1, 66]]) {
-        require('node:fs').writeFileSync(exportPath, JSON.stringify({ ...exported, v: version, weight }));
+        require('node:fs').writeFileSync(exportPath, JSON.stringify({ ...exported, v: version, weight, plans: undefined, planWeek: undefined })); // régi fájlban csak `plan` van
         await page.setInputFiles('#import', exportPath);
         await page.waitForFunction((w) => JSON.parse(localStorage.getItem('etrend.v1')).weight === w, weight);
       }
@@ -744,7 +744,7 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await go(page, '#/recept/' + RECIPE.id + '?adag=2');
     assert.match(await page.locator('#main').innerText(), /2 adag|2,00|2 fő/);
     const saved = await state(page);
-    assert.equal(saved.v, 2);
+    assert.equal(saved.v, 3);
     assert.ok(saved.plan[0][RECIPE.meals[0]] === RECIPE.id, 'a terv megmaradt');
     assert.ok(saved.listExtras.includes(RECIPE.id));
     assert.ok(saved.favoriteDrinks.length === 1);
@@ -923,6 +923,65 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
         if (violations.length) errors.push(`axe ${scheme} ${width} ${route}: ${violations.join('; ')}`);
       }
       await ctx.close();
+    }
+  }
+
+  { // SPH-0061: v2 mentés migrációja és a naptári hetek bejárása
+    const pad = (n) => String(n).padStart(2, '0');
+    const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const at = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + 7 * n); return key(d); };
+    const slot = RECIPE.meals[0];
+    const plan = Array.from({ length: 7 }, () => ({ reggeli: null, ebed: null, vacsora: null, snack: null }));
+    plan[1][slot] = RECIPE.id;
+    for (const width of [390, 1280]) {
+      const page = await newPage({ width, height: 900 }, { storage: { v: 2, rev: 3, onboarded: true, weight: 72, plan } });
+      const filled = () => page.locator('.week .slot:not(.slot-empty)').count();
+      await go(page, '#/terv');
+      let saved = await state(page);
+      assert.equal(saved.v, 3);
+      assert.equal(saved.weight, 72);
+      assert.deepEqual(Object.keys(saved.plans), [at(0)]);
+      assert.equal(saved.plans[at(0)][1][slot], RECIPE.id);
+      assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('etrend.v1.backup.v2')).v), 2);
+      assert.equal(await filled(), 1);
+      assert.equal(await page.locator('.day.is-today').count(), 1);
+      // következő hét: üres, nincs „ma”; az előző hét átmásolható
+      await page.click('#week-next');
+      assert.equal(await filled(), 0);
+      assert.equal(await page.locator('.day.is-today').count(), 0);
+      await page.click('#week-copyprev');
+      assert.equal(await filled(), 1);
+      assert.equal((await state(page)).plans[at(1)][1][slot], RECIPE.id);
+      // a jövő heti módosítás nem érinti a mostanit
+      await page.click(`.week [data-act=unpick][data-d="1"][data-s="${slot}"]`);
+      assert.equal((await state(page)).plans[at(0)][1][slot], RECIPE.id);
+      assert.equal((await state(page)).plans[at(1)], undefined);
+      await page.click(`[data-act=pick][data-d="4"][data-s="${slot}"]`);
+      await page.click(`#dlg [data-act=choose][data-id="${RECIPE.id}"]`);
+      assert.equal((await state(page)).plans[at(1)][4][slot], RECIPE.id);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'a hétváltó nem okoz vízszintes görgetést');
+      // a bevásárlólista a nézett hétről nyílik
+      await page.locator('.plan-options summary').click();
+      await page.click('[data-act=tolist]');
+      await page.locator('#list-week-today').waitFor();
+      assert.match(await page.locator('#main h1').innerText(), /^Bevásárlás: /);
+      await page.click('#list-week-today');
+      assert.match(await page.locator('#main h1').innerText(), /erre a hétre/);
+      // nap nézetben a hétfőről visszalépve az előző hétre jutunk
+      await go(page, '#/terv');
+      await page.click('#week-today'); // a nézett (jövő) hét a navigáció után is megmaradt
+      await page.click('#week-prev');
+      assert.equal(await filled(), 0);
+      await page.click('#week-today');
+      assert.equal(await filled(), 1);
+      await page.click('[data-act=set][data-k=planView][data-v=day]');
+      for (let i = 0; i < 7; i++) await page.click('[data-act=planday][data-v="1"]');
+      assert.doesNotMatch(await page.locator('.week-label').innerText(), /ez a hét/);
+      await page.reload();
+      await page.locator('#main h1').first().waitFor();
+      saved = await state(page);
+      assert.equal(saved.plans[at(1)][4][slot], RECIPE.id, 'újratöltés után is megvan');
+      await page.context().close();
     }
   }
 

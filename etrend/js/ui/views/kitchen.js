@@ -15,7 +15,7 @@ export function timerRows(c) {
 }
 
 export function viewKitchen(c) {
-  const map = c.byId(), today = c.today(), day = c.S.plan[c.weekday()], stock = c.pantry();
+  const map = c.byId(), today = c.today(), day = c.dayPlan(), stock = c.pantry();
   const hour = new Date().getHours(), current = SLOTS.indexOf(slotByHour(hour));
   const nextKey = [...SLOTS.slice(current), ...SLOTS.slice(0, current)].find((s) => day[s] && map[day[s]]);
   const next = nextKey && map[day[nextKey]], draft = c.S.cookDraft && map[c.S.cookDraft.id];

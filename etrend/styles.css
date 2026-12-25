@@ -547,6 +547,7 @@ main:focus { outline: 0; }
 .lgroup .li-n { display: grid; gap: 2px; min-width: 0; font-weight: 700; overflow-wrap: anywhere; } .lgroup .li-n small { font-weight: 500; color: var(--muted); font-size: var(--fs-cap); }
 .lgroup .li-a { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .wlist { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: var(--s1); } .wlist li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: var(--s1) 0; }
+.weeknav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s3); } .weeknav b { text-align: center; } .day-date { font-size: var(--fs-label); }
 /* Bár: a téma követi az alkalmazás témáját (SPH-0040); a v2 palettában nincs külön sötét színpad */
 .bar-stage { display: grid; gap: var(--s6); }
 .bar-stage h1, .bar-stage h2, .bar-stage h3 { color: var(--ink); }

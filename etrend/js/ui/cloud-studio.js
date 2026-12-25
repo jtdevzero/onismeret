@@ -1,8 +1,8 @@
-import { backendOrigin, decryptHousehold, encryptHousehold, householdKeys, newHouseholdCode } from '../core/cloud.js';
+import { backendOrigin, decryptHousehold, encryptHousehold, householdKeys, householdSnapshot, newHouseholdCode } from '../core/cloud.js';
+import { dayKey } from '../core/log.js';
 import { $, esc } from './dom.js';
 import { textViolations } from '../core/filters.js';
 
-const householdFields = ['people', 'plan', 'pantry', 'pantryDetails', 'checked', 'custom'];
 let origin;
 let revision = null;
 let keys;
@@ -34,7 +34,7 @@ export function viewCloudStudio() {
     <section class="panel"><h2>Külső recept importálása</h2><p>A szerver a konfigurált webhelyek strukturált receptadatait olvassa. Mentés előtt párosítsd a hozzávalókat az SPARHELT alapanyagaival.</p>
       <form data-cloud="import"><label class="field"><span>Receptlink (HTTPS)</span><input name="url" type="url" maxlength="2000" required></label>
       ${access()}${submit('Recept beolvasása')}</form><div id="cloud-import-result"></div></section>
-    <section class="panel"><h2>Felhőszinkron és közös háztartás</h2><p>A heti terv, a háztartási adagok, a kamra és a saját receptek titkosított másolata osztható meg. A napló, az egészségi profil és a fotók ezen az eszközön maradnak.</p>
+    <section class="panel"><h2>Felhőszinkron és közös háztartás</h2><p>A heti tervek, a háztartási adagok, a kamra és a saját receptek titkosított másolata osztható meg. A napló, az egészségi profil és a fotók ezen az eszközön maradnak.</p>
       <form data-cloud="sync"><label class="field"><span>Háztartási kód</span><input name="code" type="password" maxlength="43" required autocomplete="off"></label>
       <div class="acts"><button class="btn" type="button" id="cloud-code">Új háztartási kód</button><button class="btn" name="action" value="pull"${origin ? '' : ' disabled'}>Felhőmentés beolvasása</button><button class="btn btn-primary" name="action" value="push"${origin ? '' : ' disabled'}>Küldés a felhőbe</button></div>
       <p class="muted" role="status"></p></form></section>`;
@@ -140,7 +140,7 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
           const saved = await request('sync', { method: 'GET', token: connection.token });
           const snapshot = saved.revision ? await decryptHousehold(saved.ciphertext, connection.key) : null;
           if (!form.isConnected || version !== session) return;
-          if (snapshot && confirm('A felhőmentés lecseréli ezen az eszközön a háztartás adatait és a heti tervet. Visszatöltöd?')) {
+          if (snapshot && confirm('A felhőmentés lecseréli ezen az eszközön a háztartás adatait és a heti terveket. Visszatöltöd?')) {
             applyHousehold(snapshot);
             revision = saved.revision;
             return;
@@ -154,8 +154,7 @@ export function initCloudStudio({ getState, applyHousehold, getIngredients, save
           if (saved.revision) throw new Error('Olvasd be a közös mentést a küldés előtt.');
           revision = 0;
         }
-        const state = getState();
-        const snapshot = Object.fromEntries(householdFields.map((field) => [field, state[field]]));
+        const snapshot = householdSnapshot(getState(), dayKey(new Date()));
         const ciphertext = await encryptHousehold(snapshot, connection.key);
         if (!form.isConnected || version !== session) return;
         const saved = await request('sync', { method: 'PUT', token: connection.token, data: { ciphertext, revision } });
