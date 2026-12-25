@@ -884,6 +884,15 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     }
   }
 
+  { // „Minden adat törlése”: pillanatkép és biztonsági másolat sem marad
+    const page = await newPage({ width: 390, height: 800 });
+    await go(page, '#/profil');
+    await page.evaluate(() => { localStorage.setItem('etrend.snapshots', JSON.stringify([{ at: '2026-01-01', data: '{}' }])); localStorage.setItem('etrend.v1.backup.v1', '{}'); });
+    await page.locator('[data-act="reset"]').click();
+    await page.waitForFunction(() => !localStorage.getItem('etrend.snapshots') && !localStorage.getItem('etrend.v1.backup.v1'));
+    await page.context().close();
+  }
+
   await browser.close();
   server.close();
   assert.deepEqual(errors, []);

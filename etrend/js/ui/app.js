@@ -1273,6 +1273,8 @@ const ACTIONS = {
     drinkPhotos.clear();
     forgetCloudHousehold();
     kitchenTimers.clear(); persistTimers();
+    // A pillanatképek és biztonsági másolatok is mennek; a KEY törlése után a commit() nem tud régi állapotot félretenni.
+    for (const key of Object.keys(localStorage)) if (key.startsWith('etrend.')) localStorage.removeItem(key);
     S = defaults();
     scheduleCookTimer();
     ui.menuDraft = null;
