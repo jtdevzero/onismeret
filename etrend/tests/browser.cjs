@@ -548,7 +548,8 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     const nDrinks = await drinks.count();
     assert.ok(nDrinks > 10);
     // SPH-0025: az itallap lapozott, a „További italok” gomb bővíti a listát
-    assert.ok(nDrinks <= 48, 'az itallap egyszerre legfeljebb 48 italt mutat');
+    assert.equal(nDrinks, 12, 'az itallap induláskor 12 italt mutat');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) < 6000, 'a Bár kezdőoldala 6000 px alatt marad');
     await page.click('#drinks-more');
     await page.waitForFunction((n) => document.querySelectorAll('.drink-cards > li').length > n, nDrinks);
     await page.fill('#bar-query', 'negroni');
@@ -578,12 +579,20 @@ const TABS = [['ma', '#/'], ['felfedez', '#/receptek'], ['terv', '#/terv'], ['ko
     await page.click('[data-act=randdrink]');
     await page.locator('#dlg[open] .drink-title').waitFor();
     await page.click('#dlg .dlg-h button');
-    // bulikalkulátor
+    // bulikalkulátor: csukva indul, a gyorslink kinyitja, és újrarajzolás után is nyitva marad
+    assert.equal(await page.locator('#party-guests-more').isVisible(), false);
+    assert.ok((await page.locator('#bar-party summary').boundingBox()).height >= 44);
+    await page.click('[data-act=partyjump]');
     const guests = () => page.locator('#party-guests-more').locator('xpath=..').locator('output').innerText();
     const g0 = await guests();
     await page.click('#party-guests-more');
     assert.notEqual(await guests(), g0);
     await page.selectOption('#party-share', '0.5');
+    assert.equal(await page.locator('#party-guests-more').isVisible(), true);
+    await page.click('[data-bar-fold=snacks] > summary');
+    assert.equal(await page.locator('[data-act=partytag]').isVisible(), true);
+    await page.click('#party-guests-less');
+    assert.equal(await page.locator('[data-act=partytag]').isVisible(), true);
     await noOverflow('bar');
 
     // ---------- Táplálkozásnapló ----------

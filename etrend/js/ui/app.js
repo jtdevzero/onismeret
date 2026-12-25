@@ -41,7 +41,8 @@ let CATALOG = [], HIDDEN = new Set();
 let drinkPhotos = new Map();
 const pendingPhotos = new Set();
 const PAGE_SIZE = 24;
-const ui = { q: '', meal: '', time: 0, sort: 'featured', showBanned: false, onlyPantry: false, pq: '', person: 0, servings: null, cuisine: '', logDate: null, logTab: 'r', tag: '', barKind: '', catOpen: {}, barLimit: 48, spiceLimit: 60, gq: '', barQuery: '', barSort: '', tasting: 'citrus', guests: 6, hours: 4, cocktailShare: .5, recipeFavorites: false, drinkFavorites: false, offerIndex: 0, menuDraft: null, collection: '', recipeLimit: PAGE_SIZE, planView: 'week', planDay: null, chat: [] };
+const BAR_PAGE = 12, BAR_STEP = 24; // SPH: rövid itallap, a többi gombbal nyílik
+const ui = { q: '', meal: '', time: 0, sort: 'featured', showBanned: false, onlyPantry: false, pq: '', person: 0, servings: null, cuisine: '', logDate: null, logTab: 'r', tag: '', barKind: '', catOpen: {}, barLimit: BAR_PAGE, barOpen: {}, spiceLimit: 60, gq: '', barQuery: '', barSort: '', tasting: 'citrus', guests: 6, hours: 4, cocktailShare: .5, recipeFavorites: false, drinkFavorites: false, offerIndex: 0, menuDraft: null, collection: '', recipeLimit: PAGE_SIZE, planView: 'week', planDay: null, chat: [] };
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 const main = $('#main');
@@ -1079,9 +1080,9 @@ const ACTIONS = {
     if (d.k === 'cuisine') { selectCuisine(d.v); return false; }
     ui[d.k] = d.k === 'time' ? +d.v : d.v;
     if (['meal', 'tag', 'time'].includes(d.k)) ui.recipeLimit = PAGE_SIZE;
-    if (d.k === 'barKind') ui.barLimit = 48;
+    if (d.k === 'barKind') ui.barLimit = BAR_PAGE;
   },
-  favoritefilter: (d) => { const key = `${d.kind}Favorites`; ui[key] = !ui[key]; ui.barLimit = 48; if (d.kind === 'recipe') ui.recipeLimit = PAGE_SIZE; render({ keepFocus: true }); return false; },
+  favoritefilter: (d) => { const key = `${d.kind}Favorites`; ui[key] = !ui[key]; ui.barLimit = BAR_PAGE; if (d.kind === 'recipe') ui.recipeLimit = PAGE_SIZE; render({ keepFocus: true }); return false; },
   resetfilters: () => { Object.assign(ui, { q: '', meal: '', time: 0, tag: '', onlyPantry: false, showBanned: false, collection: '', recipeFavorites: false, recipeLimit: PAGE_SIZE }); },
   collection: ({ v }) => {
     ui.collection = v;
@@ -1098,10 +1099,10 @@ const ACTIONS = {
     else toast(`Cél: ${GOALS[v].name}. Az egyéni napi kcal-célod nem változott; a Profilban újraszámolhatod.`);
   },
   gsrecipes: () => { ui.q = ui.gq; ui.recipeLimit = PAGE_SIZE; location.hash = '#/receptek'; return false; },
-  gsdrinks: () => { ui.barQuery = ui.gq; ui.barLimit = 48; location.hash = '#/bar'; return false; },
+  gsdrinks: () => { ui.barQuery = ui.gq; ui.barLimit = BAR_PAGE; location.hash = '#/bar'; return false; },
   moreDrinks: () => {
     const previous = ui.barLimit;
-    ui.barLimit += 48;
+    ui.barLimit += BAR_STEP;
     render();
     const first = $$('.drink-cards > li')[previous]?.querySelector('a,button');
     first?.focus({ preventScroll: true });
@@ -1210,7 +1211,7 @@ const ACTIONS = {
     toast(`${bought.length} tétel a kamrába került.`);
   },
   party: (d) => { const lim = d.k === 'guests' ? [1, 60] : [1, 12]; ui[d.k] = Math.min(lim[1], Math.max(lim[0], ui[d.k] + +d.v)); },
-  partyjump: () => { const panel = $('#bar-party'); panel.scrollIntoView(); panel.focus({ preventScroll: true }); return false; },
+  partyjump: () => { const panel = $('#bar-party'); $('details', panel).open = ui.barOpen.party = true; panel.scrollIntoView(); panel.focus({ preventScroll: true }); return false; },
   partytag: () => { ui.tag = 'buli'; ui.cuisine = ''; ui.meal = ''; ui.collection = ''; ui.recipeLimit = PAGE_SIZE; ui.recipeFavorites = false; location.hash = '#/receptek'; },
   ingopen: (d) => { showIngredient(d.id); return false; },
   ingrecipes: (d) => { const i = ING[d.id]; ui.q = i ? i.name : ''; ui.recipeLimit = PAGE_SIZE; $('#dlg').close(); location.hash = '#/receptek'; return false; },
@@ -1338,7 +1339,7 @@ document.addEventListener('change', (e) => {
     S.plateDraft.meals = new FormData(el.form).getAll('meals');
     return commit();
   }
-  else if (el.id === 'bar-sort') { ui.barSort = el.value; ui.barLimit = 48; }
+  else if (el.id === 'bar-sort') { ui.barSort = el.value; ui.barLimit = BAR_PAGE; }
   else if (el.id === 'party-share') ui.cocktailShare = +el.value;
   else if (el.id === 'drink-photo-file') {
     const file = el.files[0], id = $('#photo-dlg').dataset.drinkId;
@@ -1393,6 +1394,8 @@ document.addEventListener('change', (e) => {
   render({ keepFocus: true });
 });
 
+// A toggle esemény nem buborékol, ezért elfogó fázisban figyeljük: a nyitott szakasz az újrarajzolás után is nyitva marad.
+document.addEventListener('toggle', (e) => { const key = e.target.dataset?.barFold; if (key && e.target.isConnected) ui.barOpen[key] = e.target.open; }, true);
 document.addEventListener('input', (e) => {
   if (e.target.id === 'guest-title' || e.target.id === 'guest-count') {
     const country = e.target.closest('[data-guest-country]')?.dataset.guestCountry;
@@ -1422,7 +1425,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'pro-pct') { const v = Math.round(+e.target.value); if (v >= 10 && v <= 90) { ui.proPct = v; render({ keepFocus: true }); } return; }
   if (e.target.id === 'gq') { ui.gq = e.target.value.slice(0, 80); deferRender(); return; }
   if (e.target.id === 'q') { ui.q = e.target.value; ui.recipeLimit = PAGE_SIZE; deferRender(); }
-  if (e.target.id === 'bar-query') { ui.barQuery = e.target.value; ui.barLimit = 48; deferRender(); }
+  if (e.target.id === 'bar-query') { ui.barQuery = e.target.value; ui.barLimit = BAR_PAGE; deferRender(); }
   if (e.target.id === 'pq') { ui.pq = e.target.value; deferRender(); }
   if (e.target.name === 'name' && e.target.form?.dataset.form === 'platesave') {
     S.plateDraft.name = e.target.value.slice(0, 60);
